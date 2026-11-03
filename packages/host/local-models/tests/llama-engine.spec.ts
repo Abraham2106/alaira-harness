@@ -6,9 +6,19 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { afterEach, expect, it, vi } from 'vitest'
-import { extractLlamaArchive, LlamaCppLifecycle, llamaReleaseAsset, llamaDeviceId } from '../src/llama-engine.ts'
+import { extractLlamaArchive, LlamaCppLifecycle, llamaReleaseAsset, llamaDeviceId, llamaResidency } from '../src/llama-engine.ts'
 
 const roots: string[] = []
+
+it('uses native per-slot context instead of requested or training context', () => {
+  expect(llamaResidency({ is_sleeping: false, default_generation_settings: { n_ctx: 8192 }, n_ctx_train: 65536 }, 65536))
+    .toEqual({ sleeping: false, contextWindow: 8192 })
+  expect(llamaResidency({ is_sleeping: true, default_generation_settings: { n_ctx: 8192 } }, 65536).sleeping).toBe(true)
+  for (const context of [undefined, '65536', 0, 256.5, NaN, 131072]) {
+    expect(() => llamaResidency({ is_sleeping: false, default_generation_settings: { n_ctx: context } }, 65536))
+      .toThrow('applied context')
+  }
+})
 const execute = promisify(execFile)
 const options = { contextWindow: 2048, gpuLayers: -1, startupTimeoutMs: 180000, idleSeconds: 300, promptCacheMiB: 256, device: 'auto' }
 const url = 'https://github.com/ggml-org/llama.cpp/releases/download/b123/llama-b123-bin-win-vulkan-x64.zip'

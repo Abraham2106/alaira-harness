@@ -1,4 +1,7 @@
 import { randomUUID } from 'node:crypto'
+import { brandString } from '@deepseek-ai/dsh-brand'
+import type { DriverId } from '@deepseek-ai/dsh-alaira-kernel-contracts'
+import { modelDriver } from './model-driver.ts'
 import { LlmError, type AdapterRegistrationHandle } from '@deepseek-ai/dsh-llm'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { request } from 'node:http'
@@ -36,7 +39,7 @@ import { LocalEngineRegistry } from './engine-registry.ts'
 import { LMStudioEngine, LMStudioAdapter } from './lmstudio-engine.ts'
 
 export const name = 'alaira-local-models'
-export const inject = ['webServer', 'connection', 'settings', 'agentDefaultModel', 'llm', 'sessionQuery', 'sessionController']
+export const inject = ['webServer', 'connection', 'settings', 'agentDefaultModel', 'llm', 'sessionQuery', 'sessionController', 'alairaDrivers']
 export interface Config { dataDirectory: string; modelsRoot: string; ollamaBaseURL: string;qvacContextWindow:number;qvacDevice:'cpu'|'gpu';qvacProbeTimeoutMs:number;ollamaContextWindow:number;llamaContextWindow:number;llamaGpuLayers:number;llamaStartupTimeoutMs:number;llamaMaxTokens:number;llamaTemperature:number;llamaTopP:number;llamaThinking:boolean;llamaIdleSeconds:number;llamaPromptCacheMiB:number;llamaPreloadOnChatOpen:boolean;llamaDevice:string;factoryMinimumContext:number;factoryMemoryReserveMiB:number;factoryKvMemoryFraction:number;metricsMaxRequests:number;metricsSampleMs:number;lmStudioBaseURL:string;lmStudioContextWindow:number;lmStudioMaxTokens:number;lmStudioTimeoutMs:number }
 export const Config: z<Config> = z.object({ dataDirectory: z.string().required(), modelsRoot: z.string().required(), ollamaBaseURL: z.string().required(),qvacContextWindow:z.number().step(1).min(256).max(131072).required(),qvacDevice:z.union(['cpu','gpu']).required(),qvacProbeTimeoutMs:z.number().step(1).min(1000).max(300000).required(),ollamaContextWindow:z.number().step(1).min(256).max(131072).required(),llamaContextWindow:z.number().step(1).min(512).max(65536).default(65536),llamaGpuLayers:z.number().step(1).min(-1).max(999).default(-1),llamaStartupTimeoutMs:z.number().step(1).min(10000).max(600000).default(180000),llamaMaxTokens:z.number().step(1).min(16).max(8192).default(8192),llamaTemperature:z.number().min(0).max(2).default(1),llamaTopP:z.number().min(0).max(1).default(0.95),llamaThinking:z.boolean().default(false),llamaIdleSeconds:z.number().step(1).min(10).max(86400).default(300),llamaPromptCacheMiB:z.number().step(1).min(0).max(4096).default(256),llamaPreloadOnChatOpen:z.boolean().default(false),llamaDevice:z.string().default('auto'),factoryMinimumContext:z.number().step(1).min(512).max(65536).default(16384),factoryMemoryReserveMiB:z.number().step(1).min(0).max(8192).default(512),factoryKvMemoryFraction:z.number().min(0.1).max(0.9).default(0.5),metricsMaxRequests:z.number().step(1).min(1).max(1024).default(128),metricsSampleMs:z.number().step(1).min(250).max(60000).default(2500),lmStudioBaseURL:z.string().default('http://127.0.0.1:1234'),lmStudioContextWindow:z.number().step(1).min(512).max(65536).default(16384),lmStudioMaxTokens:z.number().step(1).min(16).max(8192).default(2048),lmStudioTimeoutMs:z.number().step(1).min(1000).max(60000).default(5000) })
 const BASE = '/api/alaira/local-models'
@@ -150,6 +153,11 @@ export function apply(ctx: Context, config: Config) {
     }
     metrics.execution(options,{ parameters,tools:manifest,profileFingerprint:actual.fingerprint })
   },(options,timing)=>metrics.nativeTiming(options,timing),scheduler)
+  const llamaDriver = modelDriver({
+    apiVersion: 1, id: brandString<DriverId>('alaira-llamacpp'), kind: 'model',
+    implementation: { name: 'alaira-llamacpp-bridge', version: '1' }, tools: 'declarative',
+  }, llama, async () => { await llama.dispose(); await llamaRuntime.dispose() })
+  ctx.effect(() => ctx.alairaDrivers.registerModel(llamaDriver))
   const chat: ChatResidency = new ChatResidency(join(config.dataDirectory,'chat-settings.v1.json'),llamaRuntime,llama,selection,{ autoLoadOnChatOpen:config.llamaPreloadOnChatOpen,maxResidentModels:1 },async(rawId,selected)=>{using observed=await ctx.sessionQuery.observeSession(SessionId(rawId),{ projectionMode:'none' });if(!observed.events.some(event=>event.type==='model/selection'||event.type==='request/header')){retainingSelections.add(rawId);try{await ctx.sessionController.selectModel({ sessionId:SessionId(rawId),...selected,onlyIfUnselected:true })}finally{retainingSelections.delete(rawId)}}},engines,(selected,milliseconds)=>metrics.prepared(selected,milliseconds))
   const lmStudioAdapter=new LMStudioAdapter(()=>lmStudio.models,async (id)=>{const model=lmStudio.models.find(row=>row.id===id);if(!model)throw new Error('Unknown downloaded LM Studio model');return model},{ startModel:model=>lmStudio.endpoint(model.id) },{ contextWindow:config.lmStudioContextWindow,maxTokens:config.lmStudioMaxTokens,temperature:config.llamaTemperature,topP:config.llamaTopP,dialect:'openai' },options=>chat.admit(options),async (id)=>{await lmStudio.state(id);return lmStudio.describe(id)})
   const chatReady=Promise.all([ready,definitions.ready,profiles.ready]).then(()=>chat.init())
@@ -229,8 +237,7 @@ export function apply(ctx: Context, config: Config) {
     return async () => {
       await library.close()
       await lmStudioAdapter.dispose()
-      await llama.dispose()
-      await llamaRuntime.dispose()
+      await llamaDriver.dispose()
       await ollama.dispose()
       await qvac.dispose()
       await lmStudio.disconnect()
@@ -428,6 +435,7 @@ export function apply(ctx: Context, config: Config) {
         .map(({ fit: _fit, ...row }) => row)
       : []
     return {
+      drivers: ctx.alairaDrivers.list(),
       engines: [
         { ...llamaStatus, preloadError: llama.preloadError, models: published },
         { ...await ollamaState(config.ollamaBaseURL), ...await ollama.status() },
