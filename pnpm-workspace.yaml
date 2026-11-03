@@ -15,6 +15,20 @@ packages:
   - python/sdk-runtime
 
 overrides:
+  # Local security pins for this installation; see ../VERIFICACION.md.
+  'fflate@<0.8.3': '0.8.3'
+  'http-cache-semantics@<4.3.0': '4.3.0'
+  'hono@<4.13.11': '4.13.11'
+  '@modelcontextprotocol/sdk@<1.32.0': '1.32.0'
+  '@modelcontextprotocol/client@<2.3.0': '2.3.0'
+  '@modelcontextprotocol/server@<2.3.0': '2.3.0'
+  '@modelcontextprotocol/core@<2.3.0': '2.3.0'
+  'vitepress>vite': '6.4.4'
+  'vitest@4.1.11': '4.1.12'
+  '@vitest/coverage-v8@4.1.11': '4.1.12'
+  'ip-address@<10.7.4': '10.7.4'
+  'dompurify@<3.4.17': '3.4.17'
+  'follow-redirects@<1.16.1': '1.16.1'
   'extract-zip>yauzl': '3.4.0'
   '@deepseek-ai/cosmokit': 'link:vendor/cosmokit'
   '@deepseek-ai/schemastery': 'link:vendor/schemastery'

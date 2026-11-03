@@ -155,8 +155,7 @@ export function ConversationContent(props: ConversationContentProps) {
       }
       : blocked
         // `blocked`, not `disabled`: the bar refuses input either way, but a
-        // block keeps the model seat live because choosing a model is how the
-        // user clears it.
+        // block keeps model selection and contributed recovery controls live.
         ? { blocked: composerBlock, placeholder: composerBlock.reason }
         : hero ? { placeholder: t('placeholder.hero') } : {}),
   })

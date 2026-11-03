@@ -1,96 +1,34 @@
-# DeepSeek Harness
+# Alaira Harness
 
 [English](README.md) | 中文
 
-DeepSeek Harness（`dsh`）是由 [DeepSeek AI](https://deepseek.com) 开发的开源 agent harness（智能体框架）。
+Alaira Harness 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的本地模型编程智能体应用，沿用其 Cordis 插件架构。界面采用 Alaira 品牌，同时保留原始 MIT 署名和内部包名。
 
-它构建于**一切皆插件**的架构之上，由 [Cordis](https://github.com/cordiverse/cordis) 驱动，其设计参见论文 [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512)。
+## 本地模型
 
-文档：[https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+- 浏览在线模型目录、下载权重，或引用磁盘上已有的 GGUF 文件。
+- 通过 llama.cpp、Ollama 和 QVAC 适配器管理模型。支持情况取决于引擎、格式、原生 SDK 和硬件；目录条目不代表兼容性保证。
+- 为每个聊天选择模型，并明确执行 Load 或 Unload。自动加载为可选设置。
+- 根据模型元数据和可用内存生成执行配置。适配估算仅供参考。
 
-## 开发者预览
-
-DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来将出现破坏兼容性的变更。**
-
-运行本项目前，请阅读[安全说明](SAFETY.zh.md)。
-
-<a id="run"></a>
-
-## 运行
-
-### 通过 `npm` 运行
-
-安装 `Node.js`，然后运行：
-
-```sh
-npx @deepseek-ai/dsh web
-```
-
-该命令默认会在 `http://127.0.0.1:3080` 启动 Web UI，本机启动时还会用默认浏览器打开页面。通过 SSH 启动时只打印宿主机 URL，因为本地转发地址由 SSH 客户端或编辑器持有。传入 `--no-open` 可仅运行服务器而不打开浏览器。详见 [Web UI 指南](docs/user/guide/index.zh.md)。
-
-<a id="run-from-source"></a>
-
-### 从源码运行
-
-如需从仓库源码运行：
-
-```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
-pnpm install
-pnpm run build
-pnpm dsh web
-```
-
-`pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。
-
-## 社区与支持
-
-- 通过 [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions) 提交反馈或 bug 报告。
-- 为你的插件仓库添加 [`dsh-plugin`](https://github.com/topics/dsh-plugin) 话题，便于被发现。
-- 欢迎加入 DeepSeek Harness 企微群！扫描下方二维码填写入群问卷，小助手会定期发送入群邀请。
-
-<table>
-  <thead>
-    <tr>
-      <th align="center">入群问卷</th>
-      <th align="center">微信公众号</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><a href="https://trtgsjkv6r.feishu.cn/share/base/form/shrcnIt5twSVdLGD52KJBckGCgg"><img src="https://cdn.deepseek.com/harness/readme/community-wecom-survey.png" alt="DeepSeek Harness 入群问卷二维码" width="180" height="180"></a></td>
-      <td align="center"><img src="https://cdn.deepseek.com/harness/readme/community-wechat-official-account.png" alt="DeepSeek Harness 团队微信公众号二维码" width="180" height="180"></td>
-    </tr>
-  </tbody>
-</table>
-
-## 参与贡献
-
-参见 [CONTRIBUTING.md](CONTRIBUTING.zh.md)。
+准备完成后的本地推理无需云账户。首次访问目录以及下载运行时和模型需要网络。项目不包含模型权重或 API 密钥。各模型和引擎遵循各自的许可证。
 
 ## 开发
 
-请先阅读[开发指南](docs/development.zh.md)与[架构文档](docs/architecture.zh.md)。
+使用 `package.json` 支持的 Node 版本，以及 `packageManager` 声明的 pnpm 版本。在工作副本根目录执行 `pnpm install --frozen-lockfile` 和 `pnpm run build`。
 
-`pnpm run dev:web` 会在一个终端里完成构建、启动，并在源码修改时重建 client bundle；`make help` 列出 Web 与 Desktop 对应的 Make target。完整表格见开发指南的「应用命令」一节。
+按照[开发与本地启动](docs/alaira/development.zh.md)使用独立数据目录和公共产品补丁运行此工作副本。安装上游 npm CLI 并不会安装 Alaira。独立托盘安装器源码见 [Windows 打包](scripts/packaging/windows/README.zh.md)。
 
-面向 agent：请遵循 [AGENTS.md](AGENTS.md)。
+## 配置与隐私
 
-## 引用
+公共产品补丁禁用遥测和会话上传，使用工作区权限及审批，并自动选择设备。GPU 选择、模型选择、凭据和存储偏好属于用户本地配置。更新时保留现有安装的设置。
 
-```bibtex
-@misc{deepseek-harness2026,
-  title={DeepSeek Harness: Everything is a Plugin},
-  author={DeepSeek-AI},
-  year={2026},
-  publisher={GitHub},
-  howpublished={\url{https://github.com/deepseek-ai/deepseek-harness}},
-}
-```
+授予工具文件或命令访问权限前，请阅读[安全说明](SAFETY.zh.md)。不要提交模型权重、会话日志、凭据或生成的配置；参见[发布边界](docs/alaira/publication.zh.md)。
+
+## 贡献与维护
+
+阅读 [CONTRIBUTING.md](CONTRIBUTING.zh.md)、[架构](docs/architecture.zh.md)和 [UPSTREAM.md](UPSTREAM.md)。保留原始目录结构以便集成后续上游更新。API 尚未稳定；上游变更和原生 SDK 升级需要审查。
 
 ## 许可证
 
-[MIT](LICENSE)
-
-第三方依赖及其许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+本项目衍生自 DeepSeek Harness，原始版权归 DeepSeek 所有，遵循 [MIT 许可证](LICENSE)。再分发时须保留署名。依赖声明见[第三方声明](THIRD_PARTY_NOTICES.md)。

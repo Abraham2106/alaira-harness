@@ -8,6 +8,7 @@ import type {} from '@deepseek-ai/dsh-agent'
 import type {} from '@deepseek-ai/dsh-session-projection'
 import type { Session } from '@deepseek-ai/dsh-session'
 import type { PresentedFile } from './types.ts'
+import { registerArtifact } from './artifact.ts'
 
 /** Stable Loader identity. */
 export const name = 'tool-present'
@@ -16,11 +17,17 @@ export const name = 'tool-present'
 export interface Config {
   /** Maximum number of files in one call. */
   maxFiles: number
+  /** Maximum UTF-8 bytes stored in one complete artifact revision. */
+  maxArtifactBytes: number
+  /** Maximum retained revisions per artifact. */
+  maxArtifactRevisions: number
 }
 
 /** Validated delivery limit. */
-export const Config: z<Config> = z.object({
+export const Config: z<Partial<Config>, Config> = z.object({
   maxFiles: z.number().default(8),
+  maxArtifactBytes: z.number().step(1).min(1).max(1048576).default(262144),
+  maxArtifactRevisions: z.number().step(1).min(1).max(256).default(64),
 })
 
 /** Services used by the scoped delivery tool. */
@@ -35,6 +42,7 @@ export function apply(ctx: Context, config: Config): void {
   if (!Number.isSafeInteger(config.maxFiles) || config.maxFiles < 1) {
     throw new Error('present requires a positive integer maxFiles')
   }
+  registerArtifact(ctx, config)
   const pending = new WeakMap<ToolExecution, { session: Session; turn: number; files: PresentedFile[] }>()
   ctx.tools.register(defineTool({
     name: 'present',

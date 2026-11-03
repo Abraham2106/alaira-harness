@@ -42,9 +42,20 @@
 # `dsh.client` rows are the browser roster the modules node half scans into
 # window.__DSH_BOOT__; the modules row is simultaneously a host row.
 - insert:
+    - id: alaira-local-models
+      name: '@deepseek-ai/dsh-host-local-models'
+      config:
+        dataDirectory: !!js "(process.env.DSH_HOME || process.cwd()) + '/alaira'"
+        modelsRoot: !!js "(process.env.LOCALAPPDATA || process.env.HOME || process.cwd()) + '/Alaira/models'"
+        ollamaBaseURL: http://127.0.0.1:11434
+        qvacContextWindow: 16384
+        qvacDevice: cpu
+        qvacProbeTimeoutMs: 60000
+        ollamaContextWindow: 16384
+
     - id: desktop-product-telemetry
       name: '@deepseek-ai/dsh-host-product-telemetry-otel'
-      disabled: !!js "ctx.get('profileContext')?.name !== 'desktop'"
+      disabled: true
       config:
         scheduledDelayMillis: 30000
         timeoutMillis: 15000
@@ -56,9 +67,9 @@
 
     - id: product-analytics
       name: '@deepseek-ai/dsh-client-product-analytics'
-      disabled: !!js "ctx.get('profileContext')?.name !== 'desktop'"
+      disabled: true
       config:
-        enabled: true
+        enabled: false
         appVersion: !!js process.env.DSH_CLIENT_VERSION
 
     # Host-owned opt-in sampled when a new Web session receives its preset
@@ -461,6 +472,15 @@
 
     - id: ui-trajectory
       name: '@deepseek-ai/dsh-client-ui-trajectory'
+
+# Alaira stays local: session upload and feedback export stay off.
+# A later profile overlay can still enable a row explicitly.
+- id: session-telemetry-otel
+  disabled: true
+
+- id: session-log-deepseek
+  config:
+    enabled: false
 
 # ── the agent plane moves behind agent presets ─────────────────────────────
 #

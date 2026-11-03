@@ -195,3 +195,5 @@ This Dev Note is non-authoritative working context: open questions and undecided
 - The `llm/adapters-updated` event is payload-free by design; consumers re-read the registries instead of receiving the new topology in the event.
 
 </details>
+
+Adapters may emit `llm/request-dispatch` with request identity, numeric generation settings and an ordered tool-name/schema-digest manifest at their prepared-payload boundary. The observation excludes prompt, output, tool descriptions/arguments, credentials and paths. It reports adapter-prepared settings, not native application or task success. Consumers must match provider/model/session, distinguish auxiliary purposes and tolerate missing observations from adapters that do not emit it. No Session persistence format changes are introduced by this process-local event.

@@ -1,5 +1,18 @@
 CLAUDE.local.md
 .env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.key
+/.runtime/
+/.dsh-home*/
+/workspace/
+/models/
+*.gguf
+/scripts/packaging/windows/payload-final/
+/scripts/packaging/windows/payload-files.nsh
+/scripts/packaging/windows/payload-report.json
 apps/desktop/.env.windows
 apps/desktop/.env.macos
 apps/desktop/*.p12
@@ -47,3 +60,20 @@ worktrees/
 .agents/worktrees/
 .typert-*/
 native/system/test/bin/
+
+# Private local registries: paths, hardware, preferences and chat bindings.
+**/execution-profiles.v1.json
+**/model-definitions.v1.json
+**/model-profiles.v1.json
+**/chat-settings.v1.json
+**/library.v1.json
+**/library.v2.json
+**/models-root.json
+# Atomic writes must remain private even if the process stops before rename.
+**/execution-profiles.v1.json.*.tmp
+**/model-definitions.v1.json.*.tmp
+**/model-profiles.v1.json.*.tmp
+**/chat-settings.v1.json.*.tmp
+**/library.v1.json.tmp
+**/library.v2.json.tmp
+**/models-root.json.*.tmp

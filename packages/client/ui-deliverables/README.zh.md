@@ -25,6 +25,14 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
+### Artifacts
+
+`artifact` 工具创建会话级 SVG、Markdown 和静态 HTML 文档。完成的轮次为该轮更新的每个文档显示一张卡片。打开卡片可查看预览或源码、选择保留的修订、跟随最新版本，或下载原始源码。源码及修订历史通过认证 JSON 路由从现有日志读取，不依赖工作区文件或本机桌面应用。
+
+预览使用不透明 iframe，禁用脚本、网络、文件系统和工具桥接。HTML 与 SVG 由已有 DOMPurify 依赖净化；Markdown 由 micromark 解析后经相同路径净化。阻止外部图片、字体、表单和导航。SVG 支持内部引用；移除脚本、动画和 foreignObject 内容。SVG 格式错误时显示预览错误，但仍可查看源码或下载。下载保留原始源码，在其他位置打开时不受预览限制。React/JSX 和交互式 JavaScript 不属于此渲染器契约。
+
+面板打开期间仅请求最后收到的修订之后的新修订。旧版本应用可能拒绝包含新必需文档事件的会话；不要假定支持降级。没有文档的现有会话仍然兼容。
+
 与 `ui-conversation` 和 Host 侧的 [workspace-changes](../../deliverables/workspace-changes/README.zh.md) 插件一起挂载本插件；已完成轮次随即以改动文件卡片收尾，位于收尾消息正文与其动作页脚之间。没有可提供的摘要时——本轮没有改动任何文件、该插件被组合出去，或该轮之后 Host 重启过——卡片不出现，只保留交付卡片与正文链接；工作区不在 git 仓库内时摘要只列文件工具的编辑。
 
 改动文件与交付文件的入口卡片和悬停预览浮层遵循 [R16 预览卡片规则](../../../docs/ui-radius.zh.md#radius-scale)；内部文件图标底框采用该规则的 R10 特例。各自的 hover 保持相同轮廓。

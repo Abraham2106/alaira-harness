@@ -1,6 +1,6 @@
 /* The track is the same translucent fill the hover state uses, so it reads as
  * a place rather than a second button; the one raised part is the indicator,
- * a white pill that slides under the selected segment. Its stroke rides inside
+ * an accent tint that slides under the selected segment. Its stroke rides inside
  * the soft elevation shadow (border: 0), the way every elevated surface draws
  * its edge, so the elevation gate keeps it off the alias-border set.
  *
@@ -27,7 +27,7 @@
   height: calc(100% - 8px);
   border: 0;
   border-radius: var(--dsw-radius-sm);
-  background: var(--dsw-alias-bg-layer-1);
+  background: var(--dsw-alias-state-business-tertiary);
   box-shadow: var(--dsw-elevation-soft);
   transform: translateX(calc(var(--dsh-segment-index) * (100% + 2px)));
   transition: transform 160ms ease;
@@ -53,9 +53,12 @@
   transition: color 120ms ease;
 }
 
-.tab:hover:not(:disabled),
-.tab[aria-selected='true'] {
+.tab:hover:not(:disabled) {
   color: var(--dsw-alias-label-primary);
+}
+
+.tab[aria-selected='true'] {
+  color: var(--dsw-alias-state-business-primary);
 }
 
 .tab:disabled {

@@ -1,0 +1,7 @@
+.controls { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.controls > button { white-space: nowrap; }
+.status { color: var(--dsw-alias-label-tertiary); font-size: 12px; }
+.error { position: relative; color: var(--dsw-alias-label-secondary); font-size: 12px; }
+.error > summary { cursor: pointer; }
+.error > div { position: absolute; z-index: 2; inset-inline-end: 0; bottom: 100%; min-width: 180px; max-width: min(320px, 80vw); padding: 8px; border-radius: var(--dsw-radius-sm); background: var(--dsw-alias-settings-card-fill); border: 1px solid var(--dsw-alias-settings-card-stroke); overflow-wrap: anywhere; }
+@media (max-width: 600px) { .status { display: none; } }

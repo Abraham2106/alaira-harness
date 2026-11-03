@@ -11,6 +11,8 @@ kind: "package-reference"
 
 使用 `present` 声明交付Session 文件系统可访问的最终文件，包括通过 shell 命令创建的文件。用户使用默认应用打开当前源文件。工具记录路径和可选说明，不复制文件内容。
 
+同一作用域插件还提供 `artifact`，用于会话内的完整 SVG、Markdown 和静态 HTML 文档。与文件声明不同，每次修订将源码保存在 Session 日志中，不依赖工作区文件。Web 交付插件显示卡片、隔离预览、源码和下载。
+
 ## 目录
 
 - [使用本包](#use-this-package)
@@ -40,6 +42,8 @@ kind: "package-reference"
 | 字段 | 默认值 | 含义 |
 |---|---|---|
 | `maxFiles` | `8` | 每次调用的最大文件数，为正整数 |
+| `maxArtifactBytes` | `262144` | 每次文档修订的最大 UTF-8 源码字节数，可配置至 1048576 |
+| `maxArtifactRevisions` | `64` | 每个文档保留的最大修订数，可配置至 256 |
 
 挂载时校验文件数量上限。工具要求 Agent Session 具有工作区和尚未结束的轮次。交付归调用方 Session 所有；父 Session 如需声明交付子 Agent 创建的文件，必须自行调用 `present`。
 
@@ -68,6 +72,20 @@ kind: "package-reference"
 
 <a id="model-experience"></a>
 ## 模型体验
+
+### artifact
+
+#### 模型看到什么
+
+提供标题、格式（`svg`、`markdown` 或 `html`）和完整源码。结果返回 `artifact_id` 和 `revision`；更新时分别复用为 `artifact_id` 和 `expected_revision`。工具拒绝其他会话的 ID、过期修订、不支持的格式和过大内容。修订保留原格式。预览禁用脚本、网络、文件和工具访问；修改项目文件应使用普通文件工具。
+
+#### Token 效应
+
+源码出现在工具参数中。结果仅包含标识和修订元数据；文档日志记录不会再次进入模型消息。该记录也保存源码供视图重放，因此每次修订增加日志存储。
+
+#### KV Cache 效应
+
+新增工具 schema 在挂载期间保持稳定。创建或更新文档仅追加参数和简短结果，不改写已有提示词前缀。
 
 ### present
 

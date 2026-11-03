@@ -151,7 +151,7 @@ describe('present', () => {
 
 it('validates deployment limits before registering the tool', () => {
   for (const config of [{ maxFiles: 0 }, { maxFiles: 1.5 }, { maxFiles: Number.POSITIVE_INFINITY }]) {
-    expect(() => { Present.apply(new Context(), config) }).toThrow('positive integer maxFiles')
+    expect(() => { Present.apply(new Context(), { ...config, maxArtifactBytes: 262144, maxArtifactRevisions: 64 }) }).toThrow('positive integer maxFiles')
   }
 })
 

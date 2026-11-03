@@ -5,6 +5,19 @@ export const NS = 'deliverables'
 
 /** Simplified Chinese dictionary (the key-set source of truth). */
 export const zh = {
+  'artifact.title': 'Artifacts',
+  'artifact.download': '下载',
+  'artifact.downloadSource': '下载原始源码。离开 Alaira 后，预览隔离限制不再适用。',
+  'artifact.view': '视图',
+  'artifact.preview': '预览',
+  'artifact.code': '源码',
+  'artifact.revision': '版本',
+  'artifact.latest': '最新',
+  'artifact.isolated': '隔离的静态预览。脚本、外部资源和工具访问已禁用。',
+  'artifact.readError': '无法读取文档，将自动重试。',
+  'artifact.previewError': '无法预览此版本。请查看源码并要求智能体修正。',
+  'artifact.loading': '正在加载文档…',
+  'artifact.creating': '正在准备文档…',
   'presented.nativeUnavailable': '此文件没有可用的主机路径，请在侧边栏预览',
   'presented.revealError': '无法在文件管理器中显示，请重试',
   'presented.directoryError': '无法打开所在文件夹，请重试',
@@ -69,6 +82,19 @@ export const zh = {
 
 /** English dictionary (same key set). */
 export const en: Record<DeliverablesKey, string> = {
+  'artifact.title': 'Artifacts',
+  'artifact.download': 'Download',
+  'artifact.downloadSource': 'Download original source. Preview restrictions do not apply outside Alaira.',
+  'artifact.view': 'View',
+  'artifact.preview': 'Preview',
+  'artifact.code': 'Code',
+  'artifact.revision': 'Revision',
+  'artifact.latest': 'Latest',
+  'artifact.isolated': 'Isolated static preview. Scripts, external resources and tool access are disabled.',
+  'artifact.readError': 'Could not read this artifact. Retrying automatically.',
+  'artifact.previewError': 'Cannot preview this revision. Open Code and ask the agent to correct it.',
+  'artifact.loading': 'Loading artifact…',
+  'artifact.creating': 'Preparing artifact…',
   'presented.nativeUnavailable': 'This file has no available Host path. Preview it in the sidebar.',
   'presented.revealError': 'Could not show in file manager. Try again.',
   'presented.directoryError': 'Could not open containing folder. Try again.',

@@ -3522,6 +3522,126 @@
       }
     },
     {
+      "key": "event:artifacts/revision",
+      "kind": "event",
+      "event": "artifacts/revision",
+      "surface": false,
+      "digest": "e583859fa6788509faf68e60e9486cf54eea457d7ebbfae24b954bdeb363b46b",
+      "schema": {
+        "root": 0,
+        "nodes": [
+          {
+            "kind": "object",
+            "properties": [
+              {
+                "name": "data",
+                "type": 1,
+                "optional": false
+              },
+              {
+                "name": "ignorable",
+                "type": 8,
+                "optional": true
+              },
+              {
+                "name": "seq",
+                "type": 7,
+                "optional": false
+              },
+              {
+                "name": "time",
+                "type": 7,
+                "optional": false
+              },
+              {
+                "name": "type",
+                "type": 9,
+                "optional": false
+              }
+            ],
+            "indices": []
+          },
+          {
+            "kind": "object",
+            "properties": [
+              {
+                "name": "callId",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "content",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "format",
+                "type": 3,
+                "optional": false
+              },
+              {
+                "name": "id",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "revision",
+                "type": 7,
+                "optional": false
+              },
+              {
+                "name": "title",
+                "type": 2,
+                "optional": false
+              },
+              {
+                "name": "turn",
+                "type": 7,
+                "optional": false
+              }
+            ],
+            "indices": []
+          },
+          {
+            "kind": "primitive",
+            "type": "string"
+          },
+          {
+            "kind": "union",
+            "types": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "kind": "literal",
+            "value": "html"
+          },
+          {
+            "kind": "literal",
+            "value": "markdown"
+          },
+          {
+            "kind": "literal",
+            "value": "svg"
+          },
+          {
+            "kind": "primitive",
+            "type": "number"
+          },
+          {
+            "kind": "literal",
+            "value": true
+          },
+          {
+            "kind": "literal",
+            "value": "artifacts/revision"
+          }
+        ]
+      }
+    },
+    {
       "key": "event:assistant/attempt",
       "kind": "event",
       "event": "assistant/attempt",
@@ -22653,6 +22773,11 @@
       "sources": []
     },
     {
+      "digest": "114118487a4cd6a0dbd78088d5792caaca50c24405414730830bbe62cbc043b5",
+      "names": [],
+      "sources": []
+    },
+    {
       "digest": "11638dc58a31496fb6706ced3e23e3a2db1f3b2a8845968c810827a72b5fc811",
       "names": [],
       "sources": []
@@ -22719,7 +22844,7 @@
       "digest": "1528539c63db8b23506f0209a99ce77d8ad138adfbfcee3d4769b7382d93756c",
       "names": [],
       "sources": [
-        "packages/deliverables/tool-present/src/types.ts:15"
+        "packages/deliverables/tool-present/src/types.ts:28"
       ]
     },
     {
@@ -22794,6 +22919,11 @@
     },
     {
       "digest": "1986c2664009c99155e44795676c887fa67f7c55cd2d5e6b648ff763e0ab033a",
+      "names": [],
+      "sources": []
+    },
+    {
+      "digest": "19961b8533797b5c3a11abb0b2318683c82b108cb5a79ea66abf7668735c48d2",
       "names": [],
       "sources": []
     },
@@ -23574,7 +23704,7 @@
         "packages/workflow/workflow/src/types.ts#WorkflowRunId"
       ],
       "sources": [
-        "packages/api/session-controller/src/types.ts:409",
+        "packages/api/session-controller/src/types.ts:411",
         "packages/attachment/attachment/src/brand.ts:6",
         "packages/compaction/compaction/src/brand.ts:4",
         "packages/core/session/src/types.ts:21",
@@ -23759,6 +23889,11 @@
     },
     {
       "digest": "57f3f606ff8b6c84d9c443faace9d1dd10cca0354f37a4f515ef075f7c351b90",
+      "names": [],
+      "sources": []
+    },
+    {
+      "digest": "57fc288a965e79ee962d27987474b2416dabad67dd563df4bd2d7a053d1ba40a",
       "names": [],
       "sources": []
     },
@@ -24096,7 +24231,7 @@
       "digest": "6dacb1584f2bfbe209dc6b6f578d51da6d55595f64d0e63c727c98f359278def",
       "names": [],
       "sources": [
-        "packages/api/session-controller/src/types.ts:418"
+        "packages/api/session-controller/src/types.ts:420"
       ]
     },
     {
@@ -24208,6 +24343,15 @@
       "digest": "756b5e23a5cb2c7f486f366a828f7461c88902af21125bd6810881f4ccbff6cc",
       "names": [],
       "sources": []
+    },
+    {
+      "digest": "75d48ccccc19a83b6910d6ebdb56e02665498a8c975935efefb3af110b652150",
+      "names": [
+        "packages/deliverables/tool-present/src/types.ts#ArtifactRevision"
+      ],
+      "sources": [
+        "packages/deliverables/tool-present/src/types.ts:5"
+      ]
     },
     {
       "digest": "7624ca28c61ca0eaa4f015140f3cea6e0c16cce2f2960fab5f531203d253903e",
@@ -24769,6 +24913,11 @@
       ]
     },
     {
+      "digest": "9c5a17bac6481290870f6cc1aac5cad721d2484339df2d196cd3c81b0767d6c2",
+      "names": [],
+      "sources": []
+    },
+    {
       "digest": "9d80129e13edfb6feb03ed327e6085c6ef60b97ad074244b2f5fd4667424a6a4",
       "names": [],
       "sources": []
@@ -25174,6 +25323,11 @@
       "sources": []
     },
     {
+      "digest": "b4f7275ccf53d7bd64bc8a90c0d2fb4184276727410523e00da5b40ffaf4fe67",
+      "names": [],
+      "sources": []
+    },
+    {
       "digest": "b5086d249e8502e9ead1d39156bb8d559bde7951cac0f14ce150345b4e42a2bf",
       "names": [],
       "sources": []
@@ -25280,7 +25434,7 @@
         "packages/deliverables/tool-present/src/types.ts#PresentedFile"
       ],
       "sources": [
-        "packages/deliverables/tool-present/src/types.ts:5"
+        "packages/deliverables/tool-present/src/types.ts:16"
       ]
     },
     {
@@ -25768,6 +25922,11 @@
     },
     {
       "digest": "e4cac694f8b6e1d52e48c699464f1c4c26111ef87e558f7931040d00fdc8d486",
+      "names": [],
+      "sources": []
+    },
+    {
+      "digest": "e583859fa6788509faf68e60e9486cf54eea457d7ebbfae24b954bdeb363b46b",
       "names": [],
       "sources": []
     },

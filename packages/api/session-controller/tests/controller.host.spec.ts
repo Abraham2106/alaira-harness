@@ -159,6 +159,8 @@ describe('SessionController facade', () => {
       }) as never)
       const controller = createSessionTestController(ctx, defaults)
       const agents = (controller as unknown as { agents: ApiSessionAgentController }).agents
+      const viewOpened = vi.fn()
+      ctx.on('api-session/view-opened', viewOpened)
       const apiError = vi.fn()
       ctx.on('api-session/error', apiError)
       const logError = vi.spyOn(ctx.logger, 'error').mockImplementation(() => {})
@@ -178,6 +180,11 @@ describe('SessionController facade', () => {
       }, abort.signal)[Symbol.asyncIterator]()
 
       await expect(iterator.next()).resolves.toMatchObject({ value: { type: 'snapshot' } })
+      expect(viewOpened).toHaveBeenCalledOnce()
+      expect(viewOpened).toHaveBeenCalledWith(
+        { kind: 'session', sessionId },
+        expect.objectContaining({ asOfSeq: -1 }),
+      )
       const waiting = iterator.next()
       await vi.waitFor(() => { expect(resolve).toHaveBeenCalledOnce() })
       if (outcome === 'domain-error') {

@@ -307,6 +307,8 @@ export interface SessionCreateValue {
 /** Session model-selection request. */
 export interface SessionSelectModelRequest extends ModelSelection {
   readonly sessionId: SessionId
+  /** Capture a default only when no durable model choice or request exists; preserve a later user selection. */
+  readonly onlyIfUnselected?: true
 }
 
 /** Accepted model selection after Host resolution. */
@@ -600,6 +602,15 @@ export type SessionControlFrame =
 
 declare module '@deepseek-ai/cordis' {
   interface Events {
+    /**
+     * An authorized follow opened an ordinary or subagent Session view, including
+     * an already-live Session. Observers run without delaying snapshot delivery;
+     * failures are logged and never reject the follow. This is Host-only.
+     * @mode parallel
+     * @param address - validated durable address being followed.
+     * @param projections - exact projection baseline delivered by this follow.
+     */
+    'api-session/view-opened'(address: SessionAddress, projections: SessionProjectionBaseline): void | Promise<void>
     /**
      * A Session became visible or its Agent was created or disposed.
      * Consumers upsert the summary and replace its current running and availability state.

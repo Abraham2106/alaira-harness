@@ -157,6 +157,36 @@ function currentSelection(ctx: Context, sessionId: SessionId) {
 }
 
 describe('Web session model selection', () => {
+  it('captures an initial choice once and preserves later durable selections', async () => {
+    const { ctx, agent, sessionId } = await harness()
+    const remote = createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }), cwd: '/tmp' })
+    onTestFinished(() => ctx.fiber.dispose())
+    expectValue(await remote.selectModel({ sessionId, provider: 'deepseek-official', model: 'deepseek-chat', onlyIfUnselected: true }))
+    expect(agent.session.snapshotEvents().filter(event => event.type === 'model/selection')).toHaveLength(1)
+    expectValue(await remote.selectModel({ sessionId, provider: 'deepseek-official', model: 'deepseek-reasoner' }))
+    const result = expectValue(await remote.selectModel({ sessionId, provider: 'deepseek-official', model: 'deepseek-chat', onlyIfUnselected: true }))
+    expect(result.selected.model).toBe('deepseek-reasoner')
+    expect(agent.session.snapshotEvents().filter(event => event.type === 'model/selection')).toHaveLength(2)
+    expect(currentSelection(ctx, sessionId).model).toBe('deepseek-reasoner')
+  })
+
+  it('checks initial-only selection at the commit point after asynchronous validation', async () => {
+    const { ctx, agent, sessionId } = await harness()
+    const remote = createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }), cwd: '/tmp' })
+    onTestFinished(() => ctx.fiber.dispose())
+    let once = false
+    ctx.llm.registerAdapter(['conditional'], new class extends CatalogAdapter {
+      override async resolveModel(provider: string, model: string): Promise<LlmResolvedModelInfo> {
+        await Promise.resolve()
+        if (!once) { once = true; agent.session.append('model/selection', { provider: 'deepseek-official', model: 'deepseek-reasoner' }) }
+        return super.resolveModel(provider, model)
+      }
+    }('Conditional', [{ provider: 'conditional', id: 'initial', name: 'Initial' }]))
+    expectValue(await remote.selectModel({ sessionId, provider: 'conditional', model: 'initial', onlyIfUnselected: true }))
+    expect(currentSelection(ctx, sessionId).model).toBe('deepseek-reasoner')
+    expect(agent.session.snapshotEvents().filter(event => event.type === 'model/selection')).toHaveLength(1)
+  })
+
   it('validates an ordered image batch before persisting any member', async () => {
     const { ctx, agent, sessionId } = await harness()
     const validateImage = vi.fn((_input: { data: Uint8Array }) => Promise.resolve())
@@ -456,7 +486,6 @@ describe('Web session model selection', () => {
     }))
     ctx.llm.registerAdapter(['string-failure'], new class extends CatalogAdapter {
       override listModels(): Promise<readonly LlmModelInfo[]> {
-        // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- non-Error provider normalization is the scenario.
         return Promise.reject('string catalog failure')
       }
     }('String Failure', []))
@@ -797,7 +826,6 @@ describe('Web session model selection', () => {
     }('Image Capable', [{ provider: 'image-capable', id: 'vision', name: 'Vision' }]))
     ctx.llm.registerAdapter(['string-error'], new class extends CatalogAdapter {
       override resolveModel(): Promise<LlmResolvedModelInfo> {
-        // oxlint-disable-next-line typescript/prefer-promise-reject-errors -- non-Error provider normalization is the scenario.
         return Promise.reject('string selection failure')
       }
     }('String Error', [{ provider: 'string-error', id: 'plain', name: 'Plain' }]))

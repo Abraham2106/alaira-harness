@@ -11,6 +11,8 @@ English | [中文](README.zh.md)
 
 `dsh-client-ui-theme` lets Web GUI users choose `light`, `dark`, or `system`, and set the font and font size of text, code, and the terminal separately in Settings. Every authenticated browser stores these values in the `ui-theme` settings namespace, which the local provider persists in `$DSH_HOME/cordis.patch.yml` by default. The plugin resolves `system` through `prefers-color-scheme` and publishes immutable `ThemeSnapshot`s; ui-layout applies each snapshot to the document. The package also ships the `--dsw-*` token stylesheets and injects a synchronous bootstrap so the selected palette, font size, and fonts apply before the shell loads. Third-party themes can register alias-token overrides through `ctx.theme`.
 
+The ALAIRA build mounts `alaira.css` last: ivory canvas, warm sidebar and terracotta actions in light mode; slate surfaces and kraft actions in dark mode. It overrides the existing shell, menu, input and selection tokens while retaining Harness typography, layout and artwork. The bootstrap canvas uses the same palette before plugins load.
+
 ## Table of Contents
 
 - [Use this package](#use-this-package)

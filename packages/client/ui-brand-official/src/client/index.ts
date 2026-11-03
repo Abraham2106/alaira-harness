@@ -8,9 +8,7 @@ import { OfficialBrandMark, OfficialBrandName } from './Brand.tsx'
 export const inject = ['slots']
 
 /**
- * Fill the sidebar brand slots as one declaration-aware registration set. The
- * conversation hero stays on its declaring package's animated fish fallback,
- * so the official build registers nothing there.
+ * Fill the sidebar brand slots as one declaration-aware registration set.
  * @param ctx - Client root context.
  */
 export function apply(ctx: ClientContext): void {

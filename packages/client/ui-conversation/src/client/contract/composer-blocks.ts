@@ -12,9 +12,10 @@ export interface ComposerBlocks {
   /**
    * Raise or clear this session's block.
    * @param sessionId - Session whose composer is affected.
-   * @param block - Block to raise, or undefined to clear it.
+   * @param block - Block to raise, or undefined to clear this owner's block.
+   * @param owner - Independent plugin identity; omitted values use the legacy owner.
    */
-  set(sessionId: SessionId, block: ComposerBlock | undefined): void
+  set(sessionId: SessionId, block: ComposerBlock | undefined, owner?: string): void
   /**
    * Resolve the observable block state for one Session.
    * @param sessionId - Session to observe.

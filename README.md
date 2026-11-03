@@ -1,77 +1,34 @@
-# DeepSeek Harness
+# Alaira Harness
 
 English | [中文](README.zh.md)
 
-DeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com).
+Alaira Harness is a local-model coding agent application derived from [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), using its Cordis plugin architecture. The interface uses Alaira branding; original MIT attribution and internal package names are preserved.
 
-It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
+## Local models
 
-Documentation: [https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+- Browse the online model catalog, download weights or reference GGUF files already on disk.
+- Manage models through llama.cpp, Ollama and QVAC adapters. Support depends on the engine, format, native SDK and hardware; a catalog entry is not a compatibility guarantee.
+- Select a model per chat and explicitly Load or Unload it. Automatic loading is optional.
+- Generate execution profiles from model metadata and available memory. Fit estimates are advisory.
 
-## Developer preview
+Prepared local inference does not require a cloud account. Initial catalog access and runtime/model downloads require internet. No model weights or API keys are included. Each model and engine retains its own license.
 
-DeepSeek Harness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
+## Develop
 
-Review the [safety notice](SAFETY.md) before running the project.
+Use a Node version supported by `package.json` and the pnpm version declared in `packageManager`. Run `pnpm install --frozen-lockfile` and `pnpm run build` from this checkout.
 
-## Run
+Follow [development and local startup](docs/alaira/development.md) to run this checkout with isolated data and the public product patch. Installing the upstream npm CLI does not install Alaira. See [Windows packaging](scripts/packaging/windows/README.md) for the separate tray installer sources.
 
-### Run from `npm`
+## Configuration and privacy
 
-Install `Node.js`, then run:
+The public product patch disables telemetry and session uploads, uses workspace permissions with approvals, and selects devices automatically. GPU selection, model choices, credentials and storage preferences belong in the user’s local configuration. Existing installations retain their settings during updates.
 
-```sh
-npx @deepseek-ai/dsh web
-```
+Review the [safety notice](SAFETY.md) before granting tools access to files or commands. Do not commit model weights, session logs, credentials or generated profiles; see the [publication boundary](docs/alaira/publication.md).
 
-The command starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).
+## Contribute and maintain
 
-### Run from source
-
-To run from a repository checkout:
-
-```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
-cd deepseek-harness
-pnpm install
-pnpm run build
-pnpm dsh web
-```
-
-`pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding.
-
-## Community and support
-
-- Submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).
-- Add the [`dsh-plugin`](https://github.com/topics/dsh-plugin) topic to your plugin repository for discoverability.
-- Join <a href="https://discord.gg/4MrtZUhpxg">DeepSeek Harness Discord community</a>.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Development
-
-Start with the [development guide](docs/development.md) and [architecture documentation](docs/architecture.md).
-
-`pnpm run dev:web` builds, serves, and rebuilds client bundles on source edits in one terminal, and `make help` lists the matching Make targets for Web and Desktop; the guide's application commands section owns the full table.
-
-For agents, follow [AGENTS.md](AGENTS.md).
-
-## Citation
-
-```bibtex
-@misc{deepseek-harness2026,
-  title={DeepSeek Harness: Everything is a Plugin},
-  author={DeepSeek-AI},
-  year={2026},
-  publisher={GitHub},
-  howpublished={\url{https://github.com/deepseek-ai/deepseek-harness}},
-}
-```
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [architecture](docs/architecture.md) and [UPSTREAM.md](UPSTREAM.md). The original layout is retained to make future upstream integrations manageable. APIs remain pre-stable; upstream changes and native SDK upgrades require review.
 
 ## License
 
-[MIT](LICENSE)
-
-Third-party dependencies and their licenses are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Derived from DeepSeek Harness, copyright DeepSeek, under the [MIT license](LICENSE). Preserve this attribution when redistributing. See [third-party notices](THIRD_PARTY_NOTICES.md) for dependency notices.
