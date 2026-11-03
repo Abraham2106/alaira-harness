@@ -5,6 +5,7 @@ import type { GenerateOptions, LlmModelInfo, LlmResolvedModelInfo, StreamChunk, 
 import type { LlamaCppLifecycle, LlamaCppEndpoint } from './llama-engine.ts'
 import type { ModelDefaults } from './model-definitions.ts'
 import type { ExecutionParameters } from './execution-profiles.ts'
+import { LocalEngineScheduler } from './engine-scheduler.ts'
 
 /** A library record whose bytes the library verifies before starting inference. */
 export interface LlamaModel { id: string; name: string; path: string }
@@ -62,7 +63,6 @@ function messages(options: GenerateOptions): { messages: WireMessage[]; tools: G
 /** Reopen the selected local model on demand, including after a Harness restart. */
 export class LlamaCppAdapter extends LlmAdapter {
   private readonly dialect:'llamacpp'|'openai'
-  private queue: Promise<void> = Promise.resolve()
   private readonly controllers = new Set<AbortController>()
   private closed = false
   private preparing: { model: string; operation: Promise<void>; controller: AbortController } | undefined
@@ -71,7 +71,9 @@ export class LlamaCppAdapter extends LlmAdapter {
   /** Background preload failures are visible in the local engine status. */
   get preloadError(): string | undefined { return this.preparationError }
 
-  constructor(private readonly models: () => readonly LlamaModel[], private readonly verify: (id: string) => Promise<LlamaModel>, private readonly runtime: Pick<LlamaCppLifecycle, 'startModel'>, private readonly options: LlamaAdapterOptions, private readonly admit?: (options: GenerateOptions) => Promise<void>,private readonly profile?: (id:string)=>Promise<{ contextWindow:number;maxTokens:number;generation?:ModelDefaults['generation'] }>,private readonly onRequest?:(options:GenerateOptions,parameters:ExecutionParameters,tools:GenerateOptions['tools'])=>void,private readonly onNativeTiming?:(options:GenerateOptions,timing:NativeGenerationTiming)=>void) {
+  constructor(private readonly models: () => readonly LlamaModel[], private readonly verify: (id: string) => Promise<LlamaModel>, private readonly runtime: Pick<LlamaCppLifecycle, 'startModel'>, private readonly options: LlamaAdapterOptions, private readonly admit?: (options: GenerateOptions) => Promise<void>,private readonly profile?: (id:string)=>Promise<{ contextWindow:number;maxTokens:number;generation?:ModelDefaults['generation'] }>,private readonly onRequest?:(options:GenerateOptions,parameters:ExecutionParameters,tools:GenerateOptions['tools'])=>void,private readonly onNativeTiming?:(options:GenerateOptions,timing:NativeGenerationTiming)=>void,
+    private readonly scheduler = new LocalEngineScheduler(),
+  ) {
     super()
     this.dialect=options.dialect??'llamacpp'
     if (!Number.isInteger(options.contextWindow) || options.contextWindow < 256 || options.contextWindow > 131072 || !Number.isInteger(options.maxTokens) || options.maxTokens < 1 || options.maxTokens >= options.contextWindow || !Number.isFinite(options.temperature) || options.temperature < 0 || options.temperature > 2 || !Number.isFinite(options.topP) || options.topP <= 0 || options.topP > 1) throw new RangeError('Invalid llama.cpp context or sampling settings.')
@@ -148,28 +150,10 @@ export class LlamaCppAdapter extends LlmAdapter {
    */
   async control<T>(action: () => Promise<T>): Promise<T> {
     if (this.closed) throw new LlmError('The local chat adapter is shutting down.', 'ABORTED')
-    const previous = this.queue
-    let release!: () => void
-    const slot = new Promise<void>((resolve) => { release = resolve })
-    this.queue = previous.then(() => slot)
-    await previous
-    try { if (this.closed) throw new LlmError('The local chat adapter is shutting down.', 'ABORTED'); return await action() }
-    finally { release() }
-  }
-
-  /** Keep another local engine's streamed generation on the shared model-memory queue.
-   * @param action Existing engine stream, including its admission check.
-   * @returns Original chunks while holding exclusive local memory ownership.
-   */
-  async *controlStream(action:()=>AsyncIterable<StreamChunk>):AsyncIterable<StreamChunk>{
-    if(this.closed)throw new LlmError('The local chat adapter is shutting down.','ABORTED')
-    const previous=this.queue
-    let release!:()=>void
-    const slot=new Promise<void>((resolve)=>{release=resolve})
-    this.queue=previous.then(()=>slot)
-    await previous
-    try{if(this.closed)throw new LlmError('The local chat adapter is shutting down.','ABORTED');yield* action()}
-    finally{release()}
+    return this.scheduler.control(async () => {
+      if (this.closed) throw new LlmError('The local chat adapter is shutting down.', 'ABORTED')
+      return action()
+    })
   }
 
   private async * exclusive(
@@ -179,17 +163,14 @@ export class LlamaCppAdapter extends LlmAdapter {
     admit?: () => Promise<void> | undefined,
   ): AsyncIterable<StreamChunk> {
     if (this.closed) throw new LlmError('The local chat adapter is shutting down.', 'ABORTED')
-    const previous = this.queue
-    let release!: () => void
-    const slot = new Promise<void>((resolve) => { release = resolve })
-    this.queue = previous.then(() => slot)
+    let release: (() => void) | undefined
     const controller = new AbortController()
     const abort = () => controller.abort(signal?.reason)
     signal?.addEventListener('abort', abort, { once: true })
     if (signal?.aborted) abort()
     this.controllers.add(controller)
     try {
-      await this.waitForTurn(previous, controller.signal)
+      release = await this.scheduler.acquire(controller.signal)
       controller.signal.throwIfAborted()
       await admit?.()
       controller.signal.throwIfAborted()
@@ -206,14 +187,8 @@ export class LlamaCppAdapter extends LlmAdapter {
       controller.abort()
       this.controllers.delete(controller)
       signal?.removeEventListener('abort', abort)
-      release()
+      release?.()
     }
-  }
-
-  private async waitForTurn(previous: Promise<void>, signal: AbortSignal): Promise<void> {
-    let abort!: () => void
-    const cancelled = new Promise<never>((_resolve, reject) => { abort = () => reject(signal.reason); signal.addEventListener('abort', abort, { once: true }); if (signal.aborted) abort() })
-    try { await Promise.race([previous, cancelled]) } finally { signal.removeEventListener('abort', abort) }
   }
 
   private async * generate(endpoint: Endpoint, options: GenerateOptions, signal: AbortSignal): AsyncIterable<StreamChunk> {
@@ -312,5 +287,9 @@ export class LlamaCppAdapter extends LlmAdapter {
   }
 
   /** Abort this adapter's requests and settle its model-switch queue. */
-  async dispose(): Promise<void> { this.closed = true; for (const controller of this.controllers) controller.abort(); await this.queue }
+  async dispose(): Promise<void> {
+    this.closed = true
+    for (const controller of this.controllers) controller.abort()
+    await this.scheduler.drain()
+  }
 }

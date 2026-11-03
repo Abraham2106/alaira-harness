@@ -21,6 +21,7 @@ import { ollamaBlobPresent, OllamaLifecycle } from './engines.ts'
 import { OllamaChatRuntime } from './ollama-chat-runtime.ts'
 import { LlamaCppLifecycle } from './llama-engine.ts'
 import { LlamaCppAdapter } from './llama-adapter.ts'
+import { LocalEngineScheduler } from './engine-scheduler.ts'
 import { VerifiedModels } from './model-verification.ts'
 import { SessionId } from '@deepseek-ai/dsh-session'
 import type {} from '@deepseek-ai/dsh-session-query'
@@ -117,6 +118,7 @@ export function apply(ctx: Context, config: Config) {
     startupTimeoutMs: config.llamaStartupTimeoutMs,
     idleSeconds: config.llamaIdleSeconds,
   })
+  const scheduler = new LocalEngineScheduler()
   const engines=new LocalEngineRegistry()
   ctx.effect(()=>engines.register({ provider:'alaira-ollama',state:model=>ollamaChat.state(model),load:async (model)=>{if((await ollamaChat.state(model)).state!=='ready')await ollamaChat.unload();return ollamaChat.load(model)},unload:model=>ollamaChat.unload(model),residents:()=>ollamaChat.residents() }))
   ctx.effect(()=>engines.register({ provider:'alaira-qvac',state:model=>qvac.modelState(model),load:model=>qvac.loadModel(model),unload:model=>qvac.unloadModel(model),residents:async()=>qvac.residentModels }))
@@ -147,7 +149,7 @@ export function apply(ctx: Context, config: Config) {
       if(primaryVariant(saved.definition).sha256!==actual.modelSha256||saved.engine.version!==actual.engineVersion||saved.engine.device!==actual.device||defaults.load.contextWindow!==actual.contextWindow||defaults.load.cacheType!==actual.cacheType||JSON.stringify(defaults.generation)!==JSON.stringify(parameters)||saved.tools.schemaSha256!==manifest.schemaSha256)throw new LlmError('The restored profile differs from the active model, engine, parameters or tools. Restore it again, or detach the profile to use the current settings.','INVALID_REQUEST')
     }
     metrics.execution(options,{ parameters,tools:manifest,profileFingerprint:actual.fingerprint })
-  },(options,timing)=>metrics.nativeTiming(options,timing))
+  },(options,timing)=>metrics.nativeTiming(options,timing),scheduler)
   const chat: ChatResidency = new ChatResidency(join(config.dataDirectory,'chat-settings.v1.json'),llamaRuntime,llama,selection,{ autoLoadOnChatOpen:config.llamaPreloadOnChatOpen,maxResidentModels:1 },async(rawId,selected)=>{using observed=await ctx.sessionQuery.observeSession(SessionId(rawId),{ projectionMode:'none' });if(!observed.events.some(event=>event.type==='model/selection'||event.type==='request/header')){retainingSelections.add(rawId);try{await ctx.sessionController.selectModel({ sessionId:SessionId(rawId),...selected,onlyIfUnselected:true })}finally{retainingSelections.delete(rawId)}}},engines,(selected,milliseconds)=>metrics.prepared(selected,milliseconds))
   const lmStudioAdapter=new LMStudioAdapter(()=>lmStudio.models,async (id)=>{const model=lmStudio.models.find(row=>row.id===id);if(!model)throw new Error('Unknown downloaded LM Studio model');return model},{ startModel:model=>lmStudio.endpoint(model.id) },{ contextWindow:config.lmStudioContextWindow,maxTokens:config.lmStudioMaxTokens,temperature:config.llamaTemperature,topP:config.llamaTopP,dialect:'openai' },options=>chat.admit(options),async (id)=>{await lmStudio.state(id);return lmStudio.describe(id)})
   const chatReady=Promise.all([ready,definitions.ready,profiles.ready]).then(()=>chat.init())
@@ -200,7 +202,7 @@ export function apply(ctx: Context, config: Config) {
     if(binding&&options.provider!==`alaira-${profiles.get(binding).engine.id}`)throw new LlmError('Detach the restored execution profile before changing provider.','INVALID_REQUEST')
     if(!options.provider.startsWith('alaira-')){yield* next();return}
     await chatReady
-    const stream=options.provider==='alaira-llamacpp'?next():llama.controlStream(async function*(){await chat.admit(options)
+    const stream=options.provider==='alaira-llamacpp'?next():scheduler.stream(async function*(){await chat.admit(options)
       if(options.provider==='alaira-ollama'&&options.purpose===undefined){
         const identity=await ollamaDefinition(options.model),native=await ollamaChat.state(options.model),version=await ollamaVersion()
         if(native.state!=='ready'||native.manifestSha256!==identity.digest||native.contextWindow===undefined)throw new LlmError('Ollama cannot confirm the loaded manifest and context. Reload the model.','INVALID_REQUEST')
@@ -212,7 +214,7 @@ export function apply(ctx: Context, config: Config) {
         })
         if(binding){const saved=profiles.get(binding);if(identity.digest!==primaryVariant(saved.definition).sha256||native.contextWindow!==saved.contextWindow||version!==saved.engine.version||config.llamaDevice!==saved.engine.device)throw new LlmError('Native Ollama state differs from the restored profile. Restore or detach its checks.','INVALID_REQUEST')}
       }
-      yield* next()})
+      yield* next()},options.signal)
     yield* metrics.observe(options,stream)
   })
   ctx.effect(() => ctx.llm.registerAdapter(['alaira-qvac'], qvac))
@@ -246,11 +248,11 @@ export function apply(ctx: Context, config: Config) {
     try {await chatReady; send(res, 200, await action(req,res))}
     catch (error) {send(res, 400, { error: error instanceof Error ? error.message : String(error) })}
   } }))
-  route('/lmstudio/connect','POST',async (req)=>{const data=await body(req);if(data.apiToken!==undefined&&typeof data.apiToken!=='string')throw new Error('Invalid LM Studio token');return llama.control(async()=>{await lmStudio.connect(data.baseURL===undefined?config.lmStudioBaseURL:text(data,'baseURL'),typeof data.apiToken==='string'?data.apiToken:'');refreshLMModels();return lmStudio.status()})})
-  route('/lmstudio/refresh','POST',async()=>llama.control(async()=>{const state=await lmStudio.status();refreshLMModels();return state}))
-  route('/lmstudio/disconnect','POST',async()=>llama.control(async()=>{await lmStudio.disconnect();refreshLMModels();return { disconnected:true }}))
+  route('/lmstudio/connect','POST',async (req)=>{const data=await body(req);if(data.apiToken!==undefined&&typeof data.apiToken!=='string')throw new Error('Invalid LM Studio token');return scheduler.control(async()=>{await lmStudio.connect(data.baseURL===undefined?config.lmStudioBaseURL:text(data,'baseURL'),typeof data.apiToken==='string'?data.apiToken:'');refreshLMModels();return lmStudio.status()})})
+  route('/lmstudio/refresh','POST',async()=>scheduler.control(async()=>{const state=await lmStudio.status();refreshLMModels();return state}))
+  route('/lmstudio/disconnect','POST',async()=>scheduler.control(async()=>{await lmStudio.disconnect();refreshLMModels();return { disconnected:true }}))
   route('/definitions','GET',async()=>({ version:1,definitions:definitions.list() }))
-  route('/definitions/save','POST',async (req)=>{const value=await body(req);return llama.control(()=>definitions.save(value))})
+  route('/definitions/save','POST',async (req)=>{const value=await body(req);return scheduler.control(()=>definitions.save(value))})
   route('/chat/state','GET',async (req)=>{
     const state=await chat.state(requestUrl(req).searchParams.get('sessionId')??'')
     const resident=state.provider==='alaira-llamacpp'&&(state.state==='ready'||state.state==='sleeping')
@@ -281,7 +283,7 @@ export function apply(ctx: Context, config: Config) {
   })
   route('/chat/configuration/save','POST',async (req)=>{
     const data=await body(req),selected=await selection(text(data,'sessionId'))
-    if(selected.provider==='alaira-ollama')return llama.control(async()=>{
+    if(selected.provider==='alaira-ollama')return scheduler.control(async()=>{
       const native=await ollamaDefinition(selected.model)
       const draft=parseModelDefinition({ version:1,model:`ollama/${native.digest}`,variants:[{ sha256:native.digest,format:'ollama-manifest',engines:['ollama'],capabilities:{ toolCalling:'unknown',vision:'unknown' },defaults:{ load:data.load,generation:data.generation } }] })
       await activateLocalModel(ctx,{ engine:'ollama',model:selected.model },config.ollamaContextWindow,primaryVariant(draft).defaults.generation,false)
@@ -290,7 +292,7 @@ export function apply(ctx: Context, config: Config) {
         throw error
       }
     })
-    if(selected.provider==='alaira-qvac')return llama.control(async()=>{
+    if(selected.provider==='alaira-qvac')return scheduler.control(async()=>{
       const entry=library.state.library.find(row=>row.id===selected.model);if(!entry)throw new Error('Unknown local model')
       const previous=definitions.list().find(row=>row.variants.some(variant=>variant.sha256===entry.sha256))
       const variant=previous?.variants.find(row=>row.sha256===entry.sha256)??{ sha256:entry.sha256,format:'gguf',engines:[],capabilities:{ toolCalling:'unknown',vision:'unknown' },defaults:{ load:{},generation:{} } }
@@ -298,7 +300,7 @@ export function apply(ctx: Context, config: Config) {
     })
     if(selected.provider!=='alaira-llamacpp')throw new Error('Declarative configuration is currently supported by llama.cpp and QVAC')
     const entry=library.state.library.find(row=>row.id===selected.model);if(!entry)throw new Error('Unknown local model')
-    return llama.control(async()=>{
+    return scheduler.control(async()=>{
       const previous=definitions.list().find(row=>row.variants.some(variant=>variant.sha256===entry.sha256))
       const variant=previous?.variants.find(row=>row.sha256===entry.sha256)??{ sha256:entry.sha256,format:'gguf',engines:['llamacpp'],capabilities:{ toolCalling:'unknown',vision:'unknown' },...(entry.repo&&entry.revision&&entry.file?{ source:{ repo:entry.repo,revision:entry.revision,file:entry.file } }:{}) }
       const draft=parseModelDefinition({ version:1,model:previous?.model??`local/${entry.sha256}`,variants:[...(previous?.variants.filter(row=>row.sha256!==entry.sha256)??[]),{ ...variant,defaults:{ load:data.load,generation:data.generation } }] })
@@ -325,7 +327,7 @@ export function apply(ctx: Context, config: Config) {
     const selected=sessionId?await selection(sessionId):null
     return { version:1,sessionId:sessionId??null,provider:selected?.provider??null,model:selected?.model??null,captureSupported:selected!==null&&['alaira-llamacpp','alaira-ollama'].includes(selected.provider),profiles:profiles.list(),activeProfile:sessionId?profiles.binding(sessionId):null }
   })
-  route('/profiles/import','POST',async (req)=>{const value=await body(req);return llama.control(()=>profiles.save(value))})
+  route('/profiles/import','POST',async (req)=>{const value=await body(req);return scheduler.control(()=>profiles.save(value))})
   route('/profiles/export','GET',async(req,res)=>{
     await profiles.ready
     const saved=profiles.get(requestUrl(req).searchParams.get('id')??'')
@@ -334,7 +336,7 @@ export function apply(ctx: Context, config: Config) {
   })
   route('/profiles/save','POST',async (req)=>{
     const sessionId=text(await body(req),'sessionId')
-    return llama.control(async()=>{
+    return scheduler.control(async()=>{
       const selected=await selection(sessionId)
       if(selected.provider==='alaira-ollama'){
         const native = await ollamaChat.state(selected.model),
@@ -355,7 +357,7 @@ export function apply(ctx: Context, config: Config) {
       return profiles.save({ version:1,id:randomUUID(),createdAt:new Date().toISOString(),engine:{ id:'llamacpp',version:actual.engineVersion,device:actual.device },shards:modelFiles(entry).map(part=>part.sha256),tools:last.execution.tools,definition:{ version:1,model:declaration?.model??`local/${entry.sha256}`,variants:[{ sha256:entry.sha256,format:'gguf',engines:['llamacpp'],...(source?{ source }:{}),capabilities:{ toolCalling:'unknown',vision:'unknown' },defaults:{ load:{ contextWindow:actual.contextWindow,cacheType:actual.cacheType },generation:last.execution.parameters } }] } })
     })
   })
-  route('/profiles/detach','POST',async (req)=>{const sessionId=text(await body(req),'sessionId');await selection(sessionId);return llama.control(async()=>{await profiles.bind(sessionId,null);return { ok:true }})})
+  route('/profiles/detach','POST',async (req)=>{const sessionId=text(await body(req),'sessionId');await selection(sessionId);return scheduler.control(async()=>{await profiles.bind(sessionId,null);return { ok:true }})})
   route('/profiles/restore','POST',async (req)=>{
     const data=await body(req),sessionId=text(data,'sessionId'),saved=profiles.get(text(data,'id'))
     await selection(sessionId)
@@ -369,9 +371,9 @@ export function apply(ctx: Context, config: Config) {
       if(!candidate||typeof candidate.name!=='string')throw new Error('The exact native Ollama manifest is not installed')
       const model=String(candidate.name),expectedRevision=chat.operationRevision+1
       await chat.unload(sessionId)
-      await llama.control(async()=>{if(chat.operationRevision!==expectedRevision)throw new Error('Profile restore was superseded');await definitions.save(saved.definition)})
+      await scheduler.control(async()=>{if(chat.operationRevision!==expectedRevision)throw new Error('Profile restore was superseded');await definitions.save(saved.definition)})
       await useInChat(sessionId,'ollama',model,expectedRevision)
-      return llama.control(async()=>{
+      return scheduler.control(async()=>{
         const selected=await selection(sessionId),native=await ollamaChat.state(model)
         if(chat.operationRevision!==expectedRevision+1||selected.provider!=='alaira-ollama'||selected.model!==model)throw new Error('Profile restore was superseded; no binding applied')
         if(native.state!=='ready'||native.contextWindow!==saved.contextWindow||(await ollamaDefinition(model)).digest!==primaryVariant(saved.definition).sha256||await ollamaVersion()!==saved.engine.version){await ollamaChat.unload(model);throw new Error('Native Ollama configuration differs; the model was unloaded')}
@@ -383,7 +385,7 @@ export function apply(ctx: Context, config: Config) {
     if(config.llamaDevice!=='auto'&&config.llamaDevice!==saved.engine.device)throw new Error('The saved profile targets another GPU; the pinned GPU policy was preserved')
     const expectedRevision=chat.operationRevision+1
     await chat.unload(sessionId)
-    await llama.control(async()=>{
+    await scheduler.control(async()=>{
       if(chat.operationRevision!==expectedRevision)throw new Error('Profile restoration was superseded by another memory action')
       await factory.preview(entry,saved.engine.version,primaryVariant(saved.definition).defaults)
       const previous=definitions.list().find(row=>row.variants.some(variant=>variant.sha256===entry.sha256))
@@ -397,7 +399,7 @@ export function apply(ctx: Context, config: Config) {
       })
     })
     await useInChat(sessionId,'llamacpp',entry.id,expectedRevision)
-    return llama.control(async()=>{
+    return scheduler.control(async()=>{
       const selected=await selection(sessionId)
       if(chat.operationRevision!==expectedRevision+1||selected.provider!=='alaira-llamacpp'||selected.model!==entry.id)throw new Error('Profile restoration was superseded; no profile binding was applied')
       const actual=factory.current(entry.id),load=primaryVariant(saved.definition).defaults.load
@@ -476,14 +478,14 @@ export function apply(ctx: Context, config: Config) {
   route('/download/resume', 'POST', async (req) => {library.resume(text(await body(req), 'id')); return { ok: true }})
   route('/download/delete', 'POST', async (req) => {await library.deleteDownload(text(await body(req), 'id')); return { ok: true }})
   route('/engine/start','POST',async (req)=>{const engine=text(await body(req),'engine');if(engine==='llamacpp'){const selected=getLocalSelection(ctx);if(selected?.engine!=='llamacpp')throw new Error('Choose a downloaded GGUF and use it in chat before starting llama.cpp');await llama.activate(selected.model);return llamaRuntime.status()}if(engine!=='ollama')throw new Error('Use Load in the chat to prepare the QVAC model');return ollama.start()})
-  route('/engine/stop','POST',async (req)=>{const engine=text(await body(req),'engine');if(engine==='llamacpp')return llama.control(()=>llamaRuntime.stop());if(engine!=='ollama')throw new Error('Use Unload in the chat to release the retained QVAC model');return ollama.stop()})
+  route('/engine/stop','POST',async (req)=>{const engine=text(await body(req),'engine');if(engine==='llamacpp')return scheduler.control(()=>llamaRuntime.stop());if(engine!=='ollama')throw new Error('Use Unload in the chat to release the retained QVAC model');return ollama.stop()})
   route('/engine/install','POST',async (req)=>{const engine=text(await body(req),'engine');if(engine==='llamacpp')return llamaRuntime.install();if(engine!=='ollama')throw new Error('QVAC runtime is managed by the Alaira environment');return ollama.install()})
   route('/engine/install/cancel','POST',async (req)=>{const engine=text(await body(req),'engine');if(engine==='llamacpp')return llamaRuntime.cancelInstall();if(engine!=='ollama')throw new Error('Unknown managed engine installer');return ollama.cancelInstall()})
   let pickerOpen=false
   route('/library/pick','POST',async (req)=>{const kind=text(await body(req),'kind');if(kind!=='file'&&kind!=='folder')throw new Error('Choose file or folder');if(pickerOpen)throw new Error('A file selection dialog is already open');pickerOpen=true;try{return { path:await pickLocalModelPath(kind) }}finally{pickerOpen=false}})
   route('/library/discover','POST',async req=>discoverLocalModels(text(await body(req),'path')))
   route('/library/import', 'POST', async (req) => {const data=await body(req);const entry=await library.importFile(text(data, 'path'));if(data.sessionId!==undefined){const sessionId=text(data,'sessionId');try{return { model:entry,chat:await useInChat(sessionId,'llamacpp',entry.id) }}catch(error){return { model:entry,activationError:error instanceof Error?error.message:String(error) }}}return entry})
-  route('/library/relink','POST',async (req)=>{const data=await body(req);const id=text(data,'id');return llama.control(async()=>{await llamaRuntime.stop(id);await qvac.unloadModel(id);return { model:await library.relocate(id,text(data,'path')) }})})
+  route('/library/relink','POST',async (req)=>{const data=await body(req);const id=text(data,'id');return scheduler.control(async()=>{await llamaRuntime.stop(id);await qvac.unloadModel(id);return { model:await library.relocate(id,text(data,'path')) }})})
   route('/library/remove', 'POST', async (req) => {const data = await body(req); await library.remove(text(data, 'id'), data.deleteFile === true); return { ok: true }})
   route('/library/import-ollama', 'POST', async (req) => {
     const data = await body(req); const entry = library.state.library.find(row => row.id === text(data, 'id'))
@@ -510,7 +512,7 @@ export function apply(ctx: Context, config: Config) {
     const data=await body(req),engine=text(data,'engine'),model=text(data,'model'),provider=`alaira-${engine}`
     if(engine==='llamacpp'){await llama.activate(model);await ctx.agentDefaultModel.saveSelection({ provider,model });return { engine,model,provider }}
     if(!engines.supports(provider))throw new Error('Unknown local engine')
-    return llama.control(async()=>{
+    return scheduler.control(async()=>{
       await llamaRuntime.stop();await engines.load({ provider,model })
       if(engine==='ollama')return activateLocalModel(ctx,{ engine,model },config.ollamaContextWindow,(await ollamaDefinition(model)).defaults.generation)
       await ctx.agentDefaultModel.saveSelection({ provider,model });return { engine,model,provider }
