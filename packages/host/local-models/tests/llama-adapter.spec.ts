@@ -6,6 +6,8 @@ import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
 import { LlamaCppAdapter } from '../src/llama-adapter.ts'
 import { brandString } from '@deepseek-ai/dsh-brand'
 import type { DriverId } from '@deepseek-ai/dsh-alaira-kernel-contracts'
+import { DriverError } from '@deepseek-ai/dsh-alaira-kernel-contracts'
+import { deadline } from '@deepseek-ai/dsh-timeout'
 import { modelDriver } from '../src/model-driver.ts'
 import { exerciseModelDriverContract } from '@deepseek-ai/dsh-alaira-kernel-contracts/src/conformance.ts'
 import type { LlamaModel } from '../src/llama-adapter.ts'
@@ -46,11 +48,29 @@ function adapter(baseURL: string) {
   cleanups.push(() => subject.dispose())
   return { subject, runtime, verify }
 }
-async function collect(subject: LlamaCppAdapter, overrides: Partial<GenerateOptions> = {}) {
+async function collect(subject: Pick<LlamaCppAdapter,'stream'>, overrides: Partial<GenerateOptions> = {}) {
   const chunks: StreamChunk[] = []
   for await (const chunk of subject.stream({ provider: 'alaira-llamacpp', model: 'a', messages: [{ role: 'user', content: [{ type: 'text', text: 'Hello' }] }], ...overrides })) chunks.push(chunk)
   return chunks
 }
+
+it.each(['cancel','deadline'])('preserves driver %s classification over the live HTTP transport',async(mode)=>{
+  let received!:()=>void
+  const started=new Promise<void>((resolve)=>{received=resolve})
+  const host=await server((res)=>{send(res,event({ content:'partial' }));received()})
+  const { subject }=adapter(host.baseURL)
+  const driver=modelDriver({
+    apiVersion:1,id:brandString<DriverId>('http-fixture'),kind:'model',
+    implementation:{ name:'http-fixture',version:'1' },tools:'declarative',
+  },subject,()=>subject.dispose())
+  const caller=new AbortController()
+  using bound=deadline(caller.signal,1000,DriverError.deadlineCode)
+  const run=collect(driver,{ signal:bound.signal })
+  const rejected=expect(run).rejects.toMatchObject({ code:mode==='cancel'?'ABORTED':'TIMEOUT' })
+  if(mode==='cancel'){await started;caller.abort('private caller reason')}
+  await rejected
+  await driver.dispose()
+})
 
 it('passes shared driver conformance through the existing HTTP transport and owned cleanup', async () => {
   const host = await server((res) => { send(res, event({ content: 'OK' }, 'stop')); end(res) })

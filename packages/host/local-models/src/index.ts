@@ -25,6 +25,7 @@ import { OllamaChatRuntime } from './ollama-chat-runtime.ts'
 import { LlamaCppLifecycle } from './llama-engine.ts'
 import { LlamaCppAdapter } from './llama-adapter.ts'
 import { LocalEngineScheduler } from './engine-scheduler.ts'
+import { llamaEngine } from './llama-driver.ts'
 import { VerifiedModels } from './model-verification.ts'
 import { SessionId } from '@deepseek-ai/dsh-session'
 import type {} from '@deepseek-ai/dsh-session-query'
@@ -122,8 +123,8 @@ export function apply(ctx: Context, config: Config) {
     idleSeconds: config.llamaIdleSeconds,
   })
   const scheduler = new LocalEngineScheduler()
-  const engines=new LocalEngineRegistry()
-  ctx.effect(()=>engines.register({ provider:'alaira-ollama',state:model=>ollamaChat.state(model),load:async (model)=>{if((await ollamaChat.state(model)).state!=='ready')await ollamaChat.unload();return ollamaChat.load(model)},unload:model=>ollamaChat.unload(model),residents:()=>ollamaChat.residents() }))
+  const engines=new LocalEngineRegistry(scheduler)
+  ctx.effect(()=>engines.register({ provider:'alaira-ollama',canonicalModel:model=>model.replace(/:latest$/, ''),state:model=>ollamaChat.state(model),load:async (model)=>{if((await ollamaChat.state(model)).state!=='ready')await ollamaChat.unload();return ollamaChat.load(model)},unload:model=>ollamaChat.unload(model),residents:()=>ollamaChat.residents() }))
   ctx.effect(()=>engines.register({ provider:'alaira-qvac',state:model=>qvac.modelState(model),load:model=>qvac.loadModel(model),unload:model=>qvac.unloadModel(model),residents:async()=>qvac.residentModels }))
   ctx.effect(()=>engines.register({ provider:'alaira-lmstudio',state:model=>lmStudio.state(model),load:model=>lmStudio.load(model),unload:model=>lmStudio.unload(model),residents:()=>lmStudio.residents() }))
   const profiledRuntime = new ProfiledLlamaRuntime(
@@ -131,7 +132,7 @@ export function apply(ctx: Context, config: Config) {
     factory,
     () => library.state.library,
     config.llamaStartupTimeoutMs,
-    () => engines.unloadAll(),
+    () => engines.unloadAll('alaira-llamacpp'),
   )
   const selection = async (rawId:string) => {
     if (!/^[A-Za-z0-9_-]{1,200}$/.test(rawId)) throw new Error('Invalid Session identity')
@@ -158,7 +159,8 @@ export function apply(ctx: Context, config: Config) {
     implementation: { name: 'alaira-llamacpp-bridge', version: '1' }, tools: 'declarative',
   }, llama, async () => { await llama.dispose(); await llamaRuntime.dispose() })
   ctx.effect(() => ctx.alairaDrivers.registerModel(llamaDriver))
-  const chat: ChatResidency = new ChatResidency(join(config.dataDirectory,'chat-settings.v1.json'),llamaRuntime,llama,selection,{ autoLoadOnChatOpen:config.llamaPreloadOnChatOpen,maxResidentModels:1 },async(rawId,selected)=>{using observed=await ctx.sessionQuery.observeSession(SessionId(rawId),{ projectionMode:'none' });if(!observed.events.some(event=>event.type==='model/selection'||event.type==='request/header')){retainingSelections.add(rawId);try{await ctx.sessionController.selectModel({ sessionId:SessionId(rawId),...selected,onlyIfUnselected:true })}finally{retainingSelections.delete(rawId)}}},engines,(selected,milliseconds)=>metrics.prepared(selected,milliseconds))
+  ctx.effect(() => engines.register(llamaEngine(llamaRuntime,llama,llamaDriver)))
+  const chat: ChatResidency = new ChatResidency(join(config.dataDirectory,'chat-settings.v1.json'),engines,selection,{ autoLoadOnChatOpen:config.llamaPreloadOnChatOpen,maxResidentModels:1 },async(rawId,selected)=>{using observed=await ctx.sessionQuery.observeSession(SessionId(rawId),{ projectionMode:'none' });if(!observed.events.some(event=>event.type==='model/selection'||event.type==='request/header')){retainingSelections.add(rawId);try{await ctx.sessionController.selectModel({ sessionId:SessionId(rawId),...selected,onlyIfUnselected:true })}finally{retainingSelections.delete(rawId)}}},(selected,milliseconds)=>metrics.prepared(selected,milliseconds))
   const lmStudioAdapter=new LMStudioAdapter(()=>lmStudio.models,async (id)=>{const model=lmStudio.models.find(row=>row.id===id);if(!model)throw new Error('Unknown downloaded LM Studio model');return model},{ startModel:model=>lmStudio.endpoint(model.id) },{ contextWindow:config.lmStudioContextWindow,maxTokens:config.lmStudioMaxTokens,temperature:config.llamaTemperature,topP:config.llamaTopP,dialect:'openai' },options=>chat.admit(options),async (id)=>{await lmStudio.state(id);return lmStudio.describe(id)})
   const chatReady=Promise.all([ready,definitions.ready,profiles.ready]).then(()=>chat.init())
   const ollamaDefinition=async(model:string)=>{
@@ -520,8 +522,10 @@ export function apply(ctx: Context, config: Config) {
     const data=await body(req),engine=text(data,'engine'),model=text(data,'model'),provider=`alaira-${engine}`
     if(engine==='llamacpp'){await llama.activate(model);await ctx.agentDefaultModel.saveSelection({ provider,model });return { engine,model,provider }}
     if(!engines.supports(provider))throw new Error('Unknown local engine')
+    await engines.load({ provider,model })
     return scheduler.control(async()=>{
-      await llamaRuntime.stop();await engines.load({ provider,model })
+      const native=await engines.state({ provider,model })
+      if(native.state!=='ready'&&native.state!=='sleeping')throw new Error('Model activation was superseded before publication')
       if(engine==='ollama')return activateLocalModel(ctx,{ engine,model },config.ollamaContextWindow,(await ollamaDefinition(model)).defaults.generation)
       await ctx.agentDefaultModel.saveSelection({ provider,model });return { engine,model,provider }
     })

@@ -1,5 +1,6 @@
 import type { LlmAdapter } from '@deepseek-ai/dsh-llm'
 import type { DriverMetadata, ModelDriver } from '@deepseek-ai/dsh-alaira-kernel-contracts'
+import { DriverError } from '@deepseek-ai/dsh-alaira-kernel-contracts'
 
 /**
  * Publish an existing transport through the driver protocol without changing its requests or tool authority.
@@ -16,9 +17,20 @@ export function modelDriver(
   let disposal: Promise<void> | undefined
   return {
     metadata,
-    stream: request => adapter.stream(request),
+    async *stream(request) {
+      try { yield* adapter.stream(request) }
+      catch (error) {
+        if (request.signal?.aborted) throw DriverError.fromSignal(request.signal)
+        throw error
+      }
+    },
     listModels: provider => adapter.listModels(provider),
-    resolveModel: (provider, model, signal) => adapter.resolveModel(provider, model, signal),
+    async resolveModel(provider, model, signal) {
+      if (signal?.aborted) throw DriverError.fromSignal(signal)
+      const resolved = await adapter.resolveModel(provider, model, signal)
+      if (signal?.aborted) throw DriverError.fromSignal(signal)
+      return resolved
+    },
     dispose: () => disposal ??= Promise.resolve().then(close),
   }
 }
