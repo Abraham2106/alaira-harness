@@ -13,6 +13,22 @@ const RELEASES = 'https://api.github.com/repos/ggml-org/llama.cpp/releases?per_p
 const MAX_ARCHIVE_BYTES = 512 * 1024 * 1024
 const LOG_LIMIT = 16_384
 
+/**
+ * Read applied per-slot context and sleep state from the authenticated server's `/props` response.
+ * @param value Native JSON; requested flags and model training context are not readback substitutes.
+ * @param maximumContext Host's validated context ceiling.
+ * @returns Confirmed runtime state; incomplete or out-of-policy responses fail closed.
+ */
+export function llamaResidency(value: unknown, maximumContext: number): { sleeping: boolean; contextWindow: number } {
+  const props = object(value)
+  const context = object(props.default_generation_settings).n_ctx
+  if (typeof props.is_sleeping !== 'boolean') throw new Error('The local runtime did not report model residency')
+  if (typeof context !== 'number' || !Number.isSafeInteger(context) || context < 256 || context > maximumContext) {
+    throw new Error('The local runtime did not report a valid applied context window')
+  }
+  return { sleeping: props.is_sleeping, contextWindow: context }
+}
+
 /** Deployment policy applied to each local model load. A GPU layer value of -1 leaves fitting to llama.cpp. */
 export interface LlamaCppOptions {
   contextWindow: number
@@ -207,6 +223,7 @@ export class LlamaCppLifecycle {
       idleSeconds: this.options.idleSeconds, promptCacheMiB: this.options.promptCacheMiB, loadMs: this.loadMs,
       device: this.device, deviceName: this.effectiveDevice, offloadedLayers: this.offloadedLayers,
       backend: this.backend, autoFit: this.options.gpuLayers === -1, contextWindow: this.effectiveContext,
+      contextWindowSource: probeError ? 'unavailable' : this.current ? 'native' : 'configured',
       ...(this.current?{ cacheType:this.effectiveCacheType }:{}),...(this.runtime?{ version:this.runtime.version }:{}),
       ...(probeError ?? this.error ? { error: probeError ?? this.error } : {}),
       installUrl: 'https://github.com/ggml-org/llama.cpp/releases',
@@ -416,9 +433,10 @@ export class LlamaCppLifecycle {
   private async isSleeping(endpoint: LlamaCppEndpoint): Promise<boolean> {
     const response = await fetch(`${endpoint.baseURL.replace(/\/v1$/, '')}/props`, { headers: { Authorization: `Bearer ${endpoint.apiKey}` }, signal: AbortSignal.timeout(2500), redirect: 'error' })
     if (!response.ok) throw new Error(`Could not read local model residency: HTTP ${response.status}`)
-    const props = object(await response.json())
-    if (typeof props.is_sleeping !== 'boolean') throw new Error('The local runtime did not report model residency')
-    return props.is_sleeping
+    const state = llamaResidency(await response.json(), this.options.contextWindow)
+    if (this.current !== endpoint) throw new Error('The local model changed while reading native residency')
+    this.effectiveContext = state.contextWindow
+    return state.sleeping
   }
 
   private async stopOwned(): Promise<void> {

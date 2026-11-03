@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Optional Cordis service `alairaDrivers` owns discovery and registration of versioned model and agent drivers. No shipped profile mounts it implicitly. Registration never loads a model, starts a child, connects a provider or grants tool permissions.
+Cordis service `alairaDrivers` owns discovery and registration of versioned model and agent drivers. The web bundle mounts it for local-engine integration; other profiles may opt in. Registration never loads a model, starts a child, connects a provider or grants tool permissions.
 
 ## Protocols and ownership
 
@@ -45,4 +45,4 @@ None. Registration does not load or unload weights or change prompts.
 
 ## Known Limitations and Deferred Work
 
-The service is opt-in and supplies no adapters, policy enforcement, GPU queue or persistent audit writer. Failed cleanup deliberately retains an unavailable registration; the owning backend must diagnose and recover its resources before it can safely be replaced. Conformance of llama.cpp, APIs and CLI adapters is established in their owning packages, not by these declarations.
+The service supplies no policy enforcement, GPU queue or persistent audit writer. Adapter bridges belong to their owning providers. Failed cleanup deliberately retains an unavailable registration; the owning backend must diagnose and recover its resources before it can safely be replaced. Conformance of llama.cpp, APIs and CLI adapters is established in their owning packages, not by these declarations.

@@ -4,6 +4,10 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { MessageId, ToolCallId } from '@deepseek-ai/dsh-llm'
 import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
 import { LlamaCppAdapter } from '../src/llama-adapter.ts'
+import { brandString } from '@deepseek-ai/dsh-brand'
+import type { DriverId } from '@deepseek-ai/dsh-alaira-kernel-contracts'
+import { modelDriver } from '../src/model-driver.ts'
+import { exerciseModelDriverContract } from '@deepseek-ai/dsh-alaira-kernel-contracts/src/conformance.ts'
 import type { LlamaModel } from '../src/llama-adapter.ts'
 
 const models: LlamaModel[] = ['a', 'b', 'c'].map(id => ({ id, name: `${id}.gguf`, path: `C:/models/${id}.gguf` }))
@@ -47,6 +51,23 @@ async function collect(subject: LlamaCppAdapter, overrides: Partial<GenerateOpti
   for await (const chunk of subject.stream({ provider: 'alaira-llamacpp', model: 'a', messages: [{ role: 'user', content: [{ type: 'text', text: 'Hello' }] }], ...overrides })) chunks.push(chunk)
   return chunks
 }
+
+it('passes shared driver conformance through the existing HTTP transport and owned cleanup', async () => {
+  const host = await server((res) => { send(res, event({ content: 'OK' }, 'stop')); end(res) })
+  const { subject, runtime } = adapter(host.baseURL)
+  const close = vi.fn(() => subject.dispose())
+  const driver = modelDriver({
+    apiVersion: 1, id: brandString<DriverId>('http-fixture'), kind: 'model',
+    implementation: { name: 'http-fixture', version: '1' }, tools: 'declarative',
+  }, subject, close)
+  expect(runtime.startModel).not.toHaveBeenCalled()
+  const chunks = await exerciseModelDriverContract(driver, {
+    provider: 'alaira-llamacpp', model: 'a', messages: [{ role: 'user', content: [{ type: 'text', text: 'Hello' }] }],
+  })
+  expect(chunks).toContainEqual({ type: 'block-end', index: 0, block: { type: 'text', text: 'OK' } })
+  await Promise.all([driver.dispose(), driver.dispose()])
+  expect(close).toHaveBeenCalledTimes(1)
+})
 
 it('streams reasoning, text and split tool arguments through the real OpenAI SDK', async () => {
   const host = await server((res) => {

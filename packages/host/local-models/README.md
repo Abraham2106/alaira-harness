@@ -30,6 +30,8 @@ A blank chat captures its initial default through Session Controller's condition
 
 ## HTTP API
 
+The web bundle mounts `alairaDrivers`; llama.cpp is registered as a `ModelDriver` over its existing adapter, with the same native resource owner and idempotent cleanup. Inventory includes declarations under `drivers` without loading weights. Bridge revision metadata is distinct from the native runtime version. Loaded context comes from authenticated `/props.default_generation_settings.n_ctx`; `contextWindowSource` distinguishes native readback from configuration or an unavailable reading. Missing applied context blocks successful residency confirmation.
+
 ### Execution profile factory
 
 GGUF loading uses the official local `@huggingface/gguf` parser to derive architecture, quantization, declared context, embedded chat-template presence and attention dimensions. The factory bounds context and output per model, selects Q8 or F16 KV precision, and reduces context against an advisory memory budget. `factoryMinimumContext` defaults to 16384, `factoryMemoryReserveMiB` to 512 and `factoryKvMemoryFraction` to 0.5. A model's smaller declared context remains authoritative. Missing dimensions never produce a positive fit claim; absent SWA value width uses the global width as a conservative budgeting bound.

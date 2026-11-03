@@ -153,6 +153,11 @@ try {
   report.step = 'inventory'
   const inventory = await api('')
   const nativeBefore = inventory.engines.find(row => row.id === 'llamacpp')
+  const driver = inventory.drivers.find(row => row.metadata.id === 'alaira-llamacpp')
+  assert(driver && !driver.disposing, 'The real llama.cpp model driver must be registered and available')
+  assert.equal(driver.metadata.apiVersion, 1)
+  assert.equal(driver.metadata.kind, 'model')
+  report.driver = driver.metadata
   assert.equal(nativeBefore.ownedProcess, false)
   report.checks.inventoryDidNotLoad = true
   assert.equal((await fetch(origin + '/api/alaira/local-models/chat/state')).status, 401)
@@ -167,6 +172,10 @@ try {
   assert.equal(state.canSend, true)
   report.configuration = { contextWindow: state.executionProfile?.contextWindow, maxTokens: state.executionProfile?.maxTokens, device: state.executionProfile?.device }
   assert.equal(report.configuration.device, values.gpu)
+  const nativeAfter = (await api('')).engines.find(row => row.id === 'llamacpp')
+  assert.equal(nativeAfter.contextWindowSource, 'native', 'Applied context must come from native /props readback')
+  assert.equal(nativeAfter.contextWindow, report.configuration.contextWindow)
+  report.configuration.contextWindowSource = nativeAfter.contextWindowSource
   report.loadedGpu = await gpuMemory()
   report.step = 'response'
   await rpc('session/prompt', { sessionId, requestId: crypto.randomUUID(), mode: 'queue', clientTimeZone: 'America/Costa_Rica', content: [{ type: 'text', text: 'Responde solamente Listo. No uses herramientas.' }] })
