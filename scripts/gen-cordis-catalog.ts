@@ -50,6 +50,8 @@ export { REGION_BEGIN, REGION_END }
  * errors, so the partition can never silently drift from the service API.
  */
 export const SERVICE_PAGE: Record<string, string> = {
+  alairaDrivers: 'alaira-drivers.md',
+  scriptedDrivers: 'alaira-drivers.md',
   translator: 'translation.md',
   cotTranslation: 'translation.md',
   speechToText: 'voice-input.md',
@@ -284,6 +286,19 @@ export const EVENT_WALK_EXEMPTIONS: Record<string, string> = {
  * appear on more than one page.
  */
 export const LINK_MAP: Readonly<Record<string, string>> = {
+  SessionAddress: 'session-query.md',
+  SessionProjectionBaseline: 'session-query.md',
+  LlmRequestDispatch: 'llm-streaming.md',
+  DriverId: 'alaira-drivers.md',
+  DriverMetadata: 'alaira-drivers.md',
+  ModelDriver: 'alaira-drivers.md',
+  AgentDriver: 'alaira-drivers.md',
+  AgentDriverRun: 'alaira-drivers.md',
+  AgentDriverResult: 'alaira-drivers.md',
+  ScriptStep: 'alaira-drivers.md',
+  FixtureResources: 'alaira-drivers.md',
+  ScriptedModelDriver: 'alaira-drivers.md',
+  ScriptedAgentDriver: 'alaira-drivers.md',
   Principal: 'typert.md',
   PrincipalMap: 'typert.md',
   RemoteAccessResource: 'typert.md',

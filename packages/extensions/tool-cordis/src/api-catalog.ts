@@ -391,6 +391,43 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'alairaDrivers',
+    summary: 'Drivers remain reserved and unavailable if their cleanup cannot confirm resource release.',
+    description: 'Drivers remain reserved and unavailable if their cleanup cannot confirm resource release.',
+    methods: [
+      {
+        signature: 'registerModel(driver: ModelDriver): () => Promise<void>',
+        description: 'Register one model driver; the owning plugin attaches the returned cleanup with `ctx.effect`.',
+        parameters: [{ name: 'driver', description: 'Existing adapter operations plus versioned identity and disposal.' }],
+        returns: 'Idempotent cleanup that removes the entry only after owned resources are released.',
+      },
+      {
+        signature: 'registerAgent(driver: AgentDriver): () => Promise<void>',
+        description: 'Register one agent driver without starting a task.',
+        parameters: [{ name: 'driver', description: 'Upstream subagent operations plus versioned identity and disposal.' }],
+        returns: 'Idempotent cleanup to attach to the registering plugin\'s fiber.',
+      },
+      {
+        signature: 'model(id: DriverId): ModelDriver',
+        description: 'Resolve an available model driver, without loading it.',
+        parameters: [{ name: 'id', description: 'Host registry identity.' }],
+        returns: 'Registered implementation; absent or disposing registrations fail visibly.',
+      },
+      {
+        signature: 'agent(id: DriverId): AgentDriver',
+        description: 'Resolve an available agent driver, without starting a process.',
+        parameters: [{ name: 'id', description: 'Host registry identity.' }],
+        returns: 'Registered implementation; no fallback provider is selected.',
+      },
+      {
+        signature: 'list(): { metadata: DriverMetadata; disposing: boolean }[]',
+        description: 'Enumerate declarations without invoking any native inventory or credential provider.',
+        parameters: [],
+        returns: 'Detached metadata and registration cleanup state; these are not native readiness claims.',
+      },
+    ],
+  },
+  {
     key: 'approval',
     summary: 'Approval service that applies session policy before answerers and logs every ask/outcome pair to the requesting session.',
     description: 'Approval service that applies session policy before answerers and logs every ask/outcome pair to the requesting session. It exposes deterministic policy changes to the model through the runtime-context snapshot and switch notices.',
@@ -2050,6 +2087,25 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         description: 'Update the name, instruction, and timing of an active task within the original Session binding without activating the Session or changing saved deliveries.\n\nEach supplied field replaces its stored value; an omitted field keeps it. A name or instruction change alone does not reset the committed target. A Session a delegated child owns returns the non-mutating `subagent_session` result, so an edit cannot re-arm a task bound to a Session delivery can never reach, and the Web editor can explain the refusal through the ordinary result it already renders.',
         parameters: [{ name: 'request', description: 'Task binding, complete observed record, and any combination of timing, name, and instruction.' }, { name: 'signal', description: 'Cancellation checked after domain readiness and FIFO waits, before persistence begins.' }],
         returns: 'The committed record, unchanged record for a no-op, or a non-mutating input/lookup/conflict/refusal result. Storage and lifecycle failures reject; cancellation after a write starts does not roll it back.',
+      },
+    ],
+  },
+  {
+    key: 'scriptedDrivers',
+    summary: 'Creates synthetic drivers and binds their registration/cleanup to the fixture plugin\'s fiber.',
+    description: 'Creates synthetic drivers and binds their registration/cleanup to the fixture plugin\'s fiber.',
+    methods: [
+      {
+        signature: 'model(id: DriverId, script: readonly ScriptStep<StreamChunk>[]): ScriptedModelDriver',
+        description: 'Create and register one model fixture, without running it.',
+        parameters: [{ name: 'id', description: 'Unique test registry identity and provider route.' }, { name: 'script', description: 'Bounded synthetic output and termination steps.' }],
+        returns: 'Fixture with observable resource counters.',
+      },
+      {
+        signature: 'agent(id: DriverId, script: readonly ScriptStep<ContentBlock>[]): ScriptedAgentDriver',
+        description: 'Create and register one agent fixture, without starting a turn.',
+        parameters: [{ name: 'id', description: 'Unique test registry identity and provider route.' }, { name: 'script', description: 'Bounded synthetic output and termination steps.' }],
+        returns: 'Fixture preserving owned-run disposal and upstream result semantics.',
       },
     ],
   },
@@ -4150,6 +4206,14 @@ export const EVENT_API: readonly EventApiEntry[] = [
     parameters: [{ name: 'sessionId', description: 'Agent and Session identity.' }, { name: 'running', description: 'whether the Agent is running.' }],
   },
   {
+    name: 'api-session/view-opened',
+    mode: 'parallel',
+    signature: '\'api-session/view-opened\'(address: SessionAddress, projections: SessionProjectionBaseline): void | Promise<void>',
+    summary: 'An authorized follow opened an ordinary or subagent Session view, including an already-live Session.',
+    description: 'An authorized follow opened an ordinary or subagent Session view, including an already-live Session. Observers run without delaying snapshot delivery; failures are logged and never reject the follow. This is Host-only.',
+    parameters: [{ name: 'address', description: 'validated durable address being followed.' }, { name: 'projections', description: 'exact projection baseline delivered by this follow.' }],
+  },
+  {
     name: 'app-boot/config-reload',
     mode: 'emit',
     signature: '\'app-boot/config-reload\'(): void',
@@ -4364,6 +4428,14 @@ export const EVENT_API: readonly EventApiEntry[] = [
     summary: 'The provider topology changed: an adapter registered or unregistered routes, or the configurable-provider directory gained or lost entries.',
     description: 'The provider topology changed: an adapter registered or unregistered routes, or the configurable-provider directory gained or lost entries. This payload-free registry notification fires at each commit point (including registration disposal); consumers re-read `listProviders()`, `listModels()`, or `listConfigurableProviders()` for the new state. Observer failures are contained and cannot veto the registry mutation.',
     parameters: [],
+  },
+  {
+    name: 'llm/request-dispatch',
+    mode: 'emit',
+    signature: '\'llm/request-dispatch\'(dispatch: LlmRequestDispatch): void',
+    summary: 'Adapter-observed outgoing settings; excludes prompt, content and credentials.',
+    description: 'Adapter-observed outgoing settings; excludes prompt, content and credentials. Synchronous listeners may reject before the provider sends the request.',
+    parameters: [{ name: 'dispatch', description: 'Prepared payload settings and tool-schema digest.' }],
   },
   {
     name: 'llm/stream',
@@ -4716,6 +4788,18 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'AgentCancelCause',
     declaration: 'export type AgentCancelCause = {\n    readonly kind: \'user\';\n} | {\n    readonly kind: \'parent\';\n} | {\n    readonly kind: \'hook\';\n    readonly reason: string;\n} | {\n    readonly kind: \'disposed\';\n};',
+  },
+  {
+    name: 'AgentDriver',
+    declaration: 'export interface AgentDriver extends Pick<SubagentProvider, \'name\' | \'capabilities\' | \'inheritsParentContext\'> {\n    readonly metadata: DriverMetadata<\'agent\'>;\n    start(request: ResolvedSubagentStartRequest): Promise<AgentDriverRun>;\n    dispose(): Promise<void>;\n}',
+  },
+  {
+    name: 'AgentDriverResult',
+    declaration: 'export interface AgentDriverResult extends SubagentResult {\n    readonly failure?: LlmFailure;\n}',
+  },
+  {
+    name: 'AgentDriverRun',
+    declaration: 'export interface AgentDriverRun extends SubagentRun {\n    readonly result: Promise<AgentDriverResult>;\n}',
   },
   {
     name: 'AgentFactory',
@@ -5422,6 +5506,14 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface DomainTableSpec<K extends string = string, V = unknown> {\n    readonly valueSchema: ZodType<V>;\n    readonly __key?: K;\n}',
   },
   {
+    name: 'DriverId',
+    declaration: 'export type DriverId = Branded<\'AlairaDriverId\'>;',
+  },
+  {
+    name: 'DriverMetadata',
+    declaration: 'export interface DriverMetadata<K extends \'model\' | \'agent\' = \'model\' | \'agent\'> {\n    readonly apiVersion: 1;\n    readonly id: DriverId;\n    readonly kind: K;\n    readonly implementation: Readonly<{\n        name: string;\n        version: string;\n    }>;\n    readonly tools: \'declarative\' | \'host-mediated\' | \'externally-confined\' | \'none\';\n}',
+  },
+  {
     name: 'DshEnvironment',
     declaration: 'export type DshEnvironment = Readonly<Record<DshEnvironmentKey, string>>;',
   },
@@ -5520,6 +5612,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'FinishReasonMap',
     declaration: 'export interface FinishReasonMap {\n    \'stop\': {\n        kind: \'stop\';\n    };\n    \'tool-calls\': {\n        kind: \'tool-calls\';\n    };\n    \'max-tokens\': {\n        kind: \'max-tokens\';\n    };\n    \'aborted\': {\n        kind: \'aborted\';\n        failure: LlmFailure;\n    };\n    \'error\': {\n        kind: \'error\';\n        failure: LlmFailure;\n    };\n}',
+  },
+  {
+    name: 'FixtureResources',
+    declaration: 'export interface FixtureResources {\n    active: number;\n    listeners: number;\n    remaining: number;\n    disposals: number;\n}',
   },
   {
     name: 'FrequencyTooHighError',
@@ -5970,6 +6066,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export interface LlmReasoningEffortInfo {\n    id: ReasoningEffortId;\n    name: string;\n    description?: string;\n}',
   },
   {
+    name: 'LlmRequestDispatch',
+    declaration: 'export interface LlmRequestDispatch extends Pick<GenerateOptions, \'provider\' | \'model\' | \'sessionId\' | \'purpose\'> {\n    parameters: {\n        maxTokens?: number;\n        temperature?: number;\n        topP?: number;\n    };\n    tools: {\n        names: string[];\n        schemaSha256: string;\n    };\n}',
+  },
+  {
     name: 'LlmResolvedModelInfo',
     declaration: 'export interface LlmResolvedModelInfo extends LlmModelInfo {\n    context?: LlmModelContext;\n    defaultMaxTokens?: number;\n    reasoning?: LlmModelReasoningInfo;\n    systemPromptUpdate?: SystemPromptUpdate;\n    toolUpdate?: ToolUpdate;\n}',
   },
@@ -6232,6 +6332,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'ModelCatalogModel',
     declaration: 'export interface ModelCatalogModel {\n    readonly id: string;\n    readonly name: string;\n    readonly description?: string;\n    readonly reasoning?: ModelReasoning;\n}',
+  },
+  {
+    name: 'ModelDriver',
+    declaration: 'export interface ModelDriver extends Pick<LlmAdapter, \'stream\' | \'listModels\' | \'resolveModel\'> {\n    readonly metadata: DriverMetadata<\'model\'>;\n    dispose(): Promise<void>;\n}',
   },
   {
     name: 'ModelMessageSource',
@@ -6958,6 +7062,18 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type ScopeKey = object;',
   },
   {
+    name: 'ScriptedAgentDriver',
+    declaration: 'export class ScriptedAgentDriver implements AgentDriver {\n    readonly metadata: DriverMetadata<\'agent\'>;\n    readonly capabilities: SubagentCapabilities;\n    readonly inheritsParentContext: boolean;\n    constructor(readonly name: DriverId, steps: readonly ScriptStep<ContentBlock>[]);\n    get resources(): FixtureResources;\n    async start(request: ResolvedSubagentStartRequest): Promise<AgentDriverRun>;\n    dispose(): Promise<void>;\n}',
+  },
+  {
+    name: 'ScriptedModelDriver',
+    declaration: 'export class ScriptedModelDriver implements ModelDriver {\n    readonly metadata: DriverMetadata<\'model\'>;\n    constructor(id: DriverId, steps: readonly ScriptStep<StreamChunk>[]);\n    get resources(): FixtureResources;\n    async listModels(provider: string): Promise<LlmModelInfo[]>;\n    async resolveModel(provider: string, model: string, signal?: AbortSignal): Promise<LlmResolvedModelInfo>;\n    stream(options: GenerateOptions): AsyncIterable<StreamChunk>;\n    dispose(): Promise<void>;\n}',
+  },
+  {
+    name: 'ScriptStep',
+    declaration: 'export interface ScriptStep<T> {\n    readonly output?: readonly T[];\n    readonly end: \'success\' | \'error\' | \'abort\';\n}',
+  },
+  {
     name: 'SearchFileMatches',
     declaration: 'export interface SearchFileMatches {\n    path: string;\n    matches: SearchLineMatch[];\n}',
   },
@@ -7435,7 +7551,7 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   },
   {
     name: 'SessionSelectModelRequest',
-    declaration: 'export interface SessionSelectModelRequest extends ModelSelection {\n    readonly sessionId: SessionId;\n}',
+    declaration: 'export interface SessionSelectModelRequest extends ModelSelection {\n    readonly sessionId: SessionId;\n    readonly onlyIfUnselected?: true;\n}',
   },
   {
     name: 'SessionSelectModelValue',

@@ -1,0 +1,92 @@
+# Alaira drivers
+
+English | [中文](alaira-drivers.zh.md)
+
+The optional [kernel-contracts](../../packages/alaira/kernel-contracts/README.md) service exposes `ctx.alairaDrivers`. It registers versioned implementations and reports declarations without probing or starting backends. Model operations reuse [LLM streaming](llm-streaming.md); delegated runs reuse the [subagent](../../packages/subagent/subagent/README.md) request and ownership protocol. Driver types are declared in `packages/alaira/kernel-contracts/src/types.ts`; they do not introduce a parallel message or session format.
+
+The registering plugin owns its returned disposer through `ctx.effect`. Resolution fails while cleanup is in progress or has failed, and the identity remains reserved until cleanup succeeds. Metadata does not certify native readiness or grant filesystem, network or tool permissions. Native resource owners and the tool execution pipeline retain those responsibilities.
+
+Driver audit inputs contain host-assigned invocation/session/driver identities, admission origin, phase, time and native readback facts. The sink's append promise represents a committed write. Storage, authenticated principal binding, tool approval and retention belong to the host audit implementation. Drivers do not receive authority to forge audit, policy or verification decisions through this declaration.
+
+Conformance helpers check streamed completion, owned agent-result disposal and audit append-prefix preservation. [Synthetic fixtures](../../packages/test-support/driver-fake/README.md) exercise failure and cleanup paths without native resources. Hardware, provider, OS confinement and durable-storage claims require their owning implementation's independent evidence.
+
+<!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
+
+<a id="cordis-surface"></a>
+
+## Cordis API
+
+Generated from source by `scripts/gen-cordis-catalog.ts` (verified fresh by `pnpm run verify-cordis-catalog` in doc-sync; regenerate with `pnpm run gen-cordis-catalog`) — the language sides differ only in locale-specific paired document paths. Signature blocks use a `ts cordis-catalog` fence and keep the original source JSDoc; dispatch modes are defined in the [primer](../cordis-primer.md#dispatch-modes), and the framework-inherited `ctx` API lives in [cordis-api/inherited.md](../cordis-api/inherited.md).
+
+<a id="ctxalairadrivers--driverregistry"></a>
+
+### `ctx.alairaDrivers` — `DriverRegistry`
+
+Drivers remain reserved and unavailable if their cleanup cannot confirm resource release.
+
+```ts cordis-catalog
+/**
+ * Register one model driver; the owning plugin attaches the returned cleanup with `ctx.effect`.
+ * @param driver Existing adapter operations plus versioned identity and disposal.
+ * @returns Idempotent cleanup that removes the entry only after owned resources are released.
+ */
+registerModel(driver: ModelDriver): () => Promise<void>
+
+/**
+ * Register one agent driver without starting a task.
+ * @param driver Upstream subagent operations plus versioned identity and disposal.
+ * @returns Idempotent cleanup to attach to the registering plugin's fiber.
+ */
+registerAgent(driver: AgentDriver): () => Promise<void>
+
+/**
+ * Resolve an available model driver, without loading it.
+ * @param id Host registry identity.
+ * @returns Registered implementation; absent or disposing registrations fail visibly.
+ */
+model(id: DriverId): ModelDriver
+
+/**
+ * Resolve an available agent driver, without starting a process.
+ * @param id Host registry identity.
+ * @returns Registered implementation; no fallback provider is selected.
+ */
+agent(id: DriverId): AgentDriver
+
+/**
+ * Enumerate declarations without invoking any native inventory or credential provider.
+ * @returns Detached metadata and registration cleanup state; these are not native readiness claims.
+ */
+list(): { metadata: DriverMetadata; disposing: boolean }[]
+```
+
+Source: [`packages/alaira/kernel-contracts/src/index.ts`](../../packages/alaira/kernel-contracts/src/index.ts)
+
+<a id="ctxscripteddrivers--scripteddrivers"></a>
+
+### `ctx.scriptedDrivers` — `ScriptedDrivers`
+
+Creates synthetic drivers and binds their registration/cleanup to the fixture plugin's fiber.
+
+```ts cordis-catalog
+/**
+ * Create and register one model fixture, without running it.
+ * @param id Unique test registry identity and provider route.
+ * @param script Bounded synthetic output and termination steps.
+ * @returns Fixture with observable resource counters.
+ */
+model(id: DriverId, script: readonly ScriptStep<StreamChunk>[]): ScriptedModelDriver
+
+/**
+ * Create and register one agent fixture, without starting a turn.
+ * @param id Unique test registry identity and provider route.
+ * @param script Bounded synthetic output and termination steps.
+ * @returns Fixture preserving owned-run disposal and upstream result semantics.
+ */
+agent(id: DriverId, script: readonly ScriptStep<ContentBlock>[]): ScriptedAgentDriver
+```
+
+Types: [ContentBlock](llm-streaming.md) · [StreamChunk](llm-streaming.md)
+
+Source: [`packages/test-support/driver-fake/src/index.ts`](../../packages/test-support/driver-fake/src/index.ts)
+<!-- END GENERATED cordis-surface -->

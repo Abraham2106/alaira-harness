@@ -75,7 +75,11 @@ declare module '@deepseek-ai/cordis' {
      */
     'llm/stream'(this: LlmRuntime, options: GenerateOptions, next: () => AsyncIterable<StreamChunk>): AsyncIterable<StreamChunk>
 
-    /** Adapter-observed outgoing settings; excludes prompt, content and credentials. */
+    /** Adapter-observed outgoing settings; excludes prompt, content and credentials.
+     * Synchronous listeners may reject before the provider sends the request.
+     * @mode emit
+     * @param dispatch Prepared payload settings and tool-schema digest.
+     */
     'llm/request-dispatch'(dispatch: LlmRequestDispatch): void
 
   }
