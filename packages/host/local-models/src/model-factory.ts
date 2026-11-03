@@ -110,9 +110,10 @@ export function planModelProfile(
       if(sliding&&(!info.window||info.keySwa===undefined))return null
       const slidingWindow=info.window
       const keyWidth=sliding?info.keySwa:info.key
-      if(sliding&&slidingWindow===undefined)return null
+      const tokens=sliding ? (slidingWindow===undefined ? undefined : Math.min(context,slidingWindow)) : context
+      if(tokens===undefined)return null
       if(keyWidth===undefined)return null
-      total+=info.heads*(keyWidth+(sliding?(info.valueSwa??info.value):info.value))*(sliding?Math.min(context,slidingWindow):context)*(cacheType==='q8_0'?34/32:2)
+      total+=info.heads*(keyWidth+(sliding?(info.valueSwa??info.value):info.value))*tokens*(cacheType==='q8_0'?34/32:2)
     }
     return Math.ceil(total)
   }

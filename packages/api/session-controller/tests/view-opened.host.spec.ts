@@ -25,7 +25,7 @@ describe('Session view opening', () => {
     const selected = { provider: 'local', model: 'downloaded-model' }
     session.append('model/selection', selected)
     const unfinished = Promise.withResolvers<undefined>()
-    onTestFinished(() => unfinished.resolve())
+    onTestFinished(() => unfinished.resolve(undefined))
     const opened = vi.fn(() => unfinished.promise)
     ctx.on('api-session/view-opened', opened)
     const address = { kind: 'session' as const, sessionId: session.id }

@@ -26,6 +26,7 @@
  * @module dsh-llm-pi-ai/adapter
  */
 
+import { createHash } from 'node:crypto'
 import type {
   Api,
   AuthContext,
@@ -50,6 +51,7 @@ import type {
   LlmModelInfo,
   LlmProviderInfo,
   LlmResolvedModelInfo,
+  LlmRequestDispatch,
   PreparedAdapterCall,
   ReasoningEffortId as ReasoningEffortIdType,
   ResolvedRetryPolicy,
@@ -113,6 +115,8 @@ export interface PiAiAdapterOptions {
    * conversion because its stored replay state is unusable by this build.
    */
   onReplayDegrade?: (detail: { provider: string; model: string; reason: string }) => void
+  /** Observe content-free OpenAI-completions payload settings before sending; throwing rejects dispatch. */
+  onRequestDispatch?: (dispatch: LlmRequestDispatch) => void
 }
 
 /** The two auth injectables a pi-ai collection is built with. */
@@ -367,6 +371,7 @@ export class PiAiAdapter extends LlmAdapter {
     // the one it started with and the next call picks up the new one.
     const profile = this.profileOf(snapshot, options.provider)
     const model = this.modelOf(snapshot, options.provider, options.model)
+    const sampling = profile.configuredSampling.get(options.model)
     const updates = conversationUpdates(model)
     // pi-ai collapses Anthropic tool updates without an initially active declaration.
     const tools = options.tools ?? []
@@ -415,6 +420,8 @@ export class PiAiAdapter extends LlmAdapter {
         }, onReplayDegrade)
       const events = snapshot.models.streamSimple(model, context, {
         ...profileOptions(profile, reasoning, apiKey),
+        ...sampling?.temperature === undefined ? {} : { temperature: sampling.temperature },
+        ...sampling?.topP === undefined ? {} : { samplingParams: { top_p: sampling.topP } },
         ...options.temperature === undefined ? {} : { temperature: options.temperature },
         ...options.maxTokens === undefined ? {} : { maxTokens: options.maxTokens },
         ...options.sessionId === undefined ? {} : { sessionId: String(options.sessionId) },
@@ -422,6 +429,41 @@ export class PiAiAdapter extends LlmAdapter {
         // Profile headers are deployment-owned; attribution names are
         // Harness-owned and therefore win collisions.
         headers: requestHeaders(profile.headers),
+        ...model.api !== 'openai-completions' ? {} : { onPayload: (payload: unknown) => {
+          if (typeof payload !== 'object' || payload === null) throw new LlmError('Invalid pi-ai request payload', 'INVALID_REQUEST')
+          if (options.maxTokens !== undefined) {
+            const capField = Reflect.has(payload, 'max_tokens') ? 'max_tokens' : 'max_completion_tokens'
+            if (!Reflect.has(payload, capField)) throw new LlmError('Missing pi-ai output cap', 'INVALID_REQUEST')
+            Reflect.set(payload, capField, options.maxTokens)
+          }
+          const wireTools = Reflect.get(payload, 'tools') ?? []
+          if (!Array.isArray(wireTools)) throw new LlmError('Invalid pi-ai tool declarations', 'INVALID_REQUEST')
+          const names = wireTools.map((tool) => {
+            const fn = typeof tool === 'object' && tool !== null ? Reflect.get(tool, 'function') : undefined
+            const name = typeof fn === 'object' && fn !== null ? Reflect.get(fn, 'name') : undefined
+            if (typeof name !== 'string') throw new LlmError('Unsupported pi-ai tool declaration', 'INVALID_REQUEST')
+            return name
+          })
+          const maxTokens = Reflect.get(payload, 'max_tokens') ?? Reflect.get(payload, 'max_completion_tokens')
+          const temperature = Reflect.get(payload, 'temperature')
+          const topP = Reflect.get(payload, 'top_p')
+          this.config.onRequestDispatch?.({
+            provider: options.provider,
+            model: options.model,
+            ...options.sessionId === undefined ? {} : { sessionId: options.sessionId },
+            ...options.purpose === undefined ? {} : { purpose: options.purpose },
+            parameters: {
+              ...typeof maxTokens !== 'number' ? {} : { maxTokens },
+              ...typeof temperature !== 'number' ? {} : { temperature },
+              ...typeof topP !== 'number' ? {} : { topP },
+            },
+            tools: {
+              names,
+              schemaSha256: createHash('sha256').update(JSON.stringify(wireTools)).digest('hex'),
+            },
+          })
+          return undefined
+        } },
       })
       const iterator = toStreamChunks(events, model.contextWindow, options.signal, model.id)[Symbol.asyncIterator]()
       let exhausted = false

@@ -35,6 +35,12 @@ kind: "package-reference"
 
 ### 配置提供方路由
 
+模型条目和 `modelOverrides` 可指定 `temperature`（0–2）与 `topP`（大于 0 且不超过 1）。这些默认值属于不可变的提供方快照；请求中的 temperature 优先。Top-p 只支持 `openai-completions`，其他协议会拒绝该配置，并通过 SDK sampling 参数传递。这两个字段不改变原生模型加载或上下文长度。
+
+对于 OpenAI-completions，请求负载保留 Harness 显式指定的输出 token 上限，不让 SDK 的上下文估算静默降低已冻结的请求值。未指定上限时保留 SDK 默认行为。上下文溢出仍由提供方判定并通过现有恢复流程处理，原生上下文和提供方限制继续生效。
+
+适配器在发送 OpenAI-completions 负载前发布不含内容的 `llm/request-dispatch` 观察结果。仅报告存在的输出上限、temperature 和 top-p；工具名称与 SHA-256 来自实际发送的协议 schema。同步监听器可拒绝发送。该进程内观察不含凭据或消息内容，也不会启动遥测或独立网络请求。
+
 每个 profile 都可以设置 `retryPolicy`；省略时使用 normal mode、最多重试五次。`apiKeyEnv` 是按请求经 harness 凭据 seam 解析的凭据引用，因此配置文件绝不包含密钥；解析为空的引用会让请求以 `MISSING_CREDENTIAL` 失败。省略它会让路由保持已配置但无密钥（configured-but-keyless）状态，对已安装目录路由而言即交由 pi-ai 提供方原生的环境发现。
 
 ```yaml
