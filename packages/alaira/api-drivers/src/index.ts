@@ -40,7 +40,7 @@ function validateConfig(config:ApiDriversConfig):ApiDriversConfig{
 /** Tariffs are explicit deployment configuration; a missing or expired tariff never authorizes a request. */
 export class ApiDrivers extends Service {
   static inject=['llm','alairaDrivers']
-  static Config:z<ApiDriversConfig>=z.transform(Schema,validateConfig)
+  static Config:z<ApiDriversConfig>=z.transform(Schema,validateConfig,true).default({})
   private readonly providers:Set<string>
   private readonly policies:Map<string,Map<string,RequestPolicy>>
 

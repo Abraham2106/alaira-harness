@@ -28,7 +28,10 @@ const request:GenerateOptions={
   messages:[{ role:'user',content:[{ type:'text',text:'Hello' }] }],
 }
 
-async function setup(price:RequestPolicy|null=policy,provider:'openrouter'|'deepseek-official'='openrouter',hold=false){
+async function setup(
+  price:RequestPolicy|null=policy,provider:'openrouter'|'deepseek-official'='openrouter',
+  options:{ hold?:boolean;bare?:boolean }={},
+){
   const prefix=join(tmpdir(),'alaira-api-loader-'),root=await mkdtemp(prefix),ctx=new Context()
   const requests:unknown[]=[]
   let started!:()=>void
@@ -53,7 +56,7 @@ async function setup(price:RequestPolicy|null=policy,provider:'openrouter'|'deep
       res.end();return
     }
     res.write(`data: ${JSON.stringify({ choices:[{ index:0,delta:{ content:'OK' },finish_reason:null }] })}\n\n`)
-    if(hold)return
+    if(options.hold)return
     res.write(`data: ${JSON.stringify({ choices:[{ index:0,delta:{},finish_reason:'stop' }],usage:{ prompt_tokens:2,completion_tokens:1 } })}\n\n`)
     res.end('data: [DONE]\n\n')
   })
@@ -80,7 +83,9 @@ async function setup(price:RequestPolicy|null=policy,provider:'openrouter'|'deep
     provider==='openrouter'?{ id:'pi-ai',name:'fixture-pi-ai',config:{ providers:{ openrouter:profile } } }
       :{ id:'deepseek',name:'fixture-deepseek',config:{ baseURL:profile.baseURL,apiKeyEnv:'ALAIRA_API_FIXTURE_KEY',
         models:[{ id:request.model,contextWindow:4096,maxTokens:32 }] } },
-    { id:'api',name:'fixture-api',config:{ providers:[provider],policies:price?{ [provider]:{ [request.model]:price } }:{} } },
+    { id:'api',name:'fixture-api',...(options.bare?{}:{
+      config:{ providers:[provider],policies:price?{ [provider]:{ [request.model]:price } }:{} },
+    }) },
   ]
   const path=join(root,'cordis.yml')
   await writeFile(path,JSON.stringify(rows))
@@ -145,6 +150,13 @@ it('rejects absent or excessive output limits before dispatch',async()=>{
   expect(requests).toHaveLength(0)
 })
 
+it('materializes the bare web row defaults through Loader without issuing a request',async()=>{
+  const { ctx,requests }=await setup(policy,'openrouter',{ bare:true })
+  expect(ctx.alairaApiDrivers.status()).toHaveLength(2)
+  expect(ctx.alairaApiDrivers.status().every(row=>row.configuredModels===0)).toBe(true)
+  expect(requests).toHaveLength(0)
+})
+
 it('disposes a paused consumer and removes its registration through the owning fiber',async()=>{
   const { ctx }=await setup()
   const registry=ctx.alairaDrivers
@@ -156,7 +168,7 @@ it('disposes a paused consumer and removes its registration through the owning f
 })
 
 it.each(['cancel','deadline'])('classifies API bridge %s and terminates iteration',async(mode)=>{
-  const { ctx,received }=await setup(policy,'openrouter',true)
+  const { ctx,received }=await setup(policy,'openrouter',{ hold:true })
   const driver=ctx.alairaDrivers.model(brandString<DriverId>('api:openrouter'))
   const caller=new AbortController()
   using bound=deadline(caller.signal,1000,DriverError.deadlineCode)
