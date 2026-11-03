@@ -271,3 +271,9 @@ This Dev Note is non-authoritative working context: undecided directions and not
 - The `compat` switch set is pinned to pi-ai's compat types by drift gates; an upstream upgrade that adds a field, gives a further protocol a compat type, or widens a value union fails the build until someone classifies it.
 
 </details>
+
+When Harness supplies an explicit output-token cap, the OpenAI-compatible payload preserves that cap. pi-ai's separate context estimate and 4096-token safety margin must not silently lower the frozen request value after it is recorded. Requests without an explicit cap retain SDK defaults. Real context overflow remains provider-authoritative and follows the existing recovery path; this does not enlarge the configured native context or bypass provider limits.
+
+Model entries and modelOverrides accept optional `temperature` (0–2) and `topP` (>0–1). These defaults belong to the immutable resolved provider snapshot. Explicit request temperature takes precedence. Top-p currently requires the resolved `openai-completions` protocol; other protocols reject it rather than silently ignoring it. Top-p is passed through the SDK sampling parameters, while temperature remains the named request option. Neither field changes native model loading or context size. The local-model definition/editor bridge to these sampling fields is tracked separately.
+
+The adapter emits content-free `llm/request-dispatch` observations after constructing the payload and restoring the explicit Harness output cap. Numeric max_tokens/max_completion_tokens, temperature and top_p are reported only when present; tool names and SHA-256 derive from the outgoing wire tool schemas. This is prepared-payload metadata, not provider readback. It is emitted in-process without telemetry or independent network requests.

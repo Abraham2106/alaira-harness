@@ -2,22 +2,12 @@
 
 English | [中文](CONTRIBUTING.zh.md)
 
-Thank you for your interest in contributing to DeepSeek Harness!
+Alaira Harness retains the architecture and MIT attribution of DeepSeek Harness. Read [development setup](docs/alaira/development.md), [architecture](docs/architecture.md) and applicable `AGENTS.md` instructions before making changes.
 
-We deeply believe in the power of open source communities, and that belief has shaped this project from the very beginning.
+Keep changes focused. Use existing Cordis extension points, brand slots and adapters rather than changing the agent loop for product-specific behavior. Preserve the upstream directory layout and internal package identifiers; follow [UPSTREAM.md](UPSTREAM.md) when integrating original-project changes.
 
-DeepSeek Harness is still at an early stage and under active development. We are sorry that we cannot accept external pull requests at the moment. However, contributing code to this repository is far from the only way to help. There are many other ways to get involved:
+Use generic fixtures. Do not submit account credentials, device identifiers, personal file paths, model weights, session transcripts or build payloads. Personal permissions, GPU choices and storage settings belong outside Git. See the [publication boundary](docs/alaira/publication.md).
 
-- Identify and report issues or bugs in GitHub Discussions:
-  - Upvote discussions that you would like to bring to the team's attention. We are a very small team and may not be able to reply to every post, but we monitor them and consider them when allocating resources.
-- Contribute to the ecosystem:
-  - Create a plugin that excites you and share it with others:
-    - Associate your GitHub project with the `dsh-plugin` topic to help others discover your plugin.
-  - Write blog posts and how-to guides about DeepSeek Harness.
-  - Answer questions and help other members of the community.
+Build affected packages and run focused checks appropriate to the change under the [testing policy](docs/testing.md). State the commands run and limitations in the change description. Changes to native engines require evidence for the relevant hardware and format; catalog metadata alone does not prove inference support. Keep public setup and configuration documentation current.
 
-DeepSeek Harness is designed to be deeply customizable. We do not believe that packages in the official repository are inherently more important than packages created by the community. You may consider this repository an idea, an official showcase, and a source of inspiration, but not a mandate from us.
-
-We have already seen exciting projects emerge from the community, and we hope to see the ecosystem continue to grow in its own directions.
-
-Into the unknown.
+Do not change telemetry/session-upload defaults or introduce a required cloud account for local inference. Preserve license notices and document third-party runtime and model requirements. Submit Alaira changes to the Alaira repository once its destination is configured, not to upstream automatically.

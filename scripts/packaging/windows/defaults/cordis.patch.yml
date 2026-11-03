@@ -1,0 +1,53 @@
+# Product defaults only. Existing installations keep their own preferences.
+- id: sandbox-policy
+  config:
+    mode: workspace-write
+    workspaceRoot: !!js process.env.DSH_WORKSPACE_ROOT || process.cwd()
+
+- id: approval
+  config:
+    policy: ask
+
+- id: workspace-controller
+  config:
+    documentsDirectory: !!js process.env.DSH_WORKSPACE_ROOT || process.cwd()
+
+- id: session-log-deepseek
+  config:
+    enabled: false
+
+- id: session-telemetry-otel
+  disabled: true
+
+- id: otel
+  disabled: true
+
+- id: desktop-product-telemetry
+  disabled: true
+
+- id: product-analytics
+  disabled: true
+
+- id: plugin-package-inventory-deepseek
+  disabled: true
+
+- id: ui-settings-models
+  config:
+    credentialOnboarding: false
+
+- id: ui-settings-account
+  disabled: true
+
+- id: alaira-local-models
+  config:
+    dataDirectory: !!js "process.env.DSH_HOME + '/alaira'"
+    modelsRoot: !!js "(process.env.LOCALAPPDATA || process.env.HOME || process.cwd()) + '/Alaira/models'"
+    ollamaBaseURL: http://127.0.0.1:11434
+    llamaDevice: auto
+    llamaContextWindow: 65536
+    llamaMaxTokens: 8192
+    llamaPreloadOnChatOpen: false
+    qvacContextWindow: 16384
+    qvacDevice: cpu
+    qvacProbeTimeoutMs: 60000
+    ollamaContextWindow: 16384

@@ -25,6 +25,14 @@ This package renders the changed-files card a finished turn ends with — the fi
 <a id="use-this-package"></a>
 ## Use this package
 
+### Artifacts
+
+The `artifact` tool creates session-owned SVG, Markdown and static HTML documents. A completed turn shows one card per document updated in that turn. Open a card to inspect the preview or source, choose a retained revision, follow Latest, or download the original source. Source and revision history come from the existing journal through an authenticated JSON route; they do not depend on workspace files or native desktop applications.
+
+Previews use an opaque iframe with no scripts, network, filesystem or tool bridge. HTML and SVG are sanitized with the existing DOMPurify dependency; Markdown is parsed with micromark and sanitized through the same path. External images, fonts, forms and navigation are blocked. SVG supports internal references; script, animation and foreignObject content is removed. Malformed SVG shows a preview error while Code and Download remain available. Downloads contain original source, which is not subject to preview restrictions when opened elsewhere. React/JSX and interactive JavaScript are outside this renderer's contract.
+
+The panel requests only revisions newer than its last received revision while open. Older application versions can reject sessions containing the new required artifact event; do not assume downgrade support. Existing sessions without artifacts remain compatible.
+
 Mount this plugin alongside `ui-conversation` and the Host [workspace-changes](../../deliverables/workspace-changes/README.md) plugin; a finished turn then ends with the changed-files card between the closing message's body and its action footer. Without a served summary — a turn that changed no file, the plugin composed out, or a Host restarted since the turn ran — the card is absent and only deliveries and prose links remain; outside a git repository the summary lists file-tool edits only.
 
 Changed-file and delivery entry cards and hover previews follow the [R16 preview-card rule](../../../docs/ui-radius.md#radius-scale); their file-icon tiles use the same rule’s R10 exception. Each retains the same contour on hover.

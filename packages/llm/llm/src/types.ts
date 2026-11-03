@@ -569,3 +569,11 @@ export interface GenerateOptions {
    */
   purpose?: 'compaction' | 'session-title'
 }
+
+/** Content-free observation at an adapter's prepared payload boundary.
+ * Values are sent settings, not native engine readback or proof of task success.
+ */
+export interface LlmRequestDispatch extends Pick<GenerateOptions, 'provider' | 'model' | 'sessionId' | 'purpose'> {
+  parameters: { maxTokens?: number; temperature?: number; topP?: number }
+  tools: { names: string[]; schemaSha256: string }
+}

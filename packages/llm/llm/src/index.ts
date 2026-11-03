@@ -11,6 +11,7 @@ import { Remote, RemoteError, TypertRemoteService } from '@deepseek-ai/dsh-typer
 import { deepFreeze } from '@deepseek-ai/dsh-util-values'
 import type {
   GenerateOptions,
+  LlmRequestDispatch,
   RequestMessage,
   LlmConfigurableProvider,
   LlmDiscoveredModel,
@@ -73,6 +74,9 @@ declare module '@deepseek-ai/cordis' {
      * @mode waterfall
      */
     'llm/stream'(this: LlmRuntime, options: GenerateOptions, next: () => AsyncIterable<StreamChunk>): AsyncIterable<StreamChunk>
+
+    /** Adapter-observed outgoing settings; excludes prompt, content and credentials. */
+    'llm/request-dispatch'(dispatch: LlmRequestDispatch): void
 
   }
 }

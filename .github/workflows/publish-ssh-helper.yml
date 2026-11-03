@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   validate:
+    if: github.repository == 'deepseek-ai/deepseek-harness'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.source.outputs.version }}

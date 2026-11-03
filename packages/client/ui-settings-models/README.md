@@ -11,6 +11,8 @@ Desktop product events use the optional [product analytics service](../product-a
 
 ## Summary
 
+The local-model workspace also contributes explicit **Load** / **Unload** controls beside each chat's existing model selector. Engine observations govern availability and message submission; a suspended model remains unloadable and can wake on send. An unavailable or changed model blocks sending with an instruction to load it. Local settings expose automatic loading on chat open (off by default) and the resident-model limit (one by default). Resource polling ends when the control leaves the mounted conversation; cloud selections do not use these controls. The [Host plugin](../../host/local-models/) owns the engine lifecycle and memory policy.
+
 `dsh-client-ui-settings-models` is the Models settings page of the dsh web client: users configure API keys (stored write-only under the profile's credential reference), edit each provider's model list, and hand-declare custom pi-ai routes, with provider rows and one editor card at a time. The page joins the provider directory, the settings document, and the credential descriptions into one shared snapshot, so a row's state stays consistent across all three. It also walks first-run users through two ordered dialogs — a versioned preview notice and the conditional official-DeepSeek credential step.
 
 ## Table of Contents
@@ -27,6 +29,20 @@ Desktop product events use the optional [product analytics service](../product-a
 <a id="use-this-package"></a>
 ## Use this package
 
+### Local models in Alaira Harness
+
+Settings → Local models adds engine detection, a downloaded-model library and an online Hugging Face GGUF catalogue inside the existing Harness settings shell. Browser startup does not automatically require a DeepSeek account or API key; cloud credential setup remains available explicitly. The local service must be enabled for this section to load.
+
+Local model settings reuse the Harness section layout and shared icons. Engine rows expose primary actions; hardware, storage, import controls, metadata and compatibility notes expand on demand. Library and Marketplace keep their main content directly below the tabs.
+
+For a downloaded GGUF, **Use in chat** asks the local service to install and configure llama.cpp, load the exact verified library entry, validate chat and save the default for new conversations. Preparation progress and cancellation remain visible while this request runs, including from Library. Marketplace has a direct Nemotron E4B entry; catalogue files still come from the online service with immutable revisions and SHA-256. A matching verified library checksum offers **Use in chat** instead of downloading the same weights again. QVAC and Ollama remain available as alternative engines.
+
+The page shows actual engine availability, installed models, local hardware, the persistent model folder and the model selected for new conversations. Ollama installation and process controls call the local service; Stop is offered only for a process owned by this app. Existing GGUF files can be registered by absolute path, imported into Ollama, or removed from the library without deleting the original. Optional folder migration copies verified files and preserves originals.
+
+Marketplace searches send search terms to Hugging Face through the local backend. Hardware stays local. File inspection distinguishes GGUF format from quantization and precision, shows an advisory memory estimate, and requires an immutable revision and a trusted SHA-256 before download. Downloads support pause, resume and removal through the backend queue. Cached catalogue responses are marked offline. Download counts and likes are popularity signals; they are not benchmark rankings.
+
+Selecting an installed model changes the default for new conversations. Engine or model failures remain explicit and do not silently select a cloud provider. Installation has a busy state and a cancellation control while the local service reports an active installation. Downloaded GGUF files can request a native QVAC memory assessment; reasons and assumptions remain visible alongside its advisory verdict. Full verification requires a compatible installed model; rendering catalogue metadata alone does not establish successful inference.
+
 Saving credentials or a custom provider preserves the selected model. The user can select an available model from the composer.
 
 DeepSeek Account appears first and DeepSeek second in the provider list; third-party providers retain their directory order.
@@ -37,7 +53,7 @@ A provider with a stored catalog error remains visible with its diagnostic and e
 
 After Apply closes an editor, its saved status appears when the current provider, settings, and credential snapshot is ready. Opening any row's editor, adding a provider, and opening a removal confirmation wait for that refresh. A newly opened Models section, or one retrying after a page-load failure, waits for a ready snapshot before mounting editors. A background refresh preserves an open draft while its editor remains mounted; a failed page load or provider removal can close it.
 
-Host configuration `credentialOnboarding` defaults to `true`. The Electron preload marker suppresses automatic credential onboarding and the Web welcome notice; Models settings and explicit API-key editing remain available. The [account plugin](../ui-settings-account/README.md#desktop-onboarding) owns the Desktop introduction. Other native shells can disable only the credential step with `credentialOnboarding: false`. Host publishes this public boolean through `webserver/index-inject`, and Client validates it before registering dialogs. It is page initialization data, not a durable completion marker.
+Host configuration `credentialOnboarding` defaults to `false`. The Electron preload marker suppresses automatic credential onboarding and the Web welcome notice; Models settings and explicit API-key editing remain available. The [account plugin](../ui-settings-account/README.md#desktop-onboarding) owns the Desktop introduction. Other native shells can disable only the credential step with `credentialOnboarding: false`. Host publishes this public boolean through `webserver/index-inject`, and Client validates it before registering dialogs. It is page initialization data, not a durable completion marker.
 
 ### API keys
 
@@ -150,3 +166,21 @@ These limits define the editor's field coverage and the page's reach; they are c
 None.
 
 </details>
+
+## Local execution controls
+
+The local-model settings view includes a model-wide llama.cpp defaults disclosure. Load parameters are separated from generation parameters; planned and native-applied context/cache settings are labelled independently. Changed load defaults expose an explicit reload action. Blank fields restore automatic defaults, while generation defaults apply to subsequent requests. A response for another selected model never populates the editor. QVAC health checks require the explicit Check engine action; status polling does not initialize its native worker.
+
+The performance disclosure polls local observations while open: native llama.cpp load time, host-observed first output, effective request-wide tokens/s and provider output counts. System RAM, Harness process RSS and device-wide NVIDIA VRAM have separate labels. Missing measurements display a dash. The rate includes queue and prompt processing and does not claim native decoding throughput. Measurements remain local and are not durable experiment profiles.
+
+The saved execution profiles disclosure captures the last completed local llama.cpp conversation request and offers portable JSON import/export and explicit Restore & load. Restoring unloads first; mismatching runtimes, devices, applied load settings or later conversation parameters/tool schemas are reported. Detach removes reproducibility checks without modifying the defaults. Exported records exclude chat identities, personal paths, credentials and raw tool schemas. Auxiliary title/compaction requests are excluded from saved conversation measurements.
+
+The optional LM Studio row connects to an already running local server, with a root address and optional in-memory token. Refresh updates the model inventory without unloading; Disconnect releases owned instances. Its library entries use native model keys rather than display names for selection. The existing chat memory buttons control the selected instance through the common local-engine registry. Model settings and reproducible capture remain limited by the backend capabilities actually implemented; connecting LM Studio does not certify model or tool compatibility.
+
+The performance panel separates last successful coordinated preparation from available native load timing. Preparation is measured after the engine confirms residency and is not published for superseded actions. Warm preparation may be short; it is not labelled as a cold load.
+
+Local metrics show the requested output cap when known and a truncation warning when the adapter finishes with max-tokens. Stream completion does not certify task completion.
+
+The shared model-configuration disclosure supports native Ollama manifest definitions. It offers generation output/temperature/top-p only, labels the deployment context policy separately from engine-observed context, and states that native generation readback is unavailable. It hides unsupported load, cache and thinking controls. Configuration resources verify session, provider and model identity before rendering; edits stay local until Save. Ollama generation changes do not require a weight reload.
+
+Performance metrics distinguish server-native decode rate/prompt evaluation from the effective request rate. Profile capture availability comes from the owner API; provider/model identity prevents stale capability UI when switching engines. Unsupported capture stays disabled with its reason while saved profiles remain restorable.

@@ -1,0 +1,11 @@
+.root { display: flex; flex-direction: column; height: 100%; min-height: 0; color: var(--dsw-alias-label-primary); }
+.header, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--dsw-alias-border-l2); }
+.title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.views { display: flex; gap: 4px; }
+.revisions { display: flex; align-items: center; gap: 8px; color: var(--dsw-alias-label-secondary); font-size: 12px; }
+.revisions select { max-width: 130px; padding: 4px 8px; color: var(--dsw-alias-label-primary); background: var(--dsw-alias-bg-layer-2); border: 1px solid var(--dsw-alias-border-l3); border-radius: 6px; font: inherit; }
+.notice { margin: 8px 16px; color: var(--dsw-alias-label-tertiary); font-size: 11px; }
+.frame { flex: 1; min-height: 240px; width: 100%; border: 0; background: white; }
+.code { flex: 1; min-height: 0; margin: 0; padding: 16px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.6 monospace; }
+.error { margin: 16px; color: var(--dsw-alias-state-error-primary); }
+@container (max-width: 420px) { .toolbar { flex-wrap: wrap; } }

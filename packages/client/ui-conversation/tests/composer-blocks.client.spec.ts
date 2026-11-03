@@ -5,6 +5,15 @@ import { ComposerBlockRegistry } from '../src/client/input/blocks.ts'
 const SESSION = 'blocked-session' as SessionId
 
 describe('ComposerBlockRegistry', () => {
+  it('preserves another plugin block when a local model becomes ready', () => {
+    const registry = new ComposerBlockRegistry()
+    registry.set(SESSION, { reason: 'Permission required' }, 'permissions')
+    registry.set(SESSION, { reason: 'Load a model first' }, 'local-model')
+    registry.set(SESSION, undefined, 'local-model')
+    expect(registry.storeFor(SESSION).getSnapshot()).toEqual({ reason: 'Permission required' })
+    registry.set(SESSION, undefined, 'permissions')
+    expect(registry.storeFor(SESSION).getSnapshot()).toBeUndefined()
+  })
   it('republishes only when the copy changes', () => {
     const registry = new ComposerBlockRegistry()
     const listener = vi.fn()

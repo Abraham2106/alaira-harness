@@ -6,6 +6,10 @@
 
 源码：[`packages/deliverables/tool-present/src/types.ts`](../../packages/deliverables/tool-present/src/types.ts)、[`packages/deliverables/workspace-changes/src/types.ts`](../../packages/deliverables/workspace-changes/src/types.ts)
 
+## 文档修订
+
+`artifact` 工具追加 `artifacts/revision`，包含完整 `ArtifactRevision`：文档标识、调用工具标识、轮次、标题、格式、修订号和源码。更新要求预期的上一修订号，并保持在同一会话及格式中。修订分配和追加之间没有异步间隙。普通会话日志负责持久化；该记录不进入模型可见表面。查看器通过认证的 `/api/artifacts` JSON 端点读取记录，并在隔离的静态文档中渲染源码。这与保留当前工作区文件引用的 `present` 独立。
+
 ## `PresentedFile`：一条声明的交付
 
 ```ts type-equiv

@@ -11,6 +11,8 @@ English | [中文](README.zh.md)
 
 Use `present` to declare final files accessible through the Session filesystem, including files created through shell commands. Users open the current source files in their default application. The tool records paths and optional descriptions without copying file contents.
 
+The same scoped plugin provides `artifact` for complete SVG, Markdown and static HTML documents inside the conversation. Unlike a file declaration, each artifact revision stores its source in the Session journal and remains available independently of workspace files. The Web deliverables plugin displays its card, isolated preview, code and download.
+
 ## Table of Contents
 
 - [Use this package](#use-this-package)
@@ -40,6 +42,8 @@ Mount it in an agent's Cordis composition with `tools`, `fs`, and the `turnBound
 | Field | Default | Meaning |
 |---|---|---|
 | `maxFiles` | `8` | Positive maximum file count per call |
+| `maxArtifactBytes` | `262144` | Maximum UTF-8 source bytes per artifact revision, configurable up to 1048576 |
+| `maxArtifactRevisions` | `64` | Maximum retained revisions per artifact, configurable up to 256 |
 
 The file-count limit is validated at mount. The tool requires an agent Session with a workspace and an open turn. Delivery belongs to the calling Session; a parent must call `present` itself to declare files created by a subagent.
 
@@ -68,6 +72,20 @@ The pure `./types` entry declares `PresentedFile` and the Session event without 
 
 <a id="model-experience"></a>
 ## Model Experience
+
+### artifact
+
+#### What the model sees
+
+Supply a title, format (`svg`, `markdown` or `html`) and complete source content. The result returns `artifact_id` and `revision`; reuse both as `artifact_id` and `expected_revision` when updating. The tool rejects cross-conversation IDs, stale revisions, unsupported formats and oversized content. Revisions retain the original format. Preview blocks scripts, network, file access and tool access; use ordinary file tools for project edits.
+
+#### Token effect
+
+The source appears in tool arguments. The result contains only identity and revision metadata; the artifact journal record does not enter model messages a second time. The source is also stored in that record for viewer replay, increasing log storage with each revision.
+
+#### KV Cache effect
+
+The additional tool schema is stable for the mount lifetime. Creating or updating an artifact appends arguments and a short result without rewriting the existing prompt prefix.
 
 ### present
 

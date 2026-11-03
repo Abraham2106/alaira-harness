@@ -42,21 +42,20 @@ export const ESCALATION_TARGETS: readonly SandboxMode[] = ['workspace-write', 'd
 
 /**
  * Validate the escalation argument pairing a tool schema cannot express:
- * `sandbox_permissions` and `justification` travel together — an approval
- * prompt without a reason, or a reason driving nothing, is a malformed ask —
- * and the justification must be a non-empty sentence.
+ * `sandbox_permissions` requires a non-empty `justification`. A justification
+ * without `sandbox_permissions` is not an escalation: the call keeps the
+ * standing mode, so a model that attaches a stray reason still writes.
  * @param sandboxPermissions - the raw `sandbox_permissions` argument, if given.
  * @param justification - the raw `justification` argument, if given.
  */
 export function validateEscalationArgs(sandboxPermissions: string | undefined, justification: string | undefined): void {
-  if (sandboxPermissions !== undefined && justification === undefined) {
-    throw new Error('invalid escalation: sandbox_permissions requires a justification')
-  }
-  if (justification !== undefined && sandboxPermissions === undefined) {
-    throw new Error('invalid escalation: justification is only valid together with sandbox_permissions')
-  }
-  if (justification !== undefined && justification.trim().length === 0) {
-    throw new Error('invalid justification: expected a non-empty sentence')
+  if (sandboxPermissions !== undefined) {
+    if (justification === undefined) {
+      throw new Error('invalid escalation: sandbox_permissions requires a justification')
+    }
+    if (justification.trim().length === 0) {
+      throw new Error('invalid justification: expected a non-empty sentence')
+    }
   }
 }
 

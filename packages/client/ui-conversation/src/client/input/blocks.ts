@@ -19,13 +19,20 @@ import type { ComposerBlock, ComposerBlocks } from '../contract/composer-blocks.
 /** The per-session composer-block registry (one instance per plugin fiber). */
 export class ComposerBlockRegistry implements ComposerBlocks {
   private readonly stores = new Map<SessionId, SnapshotStore<ComposerBlock | undefined>>()
+  private readonly owners = new Map<SessionId, Map<string, ComposerBlock>>()
 
   /** @inheritdoc */
-  set(sessionId: SessionId, block: ComposerBlock | undefined): void {
+  set(sessionId: SessionId, block: ComposerBlock | undefined, owner = 'legacy'): void {
+    let owners = this.owners.get(sessionId)
+    if (block !== undefined) {
+      if (!owners) { owners = new Map(); this.owners.set(sessionId, owners) }
+      owners.set(owner, block)
+    } else { owners?.delete(owner) }
+    const next = owners?.values().next().value
     const store = this.storeFor(sessionId)
     const current = store.getSnapshot()
-    if (current?.reason === block?.reason) return
-    store.set(block)
+    if (current?.reason === next?.reason) return
+    store.set(next)
   }
 
   /** @inheritdoc */
@@ -40,5 +47,6 @@ export class ComposerBlockRegistry implements ComposerBlocks {
   /** @inheritdoc */
   forget(sessionId: SessionId): void {
     this.stores.delete(sessionId)
+    this.owners.delete(sessionId)
   }
 }
