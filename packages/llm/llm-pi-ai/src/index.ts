@@ -216,6 +216,7 @@ export function apply(ctx: Context, config: Config): void {
   const auth = { credentials: credentialStoreFrom(ctx), authContext: authContextFrom(ctx) }
   const adapter = new PiAiAdapter({
     profiles,
+    onRequestDispatch: (dispatch) => { ctx.emit('llm/request-dispatch', dispatch) },
     resolveApiKey,
     auth,
     resolveAttachments: () => ctx.get('attachments'),
