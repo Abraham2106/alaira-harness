@@ -377,7 +377,8 @@ export class QvacAdapter extends LlmAdapter {
           const stats = event['stats'] as { promptTokens?: number; generatedTokens?: number }
           const promptTokens = stats?.promptTokens
           const generatedTokens = stats?.generatedTokens
-          if (Number.isInteger(promptTokens) && Number.isInteger(generatedTokens) && promptTokens >= 0 && generatedTokens >= 0) {
+          if (typeof promptTokens === 'number' && typeof generatedTokens === 'number'
+            && Number.isInteger(promptTokens) && Number.isInteger(generatedTokens) && promptTokens >= 0 && generatedTokens >= 0) {
             yield { type: 'usage', usage: { inputTokens: promptTokens, outputTokens: generatedTokens } }
           }
         } else if (event['type'] === 'toolError') throw new LlmError('QVAC emitted a malformed tool call.', 'INVALID_RESPONSE')

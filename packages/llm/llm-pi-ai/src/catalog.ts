@@ -613,6 +613,10 @@ export interface PiAiModelProfile {
    * default on its own.
    */
   maxTokens?: number
+  /** Explicit request temperature; the installed catalog does not supply a default. */
+  temperature?: number
+  /** Explicit nucleus sampling for OpenAI-compatible protocols. */
+  topP?: number
   /**
    * Request modalities this model accepts. Absent — or empty, which describes
    * a model that accepts nothing and so states no answer either — keeps the
@@ -842,6 +846,8 @@ export interface RouteCatalog {
    * picked, so only an explicit configuration lands here.
    */
   configuredMaxTokens: ReadonlyMap<string, number>
+  /** Explicit per-model sampling defaults, independent of catalog capabilities. */
+  configuredSampling: ReadonlyMap<string, { temperature?: number; topP?: number }>
 }
 
 /**
@@ -907,6 +913,7 @@ export function resolveRouteModels(
   assertOfferedCompatFields(provider, 'route', request.compat)
   const seen = new Set<string>()
   const configuredMaxTokens = new Map<string, number>()
+  const configuredSampling = new Map<string, { temperature?: number; topP?: number }>()
   const resolveEntry = (entry: PiAiModelProfile): Model<Api> => {
     assertOfferedCompatFields(provider, `model "${entry.id}"`, entry.compat)
     if (entry.id.length === 0) invalid(provider, 'has a model with an empty id')
@@ -937,6 +944,23 @@ export function resolveRouteModels(
     // Only a value the profile named is a deployment choice; the catalog's is
     // the model's capability and stays out of request defaults.
     if (entry.maxTokens !== undefined) configuredMaxTokens.set(entry.id, entry.maxTokens)
+    if (entry.temperature !== undefined && (!Number.isFinite(entry.temperature) || entry.temperature < 0 || entry.temperature > 2)) {
+      invalid(provider, `model "${entry.id}" temperature must be between 0 and 2`)
+    }
+    if (entry.topP !== undefined) {
+      if (!Number.isFinite(entry.topP) || entry.topP <= 0 || entry.topP > 1) {
+        invalid(provider, `model "${entry.id}" topP must be greater than 0 and at most 1`)
+      }
+      if (api !== 'openai-completions') {
+        invalid(provider, `model "${entry.id}" topP requires the openai-completions protocol`)
+      }
+    }
+    if (entry.temperature !== undefined || entry.topP !== undefined) {
+      configuredSampling.set(entry.id, {
+        ...entry.temperature === undefined ? {} : { temperature: entry.temperature },
+        ...entry.topP === undefined ? {} : { topP: entry.topP },
+      })
+    }
     return {
       // The installed entry lays the floor, and the fields below override it.
       // Enumerating instead would silently drop every `Model` field this
@@ -981,5 +1005,5 @@ export function resolveRouteModels(
     invalid(provider, `sets compat "${field}", but no model on the route speaks a protocol that takes it;`
       + ` it exists on ${takers.join(', ')}`)
   }
-  return { models: serviceableModels, configuredMaxTokens, modelErrors }
+  return { models: serviceableModels, configuredMaxTokens, configuredSampling, modelErrors }
 }

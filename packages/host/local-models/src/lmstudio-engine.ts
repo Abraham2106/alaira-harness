@@ -143,7 +143,7 @@ export class LMStudioEngine {
       if(actual.deviceIdentifier!==null)throw new Error('LM Studio returned a remote instance for a local-only load')
       if(!Number.isInteger(actual.contextLength)||actual.contextLength<512||actual.contextLength>context)throw new Error('LM Studio did not respect the requested context bounds')
       const appliedGpu=applied.gpu
-      if(config.gpu&&(!appliedGpu||appliedGpu.mainGpu!==config.gpu.mainGpu||!config.gpu.disabledGpus.every(gpu=>appliedGpu.disabledGpus?.includes(gpu))||appliedGpu.ratio===0||appliedGpu.ratio==='off'))throw new Error('LM Studio did not confirm the requested GPU isolation; the replacement will be unloaded')
+      if(config.gpu&&(!appliedGpu||appliedGpu.mainGpu!==config.gpu.mainGpu||!config.gpu.disabledGpus||!config.gpu.disabledGpus.every(gpu=>appliedGpu.disabledGpus?.includes(gpu))||appliedGpu.ratio===0||appliedGpu.ratio==='off'))throw new Error('LM Studio did not confirm the requested GPU isolation; the replacement will be unloaded')
       this.owned={
         key,
         id,
