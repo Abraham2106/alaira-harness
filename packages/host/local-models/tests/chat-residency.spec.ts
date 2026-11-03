@@ -8,6 +8,8 @@ import { LlamaCppAdapter } from '../src/llama-adapter.ts'
 import type { LlamaCppEndpoint, LlamaCppLifecycle, LlamaCppModel } from '../src/llama-engine.ts'
 import { LlamaCppPool } from '../src/llama-pool.ts'
 import { ChatResidency } from '../src/chat-residency.ts'
+import { LocalEngineRegistry } from '../src/engine-registry.ts'
+import { llamaEngine } from '../src/llama-driver.ts'
 
 const cleanups: (() => Promise<void>)[] = []
 vi.mock('node:fs/promises', async (importOriginal) => {
@@ -39,6 +41,12 @@ class NativeFixture {
   async dispose() { await this.stop() }
 }
 
+function enginesFor(pool:LlamaCppPool,adapter:LlamaCppAdapter):LocalEngineRegistry{
+  const engines=new LocalEngineRegistry(adapter)
+  engines.register(llamaEngine(pool,adapter))
+  return engines
+}
+
 async function setup() {
   const directory = await mkdtemp(join(tmpdir(), 'alaira-chat-residency-'))
   const events: string[] = []
@@ -48,10 +56,11 @@ async function setup() {
   const selections = new Map([['chat-a', { provider: 'alaira-llamacpp', model: 'a' }], ['chat-b', { provider: 'alaira-llamacpp', model: 'b' }], ['chat-broken', { provider: 'alaira-llamacpp', model: 'broken' }]])
   const path = join(directory, 'chat-settings.v1.json')
   const selection = async (id: string) => { const selected = selections.get(id); if (!selected) throw new Error('Unknown chat'); return selected }
-  const subject = new ChatResidency(path, pool, adapter, selection, { autoLoadOnChatOpen: false, maxResidentModels: 1 }, async () => {})
+  const engines=enginesFor(pool,adapter)
+  const subject = new ChatResidency(path, engines, selection, { autoLoadOnChatOpen: false, maxResidentModels: 1 }, async () => {})
   await subject.init()
   cleanups.push(async () => { await adapter.dispose(); await pool.dispose(); await rm(directory, { recursive: true, force: true }) })
-  return { subject, pool, adapter, events, natives, selections, path, directory }
+  return { subject, pool, adapter, engines, events, natives, selections, path, directory }
 }
 
 it('requires Load on a cold chat and retains selection after Unload', async () => {
@@ -69,6 +78,17 @@ it('does not present unknown native residency as a successful unload', async () 
   const native = await pool.status()
   vi.spyOn(pool, 'modelStatus').mockResolvedValue({ ...native, residency: 'unknown' })
   expect(await subject.state('chat-a')).toMatchObject({ state: 'error', canSend: false })
+})
+
+it('keeps a failed load attached to its provider when another engine uses the same alias',async()=>{
+  const { subject,engines,selections }=await setup()
+  engines.register({
+    provider:'alternate',state:async()=>({ state:'unloaded' }),load:async()=>{},unload:async()=>{},residents:async()=>[],
+  })
+  selections.set('alternate-chat',{ provider:'alternate',model:'broken' })
+  await expect(subject.load('chat-broken')).rejects.toThrow('Native allocation failed')
+  expect(await subject.state('alternate-chat')).toMatchObject({ state:'unloaded',canSend:false })
+  expect((await subject.state('alternate-chat')).error).toBeUndefined()
 })
 
 it('waits for the previous process exit before another chat loads its different model', async () => {
@@ -137,7 +157,7 @@ it('retains the captured chat model when another chat changes the global default
   const durable = new Map<string, { provider: string; model: string }>()
   const selected = async (id: string) => durable.get(id) ?? { provider: 'alaira-llamacpp', model: defaultModel }
   const remember = async (id: string, value: { provider: string; model: string }) => { if (!durable.has(id)) durable.set(id, value) }
-  const subject = new ChatResidency(path, pool, adapter, selected, { autoLoadOnChatOpen: false, maxResidentModels: 1 }, remember)
+  const subject = new ChatResidency(path, enginesFor(pool,adapter), selected, { autoLoadOnChatOpen: false, maxResidentModels: 1 }, remember)
   await subject.init(); await subject.load('blank')
   defaultModel = 'b'
   expect(await subject.state('blank')).toMatchObject({ model: 'a', canSend: true })
@@ -176,7 +196,7 @@ it('ignores a slow old chat lookup after a newer chat has opened', async () => {
   const { pool, adapter, selections, path } = await setup()
   let release!: () => void
   const gate = new Promise<void>((resolve) => { release = resolve })
-  const subject = new ChatResidency(path, pool, adapter, async (id) => { if (id === 'chat-b') await gate; return selections.get(id)! }, { autoLoadOnChatOpen: false, maxResidentModels: 1 }, async () => {})
+  const subject = new ChatResidency(path, enginesFor(pool,adapter), async (id) => { if (id === 'chat-b') await gate; return selections.get(id)! }, { autoLoadOnChatOpen: false, maxResidentModels: 1 }, async () => {})
   await subject.init(); await subject.load('chat-a')
   const old = subject.opened('chat-b')
   await subject.opened('chat-a')
@@ -213,8 +233,7 @@ it('ignores an older slow Unload after a newer explicit Load', async () => {
   let delay = false
   const subject = new ChatResidency(
     path,
-    pool,
-    adapter,
+    enginesFor(pool,adapter),
     async (id) => {
       if (delay) { delay = false; began(); await gate };
       return selections.get(id)!
