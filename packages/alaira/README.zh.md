@@ -14,5 +14,6 @@ kind: "package-group"
 | 包 | 职责 |
 | --- | --- |
 | [kernel-contracts](kernel-contracts/README.zh.md) | 带版本的驱动声明与 Cordis 管理的注册 |
+| [api-drivers](api-drivers/README.zh.md) | 已有 API 路由与显式的每次请求估算费用准入 |
 
 [驱动子系统](../../docs/subsystems/alaira-drivers.zh.md) 定义这些声明与上游模型、子 agent 和主机审计的关系。合成提供方属于 test-support，不包含在已发布 profile 中。

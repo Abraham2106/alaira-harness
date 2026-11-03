@@ -14,5 +14,6 @@ This group owns optional Alaira orchestration over existing Harness services. It
 | Package | Responsibility |
 | --- | --- |
 | [kernel-contracts](kernel-contracts/README.md) | Versioned driver declarations and Cordis-owned registration |
+| [api-drivers](api-drivers/README.md) | Existing API routes with explicit estimated per-request cost admission |
 
 The [driver subsystem](../../docs/subsystems/alaira-drivers.md) defines how these declarations relate to upstream models, subagents and host-owned audit. Synthetic providers belong to test-support and are excluded from shipped profiles.
