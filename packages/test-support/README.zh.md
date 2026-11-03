@@ -24,6 +24,7 @@ test-support 组为仓库测试提供确定且无须密钥的真实产品测试�
 
 | 包 | 职责 |
 |---|---|
+| [`driver-fake`](driver-fake/README.zh.md) | 不进入已发布 profile 的合成模型、agent 一致性与清理测试设施 |
 | [`session-snapshot`](session-snapshot/README.zh.md) | 为 profile 驱动的测试提供 session-log 快照支持与协议适配器 |
 | [`agent-loop-testkit`](agent-loop-testkit/README.zh.md) | 为运行具体 AgentLoop 的测试提供共享先决服务 |
 | [`client-runtime`](client-runtime/README.zh.md) | 为浏览器功能测试提供 jsdom slot 测试台 |

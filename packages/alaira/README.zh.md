@@ -1,0 +1,18 @@
+---
+description: "面向开发者的 Alaira 包索引：基于上游 Harness 服务的驱动注册与编排。"
+kind: "package-group"
+---
+
+# Alaira 扩展
+
+[English](README.md) | 中文
+
+## 概述
+
+本组通过已有 Harness 服务实现可选的 Alaira 编排，不替代上游 agent 循环、LLM 类型、会话持久化或工具执行器。
+
+| 包 | 职责 |
+| --- | --- |
+| [kernel-contracts](kernel-contracts/README.zh.md) | 带版本的驱动声明与 Cordis 管理的注册 |
+
+[驱动子系统](../../docs/subsystems/alaira-drivers.zh.md) 定义这些声明与上游模型、子 agent 和主机审计的关系。合成提供方属于 test-support，不包含在已发布 profile 中。

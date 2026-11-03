@@ -24,6 +24,7 @@ The test-support group gives repository tests deterministic, keyless ways to exe
 
 | Package | Role |
 |---|---|
+| [`driver-fake`](driver-fake/README.md) | Synthetic model/agent driver conformance and cleanup fixtures, excluded from shipped profiles |
 | [`session-snapshot`](session-snapshot/README.md) | Provides session-log snapshot support and protocol adapters for profile-driven tests |
 | [`agent-loop-testkit`](agent-loop-testkit/README.md) | Provides the shared prerequisite services for tests that exercise the concrete AgentLoop |
 | [`client-runtime`](client-runtime/README.md) | Provides the jsdom slot test bench for browser feature specs |

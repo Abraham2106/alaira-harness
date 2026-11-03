@@ -1,0 +1,48 @@
+---
+description: "Register versioned model and agent drivers over existing Harness protocols, with owned cleanup and conformance checks."
+kind: "package-reference"
+---
+
+# Alaira kernel drivers
+
+English | [中文](README.zh.md)
+
+## Summary
+
+Optional Cordis service `alairaDrivers` owns discovery and registration of versioned model and agent drivers. No shipped profile mounts it implicitly. Registration never loads a model, starts a child, connects a provider or grants tool permissions.
+
+## Protocols and ownership
+
+`ModelDriver` reuses `LlmAdapter.stream/listModels/resolveModel`, including `GenerateOptions`, `StreamChunk` and `ToolSchema`. `AgentDriver` reuses the upstream subagent request, parent Agent, capabilities and owned-run lifecycle. Its result adds an optional existing `LlmFailure` so a deadline remains distinguishable from caller cancellation without changing upstream stop reasons. Metadata carries API version1 and the implementation's identity; declarations alone do not prove backend compatibility.
+
+The registering plugin attaches `registerModel` or `registerAgent` cleanup with `ctx.effect`. Duplicate identities within a driver kind fail. Cleanup is idempotent, waits for `driver.dispose()`, and removes the registration only after successful release. During cleanup, and after a cleanup failure, resolution fails and the identity remains reserved. This registry does not implement GPU scheduling or native residency.
+
+Compose a caller signal and deadline through `dsh-timeout.deadline` using `DriverError.deadlineCode`, and dispose the deadline at the operation's end. Pass only its `signal` to the existing request. `DriverError.fromSignal` maps the winning deadline to `TIMEOUT` and caller cancellation to `ABORTED`, without exposing the caller's reason. Adapters remain responsible for stopping native work and awaiting resource release.
+
+## Tools, events and audit
+
+Models emit upstream tool-call blocks; they do not execute host tools. Agent permissions remain the host's responsibility. `DriverTool` and `DriverSessionEvent` reuse upstream declarations without introducing persistence events. `DriverAuditRecord` and `DriverAuditSink` define content-free, host-authored invocation facts and a committed append obligation; this package does not implement a durable audit backend. Native engine/model/version/device facts must come from readback, not inference from a successful registration.
+
+## Conformance
+
+`src/conformance.ts` exercises discovery/resolution, complete streamed outcomes, owned agent-result cleanup and audit append-prefix preservation through a supplied writer/readback. Consumer suites must also exercise error, cancellation, deadline and disposal against their implementation. The synthetic suite lives in `packages/test-support/driver-fake`; passing it does not certify a real provider, durable storage or resource release on hardware.
+
+## Model Experience
+
+### Driver registration
+
+#### What the model sees
+
+Nothing. `DriverMetadata` stays host-side; requests and streamed outputs retain `GenerateOptions` and `StreamChunk`.
+
+#### Token effect
+
+None from registration or discovery.
+
+#### KV Cache effect
+
+None. Registration does not load or unload weights or change prompts.
+
+## Known Limitations and Deferred Work
+
+The service is opt-in and supplies no adapters, policy enforcement, GPU queue or persistent audit writer. Failed cleanup deliberately retains an unavailable registration; the owning backend must diagnose and recover its resources before it can safely be replaced. Conformance of llama.cpp, APIs and CLI adapters is established in their owning packages, not by these declarations.

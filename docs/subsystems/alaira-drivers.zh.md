@@ -1,0 +1,92 @@
+# Alaira 驱动
+
+[English](alaira-drivers.md) | 中文
+
+可选的 [kernel-contracts](../../packages/alaira/kernel-contracts/README.zh.md) 服务提供 `ctx.alairaDrivers`，注册带版本的实现并返回声明，不探测或启动后端。模型操作复用 [LLM 流式协议](llm-streaming.zh.md)，委派执行复用[子 agent](../../packages/subagent/subagent/README.zh.md)的请求与所有权协议。驱动类型声明位于 `packages/alaira/kernel-contracts/src/types.ts`，不引入平行的消息或会话格式。
+
+注册插件通过 `ctx.effect` 管理返回的释放函数。清理期间或失败后解析会失败，标识保留至清理成功。元数据不能证明原生就绪，也不授予文件系统、网络或工具权限；这些职责仍属于原生资源所有者和工具执行流水线。
+
+驱动审计输入包含主机分配的调用、会话、驱动标识，以及准入来源、阶段、时间和原生读取事实。追加 Promise 表示写入已提交。存储、认证主体绑定、工具审批与保留策略由主机审计实现负责。这些声明不授予驱动伪造审计、权限或验证决定的权力。
+
+一致性辅助函数检查流终态、agent 结果句柄释放和审计追加前缀保留。[合成测试设施](../../packages/test-support/driver-fake/README.zh.md)在不使用原生资源的情况下测试失败和清理路径。硬件、提供方、操作系统隔离和持久化存储声明必须由各自实现提供独立证据。
+
+<!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
+
+<a id="cordis-surface"></a>
+
+## Cordis API
+
+Generated from source by `scripts/gen-cordis-catalog.ts` (verified fresh by `pnpm run verify-cordis-catalog` in doc-sync; regenerate with `pnpm run gen-cordis-catalog`) — the language sides differ only in locale-specific paired document paths. Signature blocks use a `ts cordis-catalog` fence and keep the original source JSDoc; dispatch modes are defined in the [primer](../cordis-primer.zh.md#dispatch-modes), and the framework-inherited `ctx` API lives in [cordis-api/inherited.md](../cordis-api/inherited.md).
+
+<a id="ctxalairadrivers--driverregistry"></a>
+
+### `ctx.alairaDrivers` — `DriverRegistry`
+
+Drivers remain reserved and unavailable if their cleanup cannot confirm resource release.
+
+```ts cordis-catalog
+/**
+ * Register one model driver; the owning plugin attaches the returned cleanup with `ctx.effect`.
+ * @param driver Existing adapter operations plus versioned identity and disposal.
+ * @returns Idempotent cleanup that removes the entry only after owned resources are released.
+ */
+registerModel(driver: ModelDriver): () => Promise<void>
+
+/**
+ * Register one agent driver without starting a task.
+ * @param driver Upstream subagent operations plus versioned identity and disposal.
+ * @returns Idempotent cleanup to attach to the registering plugin's fiber.
+ */
+registerAgent(driver: AgentDriver): () => Promise<void>
+
+/**
+ * Resolve an available model driver, without loading it.
+ * @param id Host registry identity.
+ * @returns Registered implementation; absent or disposing registrations fail visibly.
+ */
+model(id: DriverId): ModelDriver
+
+/**
+ * Resolve an available agent driver, without starting a process.
+ * @param id Host registry identity.
+ * @returns Registered implementation; no fallback provider is selected.
+ */
+agent(id: DriverId): AgentDriver
+
+/**
+ * Enumerate declarations without invoking any native inventory or credential provider.
+ * @returns Detached metadata and registration cleanup state; these are not native readiness claims.
+ */
+list(): { metadata: DriverMetadata; disposing: boolean }[]
+```
+
+Source: [`packages/alaira/kernel-contracts/src/index.ts`](../../packages/alaira/kernel-contracts/src/index.ts)
+
+<a id="ctxscripteddrivers--scripteddrivers"></a>
+
+### `ctx.scriptedDrivers` — `ScriptedDrivers`
+
+Creates synthetic drivers and binds their registration/cleanup to the fixture plugin's fiber.
+
+```ts cordis-catalog
+/**
+ * Create and register one model fixture, without running it.
+ * @param id Unique test registry identity and provider route.
+ * @param script Bounded synthetic output and termination steps.
+ * @returns Fixture with observable resource counters.
+ */
+model(id: DriverId, script: readonly ScriptStep<StreamChunk>[]): ScriptedModelDriver
+
+/**
+ * Create and register one agent fixture, without starting a turn.
+ * @param id Unique test registry identity and provider route.
+ * @param script Bounded synthetic output and termination steps.
+ * @returns Fixture preserving owned-run disposal and upstream result semantics.
+ */
+agent(id: DriverId, script: readonly ScriptStep<ContentBlock>[]): ScriptedAgentDriver
+```
+
+Types: [ContentBlock](llm-streaming.zh.md) · [StreamChunk](llm-streaming.zh.md)
+
+Source: [`packages/test-support/driver-fake/src/index.ts`](../../packages/test-support/driver-fake/src/index.ts)
+<!-- END GENERATED cordis-surface -->

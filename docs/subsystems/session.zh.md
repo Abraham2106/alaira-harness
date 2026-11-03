@@ -1246,6 +1246,28 @@ Types: [SessionId](core.zh.md)
 
 Source: [`packages/api/session-controller/src/types.ts`](../../packages/api/session-controller/src/types.ts)
 
+<a id="api-sessionview-opened--parallel"></a>
+
+#### `api-session/view-opened` — parallel
+
+An authorized follow opened an ordinary or subagent Session view, including an already-live Session. Observers run without delaying snapshot delivery; failures are logged and never reject the follow. This is Host-only.
+
+```ts cordis-catalog
+/**
+ * An authorized follow opened an ordinary or subagent Session view, including
+ * an already-live Session. Observers run without delaying snapshot delivery;
+ * failures are logged and never reject the follow. This is Host-only.
+ * @mode parallel
+ * @param address - validated durable address being followed.
+ * @param projections - exact projection baseline delivered by this follow.
+ */
+'api-session/view-opened'(address: SessionAddress, projections: SessionProjectionBaseline): void | Promise<void>
+```
+
+Types: [SessionAddress](session-query.zh.md) · [SessionProjectionBaseline](session-query.zh.md)
+
+Source: [`packages/api/session-controller/src/types.ts`](../../packages/api/session-controller/src/types.ts)
+
 <a id="session-events"></a>
 
 ### `session/*` events

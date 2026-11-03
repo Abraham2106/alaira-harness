@@ -1176,6 +1176,23 @@ The provider topology changed: an adapter registered or unregistered routes, or 
 
 Source: [`packages/llm/llm/src/types.ts`](../../packages/llm/llm/src/types.ts)
 
+<a id="llmrequest-dispatch--emit"></a>
+
+#### `llm/request-dispatch` — emit
+
+Adapter-observed outgoing settings; excludes prompt, content and credentials. Synchronous listeners may reject before the provider sends the request.
+
+```ts cordis-catalog
+/** Adapter-observed outgoing settings; excludes prompt, content and credentials.
+ * Synchronous listeners may reject before the provider sends the request.
+ * @mode emit
+ * @param dispatch Prepared payload settings and tool-schema digest.
+ */
+'llm/request-dispatch'(dispatch: LlmRequestDispatch): void
+```
+
+Source: [`packages/llm/llm/src/index.ts`](../../packages/llm/llm/src/index.ts)
+
 <a id="llmstream--waterfall"></a>
 
 #### `llm/stream` — waterfall

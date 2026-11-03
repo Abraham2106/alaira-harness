@@ -28,6 +28,10 @@
     // not declaration path aliases, keep each package/vendor source compiled
     // under its own tsconfig boundary.
     "paths": {
+      "@deepseek-ai/dsh-alaira-kernel-contracts": ["./packages/alaira/kernel-contracts/src/index.ts"],
+      "@deepseek-ai/dsh-alaira-kernel-contracts/src/*": ["./packages/alaira/kernel-contracts/src/*"],
+      "@deepseek-ai/dsh-driver-fake": ["./packages/test-support/driver-fake/src/index.ts"],
+      "@deepseek-ai/dsh-driver-fake/src/*": ["./packages/test-support/driver-fake/src/*"],
       "@deepseek-ai/dsh-host-local-models": ["./packages/host/local-models/src/index.ts"],
       "@deepseek-ai/dsh-host-local-models/src/*": ["./packages/host/local-models/src/*"],
       "@deepseek-ai/dsh-client-ui-entry-customization": ["./packages/client/ui-entry-customization/src/index.ts"],
