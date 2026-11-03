@@ -51,6 +51,7 @@ export { REGION_BEGIN, REGION_END }
  */
 export const SERVICE_PAGE: Record<string, string> = {
   alairaDrivers: 'alaira-drivers.md',
+  alairaApiDrivers: 'alaira-drivers.md',
   scriptedDrivers: 'alaira-drivers.md',
   translator: 'translation.md',
   cotTranslation: 'translation.md',
@@ -291,6 +292,9 @@ export const LINK_MAP: Readonly<Record<string, string>> = {
   LlmRequestDispatch: 'llm-streaming.md',
   DriverId: 'alaira-drivers.md',
   DriverMetadata: 'alaira-drivers.md',
+  ApiDriversConfig: 'alaira-drivers.md',
+  RequestPolicy: 'alaira-drivers.md',
+  RequestEstimate: 'alaira-drivers.md',
   ModelDriver: 'alaira-drivers.md',
   AgentDriver: 'alaira-drivers.md',
   AgentDriverRun: 'alaira-drivers.md',

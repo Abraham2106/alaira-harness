@@ -10,6 +10,8 @@ Driver audit inputs contain host-assigned invocation/session/driver identities, 
 
 Conformance helpers check streamed completion, owned agent-result disposal and audit append-prefix preservation. [Synthetic fixtures](../../packages/test-support/driver-fake/README.md) exercise failure and cleanup paths without native resources. Hardware, provider, OS confinement and durable-storage claims require their owning implementation's independent evidence.
 
+The [API-driver service](../../packages/alaira/api-drivers/README.md) publishes existing provider routes through the same model protocol. Its guard checks explicit estimated per-request costs on protected `llm.stream` calls; tariffs are deployment declarations. Provider adapters retain credentials and transport ownership, while each bridge owns cancellation and iterator cleanup. Registration and status inspection make no provider requests. These checks do not certify a provider invoice or replace live provider evidence.
+
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
 <a id="cordis-surface"></a>
@@ -17,6 +19,21 @@ Conformance helpers check streamed completion, owned agent-result disposal and a
 ## Cordis API
 
 Generated from source by `scripts/gen-cordis-catalog.ts` (verified fresh by `pnpm run verify-cordis-catalog` in doc-sync; regenerate with `pnpm run gen-cordis-catalog`) — the language sides differ only in locale-specific paired document paths. Signature blocks use a `ts cordis-catalog` fence and keep the original source JSDoc; dispatch modes are defined in the [primer](../cordis-primer.md#dispatch-modes), and the framework-inherited `ctx` API lives in [cordis-api/inherited.md](../cordis-api/inherited.md).
+
+<a id="ctxalairaapidrivers--apidrivers"></a>
+
+### `ctx.alairaApiDrivers` — `ApiDrivers`
+
+Tariffs are explicit deployment configuration; a missing or expired tariff never authorizes a request.
+
+```ts cordis-catalog
+/** Inspect declarations without resolving credentials, loading catalogs or making network requests.
+ * @returns Protected routes, registration facts and the count of explicitly configured model tariffs.
+ */
+status():{ provider:string;adapterRegistered:boolean;configuredModels:number }[]
+```
+
+Source: [`packages/alaira/api-drivers/src/index.ts`](../../packages/alaira/api-drivers/src/index.ts)
 
 <a id="ctxalairadrivers--driverregistry"></a>
 

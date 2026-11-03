@@ -391,6 +391,19 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'alairaApiDrivers',
+    summary: 'Tariffs are explicit deployment configuration; a missing or expired tariff never authorizes a request.',
+    description: 'Tariffs are explicit deployment configuration; a missing or expired tariff never authorizes a request.',
+    methods: [
+      {
+        signature: 'status():{ provider:string;adapterRegistered:boolean;configuredModels:number }[]',
+        description: 'Inspect declarations without resolving credentials, loading catalogs or making network requests.',
+        parameters: [],
+        returns: 'Protected routes, registration facts and the count of explicitly configured model tariffs.',
+      },
+    ],
+  },
+  {
     key: 'alairaDrivers',
     summary: 'Drivers remain reserved and unavailable if their cleanup cannot confirm resource release.',
     description: 'Drivers remain reserved and unavailable if their cleanup cannot confirm resource release.',
