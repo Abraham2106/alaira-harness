@@ -3,14 +3,32 @@ import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { LlmError, type GenerateOptions } from '@deepseek-ai/dsh-llm'
-import type { LlamaCppAdapter } from './llama-adapter.ts'
-import type { LlamaCppPool } from './llama-pool.ts'
 import { object } from './catalog.ts'
 
 /** Durable preferences; residency itself is always queried from the native process. */
 export interface ChatLoadPreferences { autoLoadOnChatOpen: boolean; maxResidentModels: number }
 /** Selection owned and persisted by the existing Session controller. */
 export interface ChatModelSelection { provider: string; model: string }
+/** Native memory port; implementations retain ownership of processes and confirm release before resolving. */
+export interface ChatModelMemory {
+  /** Owned resident aliases; querying does not start or wake a model. */
+  readonly residentModels: readonly string[]
+  /** Read native state without waking; absence means this owner has no slot for the model. */
+  modelStatus(model: string): Promise<{ residency: string; error?: string | undefined } | undefined>
+  /** Apply capacity only after excess native processes have exited. */
+  resize(maximum: number): Promise<void>
+  /** Stop one alias or all owned models, awaiting native process exit. */
+  stop(model?: string): Promise<unknown>
+}
+/** Preparation port; serialization belongs to the shared engine scheduler, not a concrete transport. */
+export interface ChatModelPreparation {
+  /** Prepare or reuse a model; superseded preparation does not cancel active generations. */
+  prepare(model: string): Promise<void>
+  /** Cancel only the named background preparation. */
+  cancelPreparation(model: string): void
+  /** Serialize native control with admitted generation and load operations. */
+  control<T>(action: () => Promise<T>): Promise<T>
+}
 /** Native memory operations for additional installed local engines, sharing the llama adapter queue. */
 export interface AdditionalChatEngines {
   supports(provider:string):boolean
@@ -39,7 +57,7 @@ export class ChatResidency {
   private actionRevision = 0
   private viewRevision = 0
 
-  constructor(private readonly path: string, private readonly pool: LlamaCppPool, private readonly adapter: LlamaCppAdapter,
+  constructor(private readonly path: string, private readonly pool: ChatModelMemory, private readonly adapter: ChatModelPreparation,
     private readonly selection: (sessionId: string) => Promise<ChatModelSelection>, initial: ChatLoadPreferences,
     private readonly remember: (sessionId: string, selected: ChatModelSelection) => Promise<void>,
     private readonly additional?:AdditionalChatEngines,
@@ -111,9 +129,11 @@ export class ChatResidency {
     }
     const actual = await this.pool.modelStatus(selected.model)
     const healthy = actual?.residency === 'ready' || actual?.residency === 'sleeping'
+    const recognized = !actual || ['ready', 'sleeping', 'loading', 'unloading', 'unloaded', 'error'].includes(actual.residency)
     const error = healthy ? undefined : this.errors.get(selected.model) ?? actual?.error
+      ?? (!recognized || actual?.residency === 'error' ? 'The native engine could not confirm model residency. Retry Load.' : undefined)
     const state = this.unloading.has(selected.model) || actual?.residency === 'unloading' ? 'unloading'
-      : this.loading.has(selected.model) ? 'loading'
+      : this.loading.has(selected.model) || actual?.residency === 'loading' ? 'loading'
         : actual?.residency === 'ready' || actual?.residency === 'sleeping' ? actual.residency
           : error ? 'error' : 'unloaded'
     return { ...base, supported: true, state, canSend: state === 'ready' || state === 'sleeping', ...(error ? { error } : {}) }

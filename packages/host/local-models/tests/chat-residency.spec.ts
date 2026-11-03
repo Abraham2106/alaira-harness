@@ -64,6 +64,13 @@ it('requires Load on a cold chat and retains selection after Unload', async () =
   expect(events).toEqual(['load:a', 'exit:a'])
 })
 
+it('does not present unknown native residency as a successful unload', async () => {
+  const { subject, pool } = await setup()
+  const native = await pool.status()
+  vi.spyOn(pool, 'modelStatus').mockResolvedValue({ ...native, residency: 'unknown' })
+  expect(await subject.state('chat-a')).toMatchObject({ state: 'error', canSend: false })
+})
+
 it('waits for the previous process exit before another chat loads its different model', async () => {
   const { subject, events } = await setup()
   await subject.load('chat-a')
