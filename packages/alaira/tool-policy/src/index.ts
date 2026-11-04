@@ -11,6 +11,7 @@ import type {} from '@deepseek-ai/dsh-api-session-controller'
 import type {} from '@deepseek-ai/dsh-user-approval'
 import type { RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
 import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { GenerateOptions,StreamChunk } from '@deepseek-ai/dsh-llm'
 import type {} from '@deepseek-ai/dsh-subagent'
 
 /** Host-owned effect classification; a label never certifies native confinement. */
@@ -93,6 +94,9 @@ export class ToolPolicy extends Service {
         throw new Error('Non-local model request authority is unavailable')
       }
       return next()
+    })
+    owner.inject(['llm'],(ctx)=>{
+      ctx.on('llm/stream',(request,next)=>this.auditModel(request,next))
     })
     owner.effect(()=>owner.tools.guard(execution=>this.denial(execution)))
     owner.on('tools/execute',async(execution,next)=>{
@@ -195,6 +199,48 @@ export class ToolPolicy extends Service {
       return this.admissions.get(authority.source.kind)===authority.source
         &&!authority.value.signal.aborted&&authority.value.alive()
     }catch{return false}
+  }
+
+  private async *auditModel(request:GenerateOptions,next:()=>AsyncIterable<StreamChunk>):AsyncIterable<StreamChunk>{
+    await this.ready
+    if(!this.healthy)throw new Error('Model audit is unavailable')
+    const agent=this.owner.get('agents')?.currentInitiator()
+    const binding=agent?this.bindings.get(agent.session.id):undefined
+    const authority=agent?this.authorities.get(agent.session.id):undefined
+    const fact={
+      ...(binding??{ actor:brandString<AuditActorId>('host-runtime'),origin:'unknown' as const }),
+      operation:brandString<AuditOperationId>(randomUUID()),
+      ...(agent?{ session:agent.session.id }:{}),
+      action:'model/'+createHash('sha256').update(JSON.stringify([request.provider,request.model])).digest('hex').slice(0,24),
+      policy:this.config.revision,
+    }
+    const append=async(phase:AuditFact['phase'],result:AuditFact['result'])=>{
+      try{await this.owner.alairaAudit.append({ ...fact,phase,result })}
+      catch(error){this.healthy=false;throw error}
+    }
+    if(agent&&(!binding||binding.origin!=='local'&&(!authority||!this.alive(authority)))){
+      await append('decision','deny')
+      throw new Error('Model request has no live authenticated authority')
+    }
+    await append('decision','allow')
+    let result:AuditFact['result']='cancelled'
+    let terminal=false
+    try{
+      request.signal?.throwIfAborted()
+      if(binding&&binding.origin!=='local'&&(!authority||!this.alive(authority))){
+        result='deny'
+        throw new Error('Model authority expired before dispatch')
+      }
+      for await(const chunk of next()){
+        if(chunk.type==='finish'){
+          terminal=true
+          result=chunk.reason.kind==='error'?'failure':chunk.reason.kind==='aborted'?'cancelled':'success'
+        }
+        yield chunk
+      }
+      if(!terminal)result='unavailable'
+    }catch(error){if(result!=='deny')result=request.signal?.aborted?'cancelled':'failure';throw error}
+    finally{await append('outcome',request.signal?.aborted?'cancelled':result)}
   }
 
   private async inheritLocal(agent:Agent):Promise<void>{

@@ -18,6 +18,8 @@ The opt-in [tool-policy service](../../packages/alaira/tool-policy/README.md) co
 
 The optional [Remote Control carrier](../../packages/alaira/remote-control/README.md) binds a separate Tailscale IPv4 listener only after local-daemon verification. It combines a dedicated expiring credential, socket-derived node identity, exact session/endpoint grants and committed admission audit. Its host provider issues prompt leases only to live carrier-owned Peers and revokes them on token rotation/expiry; it deliberately authorizes no tools without a native confinement implementation. It reuses Connection's HTTP bridge and the audited tool policy. Local fixtures do not certify product Gateway dispatch, tailnet reachability or OS confinement.
 
+`AuditStatus` (declared in `packages/alaira/audit/src/types.ts`) reports verified record count, capacity, remaining space, chain head and operation IDs requiring reconciliation. Only trusted host consumers can query status or export a flushed JSONL snapshot; exports never delete retained records. Tool policy observes model streams with content-free correlated decisions and outcomes, using live Agent attribution. A missing terminal outcome remains unavailable rather than successful.
+
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
 <a id="cordis-surface"></a>
@@ -60,6 +62,17 @@ async append(fact:AuditFact):Promise<AuditRecord>
  * @returns Ordered detached records; corruption fails without deleting evidence.
  */
 async read():Promise<AuditRecord[]>
+
+/** Inspect capacity and unfinished effects without replaying them or modifying historical facts.
+ * @returns Verified chain head and operations requiring host reconciliation; admission grants are not actions.
+ */
+async status():Promise<AuditStatus>
+
+/** Export one verified snapshot beside the database through the trusted host capability only.
+ * @param name New basename ending in .jsonl; existing files are never overwritten.
+ * @returns Snapshot count and checksum after flush; no live records are removed or rotated.
+ */
+async exportSnapshot(name:string):Promise<{ records:number;sha256:string }>
 ```
 
 Source: [`packages/alaira/audit/src/index.ts`](../../packages/alaira/audit/src/index.ts)

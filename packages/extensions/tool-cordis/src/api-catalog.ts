@@ -420,6 +420,18 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
         parameters: [],
         returns: 'Ordered detached records; corruption fails without deleting evidence.',
       },
+      {
+        signature: 'async status():Promise<AuditStatus>',
+        description: 'Inspect capacity and unfinished effects without replaying them or modifying historical facts.',
+        parameters: [],
+        returns: 'Verified chain head and operations requiring host reconciliation; admission grants are not actions.',
+      },
+      {
+        signature: 'async exportSnapshot(name:string):Promise<{ records:number;sha256:string }>',
+        description: 'Export one verified snapshot beside the database through the trusted host capability only.',
+        parameters: [{ name: 'name', description: 'New basename ending in .jsonl; existing files are never overwritten.' }],
+        returns: 'Snapshot count and checksum after flush; no live records are removed or rotated.',
+      },
     ],
   },
   {
@@ -5078,6 +5090,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'AuditRecord',
     declaration: 'export interface AuditRecord {\n    version: 1;\n    sequence: number;\n    at: string;\n    previous: string;\n    digest: string;\n    fact: AuditFact;\n}',
+  },
+  {
+    name: 'AuditStatus',
+    declaration: 'export interface AuditStatus {\n    records: number;\n    capacity: number;\n    remaining: number;\n    head: string;\n    reconciliation: AuditOperationId[];\n}',
   },
   {
     name: 'AuthorizationEntry',

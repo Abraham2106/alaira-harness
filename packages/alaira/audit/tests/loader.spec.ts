@@ -1,7 +1,8 @@
 import { Context } from '@deepseek-ai/cordis'
 import Loader,{ type ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
 import { mountRootInclude } from '@deepseek-ai/dsh-app-boot'
-import { mkdtemp,writeFile,rm } from 'node:fs/promises'
+import { mkdtemp,writeFile,readFile,rm } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -42,8 +43,23 @@ it('boots host audit through Loader and retains a committed observation after fi
     policy:'policy-1',phase:'decision',result:'deny',
   })
   expect(await service.read()).toEqual([record])
+  expect(await service.status()).toEqual({
+    records:1,capacity:10,remaining:9,head:record.digest,reconciliation:[],
+  })
+  const unfinished=await service.append({ ...record.fact,phase:'decision',result:'allow' })
+  expect((await service.status()).reconciliation).toEqual([record.fact.operation])
+  const exported=await service.exportSnapshot('checkpoint.jsonl')
+  const contents=await readFile(join(root,'checkpoint.jsonl'),'utf8')
+  expect(contents.trim().split('\n').map(line=>JSON.parse(line) as unknown)).toEqual([record,unfinished])
+  expect(exported).toEqual({ records:2,sha256:createHash('sha256').update(contents).digest('hex') })
+  await expect(service.exportSnapshot('checkpoint.jsonl')).rejects.toThrow()
+  await expect(service.exportSnapshot('../escape.jsonl')).rejects.toThrow('basename')
+  await service.append({ ...record.fact,phase:'outcome',result:'unavailable' })
+  expect((await service.status()).reconciliation).toEqual([record.fact.operation])
+  await service.append({ ...record.fact,phase:'outcome',result:'failure' })
+  expect((await service.status()).reconciliation).toEqual([])
   await ctx.fiber.dispose()
   await expect(service.read()).rejects.toThrow('closed')
   const reopened=await AuditLedger.open(database,10)
-  try{expect(reopened.read()).toEqual([record])}finally{reopened.close()}
+  try{expect(reopened.read()).toHaveLength(4)}finally{reopened.close()}
 })

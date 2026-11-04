@@ -308,6 +308,79 @@ it.each([
   expect(remote.authorize).not.toHaveBeenCalled()
 })
 
+it.each(['read-only','workspace-write'] as const)('denies evaluation %s without effective call confinement',async(effect)=>{
+  const f=await setup(effect,'never'),evaluation=nonLocal(f,'evaluation')
+  evaluation.authorize.mockResolvedValue(false)
+  await evaluation.admit()
+  expect((await f.invoke()).isError).toBe(true)
+  expect(f.body).not.toHaveBeenCalled()
+  expect((await f.ctx.alairaAudit.read()).some(({ fact })=>fact.origin==='evaluation'&&fact.result==='deny')).toBe(true)
+})
+
+it.each(['stop','error','aborted','missing'] as const)('audits model terminal %s without retaining request content',async(terminal)=>{
+  const f=await setup()
+  await f.admit()
+  class Adapter extends LlmAdapter {
+    override resolveModel(provider:string,model:string){return Promise.resolve({ provider,id:model,name:model })}
+    async *stream():AsyncIterable<StreamChunk>{
+      if(terminal==='missing')return
+      yield { type:'finish',reason:terminal==='error'
+        ?{ kind:'error',failure:{ code:'UNKNOWN',message:'private provider error' } }
+        :terminal==='aborted'?{ kind:'aborted',failure:{ code:'ABORTED',message:'private cancellation' } }:{ kind:'stop' } }
+    }
+  }
+  f.ctx.llm.registerAdapter(['fixture'],new Adapter())
+  await f.ctx.agents.withInitiator(f.agent,async()=>{
+    for await(const _chunk of f.ctx.llm.stream({ provider:'fixture',model:'unused',messages:[],system:'private prompt' })){
+      // Consume the actual service stream, including terminal error chunks.
+    }
+  })
+  const facts=(await f.ctx.alairaAudit.read()).map(({ fact })=>fact).filter(fact=>fact.action.startsWith('model/'))
+  expect(facts.map(fact=>[fact.phase,fact.result])).toEqual([
+    ['decision','allow'],['outcome',terminal==='stop'?'success':terminal==='error'?'failure':terminal==='missing'?'unavailable':'cancelled'],
+  ])
+  expect(facts[0]?.operation).toBe(facts[1]?.operation)
+  expect(facts[0]?.session).toBe(f.agent.session.id)
+  expect(JSON.stringify(facts)).not.toContain('private')
+})
+
+it('does not dispatch a model request when its audit decision cannot commit',async()=>{
+  const f=await setup(),body=vi.fn()
+  await f.admit()
+  class Adapter extends LlmAdapter {
+    override resolveModel(provider:string,model:string){return Promise.resolve({ provider,id:model,name:model })}
+    async *stream():AsyncIterable<StreamChunk>{body();yield { type:'finish',reason:{ kind:'stop' } }}
+  }
+  f.ctx.llm.registerAdapter(['fixture'],new Adapter())
+  vi.spyOn(f.ctx.alairaAudit,'append').mockRejectedValueOnce(new Error('synthetic disk failure'))
+  await expect(f.ctx.agents.withInitiator(f.agent,async()=>{
+    for await(const _chunk of f.ctx.llm.stream({ provider:'fixture',model:'unused',messages:[] })){}
+  })).rejects.toThrow('disk failure')
+  expect(body).not.toHaveBeenCalled()
+})
+
+it('rechecks evaluation authority after awaiting the audit write and before model dispatch',async()=>{
+  const f=await setup(),evaluation=nonLocal(f,'evaluation'),body=vi.fn()
+  await evaluation.admit()
+  class Adapter extends LlmAdapter {
+    override resolveModel(provider:string,model:string){return Promise.resolve({ provider,id:model,name:model })}
+    async *stream():AsyncIterable<StreamChunk>{body();yield { type:'finish',reason:{ kind:'stop' } }}
+  }
+  f.ctx.llm.registerAdapter(['fixture'],new Adapter())
+  const append=f.ctx.alairaAudit.append.bind(f.ctx.alairaAudit)
+  vi.spyOn(f.ctx.alairaAudit,'append').mockImplementation(async(fact)=>{
+    const record=await append(fact)
+    if(fact.action.startsWith('model/')&&fact.phase==='decision')evaluation.lifetime.abort()
+    return record
+  })
+  await expect(f.ctx.agents.withInitiator(f.agent,async()=>{
+    for await(const _chunk of f.ctx.llm.stream({ provider:'fixture',model:'unused',messages:[] })){}
+  })).rejects.toThrow('expired')
+  expect(body).not.toHaveBeenCalled()
+  expect((await f.ctx.alairaAudit.read()).map(({ fact })=>fact))
+    .toContainEqual(expect.objectContaining({ origin:'evaluation',phase:'outcome',result:'deny' }))
+})
+
 it('serializes competing actors so an unbound session receives only one durable binding',async()=>{
   const f=await setup()
   const authority=(actor:string):SessionAuthority=>({

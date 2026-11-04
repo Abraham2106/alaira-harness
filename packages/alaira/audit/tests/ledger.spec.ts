@@ -42,8 +42,8 @@ it('rejects SQL update/delete and preserves a decision without inventing a compl
   ledger.append(fact)
   const db=new DatabaseSync(path)
   try{
-    expect(()=>db.exec("UPDATE audit_records SET record='{}'")).toThrow('append-only')
-    expect(()=>db.exec('DELETE FROM audit_records')).toThrow('append-only')
+    expect(()=>{db.exec("UPDATE audit_records SET record='{}'")}).toThrow('append-only')
+    expect(()=>{db.exec('DELETE FROM audit_records')}).toThrow('append-only')
   }finally{db.close()}
   expect(ledger.read()).toHaveLength(1)
   expect(ledger.read()[0]?.fact.phase).toBe('decision')

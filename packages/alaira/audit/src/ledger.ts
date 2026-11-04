@@ -15,7 +15,7 @@ const Fact=z.strictObject({
   result:z.enum(['allow','ask','deny','success','failure','cancelled','unavailable']),
 })
 const RecordSchema=z.strictObject({
-  version:z.literal(1),sequence:z.number().int().positive().safe(),at:z.iso.datetime(),
+  version:z.literal(1),sequence:z.number().int().positive(),at:z.iso.datetime(),
   previous:z.string().regex(/^[a-f0-9]{64}$/),digest:z.string().regex(/^[a-f0-9]{64}$/),fact:Fact,
 })
 const genesis='0'.repeat(64)

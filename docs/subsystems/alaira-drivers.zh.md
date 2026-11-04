@@ -18,6 +18,8 @@
 
 可选的 [Remote Control 载体](../../packages/alaira/remote-control/README.zh.md) 仅在本地 daemon 验证后绑定单独的 Tailscale IPv4 监听器。它组合独立的到期凭据、由 socket 推导的节点身份、精确的会话和端点授权，以及已提交的准入审计。其主机提供方只为存活且由此载体拥有的 Peer 签发 prompt 租约，令牌轮换或到期时撤销；没有原生隔离实现时明确不授权任何工具。它复用 Connection HTTP bridge 及已审计工具策略。本地 fixture 不证明产品 Gateway 分派、tailnet 可达性或 OS 隔离。
 
+`AuditStatus`（声明于 `packages/alaira/audit/src/types.ts`）报告验证后的记录数、容量、剩余空间、链头及需核查的操作标识。只有可信主机消费者可以查询状态或导出已刷新到磁盘的 JSONL 快照；导出不删除保留记录。工具策略根据活动 Agent 归属观察模型流，记录不含内容的关联决定和结果。缺少终态的流保持 unavailable，不记为成功。
+
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
 <a id="cordis-surface"></a>
@@ -60,6 +62,17 @@ async append(fact:AuditFact):Promise<AuditRecord>
  * @returns Ordered detached records; corruption fails without deleting evidence.
  */
 async read():Promise<AuditRecord[]>
+
+/** Inspect capacity and unfinished effects without replaying them or modifying historical facts.
+ * @returns Verified chain head and operations requiring host reconciliation; admission grants are not actions.
+ */
+async status():Promise<AuditStatus>
+
+/** Export one verified snapshot beside the database through the trusted host capability only.
+ * @param name New basename ending in .jsonl; existing files are never overwritten.
+ * @returns Snapshot count and checksum after flush; no live records are removed or rotated.
+ */
+async exportSnapshot(name:string):Promise<{ records:number;sha256:string }>
 ```
 
 Source: [`packages/alaira/audit/src/index.ts`](../../packages/alaira/audit/src/index.ts)

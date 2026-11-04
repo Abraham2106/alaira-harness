@@ -23,6 +23,8 @@ Pre-execute requires a non-local provider to confirm permission and actual confi
 
 The awaited `tools/settled` observation records missing refusal outcomes even when an early final result skips pre/post policy. Independent final observers cannot short-circuit each other. It preserves existing operation identities, avoids duplicate committed outcomes and releases per-call permits. Audit failure makes completion fail and quarantines subsequent privileged calls.
 
+Model streams observed through `llm/stream` also commit a decision before dispatch and a correlated terminal outcome. Route identifiers are hashed; prompts, responses and provider error messages are excluded. The live initiating Agent supplies attribution, never a request-supplied session ID. Unadmitted or expired non-local Agent requests fail closed. Agentless host calls are explicitly attributed as unknown. Error finish chunks are failures; an unterminated stream is unavailable and requires reconciliation. Middleware that short-circuits before this observer and trusted plugins outside the service are not covered.
+
 ## Model Experience
 
 Local in-process descendants inherit the admitted local parent's actor only when the live AgentRegistry confirms runtime ownership and the validated parent catalog contains a continuable edge to that exact child. Header lineage alone grants nothing. Admission is awaited before the child's model request or tool preflight and committed to audit. Remote/evaluation authority is never converted to local authority through this path; their descendants remain unavailable without an explicit provider. Existing delegated sandbox and approval restrictions remain authoritative.
