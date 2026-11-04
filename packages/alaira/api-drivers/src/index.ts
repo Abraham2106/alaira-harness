@@ -1,5 +1,5 @@
 /** Optional API driver publication and per-request estimated cost admission over existing providers. */
-import { Context, Service } from '@deepseek-ai/cordis'
+import { Context, Service, type Volatile } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { brandString } from '@deepseek-ai/dsh-brand'
 import type { DriverId } from '@deepseek-ai/dsh-alaira-kernel-contracts'
@@ -18,9 +18,23 @@ const Policy:z<RequestPolicy>=z.object({
   maxEstimatedMicroUsd:z.number().required(),maxOutputTokens:z.number().required(),overheadTokens:z.number().required(),
   validUntil:z.string().required(),source:z.string().required(),
 })
-const Schema:z<ApiDriversConfig>=z.object({
+interface RuntimeConfig {
+  providers: string[]
+  policies: Volatile<ApiDriversConfig['policies']>
+}
+
+const Schema=z.object({
   providers:z.array(z.string()).default(['openrouter','deepseek-official']),
-  policies:z.dict(z.dict(Policy)).default({}),
+  policies:z.transform(z.dict(z.dict(Policy)),(policies)=>{
+    for(const [provider,models] of Object.entries(policies)){
+      if(!provider)throw new Error('API policies require nonempty provider ids')
+      for(const [model,policy] of Object.entries(models)){
+        if(!model)throw new Error('API policies require exact nonempty model ids')
+        validatePolicy(policy)
+      }
+    }
+    return policies
+  },true).default({}).volatile(),
 })
 
 function validateConfig(config:ApiDriversConfig):ApiDriversConfig{
@@ -40,18 +54,13 @@ function validateConfig(config:ApiDriversConfig):ApiDriversConfig{
 /** Tariffs are explicit deployment configuration; a missing or expired tariff never authorizes a request. */
 export class ApiDrivers extends Service {
   static inject=['llm','alairaDrivers']
-  static Config:z<ApiDriversConfig>=z.transform(Schema,validateConfig,true).default({})
+  static Config=Schema
   private readonly providers:Set<string>
-  private readonly policies:Map<string,Map<string,RequestPolicy>>
 
-  constructor(private readonly owner:Context,config:ApiDriversConfig){
+  constructor(private readonly owner:Context,private readonly config:RuntimeConfig){
     super(owner,'alairaApiDrivers')
     this.providers=new Set(config.providers)
-    this.policies=new Map(Object.entries(config.policies).map(([provider,models])=>{
-      return [provider,new Map(Object.entries(models).map(([model,policy])=>{
-        return [model,structuredClone(policy)]
-      }))]
-    }))
+    validateConfig({ providers:config.providers,policies:config.policies.get() })
     for(const provider of this.providers){
       const driver=new ApiModelDriver({
         apiVersion:1,id:brandString<DriverId>(`api:${provider}`),kind:'model',tools:'declarative',
@@ -68,13 +77,15 @@ export class ApiDrivers extends Service {
   status():{ provider:string;adapterRegistered:boolean;configuredModels:number }[]{
     const registered=new Set(this.owner.llm.listProviders().map(provider=>provider.id))
     return [...this.providers].map(provider=>({
-      provider,adapterRegistered:registered.has(provider),configuredModels:this.policies.get(provider)?.size??0,
+      provider,adapterRegistered:registered.has(provider),configuredModels:Object.keys(this.config.policies.get()[provider]??{}).length,
     }))
   }
 
   private async *guard(request:GenerateOptions,next:()=>AsyncIterable<StreamChunk>):AsyncIterable<StreamChunk>{
     if(!this.providers.has(request.provider)){yield* next();return}
-    const policy=this.policies.get(request.provider)?.get(request.model)
+    const policies=this.config.policies.get()
+    validateConfig({ providers:[...this.providers],policies })
+    const policy=policies[request.provider]?.[request.model]
     // Missing policy rejects before catalog or credential resolution as well as before generation.
     if(!policy)throw new LlmError('Configure a request cost limit and tariff for this API model','INVALID_CONFIG')
     if(request.signal?.aborted)throw DriverError.fromSignal(request.signal)

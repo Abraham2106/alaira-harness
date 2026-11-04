@@ -11,6 +11,8 @@ English | [中文](README.zh.md)
 
 Edit fields that plugins declare with `.volatile()` and inspect their effective values. Forms identify each plugin by its profile entry id, preserve secret values, and refuse stale writes. Changes persist through the active profile’s Cordis patch.
 
+Generated forms project transform schemas onto their input schemas. Host validation closures are not serialized to the browser; the original runtime schema still validates a write before the profile patch is persisted.
+
 ## Table of Contents
 
 - [Use this package](#use-this-package)

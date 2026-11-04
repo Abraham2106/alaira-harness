@@ -9,7 +9,7 @@ description: "将提示准入绑定到主机身份，并在工具执行前要求
 
 ## 概述
 
-可选 Cordis 服务 `alairaToolPolicy` 连接 Session Controller 主机准入 hook、真实工具流水线和本地审计存储。没有已记录主机准入的会话不能执行工具。它在可扩展审批之后添加最终单调 guard，其他 pre-execute listener 不能强制放行未经审计的调用。已发布 profile 尚未挂载；远程/评估执行及部署集成仍待完成。
+可选 Cordis 服务 `alairaToolPolicy` 连接 Session Controller 主机准入 hook、真实工具流水线和本地审计存储。没有已记录主机准入的会话不能执行工具。它在可扩展审批之后添加最终单调 guard，其他 pre-execute listener 不能强制放行未经审计的调用。Web bundle 将本服务与本地审计一同声明为默认禁用；profile 可同时启用。远程/评估隔离仍待完成。
 
 ## 准入与决定
 
@@ -21,7 +21,7 @@ description: "将提示准入绑定到主机身份，并在工具执行前要求
 
 Pre-execute 要求非本地提供方确认精确调用的权限及实际隔离；效果分类本身不授予权限。非本地禁止 `admin`；评估还禁止 `process`、`network`。远程写入、网络和进程即使已有 pre-policy 放行，也要求显式审批。上游审批服务继续生效：`never` 拒绝请求，不跳过审批。在审批后、最终单调 guard 以及分派前的异步步骤重新检查授权。Guard 还检查绑定、当前租约及精确参数的内部摘要；摘要不持久化。Around-dispatch 等待结果追加，并区分取消与失败。审计错误隔离后续调用，但无法撤回之后结果写入失败前已完成的副作用。
 
-Post-execute 为 earlier pre-policy listener 或最终 guard 在 body wrapper 运行前拒绝的调用提交拒绝记录。它保留已有操作标识，不重复已提交的结果。此覆盖要求调用到达该 post-execute listener；最终同步结果通知并未变成等待持久化的 hook。
+等待完成的 `tools/settled` 观察记录缺失的拒绝结果，包括跳过 pre/post 策略的早期最终结果。独立最终观察者不会相互短路；保留操作标识，避免重复结果，并释放单次许可。审计失败会使完成返回错误并隔离后续特权调用。
 
 ## 模型体验
 
@@ -41,6 +41,6 @@ Post-execute 为 earlier pre-policy listener 或最终 guard 在 body wrapper �
 
 不重写提示、不调整消息顺序、不加载模型。保留权限属于主机审计状态，独立于 KV cache。
 
-## 已知限制与延期工作
+## 已知限制与后续工作
 
-RC 载体现在提供已认证 prompt 租约，但在原生隔离提供方实现前仍拒绝所有工具。授权矩阵测试使用合成提供方，不是 OS 隔离证据。尚无产品级评估准入提供方。G1 仍未关闭。Local-owner principal 不证明网络位置。已发布 Web profile 尚未启用此插件及完整工具分类清单。跳过 post-execute 的早期最终结果，或可信插件在两个策略 listener 前均短路的调用，可能缺少审计记录；完整拒绝覆盖仍待完成。可信主机插件可在流水线之外执行代码，不属于此 guard 权限范围。子 agent 准入、保留维护及已授权会话转移需要显式集成。策略读取不能替代原生 sandbox 执行。
+RC 载体提供已认证提示租约，但在原生隔离提供方完成前拒绝所有工具。授权矩阵测试使用合成提供方，不是 OS 隔离证据。尚无产品级评估准入提供方。G1 仍未关闭。Local-owner principal 不证明网络位置。Web bundle 提供可选的标准工具分类清单；新工具或重命名扩展工具需显式分类。可信主机插件可在流水线之外执行代码，不属于此 guard 权限范围。保留维护及已授权会话转移仍需显式集成。策略读取不能替代原生 sandbox 执行。

@@ -11,6 +11,8 @@ description: "将已有 API 路由发布为驱动，并拒绝超过显式估算�
 
 Cordis 服务 `alairaApiDrivers` 通过 `alairaDrivers` 发布已有 LLM 路由，并在生成前检查配置的估算费用上限。Web bundle 挂载该服务，其他 profile 可主动启用。它复用提供方适配器和凭据处理。注册及状态检查不发送网络请求。不创建账号、支付、预算余额或预留账本。
 
+`policies` 可在已有插件配置表单中编辑，并保存在 profile 补丁内。volatile 更新替换实时费率快照而不重建驱动；每个新请求读取并验证该快照。无效费率由宿主配置边界拒绝。凭据继续使用已有提供方凭据流程，不进入此表单。
+
 ## 配置与准入
 
 与 `llm` 和 `alairaDrivers` 一同挂载。`providers` 列出受保护的路由 id，默认为 `openrouter` 和 `deepseek-official`。`policies` 默认为空字典；受保护请求缺少精确 provider/model 策略时会在生成前失败。自定义提供方别名必须列入 `providers` 才会受到此检查。

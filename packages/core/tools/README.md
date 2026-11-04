@@ -11,6 +11,8 @@ English | [中文](README.zh.md)
 
 Use `dsh-tools` to expose typed capabilities to models, validate calls, enforce allow/deny/ask policy, and return finalized results without ending a turn on ordinary tool failures. Choose native Function Calling or [PTC mode](#ptc-mode) with `mode`; an agent can override the default through `presentAs`. Tool authors use `defineTool` to declare typed parameters and outputs, cooperative timeouts, parallel-safety, and optional UI presentation. Models see each permitted tool's declared name, description, and parameter schema; per-agent restrictions can narrow that visible set.
 
+`tools/settled` awaits independent scoped final observers after content finalization and before `tools/result`, including early errors that skip pre/post policy. Every observer runs even if another fails. An observer failure makes the returned result an error; it cannot undo completed effects. `tools/result` remains a synchronous, contained notification.
+
 ## Table of Contents
 
 - [Use this package](#use-this-package)

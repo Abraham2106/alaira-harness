@@ -744,4 +744,26 @@ Observe the frozen, lossless-JSON final outcome. Listener failures are contained
 Types: [Scoped](scope.md)
 
 Source: [`packages/core/tools/src/index.ts`](../../packages/core/tools/src/index.ts)
+
+<a id="toolssettled--emit"></a>
+
+#### `tools/settled` — emit
+
+Persist final observations for every completion, including failures before pre/post policy. All scoped listeners are awaited independently; one cannot short-circuit another. Failures make the returned result an error; they cannot undo an already executed body.
+
+```ts cordis-catalog
+/**
+ * Persist final observations for every completion, including failures before pre/post policy.
+ * All scoped listeners are awaited independently; one cannot short-circuit another.
+ * Failures make the returned result an error; they cannot undo an already executed body.
+ * @param exec - frozen execution identity.
+ * @param result - frozen final outcome, before synchronous result notifications.
+ * @mode emit
+ */
+'tools/settled'(this: Scoped<ToolRuntime>, exec: Readonly<ToolExecution>, result: Readonly<ToolExecutionResult>): Promise<void>
+```
+
+Types: [Scoped](scope.md)
+
+Source: [`packages/core/tools/src/index.ts`](../../packages/core/tools/src/index.ts)
 <!-- END GENERATED cordis-surface -->

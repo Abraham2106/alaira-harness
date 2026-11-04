@@ -1,5 +1,5 @@
 /**
- * Models settings and product-onboarding plugin, browser half. It registers
+ * Model settings, local model memory controls and onboarding, browser half. It registers
  * the Models page plus the ordered preview-notice and official-DeepSeek
  * onboarding dialogs, whose UI shares this package's modal wrapper. The Host
  * settings and credential contracts stay behind their existing wire APIs.
@@ -29,6 +29,13 @@ import { createSettingsSchemaOperations } from './schema-operations.ts'
 import { en, zh, type ModelsKey } from './locales.ts'
 import { WELCOME_NOTICE_SETTINGS_NAMESPACE } from '../onboarding-copy.ts'
 import { Config, ONBOARDING_CONFIG_GLOBAL } from '../onboarding-config.ts'
+import type { SessionBinding } from '@deepseek-ai/dsh-api-session-controller/client'
+import { LocalModelsSection } from './LocalModelsSection.tsx'
+import { LocalChatControls } from './LocalChatControls.tsx'
+import { LocalChatController, registerLocalChatResource } from './local-chat-controller.ts'
+import { localRequest, registerLocalModelResources } from './local-models-api.ts'
+import { localModelsEn, localModelsZh, type LocalModelsKey } from './local-models-copy.ts'
+
 
 export type { ModelsSectionInjected, ModelsSectionProps } from './ModelsSection.tsx'
 export type { ModelsFooterOwnerProps, ProviderCardExtrasOwnerProps } from './slot-contract.ts'
@@ -38,11 +45,14 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** The Models page + product-onboarding copy. */
     'settings.models': ModelsKey
+    /** Local engines, library and chat memory controls. */
+    'settings.local-models': LocalModelsKey
   }
 }
 
 /** Dictionary namespace owned by this plugin. */
 const NS = 'settings.models'
+const LOCAL_NS = 'settings.local-models'
 
 export type {
   ModelsSettingsState, ProviderDirectoryEntry, ProviderRow,
@@ -66,7 +76,7 @@ export function refreshIfLoaded(controller: ModelsSettingsStore): void {
  */
 export const inject = [
   'slots', 'locale', 'remote', 'remote.credentials', 'remote.llm', 'remote.settings', 'remote.session',
-  'configForms', 'settingsSchema',
+  'configForms', 'settingsSchema', 'resources',
 ]
 
 /**
@@ -81,6 +91,34 @@ export function apply(ctx: ClientContext): void {
   const configured = Config(payload === undefined ? {} : payload)
   const credentialOnboarding = configured.credentialOnboarding && !('dshDesktop' in globalThis)
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'ui-settings-models: copy dictionaries')
+
+  ctx.effect(() => ctx.locale.register(LOCAL_NS, { en: localModelsEn, zh: localModelsZh }))
+  const localT = ctx.locale.bind(LOCAL_NS)
+  registerLocalModelResources(ctx)
+  registerLocalChatResource(ctx)
+  ctx.slots.inject('settings.section', () => ctx.slots.register({
+    name: 'settings.section', id: 'local-models', order: 20, locale: LOCAL_NS,
+    label: () => localT('nav'), inject: () => ({ t: localT, request: localRequest }),
+  }, LocalModelsSection))
+  ctx.inject(['conversation', 'modelDirectories', 'sessions'], (scope: ClientContext) => {
+    const controllers = new WeakMap<SessionBinding, LocalChatController>()
+    scope.slots.inject('conversation.input.right', () => scope.slots.register({
+      name: 'conversation.input.right', id: 'local-model-memory', order: 90, locale: LOCAL_NS,
+      inject: (sessionId) => {
+        const binding = scope.sessions.binding(sessionId), sessionScope = scope.sessions.scope(sessionId)
+        if (!binding || !sessionScope) throw new Error('Local model controls require a live chat')
+        let controller = controllers.get(binding)
+        if (!controller) {
+          controller = new LocalChatController(sessionId, scope.modelDirectories.directoryFor(sessionId).store,
+            ctx.resources, scope.conversation.blocks, localT)
+          controllers.set(binding, controller)
+          const owned = controller
+          scope.effect(() => sessionScope.effect(() => () => { owned.dispose(); controllers.delete(binding) }))
+        }
+        return { controller, t: localT }
+      },
+    }, LocalChatControls))
+  })
 
   const schema = createSettingsSchemaOperations(ctx.settingsSchema)
   // Bound once here, where the Remote namespaces are declared in this plugin's
