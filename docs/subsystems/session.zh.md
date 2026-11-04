@@ -1187,6 +1187,28 @@ A Session became visible or its Agent was created or disposed. Consumers upsert 
 
 Source: [`packages/api/session-controller/src/types.ts`](../../packages/api/session-controller/src/types.ts)
 
+<a id="api-sessionadmit-prompt--waterfall"></a>
+
+#### `api-session/admit-prompt` — waterfall
+
+Host admission before a prompt reaches an Agent inbox. Identity comes from the Gateway invocation, never from prompt fields. Listeners delegate with next; rejection prevents queueing.
+
+```ts cordis-catalog
+/**
+ * Host admission before a prompt reaches an Agent inbox. Identity comes from the Gateway invocation,
+ * never from prompt fields. Listeners delegate with next; rejection prevents queueing.
+ * @param sessionId Validated addressed Session identity.
+ * @param invocation Host-derived invocation, absent for internal non-Remote callers.
+ * @param next Continue admission without changing the prompt.
+ * @mode waterfall
+ */
+'api-session/admit-prompt'(sessionId:SessionId,invocation:RemoteInvocation|undefined,next:()=>Promise<void>):Promise<void>
+```
+
+Types: [RemoteInvocation](typert.zh.md) · [SessionId](core.zh.md)
+
+Source: [`packages/api/session-controller/src/index.ts`](../../packages/api/session-controller/src/index.ts)
+
 <a id="api-sessionerror--emit"></a>
 
 #### `api-session/error` — emit

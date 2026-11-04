@@ -97,6 +97,8 @@ A successful `selectModel` response acknowledges the Session-local selection wit
 <a id="configuration"></a>
 ## Configuration
 
+Host integrations may gate prompt queueing through `api-session/admit-prompt`. The hook receives the addressed Session id and the in-process Gateway invocation, then delegates with `next()`. A rejection prevents the prompt entering the Agent inbox. No client field supplies that invocation, and the hook adds no Session persistence event. With no listener, existing admission continues unchanged.
+
 | Field | Default | Meaning |
 |---|---:|---|
 | `nativeOpen` | platform-detected | Whether Session workspace paths can be handed to a native desktop opener |
