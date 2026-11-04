@@ -14,9 +14,9 @@ The [API-driver service](../../packages/alaira/api-drivers/README.md) publishes 
 
 The host-only [audit service](../../packages/alaira/audit/README.md) stores strict `AuditFact` observations in versioned `AuditRecord` envelopes. It is independent of Session formats and network telemetry. Callers await committed writes before publishing privileged decisions; principal binding and tool integration remain with admission/policy owners. Its retained hash chain detects internal corruption, without claiming protection against replacement of the whole database by a privileged host actor.
 
-The opt-in [tool-policy service](../../packages/alaira/tool-policy/README.md) connects host prompt admission to audit facts and the existing monotonic tool guard. Unbound sessions and unclassified tools fail closed. It preserves local-owner authority and existing approval decisions, revalidates the execution's arguments, and awaits outcome writes. Non-owner transport admission, evaluation policy and shipped-profile deployment remain pending; this partial component does not certify Remote Control or OS confinement.
+The opt-in [tool-policy service](../../packages/alaira/tool-policy/README.md) connects host prompt admission to audit facts and the existing monotonic tool guard. Unbound sessions and unclassified tools fail closed. Host-only `SessionAdmission` providers issue ephemeral `SessionAuthority` leases for non-owner callers; durable actor/origin bindings never restore executable leases. `ToolEffect` classifies calls but does not certify confinement. Authorization is rechecked after approval and before dispatch, and withdrawal cancels active work. Remote side effects require explicit approval; non-local administration and evaluation network/process execution are forbidden. Native confinement providers, evaluation admission and shipped-profile deployment remain pending.
 
-The optional [Remote Control carrier](../../packages/alaira/remote-control/README.md) binds a separate Tailscale IPv4 listener only after local-daemon verification. It combines a dedicated expiring credential, socket-derived node identity, exact session/endpoint grants and committed admission audit. It reuses Connection's HTTP bridge and requires the existing audited tool policy; non-owner prompt/tool admission remains unavailable. Local fixtures do not certify tailnet reachability, remote approvals or OS confinement.
+The optional [Remote Control carrier](../../packages/alaira/remote-control/README.md) binds a separate Tailscale IPv4 listener only after local-daemon verification. It combines a dedicated expiring credential, socket-derived node identity, exact session/endpoint grants and committed admission audit. Its host provider issues prompt leases only to live carrier-owned Peers and revokes them on token rotation/expiry; it deliberately authorizes no tools without a native confinement implementation. It reuses Connection's HTTP bridge and the audited tool policy. Local fixtures do not certify product Gateway dispatch, tailnet reachability or OS confinement.
 
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
@@ -132,6 +132,16 @@ Source: [`packages/alaira/remote-control/src/index.ts`](../../packages/alaira/re
 ### `ctx.alairaToolPolicy` — `ToolPolicy`
 
 No unbound session inherits local authority; the registry guard is final after extensible approval policy.
+
+```ts cordis-catalog
+/**
+ * Register one non-owner host admission provider in the calling plugin's fiber.
+ * @param kind - exact principal kind; owner and duplicate providers are forbidden.
+ * @param resolve - validates transport identity and returns ephemeral scoped authority.
+ * @returns disposer withdrawing the provider and invalidating its retained leases.
+ */
+registerAdmission(kind:string,resolve:SessionAdmission):()=>void
+```
 
 Source: [`packages/alaira/tool-policy/src/index.ts`](../../packages/alaira/tool-policy/src/index.ts)
 

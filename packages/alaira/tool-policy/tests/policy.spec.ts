@@ -6,19 +6,22 @@ import { join } from 'node:path'
 import { expect,it,onTestFinished,vi } from 'vitest'
 import { SessionId } from '@deepseek-ai/dsh-session'
 import { ToolCallId } from '@deepseek-ai/dsh-llm'
+import { LlmAdapter,createUserMessage,type GenerateOptions,type StreamChunk } from '@deepseek-ai/dsh-llm'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { brandString } from '@deepseek-ai/dsh-brand'
 import type { PeerId,RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
 import { mountAgentLoopTestDependencies,mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
 import Audit from '@deepseek-ai/dsh-alaira-audit'
+import type { AuditActorId } from '@deepseek-ai/dsh-alaira-audit'
+import type {} from '@deepseek-ai/dsh-api-session-controller'
 import Approval from '@deepseek-ai/dsh-user-approval'
-import ToolPolicy from '../src/index.ts'
+import ToolPolicy,{ type ToolEffect,type SessionAuthority } from '../src/index.ts'
 
 declare module '@deepseek-ai/dsh-typert-protocol' {
   interface PrincipalMap { 'policy-fixture-remote':{ readonly kind:'policy-fixture-remote' } }
 }
 
-async function setup(){
+async function setup(effect:ToolEffect='read-only',approvalPolicy:'ask'|'never'='ask'){
   const prefix=join(tmpdir(),'alaira-policy-'),root=await mkdtemp(prefix),ctx=new Context()
   onTestFinished(async()=>{
     await ctx.fiber.dispose()
@@ -27,8 +30,8 @@ async function setup(){
   })
   await mountAgentLoopTestDependencies(ctx)
   await ctx.plugin(Audit,{ path:join(root,'audit.sqlite'),maxRecords:100 })
-  await ctx.plugin(Approval,{ policy:'ask' })
-  const fiber=ctx.plugin(ToolPolicy,{ revision:'policy-1',classes:{ echo:'read-only' } })
+  await ctx.plugin(Approval,{ policy:approvalPolicy })
+  const fiber=ctx.plugin(ToolPolicy,{ revision:'policy-1',classes:{ echo:effect } })
   await fiber
   const harness=await mountAgentLoopTestHarness(ctx)
   const agent=await harness.create(SessionId('policy-session'),{ provider:'fixture',model:'unused' })
@@ -48,6 +51,19 @@ async function setup(){
     ctx.alairaToolPolicy,'api-session/admit-prompt',agent.session.id,value,()=>Promise.resolve(),
   )
   return { ctx,fiber,agent,body,invoke,admit,invocation }
+}
+
+function nonLocal(f:Awaited<ReturnType<typeof setup>>,origin:'remote'|'evaluation'='remote'){
+  const lifetime=new AbortController(),authorize=vi.fn(async()=>true)
+  const authority:SessionAuthority={
+    actor:brandString<AuditActorId>('synthetic-non-local'),origin,signal:lifetime.signal,
+    alive:()=>!lifetime.signal.aborted,authorize,
+  }
+  const dispose=f.ctx.alairaToolPolicy.registerAdmission('policy-fixture-remote',async()=>authority)
+  const invocation:RemoteInvocation={
+    ...f.invocation,peer:{ ...f.invocation.peer,principal:{ kind:'policy-fixture-remote' } },
+  }
+  return { lifetime,authorize,authority,dispose,invocation,admit:()=>f.admit(invocation) }
 }
 
 it('denies an unbound session before the body and records the denial without arguments',async()=>{
@@ -164,4 +180,156 @@ it('preserves an incomplete decision and quarantines later calls if outcome pers
   expect(body).toHaveBeenCalledTimes(1)
   expect((await ctx.alairaAudit.read()).some(record=>record.fact.action==='echo'&&record.fact.phase==='decision')).toBe(true)
   expect((await ctx.alairaAudit.read()).some(record=>record.fact.phase==='outcome')).toBe(false)
+})
+
+it('uses a host-issued non-local lease without accepting the claimed local origin in a prompt',async()=>{
+  const f=await setup(),remote=nonLocal(f)
+  await remote.admit()
+  expect((await f.invoke()).isError).toBe(false)
+  expect((await f.ctx.alairaAudit.read()).every(record=>record.fact.origin==='remote')).toBe(true)
+  remote.lifetime.abort()
+  expect((await f.invoke()).isError).toBe(true)
+  expect(f.body).toHaveBeenCalledOnce()
+})
+
+it('waits for explicit approval for remote side effects instead of inheriting a local allow',async()=>{
+  const f=await setup('process'),remote=nonLocal(f)
+  await remote.admit()
+  f.agent.session.append('turn/start',{ turn:1 })
+  const waiting=Promise.withResolvers<undefined>(),answer=Promise.withResolvers<undefined>()
+  f.ctx.on('approval/request',async()=>{waiting.resolve(undefined);await answer.promise;return 'allowed-once' as const})
+  const result=f.invoke()
+  await waiting.promise
+  expect(f.body).not.toHaveBeenCalled()
+  answer.resolve(undefined)
+  expect((await result).isError).toBe(false)
+  expect((await f.ctx.alairaAudit.read()).map(record=>record.fact))
+    .toContainEqual(expect.objectContaining({ origin:'remote',phase:'approval',result:'allow' }))
+})
+
+it('preserves upstream never-policy rejection instead of silently bypassing a remote approval',async()=>{
+  const f=await setup('process','never'),remote=nonLocal(f),answer=vi.fn(async()=> 'allowed-once' as const)
+  await remote.admit()
+  f.agent.session.append('turn/start',{ turn:1 })
+  f.ctx.on('approval/request',answer)
+  expect((await f.invoke()).isError).toBe(true)
+  expect(answer).not.toHaveBeenCalled()
+  expect(f.body).not.toHaveBeenCalled()
+  expect((await f.ctx.alairaAudit.read()).map(record=>record.fact))
+    .toContainEqual(expect.objectContaining({ origin:'remote',phase:'approval',result:'deny' }))
+})
+
+it('revalidates confinement after approval and never invokes a body with withdrawn authority',async()=>{
+  const f=await setup('workspace-write'),remote=nonLocal(f)
+  await remote.admit()
+  f.agent.session.append('turn/start',{ turn:1 })
+  f.ctx.on('approval/request',async()=>{remote.authorize.mockResolvedValue(false);return 'allowed-once' as const})
+  expect((await f.invoke()).isError).toBe(true)
+  expect(f.body).not.toHaveBeenCalled()
+})
+
+it('cancels an approval wait when its lease is revoked',async()=>{
+  const f=await setup('process'),remote=nonLocal(f)
+  await remote.admit()
+  f.agent.session.append('turn/start',{ turn:1 })
+  const waiting=Promise.withResolvers<undefined>(),answer=Promise.withResolvers<undefined>()
+  f.ctx.on('approval/request',async()=>{waiting.resolve(undefined);await answer.promise;return 'allowed-once' as const})
+  const result=f.invoke()
+  await waiting.promise
+  remote.lifetime.abort()
+  expect((await result).isError).toBe(true)
+  expect(f.body).not.toHaveBeenCalled()
+  answer.resolve(undefined)
+})
+
+it.each(['provider','policy'] as const)('aborts an executing tool when %s is withdrawn and awaits its body settlement',async(target)=>{
+  const f=await setup(),remote=nonLocal(f)
+  await remote.admit()
+  const started=Promise.withResolvers<undefined>(),finished=vi.fn()
+  f.body.mockImplementationOnce(async(...args:unknown[])=>{
+    const context=args[1] as { signal:AbortSignal }
+    started.resolve(undefined)
+    if(!context.signal.aborted)await new Promise<void>(resolve=>context.signal.addEventListener('abort',()=>resolve(),{ once:true }))
+    finished()
+    return 'settled'
+  })
+  const result=f.invoke()
+  await started.promise
+  if(target==='provider')remote.dispose()
+  else await f.fiber.dispose()
+  expect((await result).isError).toBe(true)
+  expect(finished).toHaveBeenCalledOnce()
+  expect((await f.ctx.alairaAudit.read()).map(record=>record.fact))
+    .toContainEqual(expect.objectContaining({ phase:'outcome',result:'cancelled' }))
+})
+
+it('restores a remote binding without restoring an expired executable lease after remount',async()=>{
+  const f=await setup(),remote=nonLocal(f)
+  await remote.admit()
+  await f.fiber.dispose()
+  await f.ctx.plugin(ToolPolicy,{ revision:'policy-2',classes:{ echo:'read-only' } })
+  expect((await f.invoke()).isError).toBe(true)
+  expect(f.body).not.toHaveBeenCalled()
+})
+
+it.each([
+  ['remote','admin'],['evaluation','process'],['evaluation','network'],['evaluation','admin'],
+] as const)('denies %s effect %s independently of a permissive underlying preset',async(origin,effect)=>{
+  const f=await setup(effect,'never'),remote=nonLocal(f,origin)
+  await remote.admit()
+  expect((await f.invoke()).isError).toBe(true)
+  expect(f.body).not.toHaveBeenCalled()
+  expect(remote.authorize).not.toHaveBeenCalled()
+})
+
+it('serializes competing actors so an unbound session receives only one durable binding',async()=>{
+  const f=await setup()
+  const authority=(actor:string):SessionAuthority=>({
+    actor:brandString<AuditActorId>(actor),origin:'remote',signal:new AbortController().signal,
+    alive:()=>true,authorize:async()=>true,
+  })
+  f.ctx.alairaToolPolicy.registerAdmission('policy-fixture-remote',async(_session,invocation)=>authority(invocation.peer.id))
+  const invoke=(id:string)=>f.admit({
+    ...f.invocation,peer:{ ...f.invocation.peer,id:brandString<PeerId>(id),principal:{ kind:'policy-fixture-remote' } },
+  })
+  const results=await Promise.allSettled([invoke('synthetic-actor-a'),invoke('synthetic-actor-b')])
+  expect(results.map(result=>result.status).sort()).toEqual(['fulfilled','rejected'])
+  expect((await f.ctx.alairaAudit.read()).filter(record=>record.fact.action==='session-admission')).toHaveLength(1)
+})
+
+it('revokes an active production AgentLoop model request and blocks subsequent requests until readmission',async()=>{
+  const f=await setup(),remote=nonLocal(f),started=Promise.withResolvers<undefined>(),finished=vi.fn()
+  await remote.admit()
+  let calls=0
+  class SyntheticAdapter extends LlmAdapter {
+    override resolveModel(provider:string,model:string){return Promise.resolve({ provider,id:model,name:model })}
+    async *stream(options:GenerateOptions):AsyncIterable<StreamChunk>{
+      calls++
+      try{
+        started.resolve(undefined)
+        yield { type:'block-start',index:0,blockType:'text' }
+        if(!options.signal?.aborted)await new Promise<void>(resolve=>options.signal?.addEventListener('abort',()=>resolve(),{ once:true }))
+      }finally{finished(options.signal?.aborted)}
+    }
+  }
+  f.ctx.llm.registerAdapter(['fixture'],new SyntheticAdapter())
+  const send=()=>f.agent.followup(createUserMessage({ content:[{ type:'text',text:'Synthetic request' }],source:{ kind:'user' } }))
+  send()
+  await started.promise
+  remote.lifetime.abort()
+  await f.agent.whenIdle()
+  expect(finished).toHaveBeenCalledWith(true)
+  expect(f.agent.status).toBe('idle')
+  send()
+  await f.agent.whenIdle()
+  expect(calls).toBe(1)
+})
+
+it('contains a failing agent cancellation callback while retaining revoked authority',async()=>{
+  const f=await setup(),remote=nonLocal(f)
+  await remote.admit()
+  vi.spyOn(f.agent,'cancel').mockImplementationOnce(()=>{throw new Error('Synthetic cancellation failure')})
+  remote.lifetime.abort()
+  expect((await f.invoke()).isError).toBe(true)
+  expect(f.body).not.toHaveBeenCalled()
 })
