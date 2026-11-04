@@ -12,6 +12,8 @@
 
 [API 驱动服务](../../packages/alaira/api-drivers/README.zh.md)通过同一模型协议发布已有提供方路由。其检查对受保护的 `llm.stream` 调用执行显式的每次请求估算费用限制；费率由部署声明。提供方适配器保留凭据和传输所有权，桥接负责自身取消和迭代器清理。注册与状态检查不请求提供方。这些检查不能证明提供方账单，也不能替代实时提供方证据。
 
+仅主机可用的[审计服务](../../packages/alaira/audit/README.zh.md)将严格的 `AuditFact` 事实保存在带版本的 `AuditRecord` 中。它独立于 Session 格式和网络遥测。调用者须等待写入提交后才能发布特权决定；身份绑定与工具集成仍由准入/策略所有者负责。保留哈希链检测内部损坏，但不声称能防止特权主机主体替换整个数据库。
+
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
 <a id="cordis-surface"></a>
@@ -34,6 +36,29 @@ status():{ provider:string;adapterRegistered:boolean;configuredModels:number }[]
 ```
 
 Source: [`packages/alaira/api-drivers/src/index.ts`](../../packages/alaira/api-drivers/src/index.ts)
+
+<a id="ctxalairaaudit--audit"></a>
+
+### `ctx.alairaAudit` — `Audit`
+
+Host-only audit capability; no remote RPC, tool or network exporter is registered.
+
+```ts cordis-catalog
+/**
+ * Commit a host observation before returning authorization or an outcome.
+ * @param fact Strict observation without prompt, arguments, credentials or file content.
+ * @returns Committed envelope; failures propagate to the calling operation.
+ */
+async append(fact:AuditFact):Promise<AuditRecord>
+
+/**
+ * Read and verify the retained log through the host capability.
+ * @returns Ordered detached records; corruption fails without deleting evidence.
+ */
+async read():Promise<AuditRecord[]>
+```
+
+Source: [`packages/alaira/audit/src/index.ts`](../../packages/alaira/audit/src/index.ts)
 
 <a id="ctxalairadrivers--driverregistry"></a>
 
