@@ -16,12 +16,16 @@ import type { AuditActorId } from '@deepseek-ai/dsh-alaira-audit'
 import type {} from '@deepseek-ai/dsh-api-session-controller'
 import Approval from '@deepseek-ai/dsh-user-approval'
 import ToolPolicy,{ type ToolEffect,type SessionAuthority } from '../src/index.ts'
+import Subagents from '@deepseek-ai/dsh-subagent'
+import * as Spawn from '@deepseek-ai/dsh-subagent-spawn-in-process'
+import FsLocal from '@deepseek-ai/dsh-fs-local'
+import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
 
 declare module '@deepseek-ai/dsh-typert-protocol' {
   interface PrincipalMap { 'policy-fixture-remote':{ readonly kind:'policy-fixture-remote' } }
 }
 
-async function setup(effect:ToolEffect='read-only',approvalPolicy:'ask'|'never'='ask'){
+async function setup(effect:ToolEffect='read-only',approvalPolicy:'ask'|'never'='ask',delegation=false){
   const prefix=join(tmpdir(),'alaira-policy-'),root=await mkdtemp(prefix),ctx=new Context()
   onTestFinished(async()=>{
     await ctx.fiber.dispose()
@@ -29,6 +33,12 @@ async function setup(effect:ToolEffect='read-only',approvalPolicy:'ask'|'never'=
     await rm(root,{ recursive:true,force:true })
   })
   await mountAgentLoopTestDependencies(ctx)
+  if(delegation){
+    await ctx.plugin(FsLocal)
+    await ctx.plugin(WorkingDirectory)
+    await ctx.plugin(Subagents,{ maxDepth:2 })
+    await ctx.plugin(Spawn)
+  }
   await ctx.plugin(Audit,{ path:join(root,'audit.sqlite'),maxRecords:100 })
   await ctx.plugin(Approval,{ policy:approvalPolicy })
   const fiber=ctx.plugin(ToolPolicy,{ revision:'policy-1',classes:{ echo:effect } })
@@ -50,7 +60,7 @@ async function setup(effect:ToolEffect='read-only',approvalPolicy:'ask'|'never'=
   const admit=(value:RemoteInvocation|undefined=invocation)=>ctx.waterfall(
     ctx.alairaToolPolicy,'api-session/admit-prompt',agent.session.id,value,()=>Promise.resolve(),
   )
-  return { ctx,fiber,agent,body,invoke,admit,invocation }
+  return { ctx,fiber,agent,body,invoke,admit,invocation,root }
 }
 
 function nonLocal(f:Awaited<ReturnType<typeof setup>>,origin:'remote'|'evaluation'='remote'){
@@ -348,4 +358,66 @@ it('contains a failing agent cancellation callback while retaining revoked autho
   remote.lifetime.abort()
   expect((await f.invoke()).isError).toBe(true)
   expect(f.body).not.toHaveBeenCalled()
+})
+
+it('admits a genuine in-process child of an authenticated local parent before its first model request and tool',async()=>{
+  const f=await setup('read-only','ask',true)
+  await f.admit()
+  let calls=0
+  class ChildAdapter extends LlmAdapter {
+    override resolveModel(provider:string,model:string){return Promise.resolve({ provider,id:model,name:model })}
+    async *stream():AsyncIterable<StreamChunk>{
+      calls++
+      if(calls===1){
+        yield { type:'block-start',index:0,blockType:'tool-call' }
+        yield { type:'block-end',index:0,block:{ type:'tool-call',id:ToolCallId('child-echo'),name:'echo',arguments:'{}' } }
+        yield { type:'finish',reason:{ kind:'tool-calls' } }
+      }else{
+        yield { type:'block-start',index:0,blockType:'text' }
+        yield { type:'block-end',index:0,block:{ type:'text',text:'child done' } }
+        yield { type:'finish',reason:{ kind:'stop' } }
+      }
+    }
+  }
+  f.ctx.llm.registerAdapter(['fixture'],new ChildAdapter())
+  const activation=await f.ctx.subagents.startActivation({
+    provider:'spawn',label:'Synthetic local child',delivery:'caller',signal:new AbortController().signal,
+    request:{ parent:f.agent,cwd:f.root,prompt:[{ type:'text',text:'Synthetic child input' }] },
+  })
+  const result=await activation.result
+  expect(result.stopReason).toBe('completed')
+  expect(f.body).toHaveBeenCalledOnce()
+  const facts=(await f.ctx.alairaAudit.read()).map(record=>record.fact)
+  expect(facts).toContainEqual(expect.objectContaining({ session:activation.childId,action:'session-admission',origin:'local',result:'allow' }))
+  expect(facts).toContainEqual(expect.objectContaining({ session:activation.childId,action:'echo',phase:'outcome',result:'success' }))
+  await activation.dispose()
+})
+
+it.each([false,true])('does not inherit authority from a forged navigation header/catalog=%s without live ownership',async(catalogued)=>{
+  const f=await setup('read-only','ask',true)
+  await f.admit()
+  const child=(await f.ctx.agents.create({
+    sessionId:SessionId('uncatalogued-child'),meta:{ parentSession:f.agent.id,origin:'subagent',cwd:f.root },
+  })).agent
+  if(catalogued)f.agent.session.append('subagent/catalog',{
+    version:1,childId:child.id,childCreatedAt:child.session.header.createdAt,mode:'continuable',label:'Synthetic forged catalog',
+  })
+  expect((await f.ctx.tools.execute({
+    agent:child,name:'echo',arguments:{},callId:ToolCallId('forged-child'),signal:new AbortController().signal,
+  })).isError).toBe(true)
+  expect(f.body).not.toHaveBeenCalled()
+})
+
+it('never converts a real child of a remote parent into locally admitted authority',async()=>{
+  const f=await setup('read-only','ask',true),remote=nonLocal(f)
+  await remote.admit()
+  const activation=await f.ctx.subagents.startActivation({
+    provider:'spawn',label:'Synthetic remote child',delivery:'caller',signal:new AbortController().signal,
+    request:{ parent:f.agent,cwd:f.root,prompt:[{ type:'text',text:'Synthetic input' }] },
+  })
+  await activation.result
+  expect((await f.ctx.alairaAudit.read()).map(record=>record.fact))
+    .not.toContainEqual(expect.objectContaining({ session:activation.childId,action:'session-admission',origin:'local',result:'allow' }))
+  expect(f.body).not.toHaveBeenCalled()
+  await activation.dispose()
 })

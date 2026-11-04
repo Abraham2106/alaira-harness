@@ -25,6 +25,8 @@ Post-execute commits refusal observations for calls denied by an earlier pre-pol
 
 ## Model Experience
 
+Local in-process descendants inherit the admitted local parent's actor only when the live AgentRegistry confirms runtime ownership and the validated parent catalog contains a continuable edge to that exact child. Header lineage alone grants nothing. Admission is awaited before the child's model request or tool preflight and committed to audit. Remote/evaluation authority is never converted to local authority through this path; their descendants remain unavailable without an explicit provider. Existing delegated sandbox and approval restrictions remain authoritative.
+
 ### Tool admission
 
 #### What the model sees
