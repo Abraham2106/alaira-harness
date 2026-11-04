@@ -2289,6 +2289,12 @@ importers:
         specifier: workspace:*
         version: link:../../interaction/user-approval
 
+  packages/alaira/task-suite:
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+
   packages/alaira/tool-policy:
     dependencies:
       '@deepseek-ai/schemastery':
