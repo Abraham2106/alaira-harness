@@ -28,6 +28,8 @@
     // not declaration path aliases, keep each package/vendor source compiled
     // under its own tsconfig boundary.
     "paths": {
+      "@deepseek-ai/dsh-alaira-task-suite": ["./packages/alaira/task-suite/src/index.ts"],
+      "@deepseek-ai/dsh-alaira-task-suite/src/*": ["./packages/alaira/task-suite/src/*"],
       "@deepseek-ai/dsh-alaira-kernel-contracts": ["./packages/alaira/kernel-contracts/src/index.ts"],
       "@deepseek-ai/dsh-alaira-api-drivers": ["./packages/alaira/api-drivers/src/index.ts"],
       "@deepseek-ai/dsh-alaira-audit": ["./packages/alaira/audit/src/index.ts"],
