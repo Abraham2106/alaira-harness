@@ -1,5 +1,6 @@
 /** Host-authored session admission and monotonic tool authorization over existing runtime hooks. */
 import { createHash,randomUUID } from 'node:crypto'
+import { addAbortListener } from 'node:events'
 import { Context,Service } from '@deepseek-ai/cordis'
 import z from '@deepseek-ai/schemastery'
 import { brandString } from '@deepseek-ai/dsh-brand'
@@ -8,12 +9,45 @@ import type { SessionId } from '@deepseek-ai/dsh-session'
 import type { ToolExecution,PreToolDecision } from '@deepseek-ai/dsh-tools'
 import type {} from '@deepseek-ai/dsh-api-session-controller'
 import type {} from '@deepseek-ai/dsh-user-approval'
+import type { RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
+import type {} from '@deepseek-ai/dsh-agent'
 
-type Effect='read-only'|'workspace-write'|'network'|'process'|'admin'
-interface Config { revision:string;classes:Record<string,Effect> }
+/** Host-owned effect classification; a label never certifies native confinement. */
+export type ToolEffect='read-only'|'workspace-write'|'network'|'process'|'admin'
+/** Ephemeral authority supplied only by an authenticated host admission provider. */
+export interface SessionAuthority {
+  /** Opaque authenticated actor; no credential or display name. */
+  readonly actor:AuditActorId
+  /** Non-local authority never becomes owner authority. */
+  readonly origin:'remote'|'evaluation'
+  /** Revocation/expiry cancels ongoing tools, approval waits and the bound agent activity. */
+  readonly signal:AbortSignal
+  /**
+   * Synchronous liveness checked by the final monotonic guard; must not perform I/O.
+   * @returns whether this authority remains live.
+   */
+  alive():boolean
+  /**
+   * Confirm the exact call's permission and enforced confinement; rejection denies.
+   * @param execution - schema-validated call with protected host identity.
+   * @param effect - configured effect class; not itself proof of confinement.
+   * @returns true only while the exact call is permitted and its confinement is effective.
+   */
+  authorize(execution:Readonly<ToolExecution>,effect:ToolEffect):Promise<boolean>
+}
+/**
+ * Resolve a host-created invocation to scoped authority.
+ * @param session - exact session selected by the host controller.
+ * @param invocation - authenticated in-process transport invocation.
+ * @returns ephemeral authority, or undefined to deny admission.
+ */
+export type SessionAdmission=(session:SessionId,invocation:RemoteInvocation)=>Promise<SessionAuthority|undefined>
+interface Admission { kind:string;resolve:SessionAdmission;lifetime:AbortController }
+interface LiveAuthority { source:Admission;value:SessionAuthority }
+interface Config { revision:string;classes:Record<string,ToolEffect> }
 interface Binding { actor:AuditActorId;origin:AuditFact['origin'] }
-interface Permit { binding:Binding;operation:AuditOperationId;argumentsDigest:string }
-const EffectSchema:z<Effect>=z.union(['read-only','workspace-write','network','process','admin'])
+interface Permit { binding:Binding;operation:AuditOperationId;argumentsDigest:string;authority?:LiveAuthority }
+const EffectSchema:z<ToolEffect>=z.union(['read-only','workspace-write','network','process','admin'])
 
 declare module '@deepseek-ai/cordis' { interface Context { alairaToolPolicy:ToolPolicy } }
 
@@ -24,39 +58,127 @@ export class ToolPolicy extends Service {
   private readonly bindings=new Map<SessionId,Binding>()
   private readonly permits=new Map<symbol,Permit>()
   private readonly ready:Promise<void>
+  private readonly admissions=new Map<string,Admission>()
+  private readonly authorities=new Map<SessionId,LiveAuthority>()
+  private readonly revocations=new Map<SessionId,ReturnType<typeof addAbortListener>>()
+  // Admission writes are serialized globally; per-session queues are unnecessary at interactive throughput.
+  private admissionTail:Promise<void>=Promise.resolve()
   private healthy=true
 
   constructor(private readonly owner:Context,private readonly config:Config){
     super(owner,'alairaToolPolicy')
     if(!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$/.test(config.revision))throw new Error('Invalid tool-policy revision')
     this.ready=this.restore()
-    owner.effect(async()=>{await this.ready;return()=>{this.healthy=false;this.permits.clear();this.bindings.clear()}})
+    owner.effect(async()=>{await this.ready;return()=>{
+      this.healthy=false;this.permits.clear();this.bindings.clear()
+      for(const entry of this.admissions.values())entry.lifetime.abort()
+      this.admissions.clear()
+      for(const listener of this.revocations.values())listener[Symbol.dispose]()
+      this.revocations.clear();this.authorities.clear()
+    }})
     owner.on('api-session/admit-prompt',async(sessionId,invocation,next)=>{
-      await this.ready
-      if(!invocation||invocation.peer.signal.aborted||invocation.signal.aborted)throw new Error('Authenticated host admission is required')
-      // Non-owner admission needs the separately validated RC transport; absence never becomes local.
-      if(invocation.peer.principal.kind!=='owner')throw new Error('Remote admission is not enabled until its transport policy is available')
-      await this.bind(sessionId,{ actor:brandString<AuditActorId>('host-owner'),origin:'local' })
+      const admitted=this.admissionTail.then(()=>this.admit(sessionId,invocation))
+      this.admissionTail=admitted.catch(()=>{})
+      await admitted
       await next()
     })
     owner.on('tools/pre-execute',(execution,next)=>this.preflight(execution,next))
+    owner.on('agent/request',async({ agent },next)=>{
+      const binding=this.bindings.get(agent.session.id),authority=this.authorities.get(agent.session.id)
+      if(binding&&binding.origin!=='local'&&(!authority||!this.alive(authority))){
+        throw new Error('Non-local model request authority is unavailable')
+      }
+      return next()
+    })
     owner.effect(()=>owner.tools.guard(execution=>this.denial(execution)))
     owner.on('tools/execute',async(execution,next)=>{
       const permit=this.permits.get(execution.token)
       if(!permit)throw new Error('Missing audited tool authorization')
       try{
+        const effect=this.config.classes[execution.name]
+        if(this.denial(execution)||!effect||!await this.authorized(execution,permit,effect)||this.denial(execution)){
+          await this.record(execution,permit,'outcome','deny')
+          throw new Error('Tool authority expired or changed before dispatch')
+        }
+        if(permit.authority)execution.signal=AbortSignal.any([
+          execution.signal,permit.authority.value.signal,permit.authority.source.lifetime.signal,
+        ])
         let result
         try{result=await next()}
         catch(error){
-          try{await this.record(execution,permit,'outcome','failure')}
+          try{await this.record(execution,permit,'outcome',execution.signal.aborted?'cancelled':'failure')}
           catch(auditError){throw new AggregateError([error,auditError],'Tool failure and audit failure')}
           throw error
         }
-        await this.record(execution,permit,'outcome',result.isError?'failure':'success')
+        await this.record(execution,permit,'outcome',execution.signal.aborted?'cancelled':result.isError?'failure':'success')
         return result
       }finally{this.permits.delete(execution.token)}
     })
     owner.on('tools/result',(execution)=>{this.permits.delete(execution.token)})
+  }
+
+  /**
+   * Register one non-owner host admission provider in the calling plugin's fiber.
+   * @param kind - exact principal kind; owner and duplicate providers are forbidden.
+   * @param resolve - validates transport identity and returns ephemeral scoped authority.
+   * @returns disposer withdrawing the provider and invalidating its retained leases.
+   */
+  registerAdmission(kind:string,resolve:SessionAdmission):()=>void{
+    if(kind==='owner'||!kind||this.admissions.has(kind))throw new Error('Invalid or duplicate admission provider')
+    const entry:Admission={ kind,resolve,lifetime:new AbortController() }
+    const dispose=this.ctx.effect(()=>{
+      this.admissions.set(kind,entry)
+      return()=>{
+        entry.lifetime.abort()
+        if(this.admissions.get(kind)===entry)this.admissions.delete(kind)
+        for(const [session,authority] of this.authorities)if(authority.source===entry){
+          this.authorities.delete(session)
+          this.revocations.get(session)?.[Symbol.dispose]()
+          this.revocations.delete(session)
+        }
+      }
+    },'tool-policy admission provider')
+    return()=>{void dispose()}
+  }
+
+  private async admit(session:SessionId,invocation:RemoteInvocation|undefined):Promise<void>{
+    await this.ready
+    if(!invocation||invocation.peer.signal.aborted||invocation.signal.aborted)throw new Error('Authenticated host admission is required')
+    if(invocation.peer.principal.kind==='owner'){
+      await this.bind(session,{ actor:brandString<AuditActorId>('host-owner'),origin:'local' })
+      return
+    }
+    const source=this.admissions.get(invocation.peer.principal.kind)
+    if(!source)throw new Error('Remote admission is not enabled until its transport policy is available')
+    const value=await source.resolve(session,invocation),authority=value?{ source,value }:undefined
+    if(!authority||!this.alive(authority)||invocation.signal.aborted||invocation.peer.signal.aborted){
+      throw new Error('Non-local admission is unavailable')
+    }
+    await this.bind(session,{ actor:authority.value.actor,origin:authority.value.origin })
+    if(!this.alive(authority))throw new Error('Non-local admission expired')
+    this.revocations.get(session)?.[Symbol.dispose]()
+    this.authorities.set(session,authority)
+    const signal=AbortSignal.any([authority.value.signal,source.lifetime.signal])
+    this.revocations.set(session,addAbortListener(signal,()=>{
+      if(this.authorities.get(session)===authority){
+        try{this.owner.get('agents')?.get(session)?.cancel({ kind:'hook',reason:'Non-local authority revoked' })}
+        catch{this.owner.logger.error('Non-local agent cancellation failed')}
+      }
+    }))
+  }
+
+  private alive(authority:LiveAuthority):boolean{
+    try{
+      return this.admissions.get(authority.source.kind)===authority.source
+        &&!authority.value.signal.aborted&&authority.value.alive()
+    }catch{return false}
+  }
+
+  private async authorized(exec:Readonly<ToolExecution>,permit:Permit,effect:ToolEffect):Promise<boolean>{
+    if(permit.binding.origin==='local')return true
+    const authority=permit.authority
+    if(!authority||!this.alive(authority))return false
+    try{return await authority.value.authorize(exec,effect)&&this.alive(authority)}catch{return false}
   }
 
   private async restore():Promise<void>{
@@ -76,10 +198,12 @@ export class ToolPolicy extends Service {
       if(previous.actor!==binding.actor||previous.origin!==binding.origin)throw new Error('Session authority cannot be replaced implicitly')
       return
     }
-    await this.owner.alairaAudit.append({
-      ...binding,session,operation:brandString<AuditOperationId>(randomUUID()),action:'session-admission',
-      policy:this.config.revision,phase:'decision',result:'allow',
-    })
+    try{
+      await this.owner.alairaAudit.append({
+        ...binding,session,operation:brandString<AuditOperationId>(randomUUID()),action:'session-admission',
+        policy:this.config.revision,phase:'decision',result:'allow',
+      })
+    }catch(error){this.healthy=false;throw error}
     this.bindings.set(session,binding)
   }
 
@@ -93,22 +217,33 @@ export class ToolPolicy extends Service {
         operation:brandString<AuditOperationId>(randomUUID()),argumentsDigest:this.argumentsDigest(exec),
       },'The session has no host-authenticated admission')
     }
-    const permit:Permit={ binding,operation:brandString<AuditOperationId>(randomUUID()),argumentsDigest:this.argumentsDigest(exec) }
+    const authority=exec.agent?this.authorities.get(exec.agent.session.id):undefined
+    const permit:Permit={ binding,operation:brandString<AuditOperationId>(randomUUID()),argumentsDigest:this.argumentsDigest(exec),
+      ...(authority?{ authority }:{}) }
     const effect=Object.hasOwn(this.config.classes,exec.name)?this.config.classes[exec.name]:undefined
     if(!effect)return this.reject(exec,permit,'Tool has no configured effect classification')
-    if(binding.origin!=='local'){
-      return this.reject(exec,permit,'Non-local tool execution requires an independently validated admission and confinement policy')
+    if(binding.origin!=='local'&&(effect==='admin'||binding.origin==='evaluation'&&(effect==='process'||effect==='network'))){
+      return this.reject(exec,permit,'Tool effect is forbidden for this origin')
     }
+    if(!await this.authorized(exec,permit,effect))return this.reject(exec,permit,'Non-local admission or confinement is unavailable')
     let decision=await next()
+    if(binding.origin==='remote'&&effect!=='read-only'&&decision.kind==='allow'){
+      decision={ kind:'ask',reason:'Remote side effects require an explicit approval' }
+    }
     await this.record(exec,permit,'decision',decision.kind==='allow'?'allow':decision.kind==='ask'?'ask':decision.kind==='cancel'?'cancelled':'deny')
     if(decision.kind==='ask'){
       const agent=exec.agent
       if(!agent)return { kind:'deny',reason:'Approval requires an admitted agent' }
       const outcome=await this.owner.approval.request({
-        agent,toolName:exec.name,callId:exec.callId,signal:exec.signal,...(decision.reason?{ reason:decision.reason }:{}),
+        agent,toolName:exec.name,callId:exec.callId,
+        signal:authority?AbortSignal.any([exec.signal,authority.value.signal,authority.source.lifetime.signal]):exec.signal,
+        ...(decision.reason?{ reason:decision.reason }:{}),
       })
       await this.record(exec,permit,'approval',outcome==='allowed-once'?'allow':outcome==='cancelled'?'cancelled':'deny')
       decision=outcome==='allowed-once'?{ kind:'allow' }:outcome==='cancelled'?{ kind:'cancel' }:{ kind:'deny',reason:'Tool approval was not granted' }
+    }
+    if(decision.kind==='allow'&&!await this.authorized(exec,permit,effect)){
+      return this.reject(exec,permit,'Tool authority expired during approval')
     }
     if(decision.kind==='allow')this.permits.set(exec.token,permit)
     else await this.record(exec,permit,'outcome',decision.kind==='cancel'?'cancelled':'deny')
@@ -119,6 +254,8 @@ export class ToolPolicy extends Service {
     const permit=this.permits.get(exec.token),session=exec.agent?.session
     if(!this.healthy||!permit||!session)return 'Missing audited tool authorization'
     const current=this.bindings.get(session.id)
+    if(permit.binding.origin!=='local'&&(!permit.authority||this.authorities.get(session.id)!==permit.authority
+      ||!this.alive(permit.authority)))return 'Non-local authority expired'
     if(!current||current.actor!==permit.binding.actor||current.origin!==permit.binding.origin
       ||permit.argumentsDigest!==this.argumentsDigest(exec))return 'Tool authority changed after approval'
     return undefined

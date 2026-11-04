@@ -9,7 +9,7 @@ description: "配置可选的直连 Tailscale HTTP 载体，使用独立的到�
 
 ## 概述
 
-在单独且经过验证的 Tailscale IPv4 地址上提供现有 Connection 共享 API。准入需要独立令牌，以及本地 daemon 报告的稳定节点身份。此可选插件不包含在已发布 profile 中，默认关闭。远程 prompt、工具准入与真实双设备 tailnet 验证尚待完成；仅此组件不代表完整的 Remote Control 功能。
+在单独且经过验证的 Tailscale IPv4 地址上提供现有 Connection 共享 API。准入需要独立令牌，以及本地 daemon 报告的稳定节点身份。此可选插件不包含在已发布 profile 中，默认关闭。主机签发的租约现在将已验证调用者绑定到获准会话；原生工具隔离、产品 Gateway 和真实双设备 tailnet 验证尚待完成。仅此组件不代表完整的 Remote Control 功能。
 
 ## 目录
 
@@ -42,7 +42,7 @@ description: "配置可选的直连 Tailscale HTTP 载体，使用独立的到�
 
 #### 模型看到的内容
 
-不增加模型可见内容、工具或设置来源的参数。现有工具策略仍拒绝非 owner 的 prompt 准入；安装此载体不启用远程生成。
+不增加模型可见内容、工具或设置来源的参数。已注册的主机准入提供方仅接受此载体拥有的存活 Peer、显式 session/prompt 授权及当前存储令牌。租约持续到令牌生命周期结束，不随单次 HTTP 响应结束；轮换或撤销使其失效。它不会悄然替换聊天已有的不同 actor、来源绑定。在原生隔离提供方能确认每次调用前，仍拒绝工具。
 
 #### Token 影响
 
@@ -56,4 +56,4 @@ description: "配置可选的直连 Tailscale HTTP 载体，使用独立的到�
 
 ## 已知限制与暂缓事项
 
-本地测试使用合成 daemon、凭据提供方和 loopback socket，不证明 tailnet 可达性。远程 prompt 准入、危险工具审批、后代进程约束、UI 交接、WebSocket 流，以及完整的拒绝和生命周期审计覆盖尚待完成。此处仅记录已认证节点的准入决策。不得以 owner 权限代替不可用的策略或 ledger。主机配置、可执行文件和凭据存储是受信任边界。直连 HTTP 依赖 Tailscale 传输加密，不绑定 LAN 或通配地址；不宣称适用于公网。
+本地测试使用合成 daemon、凭据提供方和 loopback socket，不证明 tailnet 可达性或产品 Gateway 分派。原生工具隔离及危险工具审批集成、后代准入、已批准的聊天转移、UI 交接、WebSocket 流，以及完整的拒绝和生命周期审计覆盖尚待完成。撤销会请求取消 agent，但 RC 释放尚未显式等待所有后台 agent 达到静止状态。此载体记录节点准入决定，ToolPolicy 记录会话、工具决定。不得以 owner 权限代替不可用的策略或 ledger。主机配置、可执行文件和凭据存储是受信任边界。直连 HTTP 依赖 Tailscale 传输加密，不绑定 LAN 或通配地址；不宣称适用于公网。

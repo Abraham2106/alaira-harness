@@ -64,6 +64,8 @@ export class RemoteControl extends Service {
   })
   private identity:TailscaleIdentity|undefined
   private token:Buffer|undefined
+  private authorityLifetime=new AbortController()
+  private rotation:Promise<void>|undefined
   private expires=0
   private timer:ReturnType<typeof setTimeout>|undefined
   private minute=0
@@ -93,6 +95,20 @@ export class RemoteControl extends Service {
       executable:config.executable,timeoutMs:config.queryTimeoutMs,graceMs:config.queryGraceMs,maxOutputBytes:config.queryMaxBytes,
     })
     this.identity=identity
+    owner.alairaToolPolicy.registerAdmission('alaira-remote',async(session,invocation)=>{
+      const peer=invocation.peer,principal=peer.principal,token=this.token
+      if(!this.peers.has(peer)||principal.kind!=='alaira-remote'||!token)return undefined
+      const grant=config.grants.find(item=>item.node===principal.node)
+      if(!grant?.sessions.includes(session)||!grant.actions.includes('session/prompt'))return undefined
+      const alive=()=>this.valid()&&this.token===token&&grant.sessions.includes(session)&&grant.actions.includes('session/prompt')
+      const stored=await owner.credentials.resolve(credentialRef(config.credential))
+      if(!stored||!timingSafeEqual(createHash('sha256').update(stored.value).digest(),token)||!alive())return undefined
+      return {
+        actor:this.actor(principal.node),origin:'remote',signal:this.authorityLifetime.signal,alive,
+        // Prompt authority does not certify native tool confinement; no remote tool is enabled by this carrier alone.
+        authorize:async()=>false,
+      }
+    })
     owner.remoteAccess.registerPolicy('alaira-remote',{
       bindings:(principal)=>{
         if(!this.valid())return []
@@ -137,12 +153,21 @@ export class RemoteControl extends Service {
    */
   async rotateToken():Promise<void>{
     if(!this.config.enabled||this.lifetime.signal.aborted)throw new Error('Remote Control is disabled')
+    if(this.rotation)throw new Error('Remote Control token rotation is already in progress')
+    const operation=this.rotate()
+    this.rotation=operation
+    try{await operation}finally{this.rotation=undefined}
+  }
+
+  private async rotate():Promise<void>{
     this.token=undefined
+    this.authorityLifetime.abort()
     clearTimeout(this.timer)
     await this.disconnect()
     const value=randomBytes(32).toString('base64url')
     await this.owner.credentials.set(credentialRef(this.config.credential),value)
     this.lifetime.signal.throwIfAborted()
+    this.authorityLifetime=new AbortController()
     this.token=createHash('sha256').update(value).digest()
     this.expires=performance.now()+this.config.tokenTtlMs
     this.timer=setTimeout(()=>{void this.revoke().catch(()=>this.owner.logger.error('Remote Control teardown failed'))},this.config.tokenTtlMs)
@@ -153,11 +178,13 @@ export class RemoteControl extends Service {
   /** Stop admission, invalidate the token, close listener and cancel all owned Peer scopes. */
   async revoke():Promise<void>{
     this.lifetime.abort()
+    this.authorityLifetime.abort()
     this.token=undefined
     clearTimeout(this.timer)
     this.owner.remoteAccess.invalidate()
     const closed=new Promise<void>((resolve)=>{this.server.close(()=>resolve())})
-    const settled=await Promise.allSettled([closed,this.disconnect(),...this.pending])
+    const rotation=this.rotation?.catch((error:unknown)=>{if(error!==this.lifetime.signal.reason)throw error})
+    const settled=await Promise.allSettled([closed,this.disconnect(),...this.pending,...rotation?[rotation]:[]])
     const failures=settled.filter(result=>result.status==='rejected').map(result=>result.reason as unknown)
     if(failures.length)throw new AggregateError(failures,'Remote Control teardown failed')
     // Do not remove a credential replaced by a host action outside this service.

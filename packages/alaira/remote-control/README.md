@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Expose the existing shared Connection API on a separate, verified Tailscale IPv4 address. Admission requires a dedicated token and a stable node identity reported by the local daemon. This optional plugin is absent from shipped profiles and disabled by default. Remote prompt/tool admission and a real two-device tailnet validation remain pending; this component alone is not a complete Remote Control feature.
+Expose the existing shared Connection API on a separate, verified Tailscale IPv4 address. Admission requires a dedicated token and a stable node identity reported by the local daemon. This optional plugin is absent from shipped profiles and disabled by default. Host-issued leases now bind verified callers to permitted sessions; native tool confinement, product Gateway validation and a real two-device tailnet validation remain pending. This component alone is not a complete Remote Control feature.
 
 ## Table of Contents
 
@@ -40,7 +40,7 @@ Requests use `Authorization: Bearer <token>` and the exact bound Host header. Th
 
 #### What the model sees
 
-No new model-visible content, tools or origin-setting argument. The existing tool policy still rejects non-owner prompt admission; remote generation is not enabled by installing this carrier.
+No new model-visible content, tools or origin-setting argument. A registered host admission provider accepts only this carrier's live Peer, explicit session/prompt grant and current stored token. Its lease lasts for the token lifetime rather than one HTTP response and is invalidated by rotation/revocation. It does not silently replace a different actor/origin already bound to the chat. Tools remain denied until a native confinement provider can certify each call.
 
 #### Token effect
 
@@ -52,4 +52,4 @@ No model loads, prompt rewriting or KV-cache changes.
 
 ## Known Limitations and Deferred Work
 
-Local tests use synthetic daemon/credential providers and loopback sockets; they do not prove tailnet reachability. Remote prompt admission, dangerous-tool approvals, descendant confinement, UI handoff, WebSocket streams and complete rejection/lifecycle audit coverage remain pending. Only authenticated node-admission decisions are recorded here. An unavailable policy or ledger must not be replaced with owner access. The host configuration, executable and credential store are trusted boundaries. Direct HTTP relies on Tailscale transport encryption and never binds LAN/wildcard addresses; no public-network security claim is made.
+Local tests use synthetic daemon/credential providers and loopback sockets; they do not prove tailnet reachability or product Gateway dispatch. Native tool confinement and its dangerous-tool approval integration, descendant admission, approved chat transfer, UI handoff, WebSocket streams and complete rejection/lifecycle audit coverage remain pending. Revocation requests agent cancellation, but RC teardown does not yet explicitly await every background agent's quiescence. This carrier records node-admission decisions; ToolPolicy records session/tool decisions. An unavailable policy or ledger must not be replaced with owner access. The host configuration, executable and credential store are trusted boundaries. Direct HTTP relies on Tailscale transport encryption and never binds LAN/wildcard addresses; no public-network security claim is made.

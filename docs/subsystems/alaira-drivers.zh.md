@@ -14,9 +14,9 @@
 
 仅主机可用的[审计服务](../../packages/alaira/audit/README.zh.md)将严格的 `AuditFact` 事实保存在带版本的 `AuditRecord` 中。它独立于 Session 格式和网络遥测。调用者须等待写入提交后才能发布特权决定；身份绑定与工具集成仍由准入/策略所有者负责。保留哈希链检测内部损坏，但不声称能防止特权主机主体替换整个数据库。
 
-主动启用的[工具策略服务](../../packages/alaira/tool-policy/README.zh.md)将主机提示准入连接到审计事实及已有单调工具 guard。未绑定会话和未分类工具会安全拒绝。它保留 local-owner 权限和已有审批决定，重新验证执行参数并等待结果写入。非 owner 传输准入、评估策略及已发布 profile 部署仍待完成；此部分组件不能证明 Remote Control 或 OS 隔离。
+主动启用的[工具策略服务](../../packages/alaira/tool-policy/README.zh.md)将主机提示准入连接到审计事实及已有单调工具 guard。未绑定会话和未分类工具会安全拒绝。主机专用 `SessionAdmission` 提供方为非 owner 调用者签发临时 `SessionAuthority` 租约；持久化 actor、来源绑定不会恢复可执行租约。`ToolEffect` 分类调用，不证明隔离。审批后和分派前重新检查授权，撤回时取消活动任务。远程副作用要求显式审批；非本地管理权限及评估中的网络、进程执行被禁止。原生隔离提供方、评估准入及已发布 profile 部署仍待完成。
 
-可选的 [Remote Control 载体](../../packages/alaira/remote-control/README.zh.md) 仅在本地 daemon 验证后绑定单独的 Tailscale IPv4 监听器。它组合独立的到期凭据、由 socket 推导的节点身份、精确的会话和端点授权，以及已提交的准入审计。它复用 Connection HTTP bridge，并要求现有的审计工具策略；非 owner 的 prompt、工具准入仍不可用。本地 fixture 不证明 tailnet 可达性、远程审批或 OS 约束。
+可选的 [Remote Control 载体](../../packages/alaira/remote-control/README.zh.md) 仅在本地 daemon 验证后绑定单独的 Tailscale IPv4 监听器。它组合独立的到期凭据、由 socket 推导的节点身份、精确的会话和端点授权，以及已提交的准入审计。其主机提供方只为存活且由此载体拥有的 Peer 签发 prompt 租约，令牌轮换或到期时撤销；没有原生隔离实现时明确不授权任何工具。它复用 Connection HTTP bridge 及已审计工具策略。本地 fixture 不证明产品 Gateway 分派、tailnet 可达性或 OS 隔离。
 
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
@@ -132,6 +132,16 @@ Source: [`packages/alaira/remote-control/src/index.ts`](../../packages/alaira/re
 ### `ctx.alairaToolPolicy` — `ToolPolicy`
 
 No unbound session inherits local authority; the registry guard is final after extensible approval policy.
+
+```ts cordis-catalog
+/**
+ * Register one non-owner host admission provider in the calling plugin's fiber.
+ * @param kind - exact principal kind; owner and duplicate providers are forbidden.
+ * @param resolve - validates transport identity and returns ephemeral scoped authority.
+ * @returns disposer withdrawing the provider and invalidating its retained leases.
+ */
+registerAdmission(kind:string,resolve:SessionAdmission):()=>void
+```
 
 Source: [`packages/alaira/tool-policy/src/index.ts`](../../packages/alaira/tool-policy/src/index.ts)
 

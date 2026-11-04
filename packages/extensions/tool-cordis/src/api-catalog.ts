@@ -480,7 +480,14 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     key: 'alairaToolPolicy',
     summary: 'No unbound session inherits local authority; the registry guard is final after extensible approval policy.',
     description: 'No unbound session inherits local authority; the registry guard is final after extensible approval policy.',
-    methods: [],
+    methods: [
+      {
+        signature: 'registerAdmission(kind:string,resolve:SessionAdmission):()=>void',
+        description: 'Register one non-owner host admission provider in the calling plugin\'s fiber.',
+        parameters: [{ name: 'kind', description: 'exact principal kind; owner and duplicate providers are forbidden.' }, { name: 'resolve', description: 'validates transport identity and returns ephemeral scoped authority.' }],
+        returns: 'disposer withdrawing the provider and invalidating its retained leases.',
+      },
+    ],
   },
   {
     key: 'approval',
@@ -7229,6 +7236,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type SessionAddress = {\n    readonly kind: \'session\';\n    readonly sessionId: SessionId;\n} | {\n    readonly kind: \'subagent\';\n    readonly parentSessionId: SessionId;\n    readonly childSessionId: SessionId;\n    readonly mode: \'one-shot\' | \'continuable\' | \'unknown\';\n};',
   },
   {
+    name: 'SessionAdmission',
+    declaration: 'export type SessionAdmission = (session: SessionId, invocation: RemoteInvocation) => Promise<SessionAuthority | undefined>;',
+  },
+  {
     name: 'SessionAssistantStreamAttempt',
     declaration: 'export interface SessionAssistantStreamAttempt {\n    readonly attemptId: LlmAttemptId;\n    readonly startedAfterSeq: SessionSeqCursor;\n    readonly turn: number;\n    readonly step: number;\n    readonly nextIndex: number;\n    readonly stream: readonly JsonValue[];\n}',
   },
@@ -7247,6 +7258,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'SessionAttachmentValue',
     declaration: 'export interface SessionAttachmentValue {\n    readonly attachment: ImageAttachmentRef;\n    readonly data: string;\n}',
+  },
+  {
+    name: 'SessionAuthority',
+    declaration: 'export interface SessionAuthority {\n    readonly actor: AuditActorId;\n    readonly origin: \'remote\' | \'evaluation\';\n    readonly signal: AbortSignal;\n    alive(): boolean;\n    authorize(execution: Readonly<ToolExecution>, effect: ToolEffect): Promise<boolean>;\n}',
   },
   {
     name: 'SessionAvailability',
@@ -8427,6 +8442,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'ToolDispatchExecution',
     declaration: 'export interface ToolDispatchExecution extends Omit<ToolExecution, \'signal\'> {\n    signal: AbortSignal;\n}',
+  },
+  {
+    name: 'ToolEffect',
+    declaration: 'export type ToolEffect = \'read-only\' | \'workspace-write\' | \'network\' | \'process\' | \'admin\';',
   },
   {
     name: 'ToolErrorInfo',
