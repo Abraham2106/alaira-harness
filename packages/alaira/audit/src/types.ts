@@ -46,3 +46,12 @@ export interface AuditConfig {
   /** Maximum retained records; reaching the bound rejects further privileged work until host maintenance. */
   maxRecords: number
 }
+
+/** Verified host readback; unresolved operations require investigation, never automatic replay. */
+export interface AuditStatus {
+  records: number
+  capacity: number
+  remaining: number
+  head: string
+  reconciliation: AuditOperationId[]
+}

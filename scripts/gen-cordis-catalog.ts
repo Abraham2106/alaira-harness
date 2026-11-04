@@ -300,6 +300,7 @@ export const LINK_MAP: Readonly<Record<string, string>> = {
   RequestEstimate: 'alaira-drivers.md',
   AuditFact: 'alaira-drivers.md',
   AuditRecord: 'alaira-drivers.md',
+  AuditStatus: 'alaira-drivers.md',
   AuditConfig: 'alaira-drivers.md',
   ToolEffect: 'alaira-drivers.md',
   SessionAuthority: 'alaira-drivers.md',
