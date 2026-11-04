@@ -54,6 +54,7 @@ export const SERVICE_PAGE: Record<string, string> = {
   alairaApiDrivers: 'alaira-drivers.md',
   alairaAudit: 'alaira-drivers.md',
   alairaToolPolicy: 'alaira-drivers.md',
+  alairaRemoteControl: 'alaira-drivers.md',
   scriptedDrivers: 'alaira-drivers.md',
   translator: 'translation.md',
   cotTranslation: 'translation.md',

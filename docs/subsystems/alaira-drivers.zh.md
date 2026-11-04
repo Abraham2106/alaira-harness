@@ -16,6 +16,8 @@
 
 主动启用的[工具策略服务](../../packages/alaira/tool-policy/README.zh.md)将主机提示准入连接到审计事实及已有单调工具 guard。未绑定会话和未分类工具会安全拒绝。它保留 local-owner 权限和已有审批决定，重新验证执行参数并等待结果写入。非 owner 传输准入、评估策略及已发布 profile 部署仍待完成；此部分组件不能证明 Remote Control 或 OS 隔离。
 
+可选的 [Remote Control 载体](../../packages/alaira/remote-control/README.zh.md) 仅在本地 daemon 验证后绑定单独的 Tailscale IPv4 监听器。它组合独立的到期凭据、由 socket 推导的节点身份、精确的会话和端点授权，以及已提交的准入审计。它复用 Connection HTTP bridge，并要求现有的审计工具策略；非 owner 的 prompt、工具准入仍不可用。本地 fixture 不证明 tailnet 可达性、远程审批或 OS 约束。
+
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
 <a id="cordis-surface"></a>
@@ -105,6 +107,25 @@ list(): { metadata: DriverMetadata; disposing: boolean }[]
 ```
 
 Source: [`packages/alaira/kernel-contracts/src/index.ts`](../../packages/alaira/kernel-contracts/src/index.ts)
+
+<a id="ctxalairaremotecontrol--remotecontrol"></a>
+
+### `ctx.alairaRemoteControl` — `RemoteControl`
+
+Independent listener; no local browser credential, forwarded identity or owner principal is accepted.
+
+```ts cordis-catalog
+/**
+ * Replace the dedicated host credential and disconnect every old Peer/socket.
+ * The secret is available only through the injected host credential store, never in this result.
+ */
+async rotateToken():Promise<void>
+
+/** Stop admission, invalidate the token, close listener and cancel all owned Peer scopes. */
+async revoke():Promise<void>
+```
+
+Source: [`packages/alaira/remote-control/src/index.ts`](../../packages/alaira/remote-control/src/index.ts)
 
 <a id="ctxalairatoolpolicy--toolpolicy"></a>
 

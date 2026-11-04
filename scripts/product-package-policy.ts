@@ -41,6 +41,7 @@ export const PRODUCT_PACKAGE_POLICY: Readonly<Record<string, ProductPackagePolic
   'packages/alaira/api-drivers': { category: 'optional', reason: 'Explicit API driver bridges and per-request estimated cost admission.' },
   'packages/alaira/audit': { category: 'optional', reason: 'Host-only durable audit storage for privileged operation admission and outcomes.' },
   'packages/alaira/tool-policy': { category: 'optional', reason: 'Host-authenticated session admission and audited monotonic tool guards.' },
+  'packages/alaira/remote-control': { category: 'optional', reason: 'Explicitly configured direct Tailscale carrier; no listener in shipped defaults.' },
   'packages/test-support/driver-fake': { category: 'test', reason: 'Synthetic driver conformance fixtures; never mounted by shipped profiles.' },
   'packages/test-support/agent-loop-testkit': { category: 'test', reason: 'Published agent-loop test harness.' },
   'packages/test-support/client-runtime': { category: 'test', reason: 'Published browser plugin test harness.' },

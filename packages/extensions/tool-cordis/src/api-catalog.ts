@@ -460,6 +460,23 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'alairaRemoteControl',
+    summary: 'Independent listener; no local browser credential, forwarded identity or owner principal is accepted.',
+    description: 'Independent listener; no local browser credential, forwarded identity or owner principal is accepted.',
+    methods: [
+      {
+        signature: 'async rotateToken():Promise<void>',
+        description: 'Replace the dedicated host credential and disconnect every old Peer/socket. The secret is available only through the injected host credential store, never in this result.',
+        parameters: [],
+      },
+      {
+        signature: 'async revoke():Promise<void>',
+        description: 'Stop admission, invalidate the token, close listener and cancel all owned Peer scopes.',
+        parameters: [],
+      },
+    ],
+  },
+  {
     key: 'alairaToolPolicy',
     summary: 'No unbound session inherits local authority; the registry guard is final after extensible approval policy.',
     description: 'No unbound session inherits local authority; the registry guard is final after extensible approval policy.',

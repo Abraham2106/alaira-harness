@@ -1,0 +1,19 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "lib/types" },
+  "include": ["src"],
+  "references": [
+    { "path": "../../../vendor/cordis" },
+    { "path": "../../../vendor/schemastery" },
+    { "path": "../../client/connection/tsconfig.host.json" },
+    { "path": "../../api/remote-access/tsconfig.host.json" },
+    { "path": "../audit" },
+    { "path": "../tool-policy" },
+    { "path": "../../credentials/credentials" },
+    { "path": "../../subprocess/subprocess" },
+    { "path": "../../subprocess/subprocess-local" },
+    { "path": "../../core/session" },
+    { "path": "../../util/brand" },
+    { "path": "../../typert/protocol" }
+  ]
+}
