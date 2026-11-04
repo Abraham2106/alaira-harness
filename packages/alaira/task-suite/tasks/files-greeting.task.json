@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "files-greeting",
+  "version": "1.0.0",
+  "title": "Write the canonical greeting file",
+  "modality": "files",
+  "input": {
+    "fixtures": {
+      "prompt.txt": "Create src/greeting.txt containing Hello, Alaira! and a final newline.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "src/greeting.txt": {
+        "kind": "text",
+        "text": "Hello, Alaira!\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "file-match",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}
