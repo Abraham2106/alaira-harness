@@ -17,6 +17,7 @@ This group owns optional Alaira orchestration over existing Harness services. It
 | [api-drivers](api-drivers/README.md) | Existing API routes with explicit estimated per-request cost admission |
 | [audit](audit/README.md) | Host-owned append-only observations without transcript or telemetry export |
 | [tool-policy](tool-policy/README.md) | Opt-in host admission and audited monotonic tool guards; non-local integration pending |
+| [task-suite](task-suite/README.md) | Immutable synthetic task catalog and deterministic artifact verifiers |
 | [remote-control](remote-control/README.md) | Opt-in direct Tailscale carrier; remote prompt/tool integration pending |
 
 The [driver subsystem](../../docs/subsystems/alaira-drivers.md) defines how these declarations relate to upstream models, subagents and host-owned audit. Synthetic providers belong to test-support and are excluded from shipped profiles.
