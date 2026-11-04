@@ -35,6 +35,8 @@ The browser uses HTTP POST for Remote unary calls. API Gateway owns the `/api/re
 
 -----
 
+The Host export `bridgeNodeHttp` adapts an already-authenticated Node HTTP request to a shared Fetch handler, with an explicit Peer and body-size limit. Independent carriers own socket identity, Host/Origin checks, credential admission and Peer disposal; calling the bridge grants none of those permissions. Alaira's optional direct Tailscale carrier uses this adapter without changing browser authentication.
+
 <a id="browser-authentication-and-request-trust"></a>
 ## Browser authentication and request trust
 

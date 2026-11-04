@@ -35,6 +35,8 @@ kind: "package-reference"
 
 -----
 
+Host 导出 `bridgeNodeHttp` 将已认证的 Node HTTP 请求适配到共享 Fetch handler，并要求显式 Peer 和请求体大小限制。独立载体负责 socket 身份、Host/Origin 校验、凭据准入与 Peer 释放；调用 bridge 不授予其中任何权限。Alaira 可选的直连 Tailscale 载体使用此适配器，不改变浏览器认证。
+
 <a id="browser-authentication-and-request-trust"></a>
 ## 浏览器认证与请求信任
 
