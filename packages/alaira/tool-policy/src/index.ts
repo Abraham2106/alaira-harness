@@ -57,6 +57,7 @@ export class ToolPolicy extends Service {
   static Config:z<Config>=z.object({ revision:z.string().required(),classes:z.dict(EffectSchema).required() })
   private readonly bindings=new Map<SessionId,Binding>()
   private readonly permits=new Map<symbol,Permit>()
+  private readonly settled=new WeakSet<object>()
   private readonly ready:Promise<void>
   private readonly admissions=new Map<string,Admission>()
   private readonly authorities=new Map<SessionId,LiveAuthority>()
@@ -113,6 +114,20 @@ export class ToolPolicy extends Service {
         await this.record(execution,permit,'outcome',execution.signal.aborted?'cancelled':result.isError?'failure':'success')
         return result
       }finally{this.permits.delete(execution.token)}
+    })
+    owner.on('tools/post-execute',async(execution,result,next)=>{
+      // Guard/pre-policy refusals reach post-execute without entering the body wrapper.
+      if(result.isError&&!this.settled.has(execution)){
+        const permit=this.permits.get(execution.token)
+        const binding=execution.agent?this.bindings.get(execution.agent.session.id):undefined
+        const observation=permit??{
+          binding:binding??{ actor:brandString<AuditActorId>('unbound'),origin:'unknown' as const },
+          operation:brandString<AuditOperationId>(randomUUID()),argumentsDigest:this.argumentsDigest(execution),
+        }
+        if(!permit)await this.record(execution,observation,'decision','deny')
+        await this.record(execution,observation,'outcome',execution.signal.aborted?'cancelled':'deny')
+      }
+      return next()
     })
     owner.on('tools/result',(execution)=>{this.permits.delete(execution.token)})
   }
@@ -277,6 +292,7 @@ export class ToolPolicy extends Service {
         ...permit.binding,operation:permit.operation,...(exec.agent?{ session:exec.agent.session.id }:{}),
         action:exec.name,policy:this.config.revision,phase,result,
       })
+      if(phase==='outcome')this.settled.add(exec)
     }catch(error){this.healthy=false;throw error}
   }
 }
