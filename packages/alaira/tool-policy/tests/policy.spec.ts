@@ -97,11 +97,27 @@ it('does not accept a missing host invocation even if a prompt claims local orig
   expect(body).not.toHaveBeenCalled()
 })
 
-it('cannot be bypassed by an earlier pre-execute listener short-circuiting to allow',async()=>{
+it('cannot be bypassed by an earlier pre-execute listener short-circuiting to allow and audits the guard refusal',async()=>{
   const { ctx,body,invoke }=await setup()
   ctx.on('tools/pre-execute',async()=>({ kind:'allow' as const }),true)
   expect((await invoke()).isError).toBe(true)
   expect(body).not.toHaveBeenCalled()
+  expect((await ctx.alairaAudit.read()).map(record=>record.fact))
+    .toEqual([
+      expect.objectContaining({ action:'echo',origin:'unknown',phase:'decision',result:'deny' }),
+      expect.objectContaining({ action:'echo',origin:'unknown',phase:'outcome',result:'deny' }),
+    ])
+})
+
+it('audits an earlier policy denial without invoking the tool or duplicating ordinary outcomes',async()=>{
+  const { ctx,body,invoke,admit }=await setup()
+  await admit()
+  ctx.on('tools/pre-execute',async()=>({ kind:'deny' as const,reason:'Synthetic external policy refusal' }),true)
+  expect((await invoke()).isError).toBe(true)
+  expect(body).not.toHaveBeenCalled()
+  const facts=(await ctx.alairaAudit.read()).map(record=>record.fact).filter(fact=>fact.action==='echo')
+  expect(facts.map(fact=>[fact.phase,fact.result])).toEqual([['decision','deny'],['outcome','deny']])
+  expect(facts[0]?.operation).toBe(facts[1]?.operation)
 })
 
 it('blocks execution if its audit cannot commit and quarantines later calls',async()=>{
