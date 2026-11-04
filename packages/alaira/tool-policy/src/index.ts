@@ -118,9 +118,10 @@ export class ToolPolicy extends Service {
         return result
       }finally{this.permits.delete(execution.token)}
     })
-    owner.on('tools/post-execute',async(execution,result,next)=>{
-      // Guard/pre-policy refusals reach post-execute without entering the body wrapper.
-      if(result.isError&&!this.settled.has(execution)){
+    owner.on('tools/settled',async(execution,result)=>{
+      try{
+        if(this.settled.has(execution))return
+        await this.ready
         const permit=this.permits.get(execution.token)
         const binding=execution.agent?this.bindings.get(execution.agent.session.id):undefined
         const observation=permit??{
@@ -128,11 +129,9 @@ export class ToolPolicy extends Service {
           operation:brandString<AuditOperationId>(randomUUID()),argumentsDigest:this.argumentsDigest(execution),
         }
         if(!permit)await this.record(execution,observation,'decision','deny')
-        await this.record(execution,observation,'outcome',execution.signal.aborted?'cancelled':'deny')
-      }
-      return next()
+        await this.record(execution,observation,'outcome',execution.signal.aborted?'cancelled':permit?result.isError?'failure':'success':'deny')
+      }finally{this.permits.delete(execution.token)}
     })
-    owner.on('tools/result',(execution)=>{this.permits.delete(execution.token)})
   }
 
   /**
@@ -162,16 +161,22 @@ export class ToolPolicy extends Service {
   private async admit(session:SessionId,invocation:RemoteInvocation|undefined):Promise<void>{
     await this.ready
     if(!invocation||invocation.peer.signal.aborted||invocation.signal.aborted)throw new Error('Authenticated host admission is required')
-    if(invocation.peer.principal.kind==='owner'){
-      await this.bind(session,{ actor:brandString<AuditActorId>('host-owner'),origin:'local' })
-      return
+    // Package-only type programs may see only owner; deployment providers extend PrincipalMap.
+    const principalKind=invocation.peer.principal.kind as string
+    switch(principalKind){
+      case 'owner':
+        await this.bind(session,{ actor:brandString<AuditActorId>('host-owner'),origin:'local' })
+        return
+      default: break // Deployment providers extend PrincipalMap with non-owner identities.
     }
-    const source=this.admissions.get(invocation.peer.principal.kind)
+    const source=this.admissions.get(principalKind)
     if(!source)throw new Error('Remote admission is not enabled until its transport policy is available')
     const value=await source.resolve(session,invocation),authority=value?{ source,value }:undefined
-    if(!authority||!this.alive(authority)||invocation.signal.aborted||invocation.peer.signal.aborted){
+    if(!authority||!this.alive(authority)){
       throw new Error('Non-local admission is unavailable')
     }
+    invocation.signal.throwIfAborted()
+    invocation.peer.signal.throwIfAborted()
     await this.bind(session,{ actor:authority.value.actor,origin:authority.value.origin })
     if(!this.alive(authority))throw new Error('Non-local admission expired')
     this.revocations.get(session)?.[Symbol.dispose]()
@@ -308,7 +313,7 @@ export class ToolPolicy extends Service {
     return createHash('sha256').update(JSON.stringify({ name:exec.name,arguments:exec.arguments })).digest('hex')
   }
 
-  private async record(exec:ToolExecution,permit:Permit,phase:AuditFact['phase'],result:AuditFact['result']):Promise<void>{
+  private async record(exec:Readonly<ToolExecution>,permit:Permit,phase:AuditFact['phase'],result:AuditFact['result']):Promise<void>{
     try{
       await this.owner.alairaAudit.append({
         ...permit.binding,operation:permit.operation,...(exec.agent?{ session:exec.agent.session.id }:{}),

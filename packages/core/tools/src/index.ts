@@ -198,6 +198,16 @@ declare module '@deepseek-ai/cordis' {
      */
     'tools/result'(this: Scoped<ToolRuntime>, exec: Readonly<ToolExecution>, result: Readonly<ToolExecutionResult>): undefined
     /**
+     * Persist final observations for every completion, including failures before pre/post policy.
+     * All scoped listeners are awaited independently; one cannot short-circuit another.
+     * Failures make the returned result an error; they cannot undo an already executed body.
+     * @param exec - frozen execution identity.
+     * @param result - frozen final outcome, before synchronous result notifications.
+     * @mode emit
+     */
+    'tools/settled'(this: Scoped<ToolRuntime>, exec: Readonly<ToolExecution>, result: Readonly<ToolExecutionResult>): Promise<void>
+
+    /**
      * A tool was registered or unregistered, or a scoped restriction changed
      * (the available tool set changed — possibly for one scope only). An
      * UNFILTERED registry-subject notification, deliberately not scope-filtered
@@ -471,7 +481,7 @@ export interface ToolRuntimeScheduler {
   /** Run post-execute and definition-owned content finalization, then materialize and notify. */
   finalize(exec: ToolRunContext, result: ToolExecutionResult): Promise<ToolExecutionResult>
   /** Run definition-owned content finalization, then materialize and notify without post-execute. */
-  finish(exec: ToolRunContext, result: ToolExecutionResult): ToolExecutionResult
+  finish(exec: ToolRunContext, result: ToolExecutionResult): Promise<ToolExecutionResult>
 }
 
 /**
@@ -1655,7 +1665,7 @@ export class ToolRuntime extends Service {
         ? result
         : this.markCanonical(exec, this.materializeFinalResult({ ...result, content }))
       const postResult = await this.postExecute(exec, projected)
-      return this.finishScheduledExecution(
+      return await this.finishScheduledExecution(
         exec,
         this.callerCancelled(exec) && !postResult.isError
           ? this.cancellationResult(exec, postResult)
@@ -1674,7 +1684,7 @@ export class ToolRuntime extends Service {
    * @returns the materialized final result.
    * @internal
    */
-  private finishScheduledExecution(exec: ToolRunContext, result: ToolExecutionResult): ToolExecutionResult {
+  private async finishScheduledExecution(exec: ToolRunContext, result: ToolExecutionResult): Promise<ToolExecutionResult> {
     let materializedResult: ToolExecutionResult
     try {
       materializedResult = this.materializeFinalResult(result)
@@ -1687,6 +1697,16 @@ export class ToolRuntime extends Service {
     } catch (error: unknown) {
       finalResult = this.materializeFinalResult(toolErrorResult(error))
     }
+    Object.freeze(exec)
+    const failures: unknown[] = []
+    const callbacks = this.ctx.events.dispatch('emit', [scopeTarget(this, exec.agent), 'tools/settled', exec, finalResult])
+    for (const callback of callbacks) {
+      try { await callback(exec, finalResult) }
+      catch (error: unknown) { failures.push(error) }
+    }
+    if (failures.length > 0) finalResult = this.materializeFinalResult(toolErrorResult(
+      new AggregateError(failures, 'Tool completion observation failed'),
+    ))
     this.notifyResult(exec, finalResult)
     return finalResult
   }

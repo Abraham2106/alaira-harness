@@ -11,6 +11,8 @@ English | [中文](README.zh.md)
 
 Cordis service `alairaApiDrivers` publishes existing LLM routes through `alairaDrivers` and checks a configured estimated cost ceiling before generation. The web bundle mounts it; other profiles may opt in. It reuses provider adapters and credential handling. Registration and status inspection perform no network requests. It creates no account, payment, budget balance or reservation ledger.
 
+The `policies` field is editable in the existing Plugins configuration form and persists in the profile patch. A volatile update replaces the live tariff snapshot without recreating the driver; each new request reads and validates it. Invalid tariff values are rejected by the host configuration boundary. Credentials remain in the existing provider credential flow, outside this form.
+
 ## Configuration and admission
 
 Mount beside `llm` and `alairaDrivers`. `providers` lists protected route ids, defaulting to `openrouter` and `deepseek-official`. `policies` defaults to an empty dictionary; a protected request without an exact provider/model policy fails before generation. Custom provider aliases must appear in `providers` to receive this guard.

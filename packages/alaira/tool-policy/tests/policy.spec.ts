@@ -275,7 +275,7 @@ it.each(['provider','policy'] as const)('aborts an executing tool when %s is wit
   f.body.mockImplementationOnce(async(...args:unknown[])=>{
     const context=args[1] as { signal:AbortSignal }
     started.resolve(undefined)
-    if(!context.signal.aborted)await new Promise<void>(resolve=>context.signal.addEventListener('abort',()=>resolve(),{ once:true }))
+    if(!context.signal.aborted)await new Promise<void>((resolve)=>{context.signal.addEventListener('abort',()=>{resolve()},{ once:true })})
     finished()
     return 'settled'
   })
@@ -334,12 +334,12 @@ it('revokes an active production AgentLoop model request and blocks subsequent r
       try{
         started.resolve(undefined)
         yield { type:'block-start',index:0,blockType:'text' }
-        if(!options.signal?.aborted)await new Promise<void>(resolve=>options.signal?.addEventListener('abort',()=>resolve(),{ once:true }))
+        if(!options.signal?.aborted)await new Promise<void>((resolve)=>{options.signal?.addEventListener('abort',()=>{resolve()},{ once:true })})
       }finally{finished(options.signal?.aborted)}
     }
   }
   f.ctx.llm.registerAdapter(['fixture'],new SyntheticAdapter())
-  const send=()=>f.agent.followup(createUserMessage({ content:[{ type:'text',text:'Synthetic request' }],source:{ kind:'user' } }))
+  const send=()=>{f.agent.followup(createUserMessage({ content:[{ type:'text',text:'Synthetic request' }],source:{ kind:'user' } }))}
   send()
   await started.promise
   remote.lifetime.abort()
@@ -420,4 +420,39 @@ it('never converts a real child of a remote parent into locally admitted authori
     .not.toContainEqual(expect.objectContaining({ session:activation.childId,action:'session-admission',origin:'local',result:'allow' }))
   expect(f.body).not.toHaveBeenCalled()
   await activation.dispose()
+})
+
+
+it.each(['pre-policy-throw','invalid-json','cancelled-before-dispatch'])('audits final completion even when post-execute is skipped: %s',async(mode)=>{
+  const f=await setup()
+  await f.admit()
+  if(mode==='pre-policy-throw')f.ctx.on('tools/pre-execute',()=>{throw new Error('synthetic early refusal')},true)
+  const abort=new AbortController()
+  if(mode==='cancelled-before-dispatch')abort.abort()
+  const result=await f.ctx.tools.execute({
+    agent:f.agent,name:'echo',arguments:mode==='invalid-json'?{ value:NaN }:{},
+    callId:ToolCallId('early-final'),signal:abort.signal,
+  })
+  expect(result.isError).toBe(true)
+  expect(f.body).not.toHaveBeenCalled()
+  const facts=(await f.ctx.alairaAudit.read()).filter(record=>record.fact.action==='echo').map(record=>record.fact)
+  expect(facts).toHaveLength(2)
+  expect(facts[0]).toMatchObject({ phase:'decision',result:'deny',origin:'local' })
+  expect(facts[1]).toMatchObject({ phase:'outcome',result:abort.signal.aborted?'cancelled':'deny',operation:facts[0]?.operation })
+})
+
+it('awaits completion observers and cannot skip audit when another observer throws',async()=>{
+  const f=await setup()
+  await f.admit()
+  let entered!:()=>void,release!:()=>void
+  const started=new Promise<void>((resolve)=>{entered=resolve})
+  const gate=new Promise<void>((resolve)=>{release=resolve})
+  f.ctx.on('tools/settled',async()=>{entered();await gate;throw new Error('synthetic observer failure')},true)
+  let returned=false
+  const pending=f.invoke().then((result)=>{returned=true;return result})
+  await started
+  expect(returned).toBe(false)
+  release()
+  expect((await pending).isError).toBe(true)
+  expect((await f.ctx.alairaAudit.read()).filter(record=>record.fact.action==='echo'&&record.fact.phase==='outcome')).toHaveLength(1)
 })

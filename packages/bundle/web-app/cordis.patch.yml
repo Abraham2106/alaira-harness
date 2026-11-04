@@ -46,6 +46,65 @@
       name: '@deepseek-ai/dsh-alaira-kernel-contracts'
     - id: alaira-api-drivers
       name: '@deepseek-ai/dsh-alaira-api-drivers'
+    # Opt-in host policy: enable both rows in the user's profile patch.
+    # Exact classifications never grant sandbox access; unknown extension tools are denied.
+    - id: alaira-audit
+      name: '@deepseek-ai/dsh-alaira-audit'
+      disabled: true
+      config:
+        path: !!js "(process.env.DSH_HOME || process.cwd()) + '/alaira/audit.sqlite'"
+        maxRecords: 100000
+    - id: alaira-tool-policy
+      name: '@deepseek-ai/dsh-alaira-tool-policy'
+      disabled: true
+      config:
+        revision: web-local-v1
+        classes:
+          read: read-only
+          read_image: read-only
+          glob: read-only
+          grep: read-only
+          skill: read-only
+          job_list: read-only
+          job_output: read-only
+          list_agents: read-only
+          list_subagent_models: read-only
+          get_goal: read-only
+          schedule_list: read-only
+          cordis_inspect_list: read-only
+          cordis_inspect_query: read-only
+          write: workspace-write
+          edit: workspace-write
+          todo_write: workspace-write
+          create_goal: workspace-write
+          update_goal: workspace-write
+          schedule_create: workspace-write
+          schedule_update: workspace-write
+          schedule_delete: workspace-write
+          present: workspace-write
+          artifact: workspace-write
+          ask_user_question: workspace-write
+          exit_plan_mode: workspace-write
+          working_directory: workspace-write
+          bash: process
+          pwsh: process
+          job_kill: process
+          run_code: process
+          subagent: process
+          subagent_fork: process
+          send_message: process
+          interrupt_agent: process
+          workflow: process
+          web_search: network
+          web_fetch: network
+          list_mcp_resources: network
+          list_mcp_resource_templates: network
+          read_mcp_resource: network
+          plugin_manager: admin
+          plugin_market: admin
+          cordis_run: admin
+          cordis_client_run: admin
+
     - id: alaira-local-models
       name: '@deepseek-ai/dsh-host-local-models'
       config:

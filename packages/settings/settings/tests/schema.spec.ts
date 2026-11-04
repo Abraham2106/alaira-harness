@@ -40,3 +40,15 @@ it('omits an object schema with no declared fields', () => {
   expect(volatileForm(schema)).toBeUndefined()
   expect(projectForm(schema, { undeclared: true })).toEqual({})
 })
+
+
+it('projects volatile host transforms as data input schemas without serializing their closure', () => {
+  const hostOnly = (value: string) => value.trim()
+  const schema = z.object({ tariffs: z.transform(z.dict(z.string()), value => Object.fromEntries(
+    Object.entries(value).map(([key, text]) => [key, hostOnly(text)]),
+  ), true).default({}).volatile() })
+  const form = volatileForm(schema)
+  expect(form?.dict?.tariffs?.type).toBe('dict')
+  expect(JSON.stringify(form?.toJSON())).not.toContain('hostOnly')
+  expect(form?.({ tariffs: { model: ' input ' } })).toEqual({ tariffs: { model: ' input ' } })
+})

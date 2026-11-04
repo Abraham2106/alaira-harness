@@ -3832,6 +3832,12 @@ importers:
 
   packages/bundle/web-app:
     dependencies:
+      '@deepseek-ai/dsh-alaira-audit':
+        specifier: workspace:*
+        version: link:../../alaira/audit
+      '@deepseek-ai/dsh-alaira-tool-policy':
+        specifier: workspace:*
+        version: link:../../alaira/tool-policy
       '@deepseek-ai/dsh-agent-instructions':
         specifier: workspace:*
         version: link:../../context/agent-instructions

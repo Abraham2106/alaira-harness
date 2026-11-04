@@ -1,10 +1,10 @@
 /** Synthetic pricing and loopback SSE; no provider account, real credential or cloud request is used. */
-import { createServer } from 'node:http'
+import { createServer,type IncomingMessage,type ServerResponse } from 'node:http'
 import { mkdtemp, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
+import { Context,resolveConfig } from '@deepseek-ai/cordis'
 import Loader,{ type ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
 import LlmRuntime,{ type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm'
 import * as PiAi from '@deepseek-ai/dsh-llm-pi-ai'
@@ -36,9 +36,12 @@ async function setup(
   const requests:unknown[]=[]
   let started!:()=>void
   const received=new Promise<void>((accept)=>{started=accept})
-  const server=createServer(async(req,res)=>{
+  const server=createServer((req,res)=>{
+    void respond(req,res).catch((error:unknown)=>{res.destroy(error instanceof Error?error:undefined)})
+  })
+  async function respond(req:IncomingMessage,res:ServerResponse):Promise<void>{
     let input=''
-    for await(const chunk of req)input+=chunk
+    for await(const chunk of req)input+=String(chunk)
     requests.push(JSON.parse(input))
     res.writeHead(200,{ 'content-type':'text/event-stream' })
     started()
@@ -59,11 +62,11 @@ async function setup(
     if(options.hold)return
     res.write(`data: ${JSON.stringify({ choices:[{ index:0,delta:{},finish_reason:'stop' }],usage:{ prompt_tokens:2,completion_tokens:1 } })}\n\n`)
     res.end('data: [DONE]\n\n')
-  })
+  }
   onTestFinished(async()=>{
     await ctx.fiber.dispose()
     server.closeAllConnections()
-    await new Promise<void>((accept,reject)=>server.close(error=>error?reject(error):accept()))
+    await new Promise<void>((accept,reject)=>server.close((error)=>{if(error)reject(error);else accept()}))
     vi.unstubAllEnvs()
     if(!root.startsWith(prefix))throw new Error('Refusing cleanup outside owned API fixture directory')
     await rm(root,{ recursive:true,force:true })
@@ -177,4 +180,27 @@ it.each(['cancel','deadline'])('classifies API bridge %s and terminates iteratio
   if(mode==='cancel'){await received;caller.abort('private caller reason')}
   await pending
   await driver.dispose()
+})
+
+
+it('updates the editable tariff snapshot through Loader without recreating the driver',async()=>{
+  const { ctx,requests }=await setup(null)
+  const entry=[...ctx.loader.entries()].find(row=>row.options.id==='api')
+  if(!entry)throw new Error('Missing API config entry')
+  const fiber=entry.fiber?.uid
+  const runtime=entry.fiber?.runtime
+  if(!runtime)throw new Error('Missing API runtime')
+  expect(ApiDrivers.Config.dict?.policies?.meta.volatile).toBe(true)
+  await expect(collect(ctx.llm.stream(request))).rejects.toThrow('Configure')
+  await entry.update({ config:{ providers:['openrouter'],policies:{ openrouter:{ [request.model]:policy } } } })
+  expect(entry.fiber?.uid).toBe(fiber)
+  expect(await collect(ctx.llm.stream(request))).toContainEqual(expect.objectContaining({ type:'text-delta',text:'OK' }))
+  expect(requests).toHaveLength(1)
+  expect(()=>{resolveConfig(runtime,{ providers:['openrouter'],policies:{ openrouter:{
+    [request.model]:{ ...policy,maxOutputTokens:-1 },
+  } } })}).toThrow()
+  expect(ctx.alairaApiDrivers.status()[0]?.configuredModels).toBe(1)
+  await entry.update({ config:{ providers:['openrouter'],policies:{} } })
+  await expect(collect(ctx.llm.stream(request))).rejects.toThrow('Configure')
+  expect(requests).toHaveLength(1)
 })

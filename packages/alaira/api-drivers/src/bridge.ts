@@ -48,9 +48,9 @@ export class ApiModelDriver implements ModelDriver {
     return this.closing??=(async()=>{
       const active=[...this.active]
       for(const [controller] of active)controller.abort()
-      const results=await Promise.allSettled(active.map(([,iterator])=>iterator.return()))
+      const results=await Promise.allSettled(active.map(async([,iterator])=>{await iterator.return()}))
       this.active.clear()
-      const failures=results.filter(result=>result.status==='rejected').map(result=>result.reason)
+      const failures=results.filter(result=>result.status==='rejected').map((result):unknown=>result.reason)
       if(failures.length)throw new AggregateError(failures,'API driver cleanup failed')
     })()
   }

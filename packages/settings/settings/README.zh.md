@@ -11,6 +11,8 @@ kind: "package-reference"
 
 编辑插件通过 `.volatile()` 声明的字段，并查看其实际值。表单以 profile 条目 id 标识插件、保留秘密值，并拒绝过期写入。更改通过当前 profile 的 Cordis patch 持久化。
 
+生成表单将 transform schema 投影为输入 schema，不向浏览器序列化宿主验证闭包。原始运行时 schema 仍在保存 profile 补丁前验证写入。
+
 ## 目录
 
 - [使用此包](#use-this-package)

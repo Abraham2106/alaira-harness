@@ -17,16 +17,16 @@ export function plainConfig(value: unknown): unknown {
 }
 
 function plainSchema(schema: z): z {
-  const result = new z(schema.toJSON())
-  const walk = (node: z): void => {
-    delete node.meta.volatile
-    if (node.meta.role === 'secret') { delete node.meta.default; delete node.meta.required }
-    else if (node.meta.default !== undefined) node.meta.default = redactSecrets(node as z<never>, node.meta.default).value
-    for (const child of Object.values(node.dict ?? {})) walk(child)
-    if (node.inner) walk(node.inner)
-    for (const child of node.list ?? []) walk(child)
-  }
-  walk(result)
+  // Forms describe input data. Host-only transform closures must never be sent to the browser.
+  const result = schema.type === 'transform' && schema.inner
+    ? new z({ ...plainSchema(schema.inner).toJSON(), meta: { ...schema.inner.meta, ...schema.meta } })
+    : new z(schema.toJSON())
+  delete result.meta.volatile
+  if (result.meta.role === 'secret') { delete result.meta.default; delete result.meta.required }
+  else if (result.meta.default !== undefined) result.meta.default = redactSecrets(result as z<never>, result.meta.default).value
+  if (result.dict) result.dict = Object.fromEntries(Object.entries(result.dict).map(([key, child]) => [key, plainSchema(child)]))
+  if (result.inner) result.inner = plainSchema(result.inner)
+  if (result.list) result.list = result.list.map(plainSchema)
   return result
 }
 
