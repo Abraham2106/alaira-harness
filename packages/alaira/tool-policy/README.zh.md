@@ -25,6 +25,8 @@ Post-execute 为 earlier pre-policy listener 或最终 guard 在 body wrapper �
 
 ## 模型体验
 
+本地进程内后代仅在活动 AgentRegistry 确认运行时所有权、且经过验证的父 catalog 含有指向该精确子 agent 的 continuable 边时，继承已准入本地父级的 actor。仅有 header 血缘不授予权限。在子级模型请求或工具 preflight 前等待准入并提交审计。此路径不会把远程、评估权限转为本地权限；没有显式提供方时其后代仍不可用。已有的委派 sandbox、审批限制继续生效。
+
 ### 工具准入
 
 #### 模型看到的内容

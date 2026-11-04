@@ -10,7 +10,8 @@ import type { ToolExecution,PreToolDecision } from '@deepseek-ai/dsh-tools'
 import type {} from '@deepseek-ai/dsh-api-session-controller'
 import type {} from '@deepseek-ai/dsh-user-approval'
 import type { RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-agent'
+import type { Agent } from '@deepseek-ai/dsh-agent'
+import type {} from '@deepseek-ai/dsh-subagent'
 
 /** Host-owned effect classification; a label never certifies native confinement. */
 export type ToolEffect='read-only'|'workspace-write'|'network'|'process'|'admin'
@@ -85,7 +86,9 @@ export class ToolPolicy extends Service {
     })
     owner.on('tools/pre-execute',(execution,next)=>this.preflight(execution,next))
     owner.on('agent/request',async({ agent },next)=>{
+      await this.inheritLocal(agent)
       const binding=this.bindings.get(agent.session.id),authority=this.authorities.get(agent.session.id)
+      if(!binding&&agent.session.header.origin==='subagent')throw new Error('Delegated session has no authenticated local parent')
       if(binding&&binding.origin!=='local'&&(!authority||!this.alive(authority))){
         throw new Error('Non-local model request authority is unavailable')
       }
@@ -189,6 +192,24 @@ export class ToolPolicy extends Service {
     }catch{return false}
   }
 
+  private async inheritLocal(agent:Agent):Promise<void>{
+    await this.ready
+    if(this.bindings.has(agent.session.id)||agent.session.header.origin!=='subagent')return
+    const inherited=this.admissionTail.then(async()=>{
+      if(this.bindings.has(agent.session.id))return
+      const agents=this.owner.get('agents'),parentId=agent.session.header.parentSession
+      if(!parentId||parentId===agent.id||agents?.get(agent.id)!==agent)return
+      const parent=agents.get(parentId),binding=this.bindings.get(parentId)
+      if(!parent||binding?.origin!=='local'||!agents.isOwnedBy(agent.id,parent))return
+      const children=this.owner.get('sessionProjections')?.snapshot(parent.session).values.subagentCatalog
+      if(!children?.some(child=>child.id===agent.id&&child.mode==='continuable'))return
+      // Both live runtime ownership and the parent-owned catalog edge are required; navigation headers do not grant authority.
+      await this.bind(agent.session.id,binding)
+    })
+    this.admissionTail=inherited.catch(()=>{})
+    await inherited
+  }
+
   private async authorized(exec:Readonly<ToolExecution>,permit:Permit,effect:ToolEffect):Promise<boolean>{
     if(permit.binding.origin==='local')return true
     const authority=permit.authority
@@ -224,6 +245,7 @@ export class ToolPolicy extends Service {
 
   private async preflight(exec:ToolExecution,next:()=>Promise<PreToolDecision>):Promise<PreToolDecision>{
     await this.ready
+    if(exec.agent)await this.inheritLocal(exec.agent)
     if(!this.healthy)return { kind:'deny',reason:'Audit is unavailable' }
     const binding=exec.agent?this.bindings.get(exec.agent.session.id):undefined
     if(!binding){
