@@ -40,3 +40,7 @@ Cordis 服务 `alairaApiDrivers` 通过 `alairaDrivers` 发布已有 LLM 路由�
 ## 已知限制与延期工作
 
 当前支持文本、推理历史及工具调用；媒体计费需要独立实现。费率和封装预留由部署所有者提供，可能与提供方账单不同。需要账单上限时应配置提供方的 key 限额。没有周期预算、预留或对账功能。其他客户端的账号用量不在插件范围内。回环 HTTP 测试使用真实适配器和合成响应，不能证明当前云提供方可用性或账单准确度。实时验证需要已有账号及授权，仍需独立完成。
+
+## 实时验证工具
+
+仓库专用 `scripts/alaira-api-live-smoke.mjs` 从 stdin 读取显式提供的 OpenRouter key，不在终端回显或命令行参数中传递凭据。它从官方目录选择当前免费的文本、工具模型，并使用合成输入。`text`、`tools`、`cancel`、`agent` 和 `web` 模式报告不同范围：`agent` 测试产品 AgentLoop 及本地审计；`web` 在临时 home 中启动受支持的 `dsh web` profile，并通过 HTTP 调用已认证的 Gateway、SessionController。Web 模式只允许无害 echo 工具，关闭遥测、会话上传并限制模型调用次数。它不操作浏览器点击，不验证 DeepSeek 官方或 OpenCode 凭据，也不证明客户端取消后提供方停止计算。报告不含 key、prompt 或会话内容。执行前构建产物必须与源代码一致；旧 SessionController bundle 可能缺少准入 hook，因而正确拒绝工具。工具不挂载 Remote Control，也不修改用户 home。
