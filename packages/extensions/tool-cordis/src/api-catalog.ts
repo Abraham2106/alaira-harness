@@ -460,6 +460,12 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'alairaToolPolicy',
+    summary: 'No unbound session inherits local authority; the registry guard is final after extensible approval policy.',
+    description: 'No unbound session inherits local authority; the registry guard is final after extensible approval policy.',
+    methods: [],
+  },
+  {
     key: 'approval',
     summary: 'Approval service that applies session policy before answerers and logs every ask/outcome pair to the requesting session.',
     description: 'Approval service that applies session policy before answerers and logs every ask/outcome pair to the requesting session. It exposes deterministic policy changes to the model through the runtime-context snapshot and switch notices.',
@@ -4214,6 +4220,14 @@ export const EVENT_API: readonly EventApiEntry[] = [
     parameters: [{ name: 'summary', description: 'current list row for the Session.' }],
   },
   {
+    name: 'api-session/admit-prompt',
+    mode: 'waterfall',
+    signature: '\'api-session/admit-prompt\'(sessionId:SessionId,invocation:RemoteInvocation|undefined,next:()=>Promise<void>):Promise<void>',
+    summary: 'Host admission before a prompt reaches an Agent inbox.',
+    description: 'Host admission before a prompt reaches an Agent inbox. Identity comes from the Gateway invocation, never from prompt fields. Listeners delegate with next; rejection prevents queueing.',
+    parameters: [{ name: 'sessionId', description: 'Validated addressed Session identity.' }, { name: 'invocation', description: 'Host-derived invocation, absent for internal non-Remote callers.' }, { name: 'next', description: 'Continue admission without changing the prompt.' }],
+  },
+  {
     name: 'api-session/error',
     mode: 'emit',
     signature: '\'api-session/error\'(sessionId: SessionId, message: string): void',
@@ -5018,8 +5032,16 @@ export const TYPE_API: readonly TypeApiEntry[] = [
     declaration: 'export type AttachmentId = Branded<\'AttachmentId\'>;',
   },
   {
+    name: 'AuditActorId',
+    declaration: 'export type AuditActorId = Branded<\'AlairaAuditActorId\'>;',
+  },
+  {
     name: 'AuditFact',
-    declaration: 'export interface AuditFact {\n    operation: string;\n    actor: string;\n    origin: \'local\' | \'remote\' | \'evaluation\' | \'unknown\';\n    session?: string | undefined;\n    action: string;\n    policy: string;\n    phase: \'decision\' | \'approval\' | \'outcome\';\n    result: \'allow\' | \'ask\' | \'deny\' | \'success\' | \'failure\' | \'cancelled\' | \'unavailable\';\n}',
+    declaration: 'export interface AuditFact {\n    operation: AuditOperationId;\n    actor: AuditActorId;\n    origin: \'local\' | \'remote\' | \'evaluation\' | \'unknown\';\n    session?: SessionId | undefined;\n    action: string;\n    policy: string;\n    phase: \'decision\' | \'approval\' | \'outcome\';\n    result: \'allow\' | \'ask\' | \'deny\' | \'success\' | \'failure\' | \'cancelled\' | \'unavailable\';\n}',
+  },
+  {
+    name: 'AuditOperationId',
+    declaration: 'export type AuditOperationId = Branded<\'AlairaAuditOperationId\'>;',
   },
   {
     name: 'AuditRecord',
@@ -6892,6 +6914,10 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'RemoteEventHostInfo',
     declaration: 'export interface RemoteEventHostInfo {\n    readonly home: string;\n}',
+  },
+  {
+    name: 'RemoteInvocation',
+    declaration: 'export interface RemoteInvocation {\n    readonly request: {\n        readonly namespace: string;\n        readonly method: string;\n        readonly args: Readonly<Record<string, unknown>>;\n    };\n    readonly service: string;\n    readonly peer: PeerScope;\n    readonly signal: AbortSignal;\n    readonly uplinkWindow?: RemoteUplinkWindow | undefined;\n    uplink<In = unknown>(): AsyncIterable<In>;\n}',
   },
   {
     name: 'RemoteStream',

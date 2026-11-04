@@ -14,6 +14,7 @@ import type { SessionInspection } from '@deepseek-ai/dsh-session-persistence'
 import type {} from '@deepseek-ai/dsh-session-projection-cache'
 import { SessionQueryError, type SessionObservation } from '@deepseek-ai/dsh-session-query'
 import { Remote, RemoteError, TypertRemoteService, principalOf } from '@deepseek-ai/dsh-typert-protocol'
+import type { RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
 import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
 import { assertNever } from '@deepseek-ai/dsh-util-values'
 import type {} from '@deepseek-ai/dsh-api-remote-access'
@@ -88,6 +89,20 @@ declare module '@deepseek-ai/cordis' {
  */
 function addressedSession(request: { readonly address: SessionAddress }): SessionId {
   return request.address.kind === 'session' ? request.address.sessionId : request.address.childSessionId
+}
+
+declare module '@deepseek-ai/cordis' {
+  interface Events {
+    /**
+     * Host admission before a prompt reaches an Agent inbox. Identity comes from the Gateway invocation,
+     * never from prompt fields. Listeners delegate with next; rejection prevents queueing.
+     * @param sessionId Validated addressed Session identity.
+     * @param invocation Host-derived invocation, absent for internal non-Remote callers.
+     * @param next Continue admission without changing the prompt.
+     * @mode waterfall
+     */
+    'api-session/admit-prompt'(sessionId:SessionId,invocation:RemoteInvocation|undefined,next:()=>Promise<void>):Promise<void>
+  }
 }
 
 /** Session Controller deployment policy. */
@@ -482,6 +497,8 @@ export class SessionController extends TypertRemoteService {
       ...(clientTimeZone === undefined ? {} : { clientTimeZone }),
       ...(principal === undefined ? {} : { principal }),
     }
+    await this.ctx.waterfall(this,'api-session/admit-prompt',request.sessionId,this.ctx.invocation,()=>Promise.resolve())
+    signal.throwIfAborted()
     return this.commands.prompt(request, source)
   }
 

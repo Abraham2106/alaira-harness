@@ -14,6 +14,8 @@ The [API-driver service](../../packages/alaira/api-drivers/README.md) publishes 
 
 The host-only [audit service](../../packages/alaira/audit/README.md) stores strict `AuditFact` observations in versioned `AuditRecord` envelopes. It is independent of Session formats and network telemetry. Callers await committed writes before publishing privileged decisions; principal binding and tool integration remain with admission/policy owners. Its retained hash chain detects internal corruption, without claiming protection against replacement of the whole database by a privileged host actor.
 
+The opt-in [tool-policy service](../../packages/alaira/tool-policy/README.md) connects host prompt admission to audit facts and the existing monotonic tool guard. Unbound sessions and unclassified tools fail closed. It preserves local-owner authority and existing approval decisions, revalidates the execution's arguments, and awaits outcome writes. Non-owner transport admission, evaluation policy and shipped-profile deployment remain pending; this partial component does not certify Remote Control or OS confinement.
+
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
 <a id="cordis-surface"></a>
@@ -103,6 +105,14 @@ list(): { metadata: DriverMetadata; disposing: boolean }[]
 ```
 
 Source: [`packages/alaira/kernel-contracts/src/index.ts`](../../packages/alaira/kernel-contracts/src/index.ts)
+
+<a id="ctxalairatoolpolicy--toolpolicy"></a>
+
+### `ctx.alairaToolPolicy` — `ToolPolicy`
+
+No unbound session inherits local authority; the registry guard is final after extensible approval policy.
+
+Source: [`packages/alaira/tool-policy/src/index.ts`](../../packages/alaira/tool-policy/src/index.ts)
 
 <a id="ctxscripteddrivers--scripteddrivers"></a>
 

@@ -189,6 +189,22 @@ describe('Session Controller access', () => {
     await Promise.all([guest.return?.(), owner.return?.()])
   })
 
+  it('lets a host admission gate reject the authenticated caller before queueing a prompt',async()=>{
+    const { ctx,shared,as }=await harness()
+    const admission=vi.fn(async(sessionId:SessionId,invocation:RemoteInvocation|undefined)=>{
+      expect(sessionId).toBe(SHARED)
+      expect(invocation?.peer.principal).toEqual(GUEST)
+      throw new Error('Synthetic host admission rejected')
+    })
+    ctx.on('api-session/admit-prompt',admission)
+    await expect(as(GUEST,'prompt').sessionController.prompt({
+      sessionId:SHARED,requestId:'admission-denied' as SessionRequestId,mode:'queue',
+      content:[{ type:'text',text:'Synthetic prompt' }],
+    },new AbortController().signal)).rejects.toThrow('Synthetic host admission rejected')
+    expect(admission).toHaveBeenCalledOnce()
+    expect(shared.session.snapshotEvents().some(event=>event.type==='agent/inbox/spliced')).toBe(false)
+  })
+
   it('records a non-owner caller on the prompt source and leaves owner sources unchanged', async () => {
     const { shared, as } = await harness()
     const signal = new AbortController().signal

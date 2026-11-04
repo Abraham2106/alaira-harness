@@ -14,6 +14,8 @@
 
 仅主机可用的[审计服务](../../packages/alaira/audit/README.zh.md)将严格的 `AuditFact` 事实保存在带版本的 `AuditRecord` 中。它独立于 Session 格式和网络遥测。调用者须等待写入提交后才能发布特权决定；身份绑定与工具集成仍由准入/策略所有者负责。保留哈希链检测内部损坏，但不声称能防止特权主机主体替换整个数据库。
 
+主动启用的[工具策略服务](../../packages/alaira/tool-policy/README.zh.md)将主机提示准入连接到审计事实及已有单调工具 guard。未绑定会话和未分类工具会安全拒绝。它保留 local-owner 权限和已有审批决定，重新验证执行参数并等待结果写入。非 owner 传输准入、评估策略及已发布 profile 部署仍待完成；此部分组件不能证明 Remote Control 或 OS 隔离。
+
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
 <a id="cordis-surface"></a>
@@ -103,6 +105,14 @@ list(): { metadata: DriverMetadata; disposing: boolean }[]
 ```
 
 Source: [`packages/alaira/kernel-contracts/src/index.ts`](../../packages/alaira/kernel-contracts/src/index.ts)
+
+<a id="ctxalairatoolpolicy--toolpolicy"></a>
+
+### `ctx.alairaToolPolicy` — `ToolPolicy`
+
+No unbound session inherits local authority; the registry guard is final after extensible approval policy.
+
+Source: [`packages/alaira/tool-policy/src/index.ts`](../../packages/alaira/tool-policy/src/index.ts)
 
 <a id="ctxscripteddrivers--scripteddrivers"></a>
 

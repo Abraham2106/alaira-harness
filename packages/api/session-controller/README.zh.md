@@ -97,6 +97,8 @@ GUI 模型选择要求确切提供方／模型对出现在可用目录中；不�
 <a id="configuration"></a>
 ## 配置
 
+Host 集成可通过 `api-session/admit-prompt` 控制提示入队。Hook 接收目标 Session id 和进程内 Gateway invocation，再通过 `next()` 委派。拒绝会阻止提示进入 Agent inbox。Invocation 不来自任何 Client 字段，hook 不添加 Session 持久化事件。没有 listener 时，已有准入继续保持原样。
+
 | 字段 | 默认值 | 含义 |
 |---|---:|---|
 | `nativeOpen` | 平台探测 | 是否能把 Session 工作区路径交给原生桌面打开器 |
