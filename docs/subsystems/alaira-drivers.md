@@ -12,6 +12,8 @@ Conformance helpers check streamed completion, owned agent-result disposal and a
 
 The [API-driver service](../../packages/alaira/api-drivers/README.md) publishes existing provider routes through the same model protocol. Its guard checks explicit estimated per-request costs on protected `llm.stream` calls; tariffs are deployment declarations. Provider adapters retain credentials and transport ownership, while each bridge owns cancellation and iterator cleanup. Registration and status inspection make no provider requests. These checks do not certify a provider invoice or replace live provider evidence.
 
+The host-only [audit service](../../packages/alaira/audit/README.md) stores strict `AuditFact` observations in versioned `AuditRecord` envelopes. It is independent of Session formats and network telemetry. Callers await committed writes before publishing privileged decisions; principal binding and tool integration remain with admission/policy owners. Its retained hash chain detects internal corruption, without claiming protection against replacement of the whole database by a privileged host actor.
+
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
 <a id="cordis-surface"></a>
@@ -34,6 +36,29 @@ status():{ provider:string;adapterRegistered:boolean;configuredModels:number }[]
 ```
 
 Source: [`packages/alaira/api-drivers/src/index.ts`](../../packages/alaira/api-drivers/src/index.ts)
+
+<a id="ctxalairaaudit--audit"></a>
+
+### `ctx.alairaAudit` — `Audit`
+
+Host-only audit capability; no remote RPC, tool or network exporter is registered.
+
+```ts cordis-catalog
+/**
+ * Commit a host observation before returning authorization or an outcome.
+ * @param fact Strict observation without prompt, arguments, credentials or file content.
+ * @returns Committed envelope; failures propagate to the calling operation.
+ */
+async append(fact:AuditFact):Promise<AuditRecord>
+
+/**
+ * Read and verify the retained log through the host capability.
+ * @returns Ordered detached records; corruption fails without deleting evidence.
+ */
+async read():Promise<AuditRecord[]>
+```
+
+Source: [`packages/alaira/audit/src/index.ts`](../../packages/alaira/audit/src/index.ts)
 
 <a id="ctxalairadrivers--driverregistry"></a>
 

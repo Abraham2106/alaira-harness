@@ -404,6 +404,25 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'alairaAudit',
+    summary: 'Host-only audit capability; no remote RPC, tool or network exporter is registered.',
+    description: 'Host-only audit capability; no remote RPC, tool or network exporter is registered.',
+    methods: [
+      {
+        signature: 'async append(fact:AuditFact):Promise<AuditRecord>',
+        description: 'Commit a host observation before returning authorization or an outcome.',
+        parameters: [{ name: 'fact', description: 'Strict observation without prompt, arguments, credentials or file content.' }],
+        returns: 'Committed envelope; failures propagate to the calling operation.',
+      },
+      {
+        signature: 'async read():Promise<AuditRecord[]>',
+        description: 'Read and verify the retained log through the host capability.',
+        parameters: [],
+        returns: 'Ordered detached records; corruption fails without deleting evidence.',
+      },
+    ],
+  },
+  {
     key: 'alairaDrivers',
     summary: 'Drivers remain reserved and unavailable if their cleanup cannot confirm resource release.',
     description: 'Drivers remain reserved and unavailable if their cleanup cannot confirm resource release.',
@@ -4997,6 +5016,14 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'AttachmentId',
     declaration: 'export type AttachmentId = Branded<\'AttachmentId\'>;',
+  },
+  {
+    name: 'AuditFact',
+    declaration: 'export interface AuditFact {\n    operation: string;\n    actor: string;\n    origin: \'local\' | \'remote\' | \'evaluation\' | \'unknown\';\n    session?: string | undefined;\n    action: string;\n    policy: string;\n    phase: \'decision\' | \'approval\' | \'outcome\';\n    result: \'allow\' | \'ask\' | \'deny\' | \'success\' | \'failure\' | \'cancelled\' | \'unavailable\';\n}',
+  },
+  {
+    name: 'AuditRecord',
+    declaration: 'export interface AuditRecord {\n    version: 1;\n    sequence: number;\n    at: string;\n    previous: string;\n    digest: string;\n    fact: AuditFact;\n}',
   },
   {
     name: 'AuthorizationEntry',

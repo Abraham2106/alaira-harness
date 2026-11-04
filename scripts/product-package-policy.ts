@@ -39,6 +39,7 @@ export const PRODUCT_PACKAGE_POLICY: Readonly<Record<string, ProductPackagePolic
   'packages/typert/generator': { category: 'build', reason: 'Build-time generation of type metadata.' },
   'packages/alaira/kernel-contracts': { category: 'optional', reason: 'Explicit Alaira driver registry over upstream model and subagent protocols.' },
   'packages/alaira/api-drivers': { category: 'optional', reason: 'Explicit API driver bridges and per-request estimated cost admission.' },
+  'packages/alaira/audit': { category: 'optional', reason: 'Host-only durable audit storage for privileged operation admission and outcomes.' },
   'packages/test-support/driver-fake': { category: 'test', reason: 'Synthetic driver conformance fixtures; never mounted by shipped profiles.' },
   'packages/test-support/agent-loop-testkit': { category: 'test', reason: 'Published agent-loop test harness.' },
   'packages/test-support/client-runtime': { category: 'test', reason: 'Published browser plugin test harness.' },
