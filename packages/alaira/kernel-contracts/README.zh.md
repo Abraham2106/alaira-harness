@@ -23,6 +23,10 @@ Cordis 服务 `alairaDrivers` 管理带版本的模型与 agent 驱动注册和�
 
 成功一致性检查会拒绝错误及取消终态；终态取消不代表提供方成功运行。
 
+`RoutedAgentDriver` 将已有单次提供方绑定到受管理的 `SubagentRuntime.startActivation`，不直接调用 `provider.start`。每次 activation 前必须执行可信主机准入，随后重新检查提供方身份。运行时保留精确父 Agent、能力、schema、深度、catalog 和进程检查。结果使用 caller delivery。元数据/能力快照不认证原生版本或隔离。此辅助类不会自动安装提供方或授予权限。
+
+该 bridge 组合取消与释放，等待与发布竞争的启动，并保留已发布资源所有者直到其记忆化清理成功。取消结果包含带类型的失败，不暴露取消原因。已拥有资源的清理失败（包括句柄发布前取消时的清理）会使 driver 释放保持失败，注册表不能据此认证释放完成。更早的运行时启动失败仍由上游负责清理。完成结果仍须释放；基础设施拒绝保持为拒绝。版本协商与合格原生准入仍是部署前提，没有已发布 profile 通过本辅助类启用 CLI 执行。
+
 ## 工具、事件与审计
 
 模型输出上游 tool-call 内容块，不执行主机工具。Agent 权限仍由主机负责。`DriverTool` 和 `DriverSessionEvent` 复用上游声明，不新增持久化事件。`DriverAuditRecord` 和 `DriverAuditSink` 定义不含内容的主机调用事实与已提交追加义务；本包不实现持久化审计后端。原生引擎、模型、版本和设备事实必须来自实际读取，不能从注册成功推断。

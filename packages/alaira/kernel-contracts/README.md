@@ -23,6 +23,10 @@ Compose a caller signal and deadline through `dsh-timeout.deadline` using `Drive
 
 The success conformance helper rejects both error and cancelled terminal chunks; a terminal cancellation is not a successful provider run.
 
+`RoutedAgentDriver` binds an existing one-shot provider to managed `SubagentRuntime.startActivation`, never raw `provider.start`. Mandatory trusted-host admission runs before each activation; provider identity is rechecked afterwards. The runtime retains exact-parent, capability, schema, depth, catalog and process checks. Results use caller delivery. Metadata/capability snapshots do not certify native version or confinement. This helper installs no provider or permission grant automatically.
+
+The bridge composes cancellation with disposal, joins starts racing publication, and retains published owners until their memoized cleanup succeeds. Cancelled results carry a typed failure without the abort reason. Published cleanup failure, including cancellation before handle publication, keeps driver disposal failed so registry removal cannot certify release. Earlier runtime startup failures retain upstream's cleanup obligation. Completed results still require disposal; infrastructure rejections remain rejections. Version negotiation and qualified native admission remain deployment prerequisites; no shipped profile enables CLI execution through this helper.
+
 ## Tools, events and audit
 
 Models emit upstream tool-call blocks; they do not execute host tools. Agent permissions remain the host's responsibility. `DriverTool` and `DriverSessionEvent` reuse upstream declarations without introducing persistence events. `DriverAuditRecord` and `DriverAuditSink` define content-free, host-authored invocation facts and a committed append obligation; this package does not implement a durable audit backend. Native engine/model/version/device facts must come from readback, not inference from a successful registration.
