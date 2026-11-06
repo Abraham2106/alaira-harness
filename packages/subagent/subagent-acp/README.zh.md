@@ -25,11 +25,11 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-当组合需要一个支持 Agent Client Protocol、完全隔离且在进程外运行的子 agent 时，挂载本提供方。常用路径是显式的：挂载 seam、挂载本提供方，并给出一个启动 ACP agent 的命令。
+当组合需要支持 Agent Client Protocol 的独立子运行时时，挂载本提供方。常用路径是显式的：挂载 seam、挂载本提供方，并给出一个启动 ACP agent 的命令。
 
 ### 何时选择
 
-当子 agent 必须在独立进程中运行、拥有自己的运行时、模型和工具时选择此后端——例如来自其他项目的 ACP agent——或者你希望委派完全无法触及父 harness 时。当子 agent 必须共享父级组合或遵守父级强制执行的能力约束时，请选择进程内后端：本提供方不声明任何可选启动时能力，因此 seam 会拒绝要求 `agentPreset`、`agentOptions`、结构化输出或深度上限 的请求，而不是静默省略。
+当子 agent 需要在独立进程中运行并拥有自己的运行时、模型和工具时选择此后端，例如来自其他项目的 ACP agent。独立进程不构成文件系统或网络隔离。当子 agent 必须共享父级组合或遵守父级强制执行的能力约束时，请选择进程内后端：本提供方不声明任何可选启动时能力，因此 seam 会拒绝要求 `agentPreset`、`agentOptions`、结构化输出或深度上限 的请求，而不是静默省略。
 
 ### 配置
 
@@ -65,6 +65,8 @@ DeepSeek Harness 子进程使用产品启动器和一个显式的绝对路径 `D
 成功的运行会把子 agent 最终的流式 assistant 文本作为结果输出返回。子 agent 的会话、模型与工具来自子进程自身——父级只提供任务与工作目录。停止原因把 `end_turn` 映射为 `completed`、`max_tokens` 映射为 `max-tokens`、`refusal` 映射为 `refusal`、`cancelled` 映射为 `aborted`，其余值映射为 `error`。已发布运行失败时，部分 assistant 文本保留在 `output`，安全的结构化详情则单独放在 `diagnostic`。
 
 ### 失败与恢复
+
+启动要求对端 `initialize.protocolVersion` 与已挂载 ACP SDK 的 `PROTOCOL_VERSION` 相等。协商版本不兼容时，在 `initialize` 阶段返回安全协议诊断并清理尚未发布的子进程，不执行 `session/new` 或任务提示。SDK 包版本与原生产品版本是独立事实；本检查不认证产品兼容性或隔离。本客户端不执行 `authenticate` 交互，因此需要它的提供方仍须额外集成。参见[升级指南](../../../docs/upgrade-guide/v0.2.1-rc.3/acp-protocol-negotiation/guide.zh.md)。
 
 spawn、初始化或新建会话失败会在发布前拒绝，通常先证明 managed range 已经完全停稳。如果清理也失败，拒绝会保留有序、安全的启动与拆卸事实，但不会声称整个 range 已经停稳。非取消错误只暴露固定的提供方、阶段与类别事实；原始失败保留在内部 cause 链与 Host 诊断中。发布后，提示词、传输或进程提前退出会以携带安全诊断的 `error` 结算；本地取消则以不带失败详情的 `aborted` 结算。
 

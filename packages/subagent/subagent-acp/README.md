@@ -25,11 +25,11 @@ Use this package to delegate a task to an ACP-compatible agent running in a fres
 <a id="use-this-package"></a>
 ## Use this package
 
-Mount this provider when a composition needs a fully isolated, out-of-process child that speaks the Agent Client Protocol. The common path is explicit: mount the seam, mount this provider, and give it a command that starts an ACP agent.
+Mount this provider when a composition needs a separate child runtime that speaks the Agent Client Protocol. The common path is explicit: mount the seam, mount this provider, and give it a command that starts an ACP agent.
 
 ### When to choose it
 
-Choose this backend when the child must run with its own runtime, model, and tools in a separate process — for example an ACP agent from another project — or when you want delegation that cannot touch the parent harness. Choose an in-process backend when the child must share the parent's composition or honor parent-enforced capabilities: this provider advertises no optional start-time capabilities, so the seam rejects requests for `agentPreset`, `agentOptions`, structured output, or depth caps rather than silently omitting them.
+Choose this backend when the child needs its own runtime, model, and tools in a separate process — for example an ACP agent from another project. Separate processes do not establish filesystem or network confinement. Choose an in-process backend when the child must share the parent's composition or honor parent-enforced capabilities: this provider advertises no optional start-time capabilities, so the seam rejects requests for `agentPreset`, `agentOptions`, structured output, or depth caps rather than silently omitting them.
 
 ### Configuration
 
@@ -65,6 +65,8 @@ A DeepSeek Harness child uses the product launcher and an explicit absolute `DSH
 A successful run returns the child's final streamed assistant text as the result output. The child's session, model, and tools come from the child process itself — the parent supplies only the task and the working directory. The stop reason maps `end_turn` to `completed`, `max_tokens` to `max-tokens`, `refusal` to `refusal`, `cancelled` to `aborted`, and every other value to `error`. A failed published run preserves partial assistant text in `output` and returns safe structured detail separately in `diagnostic`.
 
 ### Failure and recovery
+
+Startup requires the peer's `initialize.protocolVersion` to equal the mounted ACP SDK's `PROTOCOL_VERSION`. An incompatible negotiated version fails at `initialize` with a safe protocol diagnostic and private-process cleanup, before `session/new` or any task prompt. SDK package version and native product version are separate facts; this check does not certify either product compatibility or confinement. This client performs no `authenticate` exchange, so providers requiring it need additional integration. See the [upgrade guide](../../../docs/upgrade-guide/v0.2.1-rc.3/acp-protocol-negotiation/guide.md).
 
 A spawn, initialization, or new-session failure rejects before publication, ordinarily after the managed range is proven quiescent. If cleanup also fails, the rejection preserves ordered safe startup and teardown facts without claiming whole-range quiescence. Non-cancellation errors expose only fixed provider, stage, and category facts; the original failure stays on the internal cause chain and in Host diagnostics. After publication, a prompt, transport, or early-process failure resolves as `error` with a safe diagnostic, while local cancellation resolves as `aborted` without failure detail.
 

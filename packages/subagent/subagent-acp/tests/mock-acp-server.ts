@@ -121,7 +121,7 @@ function makeAgent() {
     initialize(_params: InitializeRequest): Promise<InitializeResponse> {
       if (CRASH_ON_INITIALIZE) process.exit(11)
       return Promise.resolve({
-        protocolVersion: PROTOCOL_VERSION,
+        protocolVersion: process.env.MOCK_PROTOCOL_VERSION === undefined ? PROTOCOL_VERSION : Number(process.env.MOCK_PROTOCOL_VERSION),
         agentCapabilities: { promptCapabilities: { image: false, audio: false, embeddedContext: false } },
         authMethods: [],
       })
