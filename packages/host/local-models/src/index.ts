@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { brandString } from '@deepseek-ai/dsh-brand'
-import type { DriverId } from '@deepseek-ai/dsh-alaira-kernel-contracts'
+import { RoutedModelDriver, type DriverId } from '@deepseek-ai/dsh-alaira-kernel-contracts'
 import { modelDriver } from './model-driver.ts'
 import { LlmError, type AdapterRegistrationHandle } from '@deepseek-ai/dsh-llm'
 import type { IncomingMessage, ServerResponse } from 'node:http'
@@ -124,9 +124,6 @@ export function apply(ctx: Context, config: Config) {
   })
   const scheduler = new LocalEngineScheduler()
   const engines=new LocalEngineRegistry(scheduler)
-  ctx.effect(()=>engines.register({ provider:'alaira-ollama',canonicalModel:model=>model.replace(/:latest$/, ''),state:model=>ollamaChat.state(model),load:async (model)=>{if((await ollamaChat.state(model)).state!=='ready')await ollamaChat.unload();return ollamaChat.load(model)},unload:model=>ollamaChat.unload(model),residents:()=>ollamaChat.residents() }))
-  ctx.effect(()=>engines.register({ provider:'alaira-qvac',state:model=>qvac.modelState(model),load:model=>qvac.loadModel(model),unload:model=>qvac.unloadModel(model),residents:async()=>qvac.residentModels }))
-  ctx.effect(()=>engines.register({ provider:'alaira-lmstudio',state:model=>lmStudio.state(model),load:model=>lmStudio.load(model),unload:model=>lmStudio.unload(model),residents:()=>lmStudio.residents() }))
   const profiledRuntime = new ProfiledLlamaRuntime(
     llamaRuntime,
     factory,
@@ -153,15 +150,31 @@ export function apply(ctx: Context, config: Config) {
       if(primaryVariant(saved.definition).sha256!==actual.modelSha256||saved.engine.version!==actual.engineVersion||saved.engine.device!==actual.device||defaults.load.contextWindow!==actual.contextWindow||defaults.load.cacheType!==actual.cacheType||JSON.stringify(defaults.generation)!==JSON.stringify(parameters)||saved.tools.schemaSha256!==manifest.schemaSha256)throw new LlmError('The restored profile differs from the active model, engine, parameters or tools. Restore it again, or detach the profile to use the current settings.','INVALID_REQUEST')
     }
     metrics.execution(options,{ parameters,tools:manifest,profileFingerprint:actual.fingerprint })
-  },(options,timing)=>metrics.nativeTiming(options,timing),scheduler)
+  },(options,timing)=>{metrics.nativeTiming(options,timing)},scheduler)
   const llamaDriver = modelDriver({
     apiVersion: 1, id: brandString<DriverId>('alaira-llamacpp'), kind: 'model',
     implementation: { name: 'alaira-llamacpp-bridge', version: '1' }, tools: 'declarative',
   }, llama, async () => { await llama.dispose(); await llamaRuntime.dispose() })
   ctx.effect(() => ctx.alairaDrivers.registerModel(llamaDriver))
   ctx.effect(() => engines.register(llamaEngine(llamaRuntime,llama,llamaDriver)))
-  const chat: ChatResidency = new ChatResidency(join(config.dataDirectory,'chat-settings.v1.json'),engines,selection,{ autoLoadOnChatOpen:config.llamaPreloadOnChatOpen,maxResidentModels:1 },async(rawId,selected)=>{using observed=await ctx.sessionQuery.observeSession(SessionId(rawId),{ projectionMode:'none' });if(!observed.events.some(event=>event.type==='model/selection'||event.type==='request/header')){retainingSelections.add(rawId);try{await ctx.sessionController.selectModel({ sessionId:SessionId(rawId),...selected,onlyIfUnselected:true })}finally{retainingSelections.delete(rawId)}}},(selected,milliseconds)=>metrics.prepared(selected,milliseconds))
-  const lmStudioAdapter=new LMStudioAdapter(()=>lmStudio.models,async (id)=>{const model=lmStudio.models.find(row=>row.id===id);if(!model)throw new Error('Unknown downloaded LM Studio model');return model},{ startModel:model=>lmStudio.endpoint(model.id) },{ contextWindow:config.lmStudioContextWindow,maxTokens:config.lmStudioMaxTokens,temperature:config.llamaTemperature,topP:config.llamaTopP,dialect:'openai' },options=>chat.admit(options),async (id)=>{await lmStudio.state(id);return lmStudio.describe(id)})
+  const chat: ChatResidency = new ChatResidency(join(config.dataDirectory,'chat-settings.v1.json'),engines,selection,{ autoLoadOnChatOpen:config.llamaPreloadOnChatOpen,maxResidentModels:1 },async(rawId,selected)=>{using observed=await ctx.sessionQuery.observeSession(SessionId(rawId),{ projectionMode:'none' });if(!observed.events.some(event=>event.type==='model/selection'||event.type==='request/header')){retainingSelections.add(rawId);try{await ctx.sessionController.selectModel({ sessionId:SessionId(rawId),...selected,onlyIfUnselected:true })}finally{retainingSelections.delete(rawId)}}},(selected,milliseconds)=>{metrics.prepared(selected,milliseconds)})
+  const lmStudioAdapter=new LMStudioAdapter(()=>lmStudio.models,(id)=>{const model=lmStudio.models.find(row=>row.id===id);if(!model)throw new Error('Unknown downloaded LM Studio model');return Promise.resolve(model)},{ startModel:model=>lmStudio.endpoint(model.id) },{ contextWindow:config.lmStudioContextWindow,maxTokens:config.lmStudioMaxTokens,temperature:config.llamaTemperature,topP:config.llamaTopP,dialect:'openai' },options=>chat.admit(options),async (id)=>{await lmStudio.state(id);return lmStudio.describe(id)})
+  const publish=(engine:'ollama'|'qvac'|'lmstudio',close:()=>Promise<void>)=>{
+    const provider=`alaira-${engine}`
+    const driver=new RoutedModelDriver({
+      apiVersion:1,id:brandString<DriverId>(provider),kind:'model',tools:'declarative',
+      implementation:{ name:`alaira-${engine}-bridge`,version:'1' },
+    },provider,ctx.llm,close)
+    ctx.effect(()=>ctx.alairaDrivers.registerModel(driver))
+    return driver
+  }
+  const ollamaDriver=publish('ollama',()=>scheduler.control(async()=>{await ollamaChat.unload();await ollama.dispose()}))
+  const qvacDriver=publish('qvac',()=>scheduler.control(()=>qvac.dispose()))
+  const lmStudioDriver=publish('lmstudio',async()=>{await lmStudioAdapter.dispose();await scheduler.control(()=>lmStudio.disconnect())})
+  const localDrivers=[llamaDriver,ollamaDriver,qvacDriver,lmStudioDriver]
+  ctx.effect(()=>engines.register({ provider:'alaira-ollama',model:ollamaDriver,canonicalModel:model=>model.replace(/:latest$/, ''),state:model=>ollamaChat.state(model),load:async (model)=>{if((await ollamaChat.state(model)).state!=='ready')await ollamaChat.unload();return ollamaChat.load(model)},unload:model=>ollamaChat.unload(model),residents:()=>ollamaChat.residents() }))
+  ctx.effect(()=>engines.register({ provider:'alaira-qvac',model:qvacDriver,state:model=>qvac.modelState(model),load:model=>qvac.loadModel(model),unload:model=>qvac.unloadModel(model),residents:()=>Promise.resolve(qvac.residentModels) }))
+  ctx.effect(()=>engines.register({ provider:'alaira-lmstudio',model:lmStudioDriver,state:model=>lmStudio.state(model),load:model=>lmStudio.load(model),unload:model=>lmStudio.unload(model),residents:()=>lmStudio.residents() }))
   const chatReady=Promise.all([ready,definitions.ready,profiles.ready]).then(()=>chat.init())
   const ollamaDefinition=async(model:string)=>{
     await definitions.ready
@@ -197,7 +210,7 @@ export function apply(ctx: Context, config: Config) {
   library.onCompleted=async(row,sessionId)=>{await chatReady;const entry=library.state.library.find(model=>model.sha256===row.sha256&&model.size===row.size&&JSON.stringify(model.parts)===JSON.stringify(row.parts));if(!entry)throw new Error('Completed model is absent from the verified library');await useInChat(sessionId,'llamacpp',entry.id)}
   void chatReady.then(async () => {
     for (const row of library.state.downloads) await library.completeUse(row)
-  }).catch(error => ctx.logger.warn(error))
+  }).catch((error:unknown)=>{ctx.logger.warn(error)})
   ctx.on('llm/request-dispatch', (dispatch)=>{
     metrics.dispatched(dispatch)
     const bound=dispatch.purpose===undefined&&dispatch.sessionId?profiles.binding(String(dispatch.sessionId)):null
@@ -232,17 +245,14 @@ export function apply(ctx: Context, config: Config) {
   let lmStudioRegistration:AdapterRegistrationHandle|undefined
   ctx.effect(()=>{const registration=ctx.llm.registerAdapter(['alaira-lmstudio'],lmStudioAdapter);lmStudioRegistration=registration;return()=>{if(lmStudioRegistration===registration)lmStudioRegistration=undefined;registration()}})
   const refreshLMModels=()=>{if(!lmStudioRegistration)throw new Error('LM Studio adapter is not mounted');lmStudioRegistration.replace(['alaira-lmstudio'])}
-  ctx.on('api-session/view-opened', (address) => { if(address.kind==='session')void chatReady.then(()=>chat.opened(String(address.sessionId))).catch((error)=>{ctx.logger.warn(error)}) })
-  ctx.on('session/event', (session, event) => { if (event.type === 'model/selection' && !retainingSelections.has(String(session.id))) void chatReady.then(()=>chat.opened(String(session.id))).catch((error)=>{ctx.logger.warn(error)}) })
+  ctx.on('api-session/view-opened', (address) => { if(address.kind==='session')void chatReady.then(()=>chat.opened(String(address.sessionId))).catch((error:unknown)=>{ctx.logger.warn(error)}) })
+  ctx.on('session/event', (session, event) => { if (event.type === 'model/selection' && !retainingSelections.has(String(session.id))) void chatReady.then(()=>chat.opened(String(session.id))).catch((error:unknown)=>{ctx.logger.warn(error)}) })
   ctx.effect(async () => {
     await ready
     return async () => {
-      await library.close()
-      await lmStudioAdapter.dispose()
-      await llamaDriver.dispose()
-      await ollama.dispose()
-      await qvac.dispose()
-      await lmStudio.disconnect()
+      const results=await Promise.allSettled([library.close(),...localDrivers.map(driver=>driver.dispose())])
+      const failures=results.filter(result=>result.status==='rejected').map((result):unknown=>result.reason)
+      if(failures.length)throw new AggregateError(failures,'Local engine cleanup failed')
     }
   })
   let qvacHealth:{ available:boolean;pending:boolean;checked:boolean;error?:string }={ available:false,pending:false,checked:false }
@@ -260,7 +270,7 @@ export function apply(ctx: Context, config: Config) {
   route('/lmstudio/connect','POST',async (req)=>{const data=await body(req);if(data.apiToken!==undefined&&typeof data.apiToken!=='string')throw new Error('Invalid LM Studio token');return scheduler.control(async()=>{await lmStudio.connect(data.baseURL===undefined?config.lmStudioBaseURL:text(data,'baseURL'),typeof data.apiToken==='string'?data.apiToken:'');refreshLMModels();return lmStudio.status()})})
   route('/lmstudio/refresh','POST',async()=>scheduler.control(async()=>{const state=await lmStudio.status();refreshLMModels();return state}))
   route('/lmstudio/disconnect','POST',async()=>scheduler.control(async()=>{await lmStudio.disconnect();refreshLMModels();return { disconnected:true }}))
-  route('/definitions','GET',async()=>({ version:1,definitions:definitions.list() }))
+  route('/definitions','GET',()=>Promise.resolve({ version:1,definitions:definitions.list() }))
   route('/definitions/save','POST',async (req)=>{const value=await body(req);return scheduler.control(()=>definitions.save(value))})
   route('/chat/state','GET',async (req)=>{
     const state=await chat.state(requestUrl(req).searchParams.get('sessionId')??'')
@@ -352,7 +362,7 @@ export function apply(ctx: Context, config: Config) {
           identity = await ollamaDefinition(selected.model),
           last = metrics.request(sessionId, selected),
           parameters = last?.dispatch?.parameters
-        if(config.llamaDevice==='auto'||native.state!=='ready'||native.contextWindow===undefined||last?.nativeExecution?.manifestSha256!==identity.digest||last.nativeExecution.contextWindow!==native.contextWindow||last.nativeExecution.device!==config.llamaDevice||last.nativeExecution.engineVersion!==await ollamaVersion()||last?.status!=='finished'||!last.dispatch||parameters?.maxTokens===undefined||parameters.temperature===undefined||parameters.topP===undefined)throw new Error('Complete a request with explicit output, temperature and top-p settings while the Ollama model is loaded before saving')
+        if(config.llamaDevice==='auto'||native.state!=='ready'||native.contextWindow===undefined||last?.nativeExecution?.manifestSha256!==identity.digest||last.nativeExecution.contextWindow!==native.contextWindow||last.nativeExecution.device!==config.llamaDevice||last.nativeExecution.engineVersion!==await ollamaVersion()||last.status!=='finished'||!last.dispatch||parameters?.maxTokens===undefined||parameters.temperature===undefined||parameters.topP===undefined)throw new Error('Complete a request with explicit output, temperature and top-p settings while the Ollama model is loaded before saving')
         return profiles.save({ version:1,id:randomUUID(),createdAt:new Date().toISOString(),engine:{ id:'ollama',version:await ollamaVersion(),device:config.llamaDevice },contextWindow:native.contextWindow,shards:[],tools:last.dispatch.tools,definition:{ version:1,model:`ollama/${identity.digest}`,variants:[{ sha256:identity.digest,format:'ollama-manifest',engines:['ollama'],capabilities:{ toolCalling:'unknown',vision:'unknown' },defaults:{ load:{},generation:parameters } }] } })
       }
       if(selected.provider!=='alaira-llamacpp')throw new Error('Execution profile capture currently requires llama.cpp or Ollama')
@@ -360,7 +370,7 @@ export function apply(ctx: Context, config: Config) {
         actual = factory.current(selected.model),
         native = await llamaRuntime.modelStatus(selected.model),
         last = metrics.request(sessionId, selected)
-      if(!entry||!actual||!native||!['ready','sleeping'].includes(native.residency)||last?.status!=='finished'||!last.execution||last.execution.profileFingerprint!==actual.fingerprint)throw new Error('Load the model and complete a request with the current configuration before saving a reproducible profile')
+      if(!entry||!actual||!native||!['ready','sleeping'].includes(native.residency)||!last||last.status!=='finished'||!last.execution||last.execution.profileFingerprint!==actual.fingerprint)throw new Error('Load the model and complete a request with the current configuration before saving a reproducible profile')
       const declaration=definitions.list().find(row=>row.variants.some(variant=>variant.sha256===entry.sha256))
       const source=declaration?.variants.find(row=>row.sha256===entry.sha256)?.source
       return profiles.save({ version:1,id:randomUUID(),createdAt:new Date().toISOString(),engine:{ id:'llamacpp',version:actual.engineVersion,device:actual.device },shards:modelFiles(entry).map(part=>part.sha256),tools:last.execution.tools,definition:{ version:1,model:declaration?.model??`local/${entry.sha256}`,variants:[{ sha256:entry.sha256,format:'gguf',engines:['llamacpp'],...(source?{ source }:{}),capabilities:{ toolCalling:'unknown',vision:'unknown' },defaults:{ load:{ contextWindow:actual.contextWindow,cacheType:actual.cacheType },generation:last.execution.parameters } }] } })
@@ -378,7 +388,7 @@ export function apply(ctx: Context, config: Config) {
       if(!response.ok||!candidates.length)throw new Error('The exact native Ollama manifest is not installed')
       const candidate=candidates[0]
       if(!candidate||typeof candidate.name!=='string')throw new Error('The exact native Ollama manifest is not installed')
-      const model=String(candidate.name),expectedRevision=chat.operationRevision+1
+      const model=candidate.name,expectedRevision=chat.operationRevision+1
       await chat.unload(sessionId)
       await scheduler.control(async()=>{if(chat.operationRevision!==expectedRevision)throw new Error('Profile restore was superseded');await definitions.save(saved.definition)})
       await useInChat(sessionId,'ollama',model,expectedRevision)
@@ -507,7 +517,7 @@ export function apply(ctx: Context, config: Config) {
       if (await ollamaBlobPresent(config.ollamaBaseURL, member.sha256) === true) { files[basename(member.path)] = `sha256:${member.sha256}`; continue }
       await new Promise<void>((resolve, reject) => {
         const upload = request(`${config.ollamaBaseURL}/api/blobs/sha256:${member.sha256}`, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': member.size }, timeout: 600_000 }, (response) => {
-          response.resume(); response.once('end', () => response.statusCode === 201 || response.statusCode === 200 ? resolve() : reject(new Error(`Ollama blob upload HTTP ${response.statusCode}`)))
+          response.resume(); response.once('end', () => {if(response.statusCode === 201 || response.statusCode === 200)resolve();else reject(new Error(`Ollama blob upload HTTP ${response.statusCode}`))})
         })
         upload.on('error', reject); upload.on('timeout', () => upload.destroy(new Error('Ollama import timed out')))
         void pipeline(createReadStream(member.path), upload).catch(reject)
@@ -515,7 +525,7 @@ export function apply(ctx: Context, config: Config) {
       files[basename(member.path)]=`sha256:${member.sha256}`
     }
     const response = await fetch(`${config.ollamaBaseURL}/api/create`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model, files, stream: false }), signal: AbortSignal.timeout(600_000), redirect: 'error' })
-    const result = object(await response.json()); if (!response.ok || result.error) throw new Error(String(result.error ?? `Ollama import HTTP ${response.status}`))
+    const result = object(await response.json()); if (!response.ok || result.error) throw new Error(typeof result.error==='string'?result.error:`Ollama import HTTP ${response.status}`)
     return { ok: true, model, engine: 'ollama' }
   })
   route('/activate','POST',async (req)=>{

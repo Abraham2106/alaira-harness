@@ -19,6 +19,10 @@ The registering plugin attaches `registerModel` or `registerAgent` cleanup with 
 
 Compose a caller signal and deadline through `dsh-timeout.deadline` using `DriverError.deadlineCode`, and dispose the deadline at the operation's end. Pass only its `signal` to the existing request. `DriverError.fromSignal` maps the winning deadline to `TIMEOUT` and caller cancellation to `ABORTED`, without exposing the caller's reason. Adapters remain responsible for stopping native work and awaiting resource release.
 
+`RoutedModelDriver` binds one existing `llm` route to `ModelDriver`. It preserves the LLM middleware, request content, tool declarations, loop-request provenance and freezing while adding an owned cancellation signal. Wrong routes, pre-cancelled requests and calls after disposal fail before dispatch. Disposal closes admission synchronously, cancels and joins its iterators, then invokes the optional provider-owned resource cleanup once. Cleanup failures remain unavailable. The helper owns no transport, model files or GPU policy; providers retain those responsibilities.
+
+The success conformance helper rejects both error and cancelled terminal chunks; a terminal cancellation is not a successful provider run.
+
 ## Tools, events and audit
 
 Models emit upstream tool-call blocks; they do not execute host tools. Agent permissions remain the host's responsibility. `DriverTool` and `DriverSessionEvent` reuse upstream declarations without introducing persistence events. `DriverAuditRecord` and `DriverAuditSink` define content-free, host-authored invocation facts and a committed append obligation; this package does not implement a durable audit backend. Native engine/model/version/device facts must come from readback, not inference from a successful registration.

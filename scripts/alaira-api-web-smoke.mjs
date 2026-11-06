@@ -144,6 +144,22 @@ export async function apply(ctx){
       return value.result.value
     }
     if(synthetic){
+      const response=await fetch(origin+'/api/alaira/local-models',{
+        headers:{cookie},signal:AbortSignal.timeout(15000),
+      })
+      assert.equal(response.status,200)
+      const snapshot=await response.json()
+      const expected=['alaira-llamacpp','alaira-ollama','alaira-qvac','alaira-lmstudio']
+      const drivers=snapshot.drivers.filter(row=>expected.includes(row.metadata.id))
+      assert.equal(drivers.length,4,'Local model drivers missing from shipped profile')
+      assert(drivers.every(row=>row.metadata.kind==='model'&&!row.disposing),'Invalid local driver role')
+      const qvac=snapshot.engines.find(row=>row.id==='qvac')
+      const lmstudio=snapshot.engines.find(row=>row.id==='lmstudio')
+      assert.equal(qvac.checked,false,'Cold inventory started QVAC')
+      assert.equal(lmstudio.connected,false,'Cold inventory connected LM Studio')
+      assert(snapshot.engines.every(row=>row.ownedProcess!==true&&!row.pending),'Cold inventory started a managed engine')
+      evidence.localDrivers=drivers.map(({metadata,disposing})=>({id:metadata.id,kind:metadata.kind,disposing}))
+      evidence.checks.push({name:'four-local-model-drivers-cold',passed:true,qvacChecked:false,lmStudioConnected:false})
       const describe=await rpc('settings/describe',undefined,true)
       const settings=describe.namespaces.find(row=>row.ns==='alaira-api-drivers')
       assert(settings?.autoGenerate,'API form missing')
