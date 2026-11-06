@@ -10,12 +10,19 @@ export interface ContextLimits {
 
 /** Content-free, exact-route context preferences stored in the deployment profile patch. */
 export interface ContextOverlay {
+  /** Overlay format version; only version 1 is accepted. */
   version: 1
+  /** Unique content-free overlay identifier. */
   id: string
+  /** Positive owner-assigned overlay revision. */
   revision: number
+  /** Bounded content-free provenance label; not a prompt or credential. */
   source: string
+  /** Exact existing provider route; no wildcard or fallback. */
   provider: string
+  /** Exact provider-owned model identity. */
   model: string
+  /** Requested admission preferences, bounded by immutable deployment policy. */
   limits: ContextLimits
 }
 

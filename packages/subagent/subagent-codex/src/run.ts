@@ -148,6 +148,8 @@ export interface CodexRunSpec {
   readonly env: Record<string, string>
   /** Subprocess termination grace passed to the shared managed-range owner. */
   readonly disposeGraceMs: number
+  /** Explicit incoming frame ceiling; omitted preserves the existing transport behavior. */
+  readonly maxProtocolFrameBytes?: number
   /** Shared subprocess service spawn operation. */
   readonly spawn: (spec: SubprocessSpawnSpec) => SubprocessHandle
   /** Diagnostic sink for a post-publication error flattened into a result. */
@@ -157,6 +159,13 @@ export interface CodexRunSpec {
 function thrown(value: unknown): Error {
   /* v8 ignore next -- typed subprocess/wire failures reject with Error. */
   return value instanceof Error ? value : new Error(String(value))
+}
+
+/** Reject an invalid explicit parser ceiling before allocating a child process.
+ * @param value Optional deployment-owned incoming frame byte ceiling.
+ */
+export function assertProtocolFrameLimit(value: number | undefined): void {
+  if (value !== undefined && (!Number.isSafeInteger(value) || value < 1)) throw new Error('subagent-codex: maxProtocolFrameBytes must be a positive safe integer')
 }
 
 /**
@@ -226,6 +235,7 @@ export async function startCodexRun(
   request: SubagentStartRequest,
   spec: CodexRunSpec,
 ): Promise<SubagentRun> {
+  assertProtocolFrameLimit(spec.maxProtocolFrameBytes)
   const texts = textTask(request.prompt)
   if (request.signal.aborted) {
     throw new Error('subagent-codex: request was aborted before app-server startup')
@@ -252,6 +262,7 @@ export async function startCodexRun(
     child.stdin as NonNullable<SubprocessHandle['stdin']>,
     spec.permissionMode,
     spec.model,
+    spec.maxProtocolFrameBytes,
   )
   const onStderr = (chunk: Buffer | string): void => {
     const bytes = typeof chunk === 'string' ? Buffer.from(chunk) : chunk

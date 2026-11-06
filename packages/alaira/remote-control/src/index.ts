@@ -15,21 +15,42 @@ import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
 import type {} from '@deepseek-ai/dsh-alaira-tool-policy'
 import { TailscaleIdentity,type TailscaleNodeId } from './tailscale.ts'
 
-interface Grant { node:string;sessions:string[];actions:string[] }
+interface Grant {
+  /** Exact Tailscale node identity established from the accepted socket. */
+  node:string
+  /** Exact session identities available to this node; no owner-wide authority. */
+  sessions:string[]
+  /** Explicit remote-access actions for these sessions, checked by the carrier. */
+  actions:string[]
+}
 interface Config {
+  /** Explicit opt-in; disabled instances open no remote listener. */
   enabled:boolean
+  /** Local Tailscale IPv4 verified against the local daemon before binding. */
   address:string
+  /** Port for the independent Tailscale HTTP listener. */
   port:number
+  /** Owner-selected Tailscale executable used for bounded local identity queries. */
   executable:string
+  /** Credential reference for the dedicated carrier token, never a local browser credential. */
   credential:string
+  /** Owner-assigned carrier policy revision correlated with admission audit. */
   revision:string
+  /** Exact per-node session and action grants; an absent grant denies access. */
   grants:Grant[]
+  /** Maximum lifetime in milliseconds of the independently issued remote token. */
   tokenTtlMs:number
+  /** Per-node request admission ceiling per minute. */
   requestsPerMinute:number
+  /** Maximum simultaneous carrier requests. */
   maxConcurrent:number
+  /** Maximum bytes accepted for one carrier request body. */
   maxRequestBytes:number
+  /** Deadline in milliseconds for a local Tailscale identity subprocess query. */
   queryTimeoutMs:number
+  /** Managed subprocess termination grace in milliseconds for identity queries. */
   queryGraceMs:number
+  /** Maximum captured output bytes for a local identity query. */
   queryMaxBytes:number
 }
 
@@ -106,7 +127,7 @@ export class RemoteControl extends Service {
       return {
         actor:this.actor(principal.node),origin:'remote',signal:this.authorityLifetime.signal,alive,
         // Prompt authority does not certify native tool confinement; no remote tool is enabled by this carrier alone.
-        authorize:async()=>false,
+        authorize:()=>Promise.resolve(false),
       }
     })
     owner.remoteAccess.registerPolicy('alaira-remote',{
@@ -126,7 +147,7 @@ export class RemoteControl extends Service {
     this.server.requestTimeout=config.queryTimeoutMs
     this.server.headersTimeout=config.queryTimeoutMs
     this.server.maxConnections=config.maxConcurrent
-    this.server.on('error',()=>{void this.revoke().catch(()=>owner.logger.error('Remote Control teardown failed'))})
+    this.server.on('error',()=>{void this.revoke().catch(()=>{owner.logger.error('Remote Control teardown failed')})})
     owner.effect(async()=>{
       try{
         if(!(owner.subprocess instanceof LocalSubprocessRuntime))throw new Error('RC identity queries require the local subprocess provider')
@@ -170,7 +191,7 @@ export class RemoteControl extends Service {
     this.authorityLifetime=new AbortController()
     this.token=createHash('sha256').update(value).digest()
     this.expires=performance.now()+this.config.tokenTtlMs
-    this.timer=setTimeout(()=>{void this.revoke().catch(()=>this.owner.logger.error('Remote Control teardown failed'))},this.config.tokenTtlMs)
+    this.timer=setTimeout(()=>{void this.revoke().catch(()=>{this.owner.logger.error('Remote Control teardown failed')})},this.config.tokenTtlMs)
     this.timer.unref()
     this.owner.remoteAccess.invalidate()
   }
@@ -182,7 +203,7 @@ export class RemoteControl extends Service {
     this.token=undefined
     clearTimeout(this.timer)
     this.owner.remoteAccess.invalidate()
-    const closed=new Promise<void>((resolve)=>{this.server.close(()=>resolve())})
+    const closed=new Promise<void>((resolve)=>{this.server.close(()=>{resolve()})})
     const rotation=this.rotation?.catch((error:unknown)=>{if(error!==this.lifetime.signal.reason)throw error})
     const settled=await Promise.allSettled([closed,this.disconnect(),...this.pending,...rotation?[rotation]:[]])
     const failures=settled.filter(result=>result.status==='rejected').map(result=>result.reason as unknown)
@@ -220,7 +241,7 @@ export class RemoteControl extends Service {
     let peer:PeerScope|undefined
     try{
       const controller=new AbortController()
-      res.once('close',()=>controller.abort())
+      res.once('close',()=>{controller.abort()})
       const signal=AbortSignal.any([this.lifetime.signal,controller.signal])
       const stored=await this.owner.credentials.resolve(credentialRef(this.config.credential))
       if(!stored||!timingSafeEqual(createHash('sha256').update(stored.value).digest(),token)){

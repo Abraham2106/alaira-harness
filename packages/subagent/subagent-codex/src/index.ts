@@ -23,6 +23,7 @@ import {
   DEFAULT_DISPOSE_GRACE_MS,
   codexStartupFailure,
   startCodexRun,
+  assertProtocolFrameLimit,
   type CodexPermissionMode,
   type CodexRunSpec,
 } from './run.ts'
@@ -47,6 +48,8 @@ export interface Config {
   permissionMode?: CodexPermissionMode
   /** Grace in milliseconds between app-server managed-range termination tiers. */
   disposeGraceMs?: number
+  /** Optional maximum incoming JSONL frame bytes; enables strict Codex-dialect framing without changing native permissions. */
+  maxProtocolFrameBytes?: number
 }
 
 export const Config: z<Config> = z.object({
@@ -56,9 +59,10 @@ export const Config: z<Config> = z.object({
   permissionMode: z.union([...CODEX_PERMISSION_MODES])
     .default(DEFAULT_CODEX_PERMISSION_MODE),
   disposeGraceMs: z.number().default(DEFAULT_DISPOSE_GRACE_MS),
+  maxProtocolFrameBytes: z.number().step(1).min(1).max(Number.MAX_SAFE_INTEGER),
 })
 
-type ResolvedConfig = Omit<Required<Config>, 'model'> & Pick<Config, 'model'>
+type ResolvedConfig = Omit<Required<Config>, 'model' | 'maxProtocolFrameBytes'> & Pick<Config, 'model' | 'maxProtocolFrameBytes'>
 
 class CodexProvider implements SubagentProvider {
   readonly capabilities: SubagentCapabilities = NO_START_CAPABILITIES
@@ -88,6 +92,7 @@ class CodexProvider implements SubagentProvider {
       permissionMode: this.config.permissionMode,
       env: this.config.env,
       disposeGraceMs: this.config.disposeGraceMs,
+      ...this.config.maxProtocolFrameBytes === undefined ? {} : { maxProtocolFrameBytes: this.config.maxProtocolFrameBytes },
       spawn: spawnSpec => this.ctx.subprocess.spawn(spawnSpec),
       onError: (error, stopReason) => {
         this.ctx.logger.warn(
@@ -111,7 +116,9 @@ export function apply(ctx: Context, config: Config): void {
     env: config.env as Record<string, string>,
     permissionMode: config.permissionMode ?? DEFAULT_CODEX_PERMISSION_MODE,
     disposeGraceMs: config.disposeGraceMs as number,
+    ...config.maxProtocolFrameBytes === undefined ? {} : { maxProtocolFrameBytes: config.maxProtocolFrameBytes },
   }
+  assertProtocolFrameLimit(resolved.maxProtocolFrameBytes)
   assertPositiveFinite(
     'subagent-codex',
     'disposeGraceMs',

@@ -19,7 +19,9 @@ const Policy:z<RequestPolicy>=z.object({
   validUntil:z.string().required(),source:z.string().required(),
 })
 interface RuntimeConfig {
+  /** Exact provider routes protected by estimated cost admission; registration does not connect. */
   providers: string[]
+  /** Live exact-model tariff snapshots; missing or invalid policy denies protected requests. */
   policies: Volatile<ApiDriversConfig['policies']>
 }
 

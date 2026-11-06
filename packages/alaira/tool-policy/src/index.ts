@@ -46,7 +46,12 @@ export interface SessionAuthority {
 export type SessionAdmission=(session:SessionId,invocation:RemoteInvocation)=>Promise<SessionAuthority|undefined>
 interface Admission { kind:string;resolve:SessionAdmission;lifetime:AbortController }
 interface LiveAuthority { source:Admission;value:SessionAuthority }
-interface Config { revision:string;classes:Record<string,ToolEffect> }
+interface Config {
+  /** Owner-assigned policy identity recorded with authorization decisions. */
+  revision:string
+  /** Exact tool names mapped to effect classes; unclassified calls are denied. */
+  classes:Record<string,ToolEffect>
+}
 interface Binding { actor:AuditActorId;origin:AuditFact['origin'] }
 interface Permit { binding:Binding;operation:AuditOperationId;argumentsDigest:string;authority?:LiveAuthority }
 const EffectSchema:z<ToolEffect>=z.union(['read-only','workspace-write','network','process','admin'])

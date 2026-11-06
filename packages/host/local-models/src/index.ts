@@ -41,7 +41,62 @@ import { LMStudioEngine, LMStudioAdapter } from './lmstudio-engine.ts'
 
 export const name = 'alaira-local-models'
 export const inject = ['webServer', 'connection', 'settings', 'agentDefaultModel', 'llm', 'sessionQuery', 'sessionController', 'alairaDrivers']
-export interface Config { dataDirectory: string; modelsRoot: string; ollamaBaseURL: string;qvacContextWindow:number;qvacDevice:'cpu'|'gpu';qvacProbeTimeoutMs:number;ollamaContextWindow:number;llamaContextWindow:number;llamaGpuLayers:number;llamaStartupTimeoutMs:number;llamaMaxTokens:number;llamaTemperature:number;llamaTopP:number;llamaThinking:boolean;llamaIdleSeconds:number;llamaPromptCacheMiB:number;llamaPreloadOnChatOpen:boolean;llamaDevice:string;factoryMinimumContext:number;factoryMemoryReserveMiB:number;factoryKvMemoryFraction:number;metricsMaxRequests:number;metricsSampleMs:number;lmStudioBaseURL:string;lmStudioContextWindow:number;lmStudioMaxTokens:number;lmStudioTimeoutMs:number }
+export interface Config {
+  /** Private host directory for local model inventory, profiles and managed runtimes. */
+  dataDirectory: string
+  /** User-selected model asset directory; changing it does not move existing assets. */
+  modelsRoot: string
+  /** Configured local Ollama HTTP endpoint. */
+  ollamaBaseURL: string
+  /** Context ceiling requested from the QVAC adapter. */
+  qvacContextWindow:number
+  /** Explicit QVAC CPU or GPU backend; not evidence of a particular GPU. */
+  qvacDevice:'cpu'|'gpu'
+  /** Timeout in milliseconds for the bounded QVAC SDK health probe. */
+  qvacProbeTimeoutMs:number
+  /** Context ceiling used for local Ollama chat allocation. */
+  ollamaContextWindow:number
+  /** Deployment context ceiling; the factory may lower it for model and memory limits. */
+  llamaContextWindow:number
+  /** llama.cpp GPU layer request; minus one requests automatic full offload. */
+  llamaGpuLayers:number
+  /** Deadline in milliseconds for managed llama.cpp startup. */
+  llamaStartupTimeoutMs:number
+  /** Deployment output-token ceiling used by the llama.cpp adapter and factory. */
+  llamaMaxTokens:number
+  /** Default llama.cpp sampling temperature. */
+  llamaTemperature:number
+  /** Default llama.cpp nucleus sampling probability. */
+  llamaTopP:number
+  /** Whether the llama.cpp chat adapter requests thinking behavior. */
+  llamaThinking:boolean
+  /** Idle interval in seconds before the managed llama.cpp runtime sleeps. */
+  llamaIdleSeconds:number
+  /** llama.cpp prompt cache memory request in MiB. */
+  llamaPromptCacheMiB:number
+  /** Explicit opt-in for loading the selected model when opening a chat. */
+  llamaPreloadOnChatOpen:boolean
+  /** Configured local GPU name or auto selection; explicit unavailable devices fail. */
+  llamaDevice:string
+  /** Lower context target for factory memory planning, still bounded by model capacity. */
+  factoryMinimumContext:number
+  /** Memory reserve in MiB withheld by the advisory factory planner. */
+  factoryMemoryReserveMiB:number
+  /** Fraction of estimated remaining memory allocated to advisory KV planning. */
+  factoryKvMemoryFraction:number
+  /** Maximum request measurements retained by the local metrics owner. */
+  metricsMaxRequests:number
+  /** Interval in milliseconds between hardware-memory samples while observed. */
+  metricsSampleMs:number
+  /** Explicit endpoint of an already running LM Studio server; no automatic installation. */
+  lmStudioBaseURL:string
+  /** Requested context ceiling for LM Studio local inference. */
+  lmStudioContextWindow:number
+  /** Default output-token cap for the LM Studio adapter. */
+  lmStudioMaxTokens:number
+  /** Timeout in milliseconds for LM Studio control requests. */
+  lmStudioTimeoutMs:number
+}
 export const Config: z<Config> = z.object({ dataDirectory: z.string().required(), modelsRoot: z.string().required(), ollamaBaseURL: z.string().required(),qvacContextWindow:z.number().step(1).min(256).max(131072).required(),qvacDevice:z.union(['cpu','gpu']).required(),qvacProbeTimeoutMs:z.number().step(1).min(1000).max(300000).required(),ollamaContextWindow:z.number().step(1).min(256).max(131072).required(),llamaContextWindow:z.number().step(1).min(512).max(65536).default(65536),llamaGpuLayers:z.number().step(1).min(-1).max(999).default(-1),llamaStartupTimeoutMs:z.number().step(1).min(10000).max(600000).default(180000),llamaMaxTokens:z.number().step(1).min(16).max(8192).default(8192),llamaTemperature:z.number().min(0).max(2).default(1),llamaTopP:z.number().min(0).max(1).default(0.95),llamaThinking:z.boolean().default(false),llamaIdleSeconds:z.number().step(1).min(10).max(86400).default(300),llamaPromptCacheMiB:z.number().step(1).min(0).max(4096).default(256),llamaPreloadOnChatOpen:z.boolean().default(false),llamaDevice:z.string().default('auto'),factoryMinimumContext:z.number().step(1).min(512).max(65536).default(16384),factoryMemoryReserveMiB:z.number().step(1).min(0).max(8192).default(512),factoryKvMemoryFraction:z.number().min(0.1).max(0.9).default(0.5),metricsMaxRequests:z.number().step(1).min(1).max(1024).default(128),metricsSampleMs:z.number().step(1).min(250).max(60000).default(2500),lmStudioBaseURL:z.string().default('http://127.0.0.1:1234'),lmStudioContextWindow:z.number().step(1).min(512).max(65536).default(16384),lmStudioMaxTokens:z.number().step(1).min(16).max(8192).default(2048),lmStudioTimeoutMs:z.number().step(1).min(1000).max(60000).default(5000) })
 const BASE = '/api/alaira/local-models'
 interface Connection { requestRejection(request: { headers: IncomingMessage['headers'] }): 401|403|undefined;admit(request:{ headers:IncomingMessage['headers'] }):{ rejection:401|403 }|{ peer:{ principal:{ kind:string } } } }

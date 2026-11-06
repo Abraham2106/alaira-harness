@@ -44,6 +44,9 @@ The layer inserts Host rows only, so any profile can select it, including the sh
 | `env` | `{}` | Explicit child environment layered over the credential-scrubbed parent environment |
 | `permissionMode` | `never` | Native non-interactive approval and sandbox mode fixed for every thread from this provider instance |
 | `disposeGraceMs` | `3000` | Grace between the shared managed-range owner's termination tiers |
+| `maxProtocolFrameBytes` | omitted | Optional positive safe-integer limit for each incoming JSONL frame; enables strict Codex framing |
+
+An explicit `maxProtocolFrameBytes` uses the shared SDK transport's bounded byte decoder and Codex JSONL dialect. Invalid limits fail before spawn. Invalid UTF-8, malformed frames, excess frame bytes or truncated EOF fail startup with rollback, or settle a published run as an error; its owner must still await `dispose()` for process release. Diagnostics exclude invalid frame contents. Omission preserves the existing permissive transport. This option is not a total output budget, product-version negotiation or evidence of host-enforced filesystem/network confinement, and it changes no native permission mode.
 
 | `permissionMode` value | `thread/start` fields | Native behavior |
 |---|---|---|
