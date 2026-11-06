@@ -435,6 +435,19 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'alairaContextPolicy',
+    summary: 'Deployment bounds are fixed; the existing settings editor owns durable, atomic overlay changes.',
+    description: 'Deployment bounds are fixed; the existing settings editor owns durable, atomic overlay changes.',
+    methods: [
+      {
+        signature: 'async inspect(provider: string, model: string, signal?: AbortSignal): Promise<ContextPolicySnapshot | null>',
+        description: 'Resolve an exact profile against current adapter metadata, without initiating generation.',
+        parameters: [{ name: 'provider', description: 'Existing provider route; unconfigured routes pass through unchanged.' }, { name: 'model', description: 'Exact model id, never a fallback or wildcard.' }, { name: 'signal', description: 'Cancellation for adapter-owned metadata resolution.' }],
+        returns: 'Current preferences, hash, applied bounds and known/unknown window; no transcript content.',
+      },
+    ],
+  },
+  {
     key: 'alairaDrivers',
     summary: 'Drivers remain reserved and unavailable if their cleanup cannot confirm resource release.',
     description: 'Drivers remain reserved and unavailable if their cleanup cannot confirm resource release.',
@@ -5358,6 +5371,18 @@ export const TYPE_API: readonly TypeApiEntry[] = [
   {
     name: 'ContentBlockType',
     declaration: 'export type ContentBlockType = keyof ContentBlockMap;',
+  },
+  {
+    name: 'ContextLimits',
+    declaration: 'export interface ContextLimits {\n    maxInputBytes: number;\n    maxEstimatedInputTokens: number;\n    maxOutputTokens: number;\n}',
+  },
+  {
+    name: 'ContextOverlay',
+    declaration: 'export interface ContextOverlay {\n    version: 1;\n    id: string;\n    revision: number;\n    source: string;\n    provider: string;\n    model: string;\n    limits: ContextLimits;\n}',
+  },
+  {
+    name: 'ContextPolicySnapshot',
+    declaration: 'export interface ContextPolicySnapshot {\n    overlay: ContextOverlay;\n    sha256: string;\n    applied: ContextLimits;\n    backendWindow: number | \'unknown\';\n    sources: Record<keyof ContextLimits, \'profile\' | \'deployment\' | \'backend\'>;\n}',
   },
   {
     name: 'ContinuableCreateRequest',

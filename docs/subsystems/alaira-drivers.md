@@ -1,5 +1,7 @@
 # Alaira drivers
 
+The optional [context policy](../../packages/alaira/context-policy/README.md) enforces exact-route byte, estimated input and output budgets through existing Agent/LLM events. `ContextOverlay` and `ContextPolicySnapshot` are declared in its `src/types.ts`; deployment limits can only lower editable preferences, and unknown backend capacity stays unknown. Output caps enter the durable request header before dispatch. This does not activate compaction/spill, grant tools or resize native context.
+
 English | [中文](alaira-drivers.zh.md)
 
 The optional [kernel-contracts](../../packages/alaira/kernel-contracts/README.md) service exposes `ctx.alairaDrivers`. It registers versioned implementations and reports declarations without probing or starting backends. Model operations reuse [LLM streaming](llm-streaming.md); delegated runs reuse the [subagent](../../packages/subagent/subagent/README.md) request and ownership protocol. Driver types are declared in `packages/alaira/kernel-contracts/src/types.ts`; they do not introduce a parallel message or session format.
@@ -76,6 +78,24 @@ async exportSnapshot(name:string):Promise<{ records:number;sha256:string }>
 ```
 
 Source: [`packages/alaira/audit/src/index.ts`](../../packages/alaira/audit/src/index.ts)
+
+<a id="ctxalairacontextpolicy--contextpolicy"></a>
+
+### `ctx.alairaContextPolicy` — `ContextPolicy`
+
+Deployment bounds are fixed; the existing settings editor owns durable, atomic overlay changes.
+
+```ts cordis-catalog
+/** Resolve an exact profile against current adapter metadata, without initiating generation.
+ * @param provider Existing provider route; unconfigured routes pass through unchanged.
+ * @param model Exact model id, never a fallback or wildcard.
+ * @param signal Cancellation for adapter-owned metadata resolution.
+ * @returns Current preferences, hash, applied bounds and known/unknown window; no transcript content.
+ */
+async inspect(provider: string, model: string, signal?: AbortSignal): Promise<ContextPolicySnapshot | null>
+```
+
+Source: [`packages/alaira/context-policy/src/index.ts`](../../packages/alaira/context-policy/src/index.ts)
 
 <a id="ctxalairadrivers--driverregistry"></a>
 

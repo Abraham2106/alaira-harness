@@ -1,5 +1,7 @@
 # Alaira 驱动
 
+可选的 [context policy](../../packages/alaira/context-policy/README.zh.md) 通过现有 Agent/LLM 事件，执行精确路由的字节、估算输入和输出预算。`ContextOverlay` 与 `ContextPolicySnapshot` 声明在其 `src/types.ts`；deployment 限制只能降低可编辑偏好，未知后端容量保持未知。输出上限在 dispatch 前进入持久请求 header。这不会激活 compaction/spill、授予工具权限或调整原生上下文。
+
 [English](alaira-drivers.md) | 中文
 
 可选的 [kernel-contracts](../../packages/alaira/kernel-contracts/README.zh.md) 服务提供 `ctx.alairaDrivers`，注册带版本的实现并返回声明，不探测或启动后端。模型操作复用 [LLM 流式协议](llm-streaming.zh.md)，委派执行复用[子 agent](../../packages/subagent/subagent/README.zh.md)的请求与所有权协议。驱动类型声明位于 `packages/alaira/kernel-contracts/src/types.ts`，不引入平行的消息或会话格式。
@@ -76,6 +78,24 @@ async exportSnapshot(name:string):Promise<{ records:number;sha256:string }>
 ```
 
 Source: [`packages/alaira/audit/src/index.ts`](../../packages/alaira/audit/src/index.ts)
+
+<a id="ctxalairacontextpolicy--contextpolicy"></a>
+
+### `ctx.alairaContextPolicy` — `ContextPolicy`
+
+Deployment bounds are fixed; the existing settings editor owns durable, atomic overlay changes.
+
+```ts cordis-catalog
+/** Resolve an exact profile against current adapter metadata, without initiating generation.
+ * @param provider Existing provider route; unconfigured routes pass through unchanged.
+ * @param model Exact model id, never a fallback or wildcard.
+ * @param signal Cancellation for adapter-owned metadata resolution.
+ * @returns Current preferences, hash, applied bounds and known/unknown window; no transcript content.
+ */
+async inspect(provider: string, model: string, signal?: AbortSignal): Promise<ContextPolicySnapshot | null>
+```
+
+Source: [`packages/alaira/context-policy/src/index.ts`](../../packages/alaira/context-policy/src/index.ts)
 
 <a id="ctxalairadrivers--driverregistry"></a>
 

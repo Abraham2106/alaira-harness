@@ -2203,6 +2203,25 @@ importers:
         specifier: workspace:*
         version: link:../../core/session
 
+  packages/alaira/context-policy:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/dsh-agent':
+        specifier: workspace:*
+        version: link:../../core/agent
+      '@deepseek-ai/dsh-llm':
+        specifier: workspace:*
+        version: link:../../llm/llm
+      '@deepseek-ai/dsh-token-meter':
+        specifier: workspace:*
+        version: link:../../llm/token-meter
+
   packages/alaira/kernel-contracts:
     dependencies:
       '@deepseek-ai/dsh-scope':
@@ -3832,12 +3851,6 @@ importers:
 
   packages/bundle/web-app:
     dependencies:
-      '@deepseek-ai/dsh-alaira-audit':
-        specifier: workspace:*
-        version: link:../../alaira/audit
-      '@deepseek-ai/dsh-alaira-tool-policy':
-        specifier: workspace:*
-        version: link:../../alaira/tool-policy
       '@deepseek-ai/dsh-agent-instructions':
         specifier: workspace:*
         version: link:../../context/agent-instructions
@@ -3853,9 +3866,15 @@ importers:
       '@deepseek-ai/dsh-alaira-api-drivers':
         specifier: workspace:*
         version: link:../../alaira/api-drivers
+      '@deepseek-ai/dsh-alaira-audit':
+        specifier: workspace:*
+        version: link:../../alaira/audit
       '@deepseek-ai/dsh-alaira-kernel-contracts':
         specifier: workspace:*
         version: link:../../alaira/kernel-contracts
+      '@deepseek-ai/dsh-alaira-tool-policy':
+        specifier: workspace:*
+        version: link:../../alaira/tool-policy
       '@deepseek-ai/dsh-api-account-controller':
         specifier: workspace:*
         version: link:../../api/account-controller
