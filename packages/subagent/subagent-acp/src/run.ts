@@ -482,12 +482,19 @@ export async function startAcpRun(request: SubagentStartRequest, spec: AcpRunSpe
   try {
     await Promise.race([
       (async (): Promise<void> => {
-        await agent.request(methods.agent.initialize, {
+        const initialization = await agent.request(methods.agent.initialize, {
           protocolVersion: PROTOCOL_VERSION,
           // Advertise NO optional client capabilities (no fs, no terminal): the
           // child self-serves in its own process.
           clientCapabilities: {},
         })
+        const negotiated: unknown = Reflect.get(initialization, 'protocolVersion')
+        if (negotiated !== PROTOCOL_VERSION) {
+          throw new AcpRunFailure(
+            { stage: 'initialize', category: 'protocol' },
+            new Error('ACP child negotiated an unsupported protocol version'),
+          )
+        }
         startupStage = 'new-session'
         const session = await agent.request(methods.agent.session.new, { cwd: spec.cwd, mcpServers: [] })
         const returnedSessionId: unknown = Reflect.get(session, 'sessionId')

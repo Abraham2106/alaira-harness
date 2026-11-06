@@ -711,6 +711,32 @@ describe('dsh-subagent-acp', () => {
     )
   })
 
+  it.each(['0', '999'])('rejects negotiated ACP version %s and confirms startup child exit', async (version) => {
+    let child: SubprocessHandle | undefined
+    try {
+      await expect(startAcpRun(request(), {
+        command: process.execPath, args: [mockServer], cwd: process.cwd(), permission: 'reject',
+        env: { MOCK_PROTOCOL_VERSION: version }, disposeEofGraceMs: 1000, disposeGraceMs: 100,
+        spawn: (spec) => { child = spawnSubprocess(spec); return child },
+      })).rejects.toThrow(expectedFailure('stage: initialize; category: protocol'))
+      expect(child).toBeDefined()
+      expect(await child?.waitForExit(AbortSignal.timeout(1000))).toBe(true)
+    } finally {
+      child?.terminate()
+      await child?.waitForExit(AbortSignal.timeout(1000))
+    }
+  })
+
+  it('accepts the supported ACP version through a real fixture process', async () => {
+    const run = await startAcpRun(request(), {
+      command: process.execPath, args: [mockServer], cwd: process.cwd(), permission: 'reject',
+      env: { MOCK_TEXT: 'version-ok' }, disposeEofGraceMs: 1000, disposeGraceMs: 100,
+      spawn: spawnSubprocess,
+    })
+    try { expect(await run.result).toMatchObject({ stopReason: 'completed', output: [{ type: 'text', text: 'version-ok' }] }) }
+    finally { await run.dispose() }
+  })
+
   it('reaps a child whose session/new response omits the session id', async () => {
     const tmp = mkdtempSync(join(tmpdir(), 'acp-malformed-session-'))
     const flushed = join(tmp, 'flushed')
