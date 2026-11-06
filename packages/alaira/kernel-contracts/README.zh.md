@@ -19,6 +19,10 @@ Cordis 服务 `alairaDrivers` 管理带版本的模型与 agent 驱动注册和�
 
 使用 `dsh-timeout.deadline` 和 `DriverError.deadlineCode` 组合调用方信号与截止时间，并在操作结束时释放 deadline。现有请求只接收其 `signal`。`DriverError.fromSignal` 将先发生的截止时间映射为 `TIMEOUT`，调用方取消映射为 `ABORTED`，不暴露调用方取消原因。适配器负责停止原生任务并等待资源释放。
 
+`RoutedModelDriver` 将一个已有 `llm` 路由绑定到 `ModelDriver`。它保留 LLM 中间件、请求内容、工具声明、loop 请求来源和冻结状态，并添加自有取消信号。错误路由、已取消请求及释放后的调用在分派前失败。释放同步关闭准入，取消并等待自有迭代器，然后只执行一次提供方资源清理。清理失败时保持不可用。辅助类不拥有传输、模型文件或 GPU 策略；这些职责仍属于提供方。
+
+成功一致性检查会拒绝错误及取消终态；终态取消不代表提供方成功运行。
+
 ## 工具、事件与审计
 
 模型输出上游 tool-call 内容块，不执行主机工具。Agent 权限仍由主机负责。`DriverTool` 和 `DriverSessionEvent` 复用上游声明，不新增持久化事件。`DriverAuditRecord` 和 `DriverAuditSink` 定义不含内容的主机调用事实与已提交追加义务；本包不实现持久化审计后端。原生引擎、模型、版本和设备事实必须来自实际读取，不能从注册成功推断。

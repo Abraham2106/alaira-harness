@@ -5,6 +5,7 @@ import { DriverError } from './error.ts'
 import type { AgentDriver, DriverId, DriverMetadata, ModelDriver } from './types.ts'
 
 export { DriverError } from './error.ts'
+export { RoutedModelDriver } from './model-route.ts'
 export type * from './types.ts'
 export type { DriverFailureCode } from './error.ts'
 
@@ -26,14 +27,14 @@ export class DriverRegistry extends Service {
    * @param driver Existing adapter operations plus versioned identity and disposal.
    * @returns Idempotent cleanup that removes the entry only after owned resources are released.
    */
-  registerModel(driver: ModelDriver): () => Promise<void> { return this.register(this.models, driver) }
+  registerModel(driver: ModelDriver): () => Promise<void> { return this.register(this.models, driver, 'model') }
 
   /**
    * Register one agent driver without starting a task.
    * @param driver Upstream subagent operations plus versioned identity and disposal.
    * @returns Idempotent cleanup to attach to the registering plugin's fiber.
    */
-  registerAgent(driver: AgentDriver): () => Promise<void> { return this.register(this.agents, driver) }
+  registerAgent(driver: AgentDriver): () => Promise<void> { return this.register(this.agents, driver, 'agent') }
 
   /**
    * Resolve an available model driver, without loading it.
@@ -59,8 +60,8 @@ export class DriverRegistry extends Service {
     }))
   }
 
-  private register<T extends ModelDriver | AgentDriver>(table: NamedEntries<Registration<T>>, driver: T): () => Promise<void> {
-    if (driver.metadata.apiVersion !== 1) throw new DriverError('Unsupported driver API version', 'INVALID_REQUEST')
+  private register<T extends ModelDriver | AgentDriver>(table: NamedEntries<Registration<T>>, driver: T, kind: 'model' | 'agent'): () => Promise<void> {
+    if ((driver.metadata.apiVersion as number) !== 1 || driver.metadata.kind !== kind) throw new DriverError('Unsupported driver API version or role', 'INVALID_REQUEST')
     const row = { driver, closing: false }
     const remove = table.insert(driver.metadata.id, row)
     let cleanup: Promise<void> | undefined

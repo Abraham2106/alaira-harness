@@ -8,10 +8,10 @@ import type { AgentDriver, AgentDriverResult, DriverAuditRecord, DriverAuditSink
  * Exercise model discovery, resolution and streamed completion using the supplied real or synthetic request.
  * @param driver Implementation under test; the caller owns disposal and any native resources.
  * @param request Exact provider/model/messages/tools with one operation signal.
- * @returns Observed chunks; missing/duplicate completion or output after completion fails.
+ * @returns Observed chunks; error/cancelled, missing/duplicate or post-terminal output fails.
  */
 export async function exerciseModelDriverContract(driver: ModelDriver, request: GenerateOptions): Promise<StreamChunk[]> {
-  if (driver.metadata.apiVersion !== 1 || driver.metadata.kind !== 'model') throw new Error('Invalid model driver metadata')
+  if ((driver.metadata.apiVersion as number) !== 1 || (driver.metadata.kind as string) !== 'model') throw new Error('Invalid model driver metadata')
   const models = await driver.listModels(request.provider)
   if (!models.some(row => row.provider === request.provider && row.id === request.model)) throw new Error('Model was not discoverable')
   const resolved = await driver.resolveModel(request.provider, request.model, request.signal)
@@ -23,6 +23,7 @@ export async function exerciseModelDriverContract(driver: ModelDriver, request: 
     chunks.push(chunk)
     if (chunk.type === 'finish') {
       if (chunk.reason.kind === 'error') throw new Error('Driver completed with a provider failure')
+      if (chunk.reason.kind === 'aborted') throw new Error('Driver completed with cancellation')
       finished = true
     }
   }
@@ -37,7 +38,7 @@ export async function exerciseModelDriverContract(driver: ModelDriver, request: 
  * @returns Actual upstream outcome plus any typed driver failure.
  */
 export async function exerciseAgentDriverContract(driver: AgentDriver, request: ResolvedSubagentStartRequest): Promise<AgentDriverResult> {
-  if (driver.metadata.apiVersion !== 1 || driver.metadata.kind !== 'agent') throw new Error('Invalid agent driver metadata')
+  if ((driver.metadata.apiVersion as number) !== 1 || (driver.metadata.kind as string) !== 'agent') throw new Error('Invalid agent driver metadata')
   const run = await driver.start(request)
   let result: AgentDriverResult
   try {
