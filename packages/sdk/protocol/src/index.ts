@@ -9,6 +9,8 @@
  */
 
 export { JsonRpcLineTransport, JsonRpcResponseError } from './transport.ts'
+export { JsonRpcFrameError } from './line-decoder.ts'
+export type { JsonRpcLineLimits } from './line-decoder.ts'
 export type { JsonRpcTransportPeer } from './transport.ts'
 export type {
   HarnessSdkNotificationMap,

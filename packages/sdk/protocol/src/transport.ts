@@ -9,6 +9,7 @@
 import { randomUUID } from 'node:crypto'
 import type { Readable, Writable } from 'node:stream'
 import { StringDecoder } from 'node:string_decoder'
+import { JsonRpcLineDecoder, JsonRpcFrameError, type JsonRpcLineLimits } from './line-decoder.ts'
 
 type JsonRpcId = string | number
 type RequestHandler = (method: string, params: Record<string, unknown>) => Promise<unknown>
@@ -66,14 +67,22 @@ export class JsonRpcLineTransport implements JsonRpcTransportPeer {
   private requestHandler: RequestHandler | undefined
   private notificationHandler: NotificationHandler | undefined
   private readonly pending = new Map<JsonRpcId, PendingRequest>()
+  private readonly strict: JsonRpcLineDecoder | undefined
+  private framingFailure: JsonRpcFrameError | undefined
 
   constructor(
     private readonly input: Readable,
     private readonly output: Writable,
-  ) {}
+    private readonly limits?: JsonRpcLineLimits,
+  ) {
+    if (limits !== undefined && typeof limits.onFailure !== 'function') throw new Error('Strict framing requires a failure observer')
+    this.limits = limits === undefined ? undefined : Object.freeze({ ...limits })
+    this.strict = limits === undefined ? undefined : new JsonRpcLineDecoder(limits.maxFrameBytes, limits.protocol)
+  }
 
   /** Attach the input listeners and begin reading frames. Idempotent. */
   start(): void {
+    if (this.framingFailure) throw this.framingFailure
     if (this.started) return
     this.started = true
     this.input.on('data', this.onData)
@@ -85,6 +94,7 @@ export class JsonRpcLineTransport implements JsonRpcTransportPeer {
    * Detach listeners and reject pending requests. Safe before {@link start}.
    */
   close(): void {
+    this.strict?.close()
     this.input.off('data', this.onData)
     this.input.off('error', this.onInputError)
     this.input.off('end', this.onInputEnd)
@@ -173,6 +183,19 @@ export class JsonRpcLineTransport implements JsonRpcTransportPeer {
   }
 
   private readonly onData = (chunk: Buffer | string): void => {
+    if (this.strict) {
+      if (this.framingFailure) return
+      try {
+        this.strict.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk, (frame, position) => {
+          void this.handleFrame(frame).catch(() => { this.failFraming(new JsonRpcFrameError('HANDLER_FAILURE', position)) })
+        })
+      }
+      catch (error) {
+        if (!(error instanceof JsonRpcFrameError)) throw error
+        this.failFraming(error)
+      }
+      return
+    }
     this.buffer += typeof chunk === 'string' ? chunk : this.decoder.write(chunk)
     this.drainLines()
   }
@@ -193,6 +216,16 @@ export class JsonRpcLineTransport implements JsonRpcTransportPeer {
   }
 
   private readonly onInputEnd = (): void => {
+    if (this.strict) {
+      try { this.strict.end() }
+      catch (error) {
+        if (!(error instanceof JsonRpcFrameError)) throw error
+        this.failFraming(error)
+        return
+      }
+      this.failPending(new Error('JSON-RPC input closed'))
+      return
+    }
     this.buffer += this.decoder.end()
     this.drainLines()
     this.failPending(new Error('JSON-RPC input closed'))
@@ -208,6 +241,10 @@ export class JsonRpcLineTransport implements JsonRpcTransportPeer {
     }
     if (!message || typeof message !== 'object') return
     const frame = message as Record<string, unknown>
+    await this.handleFrame(frame)
+  }
+
+  private async handleFrame(frame: Record<string, unknown>): Promise<void> {
     const id = frame.id
     const method = frame.method
     if ((typeof id === 'string' || typeof id === 'number') && typeof method === 'string') {
@@ -258,7 +295,20 @@ export class JsonRpcLineTransport implements JsonRpcTransportPeer {
   }
 
   private write(message: Record<string, unknown>): void {
-    this.output.write(`${JSON.stringify(message)}\n`)
+    if (this.framingFailure) throw this.framingFailure
+    const frame = this.limits?.protocol === 'codex-jsonl' ? { ...message, jsonrpc: undefined } : message
+    this.output.write(`${JSON.stringify(frame)}\n`)
+  }
+
+  private failFraming(error: JsonRpcFrameError): void {
+    if (this.framingFailure) return
+    this.framingFailure = error
+    this.strict?.close()
+    this.buffer = ''
+    this.input.off('data', this.onData)
+    this.input.off('end', this.onInputEnd)
+    this.failPending(error)
+    try { this.limits?.onFailure(error) } catch { /* Observers cannot reopen a failed transport. */ }
   }
 
   private failPending(error: Error): void {
