@@ -29,7 +29,7 @@ Use this package when you build or debug an SDK wire end — the serving plugin,
 
 ### Framing and transport
 
-Wire one JSON-RPC 2.0 message per `\n`-terminated line over byte streams you own. A frame with both `id` and `method` is a request, `id` alone is a response, and `method` alone is a notification; malformed lines are ignored. Requests with no registered handler answer `-32601`, handler failures answer `-32603`, and error responses reject the pending request with `JsonRpcResponseError`, which preserves the wire `code` and optional `data`. `start()` attaches stream listeners and `close()` detaches them and rejects pending requests without destroying the streams.
+Wire one JSON-RPC 2.0 message per `\n`-terminated line over byte streams you own. A frame with both `id` and `method` is a request, `id` alone is a response, and `method` alone is a notification; malformed lines are ignored in the default mode. Requests with no registered handler answer `-32601`, handler failures answer `-32603`, and error responses reject the pending request with `JsonRpcResponseError`, which preserves the wire `code` and optional `data`. `start()` attaches stream listeners and `close()` detaches them and rejects pending requests without destroying the streams.
 
 ### The SDK methods
 
@@ -82,6 +82,10 @@ The package is built on one separation: a single newline-delimited transport cla
 | [`src/index.ts`](src/index.ts) | Consumer interface: the transport and the named wire types |
 
 ### Frame dispatch
+
+An optional third constructor argument enables strict framing: `JsonRpcLineLimits` requires an explicit positive `maxFrameBytes`, a `protocol` (`jsonrpc2` or `codex-jsonl`) and an `onFailure` observer. The byte cap excludes LF but includes CR; fragmented UTF-8 is decoded only after a complete bounded line. Strict mode rejects blank/malformed frames, invalid UTF-8, incompatible dialects, invalid request/response shapes and partial EOF. `JsonRpcFrameError` exposes only a stable code and one-based frame position. A terminal failure detaches input dispatch, rejects pending requests and prevents future writes/restarts; it does not destroy caller-owned streams or stop processes. Failure-observer throws are contained. Already dispatched handlers remain caller-owned and cannot be undone by parser failure. Without the third argument, existing permissive behavior is unchanged.
+
+Codex JSONL mode accepts and emits frames without `jsonrpc`; standard mode requires `jsonrpc: "2.0"`. These dialect checks are not product-version negotiation. Response correlation remains transport-owned; unmatched responses are ignored. Framing does not infer task success from EOF, certify a CLI's terminal events, cap cumulative conversation output, enforce a sandbox or grant permissions. Adapters must still supply those controls and terminate their owned process after failure. Strict framing requires byte streams; callers that pre-decode invalid bytes to strings have already lost UTF-8 validation evidence.
 
 Incoming lines are parsed one at a time: a frame with `id` and `method` is answered through the request handler (or `-32601`), a frame with `id` alone resolves the matching pending request (an error frame rejects it with `JsonRpcResponseError`), and a frame with `method` alone is handed to the notification handler. `start()` attaches the input listeners; `close()` detaches them and fails every pending request without destroying the streams.
 
