@@ -6,6 +6,7 @@ import type { AgentDriver, DriverId, DriverMetadata, ModelDriver } from './types
 
 export { DriverError } from './error.ts'
 export { RoutedModelDriver } from './model-route.ts'
+export { RoutedAgentDriver } from './agent-route.ts'
 export type * from './types.ts'
 export type { DriverFailureCode } from './error.ts'
 
