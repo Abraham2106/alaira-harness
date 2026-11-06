@@ -52,6 +52,7 @@ export { REGION_BEGIN, REGION_END }
 export const SERVICE_PAGE: Record<string, string> = {
   alairaDrivers: 'alaira-drivers.md',
   alairaApiDrivers: 'alaira-drivers.md',
+  alairaContextPolicy: 'alaira-drivers.md',
   alairaAudit: 'alaira-drivers.md',
   alairaToolPolicy: 'alaira-drivers.md',
   alairaRemoteControl: 'alaira-drivers.md',
@@ -301,6 +302,7 @@ export const LINK_MAP: Readonly<Record<string, string>> = {
   AuditFact: 'alaira-drivers.md',
   AuditRecord: 'alaira-drivers.md',
   AuditStatus: 'alaira-drivers.md',
+  ContextPolicySnapshot: 'alaira-drivers.md',
   AuditConfig: 'alaira-drivers.md',
   ToolEffect: 'alaira-drivers.md',
   SessionAuthority: 'alaira-drivers.md',

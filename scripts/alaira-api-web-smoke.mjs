@@ -9,10 +9,14 @@ import { join,resolve,dirname } from 'node:path'
 import { fileURLToPath,pathToFileURL } from 'node:url'
 
 /** Run synthetic chat/tool input through the real Gateway, controller, AgentLoop and audit. */
-export async function exerciseWebProfile({ key,model,home,policy,evidence,synthetic=false }){
+export async function exerciseWebProfile({ key,model,home,policy,evidence,synthetic=false,contextPolicy=false,restoreContext=false }){
+  assert(!contextPolicy||synthetic,'Context profile smoke only supports the offline synthetic provider')
+  assert(!restoreContext||contextPolicy,'Restoration requires the context fixture')
   const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),cwd=join(home,'workspace')
   await mkdir(cwd,{ recursive:true })
   const provider=synthetic?'checkpoint-api':'openrouter'
+  const contextLimits={maxInputBytes:2_000_000,maxEstimatedInputTokens:100_000,maxOutputTokens:64}
+  const contextOverlay={version:1,id:'checkpoint-context',revision:1,source:'synthetic-fixture',provider,model:model.id,limits:contextLimits}
   if(synthetic)await writeFile(join(cwd,'probe.txt'),'alaira-local-ok')
   const portServer=createServer()
   portServer.listen(0,'127.0.0.1')
@@ -37,7 +41,8 @@ export async function apply(ctx){
   class FixtureAdapter extends (await import(${JSON.stringify(moduleUrl('packages/llm/llm/lib/index.js'))})).LlmAdapter {
     listModels(provider){return Promise.resolve([{provider,id:'synthetic-model',name:'Synthetic checkpoint model',context:{contextWindow:65536}}])}
     resolveModel(provider,model){return Promise.resolve({provider,id:model,name:model,context:{contextWindow:65536}})}
-    async *stream(){
+    async *stream(request){
+      ${contextPolicy?`this.outputs??=[];this.outputs.push(request.maxTokens);writeFileSync(${JSON.stringify(join(home,'context-outputs.json'))},JSON.stringify(this.outputs))`:''}
       const turn=this.turn=(this.turn??0)+1
       if(turn<=2){
         yield {type:'block-start',index:0,blockType:'tool-call'}
@@ -87,7 +92,10 @@ export async function apply(ctx){
     ...synthetic?[
       { id:'alaira-audit',disabled:false },
       { id:'alaira-tool-policy',disabled:false },
-      { insert:[{ id:'live-observer',name:pathToFileURL(observer).href }] },
+      { insert:[
+        ...contextPolicy?[{id:'context-policy',name:moduleUrl('packages/alaira/context-policy/lib/index.js'),config:{deployment:contextLimits,overlays:[contextOverlay]}}]:[],
+        { id:'live-observer',name:pathToFileURL(observer).href },
+      ] },
     ]:[
     { insert:[
       { id:'live-audit',name:moduleUrl('packages/alaira/audit/lib/index.js'),config:{ path:join(home,'audit.sqlite'),maxRecords:100 } },
@@ -97,7 +105,8 @@ export async function apply(ctx){
     ],
   ]
   await mkdir(dirname(patch),{recursive:true})
-  await writeFile(patch,JSON.stringify(rows))
+  if(!restoreContext)await writeFile(patch,JSON.stringify(rows))
+  else assert((await readFile(patch,'utf8')).includes('checkpoint-context'),'Missing saved context profile')
   const env={ ...process.env,DSH_HOME:home,DSH_WORKSPACE_ROOT:cwd,DSH_TELEMETRY_DISABLED:'1',DSH_TELEMETRY_MODE:'DISABLED',
     ALAIRA_LIVE_OPENROUTER:key }
   // Restrict the child credential plane to the one explicitly authorized provider.
@@ -175,6 +184,32 @@ export async function apply(ctx){
       const current=(await rpc('settings/describe',undefined,true)).namespaces.find(row=>row.ns===settings.ns)
       assert.equal(current.value.policies[provider][model.id].maxOutputTokens,policy.maxOutputTokens)
       evidence.checks.push({name:'settings-form-valid-write-invalid-rollback',passed:true})
+      if(contextPolicy){
+        const context=(await rpc('settings/describe',undefined,true)).namespaces.find(row=>row.ns==='context-policy')
+        assert(context?.autoGenerate,'Context configuration form missing')
+        if(restoreContext){
+          assert.equal(context.value.overlays[0].revision,2)
+          assert.equal(context.value.overlays[0].limits.maxOutputTokens,32)
+          evidence.checks.push({name:'context-settings-restored-after-process-restart',passed:true})
+        }else{
+        const overlay={...contextOverlay,revision:2,limits:{...contextLimits,maxOutputTokens:32}}
+        await rpc('settings/update',{ns:context.ns,patch:{overlays:[overlay]},expectedRevision:context.revision},true)
+        const before=(await rpc('settings/describe',undefined,true)).namespaces.find(row=>row.ns===context.ns)
+        const rejected=await fetch(origin+'/api/settings/update',{
+          method:'POST',headers:{cookie,'Content-Type':'application/json'},
+          body:JSON.stringify({type:'client-request',rpcId:crypto.randomUUID(),method:'settings/update',payload:{args:{
+            ns:context.ns,patch:{overlays:[{...overlay,compaction:{auto:true}}]},expectedRevision:before.revision,
+          }}}),signal:AbortSignal.timeout(5000),
+        })
+        const result=await rejected.json()
+        assert.equal(result.result?.ok,false,'Unknown context knob was accepted')
+        const after=(await rpc('settings/describe',undefined,true)).namespaces.find(row=>row.ns===context.ns)
+        assert.equal(after.revision,before.revision)
+        assert.equal(after.value.overlays[0].revision,2)
+        assert.equal(after.value.overlays[0].limits.maxOutputTokens,32)
+        evidence.checks.push({name:'context-valid-write-unknown-knob-atomic-rejection',passed:true})
+        }
+      }
     }
     const { sessionId }=await rpc('session/create',{ cwd })
     await rpc('session/selectModel',{ sessionId,provider,model:model.id })
@@ -190,6 +225,13 @@ export async function apply(ctx){
       return page
     },90_000)
     if(synthetic)evidence.standardToolNames=JSON.parse(await readFile(join(home,'tool-names.json'),'utf8')).filter(name=>name!=='echo_probe')
+    if(contextPolicy){
+      const outputs=JSON.parse(await readFile(join(home,'context-outputs.json'),'utf8'))
+      const headers=page.records.filter(row=>row.event?.type==='request/header').map(row=>row.event.data.header.config.maxTokens)
+      assert(outputs.length>0&&outputs.every(cap=>cap===32),'Provider did not receive the saved context output cap')
+      assert(headers.length>0&&headers.every(cap=>cap===32),'Durable request header differs from the applied context cap')
+      evidence.checks.push({name:'context-provider-cap-matches-durable-header',passed:true,outputCap:32,calls:outputs.length})
+    }
     evidence.webStage='audit-readback'
     // Host-owned SQLite readback is independent of the HTTP response's success.
     const { DatabaseSync }=await import('node:sqlite')

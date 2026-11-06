@@ -15,6 +15,7 @@ This group owns optional Alaira orchestration over existing Harness services. It
 | --- | --- |
 | [kernel-contracts](kernel-contracts/README.md) | Versioned driver declarations and Cordis-owned registration |
 | [api-drivers](api-drivers/README.md) | Existing API routes with explicit estimated per-request cost admission |
+| [context-policy](context-policy/README.md) | Opt-in exact-route context budgets before model dispatch |
 | [audit](audit/README.md) | Host-owned append-only observations without transcript or telemetry export |
 | [tool-policy](tool-policy/README.md) | Opt-in host admission and audited monotonic tool guards; non-local integration pending |
 | [task-suite](task-suite/README.md) | Immutable synthetic task catalog and deterministic artifact verifiers |
