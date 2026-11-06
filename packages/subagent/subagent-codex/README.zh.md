@@ -44,6 +44,9 @@ kind: "package-bundle"
 | `env` | `{}` | 叠加在已清理凭据的父环境之上的显式子进程环境 |
 | `permissionMode` | `never` | 为本提供方实例的每个线程固定的原生非交互审批与沙箱模式 |
 | `disposeGraceMs` | `3000` | 共享 managed-range owner 各终止层级之间的宽限 |
+| `maxProtocolFrameBytes` | 省略 | 每个入站 JSONL 帧的可选正安全整数字节上限；启用严格 Codex 分帧 |
+
+明确设置 `maxProtocolFrameBytes` 会启用共享 SDK 传输的有界字节解码器及 Codex JSONL 方言。无效上限在 spawn 前失败。非法 UTF-8、无效帧、过大的帧或 EOF 残缺帧会导致启动回滚，或把已发布 run 结算为错误；其所有者仍必须等待 `dispose()` 以释放进程。诊断不包含无效帧内容。省略此配置保留现有宽松传输。这不是累计输出预算、产品版本协商或主机文件系统/网络隔离证据，也不会改变原生权限模式。
 
 | `permissionMode` 值 | `thread/start` 字段 | 原生行为 |
 |---|---|---|

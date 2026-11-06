@@ -226,8 +226,11 @@ export class CodexAppServerWire {
     output: Writable,
     private readonly permissionMode: CodexPermissionMode,
     private readonly model?: string,
+    maxProtocolFrameBytes?: number,
   ) {
-    this.transport = new JsonRpcLineTransport(input, output)
+    this.transport = new JsonRpcLineTransport(input, output, maxProtocolFrameBytes === undefined ? undefined : {
+      maxFrameBytes: maxProtocolFrameBytes, protocol: 'codex-jsonl', onFailure: (error) => { this.fail(error) },
+    })
     // Fatal protocol state can arrive after the current guarded operation has
     // already settled. Keep the shared rejection observed without inserting
     // another promise-adoption hop into active races.

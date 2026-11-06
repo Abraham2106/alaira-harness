@@ -178,6 +178,188 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-agent-tool-presentation -->
 
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-alaira-api-drivers -->
+<a id="deepseek-aidsh-alaira-api-drivers"></a>
+
+## `@deepseek-ai/dsh-alaira-api-drivers`
+
+- `inject`: `llm` · `alairaDrivers`
+- `refs`: `Volatile` (`@deepseek-ai/cordis`)
+- `source`: [`packages/alaira/api-drivers/src/index.ts:21`](../packages/alaira/api-drivers/src/index.ts)
+
+```ts config-catalog
+interface RuntimeConfig {
+  /** Exact provider routes protected by estimated cost admission; registration does not connect. */
+  providers: string[]
+  /** Live exact-model tariff snapshots; missing or invalid policy denies protected requests. */
+  policies: Volatile<ApiDriversConfig['policies']>
+}
+
+/** Deployment-owned guards; no monetary limit or tariff is invented by the plugin. */
+export interface ApiDriversConfig {
+  /** Provider route ids whose requests require an explicit per-model policy. */
+  providers: string[]
+  /** Provider → exact model id → explicit tariff and ceiling. */
+  policies: Record<string, Record<string, RequestPolicy>>
+}
+
+/** Explicit USD tariff and request ceiling for one exact remote model id. */
+export interface RequestPolicy {
+  /** Integer micro-USD per million input tokens; choose the highest applicable cache/input rate. */
+  inputMicroUsdPerMillion: number
+  /** Integer micro-USD per million output tokens, including billed reasoning. */
+  outputMicroUsdPerMillion: number
+  /** Integer micro-USD ceiling for this request's estimate; not an invoice guarantee. */
+  maxEstimatedMicroUsd: number
+  /** Explicit maximum for the request's output-token setting. */
+  maxOutputTokens: number
+  /** Additional estimated input tokens for provider framing beyond serialized request bytes. */
+  overheadTokens: number
+  /** UTC ISO8601 tariff expiration; expired estimates cannot authorize requests. */
+  validUntil: string
+  /** HTTPS source declared by the deployment owner; no source is fetched automatically. */
+  source: string
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-alaira-api-drivers -->
+
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-alaira-audit -->
+<a id="deepseek-aidsh-alaira-audit"></a>
+
+## `@deepseek-ai/dsh-alaira-audit`
+
+- `source`: [`packages/alaira/audit/src/types.ts:43`](../packages/alaira/audit/src/types.ts)
+
+```ts config-catalog
+/** Host storage policy; no audit network exporter exists. */
+export interface AuditConfig {
+  /** Absolute local SQLite path; parent directory must be controlled by the host owner. */
+  path: string
+  /** Maximum retained records; reaching the bound rejects further privileged work until host maintenance. */
+  maxRecords: number
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-alaira-audit -->
+
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-alaira-context-policy -->
+<a id="deepseek-aidsh-alaira-context-policy"></a>
+
+## `@deepseek-ai/dsh-alaira-context-policy`
+
+- `inject`: `llm`
+- `refs`: `Volatile` (`@deepseek-ai/cordis`)
+- `source`: [`packages/alaira/context-policy/src/index.ts:12`](../packages/alaira/context-policy/src/index.ts)
+
+```ts config-catalog
+interface Config {
+  /** Immutable owner-defined ceilings, never enlarged by editable overlay preferences. */
+  deployment: ContextLimits
+  /** Live versioned exact-route preferences; invalid tables are rejected as a whole. */
+  overlays: Volatile<ContextOverlay[]>
+}
+
+/** Owner-configured context limits; none changes native model allocation. */
+export interface ContextLimits {
+  /** Complete serialized system/messages/tools/history envelope, in UTF-8 bytes. */
+  maxInputBytes: number
+  /** Shared text-density estimate over that envelope; not exact tokenizer usage. */
+  maxEstimatedInputTokens: number
+  /** Upper bound on the recorded generation cap. */
+  maxOutputTokens: number
+}
+
+/** Content-free, exact-route context preferences stored in the deployment profile patch. */
+export interface ContextOverlay {
+  /** Overlay format version; only version 1 is accepted. */
+  version: 1
+  /** Unique content-free overlay identifier. */
+  id: string
+  /** Positive owner-assigned overlay revision. */
+  revision: number
+  /** Bounded content-free provenance label; not a prompt or credential. */
+  source: string
+  /** Exact existing provider route; no wildcard or fallback. */
+  provider: string
+  /** Exact provider-owned model identity. */
+  model: string
+  /** Requested admission preferences, bounded by immutable deployment policy. */
+  limits: ContextLimits
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-alaira-context-policy -->
+
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-alaira-remote-control -->
+<a id="deepseek-aidsh-alaira-remote-control"></a>
+
+## `@deepseek-ai/dsh-alaira-remote-control`
+
+- `inject`: `connection` · `remoteAccess` · `credentials` · `subprocess` · `alairaAudit` · `alairaToolPolicy`
+- `source`: [`packages/alaira/remote-control/src/index.ts:26`](../packages/alaira/remote-control/src/index.ts)
+
+```ts config-catalog
+interface Config {
+  /** Explicit opt-in; disabled instances open no remote listener. */
+  enabled:boolean
+  /** Local Tailscale IPv4 verified against the local daemon before binding. */
+  address:string
+  /** Port for the independent Tailscale HTTP listener. */
+  port:number
+  /** Owner-selected Tailscale executable used for bounded local identity queries. */
+  executable:string
+  /** Credential reference for the dedicated carrier token, never a local browser credential. */
+  credential:string
+  /** Owner-assigned carrier policy revision correlated with admission audit. */
+  revision:string
+  /** Exact per-node session and action grants; an absent grant denies access. */
+  grants:Grant[]
+  /** Maximum lifetime in milliseconds of the independently issued remote token. */
+  tokenTtlMs:number
+  /** Per-node request admission ceiling per minute. */
+  requestsPerMinute:number
+  /** Maximum simultaneous carrier requests. */
+  maxConcurrent:number
+  /** Maximum bytes accepted for one carrier request body. */
+  maxRequestBytes:number
+  /** Deadline in milliseconds for a local Tailscale identity subprocess query. */
+  queryTimeoutMs:number
+  /** Managed subprocess termination grace in milliseconds for identity queries. */
+  queryGraceMs:number
+  /** Maximum captured output bytes for a local identity query. */
+  queryMaxBytes:number
+}
+
+interface Grant {
+  /** Exact Tailscale node identity established from the accepted socket. */
+  node:string
+  /** Exact session identities available to this node; no owner-wide authority. */
+  sessions:string[]
+  /** Explicit remote-access actions for these sessions, checked by the carrier. */
+  actions:string[]
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-alaira-remote-control -->
+
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-alaira-tool-policy -->
+<a id="deepseek-aidsh-alaira-tool-policy"></a>
+
+## `@deepseek-ai/dsh-alaira-tool-policy`
+
+- `inject`: `tools` · `alairaAudit` · `approval`
+- `source`: [`packages/alaira/tool-policy/src/index.ts:49`](../packages/alaira/tool-policy/src/index.ts)
+
+```ts config-catalog
+interface Config {
+  /** Owner-assigned policy identity recorded with authorization decisions. */
+  revision:string
+  /** Exact tool names mapped to effect classes; unclassified calls are denied. */
+  classes:Record<string,ToolEffect>
+}
+
+/** Host-owned effect classification; a label never certifies native confinement. */
+export type ToolEffect='read-only'|'workspace-write'|'network'|'process'|'admin'
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-alaira-tool-policy -->
+
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-api-gateway -->
 <a id="deepseek-aidsh-api-gateway"></a>
 
@@ -222,7 +404,7 @@ export interface Config {
 ## `@deepseek-ai/dsh-api-session-controller`
 
 - `inject`: `agentDefaultModel` · `agents` · `attachments` · `fileUploads` · `fs` · `llm` · `remoteAccess` · `sessions` · `sessionProjections` · `sessionQuery` · `typert` · `workspaceRegistry`
-- `source`: [`packages/api/session-controller/src/index.ts:94`](../packages/api/session-controller/src/index.ts)
+- `source`: [`packages/api/session-controller/src/index.ts:109`](../packages/api/session-controller/src/index.ts)
 
 ```ts config-catalog
 /** Session Controller deployment policy. */
@@ -437,7 +619,7 @@ export type Config = LocalConfig
 ## `@deepseek-ai/dsh-client-connection`
 
 - `inject`: `credentials`
-- `source`: [`packages/client/connection/src/index.ts:96`](../packages/client/connection/src/index.ts)
+- `source`: [`packages/client/connection/src/index.ts:97`](../packages/client/connection/src/index.ts)
 
 ```ts config-catalog
 /** Browser authentication, request limits, and connection recovery configuration. */
@@ -1575,6 +1757,74 @@ export interface Config {
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-host-frontend-static -->
 
+<!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-host-local-models -->
+<a id="deepseek-aidsh-host-local-models"></a>
+
+## `@deepseek-ai/dsh-host-local-models`
+
+- `inject`: `webServer` · `connection` · `settings` · `agentDefaultModel` · `llm` · `sessionQuery` · `sessionController` · `alairaDrivers`
+- `source`: [`packages/host/local-models/src/index.ts:44`](../packages/host/local-models/src/index.ts)
+
+```ts config-catalog
+export interface Config {
+  /** Private host directory for local model inventory, profiles and managed runtimes. */
+  dataDirectory: string
+  /** User-selected model asset directory; changing it does not move existing assets. */
+  modelsRoot: string
+  /** Configured local Ollama HTTP endpoint. */
+  ollamaBaseURL: string
+  /** Context ceiling requested from the QVAC adapter. */
+  qvacContextWindow:number
+  /** Explicit QVAC CPU or GPU backend; not evidence of a particular GPU. */
+  qvacDevice:'cpu'|'gpu'
+  /** Timeout in milliseconds for the bounded QVAC SDK health probe. */
+  qvacProbeTimeoutMs:number
+  /** Context ceiling used for local Ollama chat allocation. */
+  ollamaContextWindow:number
+  /** Deployment context ceiling; the factory may lower it for model and memory limits. */
+  llamaContextWindow:number
+  /** llama.cpp GPU layer request; minus one requests automatic full offload. */
+  llamaGpuLayers:number
+  /** Deadline in milliseconds for managed llama.cpp startup. */
+  llamaStartupTimeoutMs:number
+  /** Deployment output-token ceiling used by the llama.cpp adapter and factory. */
+  llamaMaxTokens:number
+  /** Default llama.cpp sampling temperature. */
+  llamaTemperature:number
+  /** Default llama.cpp nucleus sampling probability. */
+  llamaTopP:number
+  /** Whether the llama.cpp chat adapter requests thinking behavior. */
+  llamaThinking:boolean
+  /** Idle interval in seconds before the managed llama.cpp runtime sleeps. */
+  llamaIdleSeconds:number
+  /** llama.cpp prompt cache memory request in MiB. */
+  llamaPromptCacheMiB:number
+  /** Explicit opt-in for loading the selected model when opening a chat. */
+  llamaPreloadOnChatOpen:boolean
+  /** Configured local GPU name or auto selection; explicit unavailable devices fail. */
+  llamaDevice:string
+  /** Lower context target for factory memory planning, still bounded by model capacity. */
+  factoryMinimumContext:number
+  /** Memory reserve in MiB withheld by the advisory factory planner. */
+  factoryMemoryReserveMiB:number
+  /** Fraction of estimated remaining memory allocated to advisory KV planning. */
+  factoryKvMemoryFraction:number
+  /** Maximum request measurements retained by the local metrics owner. */
+  metricsMaxRequests:number
+  /** Interval in milliseconds between hardware-memory samples while observed. */
+  metricsSampleMs:number
+  /** Explicit endpoint of an already running LM Studio server; no automatic installation. */
+  lmStudioBaseURL:string
+  /** Requested context ceiling for LM Studio local inference. */
+  lmStudioContextWindow:number
+  /** Default output-token cap for the LM Studio adapter. */
+  lmStudioMaxTokens:number
+  /** Timeout in milliseconds for LM Studio control requests. */
+  lmStudioTimeoutMs:number
+}
+```
+<!-- END GENERATED config-catalog:@deepseek-ai/dsh-host-local-models -->
+
 <!-- BEGIN GENERATED config-catalog:@deepseek-ai/dsh-host-open-in-app -->
 <a id="deepseek-aidsh-host-open-in-app"></a>
 
@@ -1769,7 +2019,7 @@ export interface Config extends ProtocolConfig, ModelListingConfig {
 
 - `inject`: `llm`
 - `refs`: `Api` (`@earendil-works/pi-ai`) · `CacheRetention` (`@earendil-works/pi-ai`) · `Model` (`@earendil-works/pi-ai`) · `ModelThinkingLevel` (`@earendil-works/pi-ai`) · `OpenAICompletionsCompat` (`@earendil-works/pi-ai`) · [`RetryPolicyConfig`](../packages/llm/llm/src/index.ts) · `ThinkingBudgets` (`@earendil-works/pi-ai`) · `Transport` (`@earendil-works/pi-ai`) · `Volatile` (`@deepseek-ai/cordis`)
-- `source`: [`packages/llm/llm-pi-ai/src/config.ts:222`](../packages/llm/llm-pi-ai/src/config.ts)
+- `source`: [`packages/llm/llm-pi-ai/src/config.ts:223`](../packages/llm/llm-pi-ai/src/config.ts)
 
 ```ts config-catalog
 /** Plugin configuration: the provider routes this instance owns. */
@@ -1891,6 +2141,10 @@ export interface PiAiModelProfile {
    * default on its own.
    */
   maxTokens?: number
+  /** Explicit request temperature; the installed catalog does not supply a default. */
+  temperature?: number
+  /** Explicit nucleus sampling for OpenAI-compatible protocols. */
+  topP?: number
   /**
    * Request modalities this model accepts. Absent — or empty, which describes
    * a model that accepts nothing and so states no answer either — keeps the
@@ -3418,7 +3672,7 @@ export type ClaudeCodePermissionMode = typeof CLAUDE_CODE_PERMISSION_MODES[numbe
 ## `@deepseek-ai/dsh-subagent-codex`
 
 - `inject`: `subagents` · `subprocess`
-- `source`: [`packages/subagent/subagent-codex/src/index.ts:36`](../packages/subagent/subagent-codex/src/index.ts)
+- `source`: [`packages/subagent/subagent-codex/src/index.ts:37`](../packages/subagent/subagent-codex/src/index.ts)
 
 ```ts config-catalog
 /** Deployment-owned model, permission, environment, and process-release settings. */
@@ -3436,6 +3690,8 @@ export interface Config {
   permissionMode?: CodexPermissionMode
   /** Grace in milliseconds between app-server managed-range termination tiers. */
   disposeGraceMs?: number
+  /** Optional maximum incoming JSONL frame bytes; enables strict Codex-dialect framing without changing native permissions. */
+  maxProtocolFrameBytes?: number
 }
 
 /** Profile-selectable non-interactive Codex permission mode. */
@@ -3892,13 +4148,17 @@ export interface Config {
 ## `@deepseek-ai/dsh-tool-present`
 
 - `inject`: `tools` · `fs` · `sessionProjections` · `workingDirectory`
-- `source`: [`packages/deliverables/tool-present/src/index.ts:16`](../packages/deliverables/tool-present/src/index.ts)
+- `source`: [`packages/deliverables/tool-present/src/index.ts:17`](../packages/deliverables/tool-present/src/index.ts)
 
 ```ts config-catalog
 /** Per-call delivery limit. */
 export interface Config {
   /** Maximum number of files in one call. */
   maxFiles: number
+  /** Maximum UTF-8 bytes stored in one complete artifact revision. */
+  maxArtifactBytes: number
+  /** Maximum retained revisions per artifact. */
+  maxArtifactRevisions: number
 }
 ```
 <!-- END GENERATED config-catalog:@deepseek-ai/dsh-tool-present -->
@@ -4212,7 +4472,7 @@ export interface Config {
 ## `@deepseek-ai/dsh-tools`
 
 - `inject`: `systemPrompt`
-- `source`: [`packages/core/tools/src/index.ts:675`](../packages/core/tools/src/index.ts)
+- `source`: [`packages/core/tools/src/index.ts:685`](../packages/core/tools/src/index.ts)
 
 ```ts config-catalog
 /** Plugin config: how the registered tools are presented to the model. */
@@ -4584,6 +4844,7 @@ export interface Config {
 | --- | --- | --- |
 | `@deepseek-ai/dsh-acp-app` | `cmdlineArgs` | [`packages/bundle/acp-app/src/index.ts`](../packages/bundle/acp-app/src/index.ts) |
 | `@deepseek-ai/dsh-agent` | — | [`packages/core/agent/src/index.ts`](../packages/core/agent/src/index.ts) |
+| `@deepseek-ai/dsh-alaira-kernel-contracts` | — | [`packages/alaira/kernel-contracts/src/index.ts`](../packages/alaira/kernel-contracts/src/index.ts) |
 | `@deepseek-ai/dsh-api-account-controller` | `deepseekAccount` · `agents` | [`packages/api/account-controller/src/index.ts`](../packages/api/account-controller/src/index.ts) |
 | `@deepseek-ai/dsh-api-remote-access` | — | [`packages/api/remote-access/src/index.ts`](../packages/api/remote-access/src/index.ts) |
 | `@deepseek-ai/dsh-api-remotes` | `typertGateway` | [`packages/api/remotes/src/index.ts`](../packages/api/remotes/src/index.ts) |
@@ -4652,6 +4913,7 @@ export interface Config {
 | `@deepseek-ai/dsh-config-editor` | `loader` · `profileContext` | [`packages/boot/config-editor/src/index.ts`](../packages/boot/config-editor/src/index.ts) |
 | `@deepseek-ai/dsh-cordis-client-runner` | — | [`packages/extensions/cordis-client-runner/src/index.ts`](../packages/extensions/cordis-client-runner/src/index.ts) |
 | `@deepseek-ai/dsh-deepseek-llm-api-extensions` | — | [`packages/llm/deepseek-llm-api-extensions/src/index.ts`](../packages/llm/deepseek-llm-api-extensions/src/index.ts) |
+| `@deepseek-ai/dsh-driver-fake` | `alairaDrivers` | [`packages/test-support/driver-fake/src/index.ts`](../packages/test-support/driver-fake/src/index.ts) |
 | `@deepseek-ai/dsh-experimental-auto-review` | `approval` · `llm` · `permissionPresets` · `sessions` · `tools` · `workingDirectory` | [`packages/experimental/auto-review/src/index.ts`](../packages/experimental/auto-review/src/index.ts) |
 | `@deepseek-ai/dsh-experimental-client-ui-agent-team` | — | [`packages/experimental/client-ui-agent-team/src/index.ts`](../packages/experimental/client-ui-agent-team/src/index.ts) |
 | `@deepseek-ai/dsh-experimental-client-ui-claude-code-mods` | — | [`packages/experimental/client-ui-claude-code-mods/src/index.ts`](../packages/experimental/client-ui-claude-code-mods/src/index.ts) |
@@ -4725,6 +4987,7 @@ export interface Config {
 | `package` | `inject` | `source` |
 | --- | --- | --- |
 | `@deepseek-ai/dsh-agent-loop-testkit` | — | [`packages/test-support/agent-loop-testkit/src/index.ts`](../packages/test-support/agent-loop-testkit/src/index.ts) |
+| `@deepseek-ai/dsh-alaira-task-suite` | — | [`packages/alaira/task-suite/src/index.ts`](../packages/alaira/task-suite/src/index.ts) |
 | `@deepseek-ai/dsh-anonymous-user-id` | — | [`packages/identity/anonymous-user-id/src/index.ts`](../packages/identity/anonymous-user-id/src/index.ts) |
 | `@deepseek-ai/dsh-app-boot` | — | [`packages/boot/app-boot/src/index.ts`](../packages/boot/app-boot/src/index.ts) |
 | `@deepseek-ai/dsh-atomic-write` | — | [`packages/util/atomic-write/src/index.ts`](../packages/util/atomic-write/src/index.ts) |

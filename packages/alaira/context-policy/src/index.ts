@@ -9,7 +9,12 @@ export type * from './types.ts'
 
 declare module '@deepseek-ai/cordis' { interface Context { alairaContextPolicy: ContextPolicy } }
 
-interface Config { deployment: ContextLimits; overlays: Volatile<ContextOverlay[]> }
+interface Config {
+  /** Immutable owner-defined ceilings, never enlarged by editable overlay preferences. */
+  deployment: ContextLimits
+  /** Live versioned exact-route preferences; invalid tables are rejected as a whole. */
+  overlays: Volatile<ContextOverlay[]>
+}
 const integer = z.number().step(1).min(1).required()
 const Limits = z.object({ maxInputBytes: integer, maxEstimatedInputTokens: integer, maxOutputTokens: integer })
 const Overlay = z.object({

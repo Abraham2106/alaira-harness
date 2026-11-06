@@ -1534,6 +1534,38 @@ describe('CodexAppServerWire', () => {
 })
 
 describe('run lifecycle and quiescence', () => {
+  it('strict framing validates its ceiling before spawn and cleans rejected startup', async () => {
+    const child = fakeChild(), spawn = vi.fn(() => child.handle)
+    await expect(startCodexRun(request(), runSpec(child, { maxProtocolFrameBytes: 0, spawn }))).rejects.toThrow('positive safe integer')
+    expect(spawn).not.toHaveBeenCalled()
+    const starting = startCodexRun(request(), runSpec(child, { maxProtocolFrameBytes: 128, spawn }))
+    const rejected = expect(starting).rejects.toThrow('Codex')
+    await child.peer.nextMethod('initialize')
+    child.fromChild.write('{private-invalid-json}\n')
+    await rejected
+    expect(child.terminate).toHaveBeenCalledOnce()
+    expect(await child.handle.waitForExit()).toBe(true)
+  })
+
+  it('strict framing preserves a valid Codex turn and disposes failed published runs', async () => {
+    const success = await publishRun(fakeChild(), new AbortController().signal, { maxProtocolFrameBytes: 4096 })
+    expect(success.turnStart).not.toHaveProperty('jsonrpc')
+    success.child.peer.respond(success.turnStart, { turn: { id: 'turn-1' } })
+    success.child.peer.send(agentMessage('answer', 'final_answer'), turnCompleted('completed'))
+    await expect(success.run.result).resolves.toMatchObject({ stopReason: 'completed', output: [{ type: 'text', text: 'answer' }] })
+    await success.run.dispose()
+    const failed = await publishRun(fakeChild(), new AbortController().signal, { maxProtocolFrameBytes: 4096 })
+    failed.child.peer.respond(failed.turnStart, { turn: { id: 'turn-1' } })
+    failed.child.fromChild.write(Buffer.alloc(4097, 120))
+    const outcome = await failed.run.result
+    expect(outcome.stopReason).toBe('error')
+    expect(outcome.output).toEqual([])
+    expect(outcome.diagnostic).not.toContain('xxxxx')
+    await failed.run.dispose()
+    expect(failed.child.terminate).toHaveBeenCalledOnce()
+    expect(await failed.child.handle.waitForExit()).toBe(true)
+  })
+
   it('spawns the fixed app-server, publishes after thread creation, and disposes once', async () => {
     const child = fakeChild()
     const spawn = vi.fn(() => child.handle)
