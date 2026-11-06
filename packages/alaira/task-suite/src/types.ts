@@ -1,4 +1,34 @@
-/** Phase-A task contracts inspect explicit artifacts as data; no candidate code or host command is executed. */
+/** Task data contracts and explicit optional execution boundaries. */
+
+/** Deployment-owned local engine configuration; model output cannot choose either field. */
+export interface IsolationConfig {
+  readonly executable:string
+  readonly image:string
+}
+/** Native observation; a missing runtime is unsupported, never synthetic success. */
+export interface IsolatedResult {
+  readonly status:'completed'|'failed'|'cancelled'|'unsupported'|'quarantined'
+  readonly stdout:string
+  readonly exitCode:number|null
+  readonly container:string|null
+  readonly cleanupConfirmed:boolean
+  readonly interruption:'cancelled'|'deadline'|'output-limit'|null
+}
+/** CPU-container execution intent and observation; this is not a GPU lease or a model baseline. */
+export interface EvaluationRun {
+  readonly id:string
+  readonly epoch:number
+  readonly state:'queued'|'acquiring'|'running'|'completed'|'failed'|'cancelled'|'unsupported'|'quarantined'
+  readonly task:string
+  readonly scriptHash:string
+  readonly created:number
+  readonly priority:'user'|'background'
+  readonly container:string|null
+  readonly outputHash:string|null
+  readonly exitCode:number|null
+  readonly cleanupConfirmed:boolean
+  readonly interruption:'cancelled'|'deadline'|'output-limit'|null
+}
 
 /** Artifact categories implemented by this phase. */
 export type TaskModality = 'text' | 'files' | 'git-snapshot' | 'unsupported'

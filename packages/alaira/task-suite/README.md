@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-`@deepseek-ai/dsh-alaira-task-suite` is the Phase A data layer of the Alaira task catalog. It loads versioned `*.task.json` manifests, normalizes caller-supplied artifacts and applies deterministic verifiers. It never starts a model, shell, Git process, candidate program or workspace write. Every result is synthetic evidence; this package never claims a model baseline.
+`@deepseek-ai/dsh-alaira-task-suite` loads versioned task manifests and applies deterministic verifiers. Catalog loading and `evaluateTask` only inspect data. Optional `DockerEvaluationRunner` and `EvaluationRuns` execute candidate scripts in isolated containers with durable CPU-run admission; these APIs do not invoke Harness model drivers or claim a model baseline.
 
 ## Use this package
 
@@ -53,14 +53,30 @@ A manifest fixes the suite identity, task id, immutable version, modality, expli
 
 `evaluateTask` returns `pass`, `fail`, `error` or `unsupported`. A malformed artifact, an exceeded limit or a verifier observation error yields `error`; a missing capability yields `unsupported`. `metricValue` is `1` for pass, `0` for fail and `null` otherwise. The result always carries `evidenceKind: "synthetic"` and `baseline: false`.
 
+## Isolated execution and durable runs
+
+Native checks require explicit `ALAIRA_EVAL_DOCKER` and `ALAIRA_EVAL_IMAGE`; missing configuration skips them rather than reporting OS isolation success.
+
+`DockerEvaluationRunner` requires a deployment-owned absolute Docker executable and a full local `sha256:` image ID. It uses only the local Linux daemon, never pulls images and sends scripts over stdin. Creation uses no host mounts, credentials, network or GPU, a read-only root, private PID/IPC namespaces, UID 65534, no capabilities or privilege escalation, 256 MiB memory, one CPU and 64 processes. Writable `/work` and `/tmp` are bounded tmpfs filesystems. Actual daemon configuration is checked before candidate input is sent; images with volumes are refused.
+
+Scripts are limited to 64 KiB, combined output to 1 MiB and execution to at most 120 seconds. Cancellation/deadline terminates the CLI and force-removes the exact owned container, including descendants and anonymous volumes. Cleanup uses its own bounded grace; uncertain creation or removal returns `quarantined`. Missing daemon/image returns `unsupported` before creation. Host paths, Docker flags, environment and GPU options are not candidate inputs.
+
+The repository fixture `fixtures/isolation.Dockerfile` builds a minimal shell image from an already-cached public source. It is not bundled or automatically built. Operators must review the source and retain its upstream licensing obligations before distributing derived binaries. Other interpreters or CLI agents need a separately prepared and pinned image.
+
+`EvaluationRuns(path, maximum)` defaults to 10,000 retained records and rejects further admission at the bound. It uses its own versioned SQLite database, immediate transactions and epoch-checked transitions. Only one CPU-container run is acquiring/running at a time; quarantine blocks the queue. Pending user work gets a five-second aging advantage. `enqueue` stores a versioned task reference and script hash; `claim` acquires a new epoch; `execute` checks the persisted hash, prevents duplicate dispatch and records the container name before creation. Results retain only output hashes and native outcomes, never script/output content.
+
+Opening storage never takes over another owner. `quarantine` increments the epoch without declaring native resources free. Interrupted effects are not automatically replayed and there is no automatic quarantine release. The caller must retain candidate input for an explicit retry. These CPU-run epochs do not acquire or release GPU ownership.
+
+Native process completion is separate from verifier success. Feed bounded output artifacts to `evaluateTask`; a zero exit code never creates a task pass or a model baseline. `IsolatedResult` reports exit, cleanup and cancellation/deadline/output-limit observations; `EvaluationRun` retains the durable epoch and content-free outcome.
+
 ## Boundaries
 
-Path normalization rejects absolute paths, drive letters, empty segments, `.`/`..` traversal and NUL bytes. This is data hygiene for fixture keys, not operating-system confinement. The runner accepts an explicit artifact object; it does not read a workspace, resolve symlinks, spawn a process or enforce filesystem permissions.
+Path normalization rejects absolute paths, drive letters, empty segments, `.`/`..` traversal and NUL bytes. This is data hygiene for fixture keys, not operating-system confinement. `evaluateTask` accepts an explicit artifact object; it does not read a workspace, resolve symlinks, spawn a process or enforce filesystem permissions.
 
 ## Known Limitations and Deferred Work
 
-- No model, candidate process, shell, Git command or workspace access is implemented or authorized by this package.
-- Baseline measurement, run isolation, sandboxing and aggregation belong to the WP2.3-dependent phase.
+- Catalog verification does not authorize model, shell, Git or workspace access; isolated execution requires the explicit runner API.
+- Model baselines, GPU scheduling, automatic recovery, CLI adapters and result aggregation remain separate work. Docker isolation does not establish host-tool confinement or enable arbitrary evaluation sessions.
 - Path checks sanitize manifest keys and cannot prove that a future host executes candidates safely.
 - Verifier semantics are intentionally small: no regex, patch application, binary files or rename detection.
 - Host TypeScript references, source aliases and the workspace lockfile include this library. No runtime profile mounts it. The example `tasks/` directory is repository-only; callers supply their own catalog directory.
