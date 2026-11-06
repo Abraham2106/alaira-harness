@@ -9,7 +9,7 @@ kind: "package-library"
 
 ## 概述
 
-`@deepseek-ai/dsh-alaira-task-suite` 是 Alaira 任务目录的 A 阶段数据层。它加载带版本的 `*.task.json` 清单，规范化调用方提供的产物并应用确定性验证器。它绝不启动模型、shell、Git 进程、候选程序，也不写入工作区。每个结果都是合成证据；本包从不声称模型基线。
+`@deepseek-ai/dsh-alaira-task-suite` 加载带版本的任务清单并应用确定性验证器。目录加载与 `evaluateTask` 只检查数据。可选的 `DockerEvaluationRunner` 和 `EvaluationRuns` 在隔离容器中执行候选脚本，并持久化 CPU 运行准入；这些 API 不调用 Harness 模型驱动，也不声称模型基线。
 
 ## 使用本包
 
@@ -53,14 +53,30 @@ kind: "package-library"
 
 `evaluateTask` 返回 `pass`、`fail`、`error` 或 `unsupported`。格式错误的产物、超出的限制或验证器观察错误会产生 `error`；缺失能力会产生 `unsupported`。`metricValue` 在通过时为 `1`，失败时为 `0`，其他情况为 `null`。结果始终携带 `evidenceKind: "synthetic"` 和 `baseline: false`。
 
+## 隔离执行与持久化运行
+
+原生检查要求显式提供 `ALAIRA_EVAL_DOCKER` 与 `ALAIRA_EVAL_IMAGE`；缺少配置时会跳过，而不会报告操作系统隔离成功。
+
+`DockerEvaluationRunner` 要求部署提供 Docker 可执行文件的绝对路径及完整本地 `sha256:` 镜像标识。它只连接本地 Linux daemon，不拉取镜像，通过 stdin 发送脚本。创建时不挂载主机文件、不传递凭据、不提供网络或 GPU；根文件系统只读，PID/IPC 命名空间独立，UID 为 65534，无 capabilities 或提权，限制为 256 MiB 内存、一个 CPU 和 64 个进程。可写 `/work` 与 `/tmp` 使用有界 tmpfs。发送候选前检查 daemon 实际配置；带 volume 的镜像会被拒绝。
+
+脚本上限为 64 KiB，总输出上限为 1 MiB，运行最多 120 秒。取消或超时终止 CLI，并强制删除精确拥有的容器及其后代和匿名卷。清理有独立的有界宽限期；创建或删除结果不确定时返回 `quarantined`。缺少 daemon 或镜像时在创建前返回 `unsupported`。候选不能选择主机路径、Docker 参数、环境或 GPU 选项。
+
+仓库夹具 `fixtures/isolation.Dockerfile` 从已缓存的公共来源构建最小 shell 镜像，不随包分发，也不会自动构建。分发派生二进制前，操作员须审查来源并保留上游许可义务。其他解释器或 CLI agent 需要单独准备并固定镜像。
+
+`EvaluationRuns(path, maximum)` 默认保留 10,000 条记录，达到上限后拒绝新准入。它使用独立版本化 SQLite 数据库、即时事务与 epoch 条件更新。同时仅允许一个 CPU 容器运行处于 acquiring/running；隔离状态阻塞队列。待处理用户任务获得五秒的老化优势。`enqueue` 保存版本化任务引用与脚本哈希；`claim` 获取新 epoch；`execute` 核对持久化哈希、防止重复分派，并在创建前记录容器名。结果只保留输出哈希和原生结果，不保留脚本或输出内容。
+
+打开存储不会接管其他所有者。`quarantine` 增加 epoch，但不声明原生资源已释放。不会自动重放中断副作用，也不会自动解除隔离。调用方须保留候选输入以供显式重试。这些 CPU 运行 epoch 不获取或释放 GPU 所有权。
+
+原生进程完成与验证器成功相互独立。将有界输出产物交给 `evaluateTask`；退出码为零不会自动产生任务通过或模型基线。`IsolatedResult` 报告退出、清理及取消、超时、输出上限观察；`EvaluationRun` 保留持久化 epoch 和不含内容的结果。
+
 ## 边界
 
-路径规范化拒绝绝对路径、盘符、空段、`.`/`..` 穿越和 NUL 字节。这是针对夹具键的数据卫生，不是操作系统隔离。运行器只接受显式产物对象；它不读取工作区、不解析符号链接、不启动进程，也不强制执行文件系统权限。
+路径规范化拒绝绝对路径、盘符、空段、`.`/`..` 穿越和 NUL 字节。这是针对夹具键的数据卫生，不是操作系统隔离。`evaluateTask` 只接受显式产物对象；它不读取工作区、不解析符号链接、不启动进程，也不强制执行文件系统权限。
 
 ## 已知限制与后续工作
 
-- 本包不实现也不授权模型、候选进程、shell、Git 命令或工作区访问。
-- 基线测量、运行隔离、沙箱和聚合属于依赖 WP2.3 的阶段。
+- 目录验证不授权模型、shell、Git 或工作区访问；隔离执行须显式使用 runner API。
+- 模型基线、GPU 调度、自动恢复、CLI 适配器和结果聚合仍是独立工作。Docker 隔离不证明主机工具受限，也不启用任意评估会话。
 - 路径检查只清理清单键，不能证明未来的宿主会安全执行候选。
 - 验证器语义刻意保持最小：不支持正则、补丁应用、二进制文件或重命名检测。
 - 本库已纳入宿主 TypeScript 引用、源码别名和工作区锁文件，但未挂载到运行时配置。示例任务只随仓库提供；调用方自行传入目录。
