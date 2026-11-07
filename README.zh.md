@@ -2,33 +2,47 @@
 
 [English](README.md) | 中文
 
-Alaira Harness 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的本地模型编程智能体应用，沿用其 Cordis 插件架构。界面采用 Alaira 品牌，同时保留原始 MIT 署名和内部包名。
+面向本地 AI 模型运行、使用和评估的工作区。**基于 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness) 构建**，保留其 Cordis 插件架构和原始 MIT 署名。Alaira 在此基础上增加本地模型管理、执行配置和评估组件。
 
-## 本地模型
+## 当前可用
 
-- 浏览在线模型目录、下载权重，或引用磁盘上已有的 GGUF 文件。
-- 通过 llama.cpp、Ollama 和 QVAC 适配器管理模型。支持情况取决于引擎、格式、原生 SDK 和硬件；目录条目不代表兼容性保证。
-- 为每个聊天选择模型，并明确执行 Load 或 Unload。自动加载为可选设置。
-- 根据模型元数据和可用内存生成执行配置。适配估算仅供参考。
+- 浏览模型市场、下载权重，或引用电脑中已有的 GGUF 文件。
+- 每个聊天选择模型并显式 Load/Unload；自动加载可选。
+- 根据模型元数据与可用内存配置执行参数；能否装入内存的估算仅供参考。
+- 在受限渲染环境中预览聊天 HTML/SVG 产物。
+- 查看运行指标，并显式使用驱动、审计和确定性评估 API。
 
-准备完成后的本地推理无需云账户。首次访问目录以及下载运行时和模型需要网络。项目不包含模型权重或 API 密钥。各模型和引擎遵循各自的许可证。
+不同引擎的覆盖和验证程度不同。依赖可选后端或实验评估前，先阅读[实现状态](docs/alaira/status.zh.md)。不包含权重、凭据或原生引擎二进制。准备完成的本地推理不需要云账号；首次下载需要联网，可选云提供商需要其凭据。
 
-## 开发
+## 开发和运行
 
-使用 `package.json` 支持的 Node 版本，以及 `packageManager` 声明的 pnpm 版本。在工作副本根目录执行 `pnpm install --frozen-lockfile` 和 `pnpm run build`。
+使用 Node `^22.19.0 || >=24.0.0` 与 pnpm `11.28.5`。原生编译要求因平台而异，参见[开发设置](docs/alaira/development.zh.md)。
 
-按照[开发与本地启动](docs/alaira/development.zh.md)使用独立数据目录和公共产品补丁运行此工作副本。安装上游 npm CLI 并不会安装 Alaira。独立托盘安装器源码见 [Windows 打包](scripts/packaging/windows/README.zh.md)。
+```sh
+git clone https://github.com/Abraham2106/alaira-harness.git
+cd alaira-harness
+pnpm install --frozen-lockfile
+pnpm run build
+```
+
+构建后按[隔离本地启动步骤](docs/alaira/development.zh.md#local-run)操作，使用 Alaira 公共 patch、私有 home 和回环监听地址。打开服务器输出的认证 URL；它保护本地访问，不是云注册。安装上游 npm CLI 不会安装此分支。独立安装器源码参见 [Windows 打包](scripts/packaging/windows/README.zh.md)。
 
 ## 配置与隐私
 
-公共产品补丁禁用遥测和会话上传，使用工作区权限及审批，并自动选择设备。GPU 选择、模型选择、凭据和存储偏好属于用户本地配置。更新时保留现有安装的设置。
+公共默认配置关闭遥测和会话上传，采用工作区权限和审批。个人 GPU/模型选择、凭据和存储偏好保留在本地配置中，已有安装保持原设置。[`.env.example`](.env.example) 列出进程变量，仅供参考，不会被自动加载。
 
-授予工具文件或命令访问权限前，请阅读[安全说明](SAFETY.zh.md)。不要提交模型权重、会话日志、凭据或生成的配置；参见[发布边界](docs/alaira/publication.zh.md)。
+授权工具访问文件或命令前阅读 [SAFETY.md](SAFETY.zh.md)，并遵守[发布边界](docs/alaira/publication.zh.md)。本地模型仍通过 harness 获得的权限行动。
 
-## 贡献与维护
+## 研究目标：未来工作
 
-阅读 [CONTRIBUTING.md](CONTRIBUTING.zh.md)、[架构](docs/architecture.zh.md)和 [UPSTREAM.md](UPSTREAM.md)。保留原始目录结构以便集成后续上游更新。API 尚未稳定；上游变更和原生 SDK 升级需要审查。
+Alaira 架构论文是**设计目标，不是已完成功能或实验结果的说明**。目标是让 agent 提议对 prompts、skills、tools、guards 和每模型 harness 配置进行有界修改，由受保护的独立评估器仅接受满足任务表现、安全和资源约束的可接受改进，并记录决策、支持回滚。
+
+完整自改进循环、受保护可编辑范围及提升门尚未端到端实现。参见[路线图](docs/alaira/roadmap.zh.md)，了解目标架构与当前源码的区别。
+
+## 仓库与贡献
+
+`packages/` 放插件和库，`apps/` 放应用载体；`native/`、`python/` 与 `vendor/` 保留上游职责。从[文档索引](docs/README.zh.md)开始。贡献或合入 DSH 更新前阅读 [CONTRIBUTING.md](CONTRIBUTING.zh.md)、[测试](docs/testing.zh.md)与 [UPSTREAM.md](UPSTREAM.md)。Alaira 源码变化见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 许可证
 
-本项目衍生自 DeepSeek Harness，原始版权归 DeepSeek 所有，遵循 [MIT 许可证](LICENSE)。再分发时须保留署名。依赖声明见[第三方声明](THIRD_PARTY_NOTICES.md)。
+衍生自 DeepSeek Harness，原版权归 DeepSeek，采用 [MIT 许可证](LICENSE)。再分发须保留原版权和许可声明。[第三方声明](THIRD_PARTY_NOTICES.md)覆盖依赖；引擎和模型保留各自许可证。

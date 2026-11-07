@@ -4,7 +4,7 @@ Alaira Harness derives from [DeepSeek Harness](https://github.com/deepseek-ai/de
 
 ## Remotes
 
-`upstream` identifies the original repository. `origin` is reserved for the Alaira repository once its owner provides a destination. Until then there is no Alaira push destination; do not push to the original project or guess a repository URL.
+`upstream` identifies the original repository. `origin` identifies [Abraham2106/alaira-harness](https://github.com/Abraham2106/alaira-harness). Do not push Alaira changes to the original project.
 
 ```sh
 git remote -v
@@ -13,7 +13,7 @@ git fetch upstream --tags
 
 If a clone has shallow history, run `git fetch --unshallow upstream` before an integration that needs missing ancestors. Review local additions separately from inherited upstream history. The local upstream push URL is disabled to prevent accidental publication to the original repository.
 
-When the Alaira destination exists, add it with `git remote add origin <alaira-repository-url>`. Remotes are local Git configuration, not files transferred to contributors by a clone.
+In an existing local checkout without `origin`, add it with `git remote add origin https://github.com/Abraham2106/alaira-harness.git`. Remotes are local Git configuration, not files transferred to contributors by a clone.
 
 In a fresh Alaira clone, `origin` already names the Alaira destination. If `upstream` is absent, configure it once:
 

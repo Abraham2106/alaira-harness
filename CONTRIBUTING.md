@@ -10,4 +10,4 @@ Use generic fixtures. Do not submit account credentials, device identifiers, per
 
 Build affected packages and run focused checks appropriate to the change under the [testing policy](docs/testing.md). State the commands run and limitations in the change description. Changes to native engines require evidence for the relevant hardware and format; catalog metadata alone does not prove inference support. Keep public setup and configuration documentation current.
 
-Do not change telemetry/session-upload defaults or introduce a required cloud account for local inference. Preserve license notices and document third-party runtime and model requirements. Submit Alaira changes to the Alaira repository once its destination is configured, not to upstream automatically.
+Do not change telemetry/session-upload defaults or introduce a required cloud account for local inference. Preserve license notices and document third-party runtime and model requirements. Submit Alaira changes to [Abraham2106/alaira-harness](https://github.com/Abraham2106/alaira-harness), not to upstream automatically.

@@ -2,33 +2,47 @@
 
 English | [中文](README.zh.md)
 
-Alaira Harness is a local-model coding agent application derived from [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), using its Cordis plugin architecture. The interface uses Alaira branding; original MIT attribution and internal package names are preserved.
+A local-first workspace for running, using and evaluating AI models. **Built on [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness)**, retaining its Cordis plugin architecture and original MIT attribution. Alaira adds local-model management, execution profiles and evaluation components to that foundation.
 
-## Local models
+## Available today
 
-- Browse the online model catalog, download weights or reference GGUF files already on disk.
-- Manage models through llama.cpp, Ollama and QVAC adapters. Support depends on the engine, format, native SDK and hardware; a catalog entry is not a compatibility guarantee.
-- Select a model per chat and explicitly Load or Unload it. Automatic loading is optional.
-- Generate execution profiles from model metadata and available memory. Fit estimates are advisory.
+- Browse a model marketplace, download weights, or reference GGUF files already on your computer.
+- Select a model per chat and explicitly Load or Unload it; automatic loading is optional.
+- Configure execution profiles using model metadata and available memory. Fit estimates remain advisory.
+- Preview HTML/SVG chat artifacts with restricted rendering.
+- Inspect runtime metrics and use opt-in driver, audit and deterministic-evaluation APIs.
 
-Prepared local inference does not require a cloud account. Initial catalog access and runtime/model downloads require internet. No model weights or API keys are included. Each model and engine retains its own license.
+Engine coverage and qualification differ. See [implementation status](docs/alaira/status.md) before relying on an optional backend or an experimental evaluation feature. No weights, credentials or native engine binaries are included. Prepared local inference needs no cloud account; initial downloads need internet, and optional cloud providers require their own credentials.
 
-## Develop
+## Develop and run
 
-Use a Node version supported by `package.json` and the pnpm version declared in `packageManager`. Run `pnpm install --frozen-lockfile` and `pnpm run build` from this checkout.
+Use Node `^22.19.0 || >=24.0.0` and pnpm `11.28.5`. Native compiler requirements depend on platform; follow [development setup](docs/alaira/development.md).
 
-Follow [development and local startup](docs/alaira/development.md) to run this checkout with isolated data and the public product patch. Installing the upstream npm CLI does not install Alaira. See [Windows packaging](scripts/packaging/windows/README.md) for the separate tray installer sources.
+```sh
+git clone https://github.com/Abraham2106/alaira-harness.git
+cd alaira-harness
+pnpm install --frozen-lockfile
+pnpm run build
+```
+
+After building, follow the [isolated local startup recipe](docs/alaira/development.md#local-run). It selects Alaira's public patch, a private home and a loopback listener. Open the authentication URL printed by the server; this protects local access and is not cloud registration. Installing the upstream npm CLI does not install this fork. See [Windows packaging](scripts/packaging/windows/README.md) for the separate installer sources.
 
 ## Configuration and privacy
 
-The public product patch disables telemetry and session uploads, uses workspace permissions with approvals, and selects devices automatically. GPU selection, model choices, credentials and storage preferences belong in the user’s local configuration. Existing installations retain their settings during updates.
+Public defaults disable telemetry and session uploads and use workspace permissions with approvals. Personal GPU/model choices, credentials and storage preferences stay in local configuration. Existing installations keep their settings. [`.env.example`](.env.example) lists supported process variables; it is a reference, not an automatically loaded configuration file.
 
-Review the [safety notice](SAFETY.md) before granting tools access to files or commands. Do not commit model weights, session logs, credentials or generated profiles; see the [publication boundary](docs/alaira/publication.md).
+Read [SAFETY.md](SAFETY.md) before granting tools file or command access, and follow the [publication boundary](docs/alaira/publication.md). A local model still acts through the permissions granted to its harness.
 
-## Contribute and maintain
+## Research objective — future work
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md), [architecture](docs/architecture.md) and [UPSTREAM.md](UPSTREAM.md). The original layout is retained to make future upstream integrations manageable. APIs remain pre-stable; upstream changes and native SDK upgrades require review.
+The Alaira architecture paper is a **design objective, not a description of completed functionality or experimental results**. The intended system lets an agent propose bounded changes to prompts, skills, tools, guards and per-model harness profiles. A protected, independent evaluator would accept only admissible improvements that preserve task performance, safety and resource constraints, with recorded decisions and rollback.
+
+The complete self-improvement loop, protected editable surfaces and promotion gate are not implemented end to end. See the [roadmap](docs/alaira/roadmap.md) for the target architecture and its separation from today's source.
+
+## Repository and contribution
+
+`packages/` contains plugins and libraries; `apps/` contains application carriers; `native/`, `python/` and `vendor/` retain their upstream roles. Start at the [documentation index](docs/README.md). Read [CONTRIBUTING.md](CONTRIBUTING.md), [testing](docs/testing.md) and [UPSTREAM.md](UPSTREAM.md) before contributing or integrating DSH changes. See [CHANGELOG.md](CHANGELOG.md) for Alaira's source changes.
 
 ## License
 
-Derived from DeepSeek Harness, copyright DeepSeek, under the [MIT license](LICENSE). Preserve this attribution when redistributing. See [third-party notices](THIRD_PARTY_NOTICES.md) for dependency notices.
+Derived from DeepSeek Harness, copyright DeepSeek, under the [MIT license](LICENSE). Preserve the original copyright and permission notice when redistributing. [Third-party notices](THIRD_PARTY_NOTICES.md) cover dependencies; engines and models retain their own licenses.
