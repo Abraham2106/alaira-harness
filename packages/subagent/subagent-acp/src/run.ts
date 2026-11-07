@@ -26,6 +26,15 @@ import type { SubprocessHandle, SubprocessOutcome, SubprocessSpawnSpec } from '@
 /** Fixed response to child permission requests: reject by default, or select the first allow option. */
 export type PermissionPolicy = 'allow' | 'reject'
 
+/** Validate an explicitly selected method before allocating a child; absent means no authentication exchange.
+ * @param value Untrusted method identifier, not a credential transport; control characters are rejected.
+ */
+export function assertAuthMethod(value: unknown): void {
+  if (value !== undefined && (typeof value !== 'string' || value.length < 1 || value.length > 128 || /[\u0000-\u001f\u007f]/.test(value))) {
+    throw new Error('ACP authMethod must be a nonempty bounded method identifier')
+  }
+}
+
 /** Resolved spawn spec for an ACP child process (no defaults — see Config). */
 export interface AcpRunSpec {
   /** The executable to spawn (the child ACP agent). */
@@ -39,6 +48,8 @@ export interface AcpRunSpec {
   cwd: string
   /** How to auto-answer the child's permission prompts. */
   permission: PermissionPolicy
+  /** Explicit advertised authentication method; no automatic method selection or credential arguments. */
+  authMethod?: string
   /**
    * Extra environment variables to ADD for the child (e.g. the child harness's
    * `DEEPSEEK_API_KEY`). Merged on top of the subprocess seam's scrubbed
@@ -84,11 +95,12 @@ export const DEFAULT_DISPOSE_EOF_GRACE_MS = 6_000
 /** Default POSIX grace between SIGTERM and SIGKILL on dispose (the `disposeGraceMs` config). */
 export const DEFAULT_DISPOSE_GRACE_MS = 3_000
 
-type AcpFailureStage = 'initialize' | 'new-session' | 'prompt' | 'process' | 'teardown'
+type AcpFailureStage = 'initialize' | 'authenticate' | 'new-session' | 'prompt' | 'process' | 'teardown'
 
 type AcpFailureCategory =
   | 'protocol'
   | 'configuration'
+  | 'authentication'
   | 'transport'
   | 'process-start'
   | 'process-exit'
@@ -284,7 +296,7 @@ function reportFailure(spec: AcpRunSpec, error: unknown): void {
 /** Classify an unpublished failure from the active protocol operation and observed process facts. */
 function startupFailure(
   error: unknown,
-  stage: Extract<AcpFailureStage, 'initialize' | 'new-session'>,
+  stage: Extract<AcpFailureStage, 'initialize' | 'authenticate' | 'new-session'>,
   outcome: SubprocessOutcome | undefined,
 ): AcpRunFailure {
   return new AcpRunFailure(
@@ -335,6 +347,7 @@ function terminalFailure(
  */
 export async function startAcpRun(request: SubagentStartRequest, spec: AcpRunSpec): Promise<SubagentRun> {
   if (request.signal.aborted) throw new Error('subagent request was aborted before the ACP child started')
+  assertAuthMethod(spec.authMethod)
   // ACP session ids are unique only within the child server. The lifecycle id
   // is minted in the parent namespace so fresh processes cannot collide with
   // each other or with a local agent that happens to use the same session id.
@@ -457,7 +470,7 @@ export async function startAcpRun(request: SubagentStartRequest, spec: AcpRunSpe
   const agent = connection.agent
 
   let sessionId: string | undefined
-  let startupStage: Extract<AcpFailureStage, 'initialize' | 'new-session'> = 'initialize'
+  let startupStage: Extract<AcpFailureStage, 'initialize' | 'authenticate' | 'new-session'> = 'initialize'
   // Cancellation settles the result without waiting for a cooperative child.
   let signalCancelSettled!: () => void
   const cancelSettled = new Promise<void>((resolve) => { signalCancelSettled = resolve })
@@ -494,6 +507,14 @@ export async function startAcpRun(request: SubagentStartRequest, spec: AcpRunSpe
             { stage: 'initialize', category: 'protocol' },
             new Error('ACP child negotiated an unsupported protocol version'),
           )
+        }
+        if (spec.authMethod !== undefined) {
+          startupStage = 'authenticate'
+          if (!initialization.authMethods?.some(method => method.id === spec.authMethod)) {
+            throw new AcpRunFailure({ stage: 'authenticate', category: 'configuration' }, new Error('Configured ACP authentication method is not advertised'))
+          }
+          try { await agent.request(methods.agent.authenticate, { methodId: spec.authMethod }) }
+          catch (error) { throw new AcpRunFailure({ stage: 'authenticate', category: 'authentication' }, toError(error)) }
         }
         startupStage = 'new-session'
         const session = await agent.request(methods.agent.session.new, { cwd: spec.cwd, mcpServers: [] })

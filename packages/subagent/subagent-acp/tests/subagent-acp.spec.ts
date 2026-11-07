@@ -737,6 +737,44 @@ describe('dsh-subagent-acp', () => {
     finally { await run.dispose() }
   })
 
+  it('performs explicitly configured advertised ACP authentication before session creation', async () => {
+    const run = await startAcpRun(request(), {
+      command: process.execPath, args: [mockServer], cwd: process.cwd(), permission: 'reject', authMethod: 'fixture-auth',
+      env: { MOCK_AUTH_METHOD: 'fixture-auth', MOCK_REQUIRE_AUTH: '1', MOCK_TEXT: 'authenticated-fixture' },
+      disposeEofGraceMs: 1000, disposeGraceMs: 100, spawn: spawnSubprocess,
+    })
+    try { expect(await run.result).toMatchObject({ stopReason: 'completed', output: [{ type: 'text', text: 'authenticated-fixture' }] }) }
+    finally { await run.dispose() }
+  })
+
+  it.each([
+    { method: 'unadvertised', fail: '0', category: 'configuration' },
+    { method: 'fixture-auth', fail: '1', category: 'authentication' },
+  ])('rejects ACP authentication $category and confirms child exit', async ({ method, fail, category }) => {
+    let child: SubprocessHandle | undefined
+    try {
+      const result = await startAcpRun(request(), {
+        command: process.execPath, args: [mockServer], cwd: process.cwd(), permission: 'reject', authMethod: method,
+        env: { MOCK_AUTH_METHOD: 'fixture-auth', MOCK_REQUIRE_AUTH: '1', MOCK_AUTH_FAIL: fail },
+        disposeEofGraceMs: 1000, disposeGraceMs: 100,
+        spawn: (spec) => { child = spawnSubprocess(spec); return child },
+      }).catch((error: unknown) => error)
+      expect(result).toBeInstanceOf(Error)
+      expect((result as Error).message).toContain(expectedFailure(`stage: authenticate; category: ${category}`))
+      expect((result as Error).message).not.toContain('PRIVATE_AUTH_FAILURE')
+      expect(await child?.waitForExit(AbortSignal.timeout(1000))).toBe(true)
+    } finally { child?.terminate(); await child?.waitForExit(AbortSignal.timeout(1000)) }
+  })
+
+  it('rejects an invalid ACP authentication method before spawning', async () => {
+    const spawn = vi.fn()
+    await expect(startAcpRun(request(), {
+      command: 'unused', args: [], cwd: process.cwd(), permission: 'reject', authMethod: 'bad\nmethod',
+      env: {}, disposeEofGraceMs: 1000, disposeGraceMs: 100, spawn,
+    })).rejects.toThrow('bounded method identifier')
+    expect(spawn).not.toHaveBeenCalled()
+  })
+
   it('reaps a child whose session/new response omits the session id', async () => {
     const tmp = mkdtempSync(join(tmpdir(), 'acp-malformed-session-'))
     const flushed = join(tmp, 'flushed')

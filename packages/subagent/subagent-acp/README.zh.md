@@ -40,6 +40,7 @@ kind: "package-reference"
 | `args` | `[]` | 命令参数 |
 | `permission` | `reject` | 自动应答权限请求：拒绝，或选择第一个 `allow_once` 或 `allow_always` 选项（`allow`） |
 | `env` | `{}` | 叠加在已清理凭据的父环境之上的显式子环境 |
+| `authMethod` | 省略 | 初始化后发送一次明确选择且对端已声明的 ACP 方法 id；省略时不发送 authenticate |
 | `disposeEofGraceMs` | `6000` | stdin EOF 之后、平台终止之前的宽限 |
 | `disposeGraceMs` | `3000` | 失败后观察结构化进程事实的时限；在 POSIX 上也是 SIGTERM 到 SIGKILL 的宽限 |
 
@@ -66,7 +67,9 @@ DeepSeek Harness 子进程使用产品启动器和一个显式的绝对路径 `D
 
 ### 失败与恢复
 
-启动要求对端 `initialize.protocolVersion` 与已挂载 ACP SDK 的 `PROTOCOL_VERSION` 相等。协商版本不兼容时，在 `initialize` 阶段返回安全协议诊断并清理尚未发布的子进程，不执行 `session/new` 或任务提示。SDK 包版本与原生产品版本是独立事实；本检查不认证产品兼容性或隔离。本客户端不执行 `authenticate` 交互，因此需要它的提供方仍须额外集成。参见[升级指南](../../../docs/upgrade-guide/v0.2.1-rc.3/acp-protocol-negotiation/guide.zh.md)。
+启动要求对端 `initialize.protocolVersion` 与已挂载 ACP SDK 的 `PROTOCOL_VERSION` 相等。协商版本不兼容时，在 `initialize` 阶段返回安全协议诊断并清理尚未发布的子进程，不执行 `session/new` 或任务提示。SDK 包版本与原生产品版本是独立事实；本检查不认证产品兼容性或隔离。参见[升级指南](../../../docs/upgrade-guide/v0.2.1-rc.3/acp-protocol-negotiation/guide.zh.md)。
+
+可选 `authMethod` 是长度不超过 128 个字符、不含控制字符的非空标识，由所有者明确选择并出现在 `initialize.authMethods` 中。客户端在 `session/new` 前仅发送一次 `{ methodId }`，不自动选择方法或提供账户/token 参数。未声明的方法以 `authenticate/configuration` 失败；交换被拒绝时以 `authenticate/authentication` 失败，诊断不复制对端文本。两者复用启动回滚与调用方取消。这仅实现协议交换，不是凭据发现、登录 UI 或账户状态证明。仅用于已授权且非交互的提供方，并要求合格主机隔离；交互登录仍不受支持。已发布 profile 不会自动选择方法。
 
 spawn、初始化或新建会话失败会在发布前拒绝，通常先证明 managed range 已经完全停稳。如果清理也失败，拒绝会保留有序、安全的启动与拆卸事实，但不会声称整个 range 已经停稳。非取消错误只暴露固定的提供方、阶段与类别事实；原始失败保留在内部 cause 链与 Host 诊断中。发布后，提示词、传输或进程提前退出会以携带安全诊断的 `error` 结算；本地取消则以不带失败详情的 `aborted` 结算。
 

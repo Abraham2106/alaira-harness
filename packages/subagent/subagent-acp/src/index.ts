@@ -16,7 +16,7 @@ import type {
 } from '@deepseek-ai/dsh-subagent'
 import { assertUsableCwd } from '@deepseek-ai/dsh-subagent'
 import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { acpConfigurationFailure, type AcpRunSpec, DEFAULT_DISPOSE_EOF_GRACE_MS, DEFAULT_DISPOSE_GRACE_MS, type PermissionPolicy, startAcpRun } from './run.ts'
+import { acpConfigurationFailure, assertAuthMethod, type AcpRunSpec, DEFAULT_DISPOSE_EOF_GRACE_MS, DEFAULT_DISPOSE_GRACE_MS, type PermissionPolicy, startAcpRun } from './run.ts'
 
 export const name = 'subagent-acp'
 export const inject = ['subagents', 'subprocess']
@@ -42,6 +42,8 @@ export interface Config {
    * ambient secrets do not leak implicitly.
    */
   env: Record<string, string>
+  /** Explicit advertised ACP authentication method; omitted sends no authenticate request. No account or token is inferred. */
+  authMethod?: string
   /**
    * Grace period (ms) for the child's EOF-driven quiesce on dispose — its
    * window to flush persistence and tear down its own nested subprocesses
@@ -59,6 +61,7 @@ export const Config: z<Config> = z.object({
   args: z.array(z.string()).default([]),
   permission: z.union(['allow', 'reject'] as const).default('reject'),
   env: z.dict(z.string()).default({}),
+  authMethod: z.transform(z.string(), (value) => { assertAuthMethod(value); return value }, true),
   disposeEofGraceMs: z.number().default(DEFAULT_DISPOSE_EOF_GRACE_MS),
   disposeGraceMs: z.number().default(DEFAULT_DISPOSE_GRACE_MS),
 })
@@ -70,7 +73,7 @@ function assertPositiveFinite(name: string, value: number): void {
   }
 }
 
-type ResolvedConfig = Required<Config>
+type ResolvedConfig = Required<Omit<Config, 'authMethod'>> & Pick<Config, 'authMethod'>
 
 /**
  * The ACP provider. Advertises NO start-time capabilities: an out-of-process
@@ -107,6 +110,7 @@ class AcpProvider implements SubagentProvider {
       cwd,
       permission: this.config.permission,
       env: this.config.env,
+      ...this.config.authMethod === undefined ? {} : { authMethod: this.config.authMethod },
       disposeEofGraceMs: this.config.disposeEofGraceMs,
       disposeGraceMs: this.config.disposeGraceMs,
       spawn: spec => this.ctx.subprocess.spawn(spec),
@@ -123,6 +127,7 @@ class AcpProvider implements SubagentProvider {
 export function apply(ctx: Context, config: Config): void {
   // schemastery (Config) has already filled every defaulted field.
   const resolved = config as ResolvedConfig
+  assertAuthMethod(resolved.authMethod)
   assertPositiveFinite('disposeEofGraceMs', resolved.disposeEofGraceMs)
   assertPositiveFinite('disposeGraceMs', resolved.disposeGraceMs)
   ctx.subagents.registerProvider(new AcpProvider(resolved.providerName, ctx, resolved))

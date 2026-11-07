@@ -111,6 +111,7 @@ const NEWSESSION_GATE = process.env.MOCK_NEWSESSION_READY !== undefined && proce
   : undefined
 
 function makeAgent() {
+  let authenticated = false
   // Pending cancel resolver for the HANG path: a `session/cancel` resolves the
   // prompt with `cancelled`.
   let resolveCancel: ((reason: StopReason) => void) | undefined
@@ -123,10 +124,11 @@ function makeAgent() {
       return Promise.resolve({
         protocolVersion: process.env.MOCK_PROTOCOL_VERSION === undefined ? PROTOCOL_VERSION : Number(process.env.MOCK_PROTOCOL_VERSION),
         agentCapabilities: { promptCapabilities: { image: false, audio: false, embeddedContext: false } },
-        authMethods: [],
+        authMethods: process.env.MOCK_AUTH_METHOD === undefined ? [] : [{ id: process.env.MOCK_AUTH_METHOD, name: 'Synthetic authentication' }],
       })
     },
     async newSession(params: NewSessionRequest): Promise<NewSessionResponse> {
+      if (process.env.MOCK_REQUIRE_AUTH === '1' && !authenticated) throw new Error('Fixture requires authentication')
       sessionCwd = params.cwd
       // Optionally signal "newSession reached" and block until released, so a
       // test can cancel DURING newSession (the early-cancel race window) on a
@@ -138,8 +140,10 @@ function makeAgent() {
       if (process.env.MOCK_MISSING_SESSION_ID === '1') return {} as NewSessionResponse
       return { sessionId: process.env.MOCK_SESSION_ID ?? randomUUID() }
     },
-    authenticate(_params: AuthenticateRequest): Promise<void> {
-      // No auth methods advertised; nothing to do.
+    authenticate(params: AuthenticateRequest): Promise<void> {
+      if (process.env.MOCK_AUTH_FAIL === '1') return Promise.reject(new Error('PRIVATE_AUTH_FAILURE'))
+      if (process.env.MOCK_AUTH_METHOD !== undefined && params.methodId !== process.env.MOCK_AUTH_METHOD) throw new Error('Unexpected fixture method')
+      authenticated = true
       return Promise.resolve()
     },
     async prompt(params: PromptRequest, conn: AgentContext): Promise<PromptResponse> {
