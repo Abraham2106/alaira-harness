@@ -441,18 +441,22 @@ export class LlamaCppLifecycle {
 
   private async stopOwned(): Promise<void> {
     const child = this.owned
-    this.endpoint = undefined
-    this.loadedModel = undefined
     if (!child) return
-    if (child.pid === undefined) { this.owned = undefined; return }
+    if (child.pid === undefined) { this.owned = undefined; this.endpoint = undefined; this.loadedModel = undefined; return }
     if (child.exitCode === null && child.signalCode === null) {
-      const exited = new Promise<void>(accept => child.once('exit', () => accept()))
-      child.kill()
+      let onExit!: () => void
+      const exited = new Promise<void>((accept) => { onExit = accept; child.once('exit', onExit) })
       let timer: ReturnType<typeof setTimeout> | undefined
-      try { await Promise.race([exited, new Promise<void>((_accept, reject) => { timer = setTimeout(() => reject(new Error('Could not stop the app-owned llama.cpp process')), 5000); timer.unref() })]) }
-      finally { clearTimeout(timer) }
+      try {
+        child.kill()
+        await Promise.race([exited, new Promise<void>((_accept, reject) => { timer = setTimeout(() => { reject(new Error('Could not stop the app-owned llama.cpp process')) }, 5000); timer.unref() })])
+      } finally { clearTimeout(timer); child.removeListener('exit', onExit) }
     }
-    if (this.owned === child) this.owned = undefined
+    if (this.owned === child) {
+      this.owned = undefined
+      this.endpoint = undefined
+      this.loadedModel = undefined
+    }
   }
 
   /** Stop only this lifecycle's native server, after any pending load has completed. */
