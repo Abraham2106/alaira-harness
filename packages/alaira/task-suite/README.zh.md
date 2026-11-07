@@ -71,11 +71,13 @@ kind: "package-library"
 
 ## 主机中介模型评估
 
-在可信主机代码中显式创建 `ModelTaskEvaluator(audit, runs, runner)`，调用 `evaluate(task, driver, request, authority)`。它支持文本任务，借用已获准的 `ModelDriver`，并将请求工具声明替换为唯一的 `run_isolated`。固定的模型可见说明为：“Run a shell script in a disposable CPU container. No network, host files or GPU. Each call starts with an empty workspace.” 参数只能包含一个不超过 64 KiB UTF-8 的 script。未知工具和额外字段被拒绝；不会注册会话权限、主机 shell 工具或 RPC。
+在可信主机代码中显式创建 `ModelTaskEvaluator(audit, runs, runner)`，调用 `evaluate(task, driver, request, authority)`。它支持文本和文件任务，借用已获准的 `ModelDriver`，并替换请求工具声明。文本模式仅提供 `run_isolated`。固定的模型可见说明为：“Run a shell script in a disposable CPU container. No network, host files or GPU. Each call starts with an empty workspace.” 参数只能包含一个不超过 64 KiB UTF-8 的 script。未知工具和额外字段被拒绝；不会注册会话权限、主机 shell 工具或 RPC。
 
 主机提供 actor、policy 版本、撤销信号和同步存活检查。决策持久化后才分派，并再次检查权限。模型和工具各自的决策与结果共用操作标识。审计写入失败会使该 evaluator 实例永久停止接收工作，即便 writer 恢复也不会恢复权限。非法调用记录拒绝，不在主机执行。取消传给借用的驱动及容器 runner；不配合取消的驱动仍被等待，因此 120 秒信号不证明原生工作已终止。
 
-每次评估最多八次模型请求、八次工具调用，序列化请求、chunk 及工具结果累计最多 1 MiB，包含包装和多字节文本。每个请求必须有唯一显式终止 chunk。脚本通过持久化 CPU 队列运行；竞争时仅取消本次新建且未领取的 intent，并拒绝执行，不领取他人任务。清理不确定时保持隔离状态。每次工具调用创建新容器，前一次文件不会保留。结果仅公开 verifier 结果、驱动声明、步数及 run ID，不持久化 prompt、script 或输出正文。verifier 保持 `synthetic`/`baseline:false`；原生模型身份、可重复性、质量聚合及 GPU 所有权仍须单独举证。
+每次评估最多八次模型请求、八次工具调用，序列化请求、chunk 及工具结果累计最多 1 MiB，包含包装和多字节文本。每个请求必须有唯一显式终止 chunk。脚本通过持久化 CPU 队列运行；竞争时仅取消本次新建且未领取的 intent，并拒绝执行，不领取他人任务。清理不确定时保持隔离状态。每次脚本工具调用创建新容器，前一次容器文件不会保留。结果仅公开 verifier 结果、驱动声明、步数及 run ID，不持久化 prompt、script 或输出正文。verifier 保持 `synthetic`/`baseline:false`；原生模型身份、可重复性、质量聚合及 GPU 所有权仍须单独举证。
+
+文件模式仅提供 `read_file` 和 `write_file`，固定说明分别为 “Read a task fixture or a file written during this evaluation.” 和 “Write a task output file by relative path.” 两者只操作内存数据，不访问主机文件系统；文件模式不能运行脚本。读取仅查找明确输入夹具或当前输出，路径不存在时返回工具错误。写入先验证规范化相对路径、精确参数键和任务的 UTF-8 字节/文件数量上限，审计决策完成并复查权限后才提交；无效写入保留旧输出，夹具保持不变。验证只读取实际工具写出的文件，不包含未改动夹具或模型最终声称的文件，因此最终文本不能伪造文件任务通过。评估结束后丢弃文件数据。Git 捕获和原生文件模型基线仍待完成。
 
 ## 边界
 

@@ -13,12 +13,17 @@ import { ModelTaskEvaluator } from '../src/model-evaluation.ts'
 import { DockerEvaluationRunner } from '../src/isolation.ts'
 import { EvaluationRuns } from '../src/runs.ts'
 import { parseTaskManifest } from '../src/manifest.ts'
+import { EvaluationFiles } from '../src/evaluation-files.ts'
 
 const task=parseTaskManifest({ suite:'alaira-task-suite',suiteVersion:'1.0.0',id:'greeting',version:'1.0.0',title:'Greeting',
   modality:'text',input:{ fixtures:{} },verifier:{ kind:'exact-text',expected:'OK',normalize:'none' } },'inline')
 const answer:StreamChunk[]=[{ type:'block-end',index:0,block:{ type:'text',text:'OK' } },{ type:'finish',reason:{ kind:'stop' } }]
-function tool(name='run_isolated',args='{"script":"printf OK"}'):StreamChunk[]{
-  return [{ type:'block-end',index:0,block:{ type:'tool-call',id:brandString<ToolCallId>('fixture-call'),name,arguments:args } },
+const fileTask=parseTaskManifest({ suite:'alaira-task-suite',suiteVersion:'1.0.0',id:'file-output',version:'1.0.0',title:'Write output',
+  modality:'files',input:{ fixtures:{ 'input.txt':'fixture input' } },
+  limits:{ maxArtifactBytes:32,maxFileBytes:16,maxFiles:2 },
+  verifier:{ kind:'file-set',expected:{ 'result.txt':{ kind:'text',text:'OK' } },allowExtra:false } },'inline-files')
+function tool(name='run_isolated',args='{"script":"printf OK"}',id='fixture-call'):StreamChunk[]{
+  return [{ type:'block-end',index:0,block:{ type:'tool-call',id:brandString<ToolCallId>(id),name,arguments:args } },
     { type:'finish',reason:{ kind:'tool-calls' } }]
 }
 async function setup(chunks:StreamChunk[][]=[answer],native=false){
@@ -114,6 +119,85 @@ it('bounds complete model requests before any dispatch, including multibyte cont
   f.request.messages=[{ role:'user',content:[{ type:'text',text:'漢'.repeat(400000) }] }]
   await expect(f.evaluator.evaluate(task,f.driver,f.request,f.authority)).rejects.toThrow('traffic limit')
   expect(f.requests).toHaveLength(0)
+})
+
+it('file evaluation reads only supplied fixtures and verifies actual host-mediated writes, never final claims',async()=>{
+  const f=await setup([tool('read_file','{"path":"input.txt"}','read'),
+    tool('write_file','{"path":"result.txt","text":"OK"}','write'),answer])
+  const result=await f.evaluator.evaluate(fileTask,f.driver,f.request,f.authority)
+  expect(result.verification.status).toBe('pass')
+  expect(result.runIds).toEqual([])
+  expect(f.run).not.toHaveBeenCalled()
+  expect(f.requests[0]!.tools).toEqual([
+    { name:'read_file',description:'Read a task fixture or a file written during this evaluation.',
+      parameters:{ type:'object',properties:{ path:{ type:'string' } },required:['path'],additionalProperties:false } },
+    { name:'write_file',description:'Write a task output file by relative path.',
+      parameters:{ type:'object',properties:{ path:{ type:'string' },text:{ type:'string' } },required:['path','text'],additionalProperties:false } },
+  ])
+  expect(f.requests[1]!.messages.at(-1)?.content).toEqual([{ type:'text',text:'{"path":"input.txt","text":"fixture input"}' }])
+  const records=await f.ctx.alairaAudit.read()
+  expect(records.filter(row=>row.fact.action==='evaluation-file-write').map(row=>row.fact.result)).toEqual(['allow','success'])
+  expect(JSON.stringify(records)).not.toContain('fixture input')
+  expect(JSON.stringify(records)).not.toContain('result.txt')
+})
+
+it('file evaluation cannot pass by claiming a file was written in its final text',async()=>{
+  const f=await setup()
+  expect((await f.evaluator.evaluate(fileTask,f.driver,f.request,f.authority)).verification.status).toBe('fail')
+  expect(f.run).not.toHaveBeenCalled()
+})
+
+it.each([
+  { name:'write_file',args:{ path:'../outside',text:'OK' } },
+  { name:'read_file',args:{ path:'C:/Windows/win.ini' } },
+  { name:'write_file',args:{ path:'result.txt',text:'OK',origin:'local' } },
+  { name:'write_file',args:{ path:'result.txt',text:'漢'.repeat(6) } },
+  { name:'run_isolated',args:{ script:'printf OK' } },
+])('file evaluation denies escape, authority fields, byte excess and process tools',async({ name,args })=>{
+  const f=await setup([tool(name,JSON.stringify(args))])
+  await expect(f.evaluator.evaluate(fileTask,f.driver,f.request,f.authority)).rejects.toThrow('denied')
+  expect(f.run).not.toHaveBeenCalled()
+  expect((await f.ctx.alairaAudit.read()).at(-1)?.fact.result).toBe('deny')
+})
+
+it('file evaluation treats a host filename outside the fixture map as missing, without opening it',async()=>{
+  const f=await setup([tool('read_file','{"path":"audit.sqlite"}'),answer])
+  await f.evaluator.evaluate(fileTask,f.driver,f.request,f.authority)
+  expect(f.requests[1]!.messages.at(-1)).toMatchObject({ role:'tool',isError:true,
+    content:[{ type:'text',text:'{"status":"not-found"}' }] })
+  expect((await f.ctx.alairaAudit.read()).filter(row=>row.fact.action==='evaluation-file-read').map(row=>row.fact.result))
+    .toEqual(['allow','failure'])
+})
+
+it('file evaluation validates writes atomically and keeps fixtures unchanged under size/count failures',()=>{
+  const files=new EvaluationFiles(fileTask)
+  const pending=files.prepare('write_file',{ path:'result.txt',text:'OK' })
+  expect(files.artifact()).toEqual({ files:{} })
+  pending.body()
+  expect(()=>files.prepare('write_file',{ path:'result.txt',text:'漢'.repeat(6) })).toThrow()
+  files.prepare('write_file',{ path:'second',text:'OK' }).body()
+  expect(()=>files.prepare('write_file',{ path:'third',text:'OK' })).toThrow()
+  expect(files.artifact()).toEqual({ files:{ 'result.txt':'OK',second:'OK' } })
+  expect(files.prepare('read_file',{ path:'input.txt' }).body()).toMatchObject({ value:{ text:'fixture input' } })
+})
+
+it('file evaluation revalidates revocation after the write decision before mutating its output map',async()=>{
+  const f=await setup([tool('write_file','{"path":"result.txt","text":"OK"}')])
+  const append=f.ctx.alairaAudit.append.bind(f.ctx.alairaAudit),commit=vi.fn()
+  const prepare=EvaluationFiles.prototype.prepare
+  const spy=vi.spyOn(EvaluationFiles.prototype,'prepare').mockImplementation(function(this:EvaluationFiles,name,value){
+    const operation=prepare.call(this,name,value)
+    return { action:operation.action,body:()=>{commit();return operation.body()} }
+  })
+  onTestFinished(()=>{spy.mockRestore()})
+  vi.spyOn(f.ctx.alairaAudit,'append').mockImplementation(async(fact)=>{
+    const result=await append(fact)
+    if(fact.action==='evaluation-file-write'&&fact.phase==='decision')f.controller.abort()
+    return result
+  })
+  await expect(f.evaluator.evaluate(fileTask,f.driver,f.request,f.authority)).rejects.toThrow()
+  expect(commit).not.toHaveBeenCalled()
+  expect((await f.ctx.alairaAudit.read()).at(-1)?.fact.result).toBe('cancelled')
 })
 
 it.each([{ chunks:answer.slice(0,1) },{ chunks:[...answer,answer[0]!] }])('requires exactly one terminal before tools or verification',async({ chunks })=>{
