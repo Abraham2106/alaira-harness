@@ -1,4 +1,7 @@
+import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
+
+export const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url))
 
 const decoratorSyntax = /^\s*@[A-Za-z_$][\w$]*/m
 

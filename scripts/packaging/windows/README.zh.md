@@ -25,4 +25,4 @@ $env:ALAIRA_QVAC_NODE_MODULES = 'D:/build-inputs/qvac/node_modules'
 
 已安装应用使用经过认证的回环 HTTP。新安装使用工作区权限及审批，自动选择设备，并禁用遥测和会话上传。更新保留现有设置。内部 `DeepSeekHarnessLocal` 数据及注册表标识用于兼容旧安装，不是产品品牌。卸载保留数据与模型资源。
 
-打包不等于安装验证。发布前，在全新用户数据目录验证安装器，并记录编译器、Node、pnpm、QVAC、NSIS 版本以及 EXE SHA-256。不要仅凭脚本成功退出就分发生成的包。依赖升级政策参见[上游维护](../../../UPSTREAM.md)。
+打包不等于安装验证。发布前，在全新用户数据目录验证安装器，并记录编译器、Node、pnpm、QVAC、NSIS 版本以及 EXE SHA-256。不要仅凭脚本成功退出就分发生成的包。依赖升级政策参见[上游维护](../../../docs/project/UPSTREAM.zh.md)。

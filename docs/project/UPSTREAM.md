@@ -1,5 +1,7 @@
 # Maintaining the upstream relationship
 
+English | [中文](UPSTREAM.zh.md)
+
 Alaira Harness derives from [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), under the MIT license. The current inherited base is `0.2.1-rc.3`; record the exact integrated commit in release evidence. Preserve the original Git ancestry, `LICENSE`, third-party notices and released session formats.
 
 ## Remotes
@@ -46,6 +48,8 @@ Keep the upstream layout and internal `@deepseek-ai/dsh-*` package names. Produc
 | Brand and theme | `packages/client/ui-brand-official/`, `packages/client/ui-primitives/`, `packages/client/ui-theme/` |
 | Composition and dependencies | `packages/bundle/web-app/`, workspace manifests and lockfile |
 | Windows launcher and defaults | `scripts/packaging/windows/` |
+
+Alaira groups project documents in `docs/project/` and secondary Vitest configurations in `config/vitest/`; `vitest.config.ts` remains the default entry at the root. Review these renamed paths when integrating upstream changes.
 
 The lifecycle coordinator still has implementation dependencies on llama.cpp. Do not describe it as fully dependency-inverted or guarantee compatibility with arbitrary SDK updates. Engine upgrades require version review and the relevant native lifecycle checks. Preserve optional engines and model capabilities as explicit contracts; do not change the core conversation protocol for one engine.
 

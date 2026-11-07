@@ -24,4 +24,4 @@ Notable Alaira source changes are recorded here using the [Keep a Changelog](htt
 
 ## Upstream foundation
 
-Built on DeepSeek Harness `0.2.1-rc.3`, under its original MIT license. See [UPSTREAM.md](UPSTREAM.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Optional runtimes and models retain their own licenses.
+Built on DeepSeek Harness `0.2.1-rc.3`, under its original MIT license. See [docs/project/UPSTREAM.md](docs/project/UPSTREAM.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Optional runtimes and models retain their own licenses.

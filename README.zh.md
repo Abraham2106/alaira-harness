@@ -34,7 +34,7 @@ pnpm run build
 
 公共默认配置关闭遥测和会话上传，采用工作区权限和审批。个人 GPU/模型选择、凭据和存储偏好保留在本地配置中，已有安装保持原设置。[`.env.example`](.env.example) 列出进程变量，仅供参考，不会被自动加载。
 
-授权工具访问文件或命令前阅读 [SAFETY.md](SAFETY.zh.md)，并遵守[发布边界](docs/alaira/publication.zh.md)。本地模型仍通过 harness 获得的权限行动。
+授权工具访问文件或命令前阅读 [docs/project/SAFETY.md](docs/project/SAFETY.zh.md)，并遵守[发布边界](docs/alaira/publication.zh.md)。本地模型仍通过 harness 获得的权限行动。
 
 ## 研究目标：未来工作
 
@@ -44,7 +44,7 @@ Alaira 架构论文是**设计目标，不是已完成功能或实验结果的�
 
 ## 仓库与贡献
 
-`packages/` 放插件和库，`apps/` 放应用载体；`native/`、`python/` 与 `vendor/` 保留上游职责。从[文档索引](docs/README.zh.md)开始。贡献或合入 DSH 更新前阅读 [CONTRIBUTING.md](CONTRIBUTING.zh.md)、[测试](docs/testing.zh.md)与 [UPSTREAM.md](UPSTREAM.md)。Alaira 源码变化见 [CHANGELOG.md](CHANGELOG.md)。
+`packages/` 放插件和库，`apps/` 放应用载体；`native/`、`python/` 与 `vendor/` 保留上游职责。从[文档索引](docs/README.zh.md)开始。贡献或合入 DSH 更新前阅读 [docs/project/CONTRIBUTING.md](docs/project/CONTRIBUTING.zh.md)、[测试](docs/testing.zh.md)与 [docs/project/UPSTREAM.md](docs/project/UPSTREAM.zh.md)。Alaira 源码变化见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 许可证
 

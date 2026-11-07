@@ -9,4 +9,4 @@ Alaira is built on DeepSeek Harness. Use these pages to distinguish available be
 - [Research objective and roadmap](roadmap.md): the future architecture proposed by the design paper.
 - [Publication boundary](publication.md): source, private data and release review.
 
-[Upstream maintenance](../../UPSTREAM.md) describes how to incorporate DSH updates while preserving ancestry, licenses and extension points.
+[Upstream maintenance](../project/UPSTREAM.md) describes how to incorporate DSH updates while preserving ancestry, licenses and extension points.

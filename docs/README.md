@@ -10,4 +10,4 @@ Start with [Alaira's guides](alaira/README.md) for setup, current implementation
 - [Subsystems](subsystems/README.md): the runtime services and their APIs.
 - [Public product guides](user/index.md): the inherited user documentation.
 
-Repository policy lives in [AGENTS.md](../AGENTS.md); contributions and upstream updates are covered by [CONTRIBUTING.md](../CONTRIBUTING.md) and [UPSTREAM.md](../UPSTREAM.md).
+Repository policy lives in [AGENTS.md](../AGENTS.md); contributions and upstream updates are covered by [docs/project/CONTRIBUTING.md](project/CONTRIBUTING.md) and [docs/project/UPSTREAM.md](project/UPSTREAM.md).

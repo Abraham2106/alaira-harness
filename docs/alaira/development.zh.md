@@ -44,4 +44,4 @@ pnpm run start:web --patch scripts/packaging/windows/defaults/cordis.patch.yml -
 
 使用根 `package.json` 声明的脚本；定向检查参见[测试指南](../testing.zh.md)。记录实际执行的检查，不要把旧证据当作新代码的证明。生成的 `lib`、Web `dist`、Node 依赖和构建缓存保持未跟踪。[Windows 打包](../../scripts/packaging/windows/README.zh.md)介绍独立托盘安装器。
 
-移动上游文件或修改共享契约前，先阅读 [UPSTREAM.md](../../UPSTREAM.md)。模型执行应置于适配器之后，保留 MIT 署名，使用通用测试数据，并记录服务商及运行时限制。
+移动上游文件或修改共享契约前，先阅读 [docs/project/UPSTREAM.md](../project/UPSTREAM.zh.md)。模型执行应置于适配器之后，保留 MIT 署名，使用通用测试数据，并记录服务商及运行时限制。

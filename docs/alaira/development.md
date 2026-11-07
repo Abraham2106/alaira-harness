@@ -44,4 +44,4 @@ Use `cordis.patch.yml` in the chosen home/profile for personal changes. Plugin c
 
 Use the scripts declared in root `package.json`; consult [testing](../testing.md) for focused checks. Report which checks ran, rather than treating previous evidence as proof of new code. Generated `lib`, web `dist`, Node dependencies and build caches stay untracked. [Windows packaging](../../scripts/packaging/windows/README.md) describes the separate tray installer.
 
-Read [UPSTREAM.md](../../UPSTREAM.md) before moving upstream files or changing shared contracts. Keep model execution behind adapters, preserve MIT attribution, use generic fixtures and document provider/runtime limitations.
+Read [docs/project/UPSTREAM.md](../project/UPSTREAM.md) before moving upstream files or changing shared contracts. Keep model execution behind adapters, preserve MIT attribution, use generic fixtures and document provider/runtime limitations.

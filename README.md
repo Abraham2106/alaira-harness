@@ -34,7 +34,7 @@ After building, follow the [isolated local startup recipe](docs/alaira/developme
 
 Public defaults disable telemetry and session uploads and use workspace permissions with approvals. Personal GPU/model choices, credentials and storage preferences stay in local configuration. Existing installations keep their settings. [`.env.example`](.env.example) lists supported process variables; it is a reference, not an automatically loaded configuration file.
 
-Read [SAFETY.md](SAFETY.md) before granting tools file or command access, and follow the [publication boundary](docs/alaira/publication.md). A local model still acts through the permissions granted to its harness.
+Read [docs/project/SAFETY.md](docs/project/SAFETY.md) before granting tools file or command access, and follow the [publication boundary](docs/alaira/publication.md). A local model still acts through the permissions granted to its harness.
 
 ## Research objective — future work
 
@@ -44,7 +44,7 @@ The complete self-improvement loop, protected editable surfaces and promotion ga
 
 ## Repository and contribution
 
-`packages/` contains plugins and libraries; `apps/` contains application carriers; `native/`, `python/` and `vendor/` retain their upstream roles. Start at the [documentation index](docs/README.md). Read [CONTRIBUTING.md](CONTRIBUTING.md), [testing](docs/testing.md) and [UPSTREAM.md](UPSTREAM.md) before contributing or integrating DSH changes. See [CHANGELOG.md](CHANGELOG.md) for Alaira's source changes.
+`packages/` contains plugins and libraries; `apps/` contains application carriers; `native/`, `python/` and `vendor/` retain their upstream roles. Start at the [documentation index](docs/README.md). Read [docs/project/CONTRIBUTING.md](docs/project/CONTRIBUTING.md), [testing](docs/testing.md) and [docs/project/UPSTREAM.md](docs/project/UPSTREAM.md) before contributing or integrating DSH changes. See [CHANGELOG.md](CHANGELOG.md) for Alaira's source changes.
 
 ## License
 

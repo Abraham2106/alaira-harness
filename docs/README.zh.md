@@ -10,4 +10,4 @@
 - [子系统](subsystems/README.zh.md)：运行时服务及其 API。
 - [产品指南](user/index.zh.md)：继承的用户文档。
 
-仓库规则见 [AGENTS.md](../AGENTS.md)；贡献和上游更新见 [CONTRIBUTING.md](../CONTRIBUTING.zh.md) 与 [UPSTREAM.md](../UPSTREAM.md)。
+仓库规则见 [AGENTS.md](../AGENTS.md)；贡献和上游更新见 [docs/project/CONTRIBUTING.md](project/CONTRIBUTING.zh.md) 与 [docs/project/UPSTREAM.md](project/UPSTREAM.zh.md)。
