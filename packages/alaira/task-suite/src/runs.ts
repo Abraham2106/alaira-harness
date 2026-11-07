@@ -62,9 +62,10 @@ export class EvaluationRuns {
   }
 
   /** Claim exactly one pending CPU-container run through an immediate transaction.
-   * @returns A new epoch, or undefined while another run is active/quarantined or the queue is empty.
+   * @param expectedId If provided, claim only when this run is next; never acquire someone else's work.
+   * @returns A new epoch, or undefined while busy, empty or a different run is next.
    */
-  claim():EvaluationRun|undefined{
+  claim(expectedId?:string):EvaluationRun|undefined{
     this.db.exec('BEGIN IMMEDIATE')
     try{
       if(this.db.prepare("SELECT id FROM runs WHERE state IN ('acquiring','running','quarantined') LIMIT 1").get()){
@@ -73,6 +74,7 @@ export class EvaluationRuns {
       const row=this.db.prepare("SELECT id FROM runs WHERE state='queued' ORDER BY created+CASE priority WHEN 'background' THEN 5000 ELSE 0 END,rowid LIMIT 1").get()
       if(!row){this.db.exec('COMMIT');return undefined}
       if(typeof row.id!=='string')throw new Error('Invalid retained run identity')
+      if(expectedId!==undefined&&row.id!==expectedId){this.db.exec('COMMIT');return undefined}
       this.db.prepare("UPDATE runs SET state='acquiring',epoch=epoch+1,cleanupConfirmed=0 WHERE id=? AND state='queued'").run(row.id)
       this.db.exec('COMMIT');return this.get(row.id)
     }catch(error){this.db.exec('ROLLBACK');throw error}
@@ -91,14 +93,28 @@ export class EvaluationRuns {
     if(actual.scriptHash!==this.hash(script))throw new Error('Candidate does not match the durable intent')
     const started=this.db.prepare("UPDATE runs SET state='running' WHERE id=? AND epoch=? AND state='acquiring'").run(owner.id,owner.epoch)
     if(started.changes!==1)throw new Error('Stale run epoch')
-    const result=await runner.run(script,signal,30000,(name)=>{
-      this.reserve(owner,name)
-    })
+    let result:IsolatedResult
+    try{
+      result=await runner.run(script,signal,30000,(name)=>{this.reserve(owner,name)})
+    }catch(error){
+      // A missing native observation cannot establish that this range is empty.
+      const current=this.get(owner.id)
+      if(current.epoch===owner.epoch&&current.state==='running')this.quarantine(current)
+      throw error
+    }
     const state=result.cleanupConfirmed?result.status:'quarantined'
     const updated=this.db.prepare("UPDATE runs SET state=?,outputHash=?,exitCode=?,cleanupConfirmed=?,interruption=? WHERE id=? AND epoch=? AND state='running'")
       .run(state,this.hash(result.stdout),result.exitCode,result.cleanupConfirmed?1:0,result.interruption,owner.id,owner.epoch)
     if(updated.changes!==1)throw new Error('Run ownership changed; result requires reconciliation')
     return result
+  }
+
+  /** Cancel only an unclaimed intent; never releases an active or quarantined range.
+   * @param id Host-assigned run identity.
+   * @returns Whether this call changed the pending record.
+   */
+  cancelQueued(id:string):boolean{
+    return this.db.prepare("UPDATE runs SET state='cancelled' WHERE id=? AND state='queued'").run(id).changes===1
   }
 
   /** Read a detached durable record; opening a second connection never takes over an active owner.
