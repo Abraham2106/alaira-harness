@@ -14,6 +14,9 @@
 
 不同引擎的覆盖和验证程度不同。依赖可选后端或实验评估前，先阅读[实现状态](docs/alaira/status.zh.md)。不包含权重、凭据或原生引擎二进制。准备完成的本地推理不需要云账号；首次下载需要联网，可选云提供商需要其凭据。
 
+<a id="run"></a>
+<a id="run-from-source"></a>
+
 ## 开发和运行
 
 使用 Node `^22.19.0 || >=24.0.0` 与 pnpm `11.28.5`。原生编译要求因平台而异，参见[开发设置](docs/alaira/development.zh.md)。
@@ -25,7 +28,7 @@ pnpm install --frozen-lockfile
 pnpm run build
 ```
 
-构建后按[隔离本地启动步骤](docs/alaira/development.zh.md#local-run)操作，使用 Alaira 公共 patch、私有 home 和回环监听地址。打开服务器输出的认证 URL；它保护本地访问，不是云注册。安装上游 npm CLI 不会安装此分支。独立安装器源码参见 [Windows 打包](scripts/packaging/windows/README.zh.md)。
+构建后按[隔离本地启动步骤](docs/alaira/development.zh.md)操作，使用 Alaira 公共 patch、私有 home 和回环监听地址。打开服务器输出的认证 URL；它保护本地访问，不是云注册。安装上游 npm CLI 不会安装此分支。独立安装器源码参见 [Windows 打包](scripts/packaging/windows/README.zh.md)。
 
 ## 配置与隐私
 

@@ -43,7 +43,7 @@ async function setup(chunks:StreamChunk[][]=[answer],native=false){
   const requests:GenerateOptions[]=[]
   const driver:ModelDriver={ metadata:{ apiVersion:1,id:brandString<DriverId>('scripted-fixture'),kind:'model',tools:'declarative',implementation:{ name:'scripted-fixture',version:'1' } },
     async *stream(request){requests.push(request);for(const chunk of chunks[requests.length-1]??[])yield chunk},
-    async listModels(){return[]},async resolveModel(){return undefined},async dispose(){},
+    async listModels(){return[]},async resolveModel(){throw new Error('Scripted fixture does not resolve model metadata')},async dispose(){},
   }
   const controller=new AbortController()
   const authority={ actor:brandString<AuditActorId>('evaluation-host'),policy:'evaluation-1',signal:controller.signal,alive:()=>!controller.signal.aborted }

@@ -14,6 +14,9 @@ A local-first workspace for running, using and evaluating AI models. **Built on 
 
 Engine coverage and qualification differ. See [implementation status](docs/alaira/status.md) before relying on an optional backend or an experimental evaluation feature. No weights, credentials or native engine binaries are included. Prepared local inference needs no cloud account; initial downloads need internet, and optional cloud providers require their own credentials.
 
+<a id="run"></a>
+<a id="run-from-source"></a>
+
 ## Develop and run
 
 Use Node `^22.19.0 || >=24.0.0` and pnpm `11.28.5`. Native compiler requirements depend on platform; follow [development setup](docs/alaira/development.md).
@@ -25,7 +28,7 @@ pnpm install --frozen-lockfile
 pnpm run build
 ```
 
-After building, follow the [isolated local startup recipe](docs/alaira/development.md#local-run). It selects Alaira's public patch, a private home and a loopback listener. Open the authentication URL printed by the server; this protects local access and is not cloud registration. Installing the upstream npm CLI does not install this fork. See [Windows packaging](scripts/packaging/windows/README.md) for the separate installer sources.
+After building, follow the [isolated local startup recipe](docs/alaira/development.md). It selects Alaira's public patch, a private home and a loopback listener. Open the authentication URL printed by the server; this protects local access and is not cloud registration. Installing the upstream npm CLI does not install this fork. See [Windows packaging](scripts/packaging/windows/README.md) for the separate installer sources.
 
 ## Configuration and privacy
 
