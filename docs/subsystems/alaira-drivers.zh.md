@@ -4,6 +4,8 @@
 
 [English](alaira-drivers.md) | 中文
 
+本地引擎调度器对进程内原生操作排序，为明确的用户工作提供相对近期自动准备任务的五秒优先偏移。它保留活动所有权，在用户明确 Load 时提升已排队的匹配 llama.cpp 准备任务，并让旧后台任务先于新到达的用户工作执行。取消等待者不会释放其他所有者。这一策略不持久化 GPU 所有权、不授权接管，也不证明原生卸载；持久 fencing 与资源回读仍是独立工作。
+
 可选的 [kernel-contracts](../../packages/alaira/kernel-contracts/README.zh.md) 服务提供 `ctx.alairaDrivers`，注册带版本的实现并返回声明，不探测或启动后端。模型操作复用 [LLM 流式协议](llm-streaming.zh.md)，委派执行复用[子 agent](../../packages/subagent/subagent/README.zh.md)的请求与所有权协议。驱动类型声明位于 `packages/alaira/kernel-contracts/src/types.ts`，不引入平行的消息或会话格式。
 
 注册插件通过 `ctx.effect` 管理返回的释放函数。清理期间或失败后解析会失败，标识保留至清理成功。元数据不能证明原生就绪，也不授予文件系统、网络或工具权限；这些职责仍属于原生资源所有者和工具执行流水线。

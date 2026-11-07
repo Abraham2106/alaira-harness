@@ -117,7 +117,7 @@ export class ChatResidency {
     return this.loadSelection(sessionId, selected, revision)
   }
 
-  private async loadSelection(sessionId: string, selected: ChatModelSelection, revision: number): Promise<ChatLoadState> {
+  private async loadSelection(sessionId: string, selected: ChatModelSelection, revision: number, priority: 'user' | 'background' = 'user'): Promise<ChatLoadState> {
     const key = JSON.stringify([selected.provider,selected.model])
     if (!this.engines.supports(selected.provider)) throw new Error('Select a supported local model before loading')
     if (revision !== this.actionRevision) return this.state(sessionId)
@@ -129,7 +129,7 @@ export class ChatResidency {
     this.loading.set(key, (this.loading.get(key) ?? 0) + 1)
     const started=performance.now()
     try {
-      await this.engines.load(selected, () => revision === this.actionRevision)
+      await this.engines.load(selected, () => revision === this.actionRevision, priority)
     }
     catch (error) { this.errors.set(key, error instanceof Error ? error.message : String(error)); throw error }
     finally {
@@ -175,7 +175,7 @@ export class ChatResidency {
     if(view!==this.viewRevision||action!==this.actionRevision)return
     const replacing = resident.length > 0 && !resident.some(row=>this.engines.matches(selected,row))
     if (this.preferences.autoLoadOnChatOpen || replacing || this.loading.size > 0) {
-      await this.loadSelection(sessionId, selected, ++this.actionRevision)
+      await this.loadSelection(sessionId, selected, ++this.actionRevision, 'background')
     }
   }
 

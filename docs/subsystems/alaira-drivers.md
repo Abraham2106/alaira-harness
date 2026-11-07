@@ -4,6 +4,8 @@ The optional [context policy](../../packages/alaira/context-policy/README.md) en
 
 English | [中文](alaira-drivers.zh.md)
 
+The local engine scheduler orders in-process native operations with a five-second preference for explicit user work over recent automatic preparation. It preserves active ownership, promotes an already queued matching llama.cpp preparation on explicit Load, and lets old background work precede new user arrivals. Cancelled waiters do not release other owners. This policy does not persist GPU ownership, authorize takeover or prove native unload; durable fencing and resource readback remain separate work.
+
 The optional [kernel-contracts](../../packages/alaira/kernel-contracts/README.md) service exposes `ctx.alairaDrivers`. It registers versioned implementations and reports declarations without probing or starting backends. Model operations reuse [LLM streaming](llm-streaming.md); delegated runs reuse the [subagent](../../packages/subagent/subagent/README.md) request and ownership protocol. Driver types are declared in `packages/alaira/kernel-contracts/src/types.ts`; they do not introduce a parallel message or session format.
 
 The registering plugin owns its returned disposer through `ctx.effect`. Resolution fails while cleanup is in progress or has failed, and the identity remains reserved until cleanup succeeds. Metadata does not certify native readiness or grant filesystem, network or tool permissions. Native resource owners and the tool execution pipeline retain those responsibilities.
