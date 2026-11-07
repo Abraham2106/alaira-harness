@@ -86,7 +86,7 @@ export function LocalEnginePanel({
       {(chat?.state==='loading'||chat?.state==='unloading')&&<progress aria-label={t(stateLabel)}/>}
       <div className={css.modelActions}>
         {selected?<Button variant="primary" disabled={waiting||Boolean(sessionId&&!chat?.supported)} onClick={()=>{if(loaded){close();return}void mutate('/activate',{ engine:selected.engine,model:selected.model })}}><IconPlayOutlineRegular/>{t(loaded?'useInChat':chat?.state==='error'?'retry':'chatLoad')}</Button>:<Button variant="primary" disabled={waiting} onClick={chooseModel}><IconPlayOutlineRegular/>{t('chooseModel')}</Button>}
-        {loaded&&sessionId&&<Button variant="ghost" disabled={waiting} onClick={()=>{void mutate('/chat/unload',{ sessionId })}}><IconStopFillRegular/>{t('chatUnload')}</Button>}
+        {(loaded||chat?.supported&&chat.state==='error')&&sessionId&&<Button variant="ghost" disabled={waiting} onClick={()=>{void mutate('/chat/unload',{ sessionId })}}><IconStopFillRegular/>{t('chatUnload')}</Button>}
         {selected&&<Button variant="ghost" disabled={busy} onClick={chooseModel}>{t('changeModel')}</Button>}
       </div>
       {model&&<details className={css.help}><summary>{t('modelDetails')}</summary><small>{model.name}</small>{model.path&&<small>{model.path}</small>}{chat?.executionProfile&&<small>{t('configuredContext')}: {chat.executionProfile.contextWindow.toLocaleString()} · {t('configuredOutput')}: {chat.executionProfile.maxTokens.toLocaleString()}</small>}</details>}

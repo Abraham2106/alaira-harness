@@ -102,6 +102,7 @@ it('keeps failed or unsupported local loads blocked, exposes diagnosis and retry
   expect(test.blocks.storeFor(sessionId).getSnapshot()).toBeDefined()
   test.emit({ ...ready, supported: false, state: 'error', canSend: false, error: 'Unsupported engine' })
   expect((screen.getByRole('button', { name: localModelsEn.chatLoad }) as HTMLButtonElement).disabled).toBe(true)
+  expect(screen.queryByRole('button', { name: localModelsEn.chatUnload })).toBeNull()
   test.close()
 })
 
@@ -111,6 +112,24 @@ it('asks for an engine when the directory is ready and no model is selected', ()
   expect(test.blocks.storeFor(sessionId).getSnapshot()?.reason).toBe(localModelsEn.chatChecking)
   act(() => { test.directory.set({ ...test.directory.getSnapshot(), current: null, pending: null, status: 'ready' }) })
   expect(test.blocks.storeFor(sessionId).getSnapshot()?.reason).toBe(localModelsEn.chatNoLocalModel)
+  test.close()
+})
+
+it('offers cleanup after a native error without treating the model as ready', async () => {
+  const test = fixture()
+  test.emit({ ...ready, state: 'error', canSend: false, error: 'Native cleanup is unconfirmed' })
+  let settle!: (value: unknown) => void
+  test.request.mockImplementationOnce(() => new Promise((resolve) => { settle = resolve }))
+  const unload = screen.getByRole('button', { name: localModelsEn.chatUnload }) as HTMLButtonElement
+  fireEvent.click(unload)
+  expect(test.request).toHaveBeenCalledWith('/chat/unload', { sessionId })
+  expect(unload.disabled).toBe(true)
+  expect(test.blocks.storeFor(sessionId).getSnapshot()).toBeDefined()
+  await act(async () => { settle({}); await Promise.resolve() })
+  test.emit({ ...ready, state: 'unloaded', canSend: false })
+  expect(screen.queryByRole('button', { name: localModelsEn.chatUnload })).toBeNull()
+  expect(screen.getByRole('button', { name: localModelsEn.chatLoad })).toBeTruthy()
+  expect(test.blocks.storeFor(sessionId).getSnapshot()).toBeDefined()
   test.close()
 })
 
