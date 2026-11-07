@@ -1,6 +1,7 @@
 /** Runtime delivery rejects unverified artifacts and archive entries outside its staging directory. */
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import { EventEmitter } from 'node:events'
 import { mkdtemp, mkdir, readFile, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -22,6 +23,33 @@ it('uses native per-slot context instead of requested or training context', () =
 const execute = promisify(execFile)
 const options = { contextWindow: 2048, gpuLayers: -1, startupTimeoutMs: 180000, idleSeconds: 300, promptCacheMiB: 256, device: 'auto' }
 const url = 'https://github.com/ggml-org/llama.cpp/releases/download/b123/llama-b123-bin-win-vulkan-x64.zip'
+
+it.each(['timeout', 'throw'] as const)('retains native ownership after stop %s and allows a confirmed retry', async (failure) => {
+  const engine = new LlamaCppLifecycle(await root(), options)
+  const endpoint = { baseURL: 'http://127.0.0.1:1/v1', apiKey: 'test-only', model: 'fixture' }
+  const child = Object.assign(new EventEmitter(), {
+    pid: 123, exitCode: null as number | null, signalCode: null,
+    kill: vi.fn(() => { if (failure === 'throw') throw new Error('fixture stop failed'); return true }),
+  })
+  Reflect.set(engine, 'owned', child)
+  Reflect.set(engine, 'endpoint', endpoint)
+  Reflect.set(engine, 'loadedModel', 'fixture')
+  vi.useFakeTimers()
+  try {
+    const rejection = expect(engine.stop()).rejects.toThrow(failure === 'throw' ? 'fixture stop failed' : 'Could not stop')
+    await vi.advanceTimersByTimeAsync(5000)
+    await rejection
+    expect(engine.current).toBe(endpoint)
+    expect(Reflect.get(engine, 'loadedModel')).toBe('fixture')
+    expect(child.listenerCount('exit')).toBe(0)
+    child.kill.mockImplementation(() => { child.exitCode = 0; child.emit('exit', 0); return true })
+    await expect(engine.stop()).resolves.toEqual({ ok: true })
+    expect(engine.current).toBeUndefined()
+    expect(Reflect.get(engine, 'owned')).toBeUndefined()
+    expect(Reflect.get(engine, 'loadedModel')).toBeUndefined()
+    expect(child.listenerCount('exit')).toBe(0)
+  } finally { vi.useRealTimers(); await engine.dispose() }
+})
 
 it('selects the named NVIDIA GPU even when the integrated GPU is listed first', () => {
   const inventory = 'Available devices:\n  Vulkan0: AMD Radeon(TM) Graphics (8042 MiB, 7639 MiB free)\n  Vulkan1: NVIDIA GeForce RTX 2050 (3962 MiB, 3367 MiB free)\n'
