@@ -40,6 +40,7 @@ Choose this backend when the child needs its own runtime, model, and tools in a 
 | `args` | `[]` | Command arguments |
 | `permission` | `reject` | Auto-answer permission requests by rejecting, or choosing the first `allow_once` or `allow_always` option (`allow`) |
 | `env` | `{}` | Explicit child environment layered over the credential-scrubbed parent environment |
+| `authMethod` | omitted | Explicit advertised ACP method id sent once after initialize; omission sends no authenticate request |
 | `disposeEofGraceMs` | `6000` | Grace after stdin EOF before platform termination |
 | `disposeGraceMs` | `3000` | Bound for observing structured process facts after failure and, on POSIX, the SIGTERM-to-SIGKILL grace |
 
@@ -66,7 +67,9 @@ A successful run returns the child's final streamed assistant text as the result
 
 ### Failure and recovery
 
-Startup requires the peer's `initialize.protocolVersion` to equal the mounted ACP SDK's `PROTOCOL_VERSION`. An incompatible negotiated version fails at `initialize` with a safe protocol diagnostic and private-process cleanup, before `session/new` or any task prompt. SDK package version and native product version are separate facts; this check does not certify either product compatibility or confinement. This client performs no `authenticate` exchange, so providers requiring it need additional integration. See the [upgrade guide](../../../docs/upgrade-guide/v0.2.1-rc.3/acp-protocol-negotiation/guide.md).
+Startup requires the peer's `initialize.protocolVersion` to equal the mounted ACP SDK's `PROTOCOL_VERSION`. An incompatible negotiated version fails at `initialize` with a safe protocol diagnostic and private-process cleanup, before `session/new` or any task prompt. SDK package version and native product version are separate facts; this check does not certify either product compatibility or confinement. See the [upgrade guide](../../../docs/upgrade-guide/v0.2.1-rc.3/acp-protocol-negotiation/guide.md).
+
+Optional `authMethod` is a nonempty identifier of at most 128 characters without control characters, explicitly selected by the owner and present in `initialize.authMethods`. The client sends only `{ methodId }`, once, before `session/new`; it never auto-selects a method or supplies account/token arguments. Unadvertised methods fail as `authenticate/configuration`; rejected exchanges fail as `authenticate/authentication` without copying peer text into the diagnostic. Both use startup rollback and caller cancellation. This is a protocol exchange, not credential discovery, login UI or account-status certification. Use only an already authorized noninteractive provider under qualified host confinement; interactive login remains unsupported. No shipped profile selects a method automatically.
 
 A spawn, initialization, or new-session failure rejects before publication, ordinarily after the managed range is proven quiescent. If cleanup also fails, the rejection preserves ordered safe startup and teardown facts without claiming whole-range quiescence. Non-cancellation errors expose only fixed provider, stage, and category facts; the original failure stays on the internal cause chain and in Host diagnostics. After publication, a prompt, transport, or early-process failure resolves as `error` with a safe diagnostic, while local cancellation resolves as `aborted` without failure detail.
 

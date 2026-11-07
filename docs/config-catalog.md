@@ -3612,6 +3612,8 @@ export interface Config {
    * ambient secrets do not leak implicitly.
    */
   env: Record<string, string>
+  /** Explicit advertised ACP authentication method; omitted sends no authenticate request. No account or token is inferred. */
+  authMethod?: string
   /**
    * Grace period (ms) for the child's EOF-driven quiesce on dispose — its
    * window to flush persistence and tear down its own nested subprocesses
