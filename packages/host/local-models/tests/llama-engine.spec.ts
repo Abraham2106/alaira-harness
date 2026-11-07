@@ -8,6 +8,7 @@ import { promisify } from 'node:util'
 import type { SubprocessSpawnSpec } from '@deepseek-ai/dsh-subprocess'
 import { afterEach, expect, it, vi } from 'vitest'
 import { extractLlamaArchive, LlamaCppLifecycle, llamaReleaseAsset, llamaDeviceId, llamaResidency } from '../src/llama-engine.ts'
+import { NativeModelOwnership } from '../src/native-ownership.ts'
 
 const roots: string[] = []
 
@@ -24,9 +25,10 @@ const execute = promisify(execFile)
 const options = { contextWindow: 2048, gpuLayers: -1, startupTimeoutMs: 180000, idleSeconds: 300, promptCacheMiB: 256, device: 'auto' }
 const url = 'https://github.com/ggml-org/llama.cpp/releases/download/b123/llama-b123-bin-win-vulkan-x64.zip'
 const processes = { spawn: () => { throw new Error('Unexpected native launch in installer fixture') } }
+const ownership = { claim: () => { throw new Error('Unexpected GPU claim in CPU fixture') }, assert: () => {}, release: () => {}, quarantine: () => {} }
 
 it.each(['timeout', 'throw', 'observation'] as const)('retains native ownership after stop %s and allows a confirmed retry', async (failure) => {
-  const engine = new LlamaCppLifecycle(await root(), options, processes)
+  const engine = new LlamaCppLifecycle(await root(), options, processes, ownership)
   const endpoint = { baseURL: 'http://127.0.0.1:1/v1', apiKey: 'test-only', model: 'fixture' }
   const handle = {
     terminate: vi.fn(() => { if (failure === 'throw') throw new Error('fixture stop failed') }),
@@ -50,7 +52,7 @@ it.each(['timeout', 'throw', 'observation'] as const)('retains native ownership 
 })
 
 it('does not equate direct process exit with an empty managed range', async () => {
-  const engine = new LlamaCppLifecycle(await root(), options, processes)
+  const engine = new LlamaCppLifecycle(await root(), options, processes, ownership)
   const handle = { terminate: vi.fn(), waitForExit: vi.fn().mockResolvedValue(false) }
   Reflect.set(engine, 'owned', { handle, exited: true })
   const status = await engine.status()
@@ -70,7 +72,7 @@ it('routes native launch and stop through the managed provider with explicit env
     waitForExit: vi.fn().mockResolvedValue(true),
   }
   const spawn = vi.fn((_spec: SubprocessSpawnSpec) => handle)
-  const engine = new LlamaCppLifecycle(await root(), { ...options, gpuLayers: 0 }, { spawn })
+  const engine = new LlamaCppLifecycle(await root(), { ...options, gpuLayers: 0 }, { spawn }, ownership)
   Reflect.set(engine, 'runtime', { executable: 'fixture.exe', version: 'fixture' })
   vi.stubEnv('HF_TOKEN', 'fixture-not-a-real-credential')
   vi.stubEnv('LLAMA_API_KEY', 'fixture-ambient-key')
@@ -88,6 +90,49 @@ it('routes native launch and stop through the managed provider with explicit env
     expect(handle.waitForExit).toHaveBeenCalledWith(expect.any(AbortSignal))
     expect(engine.current).toBeUndefined()
   } finally { vi.unstubAllEnvs(); await engine.dispose() }
+})
+
+it('keeps the durable GPU claim through an unconfirmed stop and releases after confirmed range exit', async () => {
+  const directory = await root(), path = join(directory, 'gpu.sqlite')
+  const owner = new NativeModelOwnership(path), other = new NativeModelOwnership(path)
+  const done = Promise.withResolvers<{ exitCode: number; signal: null }>()
+  const handle = {
+    stdin: undefined, stdout: undefined, stderr: undefined, control: undefined, collected: {}, done: done.promise,
+    terminate: () => { done.resolve({ exitCode: 0, signal: null }) },
+    waitForExit: vi.fn().mockResolvedValue(false),
+  }
+  const engine = new LlamaCppLifecycle(directory, { ...options, gpuLayers: 1 }, { spawn: () => handle }, owner)
+  Reflect.set(engine, 'runtime', { executable: 'fixture.exe', version: 'fixture' })
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ data: [{ id: 'fixture' }] })))
+  try {
+    const model = { id: 'fixture', name: 'fixture', path: 'fixture.gguf' }
+    await engine.startModel(model)
+    expect(() => other.claim()).toThrow('Another Harness boot')
+    await expect(engine.stop()).rejects.toThrow('process range')
+    expect(() => other.claim()).toThrow('cleanup is unconfirmed')
+    expect(await engine.status()).toMatchObject({ ownedProcess: true, residency: 'error', error: expect.stringContaining('quarantined') })
+    await expect(engine.startModel(model)).rejects.toThrow('quarantined')
+    handle.waitForExit.mockResolvedValue(true)
+    await engine.stop()
+    const next = other.claim()
+    expect(next.epoch).toBe(2)
+    other.release(next)
+  } finally { handle.waitForExit.mockResolvedValue(true); await engine.dispose(); owner.close(); other.close() }
+})
+
+it('retains startup intent when the provider throws without returning an observable range', async () => {
+  const directory = await root(), path = join(directory, 'gpu.sqlite')
+  const owner = new NativeModelOwnership(path), other = new NativeModelOwnership(path)
+  const engine = new LlamaCppLifecycle(directory, { ...options, gpuLayers: 1 }, {
+    spawn: () => { throw new Error('fixture provider failed before returning ownership') },
+  }, owner)
+  Reflect.set(engine, 'runtime', { executable: 'fixture.exe', version: 'fixture' })
+  try {
+    await expect(engine.startModel({ id: 'fixture', name: 'fixture', path: 'fixture.gguf' })).rejects.toThrow('provider failed')
+    expect(() => other.claim()).toThrow('cleanup is unconfirmed')
+    await expect(engine.stop()).rejects.toThrow('reconciliation is required')
+    await expect(engine.dispose()).rejects.toThrow('reconciliation is required')
+  } finally { owner.close(); other.close() }
 })
 
 it('selects the named NVIDIA GPU even when the integrated GPU is listed first', () => {
@@ -120,7 +165,7 @@ it('rejects an oversized or mismatched release asset before downloading it', () 
 })
 
 it('reports a missing runtime without claiming an active process or leaking a server capability', async () => {
-  const engine = new LlamaCppLifecycle(await root(), options, processes)
+  const engine = new LlamaCppLifecycle(await root(), options, processes, ownership)
   const status = await engine.status()
   expect(status).toMatchObject({ installed: false, ownedProcess: false, loadedModel: null, autoFit: true, contextWindow: 2048 })
   expect(status).not.toHaveProperty('apiKey')
@@ -136,7 +181,7 @@ it.skipIf(process.platform !== 'win32' || process.arch !== 'x64')('rejects corru
   const artifact = new Response(payload)
   Object.defineProperty(artifact, 'url', { value: url })
   vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json(releases('a'.repeat(64), payload.length))).mockResolvedValueOnce(artifact))
-  const engine = new LlamaCppLifecycle(directory, options, processes)
+  const engine = new LlamaCppLifecycle(directory, options, processes, ownership)
   await expect(engine.install()).rejects.toThrow('verification failed')
   expect((await engine.status()).installation.status).toBe('failed')
   expect(await readdir(directory)).toEqual([])
@@ -149,7 +194,7 @@ it.skipIf(process.platform !== 'win32' || process.arch !== 'x64')('joins concurr
     init.signal!.addEventListener('abort', () => reject(init.signal!.reason), { once: true })
   }))
   vi.stubGlobal('fetch', calls)
-  const engine = new LlamaCppLifecycle(directory, options, processes)
+  const engine = new LlamaCppLifecycle(directory, options, processes, ownership)
   const first = engine.install()
   const second = engine.install()
   const result = Promise.allSettled([first, second])

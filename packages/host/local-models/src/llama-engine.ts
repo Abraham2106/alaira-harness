@@ -1,6 +1,7 @@
 /** App-owned llama.cpp installation and authenticated loopback model server. */
 import { execFile } from 'node:child_process'
 import type { SubprocessHandle, SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
+import type { NativeClaim, NativeModelOwnership } from './native-ownership.ts'
 import { createHash, randomBytes } from 'node:crypto'
 import { createServer } from 'node:net'
 import { access, lstat, mkdir, mkdtemp, open, readFile, rename, rm, writeFile } from 'node:fs/promises'
@@ -158,7 +159,7 @@ export class LlamaCppLifecycle {
   private installation: Installation = { status: 'idle', receivedBytes: 0, totalBytes: 0 }
   private installing: Promise<{ installed: true; version: string }> | undefined
   private installController: AbortController | undefined
-  private owned: { handle: SubprocessHandle; exited: boolean } | undefined
+  private owned: { handle?: SubprocessHandle; exited: boolean; claim?: NativeClaim } | undefined
   private endpoint: LlamaCppEndpoint | undefined
   private loadedModel: string | undefined
   private starting = false
@@ -174,7 +175,7 @@ export class LlamaCppLifecycle {
   private effectiveCacheType:'q8_0'|'f16'='q8_0'
   private effectiveDevice:string
 
-  constructor(private readonly directory: string, private readonly options: LlamaCppOptions, private readonly processes: Pick<SubprocessRuntime, 'spawn'>) {
+  constructor(private readonly directory: string, private readonly options: LlamaCppOptions, private readonly processes: Pick<SubprocessRuntime, 'spawn'>, private readonly ownership: Pick<NativeModelOwnership, 'claim' | 'assert' | 'quarantine' | 'release'>) {
     this.effectiveContext=options.contextWindow
     this.effectiveDevice=options.device
     if (!isAbsolute(directory)) throw new Error('llama.cpp runtime directory must be absolute')
@@ -212,7 +213,11 @@ export class LlamaCppLifecycle {
     catch (error) { this.error = error instanceof Error ? error.message : String(error) }
     let sleeping = false
     let probeError: string | undefined
-    if (this.current) {
+    if (this.owned?.claim) {
+      try { this.ownership.assert(this.owned.claim) }
+      catch (error) { probeError = error instanceof Error ? error.message : String(error) }
+    }
+    if (this.current && !probeError) {
       try { sleeping = await this.isSleeping(this.current) }
       catch (error) { probeError = error instanceof Error ? error.message : String(error) }
     }
@@ -322,6 +327,7 @@ export class LlamaCppLifecycle {
   startModel(model: LlamaCppModel): Promise<LlamaCppEndpoint> {
     const operation = this.operations.then(async () => {
       if (this.closed) throw new Error('llama.cpp manager is shutting down')
+      if (this.owned?.claim) this.ownership.assert(this.owned.claim)
       const current = this.current
       if (current?.model === model.id && this.effectiveContext===(model.profile?.contextWindow??this.options.contextWindow)) {
         if (await this.isSleeping(current)) {
@@ -385,8 +391,16 @@ export class LlamaCppLifecycle {
       this.device = llamaDeviceId(inventory.stdout + '\n' + inventory.stderr, gpuDevice)
       args.push('--device', this.device)
     }
-    const child = this.processes.spawn({ argv: [resolve(this.directory, this.runtime.executable), ...args], stdio: { stdin: 'ignore', stdout: 'pipe', stderr: 'pipe' }, graceMs: 1000, requireOwnedRange: true, cwd: this.directory, env: childEnvironment({ LLAMA_API_KEY: apiKey }) })
-    const owned = { handle: child, exited: false }
+    const claim = cpu ? undefined : this.ownership.claim()
+    if (claim) this.owned = { exited: true, claim }
+    let child: SubprocessHandle
+    try {
+      child = this.processes.spawn({ argv: [resolve(this.directory, this.runtime.executable), ...args], stdio: { stdin: 'ignore', stdout: 'pipe', stderr: 'pipe' }, graceMs: 1000, requireOwnedRange: true, cwd: this.directory, env: childEnvironment({ LLAMA_API_KEY: apiKey }) })
+    } catch (error) {
+      if (claim) this.ownership.quarantine(claim)
+      throw error
+    }
+    const owned = { handle: child, exited: false, ...claim ? { claim } : {} }
     this.owned = owned
     this.endpoint = undefined
     this.loadedModel = undefined
@@ -448,8 +462,15 @@ export class LlamaCppLifecycle {
   private async stopOwned(): Promise<void> {
     const owned = this.owned
     if (!owned) return
-    owned.handle.terminate()
-    if (!await owned.handle.waitForExit(AbortSignal.timeout(5000))) throw new Error('Could not stop the app-owned llama.cpp process range')
+    if (!owned.handle) throw new Error('Native startup has no observable range; reconciliation is required before release')
+    try {
+      owned.handle.terminate()
+      if (!await owned.handle.waitForExit(AbortSignal.timeout(5000))) throw new Error('Could not stop the app-owned llama.cpp process range')
+    } catch (error) {
+      if (owned.claim) this.ownership.quarantine(owned.claim)
+      throw error
+    }
+    if (owned.claim) this.ownership.release(owned.claim)
     if (this.owned === owned) {
       this.owned = undefined
       this.endpoint = undefined
