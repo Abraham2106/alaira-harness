@@ -8,8 +8,12 @@ import { writeFile,readFile,mkdir } from 'node:fs/promises'
 import { join,resolve,dirname } from 'node:path'
 import { fileURLToPath,pathToFileURL } from 'node:url'
 
-/** Run synthetic chat/tool input through the real Gateway, controller, AgentLoop and audit. */
-export async function exerciseWebProfile({ key,model,home,policy,evidence,synthetic=false,contextPolicy=false,restoreContext=false }){
+/** Run chat/tool input through the supported Gateway, controller, AgentLoop and audit.
+ * Test-owned patches and afterChecks extend the same temporary profile; authentication is not bypassed.
+ * The total model request bound defaults to three and cannot exceed five, including added native checks.
+ */
+export async function exerciseWebProfile({ key,model,home,policy,evidence,synthetic=false,contextPolicy=false,restoreContext=false,patchRows=[],afterChecks,maxModelRequests=3 }){
+  assert(Number.isSafeInteger(maxModelRequests)&&maxModelRequests>=1&&maxModelRequests<=5,'Invalid smoke request bound')
   assert(!contextPolicy||synthetic,'Context profile smoke only supports the offline synthetic provider')
   assert(!restoreContext||contextPolicy,'Restoration requires the context fixture')
   const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),cwd=join(home,'workspace')
@@ -61,7 +65,7 @@ export async function apply(ctx){
   let calls=0
   ctx.on('agent/request',async(_payload,next)=>({...await next(),maxTokens:512}))
   ctx.on('llm/stream',async function*(request,next){
-    if(++calls>3)throw new Error('Live web smoke request limit')
+    if(++calls>${maxModelRequests})throw new Error('Live web smoke request limit')
     yield* next()
   },true)
   ctx.tools.register(defineTool({name:'echo_probe',description:'Harmless validation echo. No file or command access.',
@@ -104,6 +108,7 @@ export async function apply(ctx){
     ] },
     ],
   ]
+  rows.push(...patchRows)
   await mkdir(dirname(patch),{recursive:true})
   if(!restoreContext)await writeFile(patch,JSON.stringify(rows))
   else assert((await readFile(patch,'utf8')).includes('checkpoint-context'),'Missing saved context profile')
@@ -249,6 +254,7 @@ export async function apply(ctx){
     finally{db.close()}
     evidence.checks.push({ name:'shipped-web-gateway-session-tool',passed:true,anonymousStatus:anon.status,
       durationMs:Math.round(performance.now()-start),pageRecordCount:page.records.length,browserInteraction:false })
+    await afterChecks?.({ origin,cookie,rpc })
     evidence.webStage='completed'
   }catch(error){
     evidence.webFailure={ kind:error.name,code:error.code,assertion:error.code==='ERR_ASSERTION'?String(error.message).split('\n')[0]:undefined }
