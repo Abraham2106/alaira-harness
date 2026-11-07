@@ -9,6 +9,8 @@ export { normalizeTaskPath } from './path.ts'
 export { evaluateTask } from './runner.ts'
 export { DockerEvaluationRunner } from './isolation.ts'
 export { EvaluationRuns } from './runs.ts'
+export { ModelTaskEvaluator } from './model-evaluation.ts'
+export type { ModelEvaluationAuthority,ModelEvaluationResult } from './model-evaluation.ts'
 export { verify } from './verifiers.ts'
 export type {
   IsolationConfig,

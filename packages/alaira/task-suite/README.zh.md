@@ -9,7 +9,7 @@ kind: "package-library"
 
 ## 概述
 
-`@deepseek-ai/dsh-alaira-task-suite` 加载带版本的任务清单并应用确定性验证器。目录加载与 `evaluateTask` 只检查数据。可选的 `DockerEvaluationRunner` 和 `EvaluationRuns` 在隔离容器中执行候选脚本，并持久化 CPU 运行准入；这些 API 不调用 Harness 模型驱动，也不声称模型基线。
+`@deepseek-ai/dsh-alaira-task-suite` 加载带版本的任务清单并应用确定性验证器。目录加载与 `evaluateTask` 只检查数据。可选的 `DockerEvaluationRunner` 和 `EvaluationRuns` 在隔离容器中执行脚本，并持久化 CPU 运行准入。`ModelTaskEvaluator` 将借用的模型驱动接入这些运行及主机审计日志；这些 API 均不会自动认证模型基线。
 
 ## 使用本包
 
@@ -65,9 +65,17 @@ kind: "package-library"
 
 `EvaluationRuns(path, maximum)` 默认保留 10,000 条记录，达到上限后拒绝新准入。它使用独立版本化 SQLite 数据库、即时事务与 epoch 条件更新。同时仅允许一个 CPU 容器运行处于 acquiring/running；隔离状态阻塞队列。待处理用户任务获得五秒的老化优势。`enqueue` 保存版本化任务引用与脚本哈希；`claim` 获取新 epoch；`execute` 核对持久化哈希、防止重复分派，并在创建前记录容器名。结果只保留输出哈希和原生结果，不保留脚本或输出内容。
 
-打开存储不会接管其他所有者。`quarantine` 增加 epoch，但不声明原生资源已释放。不会自动重放中断副作用，也不会自动解除隔离。调用方须保留候选输入以供显式重试。这些 CPU 运行 epoch 不获取或释放 GPU 所有权。
+打开存储不会接管其他所有者。`claim(expectedId)` 仅在指定任务排在下一位时领取；`cancelQueued(id)` 仅取消待领取任务，不能释放活动范围。`quarantine` 增加 epoch，但不声明原生资源已释放。不会自动重放中断副作用，也不会自动解除隔离。调用方须保留候选输入以供显式重试。这些 CPU 运行 epoch 不获取或释放 GPU 所有权。
 
 原生进程完成与验证器成功相互独立。将有界输出产物交给 `evaluateTask`；退出码为零不会自动产生任务通过或模型基线。`IsolatedResult` 报告退出、清理及取消、超时、输出上限观察；`EvaluationRun` 保留持久化 epoch 和不含内容的结果。
+
+## 主机中介模型评估
+
+在可信主机代码中显式创建 `ModelTaskEvaluator(audit, runs, runner)`，调用 `evaluate(task, driver, request, authority)`。它支持文本任务，借用已获准的 `ModelDriver`，并将请求工具声明替换为唯一的 `run_isolated`。固定的模型可见说明为：“Run a shell script in a disposable CPU container. No network, host files or GPU. Each call starts with an empty workspace.” 参数只能包含一个不超过 64 KiB UTF-8 的 script。未知工具和额外字段被拒绝；不会注册会话权限、主机 shell 工具或 RPC。
+
+主机提供 actor、policy 版本、撤销信号和同步存活检查。决策持久化后才分派，并再次检查权限。模型和工具各自的决策与结果共用操作标识。审计写入失败会使该 evaluator 实例永久停止接收工作，即便 writer 恢复也不会恢复权限。非法调用记录拒绝，不在主机执行。取消传给借用的驱动及容器 runner；不配合取消的驱动仍被等待，因此 120 秒信号不证明原生工作已终止。
+
+每次评估最多八次模型请求、八次工具调用，序列化请求、chunk 及工具结果累计最多 1 MiB，包含包装和多字节文本。每个请求必须有唯一显式终止 chunk。脚本通过持久化 CPU 队列运行；竞争时仅取消本次新建且未领取的 intent，并拒绝执行，不领取他人任务。清理不确定时保持隔离状态。每次工具调用创建新容器，前一次文件不会保留。结果仅公开 verifier 结果、驱动声明、步数及 run ID，不持久化 prompt、script 或输出正文。verifier 保持 `synthetic`/`baseline:false`；原生模型身份、可重复性、质量聚合及 GPU 所有权仍须单独举证。
 
 ## 边界
 
@@ -76,7 +84,7 @@ kind: "package-library"
 ## 已知限制与后续工作
 
 - 目录验证不授权模型、shell、Git 或工作区访问；隔离执行须显式使用 runner API。
-- 模型基线、GPU 调度、自动恢复、CLI 适配器和结果聚合仍是独立工作。Docker 隔离不证明主机工具受限，也不启用任意评估会话。
+- 原生模型基线、GPU 调度、自动恢复、CLI 适配器和结果聚合仍是独立工作。Docker 隔离与显式模型中介不启用任意评估会话，也不限制已有主机工具。
 - 路径检查只清理清单键，不能证明未来的宿主会安全执行候选。
 - 验证器语义刻意保持最小：不支持正则、补丁应用、二进制文件或重命名检测。
 - 本库已纳入宿主 TypeScript 引用、源码别名和工作区锁文件，但未挂载到运行时配置。示例任务只随仓库提供；调用方自行传入目录。

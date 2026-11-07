@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-`@deepseek-ai/dsh-alaira-task-suite` loads versioned task manifests and applies deterministic verifiers. Catalog loading and `evaluateTask` only inspect data. Optional `DockerEvaluationRunner` and `EvaluationRuns` execute candidate scripts in isolated containers with durable CPU-run admission; these APIs do not invoke Harness model drivers or claim a model baseline.
+`@deepseek-ai/dsh-alaira-task-suite` loads versioned task manifests and applies deterministic verifiers. Catalog loading and `evaluateTask` only inspect data. Optional `DockerEvaluationRunner` and `EvaluationRuns` execute scripts in isolated containers with durable CPU-run admission. `ModelTaskEvaluator` connects a borrowed model driver to those runs and the host audit ledger; none of these APIs automatically certifies a model baseline.
 
 ## Use this package
 
@@ -65,9 +65,17 @@ The repository fixture `fixtures/isolation.Dockerfile` builds a minimal shell im
 
 `EvaluationRuns(path, maximum)` defaults to 10,000 retained records and rejects further admission at the bound. It uses its own versioned SQLite database, immediate transactions and epoch-checked transitions. Only one CPU-container run is acquiring/running at a time; quarantine blocks the queue. Pending user work gets a five-second aging advantage. `enqueue` stores a versioned task reference and script hash; `claim` acquires a new epoch; `execute` checks the persisted hash, prevents duplicate dispatch and records the container name before creation. Results retain only output hashes and native outcomes, never script/output content.
 
-Opening storage never takes over another owner. `quarantine` increments the epoch without declaring native resources free. Interrupted effects are not automatically replayed and there is no automatic quarantine release. The caller must retain candidate input for an explicit retry. These CPU-run epochs do not acquire or release GPU ownership.
+Opening storage never takes over another owner. `claim(expectedId)` only claims when that intent is next; `cancelQueued(id)` cancels only pending work and cannot release an active range. `quarantine` increments the epoch without declaring native resources free. Interrupted effects are not automatically replayed and there is no automatic quarantine release. The caller must retain candidate input for an explicit retry. These CPU-run epochs do not acquire or release GPU ownership.
 
 Native process completion is separate from verifier success. Feed bounded output artifacts to `evaluateTask`; a zero exit code never creates a task pass or a model baseline. `IsolatedResult` reports exit, cleanup and cancellation/deadline/output-limit observations; `EvaluationRun` retains the durable epoch and content-free outcome.
+
+## Host-mediated model evaluation
+
+Construct `ModelTaskEvaluator(audit, runs, runner)` explicitly in trusted host code and call `evaluate(task, driver, request, authority)`. It supports text tasks, borrows the admitted `ModelDriver` and replaces request tool declarations with one fixed `run_isolated` tool. Its exact model-visible description is: “Run a shell script in a disposable CPU container. No network, host files or GPU. Each call starts with an empty workspace.” Only an object containing one UTF-8 script of at most 64 KiB is accepted. Unknown tools and extra fields are denied; no session authority, shell tool or RPC is registered.
+
+The host supplies actor, policy revision, revocation signal and a synchronous liveness check. Decisions commit before dispatch and authority is rechecked afterward. Model and tool outcomes share their respective operation identities. Audit write failure makes this evaluator instance unusable, including after writer recovery. Malformed/forbidden calls produce a denial, never host dispatch. Cancellation reaches the borrowed driver and container runner; a non-cooperative driver remains awaited, so the 120-second signal is not proof of native termination.
+
+Each evaluation allows at most eight model requests, eight tool calls and 1 MiB of cumulative serialized request/chunk/tool-result traffic, including wrappers and multibyte text. Exactly one explicit terminal chunk is required per request. Scripts use the durable CPU queue; contention cancels only the new unclaimed intent and rejects without claiming another run. Uncertain cleanup remains quarantined. Every tool call uses a fresh container: prior files are unavailable to later calls. Results expose verifier output, driver declaration, step count and run IDs, without persisting prompt/script/output bodies. The verifier retains `synthetic`/`baseline:false`; native model identity, repeatability, aggregate quality and GPU ownership require separate evidence.
 
 ## Boundaries
 
@@ -76,7 +84,7 @@ Path normalization rejects absolute paths, drive letters, empty segments, `.`/`.
 ## Known Limitations and Deferred Work
 
 - Catalog verification does not authorize model, shell, Git or workspace access; isolated execution requires the explicit runner API.
-- Model baselines, GPU scheduling, automatic recovery, CLI adapters and result aggregation remain separate work. Docker isolation does not establish host-tool confinement or enable arbitrary evaluation sessions.
+- Native model baselines, GPU scheduling, automatic recovery, CLI adapters and result aggregation remain separate work. Docker isolation and the explicit model mediator do not enable arbitrary evaluation sessions or confine existing host tools.
 - Path checks sanitize manifest keys and cannot prove that a future host executes candidates safely.
 - Verifier semantics are intentionally small: no regex, patch application, binary files or rename detection.
 - Host TypeScript references, source aliases and the workspace lockfile include this library. No runtime profile mounts it. The example `tasks/` directory is repository-only; callers supply their own catalog directory.

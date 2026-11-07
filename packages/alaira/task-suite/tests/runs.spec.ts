@@ -67,6 +67,18 @@ it('enforces the retention bound across connections without deleting prior inten
   expect(second.get(first.id).scriptHash).toBe(first.scriptHash)
 })
 
+it('quarantines an unexpected backend rejection without guessing that its native range is empty',async()=>{
+  const { store }=await setup()
+  store.enqueue('fixture@1','exit 0')
+  const lease=store.claim()!
+  await expect(store.execute(lease,'exit 0',{ async run(_script,_signal,_timeout,reserve){
+    await reserve?.('uncertain-native-range')
+    throw new Error('native transport lost')
+  } })).rejects.toThrow('transport lost')
+  expect(store.get(lease.id)).toMatchObject({ state:'quarantined',epoch:2,cleanupConfirmed:false,container:'uncertain-native-range' })
+  expect(store.claim()).toBeUndefined()
+})
+
 it('rejects an old owner publishing after fencing without releasing quarantine (state-only backend)',async()=>{
   const { store,second }=await setup(),started=Promise.withResolvers<undefined>(),finish=Promise.withResolvers<IsolatedResult>()
   const backend:Pick<DockerEvaluationRunner,'run'>={
