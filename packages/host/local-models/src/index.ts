@@ -23,6 +23,7 @@ import { CatalogueCache } from './catalog-cache.ts'
 import { ollamaBlobPresent, OllamaLifecycle } from './engines.ts'
 import { OllamaChatRuntime } from './ollama-chat-runtime.ts'
 import { LlamaCppLifecycle } from './llama-engine.ts'
+import { NativeModelOwnership } from './native-ownership.ts'
 import { LlamaCppAdapter } from './llama-adapter.ts'
 import { LocalEngineScheduler } from './engine-scheduler.ts'
 import { llamaEngine } from './llama-driver.ts'
@@ -168,7 +169,8 @@ export function apply(ctx: Context, config: Config) {
     const variant=definitions.resolve(entry.sha256);if(variant&&!variant.engines.includes('qvac'))throw new Error('This model definition does not declare QVAC support')
     return variant?.engineDefaults?.qvac??{ load:{},generation:{} }
   })
-  const llamaRuntime = new LlamaCppPool(() => new LlamaCppLifecycle(join(config.dataDirectory,'engines','llama.cpp'),{ contextWindow:config.llamaContextWindow,gpuLayers:config.llamaGpuLayers,startupTimeoutMs:config.llamaStartupTimeoutMs,idleSeconds:config.llamaIdleSeconds,promptCacheMiB:config.llamaPromptCacheMiB,device:config.llamaDevice }, ctx.subprocess))
+  const nativeOwnership = new NativeModelOwnership(join(config.dataDirectory,'gpu-ownership.v1.sqlite'))
+  const llamaRuntime = new LlamaCppPool(() => new LlamaCppLifecycle(join(config.dataDirectory,'engines','llama.cpp'),{ contextWindow:config.llamaContextWindow,gpuLayers:config.llamaGpuLayers,startupTimeoutMs:config.llamaStartupTimeoutMs,idleSeconds:config.llamaIdleSeconds,promptCacheMiB:config.llamaPromptCacheMiB,device:config.llamaDevice }, ctx.subprocess,nativeOwnership))
   const lmStudio = new LMStudioEngine({
     baseURL: config.lmStudioBaseURL,
     contextWindow: config.lmStudioContextWindow,
@@ -308,6 +310,7 @@ export function apply(ctx: Context, config: Config) {
     return async () => {
       const results=await Promise.allSettled([library.close(),...localDrivers.map(driver=>driver.dispose())])
       const failures=results.filter(result=>result.status==='rejected').map((result):unknown=>result.reason)
+      try { nativeOwnership.close() } catch (error) { failures.push(error) }
       if(failures.length)throw new AggregateError(failures,'Local engine cleanup failed')
     }
   })
