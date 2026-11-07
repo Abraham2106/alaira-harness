@@ -27,7 +27,8 @@ export function llamaEngine(pool:LlamaCppPool,adapter:LlamaCppAdapter,model?:Mod
         default:return { state:'unknown',source:'unavailable',...error }
       }
     },
-    load:id=>adapter.prepare(id),prepare:id=>adapter.prepare(id),cancelPreparation:id=>adapter.cancelPreparation(id),
-    unload:id=>pool.stop(id),residents:async()=>pool.residentModels,resize:maximum=>pool.resize(maximum),
+    load:id=>adapter.prepare(id),prepare:(id,priority)=>adapter.prepare(id,priority),
+    cancelPreparation:(id)=>{adapter.cancelPreparation(id)},
+    unload:id=>pool.stop(id),residents:()=>Promise.resolve(pool.residentModels),resize:maximum=>pool.resize(maximum),
   }
 }

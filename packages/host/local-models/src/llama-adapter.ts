@@ -5,7 +5,7 @@ import type { GenerateOptions, LlmModelInfo, LlmResolvedModelInfo, StreamChunk, 
 import type { LlamaCppLifecycle, LlamaCppEndpoint } from './llama-engine.ts'
 import type { ModelDefaults } from './model-definitions.ts'
 import type { ExecutionParameters } from './execution-profiles.ts'
-import { LocalEngineScheduler } from './engine-scheduler.ts'
+import { LocalEngineScheduler, type EnginePriority } from './engine-scheduler.ts'
 
 /** A library record whose bytes the library verifies before starting inference. */
 export interface LlamaModel { id: string; name: string; path: string }
@@ -32,6 +32,7 @@ function client(endpoint: Endpoint): OpenAI {
  * @returns Fulfillment after a nonempty chat response.
  */
 export async function probeLocalChat(endpoint:LlamaCppEndpoint,signal:AbortSignal):Promise<void>{
+  // oxlint-disable-next-line typescript/no-deprecated -- the working llama.cpp compatibility protocol uses max_tokens.
   const response=await client(endpoint).chat.completions.create({ model:endpoint.model,messages:[{ role:'user',content:'Reply with OK.' }],max_tokens:16,temperature:0,...{ chat_template_kwargs:{ enable_thinking:false } } },{ signal })
   if(!response.choices[0]?.message.content?.trim())throw new LlmError('The native model did not produce a chat response.','INVALID_RESPONSE')
 }
@@ -81,8 +82,8 @@ export class LlamaCppAdapter extends LlmAdapter {
 
   override providerInfo(provider: string) { return { id: provider, name: 'llama.cpp local' } }
 
-  override async listModels(provider: string): Promise<readonly LlmModelInfo[]> {
-    return this.models().map(model => ({ provider, id: model.id, name: model.name, inputModalities: ['text'] }))
+  override listModels(provider: string): Promise<readonly LlmModelInfo[]> {
+    return Promise.resolve(this.models().map(model => ({ provider, id: model.id, name: model.name, inputModalities: ['text'] })))
   }
 
   override async resolveModel(provider: string, id: string): Promise<LlmResolvedModelInfo> {
@@ -94,16 +95,20 @@ export class LlamaCppAdapter extends LlmAdapter {
 
   /** Preload or wake a chat's model without generating text or evicting a ready prompt cache.
    * @param model Registered library model id selected by the opened chat.
+   * @param priority Automatic chat opening uses background; explicit Load promotes an already queued preparation.
    * @returns Fulfillment when ready or superseded by another chat; consecutive opens of the same chat join preparation.
    */
-  prepare(model: string): Promise<void> {
+  prepare(model: string, priority: EnginePriority = 'user'): Promise<void> {
     const pending = this.preparing
-    if (pending?.model === model) return pending.operation
+    if (pending?.model === model) {
+      if (priority === 'user') this.scheduler.promote(pending.controller.signal)
+      return pending.operation
+    }
     pending?.controller.abort()
     const controller = new AbortController()
     const operation = (async () => {
       try {
-        for await (const _chunk of this.exclusive(model, async function* () {}, controller.signal)) {
+        for await (const _chunk of this.exclusive(model, async function* () {}, controller.signal, undefined, priority)) {
           /* Loading has no conversation output. */
         }
         if (!controller.signal.aborted) this.preparationError = undefined
@@ -161,16 +166,17 @@ export class LlamaCppAdapter extends LlmAdapter {
     action: (endpoint: Endpoint, signal: AbortSignal) => AsyncIterable<StreamChunk>,
     signal?: AbortSignal,
     admit?: () => Promise<void> | undefined,
+    priority: EnginePriority = 'user',
   ): AsyncIterable<StreamChunk> {
     if (this.closed) throw new LlmError('The local chat adapter is shutting down.', 'ABORTED')
     let release: (() => void) | undefined
     const controller = new AbortController()
-    const abort = () => controller.abort(signal?.reason)
+    const abort = () => {controller.abort(signal?.reason)}
     signal?.addEventListener('abort', abort, { once: true })
     if (signal?.aborted) abort()
     this.controllers.add(controller)
     try {
-      release = await this.scheduler.acquire(controller.signal)
+      release = await this.scheduler.acquire(controller.signal,priority,signal)
       controller.signal.throwIfAborted()
       await admit?.()
       controller.signal.throwIfAborted()
@@ -182,7 +188,7 @@ export class LlamaCppAdapter extends LlmAdapter {
     } catch (error) {
       if (controller.signal.aborted) throw new LlmError('Local generation cancelled.', 'ABORTED', { cause: error })
       if (error instanceof LlmError) throw error
-      throw new LlmError(error instanceof Error ? error.message : String(error), 'PROVIDER_ERROR', { cause: error, ...(error instanceof OpenAI.APIError && error.status ? { status: error.status } : {}) })
+      throw new LlmError(error instanceof Error ? error.message : String(error), 'PROVIDER_ERROR', { cause: error, ...(error instanceof OpenAI.APIError && typeof error.status==='number' ? { status: error.status } : {}) })
     } finally {
       controller.abort()
       this.controllers.delete(controller)
@@ -206,6 +212,7 @@ export class LlamaCppAdapter extends LlmAdapter {
       cache_prompt?: boolean
     } = {
       model: endpoint.model, messages: projected.messages, stream: true, stream_options: { include_usage: true },
+      // oxlint-disable-next-line typescript/no-deprecated -- retain the established native llama.cpp compatibility payload.
       max_tokens:parameters.maxTokens,temperature:parameters.temperature,top_p:parameters.topP,
       ...(this.dialect==='llamacpp'?{ chat_template_kwargs:{ enable_thinking:parameters.thinking },cache_prompt:true }:{}),
       ...(options.stop ? { stop: options.stop } : {}),
@@ -248,7 +255,7 @@ export class LlamaCppAdapter extends LlmAdapter {
           if (choice.index !== 0) throw new LlmError('The local server returned an unexpected completion choice.', 'INVALID_RESPONSE')
           if (choice.finish_reason) finish = choice.finish_reason
           const delta = choice.delta
-          const reasoning = Reflect.get(delta, 'reasoning_content')
+          const reasoning:unknown = Reflect.get(delta, 'reasoning_content')
           const parts: { type: 'text' | 'reasoning'; text: unknown }[] = [{ type: 'reasoning', text: reasoning }, { type: 'text', text: delta.content }]
           for (const part of parts) if (typeof part.text === 'string' && part.text.length) {
             if (active?.type !== part.type) { yield* close(); active = { index: nextIndex++, type: part.type, text: '' }; yield { type: 'block-start', index: active.index, blockType: part.type } }

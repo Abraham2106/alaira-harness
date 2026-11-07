@@ -4,6 +4,8 @@ Authenticated host plugin for the existing Harness web profile. It registers rou
 
 ## Configuration
 
+The shared in-process engine queue gives explicit Load, controls and generation a five-second preference over recent automatic chat preparation. Older background work eventually precedes newly submitted user work; active native work is never preempted by queue priority. Explicit Load of an already queued llama.cpp preparation promotes the same entry without restarting it. Cancellation of a waiter does not release another operation, and drain joins only operations reserved before that call. This queue resets on host exit and provides no durable GPU lease, cross-process exclusion, recovery or proof of native release; those remain separate requirements.
+
 ### Declarative model definitions
 
 Owner-only `GET /api/alaira/local-models/definitions` exports portable metadata; `POST /definitions/save` replaces one validated V1 definition. The atomic registry is `<dataDirectory>/model-definitions.v1.json`. Definitions identify a model as `publisher/model` and match each GGUF variant by its first shard SHA-256. Existing library verification still checks every shard. Immutable Hugging Face source metadata is descriptive: importing a definition does not download or execute anything. Unknown fields, ambiguous digest ownership, unsupported versions and invalid parameter ranges fail visibly. A missing registry retains existing factory behavior; a corrupt registry is preserved and prevents local controls from initializing.

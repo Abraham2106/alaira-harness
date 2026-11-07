@@ -1,7 +1,7 @@
 /** Optional local engines share lifecycle operations while retaining their own native implementations. */
 import type { ModelDriver } from '@deepseek-ai/dsh-alaira-kernel-contracts'
 import { LlmError, type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { LocalEngineScheduler } from './engine-scheduler.ts'
+import type { LocalEngineScheduler, EnginePriority } from './engine-scheduler.ts'
 
 /** Provider-qualified native alias; selection persistence belongs to the existing Session controller. */
 export interface EngineSelection { provider:string;model:string }
@@ -18,7 +18,7 @@ export interface EngineState {
 export interface ChatEngines {
   supports(provider: string): boolean
   state(selected: EngineSelection): Promise<EngineState>
-  load(selected: EngineSelection, current?: () => boolean): Promise<void>
+  load(selected: EngineSelection, current?: () => boolean, priority?: EnginePriority): Promise<void>
   unload(selected: EngineSelection): Promise<void>
   residents(): Promise<EngineSelection[]>
   matches(left: EngineSelection, right: EngineSelection): boolean
@@ -36,7 +36,7 @@ export interface LocalEngineDriver {
   unload(model?:string):Promise<unknown>
   residents():Promise<readonly string[]>
   /** Optional existing preparation owner that already reserves the shared queue. */
-  prepare?(model:string):Promise<void>
+  prepare?(model:string,priority?:EnginePriority):Promise<void>
   cancelPreparation?(model:string):void
   resize?(maximum:number):Promise<void>
   canonicalModel?(model:string):string
@@ -72,16 +72,17 @@ export class LocalEngineRegistry implements ChatEngines {
   /** Release other app-owned engines before loading the selected model.
    * @param selected Chat's current provider/model.
    * @param current Supersession check, repeated after waiting for the shared queue.
+   * @param priority Explicit chat work or automatic background preparation; active native work is not preempted.
    */
-  async load(selected:EngineSelection,current:()=>boolean=()=>true):Promise<void>{
+  async load(selected:EngineSelection,current:()=>boolean=()=>true,priority:EnginePriority='user'):Promise<void>{
     const driver=this.driver(selected.provider)
     if(!current())return
-    if(driver.prepare)await driver.prepare(selected.model)
+    if(driver.prepare)await driver.prepare(selected.model,priority)
     else await this.control(async()=>{
       if(!current())return
       await this.unloadAll(selected.provider)
       await driver.load(selected.model)
-    })
+    },priority)
     if(!current())return
     const native=await this.state(selected)
     if(!current())return
@@ -125,7 +126,8 @@ export class LocalEngineRegistry implements ChatEngines {
    */
   matches(left:EngineSelection,right:EngineSelection):boolean{
     if(left.provider!==right.provider)return false
-    const canonical=this.driver(left.provider).canonicalModel??((model:string)=>model)
+    const driver=this.driver(left.provider)
+    const canonical=(model:string)=>driver.canonicalModel?driver.canonicalModel(model):model
     return canonical(left.model)===canonical(right.model)
   }
   /** Apply the global ceiling; engines may retain a lower native capacity.
@@ -138,9 +140,10 @@ export class LocalEngineRegistry implements ChatEngines {
   cancelPreparation(selected:EngineSelection):void{this.driver(selected.provider).cancelPreparation?.(selected.model)}
   /** Serialize controls with native generation.
    * @param action Existing native operation.
+   * @param priority Queue class; explicit controls default to user work.
    * @returns Its original result after acquiring the queue.
    */
-  control<T>(action:()=>Promise<T>):Promise<T>{return this.scheduler.control(action)}
+  control<T>(action:()=>Promise<T>,priority:EnginePriority='user'):Promise<T>{return this.scheduler.control(action,priority)}
   /** Discover model metadata without loading weights.
    * @param provider Registered route with a published model protocol.
    * @returns Adapter catalog; unpublished bridges fail explicitly.
