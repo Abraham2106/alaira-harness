@@ -28,6 +28,8 @@ export function LocalChatControls({ controller, t }: LocalChatControlsInjected) 
       {loaded ? <IconStopFillRegular /> : <IconPlayOutlineRegular />}
       {t(waiting ? value?.state === 'unloading' ? 'chatUnloading' : 'chatLoading' : loaded ? 'chatUnload' : 'chatLoad')}
     </Button>
+    {value?.supported && value.state === 'error' && <Button size="sm" variant="ghost" disabled={waiting}
+      onClick={() => { void controller.mutate('unload') }}><IconStopFillRegular />{t('chatUnload')}</Button>}
     {value?.state === 'sleeping' && <span className={css.status}>{t('chatIdle')}</span>}
     {snapshot.error && <details className={css.error}>
       <summary title={snapshot.error}><span role="alert" aria-label={snapshot.error}>{t('failed')}</span></summary>

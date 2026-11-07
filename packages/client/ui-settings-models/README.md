@@ -15,6 +15,8 @@ The local-model workspace also contributes explicit **Load** / **Unload** contro
 
 `dsh-client-ui-settings-models` is the Models settings page of the dsh web client: users configure API keys (stored write-only under the profile's credential reference), edit each provider's model list, and hand-declare custom pi-ai routes, with provider rows and one editor card at a time. The page joins the provider directory, the settings document, and the credential descriptions into one shared snapshot, so a row's state stays consistent across all three. It also walks first-run users through two ordered dialogs — a versioned preview notice and the conditional official-DeepSeek credential step.
 
+A supported local model in error keeps an explicit Unload action in both chat controls and engine settings. Cleanup uses the existing session controller; sending remains blocked until a new engine observation confirms readiness. Unsupported routes do not expose cleanup.
+
 ## Table of Contents
 
 - [Use this package](#use-this-package)
