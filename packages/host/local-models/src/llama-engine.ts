@@ -1,5 +1,6 @@
 /** App-owned llama.cpp installation and authenticated loopback model server. */
-import { spawn, execFile, type ChildProcess } from 'node:child_process'
+import { execFile } from 'node:child_process'
+import type { SubprocessHandle, SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
 import { createHash, randomBytes } from 'node:crypto'
 import { createServer } from 'node:net'
 import { access, lstat, mkdir, mkdtemp, open, readFile, rename, rm, writeFile } from 'node:fs/promises'
@@ -85,8 +86,8 @@ export function llamaReleaseAsset(input: unknown): ReleaseAsset {
 function childEnvironment(extra: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   return {
     ...Object.fromEntries(
-      Object.entries(process.env).filter(([name]) =>
-        !/KEY|SECRET|TOKEN|PASSWORD|CREDENTIAL|^LLAMA_|^HF_/i.test(name)),
+      Object.entries(process.env).map(([name, value]) =>
+        [name, /KEY|SECRET|TOKEN|PASSWORD|CREDENTIAL|^LLAMA_|^HF_/i.test(name) ? undefined : value]),
     ),
     ...extra,
   }
@@ -157,7 +158,7 @@ export class LlamaCppLifecycle {
   private installation: Installation = { status: 'idle', receivedBytes: 0, totalBytes: 0 }
   private installing: Promise<{ installed: true; version: string }> | undefined
   private installController: AbortController | undefined
-  private owned: ChildProcess | undefined
+  private owned: { handle: SubprocessHandle; exited: boolean } | undefined
   private endpoint: LlamaCppEndpoint | undefined
   private loadedModel: string | undefined
   private starting = false
@@ -173,7 +174,7 @@ export class LlamaCppLifecycle {
   private effectiveCacheType:'q8_0'|'f16'='q8_0'
   private effectiveDevice:string
 
-  constructor(private readonly directory: string, private readonly options: LlamaCppOptions) {
+  constructor(private readonly directory: string, private readonly options: LlamaCppOptions, private readonly processes: Pick<SubprocessRuntime, 'spawn'>) {
     this.effectiveContext=options.contextWindow
     this.effectiveDevice=options.device
     if (!isAbsolute(directory)) throw new Error('llama.cpp runtime directory must be absolute')
@@ -187,7 +188,7 @@ export class LlamaCppLifecycle {
 
   /** A ready, process-owned endpoint, or undefined when stopped, starting, or failed. */
   get current(): LlamaCppEndpoint | undefined {
-    return this.owned && this.owned.exitCode === null && this.owned.signalCode === null ? this.endpoint : undefined
+    return this.owned && !this.owned.exited ? this.endpoint : undefined
   }
 
   private async installed(): Promise<RuntimeRecord | undefined> {
@@ -217,9 +218,9 @@ export class LlamaCppLifecycle {
     }
     return {
       id: 'llamacpp' as const, name: 'llama.cpp', installed, available: installed,
-      pending: this.starting, ownedProcess: Boolean(this.owned && this.owned.exitCode === null && this.owned.signalCode === null),
+      pending: this.starting, ownedProcess: Boolean(this.owned),
       installation: { ...this.installation }, models: [], loadedModel: this.current && !sleeping ? this.loadedModel : null,
-      residency: this.starting ? 'loading' : probeError ? 'error' : this.current ? sleeping ? 'sleeping' : 'ready' : this.error ? 'error' : 'unloaded',
+      residency: this.starting ? 'loading' : probeError ? 'error' : this.current ? sleeping ? 'sleeping' : 'ready' : this.owned || this.error ? 'error' : 'unloaded',
       idleSeconds: this.options.idleSeconds, promptCacheMiB: this.options.promptCacheMiB, loadMs: this.loadMs,
       device: this.device, deviceName: this.effectiveDevice, offloadedLayers: this.offloadedLayers,
       backend: this.backend, autoFit: this.options.gpuLayers === -1, contextWindow: this.effectiveContext,
@@ -384,8 +385,9 @@ export class LlamaCppLifecycle {
       this.device = llamaDeviceId(inventory.stdout + '\n' + inventory.stderr, gpuDevice)
       args.push('--device', this.device)
     }
-    const child = spawn(resolve(this.directory, this.runtime.executable), args, { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'], cwd: this.directory, env: childEnvironment({ LLAMA_API_KEY: apiKey }) })
-    this.owned = child
+    const child = this.processes.spawn({ argv: [resolve(this.directory, this.runtime.executable), ...args], stdio: { stdin: 'ignore', stdout: 'pipe', stderr: 'pipe' }, graceMs: 1000, cwd: this.directory, env: childEnvironment({ LLAMA_API_KEY: apiKey }) })
+    const owned = { handle: child, exited: false }
+    this.owned = owned
     this.endpoint = undefined
     this.loadedModel = undefined
     this.backend = cpu ? 'cpu' : 'auto'
@@ -396,17 +398,20 @@ export class LlamaCppLifecycle {
       const layers = /offloaded (\d+)\/\d+ layers to GPU/.exec(diagnostics)
       if (layers) this.offloadedLayers = Number(layers[1])
     }
-    child.stdout.on('data', capture)
-    child.stderr.on('data', capture)
-    child.once('error', (error) => { failure = error })
-    child.once('exit', () => { if (this.owned === child) { this.endpoint = undefined; this.loadedModel = undefined } })
+    child.stdout?.on('data', capture)
+    child.stderr?.on('data', capture)
+    let exitCode: number | null = null
+    void child.done.then((outcome) => { owned.exited = true; exitCode = outcome.exitCode }, (error: unknown) => {
+      owned.exited = true
+      failure = error instanceof Error ? error : new Error('The llama.cpp process provider failed')
+    })
     const deadline = Date.now() + this.options.startupTimeoutMs
     try {
       while (Date.now() < deadline) {
         if (this.closed) throw new Error('llama.cpp manager is shutting down')
         if (failure) throw failure
-        if (child.exitCode !== null || child.signalCode !== null) {
-          const message = `llama.cpp exited before readiness (${String(child.exitCode)}): ${diagnostics}`
+        if (owned.exited) {
+          const message = `llama.cpp exited before readiness (${String(exitCode)}): ${diagnostics}`
           if (cacheType === 'q8_0' && /cache type q8_0 with block size \d+ does not divide n_embd_head_[kv]=\d+/.test(diagnostics)) throw new LlamaCacheTypeError(message)
           // oxlint-disable-next-line @stylistic/max-len -- Regex literal is indivisible and cannot wrap without changing its pattern.
           if (!cpu && /VK_ERROR_(?:OUT_OF_DEVICE_MEMORY|INCOMPATIBLE_DRIVER|INITIALIZATION_FAILED)|out of device memory|failed to allocate[^\n]*(?:device|vulkan)|ggml_vulkan[^\n]*(?:failed|error)/i.test(diagnostics)) throw new LlamaBackendError(message)
@@ -417,6 +422,7 @@ export class LlamaCppLifecycle {
           if (response.ok) {
             const result = object(await response.json())
             if (Array.isArray(result.data) && result.data.some(item => object(item).id === model.id)) {
+              if (owned.exited) throw new Error('llama.cpp exited during readiness')
               this.endpoint = endpoint
               this.loadedModel = model.id
               this.loadMs = Math.round(performance.now() - started)
@@ -440,26 +446,18 @@ export class LlamaCppLifecycle {
   }
 
   private async stopOwned(): Promise<void> {
-    const child = this.owned
-    if (!child) return
-    if (child.pid === undefined) { this.owned = undefined; this.endpoint = undefined; this.loadedModel = undefined; return }
-    if (child.exitCode === null && child.signalCode === null) {
-      let onExit!: () => void
-      const exited = new Promise<void>((accept) => { onExit = accept; child.once('exit', onExit) })
-      let timer: ReturnType<typeof setTimeout> | undefined
-      try {
-        child.kill()
-        await Promise.race([exited, new Promise<void>((_accept, reject) => { timer = setTimeout(() => { reject(new Error('Could not stop the app-owned llama.cpp process')) }, 5000); timer.unref() })])
-      } finally { clearTimeout(timer); child.removeListener('exit', onExit) }
-    }
-    if (this.owned === child) {
+    const owned = this.owned
+    if (!owned) return
+    owned.handle.terminate()
+    if (!await owned.handle.waitForExit(AbortSignal.timeout(5000))) throw new Error('Could not stop the app-owned llama.cpp process range')
+    if (this.owned === owned) {
       this.owned = undefined
       this.endpoint = undefined
       this.loadedModel = undefined
     }
   }
 
-  /** Stop only this lifecycle's native server, after any pending load has completed. */
+  /** Stop this lifecycle's native process range and confirm its exit after any pending load completes. */
   async stop(): Promise<{ ok: true }> {
     const operation = this.operations.then(async () => { await this.stopOwned(); return { ok: true as const } })
     this.operations = operation.catch((error) => { void error /* The stop caller receives the original error. */ })

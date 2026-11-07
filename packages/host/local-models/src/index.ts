@@ -29,6 +29,7 @@ import { llamaEngine } from './llama-driver.ts'
 import { VerifiedModels } from './model-verification.ts'
 import { SessionId } from '@deepseek-ai/dsh-session'
 import type {} from '@deepseek-ai/dsh-session-query'
+import type {} from '@deepseek-ai/dsh-subprocess'
 import { LlamaCppPool } from './llama-pool.ts'
 import { ChatResidency } from './chat-residency.ts'
 import { ModelProfileFactory, ProfiledLlamaRuntime } from './model-factory.ts'
@@ -40,7 +41,7 @@ import { LocalEngineRegistry } from './engine-registry.ts'
 import { LMStudioEngine, LMStudioAdapter } from './lmstudio-engine.ts'
 
 export const name = 'alaira-local-models'
-export const inject = ['webServer', 'connection', 'settings', 'agentDefaultModel', 'llm', 'sessionQuery', 'sessionController', 'alairaDrivers']
+export const inject = ['webServer', 'connection', 'settings', 'agentDefaultModel', 'llm', 'sessionQuery', 'sessionController', 'alairaDrivers', 'subprocess']
 export interface Config {
   /** Private host directory for local model inventory, profiles and managed runtimes. */
   dataDirectory: string
@@ -167,7 +168,7 @@ export function apply(ctx: Context, config: Config) {
     const variant=definitions.resolve(entry.sha256);if(variant&&!variant.engines.includes('qvac'))throw new Error('This model definition does not declare QVAC support')
     return variant?.engineDefaults?.qvac??{ load:{},generation:{} }
   })
-  const llamaRuntime = new LlamaCppPool(() => new LlamaCppLifecycle(join(config.dataDirectory,'engines','llama.cpp'),{ contextWindow:config.llamaContextWindow,gpuLayers:config.llamaGpuLayers,startupTimeoutMs:config.llamaStartupTimeoutMs,idleSeconds:config.llamaIdleSeconds,promptCacheMiB:config.llamaPromptCacheMiB,device:config.llamaDevice }))
+  const llamaRuntime = new LlamaCppPool(() => new LlamaCppLifecycle(join(config.dataDirectory,'engines','llama.cpp'),{ contextWindow:config.llamaContextWindow,gpuLayers:config.llamaGpuLayers,startupTimeoutMs:config.llamaStartupTimeoutMs,idleSeconds:config.llamaIdleSeconds,promptCacheMiB:config.llamaPromptCacheMiB,device:config.llamaDevice }, ctx.subprocess))
   const lmStudio = new LMStudioEngine({
     baseURL: config.lmStudioBaseURL,
     contextWindow: config.lmStudioContextWindow,
