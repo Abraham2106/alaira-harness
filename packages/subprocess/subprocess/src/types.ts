@@ -91,6 +91,12 @@ export interface SubprocessSpawnSpec {
    */
   graceMs: number
   /**
+   * Require an OS-owned range that retains descendants after their leader exits.
+   * Unsupported providers must reject before creating the target; omission permits their documented fallback.
+   * This controls process ownership, not filesystem or network confinement.
+   */
+  requireOwnedRange?: boolean
+  /**
    * Abort signal — starts the terminate escalation on the managed range when
    * it fires. The caller owns deadlines and cause classification; this seam
    * only reacts to the abort.

@@ -274,6 +274,8 @@ export class SshSubprocessRuntime extends SubprocessRuntime {
   override spawn(spec: SubprocessSpawnSpec): SubprocessHandle {
     this.lifetime.signal.throwIfAborted()
     spec.signal?.throwIfAborted()
+    if (spec.requireOwnedRange !== undefined && typeof spec.requireOwnedRange !== 'boolean') throw new Error('Invalid process range requirement')
+    if (spec.requireOwnedRange) throw new Error('The SSH provider does not support an OS-owned process range requirement')
     const handle = new RemoteProcess(this.ctx.ssh, spec)
     this.live.add(handle)
     void handle.done.then(() => handle.waitForExit()).then(() => handle.streamsClosed)

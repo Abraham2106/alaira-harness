@@ -132,7 +132,7 @@ Focused Vitest suites cover path rejection, hash failure, byte-range integrity, 
 
 ## Known Limitations and Deferred Work
 
-llama.cpp launches through the mounted `subprocess` provider. Unload terminates its managed range and waits up to five seconds for the same provider to confirm it empty. A failed, uncertain or timed-out stop retains ownership for retry, even after the direct child exits. The provider's documented containment limits still apply; this does not certify durable cross-process GPU ownership. Custom compositions must mount a host-local subprocess provider.
+llama.cpp requires an OS-owned process range from the mounted `subprocess` provider; missing native support rejects before target creation. Unload terminates its managed range and waits up to five seconds for the same provider to confirm it empty. A failed, uncertain or timed-out stop retains ownership for retry, even after the direct child exits. This does not certify durable cross-process GPU ownership. Custom compositions must mount a host-local subprocess provider with native range support.
 
 The catalogue supports public Hugging Face GGUF metadata; gated/private models can require an external account and are reported as errors. Complete, checksummed multipart GGUF sets are grouped into one selectable entry; incomplete sets are unavailable. Local multipart imports resolve every sibling from any selected member. Ollama import sends all verified blobs under their original filenames. Native acceptance of each combination remains separately recorded; implementation does not certify every architecture. No fabricated quality rankings are shown. Native engine compatibility is checked by actual loading, not by filename alone.
 

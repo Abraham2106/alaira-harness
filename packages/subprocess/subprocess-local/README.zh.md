@@ -11,6 +11,8 @@ kind: "package-reference"
 
 在任何于宿主机上运行子进程的组合中挂载 `dsh-subprocess-local`。它解析本地可执行文件，为普通 Linux 与 Windows 命令以及受支持的 Linux 终端会话提供由 OS 所有的受管范围，并通过 `node-pty` 提供真实终端会话；不受支持的宿主使用明确披露的较弱 fallback。它没有任何配置，因此每项处置方式、限制、终端尺寸与宽限期都随 spawn 请求来自调用方能力 seam。输出收集在内存中保留一段有界尾部，并可选地用 spill 文件恢复完整流；子进程从清理后的环境起步；dispose（资源释放）会终止并等待每个选定范围或会话完全停稳。
 
+普通 spawn 设置 `requireOwnedRange: true` 时，必须使用原生 Windows Job 或 Linux scope。缺少原生支持时，在创建目标前拒绝；省略该要求的调用方仍可使用进程树回退。
+
 ## 目录
 
 - [使用本包](#use-this-package)

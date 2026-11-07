@@ -162,6 +162,7 @@ function signalTree(
  * @throws when grace, cancellation, or argv is invalid before launch.
  */
 export function validateSubprocessSpec(spec: SubprocessSpawnSpec): void {
+  if (spec.requireOwnedRange !== undefined && typeof spec.requireOwnedRange !== 'boolean') throw new Error('Invalid process range requirement')
   if (!Number.isFinite(spec.graceMs) || spec.graceMs <= 0 || spec.graceMs > MAX_TIMER_DELAY_MS) {
     throw new Error(`subprocess graceMs must be a positive finite number no greater than ${MAX_TIMER_DELAY_MS}`)
   }
@@ -452,6 +453,7 @@ export function bindManagedProcess(
  * @returns live subprocess handle.
  */
 export function spawnSubprocess(spec: SubprocessSpawnSpec, internals: SpawnInternals = {}): LocalSubprocessHandle {
+  if (spec.requireOwnedRange) throw new Error('The fallback spawner cannot provide an OS-owned process range')
   const binding = prepareManagedProcessBinding(internals)
   const platform = internals.platform ?? process.platform
   const [program, ...args] = spec.argv

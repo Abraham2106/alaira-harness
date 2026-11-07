@@ -385,7 +385,7 @@ export class LlamaCppLifecycle {
       this.device = llamaDeviceId(inventory.stdout + '\n' + inventory.stderr, gpuDevice)
       args.push('--device', this.device)
     }
-    const child = this.processes.spawn({ argv: [resolve(this.directory, this.runtime.executable), ...args], stdio: { stdin: 'ignore', stdout: 'pipe', stderr: 'pipe' }, graceMs: 1000, cwd: this.directory, env: childEnvironment({ LLAMA_API_KEY: apiKey }) })
+    const child = this.processes.spawn({ argv: [resolve(this.directory, this.runtime.executable), ...args], stdio: { stdin: 'ignore', stdout: 'pipe', stderr: 'pipe' }, graceMs: 1000, requireOwnedRange: true, cwd: this.directory, env: childEnvironment({ LLAMA_API_KEY: apiKey }) })
     const owned = { handle: child, exited: false }
     this.owned = owned
     this.endpoint = undefined
