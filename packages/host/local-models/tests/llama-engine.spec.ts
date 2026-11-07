@@ -78,7 +78,7 @@ it('routes native launch and stop through the managed provider with explicit env
   try {
     await engine.startModel({ id: 'fixture', name: 'fixture', path: 'fixture.gguf' })
     const spec = spawn.mock.calls[0]![0]
-    expect(spec).toMatchObject({ graceMs: 1000, stdio: { stdin: 'ignore', stdout: 'pipe', stderr: 'pipe' } })
+    expect(spec).toMatchObject({ graceMs: 1000, requireOwnedRange: true, stdio: { stdin: 'ignore', stdout: 'pipe', stderr: 'pipe' } })
     expect(spec.argv).toContain('--offline')
     expect(spec.env).toHaveProperty('HF_TOKEN', undefined)
     expect(spec.env?.['LLAMA_API_KEY']).not.toBe('fixture-ambient-key')

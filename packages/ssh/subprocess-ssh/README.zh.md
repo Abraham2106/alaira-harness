@@ -11,6 +11,8 @@ kind: "package-reference"
 
 `dsh-subprocess-ssh` 使用共享 SSH 辅助进程实现 `ctx.subprocess`。可执行文件查找、普通进程、fd 7 控制流及终端会话与 SSH 文件系统在同一环境中运行。远端原生进程管理器负责终止与静止状态；消费方继续负责命令语义、输出上限与执行截止时限。
 
+本提供者不能证明由操作系统持有的后代进程范围，因此 `spawn` 对 `requireOwnedRange: true` 在远程分配前拒绝。省略此要求的现有请求保留原有行为。
+
 ## 目录
 
 - [使用本包](#use-this-package)

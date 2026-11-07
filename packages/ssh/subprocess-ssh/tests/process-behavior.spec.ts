@@ -20,6 +20,20 @@ interface FinalOutput {
 }
 const emptyResult: FinalOutput = { outcome: { exitCode: 0, signal: null }, spills: {}, collected: {} }
 
+it('rejects an owned range requirement before any SSH allocation', async () => {
+  const ctx = new Context()
+  const request = vi.fn()
+  ctx.provide('ssh', { request } as never)
+  const fiber = await ctx.plugin(SshSubprocessRuntime)
+  try {
+    expect(() => ctx.subprocess.spawn({ ...spec, requireOwnedRange: true })).toThrow('does not support an OS-owned process range')
+    const invalid = { ...spec }
+    Reflect.set(invalid, 'requireOwnedRange', 'true')
+    expect(() => ctx.subprocess.spawn(invalid)).toThrow('Invalid process range requirement')
+    expect(request).not.toHaveBeenCalled()
+  } finally { await fiber.dispose() }
+})
+
 async function setup(options: { pause?: 'prepare' | 'connect' | 'start'; failPrepare?: Error; failStart?: unknown; failTerminate?: Error; wait?: boolean } = {}) {
   const ctx = new Context()
   const disposalErrors: unknown[] = []

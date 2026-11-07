@@ -11,6 +11,8 @@ English | [中文](README.zh.md)
 
 `dsh-subprocess-ssh` implements `ctx.subprocess` using the shared SSH helper. Executable lookup, ordinary processes, fd 7 control traffic and terminal sessions run beside the SSH filesystem. Remote native process owners govern termination and quiescence; consumers continue to own command semantics, output limits and execution deadlines.
 
+`spawn` rejects `requireOwnedRange: true` before remote allocation because this provider does not certify an OS-owned descendant range. Existing requests that omit this requirement retain their documented behavior.
+
 ## Table of Contents
 
 - [Use this package](#use-this-package)
