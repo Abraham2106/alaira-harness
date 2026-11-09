@@ -48,7 +48,7 @@ export class RoutedAgentDriver implements AgentDriver {
       const { signal: _signal, label, ...input } = request
       // The upstream operation validates exact live parent, capabilities, schema and depth before dispatch.
       const activation = await this.runtime.startActivation({
-        provider: this.name, label: label ?? this.name, request: input, signal, delivery: 'caller',
+        ...input, provider: this.name, label: label ?? this.name, signal, delivery: 'caller',
       })
       operation.owned = true
       let cleanup: Promise<void> | undefined

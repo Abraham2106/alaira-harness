@@ -2,7 +2,7 @@
 
 English | [中文](UPSTREAM.zh.md)
 
-Alaira Harness derives from [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), under the MIT license. The current inherited base is `0.2.1-rc.3`; record the exact integrated commit in release evidence. Preserve the original Git ancestry, `LICENSE`, third-party notices and released session formats.
+Alaira Harness derives from [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), under the MIT license. The current inherited base is `0.2.2-rc.1` (`fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`); record the exact integrated commit in release evidence. Preserve the original Git ancestry, `LICENSE`, third-party notices and released session formats.
 
 ## Remotes
 

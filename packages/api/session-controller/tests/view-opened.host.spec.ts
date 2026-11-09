@@ -1,22 +1,22 @@
 /** Follow-opening observers must not delay or invalidate Session history. */
 import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
+import { modelSelectionProjectionDefinition } from '@deepseek-ai/dsh-agent'
 import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { SessionHistoryController } from '../src/history.ts'
-import { installModelSelectionProjection } from '../src/model-selection-projection.ts'
+import { HistoryController } from '../src/history/controller.ts'
+import { WebController } from '../src/web/controller.ts'
 import { installSessionReadTestServices } from './test-remote.ts'
 
 async function harness() {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
-  await ctx.plugin(AgentRegistry)
   installSessionReadTestServices(ctx)
-  installModelSelectionProjection(ctx)
+  await ctx.sessionProjections.register(modelSelectionProjectionDefinition)
   onTestFinished(() => ctx.fiber.dispose())
-  const history = new SessionHistoryController(ctx, observation => observation[Symbol.dispose]())
+  const pages = new HistoryController(ctx)
+  const history = new WebController(ctx, pages, observation => observation[Symbol.dispose]())
   const session = ctx.sessions.create(undefined, { meta: { cwd: '/workspace' } })
-  return { ctx, history, session }
+  return { ctx, history, pages, session }
 }
 
 describe('Session view opening', () => {
@@ -66,10 +66,10 @@ describe('Session view opening', () => {
   })
 
   it('does not notify for history pages or an invalid subagent address', async () => {
-    const { ctx, history, session } = await harness()
+    const { ctx, history, pages, session } = await harness()
     const opened = vi.fn()
     ctx.on('api-session/view-opened', opened)
-    await history.page({ address: { kind: 'session', sessionId: session.id }, throughSeq: -1 }, new AbortController().signal)
+    await pages.events({ address: { kind: 'session', sessionId: session.id }, throughSeq: -1 }, new AbortController().signal)
     const iterator = history.follow({ address: {
       kind: 'subagent', parentSessionId: SessionId('wrong-parent'), childSessionId: session.id, mode: 'unknown',
     } }, new AbortController().signal)[Symbol.asyncIterator]()

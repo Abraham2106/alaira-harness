@@ -1,3 +1,4 @@
+import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
 /** Production tools and audit services with a real test-only YAML composition. */
 import { Context } from '@deepseek-ai/cordis'
 import Loader,{ type ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
@@ -55,7 +56,7 @@ it('boots the guard from YAML, denies an unbound call and withdraws the guard on
     name:'echo',description:'Synthetic echo',parameters:{},
     output:{ schema:{ type:'string' },render:(_args,value)=>[{ type:'text',text:value }] },execute:body,
   }))
-  const execute=()=>ctx.tools.execute({
+  const execute=()=>executeToolFixture(ctx, {
     agent,name:'echo',arguments:{},callId:ToolCallId('loader-call'),signal:new AbortController().signal,
   })
   expect((await execute()).isError).toBe(true)

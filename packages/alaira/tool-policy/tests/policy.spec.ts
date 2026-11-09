@@ -1,3 +1,4 @@
+import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
 /** Real tool pipeline and audit database; host invocation inputs are synthetic, not a live RC transport. */
 import { Context } from '@deepseek-ai/cordis'
 import { mkdtemp,rm } from 'node:fs/promises'
@@ -51,7 +52,7 @@ async function setup(effect:ToolEffect='read-only',approvalPolicy:'ask'|'never'=
     output:{ schema:{ type:'string' },render:(_args,value)=>[{ type:'text',text:value }] },execute:body,
   }))
   const signal=new AbortController().signal
-  const invoke=()=>ctx.tools.execute({ agent,name:'echo',arguments:{},callId:ToolCallId('policy-call'),signal })
+  const invoke=()=>executeToolFixture(ctx, { agent,name:'echo',arguments:{},callId:ToolCallId('policy-call'),signal })
   const invocation:RemoteInvocation={
     request:{ namespace:'session',method:'prompt',args:{ origin:'local' } },service:'sessionController',signal,
     peer:{ id:brandString<PeerId>('fixture-peer'),ctx,principal:{ kind:'owner' },signal,interactions:'answer',dispose:async()=>{} },
@@ -177,7 +178,7 @@ it('does not treat inherited object properties as configured tool classes',async
     name:'toString',description:'Synthetic unclassified tool',parameters:{},
     output:{ schema:{ type:'string' },render:(_args,value)=>[{ type:'text',text:value }] },execute:body,
   }))
-  const result=await ctx.tools.execute({
+  const result=await executeToolFixture(ctx, {
     agent,name:'toString',arguments:{},callId:ToolCallId('unclassified-call'),signal:new AbortController().signal,
   })
   expect(result.isError).toBe(true)
@@ -455,10 +456,10 @@ it('admits a genuine in-process child of an authenticated local parent before it
   f.ctx.llm.registerAdapter(['fixture'],new ChildAdapter())
   const activation=await f.ctx.subagents.startActivation({
     provider:'spawn',label:'Synthetic local child',delivery:'caller',signal:new AbortController().signal,
-    request:{ parent:f.agent,cwd:f.root,prompt:[{ type:'text',text:'Synthetic child input' }] },
+    parent:f.agent,cwd:f.root,prompt:[{ type:'text',text:'Synthetic child input' }],
   })
   const result=await activation.result
-  expect(result.stopReason).toBe('completed')
+  expect(result).toMatchObject({ stopReason:'completed' })
   expect(f.body).toHaveBeenCalledOnce()
   const facts=(await f.ctx.alairaAudit.read()).map(record=>record.fact)
   expect(facts).toContainEqual(expect.objectContaining({ session:activation.childId,action:'session-admission',origin:'local',result:'allow' }))
@@ -475,7 +476,7 @@ it.each([false,true])('does not inherit authority from a forged navigation heade
   if(catalogued)f.agent.session.append('subagent/catalog',{
     version:1,childId:child.id,childCreatedAt:child.session.header.createdAt,mode:'continuable',label:'Synthetic forged catalog',
   })
-  expect((await f.ctx.tools.execute({
+  expect((await executeToolFixture(f.ctx, {
     agent:child,name:'echo',arguments:{},callId:ToolCallId('forged-child'),signal:new AbortController().signal,
   })).isError).toBe(true)
   expect(f.body).not.toHaveBeenCalled()
@@ -486,7 +487,7 @@ it('never converts a real child of a remote parent into locally admitted authori
   await remote.admit()
   const activation=await f.ctx.subagents.startActivation({
     provider:'spawn',label:'Synthetic remote child',delivery:'caller',signal:new AbortController().signal,
-    request:{ parent:f.agent,cwd:f.root,prompt:[{ type:'text',text:'Synthetic input' }] },
+    parent:f.agent,cwd:f.root,prompt:[{ type:'text',text:'Synthetic input' }],
   })
   await activation.result
   expect((await f.ctx.alairaAudit.read()).map(record=>record.fact))
@@ -502,7 +503,7 @@ it.each(['pre-policy-throw','invalid-json','cancelled-before-dispatch'])('audits
   if(mode==='pre-policy-throw')f.ctx.on('tools/pre-execute',()=>{throw new Error('synthetic early refusal')},true)
   const abort=new AbortController()
   if(mode==='cancelled-before-dispatch')abort.abort()
-  const result=await f.ctx.tools.execute({
+  const result=await executeToolFixture(f.ctx, {
     agent:f.agent,name:'echo',arguments:mode==='invalid-json'?{ value:NaN }:{},
     callId:ToolCallId('early-final'),signal:abort.signal,
   })

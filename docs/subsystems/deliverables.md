@@ -6,6 +6,8 @@ What a turn hands to the user, owned by the [deliverables package group](../../p
 
 Sources: [`packages/deliverables/tool-present/src/types.ts`](../../packages/deliverables/tool-present/src/types.ts), [`packages/deliverables/workspace-changes/src/types.ts`](../../packages/deliverables/workspace-changes/src/types.ts)
 
+Patch calls use the same summary and comparison APIs. For paths outside Git coverage, a move contributes a deleted source and an added destination; a stopped commit contributes only actual net file changes. The [capture rules](../../packages/deliverables/workspace-changes/README.md#use-this-package) define path selection and observation behavior.
+
 ## Artifact revisions
 
 The `artifact` tool appends `artifacts/revision` with a complete `ArtifactRevision`: document identity, calling tool identity, turn, title, format, revision number and source content. Updates require the expected previous revision and remain in the same session and format. Revision assignment and append have no asynchronous gap. The normal session journal owns persistence; the record is not part of the model-visible surface. Viewers read these records through the authenticated `/api/artifacts` JSON endpoint and render source in an isolated static document. This is separate from `present`, which retains references to current workspace files.

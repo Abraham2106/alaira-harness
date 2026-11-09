@@ -1,3 +1,4 @@
+import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
 /** Real HTTP/Connection/Peer/ACL/audit with synthetic Tailscale and credential providers, not a tailnet test. */
 import { Context } from '@deepseek-ai/cordis'
 import Loader,{ type ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
@@ -181,7 +182,7 @@ it('admits a carrier-owned session while preserving denial of tools without cert
     name:'echo',description:'Synthetic tool',parameters:{},
     output:{ schema:{ type:'string' },render:(_args,value)=>[{ type:'text',text:value }] },execute:body,
   }))
-  const result=await f.ctx.tools.execute({
+  const result=await executeToolFixture(f.ctx, {
     agent,name:'echo',arguments:{},callId:ToolCallId('remote-echo'),signal:new AbortController().signal,
   })
   expect(result.isError).toBe(true)

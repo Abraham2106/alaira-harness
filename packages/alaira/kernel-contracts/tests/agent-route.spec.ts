@@ -11,6 +11,7 @@ function fixture() {
   const release = vi.fn(() => Promise.resolve())
   const activation: SubagentActivation = {
     childId: brandString<SessionId>('synthetic-child'),
+    name: 'synthetic-child',
     result: Promise.resolve({ output: [{ type: 'text', text: 'done' }], stopReason: 'completed' }),
     dispose: release,
   }
@@ -33,9 +34,9 @@ it('uses managed caller delivery, exact parent/cwd and capabilities without bypa
   expect(f.authorize).toHaveBeenCalledOnce()
   const submitted = f.start.mock.calls[0]?.[0]
   expect(submitted).toMatchObject({ provider: 'fixture', delivery: 'caller' })
-  expect(submitted?.request.parent).toBe(f.request.parent)
-  expect(submitted?.request.cwd).toBe(f.request.cwd)
-  expect(submitted?.request.prompt).toBe(f.request.prompt)
+  expect(submitted?.parent).toBe(f.request.parent)
+  expect(submitted?.cwd).toBe(f.request.cwd)
+  expect(submitted?.prompt).toBe(f.request.prompt)
   expect(f.direct).not.toHaveBeenCalled()
   expect(f.driver.capabilities).toEqual(f.provider.capabilities)
   expect(await run.result).toMatchObject({ stopReason: 'completed' })
