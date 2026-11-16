@@ -2,99 +2,41 @@
 import { createHash } from 'node:crypto'
 import type { AgentDriver, ModelDriver } from '@deepseek-ai/dsh-alaira-kernel-contracts'
 import { ModelTokenMeter, type ModelTokenCost } from '@deepseek-ai/dsh-alaira-kernel-contracts'
-import type { CandidateChangedFile, CandidateDiffDecision, SurfaceManifest } from '@deepseek-ai/dsh-alaira-harness-profile'
+import type { SurfaceManifest } from '@deepseek-ai/dsh-alaira-harness-profile'
 import { admitCandidateDiff } from '@deepseek-ai/dsh-alaira-harness-profile'
-import type { EditableSurface, EvidencePackage, FailurePhi } from './miner.ts'
+import type { EditableSurface, EvidencePackage } from './miner.ts'
+import {
+  ProposerAdapterError,
+  projectEditableFiles,
+  type CandidateAuditRecord,
+  type EditableProposerFile,
+  type ProposeCandidateOptions,
+  type ProposerCandidate,
+  type ProposerDriverContext,
+  type ProposerEditPolicy,
+  type ScriptedProposerPatch,
+} from '@alaira/core/proposer/contracts'
+
+export {
+  ProposerAdapterError,
+  mapWorktreeDelta,
+  projectEditableFiles,
+  type CandidateAuditRecord,
+  type EditableProposerFile,
+  type ProposeCandidateOptions,
+  type ProposerCandidate,
+  type ProposerDriverContext,
+  type ProposerEditPolicy,
+  type ProposerSession,
+  type ScriptedProposerPatch,
+} from '@alaira/core/proposer/contracts'
 import {
   assertWorktreeSigmaClean,
   createCandidateWorktree,
   extractWorktreeDelta,
   writeUserlandFile,
   type CandidateWorktreeHandle,
-  type WorktreeChangedFile,
 } from './worktree.ts'
-
-export interface CandidateAuditRecord {
-  readonly targetSignature: string
-  readonly surface: EditableSurface
-  readonly expectedEffect: string
-  readonly regressionRisks: readonly string[]
-}
-
-export interface ProposerCandidate {
-  readonly candidateIndex: number
-  readonly worktreePath: string
-  readonly delta: readonly CandidateChangedFile[]
-  readonly patches: readonly { readonly relativePath: string; readonly content: string }[]
-  readonly audit: CandidateAuditRecord
-  readonly admission: CandidateDiffDecision
-  /** Release the retained worktree once preflight/evaluation completes. */
-  readonly cleanup?: () => Promise<void>
-}
-
-export interface ProposeCandidateOptions {
-  /** Retain worktree on disk until caller invokes `candidate.cleanup()` (for tool preflight). */
-  readonly retainWorktree?: boolean
-}
-
-export interface ScriptedProposerPatch {
-  readonly relativePath: string
-  readonly content: string
-  readonly audit: CandidateAuditRecord
-}
-
-/** Host-projected edit policy; excludes integrity roots and protected file contents. */
-export interface ProposerEditPolicy {
-  readonly manifestId: string
-  readonly manifestDigest: string
-  readonly editablePaths: readonly string[]
-  readonly fixedLoadout: {
-    readonly prompts: readonly string[]
-    readonly tools: readonly string[]
-    readonly guards: readonly string[]
-  }
-  readonly budget: Readonly<{
-    readonly maxFilesChanged: number
-    readonly maxDiffBytes: number
-    readonly maxFileBytes: number
-  }>
-}
-
-export interface ProposerDriverContext {
-  readonly editableFiles?: readonly EditableProposerFile[]
-  readonly candidateIndex?: number
-  readonly evidence: EvidencePackage
-  readonly targetPhi?: FailurePhi
-  readonly editPolicy: ProposerEditPolicy
-}
-
-export interface EditableProposerFile {
-  readonly relativePath: string
-  readonly digest: string
-  readonly content: string
-}
-
-/** Bounded source projection, independent of held-out evidence and protected code. */
-export function projectEditableFiles(files: readonly EditableProposerFile[], policy: ProposerEditPolicy): readonly EditableProposerFile[] {
-  const fixed = new Set([...policy.fixedLoadout.prompts, ...policy.fixedLoadout.tools, ...policy.fixedLoadout.guards])
-  const selected: EditableProposerFile[] = []
-  let bytes = 0
-  for (const file of files) {
-    const path = file.relativePath
-    const name = path.split('/').at(-1) ?? ''
-    const size = Buffer.byteLength(file.content)
-    if (!/^userland\/(prompts|skills)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(txt|md)$/.test(path)
-      || path.split('/').some(part => part === '.' || part === '..')
-      || !policy.editablePaths.some(root => path.startsWith(root.replace(/\/$/, '') + '/'))
-      || fixed.has(path) || fixed.has(name) || fixed.has(name.replace(/\.(txt|md)$/, ''))
-      || selected.some(row => row.relativePath === path)
-      || size > 4096 || bytes + size > 16384 || selected.length >= 8
-      || createHash('sha256').update(file.content).digest('hex') !== file.digest) continue
-    selected.push(Object.freeze({ relativePath: path, digest: file.digest, content: file.content }))
-    bytes += size
-  }
-  return Object.freeze(selected)
-}
 
 export type ProposerModelHook = (
   driver: ModelDriver,
@@ -105,15 +47,6 @@ export type ProposerAgentHook = (
   driver: AgentDriver,
   context: ProposerDriverContext,
 ) => Promise<readonly ScriptedProposerPatch[]>
-
-export class ProposerAdapterError extends Error {
-  readonly code: 'AUDIT_INVALID' | 'NO_PATCHES' | 'ADMISSION_DENIED' | 'NOT_CONFIGURED'
-  constructor(code: ProposerAdapterError['code'], message: string) {
-    super(message)
-    this.name = 'ProposerAdapterError'
-    this.code = code
-  }
-}
 
 const SURFACES: ReadonlySet<EditableSurface> = new Set([
   'prompt', 'skill', 'tool', 'guard', 'verifier', 'profile',
@@ -300,13 +233,4 @@ export class ProposerAdapter {
     }
     throw new ProposerAdapterError('NOT_CONFIGURED', 'Configure a model driver and hook, an agent driver and hook, or explicit fixture patches')
   }
-}
-
-/** Loop-facing proposer surface; campaign tests may stub this without constructing {@link ProposerAdapter}. */
-export type ProposerSession = Pick<ProposerAdapter, 'proposeCandidate' | 'cancel'> & {
-  readonly cost: ModelTokenCost
-}
-
-export function mapWorktreeDelta(delta: readonly WorktreeChangedFile[]): CandidateChangedFile[] {
-  return delta.map(entry => ({ relativePath: entry.relativePath, diffBytes: entry.diffBytes }))
 }

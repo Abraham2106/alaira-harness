@@ -2,7 +2,7 @@
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-client-connection'
 import type {} from '@deepseek-ai/dsh-session-query'
-import { SessionId } from '@deepseek-ai/dsh-session'
+import type { SessionId } from '@deepseek-ai/dsh-session'
 import { ARTIFACT_PATH, isArtifactRevision } from './artifacts.ts'
 
 /** Register only JSON reads; generated source is never served as same-origin executable HTML. */
@@ -19,7 +19,7 @@ export function registerArtifactRead(ctx: Context): void {
       }
       try {
         request.signal.throwIfAborted()
-        const snapshot = await ctx.sessionQuery.readSession(SessionId(sessionId))
+        const snapshot = await ctx.sessionQuery.readSession(sessionId as SessionId)
         request.signal.throwIfAborted()
         const revisions = snapshot.events.flatMap(event => event.type === 'artifacts/revision'
           && isArtifactRevision(event.data) && event.data.id === artifactId ? [event.data] : [])

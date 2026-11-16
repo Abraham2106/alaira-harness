@@ -9,4 +9,6 @@ export default defineConfig({
   fixedExtension: false,
   dts: false,
   clean: false,
+  // The Alaira core is not a runtime dependency: inline it.
+  noExternal: [/^@alaira\/core/],
 })
