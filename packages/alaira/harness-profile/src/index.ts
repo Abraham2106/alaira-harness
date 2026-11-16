@@ -25,7 +25,8 @@ export type {
   SurfaceManifest,
 } from './types.ts'
 export { DEFAULT_DIFF_BUDGET, parseDiffBudget } from './budget.ts'
-export { admitCandidateDiff, admitHarnessEdit, FORBIDDEN_TOUCH_PREFIXES, isForbiddenHarnessTouch } from './admit.ts'
+export { admitCandidateDiffWith, admitHarnessEdit, FORBIDDEN_TOUCH_PREFIXES, isForbiddenHarnessTouch, type ContainedPathResolver } from './admit.ts'
+export { admitCandidateDiff } from './worktree.ts'
 export { assertRelativePosixPrefix, pathWithinSurface } from './posix-path.ts'
 export {
   DEFAULT_KERNEL_INTEGRITY_PATHS,
