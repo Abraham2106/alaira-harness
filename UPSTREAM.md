@@ -40,7 +40,7 @@ The self-improvement logic lives in a separate repository, `alaira-core`, checke
 
 Build `tsconfig.alaira-core.json` (any `tsc -b` of an Alaira package does it through project references) before running Alaira tests from source. Host-specific code stays here: Cordis plugins, `host-start.ts`, the model evaluation loop, the proposer's driver adapter and the integrity pins in `harness-profile/src/integrity.ts`.
 
-The Alaira packages declare the sibling checkout as a local pnpm dependency so external TypeScript consumers can resolve the core submodules referenced by their declarations. Use `alaira-core` commit `45f1645` when reproducing this integration; pnpm does not enforce that Git revision. Reinstall and revalidate after changing the checkout. After building artifacts, `pnpm run verify-alaira-core-types` checks the Alaira declaration imports under NodeNext.
+The Alaira packages declare the sibling checkout as a local pnpm dependency so external TypeScript consumers can resolve the core submodules referenced by their declarations. Use `alaira-core` commit `37bdc6c` when reproducing this integration; pnpm does not enforce that Git revision. Reinstall and revalidate after changing the checkout. After building artifacts, `pnpm run verify-alaira-core-types` checks the Alaira declaration imports under NodeNext.
 
 ## Keeping the difference manageable
 
