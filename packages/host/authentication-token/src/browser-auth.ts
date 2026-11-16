@@ -271,19 +271,28 @@ export class BrowserAuth {
         && authority !== undefined && tokenMatches(tokens.join(''), this.launchToken)) {
         const issuedAt = Date.now()
         const expiresAt = issuedAt + this.maxAgeMilliseconds
-        const value = encodeCookie({
-          version: COOKIE_PAYLOAD_VERSION,
-          authority,
-          issuedAt,
-          expiresAt,
-        }, this.secret)
+        const cookie = sessionCookie(
+          cookieName(authority), encodeCookie({
+            version: COOKIE_PAYLOAD_VERSION,
+            authority,
+            issuedAt,
+            expiresAt,
+          }, this.secret), expiresAt, Math.floor(this.maxAgeMilliseconds / 1000), secure,
+        )
+        // A 303 drops SameSite=Strict on the follow-up, so the phone only ever
+        // saw the 401. A real response can carry the cookie on the page itself.
+        const writable = res as ConnectionIndexResponse & { setHeader?: (name: string, value: string) => void }
+        if (typeof writable.setHeader === 'function') {
+          writable.setHeader('set-cookie', cookie)
+          writable.setHeader('cache-control', 'no-store')
+          writable.setHeader('referrer-policy', 'no-referrer')
+          return true
+        }
         res.writeHead(303, {
           'cache-control': 'no-store',
           'location': './',
           'referrer-policy': 'no-referrer',
-          'set-cookie': sessionCookie(
-            cookieName(authority), value, expiresAt, Math.floor(this.maxAgeMilliseconds / 1000), secure,
-          ),
+          'set-cookie': cookie,
         })
         res.end()
         return false

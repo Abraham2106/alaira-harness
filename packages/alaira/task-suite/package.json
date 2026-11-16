@@ -11,6 +11,9 @@
     "directory": "packages/alaira/task-suite"
   },
   "type": "module",
+  "scripts": {
+    "bundle": "tsdown --config-loader native"
+  },
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
   "exports": {
@@ -22,7 +25,7 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "lib/index.js",
+    "lib/*.js",
     "lib/types/**/*.d.ts"
   ],
   "license": "MIT",

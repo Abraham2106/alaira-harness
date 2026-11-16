@@ -605,6 +605,9 @@ importers:
       '@deepseek-ai/dsh-agent-team':
         specifier: workspace:*
         version: link:../../packages/team/agent-team
+      '@deepseek-ai/dsh-alaira-task-suite':
+        specifier: workspace:*
+        version: link:../../packages/alaira/task-suite
       '@deepseek-ai/dsh-attachment-local':
         specifier: workspace:*
         version: link:../../packages/attachment/attachment-local
@@ -1057,12 +1060,42 @@ importers:
       '@deepseek-ai/dsh-alaira-audit':
         specifier: workspace:*
         version: link:../../packages/alaira/audit
+      '@deepseek-ai/dsh-alaira-context-policy':
+        specifier: workspace:*
+        version: link:../../packages/alaira/context-policy
+      '@deepseek-ai/dsh-alaira-experiment-ledger':
+        specifier: workspace:*
+        version: link:../../packages/alaira/experiment-ledger
+      '@deepseek-ai/dsh-alaira-gate':
+        specifier: workspace:*
+        version: link:../../packages/alaira/gate
+      '@deepseek-ai/dsh-alaira-harness-profile':
+        specifier: workspace:*
+        version: link:../../packages/alaira/harness-profile
       '@deepseek-ai/dsh-alaira-kernel-contracts':
         specifier: workspace:*
         version: link:../../packages/alaira/kernel-contracts
+      '@deepseek-ai/dsh-alaira-proposer':
+        specifier: workspace:*
+        version: link:../../packages/alaira/proposer
+      '@deepseek-ai/dsh-alaira-protocol':
+        specifier: workspace:*
+        version: link:../../packages/alaira/protocol
+      '@deepseek-ai/dsh-alaira-self-improving':
+        specifier: workspace:*
+        version: link:../../packages/alaira/self-improving
+      '@deepseek-ai/dsh-alaira-self-improving-lineage':
+        specifier: workspace:*
+        version: link:../../packages/alaira/self-improving-lineage
+      '@deepseek-ai/dsh-alaira-task-suite':
+        specifier: workspace:*
+        version: link:../../packages/alaira/task-suite
       '@deepseek-ai/dsh-alaira-tool-policy':
         specifier: workspace:*
         version: link:../../packages/alaira/tool-policy
+      '@deepseek-ai/dsh-alaira-userland':
+        specifier: workspace:*
+        version: link:../../packages/alaira/userland
       '@deepseek-ai/dsh-anonymous-user-id':
         specifier: workspace:*
         version: link:../../packages/identity/anonymous-user-id
@@ -1279,6 +1312,9 @@ importers:
       '@deepseek-ai/dsh-client-ui-settings-plugins':
         specifier: workspace:*
         version: link:../../packages/client/ui-settings-plugins
+      '@deepseek-ai/dsh-client-ui-settings-self-improving-lineage':
+        specifier: workspace:*
+        version: link:../../packages/client/ui-settings-self-improving-lineage
       '@deepseek-ai/dsh-client-ui-settings-session-log':
         specifier: workspace:*
         version: link:../../packages/client/ui-settings-session-log
@@ -2527,6 +2563,54 @@ importers:
         specifier: workspace:*
         version: link:../../llm/token-meter
 
+  packages/alaira/experiment-ledger:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+      zod:
+        specifier: 4.4.3
+        version: 4.4.3
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+
+  packages/alaira/gate:
+    dependencies:
+      '@deepseek-ai/dsh-alaira-experiment-ledger':
+        specifier: workspace:*
+        version: link:../experiment-ledger
+      '@deepseek-ai/dsh-alaira-userland':
+        specifier: workspace:*
+        version: link:../userland
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+
+  packages/alaira/harness-profile:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/dsh-alaira-audit':
+        specifier: workspace:*
+        version: link:../audit
+      '@deepseek-ai/dsh-brand':
+        specifier: workspace:*
+        version: link:../../util/brand
+      '@deepseek-ai/dsh-tools':
+        specifier: workspace:*
+        version: link:../../core/tools
+
   packages/alaira/kernel-contracts:
     dependencies:
       '@deepseek-ai/dsh-scope':
@@ -2551,6 +2635,33 @@ importers:
       '@deepseek-ai/dsh-subagent':
         specifier: workspace:*
         version: link:../../subagent/subagent
+
+  packages/alaira/proposer:
+    dependencies:
+      '@deepseek-ai/dsh-alaira-harness-profile':
+        specifier: workspace:*
+        version: link:../harness-profile
+      '@deepseek-ai/dsh-alaira-kernel-contracts':
+        specifier: workspace:*
+        version: link:../kernel-contracts
+      '@deepseek-ai/dsh-alaira-task-suite':
+        specifier: workspace:*
+        version: link:../task-suite
+      '@deepseek-ai/dsh-llm':
+        specifier: workspace:*
+        version: link:../../llm/llm
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/dsh-brand':
+        specifier: workspace:*
+        version: link:../../util/brand
+
+  packages/alaira/protocol: {}
 
   packages/alaira/remote-control:
     dependencies:
@@ -2612,6 +2723,62 @@ importers:
       '@deepseek-ai/dsh-user-approval':
         specifier: workspace:*
         version: link:../../interaction/user-approval
+
+  packages/alaira/self-improving:
+    dependencies:
+      '@deepseek-ai/dsh-alaira-audit':
+        specifier: workspace:*
+        version: link:../audit
+      '@deepseek-ai/dsh-alaira-experiment-ledger':
+        specifier: workspace:*
+        version: link:../experiment-ledger
+      '@deepseek-ai/dsh-alaira-gate':
+        specifier: workspace:*
+        version: link:../gate
+      '@deepseek-ai/dsh-alaira-harness-profile':
+        specifier: workspace:*
+        version: link:../harness-profile
+      '@deepseek-ai/dsh-alaira-kernel-contracts':
+        specifier: workspace:*
+        version: link:../kernel-contracts
+      '@deepseek-ai/dsh-alaira-proposer':
+        specifier: workspace:*
+        version: link:../proposer
+      '@deepseek-ai/dsh-alaira-task-suite':
+        specifier: workspace:*
+        version: link:../task-suite
+      '@deepseek-ai/dsh-alaira-userland':
+        specifier: workspace:*
+        version: link:../userland
+      '@deepseek-ai/dsh-brand':
+        specifier: workspace:*
+        version: link:../../util/brand
+      '@deepseek-ai/dsh-llm':
+        specifier: workspace:*
+        version: link:../../llm/llm
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+
+  packages/alaira/self-improving-lineage:
+    dependencies:
+      '@deepseek-ai/dsh-alaira-self-improving':
+        specifier: workspace:*
+        version: link:../self-improving
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/dsh-client-connection':
+        specifier: workspace:*
+        version: link:../../client/connection
+      '@deepseek-ai/dsh-host-webserver':
+        specifier: workspace:*
+        version: link:../../host/webserver
 
   packages/alaira/task-suite:
     dependencies:
@@ -2692,6 +2859,16 @@ importers:
       '@deepseek-ai/dsh-working-directory':
         specifier: workspace:*
         version: link:../../session/working-directory
+
+  packages/alaira/userland:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../../../vendor/schemastery
+        version: link:../../../vendor/schemastery
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
 
   packages/api/gateway:
     dependencies:
@@ -4332,12 +4509,42 @@ importers:
       '@deepseek-ai/dsh-alaira-audit':
         specifier: workspace:*
         version: link:../../alaira/audit
+      '@deepseek-ai/dsh-alaira-context-policy':
+        specifier: workspace:*
+        version: link:../../alaira/context-policy
+      '@deepseek-ai/dsh-alaira-experiment-ledger':
+        specifier: workspace:*
+        version: link:../../alaira/experiment-ledger
+      '@deepseek-ai/dsh-alaira-gate':
+        specifier: workspace:*
+        version: link:../../alaira/gate
+      '@deepseek-ai/dsh-alaira-harness-profile':
+        specifier: workspace:*
+        version: link:../../alaira/harness-profile
       '@deepseek-ai/dsh-alaira-kernel-contracts':
         specifier: workspace:*
         version: link:../../alaira/kernel-contracts
+      '@deepseek-ai/dsh-alaira-proposer':
+        specifier: workspace:*
+        version: link:../../alaira/proposer
+      '@deepseek-ai/dsh-alaira-protocol':
+        specifier: workspace:*
+        version: link:../../alaira/protocol
+      '@deepseek-ai/dsh-alaira-self-improving':
+        specifier: workspace:*
+        version: link:../../alaira/self-improving
+      '@deepseek-ai/dsh-alaira-self-improving-lineage':
+        specifier: workspace:*
+        version: link:../../alaira/self-improving-lineage
+      '@deepseek-ai/dsh-alaira-task-suite':
+        specifier: workspace:*
+        version: link:../../alaira/task-suite
       '@deepseek-ai/dsh-alaira-tool-policy':
         specifier: workspace:*
         version: link:../../alaira/tool-policy
+      '@deepseek-ai/dsh-alaira-userland':
+        specifier: workspace:*
+        version: link:../../alaira/userland
       '@deepseek-ai/dsh-api-job-controller':
         specifier: workspace:*
         version: link:../../api/job-controller
@@ -4506,6 +4713,9 @@ importers:
       '@deepseek-ai/dsh-client-ui-settings-plugins':
         specifier: workspace:*
         version: link:../../client/ui-settings-plugins
+      '@deepseek-ai/dsh-client-ui-settings-self-improving-lineage':
+        specifier: workspace:*
+        version: link:../../client/ui-settings-self-improving-lineage
       '@deepseek-ai/dsh-client-ui-settings-session-log':
         specifier: workspace:*
         version: link:../../client/ui-settings-session-log
@@ -7628,6 +7838,42 @@ importers:
       '@deepseek-ai/dsh-util-values':
         specifier: workspace:*
         version: link:../../util/values
+      react:
+        specifier: ^18.2.0
+        version: 18.3.1
+
+  packages/client/ui-settings-self-improving-lineage:
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@deepseek-ai/dsh-client-locale':
+        specifier: workspace:*
+        version: link:../locale
+      '@deepseek-ai/dsh-client-resources':
+        specifier: workspace:*
+        version: link:../resources
+      '@deepseek-ai/dsh-client-store':
+        specifier: workspace:*
+        version: link:../store
+      '@deepseek-ai/dsh-client-test-runtime':
+        specifier: workspace:*
+        version: link:../../test-support/client-runtime
+      '@deepseek-ai/dsh-client-ui-plugin-manager':
+        specifier: workspace:*
+        version: link:../ui-plugin-manager
+      '@deepseek-ai/dsh-client-ui-primitives':
+        specifier: workspace:*
+        version: link:../ui-primitives
+      '@deepseek-ai/dsh-client-ui-renderer':
+        specifier: workspace:*
+        version: link:../ui-renderer
+      '@deepseek-ai/dsh-client-ui-settings':
+        specifier: workspace:*
+        version: link:../ui-settings
+      '@deepseek-ai/dsh-client-ui-slots':
+        specifier: workspace:*
+        version: link:../ui-slots
       react:
         specifier: ^18.2.0
         version: 18.3.1
@@ -30867,11 +31113,11 @@ snapshots:
       eventsource-parser: 3.1.0
       jose: 6.2.3
       pkce-challenge: 5.0.1
-      zod: 4.4.3
+      zod: 4.6.6
 
   '@modelcontextprotocol/core@2.3.0':
     dependencies:
-      zod: 4.4.3
+      zod: 4.6.6
 
   '@modelcontextprotocol/node@2.0.0(@modelcontextprotocol/server@2.3.0)(hono@4.13.11)':
     dependencies:
@@ -30927,7 +31173,7 @@ snapshots:
   '@modelcontextprotocol/server@2.3.0':
     dependencies:
       '@modelcontextprotocol/core': 2.3.0
-      zod: 4.4.3
+      zod: 4.6.6
 
   '@napi-rs/canvas-android-arm64@1.0.8':
     optional: true

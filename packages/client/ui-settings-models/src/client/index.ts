@@ -102,8 +102,8 @@ export function apply(ctx: ClientContext): void {
   }, LocalModelsSection))
   ctx.inject(['conversation', 'modelDirectories', 'sessions'], (scope: ClientContext) => {
     const controllers = new WeakMap<SessionBinding, LocalChatController>()
-    scope.slots.inject('conversation.input.right', () => scope.slots.register({
-      name: 'conversation.input.right', id: 'local-model-memory', order: 90, locale: LOCAL_NS,
+    scope.slots.inject('conversation.input.model.residency', () => scope.slots.register({
+      name: 'conversation.input.model.residency', locale: LOCAL_NS,
       inject: (sessionId) => {
         const binding = scope.sessions.binding(sessionId), sessionScope = scope.sessions.scope(sessionId)
         if (!binding || !sessionScope) throw new Error('Local model controls require a live chat')

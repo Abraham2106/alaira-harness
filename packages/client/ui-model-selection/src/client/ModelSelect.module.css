@@ -1,13 +1,25 @@
 .root {
   position: relative;
+  display: inline-flex;
+  align-items: center;
   min-width: 0;
 }
+.root:has([data-local-model-controls]) {
+  border: 1px solid var(--dsw-alias-border-l4);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-2);
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.root:has([data-local-model-controls]):hover { background: var(--dsw-alias-interactive-bg-hover); }
+.root:hover [data-local-action], .root:focus-within [data-local-action] { opacity: 1; }
+.root [data-local-action]:focus-visible { opacity: 1; }
 
 /* Figma 313:14108 ToggleButton: 13/20 regular secondary label, 4px gap,
    12px caption chevron; 28px chip height matches the sibling Plan /
    Read-only selects in the same tool row. */
 .trigger {
   anchor-name: var(--dsh-model-anchor);
+  order: 1;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -66,6 +78,18 @@
   color: var(--dsw-alias-label-caption);
 }
 
+.triggerQuant {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Keep the selected local model readable when the composer enters compact mode. */
+.root:has([data-local-model-controls]) .triggerLabel { display: block; }
+.root:has([data-local-model-controls]) .triggerIcon { display: none; }
+.root:has([data-local-model-controls]) .trigger { padding-left: 2px; }
+
 /* The Models glyph replaces the text when the composer row cannot fit it. */
 .triggerIcon {
   display: var(--dsh-composer-model-icon-display, none);
@@ -109,7 +133,7 @@
   /* Rows size the card up to its visible bounds; longer names ellipsize. */
   width: fit-content;
   height: fit-content;
-  min-width: min(240px, calc(100vw - 24px));
+  min-width: min(300px, calc(100vw - 24px));
   max-width: min(420px, calc(100vw - 24px));
   max-height: min(360px, calc(100dvh - 96px));
   overflow: hidden;
@@ -131,6 +155,10 @@
 
 .settingsMenu {
   width: min(240px, calc(100vw - 24px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root:has([data-local-model-controls]) { transition: none; }
 }
 
 .status,
@@ -247,6 +275,40 @@
   overflow-x: hidden;
   overflow-y: auto;
 }
+.pagePanel { display: flex; flex-direction: column; min-height: 0; }
+
+.providerPages {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 4px 4px 0;
+  border-bottom: 1px solid var(--dsw-alias-border-l4);
+}
+.providerTab {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+.providerTab[aria-selected='true'] { color: var(--dsw-alias-label-primary); border-bottom-color: var(--dsw-alias-state-business-primary); }
+.providerTab:focus-visible { outline: 2px solid var(--dsw-focus-ring-color); outline-offset: -2px; }
+.pageBrand { position: relative; display: block; flex: none; width: 84px; height: 24px; overflow: hidden; background: transparent; }
+.pageBrand img { position: absolute; width: 200%; height: auto; max-width: none; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.pageBrandQvac { width: 65px; }
+.pageBrandQvac img { width: 100%; }
+.pagedGroup :global([data-menu-group-heading]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .providerTab { transition: none; } }
 
 .option {
   box-sizing: border-box;
@@ -296,8 +358,39 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  gap: 3px;
   min-width: 0;
 }
+
+.modelOption {
+  min-height: 42px;
+  padding: 8px 10px;
+}
+
+.providerGroup + .providerGroup { margin-top: 3px; }
+.providerGroup[data-engine] :global([data-menu-group-heading]) { display: flex; align-items: center; gap: 7px; min-height: 26px; }
+.providerGroup[data-engine] :global([data-menu-group-heading])::before {
+  content: '';
+  flex: none;
+  display: block;
+  width: 84px;
+  height: 24px;
+  border-radius: var(--dsw-radius-sm);
+  background: transparent var(--engine-brand) center / 200% auto no-repeat;
+}
+.providerGroup[data-engine='qvac'] :global([data-menu-group-heading])::before { width: 66px; background-size: 54px auto; }
+
+.modelOption.selected {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.modelDescription {
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 11px;
+  line-height: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
 
 .modelName {
   overflow: hidden;

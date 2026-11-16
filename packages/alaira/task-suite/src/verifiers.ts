@@ -116,14 +116,15 @@ function verifyGitSnapshot(
       checks.push(check('git.diff', 'fail', 'missing'))
     } else {
       const diff = normalizeEol ? normalizeEolText(artifact.git.diff) : artifact.git.diff
+      const lines = new Set(diff.split('\n'))
       for (const [index, path] of expectedDiff.requiredPaths.entries()) {
-        checks.push(check(`git.diff.required:${index}`, diff.includes(diffHeader(path)) ? 'pass' : 'fail', `path=${path}`))
+        checks.push(check(`git.diff.required:${index}`, lines.has(diffHeader(path)) ? 'pass' : 'fail', `path=${path}`))
       }
       for (const [index, path] of expectedDiff.forbiddenPaths.entries()) {
-        checks.push(check(`git.diff.forbidden:${index}`, diff.includes(diffHeader(path)) ? 'fail' : 'pass', `path=${path}`))
+        checks.push(check(`git.diff.forbidden:${index}`, lines.has(diffHeader(path)) ? 'fail' : 'pass', `path=${path}`))
       }
       for (const [index, line] of expectedDiff.requiredLines.entries()) {
-        checks.push(check(`git.diff.line:${index}`, diff.split('\n').includes(line) ? 'pass' : 'fail', `line=${line}`))
+        checks.push(check(`git.diff.line:${index}`, lines.has(line) ? 'pass' : 'fail', `line=${line}`))
       }
     }
   }

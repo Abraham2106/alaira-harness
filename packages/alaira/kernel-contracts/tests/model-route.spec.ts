@@ -4,7 +4,8 @@ import LlmRuntime,{ LlmAdapter,isAgentLoopRequest,markAgentLoopRequest,type Gene
 import { brandString } from '@deepseek-ai/dsh-brand'
 import { deadline } from '@deepseek-ai/dsh-timeout'
 import { expect,it,onTestFinished,vi } from 'vitest'
-import Registry,{ DriverError,type DriverId } from '../src/index.ts'
+import { SessionId } from '@deepseek-ai/dsh-session'
+import Registry,{ DriverError,type DriverAuditRecord,type DriverAuditSink,type DriverId,type DriverRunId } from '../src/index.ts'
 import { RoutedModelDriver } from '../src/model-route.ts'
 import { exerciseModelDriverContract } from '../src/conformance.ts'
 
@@ -54,6 +55,17 @@ it('rejects cross-provider routing without resolving or dispatching another adap
   expect(f.discovery).not.toHaveBeenCalled()
   expect(f.native).not.toHaveBeenCalled()
   await f.driver.dispose()
+})
+
+it('resolves native model identity only through its registered provider route',async()=>{
+  const f=await setup(),identity=vi.fn(async()=>({ source:'manifest-sha256' as const,engine:'ollama',digest:'a'.repeat(64) }))
+  const driver=new RoutedModelDriver(f.driver.metadata,'alaira-ollama',f.ctx.llm,f.close,undefined,identity)
+  await expect(driver.resolveNativeModelIdentity('alaira-ollama','fixture')).resolves.toEqual({
+    source:'manifest-sha256',engine:'ollama',digest:'a'.repeat(64),
+  })
+  await expect(driver.resolveNativeModelIdentity('other','fixture')).rejects.toMatchObject({ code:'INVALID_REQUEST' })
+  expect(identity).toHaveBeenCalledOnce()
+  await driver.dispose()
 })
 
 it('preserves a frozen loop request identity without mutating the caller envelope',async()=>{
@@ -148,4 +160,34 @@ it.each([['apiVersion',2],['kind','agent']] as const)('rejects invalid JavaScrip
   expect(f.ctx.alairaDrivers.list()).toEqual([])
   expect(f.native).not.toHaveBeenCalled()
   await f.driver.dispose()
+})
+
+it('commits driver audit usage and latency after streamed completion',async()=>{
+  const records:DriverAuditRecord[]=[],sink:DriverAuditSink={
+    envelope:{ runId:brandString<DriverRunId>('fixture-run'),sessionId:SessionId('fixture-session'),origin:'evaluation' },
+    append:async (row)=>{records.push(structuredClone(row))},
+  }
+  const bind=async(adapter:LlmAdapter)=>{
+    const f=await setup('alaira-ollama',adapter)
+    const driver=new RoutedModelDriver(f.driver.metadata,'alaira-ollama',f.ctx.llm,f.close,sink)
+    const request={ ...f.request,sessionId:SessionId('fixture-session') }
+    for await(const _chunk of driver.stream(request)){}
+    await driver.dispose()
+    return records.at(-1)
+  }
+  class UsageStream extends LlmAdapter {
+    async *stream():AsyncIterable<StreamChunk>{
+      yield { type:'usage',usage:{ inputTokens:10,outputTokens:4 } }
+      yield { type:'finish',reason:{ kind:'stop' } }
+    }
+  }
+  class PlainStream extends LlmAdapter {
+    async *stream():AsyncIterable<StreamChunk>{yield { type:'finish',reason:{ kind:'stop' } }}
+  }
+  expect(await bind(new UsageStream())).toMatchObject({
+    phase:'completed',native:{ engine:'synthetic-route',version:'1' },
+    usage:{ inputTokens:10,outputTokens:4,latencyMs:expect.any(Number) },
+  })
+  expect(await bind(new PlainStream())).toMatchObject({ phase:'completed',native:{ version:'1' } })
+  expect(records.at(-1)?.usage).toBeUndefined()
 })

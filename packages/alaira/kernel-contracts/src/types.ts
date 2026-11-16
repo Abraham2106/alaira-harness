@@ -22,11 +22,19 @@ export interface DriverMetadata<K extends 'model' | 'agent' = 'model' | 'agent'>
   readonly implementation: Readonly<{ name: string; version: string }>
   /** Declared tool execution mechanism; it never grants authority. */
   readonly tools: 'declarative' | 'host-mediated' | 'externally-confined' | 'none'
+  /** Transport forwards a request seed to the native sampler; not a determinism guarantee. */
+  readonly samplingSeed?: 'uint32'
 }
+/** Host observation tying a requested model route to local bytes or native-provider readback. */
+export type DriverModelIdentity =
+  | Readonly<{ source: 'artifact-sha256' | 'artifact-set-sha256' | 'manifest-sha256'; engine: string; digest: string; version?: string; device?: string }>
+  | Readonly<{ source: 'provider-reported'; engine: string; digest?: string; version?: string; device?: string }>
 /** Model drivers emit tool calls; only the host executes them through its existing policy pipeline. */
 export interface ModelDriver extends Pick<LlmAdapter, 'stream' | 'listModels' | 'resolveModel'> {
   /** Versioned registration declaration, without implicit readiness claims. */
   readonly metadata: DriverMetadata<'model'>
+  /** Resolve content-free native model identity without loading weights; omission means route-only identity. */
+  resolveNativeModelIdentity?(provider: string, model: string, signal?: AbortSignal): Promise<DriverModelIdentity | undefined>
   /** Cancel remaining operations and release owned resources; repeated calls join the same cleanup. */
   dispose(): Promise<void>
 }
@@ -73,9 +81,13 @@ export interface DriverAuditRecord {
   readonly at: string
   /** Readback facts without file paths, prompts or authentication material. */
   readonly native: Readonly<{ engine: string; version: string; modelDigest?: string; device?: string }>
+  /** Token and timing facts from the stream; omitted when no usage chunk was observed. */
+  readonly usage?: Readonly<{ inputTokens: number; outputTokens: number; latencyMs: number }>
 }
 /** The host owns this writer; rejection prevents publication of a privileged outcome. */
 export interface DriverAuditSink {
+  /** Correlation fields merged into every routed stream append; may supplement the request session id. */
+  readonly envelope?: Readonly<Partial<Pick<DriverAuditRecord, 'runId' | 'sessionId' | 'origin'>>>
   /**
    * Durably append an admitted record; never overwrite a prior record.
    * @param record Host-authored invocation facts without prompts, tool arguments or secrets.

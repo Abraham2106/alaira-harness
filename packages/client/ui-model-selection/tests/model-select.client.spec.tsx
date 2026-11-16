@@ -84,6 +84,28 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('ModelSelect label slot', () => {
+  it('shows engine marks on provider pages and switches pages without selecting a model', () => {
+    const groups = [
+      { id: 'alaira-qvac', name: 'QVAC local', models: [{ id: 'a', name: 'Nemotron-Q4_K_M.gguf' }] },
+      { id: 'alaira-llamacpp', name: 'llama.cpp local', models: [{ id: 'a', name: 'Nemotron-Q4_K_M.gguf' }] },
+    ]
+    const select = vi.fn()
+    render(<ModelSelect renderSlot={renderLabel} locked={false} available resolveText={resolveText}
+      directory={createSnapshotStore(state({ groups, current: null }))} load={vi.fn()} select={select} t={t} />)
+    fireEvent.click(screen.getByRole('button', { name: '请选择模型' }))
+    const qvac = screen.getByRole('tab', { name: 'QVAC local' })
+    const llama = screen.getByRole('tab', { name: 'llama.cpp local' })
+    expect(qvac.querySelector('img')?.getAttribute('src')).toContain('data:image/png;base64,')
+    expect(llama.querySelector('img')?.getAttribute('src')).toContain('data:image/png;base64,')
+    fireEvent.click(llama)
+    expect(llama.getAttribute('aria-selected')).toBe('true')
+    expect(screen.getAllByRole('menuitemradio')).toHaveLength(1)
+    expect(screen.getAllByRole('menuitemradio').every(row => row.querySelector('img') === null)).toBe(true)
+    expect(select).not.toHaveBeenCalled()
+    fireEvent.keyDown(llama, { key: 'ArrowLeft' })
+    expect(qvac.getAttribute('aria-selected')).toBe('true')
+    expect(document.activeElement).toBe(qvac)
+  })
   it('distinguishes identical model names and ids by provider across all placements and restores labels on unload', async () => {
     const runtime = await SlotTestRuntime.create()
     onTestFinished(() => runtime.dispose())
@@ -100,7 +122,9 @@ describe('ModelSelect label slot', () => {
     })
     await runtime.root.declare({
       'conversation.input.model.label': { kind: 'single', scope: 'session', inline: true },
+      'conversation.input.model.pane': { kind: 'keyed', scope: 'session' },
       'conversation.input.model.options': { kind: 'list', scope: 'session' },
+      'conversation.input.model.residency': { kind: 'single', scope: 'session', inline: true },
     }, ({ renderSlot, SessionProvider }) => <SessionProvider session={session}>
       <ModelSelect locked={false} available directory={directory} load={vi.fn()}
         resolveText={resolveText} select={select} t={t} renderSlot={renderSlot} />
@@ -145,14 +169,14 @@ describe('ModelSelect label slot', () => {
 
   it('does not decorate loading or missing selections with a stale provider', () => {
     const directory = createSnapshotStore(state({ groups: [], status: 'loading' }))
-    const renderSlot = vi.fn(() => null)
-    render(<ModelSelect locked={false} available directory={directory} load={vi.fn()}
-      resolveText={resolveText} select={vi.fn()} t={t} renderSlot={renderSlot} />)
-    expect(renderSlot).not.toHaveBeenCalled()
+    const renderSlot = vi.fn((_name: string, _props: unknown) => null)
+    render(<ModelSelect locked={false} available directory={directory} load={vi.fn()} resolveText={resolveText}
+      select={vi.fn()} t={t} renderSlot={renderSlot} />)
+    expect(renderSlot.mock.calls.some(([name]) => name === 'conversation.input.model.label')).toBe(false)
     expect(document.querySelector('[data-provider-id]')).toBeNull()
     act(() => { directory.set(state({ groups: [] })) })
     expect(screen.getByRole('button', { name: '请选择模型' })).toBeTruthy()
-    expect(renderSlot).not.toHaveBeenCalled()
+    expect(renderSlot.mock.calls.some(([name]) => name === 'conversation.input.model.label')).toBe(false)
   })
 })
 
@@ -192,6 +216,9 @@ describe('ModelSelect catalog badges', () => {
     const session = runtime.sessions.retainFor(runtime.ctx, sessionId)
     await runtime.root.declare({
       'conversation.input.model.label': { kind: 'single', scope: 'session', inline: true },
+      'conversation.input.model.pane': { kind: 'keyed', scope: 'session' },
+      'conversation.input.model.options': { kind: 'list', scope: 'session' },
+      'conversation.input.model.residency': { kind: 'single', scope: 'session', inline: true },
     }, ({ renderSlot, SessionProvider }) => <SessionProvider session={session}>
       <ModelSelect locked={false} available directory={createSnapshotStore(badged())} load={vi.fn()} resolveText={chinese}
         select={vi.fn()} t={t} renderSlot={renderSlot} />

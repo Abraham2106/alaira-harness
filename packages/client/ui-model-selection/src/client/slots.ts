@@ -62,6 +62,12 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
       scope: 'session'
       owner: ModelMenuControls
     }
+    /** Optional session-scoped residency controls next to the model trigger. */
+    'conversation.input.model.residency': {
+      kind: 'single'
+      scope: 'session'
+      inline: true
+    }
     /**
      * Non-interactive inline model label; selection controls remain owner-managed.
      * Without a contribution, the badge precedes the catalog name in the trigger

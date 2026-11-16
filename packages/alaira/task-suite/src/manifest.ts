@@ -115,7 +115,7 @@ export function parseTaskManifest(raw: unknown, source = '<inline>'): TaskDefini
 
 function parseInput(raw: unknown, source: string): TaskInput {
   const input = requireRecord(raw, 'input', source)
-  allowedKeys(input, ['fixtures'], 'input', source)
+  allowedKeys(input, ['fixtures', 'instructions'], 'input', source)
   const fixturesRaw = requireRecord(input.fixtures, 'input.fixtures', source)
   const fixtures: Record<string, string> = Object.create(null) as Record<string, string>
   for (const [key, value] of Object.entries(fixturesRaw)) {
@@ -124,7 +124,10 @@ function parseInput(raw: unknown, source: string): TaskInput {
     if (typeof value !== 'string') throw invalid(`Fixture ${path} must be a string`, source)
     fixtures[path] = value
   }
-  return { fixtures }
+  return {
+    fixtures,
+    ...(input.instructions === undefined ? {} : { instructions: requireText(input.instructions, 'input.instructions', source) }),
+  }
 }
 
 function parseLimits(raw: unknown, source: string): TaskLimits {

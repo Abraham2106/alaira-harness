@@ -256,7 +256,10 @@ export class ToolPolicy extends Service {
       const agents=this.owner.get('agents'),parentId=agent.session.header.parentSession
       if(!parentId||parentId===agent.id||agents?.get(agent.id)!==agent)return
       const parent=agents.get(parentId),binding=this.bindings.get(parentId)
-      if(!parent||binding?.origin!=='local'||!agents.isOwnedBy(agent.id,parent))return
+      if(!parent||binding?.origin!=='local')return
+      const subagents=this.owner.get('subagents')
+      if(!subagents)return
+      try{if(subagents.rootOf(agent)!==subagents.rootOf(parent))return}catch{return}
       const children=this.owner.get('sessionProjections')?.snapshot(parent.session).values.subagentCatalog
       if(!children?.some(child=>child.id===agent.id&&child.mode==='continuable'))return
       // Both live runtime ownership and the parent-owned catalog edge are required; navigation headers do not grant authority.

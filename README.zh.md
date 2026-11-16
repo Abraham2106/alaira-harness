@@ -13,6 +13,8 @@ Alaira Harness 是基于 [DeepSeek Harness](https://github.com/deepseek-ai/deeps
 
 准备完成后的本地推理无需云账户。首次访问目录以及下载运行时和模型需要网络。项目不包含模型权重或 API 密钥。各模型和引擎遵循各自的许可证。
 
+<a id="develop"></a>
+
 ## 开发
 
 使用 `package.json` 支持的 Node 版本，以及 `packageManager` 声明的 pnpm 版本。在工作副本根目录执行 `pnpm install --frozen-lockfile` 和 `pnpm run build`。

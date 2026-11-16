@@ -74,6 +74,20 @@ function request(url: string, authority = '127.0.0.1:3080', init?: {
   }
 }
 
+it('serves the index on the launch token when the response can hold the cookie', async () => {
+  const auth = await createAuth(new RecordCredentials())
+  const launchUrl = auth.authenticatedUrl('https://100.102.125.115:3080/')
+  const target = new URL(launchUrl)
+  const headers = new Map<string, string>()
+  const res: ConnectionIndexResponse & { setHeader: (name: string, value: string) => void } = {
+    setHeader: (name, value) => { headers.set(name, value) },
+    writeHead() { throw new Error('launch token should not finish the response') },
+    end() { throw new Error('launch token should not finish the response') },
+  }
+  expect(auth.authorizeIndex(request(`${target.pathname}${target.search}`, '100.102.125.115:3080'), res, true)).toBe(true)
+  expect(headers.get('set-cookie')).toContain('SameSite=Strict; Secure')
+})
+
 function exchange(
   auth: BrowserAuth,
   authority = '127.0.0.1:3080',

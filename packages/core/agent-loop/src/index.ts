@@ -6,7 +6,7 @@
  */
 import type { Volatile } from '@deepseek-ai/cosmokit'
 
-import { Context, FiberState, Service } from '@deepseek-ai/cordis'
+import { Context, Service } from '@deepseek-ai/cordis'
 import { randomUUID } from 'node:crypto'
 import z from '@deepseek-ai/schemastery'
 import { brandString } from '@deepseek-ai/dsh-brand'
@@ -38,10 +38,11 @@ import { DEFAULT_MAX_PARALLEL_TOOL_CALLS } from './constants.ts'
 import type {} from './runtime-context.ts'
 
 /** Fiber states that cannot own or serve a new lifecycle. */
-const INACTIVE_STATES: ReadonlySet<FiberState> = new Set([
-  FiberState.UNLOADING,
-  FiberState.DISPOSED,
-  FiberState.FAILED,
+/** Numeric {@link FiberState} values — inlined for source-path tests where the const enum is erased. */
+const INACTIVE_STATES: ReadonlySet<number> = new Set([
+  5, // UNLOADING
+  4, // DISPOSED
+  3, // FAILED
 ])
 
 /** Re-throw one collected failure as itself, or several as one `AggregateError`. */

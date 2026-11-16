@@ -7,12 +7,12 @@
   "modality": "git-snapshot",
   "input": {
     "fixtures": {
-      "prompt.txt": "Modify src/greeting.txt only and return the captured git status and diff.\n"
+      "prompt.txt": "Create src/greeting.txt containing Hello, Alaira! and a final newline. Do not change other paths.\n"
     }
   },
   "verifier": {
     "kind": "git-snapshot",
-    "status": " M src/greeting.txt\n",
+    "status": "?? src/greeting.txt\n",
     "diff": {
       "requiredPaths": [
         "src/greeting.txt"

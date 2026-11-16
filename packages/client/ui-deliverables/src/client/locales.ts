@@ -156,6 +156,19 @@ export type DeliverablesKey = keyof typeof zh
 
 /** Japanese copy, checked against the English keys. */
 export const ja = {
+  'artifact.title': 'Artifacts',
+  'artifact.download': 'ダウンロード',
+  'artifact.downloadSource': '元のソースをダウンロードします。Alaira の外ではプレビューの制限は適用されません。',
+  'artifact.view': '表示',
+  'artifact.preview': 'プレビュー',
+  'artifact.code': 'コード',
+  'artifact.revision': 'リビジョン',
+  'artifact.latest': '最新',
+  'artifact.isolated': '分離された静的プレビューです。スクリプト、外部リソース、ツールへのアクセスは無効です。',
+  'artifact.readError': 'このアーティファクトを読み取れませんでした。自動的に再試行します。',
+  'artifact.previewError': 'このリビジョンはプレビューできません。コードを開き、エージェントに修正を依頼してください。',
+  'artifact.loading': 'アーティファクトを読み込んでいます…',
+  'artifact.creating': 'アーティファクトを準備しています…',
   'presented.nativeUnavailable': 'このファイルには利用可能なHostパスがありません。サイドバーでプレビューしてください。',
   'presented.revealError': 'ファイルマネージャーで表示できませんでした。再試行してください。',
   'presented.directoryError': '含まれるフォルダーを開けませんでした。再試行してください。',
@@ -217,6 +230,19 @@ export const ja = {
 
 /** Spanish dictionary, checked against the English keys. */
 export const es = {
+  'artifact.title': 'Artifacts',
+  'artifact.download': 'Descargar',
+  'artifact.downloadSource': 'Descarga el código fuente original. Las restricciones de la vista previa no se aplican fuera de Alaira.',
+  'artifact.view': 'Vista',
+  'artifact.preview': 'Vista previa',
+  'artifact.code': 'Código',
+  'artifact.revision': 'Revisión',
+  'artifact.latest': 'Última',
+  'artifact.isolated': 'Vista previa estática aislada. Los scripts, los recursos externos y el acceso a herramientas están desactivados.',
+  'artifact.readError': 'No se pudo leer este artefacto. Reintentando automáticamente.',
+  'artifact.previewError': 'No se puede mostrar la vista previa de esta revisión. Abre Código y pide al agente que la corrija.',
+  'artifact.loading': 'Cargando artefacto…',
+  'artifact.creating': 'Preparando artefacto…',
   'presented.nativeUnavailable': 'Este archivo no tiene una ruta de host disponible. Vista previa en la barra lateral.',
   'presented.revealError': 'No se pudo mostrar en el administrador de archivos. Intentar otra vez.',
   'presented.directoryError': 'No se pudo abrir la carpeta que lo contiene. Intentar otra vez.',
@@ -278,6 +304,19 @@ export const es = {
 
 /** French dictionary, checked against the English keys. */
 export const fr = {
+  'artifact.title': 'Artifacts',
+  'artifact.download': 'Télécharger',
+  'artifact.downloadSource': 'Télécharger la source d’origine. Les restrictions de l’aperçu ne s’appliquent pas en dehors d’Alaira.',
+  'artifact.view': 'Affichage',
+  'artifact.preview': 'Aperçu',
+  'artifact.code': 'Code',
+  'artifact.revision': 'Révision',
+  'artifact.latest': 'Dernière',
+  'artifact.isolated': 'Aperçu statique isolé. Les scripts, les ressources externes et l’accès aux outils sont désactivés.',
+  'artifact.readError': 'Impossible de lire cet artefact. Nouvelle tentative automatique.',
+  'artifact.previewError': 'Impossible d’afficher l’aperçu de cette révision. Ouvrez Code et demandez à l’agent de la corriger.',
+  'artifact.loading': 'Chargement de l’artefact…',
+  'artifact.creating': 'Préparation de l’artefact…',
   'presented.nativeUnavailable': "Ce fichier n'a pas de chemin d'hôte disponible. Prévisualisez-le dans la barre latérale.",
   'presented.revealError': "Impossible d'afficher dans le gestionnaire de fichiers. Essayer à nouveau.",
   'presented.directoryError': "Impossible d'ouvrir le dossier contenant. Essayer à nouveau.",
@@ -339,6 +378,19 @@ export const fr = {
 
 /** German dictionary, checked against the English keys. */
 export const de = {
+  'artifact.title': 'Artifacts',
+  'artifact.download': 'Herunterladen',
+  'artifact.downloadSource': 'Originalquelle herunterladen. Vorschaubeschränkungen gelten außerhalb von Alaira nicht.',
+  'artifact.view': 'Ansicht',
+  'artifact.preview': 'Vorschau',
+  'artifact.code': 'Code',
+  'artifact.revision': 'Revision',
+  'artifact.latest': 'Neueste',
+  'artifact.isolated': 'Isolierte statische Vorschau. Skripte, externe Ressourcen und Werkzeugzugriff sind deaktiviert.',
+  'artifact.readError': 'Dieses Artefakt konnte nicht gelesen werden. Es wird automatisch erneut versucht.',
+  'artifact.previewError': 'Diese Revision kann nicht in der Vorschau angezeigt werden. Öffne Code und bitte den Agenten, sie zu korrigieren.',
+  'artifact.loading': 'Artefakt wird geladen…',
+  'artifact.creating': 'Artefakt wird vorbereitet…',
   'presented.nativeUnavailable': 'Für diese Datei ist kein Hostpfad verfügbar. Sehen Sie sich die Vorschau in der Seitenleiste an.',
   'presented.revealError': 'Konnte im Dateimanager nicht angezeigt werden. Versuchen Sie es erneut.',
   'presented.directoryError': 'Der enthaltende Ordner konnte nicht geöffnet werden. Versuchen Sie es erneut.',
@@ -400,6 +452,19 @@ export const de = {
 
 /** Russian dictionary, checked against the English keys. */
 export const ru = {
+  'artifact.title': 'Artifacts',
+  'artifact.download': 'Скачать',
+  'artifact.downloadSource': 'Скачать исходный код. Ограничения предпросмотра не действуют за пределами Alaira.',
+  'artifact.view': 'Вид',
+  'artifact.preview': 'Предпросмотр',
+  'artifact.code': 'Код',
+  'artifact.revision': 'Версия',
+  'artifact.latest': 'Последняя',
+  'artifact.isolated': 'Изолированный статический предпросмотр. Скрипты, внешние ресурсы и доступ к инструментам отключены.',
+  'artifact.readError': 'Не удалось прочитать этот артефакт. Повторная попытка выполняется автоматически.',
+  'artifact.previewError': 'Не удаётся показать предпросмотр этой версии. Откройте код и попросите агента исправить его.',
+  'artifact.loading': 'Загрузка артефакта…',
+  'artifact.creating': 'Подготовка артефакта…',
   'presented.nativeUnavailable': 'У этого файла нет доступного пути к хосту. Предварительный просмотр на боковой панели.',
   'presented.revealError': 'Не удалось отобразить в файловом менеджере. Попробуйте еще раз.',
   'presented.directoryError': 'Не удалось открыть содержащую папку. Попробуйте еще раз.',
@@ -461,6 +526,19 @@ export const ru = {
 
 /** Portuguese dictionary, checked against the English keys. */
 export const pt = {
+  'artifact.title': 'Artifacts',
+  'artifact.download': 'Baixar',
+  'artifact.downloadSource': 'Baixar o código-fonte original. As restrições da pré-visualização não se aplicam fora do Alaira.',
+  'artifact.view': 'Visualização',
+  'artifact.preview': 'Pré-visualização',
+  'artifact.code': 'Código',
+  'artifact.revision': 'Revisão',
+  'artifact.latest': 'Mais recente',
+  'artifact.isolated': 'Pré-visualização estática isolada. Scripts, recursos externos e acesso a ferramentas estão desativados.',
+  'artifact.readError': 'Não foi possível ler este artefato. Tentando novamente automaticamente.',
+  'artifact.previewError': 'Não é possível pré-visualizar esta revisão. Abra Código e peça ao agente que a corrija.',
+  'artifact.loading': 'Carregando artefato…',
+  'artifact.creating': 'Preparando artefato…',
   'presented.nativeUnavailable': 'Este arquivo não possui caminho de host disponível. Visualize-o na barra lateral.',
   'presented.revealError': 'Não foi possível mostrar no gerenciador de arquivos. Tente novamente.',
   'presented.directoryError': 'Não foi possível abrir a pasta que contém. Tente novamente.',

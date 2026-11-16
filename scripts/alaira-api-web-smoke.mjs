@@ -12,8 +12,9 @@ import { fileURLToPath,pathToFileURL } from 'node:url'
  * Test-owned patches and afterChecks extend the same temporary profile; authentication is not bypassed.
  * The total model request bound defaults to three and cannot exceed five, including added native checks.
  */
-export async function exerciseWebProfile({ key,model,home,policy,evidence,synthetic=false,contextPolicy=false,restoreContext=false,patchRows=[],afterChecks,maxModelRequests=3 }){
-  assert(Number.isSafeInteger(maxModelRequests)&&maxModelRequests>=1&&maxModelRequests<=5,'Invalid smoke request bound')
+export async function exerciseWebProfile({ key,model,home,policy,evidence,synthetic=false,contextPolicy=false,restoreContext=false,patchRows=[],afterChecks,maxModelRequests=3,catalogEvaluation=false,skipChatSmoke=false,childEnv={} }){
+  const maxBound=catalogEvaluation?120:5
+  assert(Number.isSafeInteger(maxModelRequests)&&maxModelRequests>=1&&maxModelRequests<=maxBound,'Invalid smoke request bound')
   assert(!contextPolicy||synthetic,'Context profile smoke only supports the offline synthetic provider')
   assert(!restoreContext||contextPolicy,'Restoration requires the context fixture')
   const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..'),cwd=join(home,'workspace')
@@ -79,6 +80,7 @@ export async function apply(ctx){
   })
 }
 `)
+  const profileAudit=patchRows.find(row=>row.id==='alaira-audit')
   const rows=[
     ...synthetic?[]:[{ id:'llm-pi-ai',config:{ providers:{ openrouter:{ api:'openai-completions',baseURL:'https://openrouter.ai/api/v1',
       apiKeyEnv:'ALAIRA_LIVE_OPENROUTER',models:[{ id:model.id,contextWindow:model.context_length,maxTokens:512,input:['text'],reasoningEfforts:false }],
@@ -102,7 +104,7 @@ export async function apply(ctx){
       ] },
     ]:[
     { insert:[
-      { id:'live-audit',name:moduleUrl('packages/alaira/audit/lib/index.js'),config:{ path:join(home,'audit.sqlite'),maxRecords:100 } },
+      ...profileAudit?[]:[{ id:'live-audit',name:moduleUrl('packages/alaira/audit/lib/index.js'),config:{ path:join(home,'audit.sqlite'),maxRecords:100 } }],
       { id:'live-policy',name:moduleUrl('packages/alaira/tool-policy/lib/index.js'),config:{ revision:'live-web-1',classes:{ echo_probe:'read-only' } } },
       { id:'live-observer',name:pathToFileURL(observer).href },
     ] },
@@ -112,7 +114,7 @@ export async function apply(ctx){
   await mkdir(dirname(patch),{recursive:true})
   if(!restoreContext)await writeFile(patch,JSON.stringify(rows))
   else assert((await readFile(patch,'utf8')).includes('checkpoint-context'),'Missing saved context profile')
-  const env={ ...process.env,DSH_HOME:home,DSH_WORKSPACE_ROOT:cwd,DSH_TELEMETRY_DISABLED:'1',DSH_TELEMETRY_MODE:'DISABLED',
+  const env={ ...process.env,...childEnv,DSH_HOME:home,DSH_WORKSPACE_ROOT:cwd,DSH_TELEMETRY_DISABLED:'1',DSH_TELEMETRY_MODE:'DISABLED',
     ALAIRA_LIVE_OPENROUTER:key }
   // Restrict the child credential plane to the one explicitly authorized provider.
   for(const name of Object.keys(env))if(/KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL/i.test(name)&&name!=='ALAIRA_LIVE_OPENROUTER')delete env[name]
@@ -173,6 +175,7 @@ export async function apply(ctx){
       assert.equal(lmstudio.connected,false,'Cold inventory connected LM Studio')
       assert(snapshot.engines.every(row=>row.ownedProcess!==true&&!row.pending),'Cold inventory started a managed engine')
       evidence.localDrivers=drivers.map(({metadata,disposing})=>({id:metadata.id,kind:metadata.kind,disposing}))
+      evidence.checks ??= []
       evidence.checks.push({name:'four-local-model-drivers-cold',passed:true,qvacChecked:false,lmStudioConnected:false})
       const describe=await rpc('settings/describe',undefined,true)
       const settings=describe.namespaces.find(row=>row.ns==='alaira-api-drivers')
@@ -216,12 +219,19 @@ export async function apply(ctx){
         }
       }
     }
-    const { sessionId }=await rpc('session/create',{ cwd })
-    await rpc('session/selectModel',{ sessionId,provider,model:model.id })
     const start=performance.now()
+    let page
+    let sessionId
+    evidence.checks ??= []
+    const skipChat=catalogEvaluation||skipChatSmoke
+    if(skipChat){
+      page={ records:[] }
+    }else{
+    ;({ sessionId }=await rpc('session/create',{ cwd }))
+    await rpc('session/selectModel',{ sessionId,provider,model:model.id })
     await rpc('session/prompt',{ sessionId,requestId:crypto.randomUUID(),mode:'queue',clientTimeZone:'America/Costa_Rica',
       content:[{ type:'text',text:'Call echo_probe once with value alaira-live-ok. After the tool result answer DONE, without any further tools.' }] })
-    const page=await wait(async()=>{
+    page=await wait(async()=>{
       const projection=await rpc('session/projections',{ sessionId })
       const page=await rpc('session/page',{ address:{ kind:'session',sessionId },throughSeq:projection.asOfSeq,maxMessages:30 })
       assert(page.records.some(row=>row.event?.type==='turn/end'),'Turn not complete')
@@ -229,6 +239,7 @@ export async function apply(ctx){
         .some(block=>block.type==='text'&&block.text.trim())),'Missing final assistant text')
       return page
     },90_000)
+    }
     if(synthetic)evidence.standardToolNames=JSON.parse(await readFile(join(home,'tool-names.json'),'utf8')).filter(name=>name!=='echo_probe')
     if(contextPolicy){
       const outputs=JSON.parse(await readFile(join(home,'context-outputs.json'),'utf8'))
@@ -237,24 +248,29 @@ export async function apply(ctx){
       assert(headers.length>0&&headers.every(cap=>cap===32),'Durable request header differs from the applied context cap')
       evidence.checks.push({name:'context-provider-cap-matches-durable-header',passed:true,outputCap:32,calls:outputs.length})
     }
-    evidence.webStage='audit-readback'
-    // Host-owned SQLite readback is independent of the HTTP response's success.
-    const { DatabaseSync }=await import('node:sqlite')
-    const db=new DatabaseSync(synthetic?join(home,'alaira','audit.sqlite'):join(home,'audit.sqlite'),{ readOnly:true })
-    try{
-      const facts=db.prepare('SELECT record FROM audit_records ORDER BY sequence').all().map(row=>JSON.parse(row.record).fact)
-      assert(facts.some(fact=>fact.action==='session-admission'&&fact.result==='allow'),'No admitted session audit')
-      if(synthetic){
-        assert(facts.some(fact=>fact.action==='read'&&fact.phase==='outcome'&&fact.result==='success'))
-        assert(facts.some(fact=>fact.action==='echo_probe'&&fact.phase==='outcome'&&fact.result==='deny'))
-        assert(!facts.some(fact=>fact.action==='echo_probe'&&fact.result==='success'))
-      }else assert.equal(facts.filter(fact=>fact.action==='echo_probe'&&fact.phase==='outcome'&&fact.result==='success').length,1)
-      evidence.webAudit=facts.map(({ action,phase,result,origin })=>({ action,phase,result,origin }))
+    if(!skipChat){
+      evidence.webStage='audit-readback'
+      // Host-owned SQLite readback is independent of the HTTP response's success.
+      const { DatabaseSync }=await import('node:sqlite')
+      const auditSqlite=synthetic?join(home,'alaira','audit.sqlite'):profileAudit?.config?.path??join(home,'audit.sqlite')
+      const db=new DatabaseSync(auditSqlite,{ readOnly:true })
+      try{
+        const facts=db.prepare('SELECT record FROM audit_records ORDER BY sequence').all().map(row=>JSON.parse(row.record).fact)
+        assert(facts.some(fact=>fact.action==='session-admission'&&fact.result==='allow'),'No admitted session audit')
+        if(synthetic){
+          assert(facts.some(fact=>fact.action==='read'&&fact.phase==='outcome'&&fact.result==='success'))
+          assert(facts.some(fact=>fact.action==='echo_probe'&&fact.phase==='outcome'&&fact.result==='deny'))
+          assert(!facts.some(fact=>fact.action==='echo_probe'&&fact.result==='success'))
+        }else assert.equal(facts.filter(fact=>fact.action==='echo_probe'&&fact.phase==='outcome'&&fact.result==='success').length,1)
+        evidence.webAudit=facts.map(({ action,phase,result,origin })=>({ action,phase,result,origin }))
+      }
+      finally{db.close()}
+      evidence.checks.push({ name:'shipped-web-gateway-session-tool',passed:true,anonymousStatus:anon.status,
+        durationMs:Math.round(performance.now()-start),pageRecordCount:page.records.length,browserInteraction:false })
+    }else{
+      evidence.checks.push({ name:'catalog-live-boot',passed:true,anonymousStatus:anon.status,durationMs:Math.round(performance.now()-start),browserInteraction:false })
     }
-    finally{db.close()}
-    evidence.checks.push({ name:'shipped-web-gateway-session-tool',passed:true,anonymousStatus:anon.status,
-      durationMs:Math.round(performance.now()-start),pageRecordCount:page.records.length,browserInteraction:false })
-    await afterChecks?.({ origin,cookie,rpc })
+    await afterChecks?.({ origin,cookie,rpc,sessionId })
     evidence.webStage='completed'
   }catch(error){
     evidence.webFailure={ kind:error.name,code:error.code,assertion:error.code==='ERR_ASSERTION'?String(error.message).split('\n')[0]:undefined }

@@ -175,6 +175,7 @@ export function apply(ctx: ClientContext): void {
         'conversation.input.model.label': { kind: 'single', scope: 'session', inline: true },
         'conversation.input.model.options': { kind: 'list', scope: 'session' },
         'conversation.input.model.pane': { kind: 'keyed', scope: 'session' },
+        'conversation.input.model.residency': { kind: 'single', scope: 'session', inline: true },
       },
       inject: (sessionId): ModelSelectInjected => {
         const directory = models.directoryFor(sessionId)

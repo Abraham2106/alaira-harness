@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "text-checks-bound",
+  "version": "1.0.0",
+  "title": "Name Alaira Harness in two lines without placeholders",
+  "modality": "text",
+  "input": {
+    "instructions": "In at most two lines, mention both Alaira and Harness. Do not write TODO or TBD.",
+    "fixtures": {
+      "prompt.txt": "Bound mention of Alaira Harness.\n"
+    }
+  },
+  "verifier": {
+    "kind": "text-checks",
+    "required": [
+      "Alaira",
+      "Harness"
+    ],
+    "forbidden": [
+      "TODO",
+      "TBD"
+    ],
+    "maxLines": 2
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": null,
+  "requires": [
+    "text"
+  ]
+}

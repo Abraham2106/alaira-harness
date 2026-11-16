@@ -37,7 +37,7 @@ export function registerArtifact(ctx: Context, limits: { maxArtifactBytes: numbe
     async execute(args, exec) {
       const session = exec.agent?.session
       if (!session) throw new Error('artifact requires an agent conversation')
-      const boundary = ctx.sessionProjections.stateOf(session, 'turnBoundary')
+      const boundary = ctx.agents.turnBoundaryOf(session)
       if (!boundary || boundary.openTurnStartSeq === null) throw new Error('artifact requires an open turn')
       const title = args.title.trim()
       if (!title || title.length > 120 || /[\x00-\x1f]/u.test(title)) throw new Error('Use a single-line title of 1 to 120 characters.')

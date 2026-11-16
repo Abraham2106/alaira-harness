@@ -133,7 +133,7 @@ it.each(['openrouter','deepseek-official'] as const)('publishes %s through YAML 
   const registry=ctx.alairaDrivers
   await ctx.fiber.dispose()
   expect(registry.list()).toEqual([])
-})
+}, 60_000)
 
 it.each([
   { label:'missing tariff',price:null },

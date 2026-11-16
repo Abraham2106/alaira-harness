@@ -46,6 +46,64 @@
       config:
         path: !!js "(process.env.DSH_HOME || process.cwd()) + '/alaira/audit.sqlite'"
         maxRecords: 100000
+    - id: alaira-harness-profile
+      name: '@deepseek-ai/dsh-alaira-harness-profile'
+      config:
+        version: 1
+        id: alaira-local-default
+        surfaces:
+          - userland/prompts
+          - userland/skills
+          - userland/tools
+          - userland/guards
+          - userland/verifiers
+          - userland/profiles
+        fixed:
+          prompts: []
+          tools: []
+          guards: []
+        integrityRoot: !!js process.env.ALAIRA_KERNEL_INTEGRITY_ROOT
+    - id: alaira-experiment-ledger
+      name: '@deepseek-ai/dsh-alaira-experiment-ledger'
+      disabled: true
+      config:
+        enabled: false
+        path: !!js "(process.env.DSH_HOME || process.cwd()) + '/alaira/experiment.sqlite'"
+        maxRecords: 4096
+    - id: alaira-userland
+      name: '@deepseek-ai/dsh-alaira-userland'
+      disabled: true
+      config:
+        enabled: false
+        profilesDirectory: !!js "(process.env.DSH_HOME || process.cwd()) + '/alaira/profiles'"
+    - id: alaira-gate
+      name: '@deepseek-ai/dsh-alaira-gate'
+      disabled: true
+      config:
+        enabled: false
+        rho: 0.1
+    - id: alaira-proposer
+      name: '@deepseek-ai/dsh-alaira-proposer'
+      disabled: true
+      config:
+        enabled: false
+    - id: alaira-self-improving
+      name: '@deepseek-ai/dsh-alaira-self-improving'
+      disabled: true
+      config:
+        enabled: false
+        maxRounds: 32
+        tauPar: 3
+        candidateCount: 4
+        rho: 0.1
+        journalPath: !!js "(process.env.DSH_HOME || process.cwd()) + '/alaira/self-improving-journal.sqlite'"
+        ledgerPath: !!js "(process.env.DSH_HOME || process.cwd()) + '/alaira/experiment.sqlite'"
+        # Optional host-owned Docker runner. The schema requires both values
+        # and validates an absolute executable plus an immutable local image ID.
+        evaluationDocker: !!js "(process.env.ALAIRA_EVAL_DOCKER || process.env.ALAIRA_EVAL_IMAGE) ? { executable: process.env.ALAIRA_EVAL_DOCKER, image: process.env.ALAIRA_EVAL_IMAGE } : undefined"
+    - id: alaira-self-improving-lineage
+      name: '@deepseek-ai/dsh-alaira-self-improving-lineage'
+      disabled: true
     - id: alaira-tool-policy
       name: '@deepseek-ai/dsh-alaira-tool-policy'
       disabled: true
@@ -558,6 +616,9 @@
 
     - id: ui-settings-agent-loop
       name: '@deepseek-ai/dsh-client-ui-settings-agent-loop'
+
+    - id: ui-settings-self-improving-lineage
+      name: '@deepseek-ai/dsh-client-ui-settings-self-improving-lineage'
 
     - id: ui-settings-subagent
       name: '@deepseek-ai/dsh-client-ui-settings-subagent'

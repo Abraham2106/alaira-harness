@@ -1,6 +1,6 @@
 /** Explicit model memory controls beside the existing chat model selector. */
 import { useSyncExternalStore } from 'react'
-import { Button, IconPlayOutlineRegular, IconStopFillRegular, IconRefreshOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, IconRefreshOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { LocalChatController } from './local-chat-controller.ts'
 import type { LocalModelsKey } from './local-models-copy.ts'
 import css from './LocalChatControls.module.css'
@@ -21,20 +21,28 @@ export function LocalChatControls({ controller, t }: LocalChatControlsInjected) 
   const value = snapshot.value
   const loaded = value?.state === 'ready' || value?.state === 'sleeping'
   const waiting = snapshot.busy || value?.state === 'loading' || value?.state === 'unloading'
-  return <div className={css.controls} aria-busy={waiting}>
-    <Button size="sm" variant="toolbar" disabled={waiting || !value || !value.supported}
-      title={snapshot.error ?? t(loaded ? 'chatUnload' : 'chatLoad')}
+  const status = snapshot.error ?? t(waiting ? value?.state === 'unloading' ? 'chatUnloading' : 'chatLoading' : snapshot.generating ? 'chatGenerating' : loaded ? value?.state === 'sleeping' ? 'chatIdle' : 'modelLoaded' : 'modelUnloaded')
+  return <div className={css.controls} aria-busy={waiting} data-local-model-controls>
+    <button type="button" className={css.power} data-local-action
+      disabled={waiting || !value || !value.supported}
+      aria-label={t(loaded ? 'chatUnload' : 'chatLoad')}
+      title={snapshot.error ?? status}
       onClick={() => { void controller.mutate(loaded ? 'unload' : 'load') }}>
-      {loaded ? <IconStopFillRegular /> : <IconPlayOutlineRegular />}
-      {t(waiting ? value?.state === 'unloading' ? 'chatUnloading' : 'chatLoading' : loaded ? 'chatUnload' : 'chatLoad')}
-    </Button>
-    {value?.supported && value.state === 'error' && <Button size="sm" variant="ghost" disabled={waiting}
-      onClick={() => { void controller.mutate('unload') }}><IconStopFillRegular />{t('chatUnload')}</Button>}
-    {value?.state === 'sleeping' && <span className={css.status}>{t('chatIdle')}</span>}
+      <span className={css.visual}>
+        <span className={`${css.indicator} ${waiting ? css.loading : snapshot.error ? css.failed : snapshot.generating ? css.generating : loaded ? css.ready : css.unloaded}`} role="status" aria-label={status}>
+          {snapshot.generating && !waiting && <><i /><i /><i /><i /></>}
+        </span>
+      </span>
+      <svg className={css.powerIcon} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.5v8M7 6.8a7.5 7.5 0 1 0 10 0" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" /></svg>
+    </button>
+    {snapshot.generating && snapshot.tokensPerSecond !== undefined && <span className={css.rate} title={t('nativeDecodeRateMetric')}>{snapshot.tokensPerSecond.toFixed(1)} tok/s</span>}
     {snapshot.error && <details className={css.error}>
-      <summary title={snapshot.error}><span role="alert" aria-label={snapshot.error}>{t('failed')}</span></summary>
-      <div>{snapshot.error}</div>
-      <Button size="sm" variant="ghost" onClick={() => controller.refresh()}><IconRefreshOutlineRegular />{t('retry')}</Button>
+      <summary title={snapshot.error} aria-label={t('failed')}><span role="alert" aria-label={snapshot.error}>!</span></summary>
+      <div><p>{snapshot.error}</p>
+        <Button size="sm" variant="ghost" disabled={waiting} onClick={() => { if (value?.supported) void controller.mutate('load'); else controller.refresh() }}><IconRefreshOutlineRegular />{t('retry')}</Button>
+        {value?.supported && value.state === 'error' && <Button size="sm" variant="ghost" disabled={waiting}
+          onClick={() => { void controller.mutate('unload') }}>{t('chatUnload')}</Button>}
+      </div>
     </details>}
   </div>
 }

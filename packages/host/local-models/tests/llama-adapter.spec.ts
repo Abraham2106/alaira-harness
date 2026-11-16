@@ -109,6 +109,16 @@ it('streams reasoning, text and split tool arguments through the real OpenAI SDK
   expect(chunks.at(-1)).toEqual({ type: 'finish', reason: { kind: 'tool-calls' } })
 })
 
+it('sends the explicit sampler seed through the real SDK HTTP payload', async () => {
+  const host = await server((res) => { send(res, event({ content: 'OK' }, 'stop')); end(res) })
+  const { subject } = adapter(host.baseURL)
+  await collect(subject, { seed: 1137351193, temperature: 0.7 })
+  expect(host.requests).toHaveLength(1)
+  expect(host.requests[0]).toMatchObject({ seed: 1137351193, temperature: 0.7 })
+  await expect(collect(subject, { seed: 0xffffffff })).rejects.toMatchObject({ code: 'INVALID_REQUEST' })
+  expect(host.requests).toHaveLength(1)
+})
+
 it('replays completed tool calls and results while preserving the protocol call id', async () => {
   const host = await server((res) => { send(res, event({ content: 'Done' }, 'stop')); end(res) })
   const { subject } = adapter(host.baseURL)

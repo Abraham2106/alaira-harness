@@ -1,0 +1,48 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib/types"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../../../vendor/cordis"
+    },
+    {
+      "path": "../../../vendor/schemastery"
+    },
+    {
+      "path": "../../util/brand"
+    },
+    {
+      "path": "../../llm/llm"
+    },
+    {
+      "path": "../audit"
+    },
+    {
+      "path": "../experiment-ledger"
+    },
+    {
+      "path": "../gate"
+    },
+    {
+      "path": "../harness-profile"
+    },
+    {
+      "path": "../kernel-contracts"
+    },
+    {
+      "path": "../proposer"
+    },
+    {
+      "path": "../task-suite"
+    },
+    {
+      "path": "../userland"
+    }
+  ]
+}

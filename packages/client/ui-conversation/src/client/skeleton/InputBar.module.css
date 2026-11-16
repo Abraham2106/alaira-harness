@@ -427,6 +427,15 @@
   }
 }
 
+.primary:not(:disabled) {
+  background: color-mix(in srgb, var(--dsw-alias-button-info-fill) 86%, white);
+  color: #20201e;
+}
+
+.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--dsw-alias-button-info-fill) 72%, white);
+}
+
 .primary:disabled {
   opacity: 0.4;
   cursor: default;

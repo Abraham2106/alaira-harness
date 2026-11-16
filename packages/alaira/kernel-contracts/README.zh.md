@@ -13,13 +13,15 @@ Cordis 服务 `alairaDrivers` 管理带版本的模型与 agent 驱动注册和�
 
 ## 协议与所有权
 
-`ModelDriver` 复用 `LlmAdapter.stream/listModels/resolveModel`，包括 `GenerateOptions`、`StreamChunk` 和 `ToolSchema`。`AgentDriver` 复用上游子 agent 请求、父 Agent、能力声明和执行句柄生命周期。结果可附带已有 `LlmFailure`，在不改变上游停止原因的情况下区分截止时间与调用方取消。元数据包含 API 版本1及实现标识；声明不代表后端兼容性已验证。
+`ModelTokenMeter` 观测实际消费的流，不拥有驱动。快照记录输入与输出 token 总数、模型调用次数及完整性。最后一个 usage 事件代表一次调用；重复 usage 事件不会累加。用量缺失或无效、流失败或消费不完整时，只保留 `complete: false` 的下界。它不会用耗时替代 token。
+
+`ModelDriver` 复用 `LlmAdapter.stream/listModels/resolveModel`，包括 `GenerateOptions`、`StreamChunk` 和 `ToolSchema`。可选的 `resolveNativeModelIdentity` 只读回读可将评估绑定到已验证权重、提供方清单或提供方报告的运行时信息；不得加载权重。缺少回读时只记录请求路由。`AgentDriver` 复用上游子 agent 请求、父 Agent、能力声明和执行句柄生命周期。结果可附带已有 `LlmFailure`，在不改变上游停止原因的情况下区分截止时间与调用方取消。元数据包含 API 版本1及实现标识；声明不代表后端兼容性已验证。
 
 注册插件通过 `ctx.effect` 管理 `registerModel` 或 `registerAgent` 返回的清理函数。同类驱动的重复标识会失败。清理幂等，等待 `driver.dispose()` 成功释放资源后才删除注册。清理期间以及清理失败后，解析拒绝返回该驱动，标识保持保留。本注册表不实现 GPU 调度或原生模型驻留。
 
 使用 `dsh-timeout.deadline` 和 `DriverError.deadlineCode` 组合调用方信号与截止时间，并在操作结束时释放 deadline。现有请求只接收其 `signal`。`DriverError.fromSignal` 将先发生的截止时间映射为 `TIMEOUT`，调用方取消映射为 `ABORTED`，不暴露调用方取消原因。适配器负责停止原生任务并等待资源释放。
 
-`RoutedModelDriver` 将一个已有 `llm` 路由绑定到 `ModelDriver`。它保留 LLM 中间件、请求内容、工具声明、loop 请求来源和冻结状态，并添加自有取消信号。错误路由、已取消请求及释放后的调用在分派前失败。释放同步关闭准入，取消并等待自有迭代器，然后只执行一次提供方资源清理。清理失败时保持不可用。辅助类不拥有传输、模型文件或 GPU 策略；这些职责仍属于提供方。
+`RoutedModelDriver` 将一个已有 `llm` 路由绑定到 `ModelDriver`。它保留 LLM 中间件、请求内容、工具声明、loop 请求来源和冻结状态，并添加自有取消信号。错误路由、已取消请求及释放后的调用在分派前失败。原生模型身份回读绑定到路由且只读。释放同步关闭准入，取消并等待自有迭代器，然后只执行一次提供方资源清理。清理失败时保持不可用。辅助类不拥有传输、模型文件或 GPU 策略；这些职责仍属于提供方。
 
 成功一致性检查会拒绝错误及取消终态；终态取消不代表提供方成功运行。
 

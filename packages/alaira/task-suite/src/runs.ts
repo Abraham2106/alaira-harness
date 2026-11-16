@@ -87,7 +87,13 @@ export class EvaluationRuns {
    * @param signal Caller cancellation; native cleanup completes before settlement.
    * @returns Observed result; uncertainty remains quarantined without automatic retry.
    */
-  async execute(lease:EvaluationRun,script:string,runner:Pick<DockerEvaluationRunner,'run'>,signal?:AbortSignal):Promise<IsolatedResult>{
+  async execute(
+    lease:EvaluationRun,
+    script:string,
+    runner:Pick<DockerEvaluationRunner,'run'>,
+    signal?:AbortSignal,
+    timeoutMs=30000,
+  ):Promise<IsolatedResult>{
     const owner={ id:lease.id,epoch:lease.epoch },actual=this.get(owner.id)
     if(actual.epoch!==owner.epoch||actual.state!=='acquiring')throw new Error('Stale run epoch')
     if(actual.scriptHash!==this.hash(script))throw new Error('Candidate does not match the durable intent')
@@ -95,7 +101,7 @@ export class EvaluationRuns {
     if(started.changes!==1)throw new Error('Stale run epoch')
     let result:IsolatedResult
     try{
-      result=await runner.run(script,signal,30000,(name)=>{this.reserve(owner,name)})
+      result=await runner.run(script,signal,timeoutMs,(name)=>{this.reserve(owner,name)})
     }catch(error){
       // A missing native observation cannot establish that this range is empty.
       const current=this.get(owner.id)

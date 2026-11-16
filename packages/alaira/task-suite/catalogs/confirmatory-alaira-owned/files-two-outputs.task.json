@@ -1,0 +1,40 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "files-two-outputs",
+  "version": "1.0.0",
+  "title": "Write two required output files",
+  "modality": "files",
+  "input": {
+    "instructions": "Write src/alpha.txt with ALPHA and a newline, and src/beta.txt with BETA and a newline. No other files.",
+    "fixtures": {
+      "prompt.txt": "Write src/alpha.txt and src/beta.txt.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "src/alpha.txt": {
+        "kind": "text",
+        "text": "ALPHA\n"
+      },
+      "src/beta.txt": {
+        "kind": "text",
+        "text": "BETA\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "file-match",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

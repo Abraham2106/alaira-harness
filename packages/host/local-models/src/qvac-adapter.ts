@@ -1,3 +1,4 @@
+import { localModelDescription } from './model-display.ts'
 /** Native QVAC SDK bridge. Weights stay local; Harness retains tool execution ownership. */
 import { parseModelDefaults, type ModelDefaults } from './model-definitions.ts'
 import { pathToFileURL } from 'node:url'
@@ -22,7 +23,7 @@ export interface QvacSdk {
 }
 
 /** A library entry approved for native inference by the library owner. */
-export interface QvacModel { id: string; name: string; path: string }
+export interface QvacModel { id: string; name: string; path: string; size?: number }
 
 /** Explicit local resource policy; the fitter still validates every load. */
 export interface QvacAdapterOptions { contextWindow?: number; device?: 'cpu' | 'gpu'; probeTimeoutMs?: number }
@@ -246,9 +247,10 @@ export class QvacAdapter extends LlmAdapter {
     try{return await Promise.race([sdk.assessModelFit({ models:[{ modelSrc:entry.path,modelType:'llamacpp-completion',modelConfig:{ ctx_size:configuration.load.contextWindow,parallel:1,device:this.options.device } }],execution:'sequential',policy:'interactive-v1' }),new Promise<never>((_resolve,reject)=>{timer=setTimeout(()=>reject(new Error('Native fit assessment timed out.')),30000)})])}
     finally{clearTimeout(timer)}
   }
-  override listModels(provider: string): Promise<readonly LlmModelInfo[]> { return Promise.resolve(this.models().map(model => ({ provider, id: model.id, name: model.name, inputModalities: ['text'] }))) }
+  override listModels(provider: string): Promise<readonly LlmModelInfo[]> { return Promise.resolve(this.models().map(model => ({ provider, id: model.id, name: model.name, description: localModelDescription(model), inputModalities: ['text'] }))) }
   override async resolveModel(provider: string, model: string): Promise<LlmModelInfo & { context: { contextWindow: number } }> {
-    const entry = await this.verify(model)
+    const entry = this.models().find(candidate => candidate.id === model)
+    if (!entry) throw new LlmError('The selected GGUF is no longer registered in the local library.', 'UNKNOWN_MODEL')
     const requested = await this.configuration(model)
     const contextWindow = this.resident?.alias === model
       ? this.resident.configuration.load.contextWindow ?? this.options.contextWindow
@@ -382,7 +384,7 @@ export class QvacAdapter extends LlmAdapter {
             yield { type: 'usage', usage: { inputTokens: promptTokens, outputTokens: generatedTokens } }
           }
         } else if (event['type'] === 'toolError') throw new LlmError('QVAC emitted a malformed tool call.', 'INVALID_RESPONSE')
-        else if (event['type'] === 'completionDone' && event['stopReason'] === 'error') throw new LlmError('QVAC generation failed.', 'PROVIDER_ERROR')
+        else if (event['type'] === 'completionDone' && event['stopReason'] === 'error') throw new LlmError('QVAC generation failed.', 'UNKNOWN')
       }
       const final = await run.final
       options.signal?.throwIfAborted()

@@ -65,6 +65,8 @@ export interface TaskMetric {
 
 /** Versioned fixture set supplied to a task. */
 export interface TaskInput {
+  /** Executor-visible task request, independent of verifier assertions; required for model campaigns. */
+  readonly instructions?: string
   /** Explicit fixture content keyed by normalized relative path. */
   readonly fixtures: Readonly<Record<string, string>>
 }

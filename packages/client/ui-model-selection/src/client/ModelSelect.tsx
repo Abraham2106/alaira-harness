@@ -44,6 +44,7 @@ import type { ModelLabelOwner, ModelMenuControls, ModelMenuPaneRef, ModelSelectI
 import css from './ModelSelect.module.css'
 import { TextSearchIndex } from '@deepseek-ai/dsh-util-text-search'
 import { orderModelProviders } from './provider-order.ts'
+import { llamaMark, qvacMark } from './engine-brand-assets.ts'
 
 /** Which pane the dropdown shows: the root menu, one drilled-in list, or a plugin-owned detail pane. */
 type Pane =
@@ -75,7 +76,7 @@ interface EffortChoice {
 export function ModelSelect(
   { locked, available, directory, load, select, resolveText, t, renderSlot }:
   ModelSelectInjected & Pick<PropsRuntime<'conversation.input.model'>, 'locked'> & PropsLocale<'model'>
-    & Omit<PropsRenderSlots<'conversation.input.model.label' | 'conversation.input.model.options' | 'conversation.input.model.pane'>, 'SessionProvider'>,
+    & Omit<PropsRenderSlots<'conversation.input.model.label' | 'conversation.input.model.options' | 'conversation.input.model.pane' | 'conversation.input.model.residency'>, 'SessionProvider'>,
 ) {
   const state = useSyncExternalStore(
     fn => directory.subscribe(fn),
@@ -84,6 +85,7 @@ export function ModelSelect(
   const [open, setOpen] = useState(false)
   const [pane, setPane] = useState<Pane>(ROOT_PANE)
   const [query, setQuery] = useState('')
+  const [providerPage, setProviderPage] = useState<string | null>(null)
   const [highlightedIndex, setHighlightedIndex] = useState<number | null>(null)
   const [selectionFocus, setSelectionFocus] = useState(false)
   // The in-menu error strip serves catalog loads (its Retry re-runs the
@@ -124,13 +126,18 @@ export function ModelSelect(
           : { reasoningEffort: model.reasoning.defaultEffort },
       } satisfies ModelSelection,
     }))), [groups])
-  const showSearch = choices.length > 4
+  const showSearch = choices.length > 4 || choices.some(choice => choice.group.id.startsWith('alaira-'))
+  const hasProviderPages = groups.length > 1 && groups.some(group => group.id.startsWith('alaira-'))
+  const activeProvider = groups.some(group => group.id === providerPage) ? providerPage
+    : groups.some(group => group.id === state.current?.provider) ? state.current?.provider
+      : groups[0]?.id
   const groupIndexes = useMemo(() => groups.map(group => ({
     group, index: new TextSearchIndex(group.models, model => ({ fuzzy: [model.name, model.id], substring: [model.description] })),
   })), [groups])
-  const filteredGroups = useMemo(() => groupIndexes.map(({ group, index }) => ({
-    ...group, models: index.search(showSearch ? query : ''),
-  })).filter(group => group.models.length > 0), [groupIndexes, query, showSearch])
+  const filteredGroups = useMemo(() => groupIndexes
+    .filter(({ group }) => !hasProviderPages || group.id === activeProvider)
+    .map(({ group, index }) => ({ ...group, models: index.search(showSearch ? query : '') }))
+    .filter(group => group.models.length > 0), [groupIndexes, query, showSearch, hasProviderPages, activeProvider])
   const visibleModels = useMemo(() => filteredGroups.flatMap(group => group.models.map(model => ({
     provider: group.id, model: model.id,
   }))), [filteredGroups])
@@ -250,6 +257,7 @@ export function ModelSelect(
     triggerRef.current?.focus()
     setQuery('')
     setHighlightedIndex(null)
+    setProviderPage(state.current?.provider ?? null)
     if (currentChoice === undefined) paneFocus.current = 'drill'
     setPane(currentChoice === undefined ? MODEL_PANE : ROOT_PANE)
     setOpen(true)
@@ -437,11 +445,18 @@ export function ModelSelect(
     submit(selection)
   }
 
+  const displayName = (provider: string, name: string): string =>
+    provider === 'alaira-llamacpp' || provider === 'alaira-qvac'
+      ? name.replace(/\.gguf$/i, '').replace(/[-_.](?:IQ\d_[A-Z0-9_]+|Q\d_[A-Z0-9_]+|Q\d|BF16|F16|F32)$/i, '')
+      : name
   const waiting = currentChoice === undefined && state.status === 'loading'
   const modelLabel = waiting
     ? t('trigger.loading')
-    : currentChoice?.model.name
+    : (currentChoice ? displayName(currentChoice.group.provider.id, currentChoice.model.name) : undefined)
       ?? t('trigger.fallback')
+  const localQuantization = currentChoice && ['alaira-llamacpp', 'alaira-qvac'].includes(currentChoice.group.id)
+    ? currentChoice.model.name.match(/(?:^|[-.])(IQ\d_[A-Z0-9_]+|Q\d_[A-Z0-9_]+|Q\d|BF16|F16|F32)(?=[-.]|$)/i)?.[1]
+    : undefined
   const triggerLabel = effortLabel === undefined ? modelLabel : `${modelLabel} · ${effortLabel}`
   const triggerAria = waiting
     ? t('trigger.loading')
@@ -456,12 +471,12 @@ export function ModelSelect(
   ) => (
     <span data-provider-id={provider.id} data-model-id={model.id}>
       {renderSlot('conversation.input.model.label', {
-        provider, model, placement, selected,
+        provider, model: { ...model, name: displayName(provider.id, model.name) }, placement, selected,
       }, {
-        fallback: model.badge === undefined ? model.name : (
+        fallback: model.badge === undefined ? displayName(provider.id, model.name) : (
           <span className={css.badgedName}>
             {placement === 'trigger' ? <><Tag className={css.badge} tone={model.badge.tone}>{resolveText(model.badge.text)}</Tag>{' '}</> : null}
-            <span className={css.badgedNameText}>{model.name}</span>
+            <span className={css.badgedNameText}>{displayName(provider.id, model.name)}</span>
             {placement === 'trigger' ? null : <>{' '}<Tag className={css.badge} tone={model.badge.tone}>{resolveText(model.badge.text)}</Tag></>}
           </span>
         ),
@@ -486,6 +501,7 @@ export function ModelSelect(
         if (event.target instanceof Element && event.target.closest('button') !== null) event.preventDefault()
       }}
     >
+      {renderSlot('conversation.input.model.residency', {})}
       <button
         ref={triggerRef}
         type="button"
@@ -512,6 +528,7 @@ export function ModelSelect(
         <span className={css.triggerLabel}>
           {currentChoice === undefined ? modelLabel : renderModelLabel(currentChoice.group.provider, currentChoice.model, 'trigger', true)}
         </span>
+        {localQuantization && <span className={css.triggerQuant}>· {localQuantization}</span>}
         {effortLabel !== undefined && <span className={css.triggerEffort}>{effortLabel}</span>}
         {busy
           ? <StateDot state="ongoing" />
@@ -600,56 +617,87 @@ export function ModelSelect(
                   <button type="button" className={css.retry} onClick={reload}>{t('retry')}</button>
                 </div>
               ))}
-              <div
-                ref={groupsRef}
-                id={`${id}-models`}
-                className={clsx(css.groups, 'scrollable')}
-                role="menu"
-                aria-label={t('menu.model')}
-                hidden={filteredGroups.length === 0}
-              >
-                {filteredGroups.map((group) => {
-                  return (
-                    <MenuGroup key={group.id} label={group.provider.name}>
-                      {group.models.map((model) => {
-                        const index = modelIndex++
-                        const selected = state.current?.provider === group.id && state.current.model === model.id
-                        return (
-                          <button
-                            ref={itemRef()}
-                            type="button"
-                            role="menuitemradio"
-                            aria-checked={selected}
-                            id={`${id}-model-${index}`}
-                            tabIndex={showSearch ? -1 : 0}
-                            onFocus={() => { setHighlightedIndex(index) }}
-                            data-highlighted={index === activeModelIndex ? '' : undefined}
-                            className={clsx(
-                              css.option, css.modelOption, selected && css.selected, index === activeModelIndex && css.optionActive,
-                            )}
-                            onMouseMove={busy || index === activeModelIndex ? undefined : () => {
-                              if (showSearch) setHighlightedIndex(index)
-                              else itemRefs.current[index]?.focus()
-                            }}
-                            key={model.id}
-                            title={model.name}
-                            disabled={busy}
-                            onClick={() => { choose({ provider: group.id, model: model.id }) }}
-                          >
-                            <span className={css.optionCopy}>
-                              <span className={css.modelName}>{renderModelLabel(group.provider, model, 'option', selected)}</span>
-                            </span>
-                            <span className={css.check}>
-                              {pending?.provider === group.id && pending.model === model.id
-                                ? <StateDot state="ongoing" />
-                                : selected ? <IconCheckOutlineRegular /> : null}
-                            </span>
-                          </button>
-                        )
-                      })}
-                    </MenuGroup>
-                  )
+              {hasProviderPages && <div className={css.providerPages} role="tablist" aria-label={t('menu.providers')}>
+                {groups.map((group, index) => {
+                  const engine = group.id === 'alaira-llamacpp' ? 'llamacpp' : group.id === 'alaira-qvac' ? 'qvac' : undefined
+                  const mark = engine === 'llamacpp' ? llamaMark : engine === 'qvac' ? qvacMark : undefined
+                  const choosePage = () => { setProviderPage(group.id); setHighlightedIndex(null) }
+                  return <button key={group.id} id={`${id}-provider-${index}`} type="button" role="tab"
+                    aria-selected={activeProvider === group.id} aria-controls={`${id}-provider-panel`}
+                    tabIndex={activeProvider === group.id ? 0 : -1} className={css.providerTab} disabled={busy}
+                    aria-label={group.provider.name}
+                    onClick={choosePage}
+                    onKeyDown={(event) => {
+                      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+                      event.preventDefault(); event.stopPropagation()
+                      const next = event.key === 'Home' ? 0 : event.key === 'End' ? groups.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + groups.length) % groups.length
+                      const target = groups[next]
+                      if (!target) return
+                      setProviderPage(target.id); setHighlightedIndex(null)
+                      event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus()
+                    }}>
+                    {mark && <span className={`${css.pageBrand} ${engine === 'qvac' ? css.pageBrandQvac : ''}`}><img src={mark} alt="" /></span>}
+                    {!mark && group.provider.name}
+                  </button>
                 })}
+              </div>}
+              <div className={css.pagePanel} role={hasProviderPages ? 'tabpanel' : undefined} id={hasProviderPages ? `${id}-provider-panel` : undefined} aria-labelledby={hasProviderPages ? `${id}-provider-${groups.findIndex(group => group.id === activeProvider)}` : undefined}>
+                <div
+                  ref={groupsRef}
+                  id={`${id}-models`}
+                  className={clsx(css.groups, 'scrollable')}
+                  role="menu"
+                  aria-label={t('menu.model')}
+                  hidden={filteredGroups.length === 0}
+                >
+                  {filteredGroups.map((group) => {
+                    const engine = group.id === 'alaira-llamacpp' ? 'llamacpp' : group.id === 'alaira-qvac' ? 'qvac' : undefined
+                    const mark = engine === 'llamacpp' ? llamaMark : engine === 'qvac' ? qvacMark : undefined
+                    return (
+                      <div key={group.id} className={clsx(css.providerGroup, hasProviderPages && css.pagedGroup)} data-engine={hasProviderPages ? undefined : engine} style={!hasProviderPages && mark ? { '--engine-brand': `url("${mark}")` } as CSSProperties : undefined}>
+                        <MenuGroup label={group.provider.name}>
+                          {group.models.map((model) => {
+                            const index = modelIndex++
+                            const selected = state.current?.provider === group.id && state.current.model === model.id
+                            return (
+                              <button
+                                ref={itemRef()}
+                                type="button"
+                                role="menuitemradio"
+                                aria-checked={selected}
+                                id={`${id}-model-${index}`}
+                                tabIndex={showSearch ? -1 : 0}
+                                onFocus={() => { setHighlightedIndex(index) }}
+                                data-highlighted={index === activeModelIndex ? '' : undefined}
+                                className={clsx(
+                                  css.option, css.modelOption, selected && css.selected, index === activeModelIndex && css.optionActive,
+                                )}
+                                onMouseMove={busy || index === activeModelIndex ? undefined : () => {
+                                  if (showSearch) setHighlightedIndex(index)
+                                  else itemRefs.current[index]?.focus()
+                                }}
+                                key={model.id}
+                                title={model.name}
+                                disabled={busy}
+                                onClick={() => { choose({ provider: group.id, model: model.id }) }}
+                              >
+                                <span className={css.optionCopy}>
+                                  <span className={css.modelName}>{renderModelLabel(group.provider, model, 'option', selected)}</span>
+                                  {model.description && (group.id === 'alaira-llamacpp' || group.id === 'alaira-qvac') && <small className={css.modelDescription}>{model.description}</small>}
+                                </span>
+                                <span className={css.check}>
+                                  {pending?.provider === group.id && pending.model === model.id
+                                    ? <StateDot state="ongoing" />
+                                    : selected ? <IconCheckOutlineRegular /> : null}
+                                </span>
+                              </button>
+                            )
+                          })}
+                        </MenuGroup>
+                      </div>
+                    )
+                  })}
+                </div>
               </div>
               {state.status === 'ready' && filteredGroups.length === 0 && (
                 <div className={css.empty} role="status">{t(choices.length === 0 ? 'empty.models' : 'search.empty')}</div>

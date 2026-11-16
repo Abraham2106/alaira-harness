@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "json-nested",
+  "version": "1.0.0",
+  "title": "Return nested JSON subset fields",
+  "modality": "text",
+  "input": {
+    "instructions": "Return JSON with ok true and item.id equal to a.",
+    "fixtures": {
+      "prompt.txt": "Return nested JSON {\"ok\":true,\"item\":{\"id\":\"a\"}}.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "ok": true,
+      "item": {
+        "id": "a"
+      }
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "subset-match",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

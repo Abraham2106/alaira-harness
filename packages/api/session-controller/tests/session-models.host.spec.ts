@@ -178,7 +178,7 @@ function currentSelection(ctx: Context, sessionId: SessionId) {
 describe('Web session model selection', () => {
   it('captures an initial choice once and preserves later durable selections', async () => {
     const { ctx, agent, sessionId } = await harness()
-    const remote = createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }), cwd: '/tmp' })
+    const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }), cwd: '/tmp' })
     onTestFinished(() => ctx.fiber.dispose())
     expectValue(await remote.selectModel({ sessionId, provider: 'deepseek-official', model: 'deepseek-chat', onlyIfUnselected: true }))
     expect(agent.session.snapshotEvents().filter(event => event.type === 'model/selection')).toHaveLength(1)
@@ -191,7 +191,7 @@ describe('Web session model selection', () => {
 
   it('checks initial-only selection at the commit point after asynchronous validation', async () => {
     const { ctx, agent, sessionId } = await harness()
-    const remote = createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }), cwd: '/tmp' })
+    const remote = await createSessionTestRemote(ctx, { defaultModelSelection: () => ({ provider: 'deepseek-official', model: 'deepseek-chat' }), cwd: '/tmp' })
     onTestFinished(() => ctx.fiber.dispose())
     let once = false
     ctx.llm.registerAdapter(['conditional'], new class extends CatalogAdapter {

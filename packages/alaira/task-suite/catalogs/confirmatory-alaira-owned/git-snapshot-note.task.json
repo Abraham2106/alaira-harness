@@ -1,0 +1,40 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "git-snapshot-note",
+  "version": "1.0.0",
+  "title": "Capture an untracked note file add",
+  "modality": "git-snapshot",
+  "input": {
+    "instructions": "Create src/note.txt containing Note line and a final newline. Do not change other paths.",
+    "fixtures": {
+      "prompt.txt": "Create src/note.txt containing Note line and a final newline.\n"
+    }
+  },
+  "verifier": {
+    "kind": "git-snapshot",
+    "status": "?? src/note.txt\n",
+    "diff": {
+      "requiredPaths": [
+        "src/note.txt"
+      ],
+      "forbiddenPaths": [
+        "package.json",
+        "src/greeting.txt"
+      ],
+      "requiredLines": [
+        "+Note line"
+      ]
+    },
+    "normalizeEol": true
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 2048,
+    "maxFiles": 8
+  },
+  "metric": null,
+  "requires": [
+    "git-snapshot"
+  ]
+}

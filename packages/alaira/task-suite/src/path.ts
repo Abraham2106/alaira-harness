@@ -22,3 +22,14 @@ export function normalizeTaskPath(value: string): string {
   }
   return segments.join('/')
 }
+
+/**
+ * Map a normalized relative task path to the confined evaluation workspace root.
+ * Rejects absolute paths, drive letters and traversal before any container exec.
+ * @param value Path supplied by a tool call.
+ * @returns Absolute path under `/work`.
+ */
+export function workContainerPath(value: string): string {
+  const relative = normalizeTaskPath(value)
+  return `/work/${relative}`
+}
