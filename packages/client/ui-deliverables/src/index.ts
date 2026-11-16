@@ -1,12 +1,10 @@
 /**
- * Deliverables plugin, node half. Registers Web file-reference guidance and
- * serves authenticated native opens of declared files. The browser
+ * Deliverables plugin, node half. Serves authenticated native opens of declared files. The browser
  * half ships via exports["./client"], discovered through the package.json
  * dsh.client declaration.
  */
 
 import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-system-prompt'
 import type {} from '@deepseek-ai/dsh-workspace-changes/types'
 import { registerPresentOpen } from './present-open.ts'
 import { registerArtifactRead } from './artifact-read.ts'
@@ -25,8 +23,8 @@ const FILE_REFERENCE_PROMPT = 'Prefer showing the primary results within your fi
   + 'Use the filename or a clear alias as the label, adding only enough parent directories to distinguish files; keep full paths out of labels. Default to the name alone; when precise locations matter, append :24 or :24–30, with no # or L in the line suffix.'
 
 /**
- * Register Web file-reference guidance and native opens for declared files.
- * @param ctx - host context carrying the system-prompt registry.
+ * Register native opens for declared files.
+ * @param ctx - host context carrying file and connection services.
  */
 export function apply(ctx: Context): void {
   registerPresentOpen(ctx)

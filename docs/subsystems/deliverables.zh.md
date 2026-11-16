@@ -6,6 +6,8 @@
 
 源码：[`packages/deliverables/tool-present/src/types.ts`](../../packages/deliverables/tool-present/src/types.ts)、[`packages/deliverables/workspace-changes/src/types.ts`](../../packages/deliverables/workspace-changes/src/types.ts)
 
+补丁调用使用相同的摘要与对比 API。对于 Git 覆盖之外的路径，移动形成源删除与目标新增；停止的提交只贡献实际文件净变化。[采集规则](../../packages/deliverables/workspace-changes/README.zh.md#use-this-package)定义路径选择与观察行为。
+
 ## 文档修订
 
 `artifact` 工具追加 `artifacts/revision`，包含完整 `ArtifactRevision`：文档标识、调用工具标识、轮次、标题、格式、修订号和源码。更新要求预期的上一修订号，并保持在同一会话及格式中。修订分配和追加之间没有异步间隙。普通会话日志负责持久化；该记录不进入模型可见表面。查看器通过认证的 `/api/artifacts` JSON 端点读取记录，并在隔离的静态文档中渲染源码。这与保留当前工作区文件引用的 `present` 独立。
