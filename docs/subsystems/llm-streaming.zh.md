@@ -687,6 +687,8 @@ interface GenerateOptions<Purpose extends string = LlmRequestPurpose> {
   /** Session-folded tool history used for route projection; omission sends complete declarations without tool updates. */
   toolHistory?: ToolHistory
   temperature?: number
+  /** Native sampler seed; callers must verify adapter support rather than assume it is honored. */
+  seed?: number
   maxTokens?: number
   /**
    * Stop sequences: generation halts as soon as the model produces any one of
