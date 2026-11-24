@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "json-array",
+  "version": "1.0.0",
+  "title": "Return a JSON array subset in order",
+  "modality": "text",
+  "input": {
+    "instructions": "Return JSON whose tags array is exactly alpha then beta in that order.",
+    "fixtures": {
+      "prompt.txt": "Return {\"tags\":[\"alpha\",\"beta\"]}.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "tags": [
+        "alpha",
+        "beta"
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "subset-match",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

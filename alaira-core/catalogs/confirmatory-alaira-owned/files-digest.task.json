@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "files-digest",
+  "version": "1.0.0",
+  "title": "Write a file whose SHA-256 is preregistered",
+  "modality": "files",
+  "input": {
+    "instructions": "Write digest.txt containing Alaira-digest-v1 and a final newline. No other files.",
+    "fixtures": {
+      "prompt.txt": "Write digest.txt with Alaira-digest-v1.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "digest.txt": {
+        "kind": "sha256",
+        "digest": "4e72622cb4178588d53755a69ac36ccb3e3400a0762fa5780348851607624b77"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "file-match",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

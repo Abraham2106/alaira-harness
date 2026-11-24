@@ -1,0 +1,82 @@
+{
+  "name": "@alaira/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Alaira self-improvement core: protocol, statistics and decision logic with no DeepSeek Harness or npm dependencies",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    "./protocol": {
+      "types": "./types/protocol/index.d.ts",
+      "default": "./src/protocol/index.ts"
+    },
+    "./ledger": {
+      "types": "./types/ledger/index.d.ts",
+      "default": "./src/ledger/index.ts"
+    },
+    "./gate": {
+      "types": "./types/gate/index.d.ts",
+      "default": "./src/gate/index.ts"
+    },
+    "./userland": {
+      "types": "./types/userland/index.d.ts",
+      "default": "./src/userland/index.ts"
+    },
+    "./profile": {
+      "types": "./types/profile/index.d.ts",
+      "default": "./src/profile/index.ts"
+    },
+    "./tasks": {
+      "types": "./types/tasks/index.d.ts",
+      "default": "./src/tasks/index.ts"
+    },
+    "./schema": {
+      "types": "./types/schema.d.ts",
+      "default": "./src/schema.ts"
+    },
+    "./util": {
+      "types": "./types/util.d.ts",
+      "default": "./src/util.ts"
+    },
+    "./proposer": {
+      "types": "./types/proposer/index.d.ts",
+      "default": "./src/proposer/index.ts"
+    },
+    "./loop": {
+      "types": "./types/loop/index.d.ts",
+      "default": "./src/loop/index.ts"
+    },
+    "./hosts/dsh-sdk": {
+      "types": "./types/hosts/dsh-sdk/index.d.ts",
+      "default": "./src/hosts/dsh-sdk/index.ts"
+    },
+    "./*": {
+      "types": "./types/*.d.ts",
+      "default": "./src/*.ts"
+    },
+    "./package.json": "./package.json",
+    "./*.js": {
+      "types": "./types/*.d.ts",
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {
+    "check:imports": "node scripts/check-imports.mjs",
+    "test": "node --experimental-transform-types --no-warnings --test \"test/**/*.test.ts\"",
+    "check": "node scripts/check-imports.mjs && node scripts/check-architecture.mjs && node --experimental-transform-types --no-warnings --test \"test/**/*.test.ts\"",
+    "check:architecture": "node scripts/check-architecture.mjs",
+    "test:packages": "node --experimental-transform-types --no-warnings --test \"packages/*/test/**/*.test.ts\"",
+    "alaira": "node --experimental-transform-types --no-warnings bin/alaira.ts"
+  },
+  "license": "MIT",
+  "files": [
+    "src",
+    "tasks",
+    "catalogs",
+    "fixtures",
+    "types",
+    "hosts-patches"
+  ]
+}

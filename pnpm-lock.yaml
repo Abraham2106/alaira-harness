@@ -2566,8 +2566,8 @@ importers:
   packages/alaira/experiment-ledger:
     dependencies:
       '@alaira/core':
-        specifier: file:../../../../alaira-core
-        version: file:../alaira-core
+        specifier: file:../../../alaira-core
+        version: file:alaira-core
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
@@ -2582,8 +2582,8 @@ importers:
   packages/alaira/gate:
     dependencies:
       '@alaira/core':
-        specifier: file:../../../../alaira-core
-        version: file:../alaira-core
+        specifier: file:../../../alaira-core
+        version: file:alaira-core
       '@deepseek-ai/dsh-alaira-experiment-ledger':
         specifier: workspace:*
         version: link:../experiment-ledger
@@ -2601,8 +2601,8 @@ importers:
   packages/alaira/harness-profile:
     dependencies:
       '@alaira/core':
-        specifier: file:../../../../alaira-core
-        version: file:../alaira-core
+        specifier: file:../../../alaira-core
+        version: file:alaira-core
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
@@ -2648,8 +2648,8 @@ importers:
   packages/alaira/proposer:
     dependencies:
       '@alaira/core':
-        specifier: file:../../../../alaira-core
-        version: file:../alaira-core
+        specifier: file:../../../alaira-core
+        version: file:alaira-core
       '@deepseek-ai/dsh-alaira-harness-profile':
         specifier: workspace:*
         version: link:../harness-profile
@@ -2676,8 +2676,8 @@ importers:
   packages/alaira/protocol:
     dependencies:
       '@alaira/core':
-        specifier: file:../../../../alaira-core
-        version: file:../alaira-core
+        specifier: file:../../../alaira-core
+        version: file:alaira-core
 
   packages/alaira/remote-control:
     dependencies:
@@ -2743,8 +2743,8 @@ importers:
   packages/alaira/self-improving:
     dependencies:
       '@alaira/core':
-        specifier: file:../../../../alaira-core
-        version: file:../alaira-core
+        specifier: file:../../../alaira-core
+        version: file:alaira-core
       '@deepseek-ai/dsh-alaira-audit':
         specifier: workspace:*
         version: link:../audit
@@ -2802,8 +2802,8 @@ importers:
   packages/alaira/task-suite:
     dependencies:
       '@alaira/core':
-        specifier: file:../../../../alaira-core
-        version: file:../alaira-core
+        specifier: file:../../../alaira-core
+        version: file:alaira-core
       '@deepseek-ai/dsh-util-values':
         specifier: workspace:~
         version: link:../../util/values
@@ -2885,8 +2885,8 @@ importers:
   packages/alaira/userland:
     dependencies:
       '@alaira/core':
-        specifier: file:../../../../alaira-core
-        version: file:../alaira-core
+        specifier: file:../../../alaira-core
+        version: file:alaira-core
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery
@@ -21948,8 +21948,8 @@ packages:
     peerDependencies:
       zod: ^3.25.0 || ^4.0.0
 
-  '@alaira/core@file:../alaira-core':
-    resolution: {directory: ../alaira-core, type: directory}
+  '@alaira/core@file:alaira-core':
+    resolution: {directory: alaira-core, type: directory}
     engines: {node: '>=24'}
 
   '@algolia/abtesting@1.21.2':
@@ -29531,7 +29531,7 @@ snapshots:
     dependencies:
       zod: 4.6.6
 
-  '@alaira/core@file:../alaira-core': {}
+  '@alaira/core@file:alaira-core': {}
 
   '@algolia/abtesting@1.21.2':
     dependencies:

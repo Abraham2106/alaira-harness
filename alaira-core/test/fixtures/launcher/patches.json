@@ -1,0 +1,8 @@
+{
+  "rounds": [[
+    { "relativePath": "userland/prompts/format.txt", "content": "Always answer-ok: reply with exactly the JSON the task asks for.\n",
+      "audit": { "targetSignature": "status-format", "surface": "prompt", "expectedEffect": "Status tasks pass", "regressionRisks": [] } },
+    { "relativePath": "userland/prompts/noise.txt", "content": "Be verbose.\n",
+      "audit": { "targetSignature": "status-format", "surface": "prompt", "expectedEffect": "None expected", "regressionRisks": ["longer replies"] } }
+  ]]
+}

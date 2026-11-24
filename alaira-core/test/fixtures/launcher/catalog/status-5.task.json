@@ -1,0 +1,13 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "status-5",
+  "version": "1.0.0",
+  "title": "Report status 5",
+  "modality": "text",
+  "input": { "instructions": "Reply with {\"status\":\"ok\"} and nothing else (case 5).", "fixtures": {} },
+  "verifier": { "kind": "json-subset", "expected": { "status": "ok" } },
+  "limits": { "maxArtifactBytes": 4096, "maxFileBytes": 1024, "maxFiles": 8 },
+  "metric": { "name": "subset-match", "unit": "ratio" },
+  "requires": ["text"]
+}

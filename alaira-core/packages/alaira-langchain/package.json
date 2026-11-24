@@ -1,0 +1,12 @@
+{
+  "name": "@alaira/langchain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional proposer adapter for LangChain/LangGraph runnables (ADR-D8). Proposes only; admission and the gate decide.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "exports": { ".": "./src/index.ts" },
+  "peerDependencies": { "@alaira/core": "0.1.0" },
+  "scripts": { "test": "node --experimental-transform-types --no-warnings --test \"test/**/*.test.ts\"" },
+  "license": "MIT"
+}

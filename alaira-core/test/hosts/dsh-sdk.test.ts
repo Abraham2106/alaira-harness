@@ -1,0 +1,175 @@
+/** DSH SDK evaluator against a scripted runtime that speaks the SDK wire protocol. No model and no DeepSeek Harness. */
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { expect, it, onTestFinished } from '../harness.ts'
+import { DshSdkEvaluationError, DshSdkTaskEvaluator, RpcProcess, RpcTransportError } from '../../src/hosts/dsh-sdk/index.ts'
+import { loadTaskCatalog } from '../../src/tasks/catalog.ts'
+import { parseTaskManifest } from '../../src/tasks/manifest.ts'
+import type { ModelDriverPort } from '../../src/tasks/ports.ts'
+import type { TaskDefinition } from '../../src/tasks/types.ts'
+
+const fake = fileURLToPath(new URL('./fake-dsh.mjs', import.meta.url))
+const catalog = loadTaskCatalog(fileURLToPath(new URL('../../catalogs/confirmatory-alaira-owned', import.meta.url)))
+const driver: ModelDriverPort = {
+  metadata: { apiVersion: 1, id: 'fixture', kind: 'model', tools: 'declarative', implementation: { name: 'fixture', version: '1' } },
+}
+const authority = () => ({ signal: new AbortController().signal, alive: () => true })
+const request = { provider: 'local', model: 'fixture-model', maxTokens: 128 }
+
+it('rejects a complete protocol line larger than its configured bound', async () => {
+  const rpc = new RpcProcess({
+    command: process.execPath, args: [fake], maxLineBytes: 128,
+    env: { ...process.env, FAKE_DSH_SCRIPT: JSON.stringify({ oversized: true }) },
+  })
+  try {
+    const error = await rpc.request('initialize', {}, 10_000).then(() => undefined, (value: unknown) => value)
+    expect(error).toBeInstanceOf(RpcTransportError)
+    expect((error as Error).message).toMatch(/oversized protocol line/)
+  } finally {
+    await rpc.close(100)
+  }
+})
+
+it('cancels a pending initialization request without waiting for its deadline', async () => {
+  const rpc = new RpcProcess({
+    command: process.execPath, args: [fake],
+    env: { ...process.env, FAKE_DSH_SCRIPT: JSON.stringify({ stallInitialize: true }) },
+  })
+  try {
+    const error = await rpc.request('initialize', {}, 10_000, AbortSignal.timeout(200))
+      .then(() => undefined, (value: unknown) => value)
+    expect(error).toBeInstanceOf(RpcTransportError)
+    expect((error as Error).message).toMatch(/aborted/)
+  } finally {
+    await rpc.close(100)
+  }
+})
+
+it('rejects an unbounded notification backlog before initialization completes', async () => {
+  const rpc = new RpcProcess({
+    command: process.execPath, args: [fake],
+    env: { ...process.env, FAKE_DSH_SCRIPT: JSON.stringify({ flood: true }) },
+  })
+  try {
+    const error = await rpc.request('initialize', {}, 10_000).then(() => undefined, (value: unknown) => value)
+    expect(error).toBeInstanceOf(RpcTransportError)
+    expect((error as Error).message).toMatch(/too many queued notifications/)
+  } finally {
+    await rpc.close(100)
+  }
+})
+
+const textTask = parseTaskManifest({
+  suite: 'alaira-task-suite', suiteVersion: '1.0.0', id: 'sdk-json', version: '1.0.0', title: 'Reply with status JSON', modality: 'text',
+  input: { instructions: 'Reply with {"status":"ok"} and nothing else.', fixtures: {} },
+  verifier: { kind: 'json-subset', expected: { status: 'ok' } },
+  limits: { maxArtifactBytes: 4096, maxFileBytes: 1024, maxFiles: 8 },
+  metric: { name: 'subset-match', unit: 'ratio' },
+  requires: ['text'],
+}, 'inline-sdk-text')
+
+function fileTask(): TaskDefinition {
+  const task = catalog.list().find(entry => entry.manifest.id === 'files-greeting')
+  if (!task) throw new Error('fixture catalog lost files-greeting')
+  return task
+}
+
+async function evaluator(script: Record<string, unknown>, turnTimeoutMs?: number) {
+  const workRoot = await mkdtemp(join(tmpdir(), 'alaira-dsh-sdk-'))
+  onTestFinished(() => rm(workRoot, { recursive: true, force: true }))
+  const recordTo = join(workRoot, 'launch.json')
+  return {
+    workRoot,
+    recordTo,
+    evaluator: new DshSdkTaskEvaluator({
+      launch: { nodePath: process.execPath, dshBin: fake, env: { ...process.env, FAKE_DSH_SCRIPT: JSON.stringify({ ...script, recordTo }) } },
+      workRoot,
+      ...(turnTimeoutMs === undefined ? {} : { turnTimeoutMs }),
+      timeouts: { initializeMs: 20_000, requestMs: 20_000 },
+    }),
+  }
+}
+
+it('passes a text task from the final assistant message and reports token cost', async () => {
+  const { evaluator: sut } = await evaluator({ text: '{"status":"ok"}' })
+  const result = await sut.evaluate(textTask, driver, request, authority())
+  expect(result.verification.status).toBe('pass')
+  expect(result.cost).toEqual({ unit: 'tokens', total: 18, modelCalls: 1, complete: false })
+  expect(result.usage).toEqual({ inputTokens: 13, outputTokens: 5 })
+})
+
+it('verifies files the agent wrote, ignores untouched fixtures and removes the workspace', async () => {
+  const task = fileTask()
+  const expected = (task.manifest.verifier as { expected: Record<string, { text: string }> }).expected
+  const files = Object.fromEntries(Object.entries(expected).map(([path, spec]) => [path, spec.text]))
+  const { evaluator: sut, workRoot } = await evaluator({ text: 'done', files })
+  expect((await sut.evaluate(task, driver, request, authority())).verification.status).toBe('pass')
+  expect((await readdir(workRoot)).filter(name => name.startsWith('eval-'))).toEqual([])
+  const { evaluator: idle } = await evaluator({ text: 'done' })
+  expect((await idle.evaluate(task, driver, request, authority())).verification.status).toBe('fail')
+})
+
+it('launches the sdk profile with an isolated home, the route and candidate patches in order', async () => {
+  const { evaluator: sut, recordTo, workRoot } = await evaluator({ text: 'OK' })
+  const patch = join(workRoot, 'candidate.cordis.patch.yml')
+  await sut.evaluate(textTask, driver, request, authority(), { patches: [patch] })
+  const launch = JSON.parse(await readFile(recordTo, 'utf8')) as { argv: string[], home: string, initialize: Record<string, unknown> }
+  expect(launch.argv).toEqual(['--profile', 'sdk', '--patch', patch])
+  expect(launch.home.startsWith(workRoot)).toBe(true)
+  expect(launch.initialize).toMatchObject({ provider: 'local', model: 'fixture-model', maxTokens: 128 })
+})
+
+it('marks cost incomplete when the runtime reports no usage', async () => {
+  const { evaluator: sut } = await evaluator({ text: 'OK', usage: false })
+  const result = await sut.evaluate(textTask, driver, request, authority())
+  expect(result.cost).toMatchObject({ total: 0, modelCalls: 1, complete: false })
+})
+
+it('ignores events before the prompt receipt', async () => {
+  const { evaluator: sut } = await evaluator({ text: '{"status":"ok"}', preReceipt: true })
+  const result = await sut.evaluate(textTask, driver, request, authority())
+  expect(result.cost).toEqual({ unit: 'tokens', total: 18, modelCalls: 1, complete: false })
+})
+
+it.each([{ invalidCache: true }, { retry: true }])('marks uncertain usage incomplete', async (script) => {
+  const { evaluator: sut } = await evaluator(script)
+  expect((await sut.evaluate(textTask, driver, request, authority())).cost.complete).toBe(false)
+})
+
+it.each([{ finishReason: 'error' }, { missingEnd: true }])('rejects a turn without successful completion', async (script) => {
+  const { evaluator: sut } = await evaluator(script)
+  const error = await sut.evaluate(textTask, driver, request, authority()).then(() => undefined, (value: unknown) => value)
+  expect(error).toBeInstanceOf(DshSdkEvaluationError)
+})
+
+it('rejects a seed that the SDK cannot enforce', async () => {
+  const { evaluator: sut } = await evaluator({})
+  const error = await sut.evaluate(textTask, driver, { ...request, seed: 7 }, authority()).then(() => undefined, (value: unknown) => value)
+  expect(error).toBeInstanceOf(Error)
+})
+
+it.each([
+  ['a rejected model route', {}, { ...request, model: 'missing-model' }, undefined],
+  ['a runtime crash mid-turn', { crashOnPrompt: true }, request, undefined],
+  ['a prompt request that never acknowledges', { stallPrompt: true }, request, 400],
+  ['a turn that never finishes', { hang: true }, request, 400],
+] as const)('fails closed with a cost-bearing error on %s', async ([, script, route, timeout]) => {
+  const { evaluator: sut, workRoot } = await evaluator(script, timeout)
+  const error = await sut.evaluate(textTask, driver, route, authority()).then(() => undefined, (value: unknown) => value)
+  expect(error).toBeInstanceOf(DshSdkEvaluationError)
+  expect((error as DshSdkEvaluationError).cost.complete).toBe(false)
+  expect((await readdir(workRoot)).filter(name => name.startsWith('eval-'))).toEqual([])
+})
+
+it('reports git tasks unsupported without a snapshotter and changes fingerprint with the launch', async () => {
+  const git = catalog.list().find(entry => entry.manifest.modality === 'git-snapshot')
+  if (!git) throw new Error('fixture catalog has no git task')
+  const { evaluator: sut } = await evaluator({ text: 'OK' })
+  expect((await sut.evaluate(git, driver, request, authority())).verification.status).toBe('unsupported')
+  const { evaluator: other } = await evaluator({ text: 'different launch' })
+  expect(sut.fingerprint()).toBe(other.fingerprint())
+  const patched = new DshSdkTaskEvaluator({ launch: { nodePath: process.execPath, dshBin: fake, patches: [fake] }, workRoot: tmpdir() })
+  expect(patched.fingerprint()).not.toBe(sut.fingerprint())
+})

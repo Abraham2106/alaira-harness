@@ -1,0 +1,42 @@
+import type { GitSnapshotter } from '../../tasks/git-snapshot.ts';
+import type { EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, ModelTokenCost, TaskEvaluationResultPort, TaskEvaluatorPort } from '../../tasks/ports.ts';
+import type { TaskDefinition } from '../../tasks/types.ts';
+import { type DshLaunch, type DshTimeouts } from './runtime.ts';
+/** Version of this evaluator's observable behaviour; bump it when prompts, capture or accounting change. */
+export declare const DSH_SDK_EVALUATOR_VERSION = "dsh-sdk-evaluator-v2";
+export interface DshSdkEvaluatorOptions {
+    /** Runtime launch without a home; each evaluation gets its own empty home. */
+    readonly launch: Omit<DshLaunch, 'dshHome'>;
+    /** Absolute directory under which per-evaluation workspaces and homes are created and removed. */
+    readonly workRoot: string;
+    /** Wall-clock bound for one task turn. */
+    readonly turnTimeoutMs?: number;
+    readonly timeouts?: DshTimeouts;
+    /** Required for `git-snapshot` tasks; without it they are reported unsupported. */
+    readonly git?: GitSnapshotter;
+    /**
+     * Evaluation overlay that disables every delegation path (H2.4), applied last so no candidate patch can re-enable
+     * it. Only with it can the root session's usage be the complete cost; without it cost stays marked incomplete.
+     * Its content digest enters the fingerprint. See `hosts-patches/evaluation-no-delegation.cordis.patch.yml`.
+     */
+    readonly noDelegationPatch?: string;
+}
+/** Per-evaluation options: the candidate harness as patch files applied above the launch's own patches. */
+export interface DshSdkEvaluateOptions {
+    readonly patches?: readonly string[];
+}
+/** An evaluation failure that keeps the tokens already consumed. */
+export declare class DshSdkEvaluationError extends Error {
+    readonly cost: ModelTokenCost;
+    constructor(cause: unknown, cost: ModelTokenCost);
+}
+export declare class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, DshSdkEvaluateOptions> {
+    private readonly options;
+    private readonly noDelegationDigest;
+    constructor(options: DshSdkEvaluatorOptions);
+    /** Digest of everything that defines how this evaluator behaves, excluding the candidate patches. */
+    fingerprint(): string;
+    evaluate(definition: TaskDefinition, _driver: ModelDriverPort, request: EvaluationRequestPort, authority: EvaluationAuthorityPort, options?: DshSdkEvaluateOptions): Promise<TaskEvaluationResultPort>;
+}
+/** SHA-256 of a patch file's bytes, for binding a candidate profile to its evaluation record. */
+export declare function patchDigest(path: string): Promise<string>;

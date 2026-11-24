@@ -1,0 +1,12 @@
+{
+  "name": "@alaira/otel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional OpenTelemetry exporter for Alaira campaign events (ADR-D7). Off by default; loopback collectors only unless allowed explicitly.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "exports": { ".": "./src/index.ts" },
+  "peerDependencies": { "@alaira/core": "0.1.0" },
+  "scripts": { "test": "node --experimental-transform-types --no-warnings --test \"test/**/*.test.ts\"" },
+  "license": "MIT"
+}

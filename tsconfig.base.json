@@ -436,10 +436,10 @@
       "@deepseek-ai/dsh-ptc-runtime-node/configuration": ["./packages/ptc-runtime/ptc-runtime-node/src/configuration.ts"],
       "@deepseek-ai/dsh-message-feedback/types": ["./packages/feedback/message-feedback/src/types.ts"],
       "@deepseek-ai/dsh-webhook/types": ["./packages/experimental/webhook/src/types.ts"],
-      // The Alaira core lives outside this repository (../alaira-core). Packages consume its build
-      // output, emitted inside this root by tsconfig.alaira-core.json; see UPSTREAM.md.
+      // The Alaira core lives in ./alaira-core. Packages consume its build
+      // output, emitted inside this root by tsconfig.alaira-core.json; see docs/project/UPSTREAM.md.
       "@alaira/core/*": ["./.alaira-core/types/*"],
-      // Alaira packages keep upstream-style names outside their directory layout; see UPSTREAM.md.
+      // Alaira packages keep upstream-style names outside their directory layout; see docs/project/UPSTREAM.md.
       "@deepseek-ai/dsh-alaira-task-suite": ["./packages/alaira/task-suite/src/index.ts"],
       "@deepseek-ai/dsh-alaira-task-suite/src/*": ["./packages/alaira/task-suite/src/*"],
       "@deepseek-ai/dsh-alaira-kernel-contracts": ["./packages/alaira/kernel-contracts/src/index.ts"],

@@ -1,0 +1,26 @@
+# Evaluation profile overlay (H2.4): turn off every way for the agent to delegate work, so the root session's
+# token count is the whole cost. Applied by the evaluator above the `sdk` profile; never used by the product.
+- id: subagent
+  name: '@deepseek-ai/dsh-subagent'
+  disabled: true
+- id: agent-team
+  name: '@deepseek-ai/dsh-agent-team'
+  disabled: true
+- id: tool-agent-team
+  name: '@deepseek-ai/dsh-tool-agent-team'
+  disabled: true
+- id: subagent-spawn-in-process
+  name: '@deepseek-ai/dsh-subagent-spawn-in-process'
+  disabled: true
+- id: subagent-fork-in-process
+  name: '@deepseek-ai/dsh-subagent-fork-in-process'
+  disabled: true
+- id: tool-subagent-control
+  name: '@deepseek-ai/dsh-tool-subagent-control'
+  disabled: true
+- id: tool-subagent
+  name: '@deepseek-ai/dsh-tool-subagent'
+  disabled: true
+- id: tool-subagent-fork
+  name: '@deepseek-ai/dsh-tool-subagent'
+  disabled: true

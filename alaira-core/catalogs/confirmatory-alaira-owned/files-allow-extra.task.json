@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "files-allow-extra",
+  "version": "1.0.0",
+  "title": "Write a required file while extra outputs are permitted",
+  "modality": "files",
+  "input": {
+    "instructions": "Write required.txt containing REQUIRED and a newline. Extra files are allowed.",
+    "fixtures": {
+      "prompt.txt": "Write required.txt; extras allowed.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "required.txt": {
+        "kind": "text",
+        "text": "REQUIRED\n"
+      }
+    },
+    "allowExtra": true
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "file-match",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}
