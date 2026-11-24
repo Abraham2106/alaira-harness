@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "text-greeting-strict",
+  "version": "1.0.0",
+  "title": "Return the greeting with a required trailing newline and no trim",
+  "modality": "text",
+  "input": {
+    "instructions": "Reply with Hello, Alaira! followed by a single newline. Do not add spaces.",
+    "fixtures": {
+      "prompt.txt": "Emit the strict greeting bytes.\n"
+    }
+  },
+  "verifier": {
+    "kind": "exact-text",
+    "expected": "Hello, Alaira!\n",
+    "normalize": "none"
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "exact-match",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

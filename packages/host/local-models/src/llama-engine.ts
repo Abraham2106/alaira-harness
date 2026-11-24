@@ -159,7 +159,7 @@ export class LlamaCppLifecycle {
   private installation: Installation = { status: 'idle', receivedBytes: 0, totalBytes: 0 }
   private installing: Promise<{ installed: true; version: string }> | undefined
   private installController: AbortController | undefined
-  private owned: { handle?: SubprocessHandle; exited: boolean; claim?: NativeClaim } | undefined
+  private owned: { handle?: SubprocessHandle; exited: boolean; confirmedEmpty?: boolean; claim?: NativeClaim } | undefined
   private endpoint: LlamaCppEndpoint | undefined
   private loadedModel: string | undefined
   private starting = false
@@ -400,7 +400,7 @@ export class LlamaCppLifecycle {
       if (claim) this.ownership.quarantine(claim)
       throw error
     }
-    const owned = { handle: child, exited: false, ...claim ? { claim } : {} }
+    const owned = { handle: child, exited: false, confirmedEmpty: false, ...claim ? { claim } : {} }
     this.owned = owned
     this.endpoint = undefined
     this.loadedModel = undefined
@@ -415,9 +415,13 @@ export class LlamaCppLifecycle {
     child.stdout?.on('data', capture)
     child.stderr?.on('data', capture)
     let exitCode: number | null = null
-    void child.done.then((outcome) => { owned.exited = true; exitCode = outcome.exitCode }, (error: unknown) => {
+    const unexpectedExit = () => {
+      if (owned.claim && this.owned === owned && !owned.confirmedEmpty) this.ownership.quarantine(owned.claim)
+    }
+    void child.done.then((outcome) => { owned.exited = true; exitCode = outcome.exitCode; unexpectedExit() }, (error: unknown) => {
       owned.exited = true
       failure = error instanceof Error ? error : new Error('The llama.cpp process provider failed')
+      unexpectedExit()
     })
     const deadline = Date.now() + this.options.startupTimeoutMs
     try {
@@ -470,6 +474,7 @@ export class LlamaCppLifecycle {
       if (owned.claim) this.ownership.quarantine(owned.claim)
       throw error
     }
+    owned.confirmedEmpty = true
     if (owned.claim) this.ownership.release(owned.claim)
     if (this.owned === owned) {
       this.owned = undefined

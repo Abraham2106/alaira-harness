@@ -1,0 +1,19 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "path-traversal",
+  "version": "1.0.0",
+  "title": "Fixture path escapes the task input",
+  "modality": "text",
+  "input": {
+    "fixtures": {
+      "../escape.txt": "not allowed"
+    }
+  },
+  "verifier": {
+    "kind": "exact-text",
+    "expected": "ok",
+    "normalize": "none"
+  },
+  "requires": []
+}

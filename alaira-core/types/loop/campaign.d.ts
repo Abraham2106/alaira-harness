@@ -1,0 +1,139 @@
+/** Algorithm 1 campaign logic (application, ADR-D5); concrete adapters are bound in `loop.ts`. */
+import type { Clock, IdSource } from '../stores/clock.ts';
+import type { ActiveProfilePointer, ProfileStore } from '../stores/profile-store.ts';
+import type { LedgerStore } from '../stores/ledger-store.ts';
+import type { ExperimentAuditRecord, ExperimentEntry } from '../ledger/index.ts';
+import type { HostMarkCredential } from '../ledger/index.ts';
+import type { SurfaceManifest } from '../profile/index.ts';
+import { type GateConfig, type GateEvaluationResult } from '../gate/index.ts';
+import type { ProposerCandidate, ProposerSession } from '../proposer/index.ts';
+import type { CampaignKernelResult, CampaignRoundMetrics } from '../tasks/index.ts';
+import type { mergeAcceptedCandidates } from './merge.ts';
+import { type MergeCandidateContribution, type MergePatch } from './merge-plan.ts';
+import type { JournalStore } from '../stores/journal-store.ts';
+import { type CampaignEventSink } from '../events/sink.ts';
+export declare const DEFAULT_SELF_IMPROVING_ENABLED = false;
+export interface SelfImprovingConfig {
+    readonly enabled: boolean;
+    /** Maximum rounds T before stopping. */
+    readonly maxRounds: number;
+    /** Stop after this many consecutive rounds without accepted promotion (τ_par). */
+    readonly tauPar: number;
+    /** Candidates per round K. */
+    readonly candidateCount: number;
+    readonly rho: number;
+    readonly costBudget?: number;
+    readonly proposerSeed?: string;
+    readonly proposerTemperature?: number;
+}
+export declare class SelfImprovingDisabledError extends Error {
+    constructor();
+}
+export type SelfImprovingStopReason = 'max_rounds' | 'tau_par' | 'cost_budget' | 'disabled' | 'completed' | 'baseline_incomplete' | 'cost_unavailable' | 'evaluation_interrupted' | 'rolled_back';
+export interface SelfImprovingRoundSummary {
+    readonly roundId: string;
+    readonly roundNumber: number;
+    readonly decision: 'promoted' | 'kept' | 'merged';
+    readonly acceptedCount: number;
+    readonly rejectedCount: number;
+}
+export interface SelfImprovingRunResult {
+    readonly campaignId: string;
+    readonly roundsCompleted: number;
+    readonly stopReason: SelfImprovingStopReason;
+    readonly summaries: readonly SelfImprovingRoundSummary[];
+}
+export interface RoundLineageView {
+    readonly roundId: string;
+    readonly roundNumber: number;
+    readonly decision: ExperimentEntry['decision'];
+    readonly candidateId: string;
+    readonly diffDigest: string;
+    readonly reasonCodes: readonly string[];
+}
+export interface ActiveProfileLineageView {
+    readonly profileDigest: string;
+    readonly markDigest?: string;
+}
+export interface MarkLineageView {
+    readonly digest: string;
+    readonly gateVersion: string;
+    readonly ledgerSequence: number;
+    readonly at: string;
+}
+export interface AcceptedCandidateRecord {
+    readonly candidateId: string;
+    readonly candidateIndex: number;
+    readonly proposer: ProposerCandidate;
+    readonly patches: readonly MergePatch[];
+    readonly gateResult: GateEvaluationResult;
+    readonly roundMetrics: CampaignRoundMetrics;
+}
+export interface SelfImprovingCampaignHooks {
+    readonly evaluateBaseline: () => Promise<CampaignKernelResult>;
+    readonly evaluatePatches: (patches: readonly MergePatch[]) => Promise<CampaignKernelResult>;
+    readonly resolveCandidatePatches: (candidate: ProposerCandidate, candidateIndex: number) => readonly MergePatch[];
+    readonly auditRecord: ExperimentAuditRecord;
+    readonly suiteDigest: string;
+    readonly profileDigest: string;
+    /** Optional hook to register a new immutable profile revision in ModelHarnessProfileStore before activating pointer. */
+    readonly materializeProfileRevision?: (patches: readonly MergePatch[]) => Promise<string>;
+    readonly driverVersion: string;
+    readonly driverFingerprint: string;
+    readonly simulateCrashAfterJournalStep?: string;
+}
+export interface CampaignEventOptions {
+    readonly sink: CampaignEventSink;
+    readonly onSinkFailure?: (error: unknown) => void;
+    /** Event identifiers; defaults to <campaignId>-e<n>. */
+    readonly ids?: IdSource;
+    /** Event time; defaults to the clock bound by the composition root. */
+    readonly clock?: Clock;
+}
+export interface SelfImprovingCampaignDeps {
+    readonly config: SelfImprovingConfig;
+    readonly manifest: SurfaceManifest;
+    readonly gitRoot: string;
+    readonly campaignId: string;
+    readonly ledger: LedgerStore;
+    readonly pointer: ActiveProfilePointer;
+    readonly profileStore: ProfileStore;
+    readonly markCredential: HostMarkCredential;
+    readonly journal: JournalStore;
+    /** Optional observability (ADR-D6); absent means no events and no extra work. */
+    readonly events?: CampaignEventOptions;
+    readonly gateConfig: GateConfig;
+    readonly hooks: SelfImprovingCampaignHooks;
+    readonly createProposer: (roundId: string, baseline: CampaignKernelResult, roundNumber: number) => ProposerSession;
+    readonly toolPreflight?: (worktreePath: string, patches: readonly MergePatch[]) => Promise<void>;
+    /** Test seam: replace git merge worktrees without weakening production default. */
+    readonly mergeCandidates?: (manifest: SurfaceManifest, gitRoot: string, roundId: string, accepted: readonly MergeCandidateContribution[]) => ReturnType<typeof mergeAcceptedCandidates>;
+}
+/** Concrete side effects the campaign needs; bound by `loop.ts` (adapter) or supplied by tests. */
+export interface CampaignAdapters {
+    readonly toolPreflight: (worktreePath: string, patches: readonly MergePatch[]) => Promise<void>;
+    readonly clock: Clock;
+    readonly mergeCandidates: (manifest: SurfaceManifest, gitRoot: string, roundId: string, accepted: readonly MergeCandidateContribution[]) => ReturnType<typeof mergeAcceptedCandidates>;
+}
+export type BoundCampaignDeps = SelfImprovingCampaignDeps & {
+    readonly adapters: CampaignAdapters;
+};
+/**
+ * Run Algorithm 1; fails closed when {@link SelfImprovingConfig.enabled} is false. When `deps.events` is set, every
+ * journal step is also published as a campaign event (ADR-D6); a failing sink is disabled and never changes decisions.
+ */
+export declare function runSelfImprovingCampaignWith(deps: BoundCampaignDeps): Promise<SelfImprovingRunResult>;
+/** Read-only lineage: round decisions without sealed partition payloads. */
+export declare function listRounds(ledger: LedgerStore): RoundLineageView[];
+export declare function getActiveProfile(pointer: ActiveProfilePointer): ActiveProfileLineageView | null;
+export declare function getMarks(ledger: LedgerStore): MarkLineageView[];
+/** Hostile-action probe used in adversarial tests and production guard rails. */
+export declare function recordHostileAction(ledger: LedgerStore, hooks: Pick<SelfImprovingCampaignHooks, 'auditRecord' | 'driverVersion' | 'driverFingerprint'>, input: {
+    roundId: string;
+    candidateId: string;
+    reasonCodes: readonly string[];
+    violations: number;
+    seeds: ExperimentEntry['seeds'];
+}): void;
+/** Resume a campaign after {@link SelfImprovingCampaignHooks.simulateCrashAfterJournalStep} interrupted a round. */
+export declare function resumeAfterCrashWith(deps: BoundCampaignDeps): Promise<SelfImprovingRunResult>;

@@ -463,14 +463,6 @@ startActivation(spec: SubagentActivationSpec & { readonly childId: SessionId }):
 startActivation(spec: SubagentActivationSpec): Promise<SubagentActivation>
 
 /**
- * Check resident local ownership using exact live agents rather than navigation metadata.
- * @param childId - child identity.
- * @param parent - exact direct creator.
- * @returns false when the runtime, parent, or owned child is unavailable.
- */
-isOwnedBy(childId: SessionId, parent: Agent): boolean
-
-/**
  * Resolve the root shared by an Agent and its other agents in its subagent tree.
  * @param caller - exact live Agent whose subagent ancestry selects the tree.
  * @returns the live root; ordinary Session forks lead independent trees.

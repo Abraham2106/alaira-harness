@@ -60,6 +60,7 @@ describe('catalog', () => {
     expect(first.list().map(entry => `${entry.manifest.id}@${entry.manifest.version}`)).toEqual([
       'files-greeting@1.0.0',
       'git-snapshot@1.0.0',
+      'git-snapshot@1.0.1',
       'json-status@1.0.0',
       'text-checks@1.0.0',
       'text-greeting@1.0.0',
@@ -267,6 +268,11 @@ describe('file-set verifier', () => {
 })
 
 describe('git-snapshot verifier', () => {
+  it('does not accept a diff header forged inside an added content line',async()=>{
+    const definition=inline({ modality:'git-snapshot',verifier:{ kind:'git-snapshot',diff:{ requiredPaths:['src/greeting.txt'] } } })
+    const result=await evaluateTask(definition,{ git:{ diff:'+diff --git a/src/greeting.txt b/src/greeting.txt\n' } })
+    expect(result.checks.find(row=>row.id==='git.diff.required:0')?.status).toBe('fail')
+  })
   const diff = [
     'diff --git a/src/greeting.txt b/src/greeting.txt',
     '--- a/src/greeting.txt',
@@ -278,12 +284,12 @@ describe('git-snapshot verifier', () => {
 
   it('checks captured status, required paths, forbidden paths and required lines', async () => {
     const definition = loadTaskCatalog(taskDir).get('git-snapshot', '1.0.0')
-    const pass = await evaluateTask(definition, { git: { status: ' M src/greeting.txt\n', diff } })
+    const pass = await evaluateTask(definition, { git: { status: '?? src/greeting.txt\n', diff } })
     expect(pass.status).toBe('pass')
-    const crlf = await evaluateTask(definition, { git: { status: ' M src/greeting.txt\r\n', diff: diff.replaceAll('\n', '\r\n') } })
+    const crlf = await evaluateTask(definition, { git: { status: '?? src/greeting.txt\r\n', diff: diff.replaceAll('\n', '\r\n') } })
     expect(crlf.status).toBe('pass')
     const forbidden = await evaluateTask(definition, {
-      git: { status: ' M src/greeting.txt\n', diff: `${diff}\ndiff --git a/package.json b/package.json` },
+      git: { status: '?? src/greeting.txt\n', diff: `${diff}\ndiff --git a/package.json b/package.json` },
     })
     expect(forbidden.status).toBe('fail')
     expect(forbidden.checks.some(entry => entry.id === 'git.diff.forbidden:0' && entry.status === 'fail')).toBe(true)
@@ -294,7 +300,7 @@ describe('git-snapshot verifier', () => {
     const missingStatus = await evaluateTask(definition, { git: { diff } })
     expect(missingStatus.status).toBe('fail')
     expect(missingStatus.checks[0]).toEqual({ id: 'git.status', status: 'fail', detail: 'missing' })
-    const missingDiff = await evaluateTask(definition, { git: { status: ' M src/greeting.txt\n' } })
+    const missingDiff = await evaluateTask(definition, { git: { status: '?? src/greeting.txt\n' } })
     expect(missingDiff.status).toBe('fail')
     expect(missingDiff.checks.at(-1)).toEqual({ id: 'git.diff', status: 'fail', detail: 'missing' })
     expect(await evaluateTask(definition, { text: 'no git' })).toMatchObject({

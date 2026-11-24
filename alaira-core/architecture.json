@@ -1,0 +1,106 @@
+{
+  "$comment": "Layer map checked by scripts/check-architecture.mjs (ADR-D5). The most specific matching pattern wins. Barrels (index.ts) take the highest layer of what they import.",
+  "layers": {
+    "domain": {
+      "mayImport": [
+        "domain"
+      ]
+    },
+    "ports": {
+      "mayImport": [
+        "domain",
+        "ports"
+      ]
+    },
+    "application": {
+      "mayImport": [
+        "domain",
+        "ports",
+        "application"
+      ]
+    },
+    "adapter": {
+      "mayImport": [
+        "domain",
+        "ports",
+        "application",
+        "adapter"
+      ]
+    }
+  },
+  "order": [
+    "domain",
+    "ports",
+    "application",
+    "adapter"
+  ],
+  "ioOnlyIn": [
+    "adapter"
+  ],
+  "ioModules": [
+    "node:fs",
+    "node:fs/promises",
+    "node:sqlite",
+    "node:child_process",
+    "node:net",
+    "node:http",
+    "node:https",
+    "node:os",
+    "node:dgram",
+    "node:worker_threads",
+    "node:readline"
+  ],
+  "modules": {
+    "src/schema.ts": "domain",
+    "src/util.ts": "domain",
+    "src/protocol/*": "domain",
+    "src/gate/gate.ts": "domain",
+    "src/gate/rules.ts": "domain",
+    "src/gate/promote.ts": "application",
+    "src/profile/*": "domain",
+    "src/profile/integrity.ts": "adapter",
+    "src/profile/profile.ts": "adapter",
+    "src/profile/worktree.ts": "adapter",
+    "src/tasks/*": "domain",
+    "src/tasks/ports.ts": "ports",
+    "src/tasks/evaluation-session.ts": "ports",
+    "src/tasks/campaign-evaluator.ts": "application",
+    "src/tasks/sealed-checkpoint.ts": "application",
+    "src/tasks/sealed-runner.ts": "adapter",
+    "src/tasks/campaign-evidence.ts": "adapter",
+    "src/tasks/catalog.ts": "adapter",
+    "src/tasks/git-snapshot.ts": "adapter",
+    "src/tasks/isolation.ts": "adapter",
+    "src/tasks/native-workspace.ts": "adapter",
+    "src/tasks/runs.ts": "adapter",
+    "src/tasks/runtime-identity.ts": "adapter",
+    "src/tasks/sealed-budget.ts": "adapter",
+    "src/tasks/verifier-child-runner.ts": "adapter",
+    "src/tasks/verifier-child.ts": "adapter",
+    "src/proposer/miner.ts": "domain",
+    "src/proposer/contracts.ts": "ports",
+    "src/proposer/worktree.ts": "adapter",
+    "src/proposer/root.ts": "adapter",
+    "src/proposer/container.ts": "adapter",
+    "src/proposer/draft.ts": "domain",
+    "src/ledger/*": "adapter",
+    "src/loop/*": "application",
+    "src/loop/journal.ts": "adapter",
+    "src/loop/loop.ts": "adapter",
+    "src/loop/merge.ts": "adapter",
+    "src/userland/*": "adapter",
+    "src/userland/types.ts": "domain",
+    "src/userland/tool-policy.ts": "domain",
+    "src/events/*": "ports",
+    "src/events/catalog.ts": "domain",
+    "src/events/log.ts": "domain",
+    "src/events/report.ts": "domain",
+    "src/events/jsonl-sink.ts": "adapter",
+    "src/events/manifest.ts": "adapter",
+    "src/stores/*": "ports",
+    "src/stores/system-clock.ts": "adapter",
+    "src/hosts/**": "adapter",
+    "src/launcher/**": "adapter"
+  },
+  "exceptions": []
+}

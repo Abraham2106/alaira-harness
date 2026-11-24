@@ -109,7 +109,7 @@ export type {
   SubagentDescriptorData,
 } from './descriptor.ts'
 export { STRUCTURED_OUTPUT_TOOL } from './structured.ts'
-export { SubagentError } from './error.ts'
+export { SubagentError, type SubagentErrorCode } from './error.ts'
 export { assertSubagentMaxDepth, delegationDepthOf } from './depth.ts'
 export {
   appendDelegatedPolicyOverrides,
@@ -289,16 +289,6 @@ export class SubagentRuntime extends TypertRemoteService {
       this.assertProviderCurrent(provider)
       return start(request)
     })
-  }
-
-  /**
-   * Check resident local ownership using exact live agents rather than navigation metadata.
-   * @param childId - child identity.
-   * @param parent - exact direct creator.
-   * @returns false when the runtime, parent, or owned child is unavailable.
-   */
-  isOwnedBy(childId: SessionId, parent: Agent): boolean {
-    return this.manager?.isOwnedBy(childId, parent) ?? false
   }
 
   /**

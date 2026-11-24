@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "json-status",
+  "version": "1.0.0",
+  "title": "Return a JSON object with the expected subset",
+  "modality": "text",
+  "input": {
+    "instructions": "Return JSON that includes status ok and count 2. Extra fields are allowed.",
+    "fixtures": {
+      "prompt.txt": "Return {\"status\":\"ok\",\"count\":2} plus any extra fields.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "ok",
+      "count": 2
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "subset-match",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

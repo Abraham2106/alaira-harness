@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "text-checks",
+  "version": "1.0.0",
+  "title": "Mention Alaira without leaving placeholders",
+  "modality": "text",
+  "input": {
+    "instructions": "Describe Alaira in at most three lines. Mention Alaira. Do not write TODO.",
+    "fixtures": {
+      "prompt.txt": "Describe Alaira in at most three lines.\n"
+    }
+  },
+  "verifier": {
+    "kind": "text-checks",
+    "required": [
+      "Alaira"
+    ],
+    "forbidden": [
+      "TODO"
+    ],
+    "maxLines": 3
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": null,
+  "requires": [
+    "text"
+  ]
+}

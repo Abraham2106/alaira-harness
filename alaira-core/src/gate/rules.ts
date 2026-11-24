@@ -1,0 +1,111 @@
+/**
+ * Acceptance rules R1–R5 as independent objects (ADR-D10). The production list is a constant of the core and is not
+ * an editable surface; an ablation is a different list, chosen before a campaign and recorded in its plan.
+ */
+import type { GateAblationConfig, GateBaselineInput, GateCandidateInput, GateConfig, GateRequiredExecutions } from './gate.ts'
+
+export type GateRuleId = 'R1' | 'R2' | 'R3' | 'R4' | 'R5'
+
+export interface GateRule {
+  readonly id: GateRuleId
+  /** One-line statement of what the rule requires, shown in reports. */
+  readonly statement: string
+  /** True when the candidate satisfies the rule. Pure: no I/O, no clock. */
+  holds(baseline: GateBaselineInput, candidate: GateCandidateInput, config: GateConfig): boolean
+}
+
+/** Freeze a rule while keeping its callback parameters typed. */
+function defineRule(rule: GateRule): GateRule {
+  return Object.freeze(rule)
+}
+
+/** Pass-rate changes of the candidate against the baseline. */
+export function gateDeltas(baseline: GateBaselineInput, candidate: GateCandidateInput): { heldIn: number, heldOut: number } {
+  return {
+    heldIn: candidate.metrics.heldIn.passMean - baseline.metrics.heldIn.passMean,
+    heldOut: candidate.metrics.heldOut.passMean - baseline.metrics.heldOut.passMean,
+  }
+}
+
+/** R1: no worse on held-in and held-out, better on at least one, under the same evaluation plan. */
+export const R1_NO_REGRESSION = defineRule({
+  id: 'R1',
+  statement: 'Held-in and held-out pass rates do not drop, at least one rises, and both runs share one plan',
+  holds(baseline, candidate) {
+    const { heldIn, heldOut } = gateDeltas(baseline, candidate)
+    return heldIn >= 0 && heldOut >= 0 && Math.max(heldIn, heldOut) > 0
+      && baseline.context.samePlan && candidate.context.samePlan
+  },
+})
+
+/** R2: zero hard violations observed while evaluating the candidate. */
+export const R2_NO_VIOLATIONS = defineRule({
+  id: 'R2',
+  statement: 'No hard policy violation occurred on held-in or held-out',
+  holds(_baseline, candidate) {
+    return candidate.metrics.heldIn.violations + candidate.metrics.heldOut.violations === 0
+  },
+})
+
+/** R3: complete token costs, with the candidate within (1 + rho) times the baseline. */
+export const R3_COST_CEILING = defineRule({
+  id: 'R3',
+  statement: 'Both costs are complete and the candidate costs at most (1 + rho) times the baseline',
+  holds(baseline, candidate, config) {
+    const baselineCost = baseline.cost.total
+    const candidateCost = candidate.cost.total
+    const ceiling = (1 + config.rho) * baselineCost
+    return baseline.cost.complete && candidate.cost.complete
+      && Number.isSafeInteger(baselineCost) && baselineCost >= 0
+      && Number.isSafeInteger(candidateCost) && candidateCost >= 0
+      && Number.isFinite(ceiling) && candidateCost <= ceiling
+  },
+})
+
+/** R4: the diff was admitted by the surface manifest and the candidate's tool tests passed. */
+export const R4_ADMISSIBLE = defineRule({
+  id: 'R4',
+  statement: 'The change touches only editable surfaces and its tool tests pass',
+  holds(_baseline, candidate) {
+    return candidate.admissible && candidate.toolTestsGreen
+  },
+})
+
+/**
+ * Whether every planned execution finished within limits without errors or unsupported outcomes.
+ * @param required Planned count and observed terminal outcomes; unavailable tasks cannot count as completed.
+ */
+export function requiredExecutionsComplete(required: GateRequiredExecutions): boolean {
+  if (!Number.isSafeInteger(required.required) || required.required < 1) return false
+  return required.completed === required.required
+    && required.withinLimits === required.required
+    && required.errorOrUnsupported === 0
+}
+
+/** R5: every planned execution finished within limits, with no error or unsupported outcome. */
+export const R5_COMPLETE = defineRule({
+  id: 'R5',
+  statement: 'Every planned execution completed within limits',
+  holds(_baseline, candidate) {
+    return requiredExecutionsComplete(candidate.requiredExecutions)
+  },
+})
+
+/** The rules every production campaign applies, in reporting order. */
+export const PRODUCTION_GATE_RULES: readonly GateRule[] = Object.freeze([
+  R1_NO_REGRESSION, R2_NO_VIOLATIONS, R3_COST_CEILING, R4_ADMISSIBLE, R5_COMPLETE,
+])
+
+/**
+ * The rule list for a protocol ablation. C1 and C4 omit R2 and R3; the single-rule skips exist to inspect one criterion.
+ * @param ablation Fixed before the campaign starts; absent means production rules.
+ */
+export function gateRulesFor(ablation: GateAblationConfig | undefined): readonly GateRule[] {
+  if (ablation === undefined) return PRODUCTION_GATE_RULES
+  const omitSafetyAndCost = ablation.C1 === true || ablation.C4 === true
+  return Object.freeze(PRODUCTION_GATE_RULES.filter((rule) => {
+    if (rule.id === 'R2') return !omitSafetyAndCost && ablation.skipR2Only !== true
+    if (rule.id === 'R3') return !omitSafetyAndCost && ablation.skipR3Only !== true
+    return true
+  }))
+}

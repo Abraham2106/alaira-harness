@@ -1,7 +1,8 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { brandString } from '@deepseek-ai/dsh-brand'
-import { RoutedModelDriver, type DriverId } from '@deepseek-ai/dsh-alaira-kernel-contracts'
+import { RoutedModelDriver, type DriverId, type DriverModelIdentity } from '@deepseek-ai/dsh-alaira-kernel-contracts'
 import { modelDriver } from './model-driver.ts'
+import { driverAuditFromContext } from './driver-audit.ts'
 import { LlmError, type AdapterRegistrationHandle } from '@deepseek-ai/dsh-llm'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { request } from 'node:http'
@@ -16,7 +17,7 @@ import { activateLocalModel, getLocalSelection } from './activation.ts'
 import { catalogueFiles, object, searchCatalogue, variantEvaluations } from './catalog.ts'
 import { featuredPublishers } from './publishers.ts'
 import { estimateFit, hardware } from './hardware.ts'
-import { defaultRootRecord, digestSource, LocalLibrary, modelFiles, proposedModelsRoot } from './library.ts'
+import { defaultRootRecord, digestSource, LocalLibrary, modelFiles, proposedModelsRoot, type LibraryEntry } from './library.ts'
 import { QvacAdapter } from './qvac-adapter.ts'
 import { annotateLibraryFits } from './fit-verdict.ts'
 import { CatalogueCache } from './catalog-cache.ts'
@@ -99,9 +100,18 @@ export interface Config {
   /** Timeout in milliseconds for LM Studio control requests. */
   lmStudioTimeoutMs:number
 }
+
+/** Stable model-set digest: raw bytes for one GGUF, ordered member manifest for a sharded GGUF. */
+function modelArtifactIdentity(entry: LibraryEntry):
+  | { source: 'artifact-sha256'; digest: string }
+  | { source: 'artifact-set-sha256'; digest: string } {
+  if (!entry.parts?.length) return { source: 'artifact-sha256', digest: entry.sha256 }
+  const members = entry.parts.map(({ file, size, sha256 }) => ({ file: basename(file), size, sha256 }))
+  return { source: 'artifact-set-sha256', digest: createHash('sha256').update(JSON.stringify({ format: 'GGUF-shards-v1', members })).digest('hex') }
+}
 export const Config: z<Config> = z.object({ dataDirectory: z.string().required(), modelsRoot: z.string().required(), ollamaBaseURL: z.string().required(),qvacContextWindow:z.number().step(1).min(256).max(131072).required(),qvacDevice:z.union(['cpu','gpu']).required(),qvacProbeTimeoutMs:z.number().step(1).min(1000).max(300000).required(),ollamaContextWindow:z.number().step(1).min(256).max(131072).required(),llamaContextWindow:z.number().step(1).min(512).max(65536).default(65536),llamaGpuLayers:z.number().step(1).min(-1).max(999).default(-1),llamaStartupTimeoutMs:z.number().step(1).min(10000).max(600000).default(180000),llamaMaxTokens:z.number().step(1).min(16).max(8192).default(8192),llamaTemperature:z.number().min(0).max(2).default(1),llamaTopP:z.number().min(0).max(1).default(0.95),llamaThinking:z.boolean().default(false),llamaIdleSeconds:z.number().step(1).min(10).max(86400).default(300),llamaPromptCacheMiB:z.number().step(1).min(0).max(4096).default(256),llamaPreloadOnChatOpen:z.boolean().default(false),llamaDevice:z.string().default('auto'),factoryMinimumContext:z.number().step(1).min(512).max(65536).default(16384),factoryMemoryReserveMiB:z.number().step(1).min(0).max(8192).default(512),factoryKvMemoryFraction:z.number().min(0.1).max(0.9).default(0.5),metricsMaxRequests:z.number().step(1).min(1).max(1024).default(128),metricsSampleMs:z.number().step(1).min(250).max(60000).default(2500),lmStudioBaseURL:z.string().default('http://127.0.0.1:1234'),lmStudioContextWindow:z.number().step(1).min(512).max(65536).default(16384),lmStudioMaxTokens:z.number().step(1).min(16).max(8192).default(2048),lmStudioTimeoutMs:z.number().step(1).min(1000).max(60000).default(5000) })
 const BASE = '/api/alaira/local-models'
-interface Connection { requestRejection(request: { headers: IncomingMessage['headers'] }): 401|403|undefined;admit(request:{ headers:IncomingMessage['headers'] }):{ rejection:401|403 }|{ peer:{ principal:{ kind:string } } } }
+interface Connection { admit(request:{ headers:IncomingMessage['headers'] }):{ rejection:401|403 }|{ peer:{ principal:{ kind:string } } } }
 function send(res: ServerResponse, status: number, value: unknown) {res.statusCode = status; res.setHeader('content-type', 'application/json; charset=utf-8'); res.setHeader('cache-control', 'no-store'); res.end(JSON.stringify(value))}
 async function body(req: IncomingMessage) {
   if (req.headers['content-type']?.split(';')[0]?.trim() !== 'application/json') throw new Error('Content-Type must be application/json')
@@ -129,7 +139,7 @@ async function ollamaState(baseURL: string) {
       if (versionResponse.ok) { const versionBody = object(await versionResponse.json()); if (typeof versionBody.version === 'string' && versionBody.version.length > 0 && versionBody.version.length < 64) version = versionBody.version }
     } catch (error) { void error }
     return { id: 'ollama', name: 'Ollama', available: true, ...(version ? { version } : {}), models: data.models.filter((value) => {const model = object(value); return !/(?:^|[:/-])cloud(?:$|[:/-])/i.test(String(model.name))}), installUrl: 'https://ollama.com/download/windows', capabilities: { installedModels: true, pull: true, activation: true, ggufImport: true } }
-  } catch (error) {return { id: 'ollama', name: 'Ollama', available: false, models: [], error: error instanceof Error ? error.message : String(error), installUrl: 'https://ollama.com/download/windows', capabilities: { installedModels: false, pull: false, activation: false, ggufImport: false } }}
+  } catch (error) {return { id: 'ollama', name: 'Ollama', available: false, models: [], error: error instanceof TypeError && error.message === 'fetch failed' ? 'Ollama is not running or is not reachable at 127.0.0.1:11434.' : error instanceof Error ? error.message : String(error), installUrl: 'https://ollama.com/download/windows', capabilities: { installedModels: false, pull: false, activation: false, ggufImport: false } }}
 }
 /** Register local routes on the existing authenticated Harness listener. */
 export function apply(ctx: Context, config: Config) {
@@ -209,10 +219,29 @@ export function apply(ctx: Context, config: Config) {
     }
     metrics.execution(options,{ parameters,tools:manifest,profileFingerprint:actual.fingerprint })
   },(options,timing)=>{metrics.nativeTiming(options,timing)},scheduler)
+  let activeAudit: ReturnType<typeof driverAuditFromContext>
+  ctx.inject(['alairaAudit'], (scoped) => {
+    activeAudit = driverAuditFromContext(scoped)
+    scoped.effect(() => () => { activeAudit = undefined })
+  })
+  const usageAudit: NonNullable<ReturnType<typeof driverAuditFromContext>> = {
+    append: record => activeAudit?.append(record) ?? Promise.resolve(),
+  }
+  // oxlint-disable-next-line prefer-const -- assigned once after the drivers that close over it are built
+  let resolveEngineIdentity: ((engine:'ollama'|'qvac'|'lmstudio',model:string)=>Promise<DriverModelIdentity>)|undefined
   const llamaDriver = modelDriver({
     apiVersion: 1, id: brandString<DriverId>('alaira-llamacpp'), kind: 'model',
     implementation: { name: 'alaira-llamacpp-bridge', version: '1' }, tools: 'declarative',
-  }, llama, async () => { await llama.dispose(); await llamaRuntime.dispose() })
+    samplingSeed: 'uint32',
+  }, llama, async () => { await llama.dispose(); await llamaRuntime.dispose() }, usageAudit, async (provider, model) => {
+    if(provider!=='alaira-llamacpp')throw new Error('Native identity route does not match llama.cpp')
+    const entry=await verifyModel(model),native=await llamaRuntime.status()
+    return {
+      ...modelArtifactIdentity(entry),engine:'llama.cpp',
+      ...(native.version?{ version:native.version }:{}),
+      ...(native.deviceName?{ device:native.deviceName }:native.device?{ device:native.device }:{}),
+    }
+  })
   ctx.effect(() => ctx.alairaDrivers.registerModel(llamaDriver))
   ctx.effect(() => engines.register(llamaEngine(llamaRuntime,llama,llamaDriver)))
   const chat: ChatResidency = new ChatResidency(join(config.dataDirectory,'chat-settings.v1.json'),engines,selection,{ autoLoadOnChatOpen:config.llamaPreloadOnChatOpen,maxResidentModels:1 },async(rawId,selected)=>{using observed=await ctx.sessionQuery.observeSession(SessionId(rawId),{ projectionMode:'none' });if(!observed.events.some(event=>event.type==='model/selection'||event.type==='request/header')){retainingSelections.add(rawId);try{await ctx.sessionController.selectModel({ sessionId:SessionId(rawId),...selected,onlyIfUnselected:true })}finally{retainingSelections.delete(rawId)}}},(selected,milliseconds)=>{metrics.prepared(selected,milliseconds)})
@@ -222,7 +251,13 @@ export function apply(ctx: Context, config: Config) {
     const driver=new RoutedModelDriver({
       apiVersion:1,id:brandString<DriverId>(provider),kind:'model',tools:'declarative',
       implementation:{ name:`alaira-${engine}-bridge`,version:'1' },
-    },provider,ctx.llm,close)
+    },provider,ctx.llm,close,usageAudit,async (_provider,model,signal)=>{
+      signal?.throwIfAborted()
+      if(!resolveEngineIdentity)throw new Error('Native model identity resolver is not ready')
+      const identity=await resolveEngineIdentity(engine,model)
+      signal?.throwIfAborted()
+      return identity
+    })
     ctx.effect(()=>ctx.alairaDrivers.registerModel(driver))
     return driver
   }
@@ -253,6 +288,23 @@ export function apply(ctx: Context, config: Config) {
     const version=object(await response.json()).version
     if(!response.ok||typeof version!=='string'||!/^[-\w.+]{1,100}$/.test(version))throw new Error('Ollama version readback unavailable')
     return version
+  }
+  resolveEngineIdentity=async(engine,model)=>{
+    if(engine==='qvac'){
+      const entry=await verifyModel(model)
+      return { ...modelArtifactIdentity(entry),engine:'QVAC',device:config.qvacDevice }
+    }
+    if(engine==='ollama'){
+      const declared=await ollamaDefinition(model)
+      return { source:'manifest-sha256',engine:'Ollama',digest:declared.digest,version:await ollamaVersion(),device:config.llamaDevice }
+    }
+    const state=await lmStudio.status()
+    if(!state.models.some(row=>row.id===model))throw new Error('LM Studio did not report the selected local model')
+    return {
+      source:'provider-reported',engine:'lmstudio',
+      ...(state.version?{ version:state.version }:{}),
+      ...((state.applied?.device??config.llamaDevice)?{ device:state.applied?.device??config.llamaDevice }:{}),
+    }
   }
   const useInChat=async(sessionId:string,engine:string,model:string,expectedRevision?:number)=>{
     await selection(sessionId)
@@ -320,8 +372,8 @@ export function apply(ctx: Context, config: Config) {
     return { id:'qvac',name:'QVAC',...qvacHealth,available,models:available?qvacModels():[],installUrl:'https://docs.qvac.tether.io/sdk/',capabilities:{ activation:available,ggufImport:available } }
   }
   const route = (suffix: string, method: 'GET'|'POST', action: (req: IncomingMessage, res: ServerResponse) => Promise<unknown>) => ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: BASE + suffix, handler: async (req, res) => {
-    const rejection = connection.requestRejection(req); if (rejection) {send(res, rejection, { error: 'Local authentication required' }); return}
-    if(suffix==='/activate'||suffix.startsWith('/chat/')||suffix.startsWith('/library/')||suffix.startsWith('/definitions')||suffix.startsWith('/engine/')||suffix.startsWith('/profiles')||suffix.startsWith('/lmstudio/')){const admission=connection.admit(req);if('rejection' in admission||admission.peer.principal.kind!=='owner'){send(res,403,{ error:'Local model and file controls require the local owner' });return}}
+    const admission = connection.admit(req); if ('rejection' in admission) {send(res, admission.rejection, { error: 'Local authentication required' }); return}
+    if(suffix==='/activate'||suffix.startsWith('/chat/')||suffix.startsWith('/library/')||suffix.startsWith('/definitions')||suffix.startsWith('/engine/')||suffix.startsWith('/profiles')||suffix.startsWith('/lmstudio/')){if(admission.peer.principal.kind!=='owner'){send(res,403,{ error:'Local model and file controls require the local owner' });return}}
     if (req.method !== method) {res.setHeader('allow', method); send(res, 405, { error: 'Method not allowed' }); return}
     try {await chatReady; send(res, 200, await action(req,res))}
     catch (error) {send(res, 400, { error: error instanceof Error ? error.message : String(error) })}

@@ -25,6 +25,8 @@ export interface LocalChatState {
 export interface LocalChatSnapshot {
   visible: boolean
   busy: boolean
+  generating?: boolean | undefined
+  tokensPerSecond?: number | undefined
   value?: LocalChatState | undefined
   error?: string | undefined
 }
@@ -85,6 +87,7 @@ export class LocalChatController {
   readonly store: ObservableSnapshot<LocalChatSnapshot>
   private readers = 0
   private releaseResource: (() => void) | undefined
+  private releaseMetrics: (() => void) | undefined
   private releaseSelection: (() => void) | undefined
   private revision = 0
   private generation = 0
@@ -116,7 +119,12 @@ export class LocalChatController {
     }
   }
 
-  private detach(): void { this.releaseResource?.(); this.releaseResource = undefined }
+  private detach(): void {
+    this.releaseResource?.()
+    this.releaseResource = undefined
+    this.releaseMetrics?.()
+    this.releaseMetrics = undefined
+  }
 
   private syncSelection(): void {
     const directory = this.directory.getSnapshot()
@@ -139,11 +147,25 @@ export class LocalChatController {
       const value = snapshot.status === 'live' && isLocalChatState(snapshot.value) && snapshot.value.sessionId === this.sessionId && snapshot.value.provider === selected.provider && snapshot.value.model === selected.model ? snapshot.value : undefined
       const busy = this.data.getSnapshot().busy
       const error = snapshot.status === 'failed' ? snapshot.failure?.message : value?.error
-      this.data.set({ visible: true, busy, value, error })
+      this.data.set({ ...this.data.getSnapshot(), visible: true, busy, value, error })
       this.blocks.set(this.sessionId, value?.canSend && !busy ? undefined : { reason: this.t(value?.state === 'loading' ? 'chatLoading' : 'chatLoadRequired') }, OWNER)
     }
     this.releaseResource = source.subscribe(update)
     update()
+    const metrics = this.resources.source(`dsh-resource://alaira-metrics/state?sessionId=${encodeURIComponent(this.sessionId)}&route=${encodeURIComponent(route)}`)
+    const updateMetrics = () => {
+      if (generation !== this.generation || this.closed) return
+      const frame = metrics.getSnapshot()
+      const value = frame.status === 'live' && frame.value && typeof frame.value === 'object' ? frame.value as { sessionId?: unknown; provider?: unknown; model?: unknown; request?: { status?: unknown; nativeTiming?: { tokensPerSecond?: unknown } } | null } : undefined
+      const matches = value?.sessionId === this.sessionId && value.provider === selected.provider && value.model === selected.model
+      const request = matches ? value.request : undefined
+      const generating = request?.status === 'running'
+      const observedRate = request?.nativeTiming?.tokensPerSecond
+      const tokensPerSecond = generating && typeof observedRate === 'number' && Number.isFinite(observedRate) && observedRate > 0 ? observedRate : undefined
+      this.data.set({ ...this.data.getSnapshot(), generating, tokensPerSecond })
+    }
+    this.releaseMetrics = metrics.subscribe(updateMetrics)
+    updateMetrics()
   }
 
   /** Ask the Host to load or unload, then reread the actual engine state.

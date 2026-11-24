@@ -20,6 +20,14 @@ export interface LocalModel {
     reason: string
     assessedAt: string
     label: string
+    quantization?: string | null
+    contextWindow?: number | null
+    kvEstimateBytes?: number | null
+    offload?: 'auto' | 'cpu' | 'capas'
+    weightsOnGpuBytes?: number | null
+    weightsOnRamBytes?: number | null
+    kvOnGpuBytes?: number | null
+    kvOnRamBytes?: number | null
     qvac?: { source: string; verdict: string; uncertainty: string; assessedAt: string }
   }
 }
@@ -255,6 +263,11 @@ export async function localRequest<T>(
     )
   return payload as T
 }
+/** Ask the active model resource to refresh without changing its identity. */
+export function refreshLocalModels(): void {
+  window.dispatchEvent(new Event('alaira-models-refresh'))
+}
+
 /** Transport belongs to registration, never to React components. */
 export function registerLocalModelResources(ctx: Context): void {
   for (const protocol of [
@@ -338,10 +351,12 @@ export function registerLocalModelResources(ctx: Context): void {
                 const done = (): void => {
                   clearTimeout(timer)
                   signal.removeEventListener('abort', done)
+                  window.removeEventListener('alaira-models-refresh', done)
                   resolve()
                 }
                 const timer = setTimeout(done, 3000)
                 signal.addEventListener('abort', done, { once: true })
+                if (protocol === 'alaira-models') window.addEventListener('alaira-models-refresh', done, { once: true })
               })
             } while (!signal.aborted)
           },

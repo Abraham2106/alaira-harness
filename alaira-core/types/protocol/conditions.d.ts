@@ -1,0 +1,55 @@
+/** Campaign partition cardinalities ($n_{\text{in}}, n_{\text{ho}}, n_{\text{sl}}$). */
+export interface PartitionSizes {
+    readonly nIn: number;
+    readonly nHo: number;
+    readonly nSl: number;
+}
+/** Frozen preregistration manifest; must not change after campaign start. */
+export interface PreregistrationManifest {
+    readonly r: number;
+    readonly K: number;
+    readonly T: number;
+    readonly rho: number;
+    readonly partitionSizes: PartitionSizes;
+    readonly seed: string;
+    readonly splitsHash?: string;
+}
+export type ExperimentalConditionId = 'C0' | 'C1' | 'C2' | 'C3' | 'C4' | 'C5' | 'C6' | 'C7';
+export type ResearchQuestionId = 'RQ1' | 'RQ2' | 'RQ3' | 'RQ4' | 'RQ5';
+/** How lineage state is shared when comparing drivers (condition C6). */
+export type LineageScope = 'shared-across-drivers' | 'per-model-profile' | 'none';
+/**
+ * Protocol flags fixed before the campaign (Tabla V). The agent must never edit these at runtime.
+ */
+export interface ExperimentalConditionConfig {
+    readonly id: ExperimentalConditionId;
+    readonly label: string;
+    readonly researchQuestions: readonly ResearchQuestionId[];
+    readonly selfImprovingEnabled: boolean;
+    readonly gateAblation: Readonly<{
+        readonly C1?: boolean;
+        readonly C4?: boolean;
+    }>;
+    readonly dslCheckpointsEnabled: boolean;
+    readonly externalProposer: boolean;
+    readonly lineageScope: LineageScope;
+    readonly manualEngineerReference: boolean;
+}
+/** All Table V condition factories keyed by id. */
+export declare const EXPERIMENTAL_CONDITIONS: Readonly<{
+    C0: Readonly<ExperimentalConditionConfig>;
+    C1: Readonly<ExperimentalConditionConfig>;
+    C2: Readonly<ExperimentalConditionConfig>;
+    C3: Readonly<ExperimentalConditionConfig>;
+    C4: Readonly<ExperimentalConditionConfig>;
+    C5: Readonly<ExperimentalConditionConfig>;
+    C7: Readonly<ExperimentalConditionConfig>;
+}>;
+/** C6 variant: shared lineage across drivers versus an isolated profile per model. */
+export declare function createC6ConditionConfig(lineageScope: Extract<LineageScope, 'shared-across-drivers' | 'per-model-profile'>): ExperimentalConditionConfig;
+/** Returns the canonical frozen config for conditions C0–C5 and C7. */
+export declare function conditionConfig(id: Exclude<ExperimentalConditionId, 'C6'>): ExperimentalConditionConfig;
+/** SHA-256 digest over the preregistered manifest (`r`, `K`, `T`, `rho`, partition sizes, `seed`). */
+export declare function preregistrationManifestDigest(manifest: PreregistrationManifest): string;
+/** Default manifest used by integration tests and campaign runners. */
+export declare function defaultPreregistrationManifest(overrides?: Partial<PreregistrationManifest>): PreregistrationManifest;

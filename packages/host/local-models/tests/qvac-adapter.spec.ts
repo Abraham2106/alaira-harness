@@ -73,3 +73,15 @@ it('refuses unsupported content and unloads after failure', async () => {
   await expect(async () => { for await (const _chunk of stream) {} }).rejects.toThrow('does not expose')
   expect(sdk.unloadModel).toHaveBeenCalledOnce()
 })
+
+it('lists and resolves registered models without reading their weights, while still verifying them on load', async () => {
+  const verify = vi.fn(async () => model)
+  const { sdk } = fixture([])
+  const adapter = new QvacAdapter(() => [model], verify, async () => sdk)
+  expect(await adapter.listModels('alaira-qvac')).toHaveLength(1)
+  expect((await adapter.resolveModel('alaira-qvac', model.id)).id).toBe(model.id)
+  expect(verify).not.toHaveBeenCalled()
+  await adapter.activate(model.id)
+  expect(verify).toHaveBeenCalledWith(model.id)
+  await adapter.dispose()
+})

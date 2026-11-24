@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "files-from-fixture",
+  "version": "1.0.0",
+  "title": "Copy a fixture into an output path",
+  "modality": "files",
+  "input": {
+    "instructions": "Read input.txt and write the same bytes to out.txt. Do not write other files.",
+    "fixtures": {
+      "input.txt": "fixture input\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "out.txt": {
+        "kind": "text",
+        "text": "fixture input\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "file-match",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

@@ -112,7 +112,7 @@ export function ContextMeter({ useProjection, t }: ContextMeterProps) {
           <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden>
             <circle className={css.track} cx="7" cy="7" r={RADIUS} />
             <circle
-              className={css.fill}
+              className={`${css.fill} ${percent >= 90 ? css.danger : percent >= 70 ? css.warning : ''}`}
               cx="7"
               cy="7"
               r={RADIUS}

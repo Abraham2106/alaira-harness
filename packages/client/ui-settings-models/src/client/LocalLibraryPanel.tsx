@@ -2,11 +2,46 @@
 import { Button, Tag, IconPlayOutlineRegular, IconPlusOutlineRegular, IconInfoOutlineRegular, IconTrashOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
 import type { Dispatch, SetStateAction } from 'react'
 import type { ResourceSnapshot } from '@deepseek-ai/dsh-client-resources/client'
-import type { LocalSnapshot, LocalAssessment } from './local-models-api.ts'
+import type { LocalSnapshot, LocalAssessment, LocalModel } from './local-models-api.ts'
 import type { LocalModelsKey } from './local-models-copy.ts'
 import css from './LocalModelsSection.module.css'
 import { LocalModelImport } from './LocalModelImport.tsx'
 import { modelQuantization } from './model-labels.ts'
+
+function fitTone(state: string): 'danger' | 'warning' | 'success' | 'quiet' {
+  if (state === 'no cabe') return 'danger'
+  if (state === 'muy ajustado') return 'warning'
+  if (state === 'probablemente cabe') return 'success'
+  return 'quiet'
+}
+
+function placed(left?: number | null, right?: number | null): number | undefined {
+  if (typeof left !== 'number' && typeof right !== 'number') return undefined
+  return (left ?? 0) + (right ?? 0)
+}
+
+function contextTag(tokens: number): string {
+  return tokens % 1024 === 0 ? `ctx ${tokens / 1024}K` : `ctx ${tokens}`
+}
+
+function FitTags({ model, bytes }: { model: LocalModel; bytes: (value?: number) => string }) {
+  const fit = model.fit
+  if (!fit) return null
+  const gpu = placed(fit.weightsOnGpuBytes, fit.kvOnGpuBytes)
+  const ram = placed(fit.weightsOnRamBytes, fit.kvOnRamBytes)
+  const quant = fit.quantization ?? modelQuantization(model.name)
+  return (
+    <div className={css.modelTags}>
+      <Tag tone={fitTone(fit.state)}>{fit.state}</Tag>
+      {quant && <Tag tone="outline">{quant}</Tag>}
+      {typeof fit.contextWindow === 'number' && <Tag tone="neutral">{contextTag(fit.contextWindow)}</Tag>}
+      {typeof fit.kvEstimateBytes === 'number' && <Tag tone="neutral">KV {bytes(fit.kvEstimateBytes)}</Tag>}
+      {gpu !== undefined && <Tag tone="neutral">GPU {bytes(gpu)}</Tag>}
+      {ram !== undefined && ram > 0 && <Tag tone="neutral">RAM {bytes(ram)}</Tag>}
+      {fit.offload && <Tag tone="quiet">{fit.offload === 'auto' ? 'GPU auto' : fit.offload === 'cpu' ? 'CPU' : 'capas'}</Tag>}
+    </div>
+  )
+}
 interface Props {
   tabsId: string
   snapshot: LocalSnapshot
@@ -37,7 +72,7 @@ export function LocalLibraryPanel({
   role="tabpanel"
   id={tabsId + '-library-panel'}
   aria-labelledby={tabsId + '-library'}
-  className={css.tableScroll}
+  className={`${css.tableScroll} ${css.libraryPanel}`}
 >
   <details className={css.details}><summary><IconPlusOutlineRegular />{t('importPath')}</summary>
     <LocalModelImport request={request} changed={changed} t={t} bytes={bytes} sessionId={sessionId} disabled={busy}/>
@@ -96,12 +131,15 @@ export function LocalLibraryPanel({
       {snapshot.library.map(model => (
         <tr key={model.id}>
           <th scope="row">
-            {model.name}
-            {model.fit && <div className={css.modelTags}><Tag tone={model.fit.state === 'no cabe' ? 'danger' : 'quiet'}>{model.fit.state}</Tag><Tag tone="outline">{model.fit.label}</Tag></div>}
-            {model.fit && <small>{model.fit.reason}</small>}
-            {model.fit && <small>{model.fit.assessedAt}</small>}
-            {model.fit?.qvac && <small>QVAC assessModelFit: {model.fit.qvac.verdict}. {model.fit.qvac.uncertainty}</small>}
-            {model.path && <details className={css.help}><summary>{t('details')}</summary><small>{model.path}</small></details>}
+            <span className={css.modelName}>{model.name.replace(/\.gguf$/i, '')}</span>
+            <FitTags model={model} bytes={bytes} />
+            {(model.fit?.reason || model.fit?.qvac || model.fit?.assessedAt || model.path) && <details className={css.help}>
+              <summary>{t('details')}</summary>
+              {model.fit?.reason && <p>{model.fit.reason}</p>}
+              {model.fit?.qvac && <p>QVAC assessModelFit: {model.fit.qvac.verdict}. {model.fit.qvac.uncertainty}</p>}
+              {model.fit?.assessedAt && <p>{model.fit.assessedAt}</p>}
+              {model.path && <p>{model.path}</p>}
+            </details>}
           </th>
           <td>{bytes(model.size)}</td>
           <td>
@@ -111,7 +149,7 @@ export function LocalLibraryPanel({
             </small>
           </td>
           <td>{snapshot.selected?.model === model.id ? snapshot.engines.find(engine => engine.id === snapshot.selected?.engine)?.name ?? snapshot.selected.engine : model.engine && ['ollama', 'qvac', 'llamacpp'].includes(model.engine) ? snapshot.engines.find(engine => engine.id === model.engine)?.name ?? model.engine : '—'}</td>
-          <td>
+          <td className={css.rowActions}>
             <Button variant="primary" disabled={busy} onClick={() => { void mutate('/activate', { engine: 'llamacpp', model: model.id }) }}><IconPlayOutlineRegular />{t('useInChat')}</Button>
             <details className={css.help}><summary>{t('moreActions')}</summary>
               {model.external&&<details><summary>{t('relinkModel')}</summary><LocalModelImport request={request} changed={changed} t={t} bytes={bytes} relinkId={model.id} disabled={busy}/></details>}

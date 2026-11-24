@@ -20,12 +20,13 @@ function fixture(
   files?: LocalFiles,
   perform?: (path: string, body: object) => Promise<unknown>,
   filesFailure?: Error,
+  addresses?: string[],
 ) {
   const request = vi.fn(perform ?? (async () => ({})))
   const props = {
     request, t: (key: keyof typeof localModelsEn) => localModelsEn[key], close: () => {},
     useSessions: (select: (state: { byId: Record<string, never> }) => unknown) => select({ byId: {} }),
-    useResource: (address: string) => address.includes('alaira-models')
+    useResource: (address: string) => { addresses?.push(address); return address.includes('alaira-models')
       ? { status: failure ? 'failed' : 'live', value: data, failure }
       : address.includes('alaira-files')
         ? filesFailure
@@ -36,12 +37,38 @@ function fixture(
             { id: 'qwen', label: 'Qwen', author: 'Qwen', query: 'Qwen', avatar: 'data:image/png;base64,QQ==', model: { id: files?.repo ?? 'Qwen/Qwen3-4B-GGUF', author: 'Qwen', downloads: 1, likes: 1, url: 'https://huggingface.co/Qwen/Qwen3-4B-GGUF' } },
             { id: 'kimi', label: 'Kimi', author: 'moonshotai', query: 'Kimi', avatar: null, model: { id: 'moonshotai/Kimi-K2-Instruct-GGUF', author: 'moonshotai', downloads: 1, likes: 1, url: 'https://huggingface.co/moonshotai/Kimi-K2-Instruct-GGUF' } },
           ] }, failure: undefined }
-          : { status: 'none', value: undefined, failure: undefined },
+          : { status: 'none', value: undefined, failure: undefined } },
   } as ComponentProps<typeof LocalModelsSection>
   render(<LocalModelsSection {...props} />)
   return request
 }
 describe('Alaira local models', () => {
+  it('shows the engine marks without replacing the accessible engine names', () => {
+    fixture({ ...snapshot, engines: [
+      { id: 'llamacpp', name: 'llama.cpp', available: true, models: [], installUrl: 'https://github.com/ggml-org/llama.cpp' },
+      { id: 'qvac', name: 'QVAC', available: true, models: [], installUrl: 'https://qvac.tether.io' },
+    ] })
+    for (const name of ['llama.cpp', 'QVAC']) {
+      const row = screen.getByText(name).closest('li')
+      expect(row?.querySelector('img')?.getAttribute('src')).toMatch(/^data:image\/png/)
+      expect(row?.textContent).toContain(name)
+    }
+  })
+  it('keeps the library mounted and the catalogue stable when a model action completes', async () => {
+    const addresses: string[] = []
+    const model = { id: 'a', name: 'sample-Q4_K_M.gguf', size: 2048, format: 'GGUF', path: 'C:/models/sample.gguf' }
+    fixture({ ...snapshot, library: [model] }, undefined, undefined, undefined, undefined, addresses)
+    fireEvent.click(screen.getByRole('tab', { name: localModelsEn.library }))
+    const details = screen.getByText(localModelsEn.details).closest('details')!
+    fireEvent.click(details.querySelector('summary')!)
+    fireEvent.click(screen.getAllByRole('button', { name: localModelsEn.useInChat }).at(-1)!)
+    await waitFor(() => { expect(screen.getByRole('status').textContent).toBe(localModelsEn.chatReady) })
+    expect(details.open).toBe(true)
+    expect(addresses.filter(address => address.startsWith('dsh-resource://alaira-models/'))).toEqual(
+      expect.arrayContaining(['dsh-resource://alaira-models/state']),
+    )
+    expect(addresses.filter(address => address.startsWith('dsh-resource://alaira-models/')).every(address => address === 'dsh-resource://alaira-models/state')).toBe(true)
+  })
   it('opens without a sign-in step and activates only an exact detected model', async () => {
     const request = fixture()
     expect(screen.queryByText(localModelsEn.intro)).toBeNull()
@@ -109,7 +136,7 @@ describe('Alaira local models', () => {
     const model = { id: 'library-uuid', name: 'sample-Q4_K_M.gguf', size: 2e9, format: 'GGUF' }
     const request = fixture({ ...snapshot, library: [model], engines: [{ id: 'qvac', name: 'QVAC', available: true, models: [model], installUrl: 'https://docs.qvac.tether.io/sdk/' }] })
     fireEvent.click(screen.getByRole('tab', { name: localModelsEn.library }))
-    expect(screen.getAllByText(model.name)).toHaveLength(1)
+    expect(screen.getAllByText(model.name.replace(/\.gguf$/i, ''))).toHaveLength(1)
     fireEvent.click(screen.getByText(localModelsEn.moreActions))
     fireEvent.click(screen.getByRole('button', { name: `${localModelsEn.activate} · QVAC` }))
     await waitFor(() => { expect(request).toHaveBeenCalledWith('/activate', { engine: 'qvac', model: model.id }) })
@@ -173,7 +200,7 @@ describe('Alaira local models', () => {
   it('shows a small registered file in MiB without treating its format as an engine', () => {
     fixture({ ...snapshot, library: [{ id: 'tiny', name: 'tiny.gguf', size: 1185376, format: 'GGUF', engine: 'gguf' }] })
     fireEvent.click(screen.getByRole('tab', { name: localModelsEn.library }))
-    const row = screen.getByText('tiny.gguf').closest('tr')
+    const row = screen.getByText('tiny').closest('tr')
     expect(row?.textContent).toContain('1.1 MiB')
     expect(row?.querySelectorAll('td')[2]?.textContent).toBe('—')
   })

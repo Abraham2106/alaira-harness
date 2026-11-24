@@ -1,0 +1,50 @@
+// Scripted stand-in for `dsh --profile sdk`: speaks the same newline-delimited JSON-RPC, no model.
+// Behaviour comes from FAKE_DSH_SCRIPT (JSON): { text, files, usage, crashOnPrompt, hang, recordTo }.
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { createInterface } from 'node:readline'
+
+const script = JSON.parse(process.env.FAKE_DSH_SCRIPT ?? '{}')
+let cwd = process.cwd()
+const send = message => process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', ...message })}\n`)
+const event = (sessionId, type, data) => send({ method: 'session.event', params: { sessionId, event: { type, data } } })
+
+createInterface({ input: process.stdin }).on('line', (line) => {
+  const { id, method, params } = JSON.parse(line)
+  if (method === 'initialize') {
+    if (script.stallInitialize) return
+    if (script.oversized) return send({ id, result: { padding: 'x'.repeat(1024) } })
+    if (script.flood) for (let i = 0; i < 5000; i++) send({ method: 'fixture/noise', params: { i } })
+    cwd = params.cwd
+    if (script.recordTo) {
+      writeFileSync(script.recordTo, JSON.stringify({ argv: process.argv.slice(2), home: process.env.DSH_HOME, initialize: params }))
+    }
+    if (params.model === 'missing-model') return send({ id, error: { code: -32602, message: 'unknown model route' } })
+    return send({ id, result: { serverInfo: { name: 'deepseek-harness-sdk-runtime', version: 'fake-1' } } })
+  }
+  if (method === 'shutdown') { send({ id, result: {} }); return process.exit(0) }
+  if (method !== 'session/prompt') return send({ id, error: { code: -32601, message: 'method not found' } })
+  const { sessionId } = params
+  const prompt = params.contentBlocks?.[0]?.text
+  if (script.crashOnPrompt) process.exit(7)
+  if (script.stallPrompt) return
+  send({ id, result: { messageId: 'message-1' } })
+  send({ method: 'session.status', params: { sessionId, status: 'running' } })
+  event('another-session', 'assistant/message', { message: { content: [{ type: 'text', text: 'not mine' }] } })
+  if (script.preReceipt) event(sessionId, 'assistant/message', { message: { content: [{ type: 'text', text: 'stale' }] }, usage: { inputTokens: 999, outputTokens: 999 } })
+  event(sessionId, 'agent/inbox/spliced', { inserted: [{ id: 'message-1' }] })
+  if (script.hang || prompt === 'fixture-hang') return
+  if (prompt === 'fixture-write') writeFileSync(join(cwd, 'result.txt'), 'container output')
+  for (const [path, text] of Object.entries(script.files ?? {})) {
+    const target = join(cwd, path)
+    mkdirSync(dirname(target), { recursive: true })
+    writeFileSync(target, text)
+  }
+  event(sessionId, 'assistant/message', {
+    message: { content: [{ type: 'text', text: prompt === 'fixture-env' ? (process.env.ALAIRA_TEST_HOST_SECRET ?? 'absent') : (script.text ?? '') }] },
+    ...(script.usage === false ? {} : { usage: { inputTokens: 11, outputTokens: 5, cacheReadTokens: script.invalidCache ? -1 : 2 } }),
+  })
+  if (script.retry) event(sessionId, 'llm/retry-started', {})
+  if (!script.missingEnd) event(sessionId, 'turn/end', { turn: 1, reason: { kind: script.finishReason ?? 'completed' } })
+  send({ method: 'session.status', params: { sessionId, status: 'idle' } })
+})

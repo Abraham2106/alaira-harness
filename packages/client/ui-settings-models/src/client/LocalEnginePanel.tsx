@@ -6,6 +6,7 @@ import type { LocalModelsKey } from './local-models-copy.ts'
 import css from './LocalModelsSection.module.css'
 import type { LocalChatState } from './local-chat-controller.ts'
 import { modelQuantization } from './model-labels.ts'
+import { llamaMark, qvacMark } from './engine-brand-assets.ts'
 interface Props {
   tabsId: string
   snapshot: LocalSnapshot
@@ -95,13 +96,28 @@ export function LocalEnginePanel({
     <ul className={css.engineList}>
       {snapshot.engines.map(engine => (
         <li key={engine.id}>
-          <div className={css.row}>
-            <strong className={css.identity}><IconGaugeOutlineRegular />{engine.name}</strong>
+          <div className={`${css.row} ${css.engineHeading}`}>
+            <div className={css.engineIdentity}>
+              {engine.id === 'llamacpp' && <span className={`${css.engineLogo} ${css.llamaLogo}`}><img src={llamaMark} alt="" /></span>}
+              {engine.id === 'qvac' && <span className={`${css.engineLogo} ${css.qvacLogo}`}><img src={qvacMark} alt="" /></span>}
+              {engine.id !== 'llamacpp' && engine.id !== 'qvac' && <span className={css.engineLogo}><IconGaugeOutlineRegular /></span>}
+              <div className={css.engineIdentityCopy}>
+                <strong>{engine.name}</strong>
+                <span className={css.engineMeta}><span>{engine.models.length} {t('modelCount')}</span>{engine.version&&<span>{engine.version}</span>}{engine.deviceName&&<span>{engine.deviceName}</span>}</span>
+              </div>
+            </div>
             <Tag tone={engine.residency==='error'?'danger':selected?.engine===engine.id&&loaded?'success':'quiet'}>{t(selected?.engine===engine.id&&loaded?'engineInUse':engineStatus(engine))}</Tag>
           </div>
           {engine.installation?.error && <p className={css.error} role="alert">{engine.installation.error}</p>}
           {engine.installation?.status === 'installing' && <progress aria-label={`${engine.name} · ${t('installing')}`} {...(engine.installation.totalBytes ? { value: engine.installation.receivedBytes ?? 0, max: engine.installation.totalBytes } : {})} />}
-          <div className={css.engineMeta}><span>{engine.models.length} {t('modelCount')}</span>{engine.version&&<span>{engine.version}</span>}{engine.deviceName&&<span>{engine.deviceName}</span>}</div>
+          {engine.id === 'qvac' && engine.models.length > 0 && <details className={css.help}>
+            <summary>{t('modelCount')} ({engine.models.length})</summary>
+            <ul className={css.list}>{engine.models.map(model => <li key={model.id}>
+              <strong>{model.name.replace(/\.gguf$/i, '')}</strong>
+              <small>{[modelQuantization(model.name), bytes(model.size)].filter(Boolean).join(' · ')}</small>
+              <Button variant="outline" disabled={busy} onClick={() => { void mutate('/activate', { engine: 'qvac', model: model.id }) }}>{t('useInChat')}</Button>
+            </li>)}</ul>
+          </details>}
           {(engine.error || engine.preloadError) && <details className={css.help}>
             <summary>{t('details')}</summary>
             <p className={css.muted}>{engine.error || engine.preloadError}</p>

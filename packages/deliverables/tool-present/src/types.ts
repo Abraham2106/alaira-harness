@@ -1,5 +1,5 @@
 /** Durable file deliveries produced by the present tool. */
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/brand'
+import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
 
 /** A complete, session-owned document revision, independent of workspace files. */
 export interface ArtifactRevision {

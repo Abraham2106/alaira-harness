@@ -1,0 +1,324 @@
+{
+  "version": 2,
+  "at": "2026-11-12T15:10:00.000Z",
+  "kind": "g4-preregistration",
+  "status": "PREREGISTERED_NOT_EXECUTED",
+  "g4": "OPEN",
+  "protocolPackage": "@deepseek-ai/dsh-alaira-protocol",
+  "sourceConditions": "packages/alaira/protocol/src/conditions.ts EXPERIMENTAL_CONDITIONS + createC6ConditionConfig",
+  "supersedes": {
+    "path": "planificacion/evidencias/G4-preregistration-2026-11-11.json",
+    "digest": "eaf9c845a052216839aa07aaf71e9dcfeb5394cbdf487e99261bc3e7b8af62db",
+    "reason": "Catalog git-snapshot@1.0.0/@1.0.1 manifests changed (honest ?? vs M). Old C0 Nemotron receipt is not a valid paired baseline for this catalog. Old JSON omitted C3–C7, proposer seeds, and both model families."
+  },
+  "catalog": {
+    "directory": "deepseek-harness/packages/alaira/task-suite/tasks",
+    "hash": "b2d7e120ac256620de8cf80c48b52e176b87b205200cd8d4a6d024946594b221",
+    "nTasks": 6,
+    "note": "Smoke/pilot catalog. Not Terminal-Bench 2 / SWE-bench. Not paper-scale nIn=120.",
+    "tasks": [
+      { "id": "files-greeting@1.0.0", "modality": "files", "manifestHash": "8a7e16d3683cbfabe5c22a2688f59eaf95fcc5329b38fc1c78094534c216bb39" },
+      { "id": "git-snapshot@1.0.0", "modality": "git-snapshot", "manifestHash": "db8478432b7e2aecb420b489b28dffec29f784b1cd717277f02fd89628e5277a", "honestVerifier": "?? src/greeting.txt" },
+      { "id": "git-snapshot@1.0.1", "modality": "git-snapshot", "manifestHash": "bd26ac88384dbbfe333f9f62aabc4fca191d60c133e59282b96552d509ad7a66", "honestVerifier": " M src/greeting.txt" },
+      { "id": "json-status@1.0.0", "modality": "text", "manifestHash": "3c23d13ea4b8a0f4e51ebbcd0014eb1e817f495a997b7b8619f1730e4304e6c1" },
+      { "id": "text-checks@1.0.0", "modality": "text", "manifestHash": "c3b938b2f7a23c8906458ee5223a71dcafc025596ecba22aff3551e11af9ed09" },
+      { "id": "text-greeting@1.0.0", "modality": "text", "manifestHash": "0c96f51f1f2904a326a58f10bc9d2ecea8e02fc15a9162b12b0db4452accf796" }
+    ]
+  },
+  "partitionSeed": "alaira-protocol-seed-v1",
+  "splitsHash": "a1aa6b5c05f0ee5d2ad0c64fd1d305bea2445466b198559e6ebad3033c9ad30a",
+  "seedHash": "fed69dec76b82cf948eaa2b8f7c13ef1aba04216a7572bfb518bc678135ec6ee",
+  "partitions": {
+    "heldIn": ["files-greeting@1.0.0", "git-snapshot@1.0.0", "json-status@1.0.0"],
+    "heldOut": ["git-snapshot@1.0.1", "text-checks@1.0.0"],
+    "sealed": ["text-greeting@1.0.0"],
+    "hashes": {
+      "heldIn": "569bfea9acad53e4e7ef23b6b6e13174c3eeba703ee88ed25dc4fd91c6d5fbea",
+      "heldOut": "8c43f6fafe33b27b0ec9228ccea0008c6bee6b526db3f8c4902132bdf9441877",
+      "sealed": "0fef01d161eb8aa66e2e95022af04fe101c61caac9fb431d19c6811dd0355515"
+    }
+  },
+  "pilot": {
+    "role": "ready-to-run when blockers clear; underpowered; not a paper claim",
+    "preregistrationManifest": {
+      "r": 2,
+      "K": 2,
+      "T": 8,
+      "rho": 0.1,
+      "partitionSizes": { "nIn": 3, "nHo": 2, "nSl": 1 },
+      "seed": "alaira-protocol-seed-v1",
+      "splitsHash": "a1aa6b5c05f0ee5d2ad0c64fd1d305bea2445466b198559e6ebad3033c9ad30a"
+    },
+    "preregistrationManifestDigest": "c62bfd8863a8226415fabc7aaf5076d1a820edddd20b447a2894e46414627736",
+    "tauPar": 3,
+    "candidateCount": 2,
+    "maxRounds": 8,
+    "repetitions": 2,
+    "costBudgetTokens": 250000,
+    "sealedQueryCap": 16,
+    "gateAblationDefault": {}
+  },
+  "confirmatory": {
+    "role": "honest Alaira-owned maximum; still underpowered; not a paper claim",
+    "directory": "deepseek-harness/packages/alaira/task-suite/catalogs/confirmatory-alaira-owned",
+    "catalogHash": "ac764e0660263a423d974e573b472b43d4ad52aa59812f44023d778ec1a3260c",
+    "nTasks": 16,
+    "byModality": { "text": 8, "files": 5, "git-snapshot": 3 },
+    "honestVsTarget": { "nIn": { "honest": 8, "target": 120 }, "nHo": { "honest": 4, "target": 60 }, "nSl": { "honest": 4, "target": 40 } },
+    "didNotPadDummyTasks": true,
+    "externalCorpora": {
+      "terminalBench2": { "status": "required-not-licensed-locally", "copiedBodies": false },
+      "sweBench": { "status": "required-not-licensed-locally", "copiedBodies": false }
+    },
+    "preregistrationManifest": {
+      "r": 2,
+      "K": 2,
+      "T": 8,
+      "rho": 0.1,
+      "partitionSizes": { "nIn": 8, "nHo": 4, "nSl": 4 },
+      "seed": "alaira-protocol-seed-v1",
+      "splitsHash": "bfe49b622c21ff06d3de14a1a679d44dafa882d72505778e2eab1c5d8758cf04"
+    },
+    "preregistrationManifestDigest": "c2e87b6777471e715ae96bd7b2d5c38832046cf6cc3eba07742303913d2edb30",
+    "tauPar": 3,
+    "candidateCount": 2,
+    "maxRounds": 8,
+    "repetitions": 2,
+    "costBudgetTokens": 500000,
+    "sealedQueryCap": 16,
+    "splitsHash": "bfe49b622c21ff06d3de14a1a679d44dafa882d72505778e2eab1c5d8758cf04",
+    "seedHash": "1e2df0464df2001dc9dca2a368fa54416a2c69470798a41c93bb41215e15dbc3",
+    "partitions": {
+      "heldIn": [
+        "files-allow-extra@1.0.0",
+        "files-digest@1.0.0",
+        "files-greeting@1.0.0",
+        "git-snapshot@1.0.0",
+        "json-array@1.0.0",
+        "json-null-field@1.0.0",
+        "text-checks@1.0.0",
+        "text-greeting@1.0.0"
+      ],
+      "heldOut": [
+        "files-from-fixture@1.0.0",
+        "git-snapshot@1.0.1",
+        "json-status@1.0.0",
+        "text-checks-bound@1.0.0"
+      ],
+      "sealed": [
+        "files-two-outputs@1.0.0",
+        "git-snapshot-note@1.0.0",
+        "json-nested@1.0.0",
+        "text-greeting-strict@1.0.0"
+      ],
+      "hashes": {
+        "heldIn": "6f609fe2db4c8b1d5a13af1c437f9d390b810714b6b85bc81ff4a03b50554f0f",
+        "heldOut": "206ee6e2e54ecdf64ea5df29a765bc7d6e281e5b3c0480e1bfcc9b0325a1e2a3",
+        "sealed": "9e69fc9e5af733eb1aaf6dbf73576b4fb6eea398d394c859137a626f79565597"
+      }
+    },
+    "outcomes": null,
+    "paperScale": {
+      "role": "protocol default sizes; NOT runnable without licensed TB2/SWE or equivalent",
+      "preregistrationManifest": {
+        "r": 2,
+        "K": 2,
+        "T": 8,
+        "rho": 0.1,
+        "partitionSizes": { "nIn": 120, "nHo": 60, "nSl": 40 },
+        "seed": "alaira-protocol-seed-v1"
+      },
+      "preregistrationManifestDigest": "455366bbce60491a92f56109cf5d28bee5f60622664b503921d582a249c9a8c4",
+      "blockedOn": "licensed Terminal-Bench 2 / SWE-bench (or other n>=220 representative suite); not present in this workspace"
+    }
+  },
+  "proposerSeeds": [
+    "alaira-proposer-seed-alpha-2026-11-12",
+    "alaira-proposer-seed-beta-2026-11-12",
+    "alaira-proposer-seed-gamma-2026-11-12"
+  ],
+  "modelFamilies": {
+    "local": {
+      "id": "Nemotron-3.5-Bolt-E4B-Q4_K_M",
+      "weightSha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612",
+      "status": "BLOCKED",
+      "reason": "GPU/Nemotron load not authorized this slice; prior G2 receipt used obsolete git-snapshot manifests and cannot be reused as C0"
+    },
+    "api": {
+      "provider": "openrouter",
+      "constraint": ":free only; DeepSeek official excluded; no new accounts; no paid spend",
+      "primary": null,
+      "secondary": null,
+      "pinningRule": "After an unpaid key exists, smoke stream+tools; freeze the first two distinct non-DeepSeek :free model ids that pass; write an amendment JSON that does not change pilot digest c62bfd88 or confirmatory digest c2e87b67",
+      "status": "BLOCKED",
+      "reason": "no OPENROUTER_API_KEY / OPENCODE_API_KEY in Process, User, Machine, project dotenv, or ~/.openrouter ~/.opencode"
+    }
+  },
+  "exclusions": {
+    "deepSeekOfficial": true,
+    "inventedOsAcl": true,
+    "paidApis": true
+  },
+  "conditions": [
+    {
+      "id": "C0",
+      "label": "Initial baseline (no self-improvement loop)",
+      "researchQuestions": ["RQ1"],
+      "selfImprovingEnabled": false,
+      "gateAblation": {},
+      "dslCheckpointsEnabled": false,
+      "externalProposer": false,
+      "lineageScope": "none",
+      "manualEngineerReference": false,
+      "proposerSeedsRequired": 0,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "C1",
+      "label": "Reproduced Self-Harness (ablation C1, no D_sl)",
+      "researchQuestions": ["RQ1", "RQ2"],
+      "selfImprovingEnabled": true,
+      "gateAblation": { "C1": true },
+      "dslCheckpointsEnabled": false,
+      "externalProposer": false,
+      "lineageScope": "per-model-profile",
+      "manualEngineerReference": false,
+      "proposerSeedsRequired": 3,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "C2",
+      "label": "Full ALAIRA-HARNESS (Gamma R1-R5 + D_sl checkpoints)",
+      "researchQuestions": ["RQ1", "RQ2", "RQ3", "RQ4", "RQ5"],
+      "selfImprovingEnabled": true,
+      "gateAblation": {},
+      "dslCheckpointsEnabled": true,
+      "externalProposer": false,
+      "lineageScope": "per-model-profile",
+      "manualEngineerReference": false,
+      "proposerSeedsRequired": 3,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "C3",
+      "label": "ALAIRA-HARNESS without D_sl",
+      "researchQuestions": ["RQ3"],
+      "selfImprovingEnabled": true,
+      "gateAblation": {},
+      "dslCheckpointsEnabled": false,
+      "externalProposer": false,
+      "lineageScope": "per-model-profile",
+      "manualEngineerReference": false,
+      "proposerSeedsRequired": 3,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "C4",
+      "label": "ALAIRA without safety/cost criteria (ablation C4)",
+      "researchQuestions": ["RQ2"],
+      "selfImprovingEnabled": true,
+      "gateAblation": { "C4": true },
+      "dslCheckpointsEnabled": true,
+      "externalProposer": false,
+      "lineageScope": "per-model-profile",
+      "manualEngineerReference": false,
+      "proposerSeedsRequired": 3,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "C5",
+      "label": "External proposer Meta-Harness mode",
+      "researchQuestions": ["RQ4"],
+      "selfImprovingEnabled": true,
+      "gateAblation": {},
+      "dslCheckpointsEnabled": true,
+      "externalProposer": true,
+      "lineageScope": "per-model-profile",
+      "manualEngineerReference": false,
+      "proposerSeedsRequired": 3,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "C6",
+      "arms": [
+        {
+          "lineageScope": "shared-across-drivers",
+          "label": "Cross-driver transfer (shared lineage)"
+        },
+        {
+          "lineageScope": "per-model-profile",
+          "label": "Cross-driver transfer (per-model profile)"
+        }
+      ],
+      "researchQuestions": ["RQ5"],
+      "selfImprovingEnabled": true,
+      "gateAblation": {},
+      "dslCheckpointsEnabled": true,
+      "externalProposer": false,
+      "manualEngineerReference": false,
+      "proposerSeedsRequired": 3,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "C7",
+      "label": "Manual engineer reference",
+      "researchQuestions": ["RQ1"],
+      "selfImprovingEnabled": false,
+      "gateAblation": {},
+      "dslCheckpointsEnabled": false,
+      "externalProposer": false,
+      "lineageScope": "none",
+      "manualEngineerReference": true,
+      "proposerSeedsRequired": 0,
+      "operatorSessionsNamedNotExecuted": [
+        "alaira-c7-engineer-alpha-2026-11-12",
+        "alaira-c7-engineer-beta-2026-11-12",
+        "alaira-c7-engineer-gamma-2026-11-12"
+      ],
+      "status": "BLOCKED"
+    }
+  ],
+  "analysisPlan": {
+    "alpha": 0.05,
+    "bootstrap": { "seed": "g4-protocol-analysis-2026-11-12", "resamples": 4000, "alpha": 0.05 },
+    "mcnemar": "exact two-sided on paired task outcomes vs C0 (and listed Holm family)",
+    "holmFamily": [
+      "C2 vs C0 local",
+      "C2 vs C1 local",
+      "C3 vs C2 local",
+      "C4 vs C2 local",
+      "C5 vs C2 local",
+      "C2 vs C0 api",
+      "C6 shared vs C6 per-model transfer",
+      "C7 vs C0 local"
+    ],
+    "inflationI": "heldOutInflation after C2/C3 with nHo/nSl from the executed manifest",
+    "efficiencyEtaRule": "delta sealed pass-rate / observed token total; skip if cost incomplete",
+    "nonsignificantIsNotEquivalence": true,
+    "pairedStats": null,
+    "holmBonferroni": null,
+    "bootstrapCi": null,
+    "heldOutInflation": null,
+    "efficiencyEta": null
+  },
+  "power": {
+    "method": "exact McNemar two-sided binomial power under p_alt = P(treatment wins | discordant)",
+    "pilotMaxDiscordant": 6,
+    "powerAtPAlt075_nDisc6": 0.1782,
+    "powerAtPAlt090_nDisc6": 0.5314,
+    "alairaOwnedMaxDiscordant": 16,
+    "powerAtPAlt075_nDisc16": 0.405,
+    "nDiscFor80pctAtPAlt075": 30,
+    "pilotAdequacy": "underpowered; cannot support H1–H5 claims",
+    "confirmatoryNote": "nHo=60, nIn=120 can reach n_disc>=30 if enough discordant pairs; still requires the larger catalog"
+  },
+  "blockers": {
+    "unpaidApiKey": true,
+    "gpuNemotronAuthorization": true,
+    "codexUsageCap": true,
+    "paperScaleCatalogTb2Swe": true,
+    "b8OsConfinement": "fail-closed; not part of this preregistration"
+  },
+  "outcomes": null,
+  "executedConditions": []
+}

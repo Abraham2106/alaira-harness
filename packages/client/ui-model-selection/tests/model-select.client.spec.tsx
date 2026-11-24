@@ -3,7 +3,7 @@ import * as uiPrimitives from '@deepseek-ai/dsh-client-ui-primitives'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { RemoteError, SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import type { ModelSelection } from '@deepseek-ai/dsh-api-remotes/client'
 import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
 import type { ComponentProps } from 'react'
@@ -12,6 +12,7 @@ import type { ModelDirectoryState } from '../src/client/directory.ts'
 import { ModelSelect } from '../src/client/ModelSelect.tsx'
 import { en, zh } from '../src/client/locales.ts'
 import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
+import { brandString } from '@deepseek-ai/dsh-brand'
 
 // The seat's key domain is model ∪ common; the stub mirrors the real lookup
 // chain: package dictionary, then common vocabulary, then the key.
@@ -83,10 +84,32 @@ beforeEach(() => {
 afterEach(cleanup)
 
 describe('ModelSelect label slot', () => {
+  it('shows engine marks on provider pages and switches pages without selecting a model', () => {
+    const groups = [
+      { id: 'alaira-qvac', name: 'QVAC local', models: [{ id: 'a', name: 'Nemotron-Q4_K_M.gguf' }] },
+      { id: 'alaira-llamacpp', name: 'llama.cpp local', models: [{ id: 'a', name: 'Nemotron-Q4_K_M.gguf' }] },
+    ]
+    const select = vi.fn()
+    render(<ModelSelect renderSlot={renderLabel} locked={false} available resolveText={resolveText}
+      directory={createSnapshotStore(state({ groups, current: null }))} load={vi.fn()} select={select} t={t} />)
+    fireEvent.click(screen.getByRole('button', { name: '请选择模型' }))
+    const qvac = screen.getByRole('tab', { name: 'QVAC local' })
+    const llama = screen.getByRole('tab', { name: 'llama.cpp local' })
+    expect(qvac.querySelector('img')?.getAttribute('src')).toContain('data:image/png;base64,')
+    expect(llama.querySelector('img')?.getAttribute('src')).toContain('data:image/png;base64,')
+    fireEvent.click(llama)
+    expect(llama.getAttribute('aria-selected')).toBe('true')
+    expect(screen.getAllByRole('menuitemradio')).toHaveLength(1)
+    expect(screen.getAllByRole('menuitemradio').every(row => row.querySelector('img') === null)).toBe(true)
+    expect(select).not.toHaveBeenCalled()
+    fireEvent.keyDown(llama, { key: 'ArrowLeft' })
+    expect(qvac.getAttribute('aria-selected')).toBe('true')
+    expect(document.activeElement).toBe(qvac)
+  })
   it('distinguishes identical model names and ids by provider across all placements and restores labels on unload', async () => {
     const runtime = await SlotTestRuntime.create()
     onTestFinished(() => runtime.dispose())
-    const sessionId = SessionId('model-label')
+    const sessionId = brandString<SessionId>('model-label')
     await runtime.sessions.add({ id: sessionId })
     const session = runtime.sessions.retainFor(runtime.ctx, sessionId)
     const groups = ['trusted', 'external'].map(id => ({
@@ -99,7 +122,9 @@ describe('ModelSelect label slot', () => {
     })
     await runtime.root.declare({
       'conversation.input.model.label': { kind: 'single', scope: 'session', inline: true },
+      'conversation.input.model.pane': { kind: 'keyed', scope: 'session' },
       'conversation.input.model.options': { kind: 'list', scope: 'session' },
+      'conversation.input.model.residency': { kind: 'single', scope: 'session', inline: true },
     }, ({ renderSlot, SessionProvider }) => <SessionProvider session={session}>
       <ModelSelect locked={false} available directory={directory} load={vi.fn()}
         resolveText={resolveText} select={select} t={t} renderSlot={renderSlot} />
@@ -144,14 +169,14 @@ describe('ModelSelect label slot', () => {
 
   it('does not decorate loading or missing selections with a stale provider', () => {
     const directory = createSnapshotStore(state({ groups: [], status: 'loading' }))
-    const renderSlot = vi.fn(() => null)
-    render(<ModelSelect locked={false} available directory={directory} load={vi.fn()}
-      resolveText={resolveText} select={vi.fn()} t={t} renderSlot={renderSlot} />)
-    expect(renderSlot).not.toHaveBeenCalled()
+    const renderSlot = vi.fn((_name: string, _props: unknown) => null)
+    render(<ModelSelect locked={false} available directory={directory} load={vi.fn()} resolveText={resolveText}
+      select={vi.fn()} t={t} renderSlot={renderSlot} />)
+    expect(renderSlot.mock.calls.some(([name]) => name === 'conversation.input.model.label')).toBe(false)
     expect(document.querySelector('[data-provider-id]')).toBeNull()
     act(() => { directory.set(state({ groups: [] })) })
     expect(screen.getByRole('button', { name: '请选择模型' })).toBeTruthy()
-    expect(renderSlot).not.toHaveBeenCalled()
+    expect(renderSlot.mock.calls.some(([name]) => name === 'conversation.input.model.label')).toBe(false)
   })
 })
 
@@ -186,11 +211,14 @@ describe('ModelSelect catalog badges', () => {
   it('hands the badge to a label contribution, which replaces the default rendering', async () => {
     const runtime = await SlotTestRuntime.create()
     onTestFinished(() => runtime.dispose())
-    const sessionId = SessionId('model-badge')
+    const sessionId = brandString<SessionId>('model-badge')
     await runtime.sessions.add({ id: sessionId })
     const session = runtime.sessions.retainFor(runtime.ctx, sessionId)
     await runtime.root.declare({
       'conversation.input.model.label': { kind: 'single', scope: 'session', inline: true },
+      'conversation.input.model.pane': { kind: 'keyed', scope: 'session' },
+      'conversation.input.model.options': { kind: 'list', scope: 'session' },
+      'conversation.input.model.residency': { kind: 'single', scope: 'session', inline: true },
     }, ({ renderSlot, SessionProvider }) => <SessionProvider session={session}>
       <ModelSelect locked={false} available directory={createSnapshotStore(badged())} load={vi.fn()} resolveText={chinese}
         select={vi.fn()} t={t} renderSlot={renderSlot} />
@@ -357,7 +385,7 @@ describe('ModelSelect reasoning effort', () => {
     const directory = createSnapshotStore<ModelDirectoryState>(state({ groups }))
     const select = vi.fn(async () => {
       const error = sessionInUse
-        ? new RemoteError('session/writer-held', 'writer held', { sessionId: SessionId('owned') })
+        ? new RemoteError('session/writer-held', 'writer held', { sessionId: brandString<SessionId>('owned') })
         : new RemoteError('session/model-unavailable', 'session already contains images', { provider: 'deepseek-official', model: 'deepseek-v4-pro' })
       directory.set(state({ groups, status: 'error', error: 'unrelated catalog refresh' }))
       return { ok: false as const, error }

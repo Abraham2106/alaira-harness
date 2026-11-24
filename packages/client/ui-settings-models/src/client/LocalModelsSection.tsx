@@ -4,7 +4,7 @@ import { Button, Tag, SegmentedControl, IconRefreshOutlineRegular, IconFollowsys
 import type { InjectFace, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
 import type {} from '@deepseek-ai/dsh-client-resources/client'
 import type { LocalModelsKey } from './local-models-copy.ts'
-import type { LocalSnapshot } from './local-models-api.ts'
+import { refreshLocalModels, type LocalSnapshot } from './local-models-api.ts'
 import css from './LocalModelsSection.module.css'
 import { LocalProfilesPanel } from './LocalProfilesPanel.tsx'
 import { LocalConfigurationPanel } from './LocalConfigurationPanel.tsx'
@@ -42,6 +42,7 @@ export function LocalModelsSection({
     'engines',
   )
   const [revision, setRevision] = useState(0)
+  const [catalogRevision, setCatalogRevision] = useState(0)
   const [folder, setFolder] = useState<string | undefined>()
   const [draft, setDraft] = useState('')
   const [query, setQuery] = useState<string | undefined>()
@@ -58,22 +59,22 @@ export function LocalModelsSection({
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
   const resource = useResource<'alaira-models'>(
-    `dsh-resource://alaira-models/state?refresh=${revision}`,
+    'dsh-resource://alaira-models/state',
   )
   const catalog = useResource<'alaira-catalog'>(
     query === undefined || view !== 'marketplace'
       ? 'none:'
-      : `dsh-resource://alaira-catalog/search?q=${encodeURIComponent(query)}&refresh=${revision}`,
+      : `dsh-resource://alaira-catalog/search?q=${encodeURIComponent(query)}&refresh=${catalogRevision}`,
   )
   const publishers = useResource<'alaira-publishers'>(
     view !== 'marketplace'
       ? 'none:'
-      : `dsh-resource://alaira-publishers/list?refresh=${revision}`,
+      : 'dsh-resource://alaira-publishers/list',
   )
   const files = useResource<'alaira-files'>(
     repo === undefined || view !== 'marketplace'
       ? 'none:'
-      : `dsh-resource://alaira-files/repo?repo=${encodeURIComponent(repo)}&refresh=${revision}`,
+      : `dsh-resource://alaira-files/repo?repo=${encodeURIComponent(repo)}&refresh=${catalogRevision}`,
   )
   const snapshot = resource.value
   const chatResource=useResource<'alaira-chat'>(sessionId&&view==='engines'?`dsh-resource://alaira-chat/state?sessionId=${encodeURIComponent(sessionId)}&refresh=${revision}`:'none:')
@@ -102,6 +103,7 @@ export function LocalModelsSection({
       await request(path === '/activate' && destination ? '/chat/use' : path,
         path === '/activate' && destination ? { ...body, sessionId: destination }
           : path === '/download' && autoUse && destination ? { ...body, useInSessionId: destination } : body)
+      refreshLocalModels()
       setNotice(t(prepareChat ? 'chatReady' : 'completed'))
       setRevision(value => value + 1)
     } catch (failure) {
@@ -131,7 +133,9 @@ export function LocalModelsSection({
           disabled={busy}
           aria-label={t('refresh')}
           onClick={() => {
+            refreshLocalModels()
             setRevision(value => value + 1)
+            setCatalogRevision(value => value + 1)
           }}
         >
           <IconRefreshOutlineRegular />
@@ -283,8 +287,8 @@ export function LocalModelsSection({
           {view === 'engines' && <details className={`${css.details} ${css.preference}`}><summary><IconFollowsystemOutlineRegular />{t('hardware')}</summary>
             <dl className={css.hardwareFacts}><dt>{t('hardware')}</dt><dd>{snapshot.hardware.cpu}</dd><dt>{t('memory')}</dt><dd>{bytes(snapshot.hardware.ramAvailableBytes)} / {bytes(snapshot.hardware.ramTotalBytes)}</dd><dt>{t('gpu')}</dt><dd>{snapshot.hardware.gpus.map(gpu=>`${gpu.name} · ${bytes(gpu.vramBytes)}`).join(', ')||t('unknown')}</dd></dl>
           </details>}
-          {view === 'library' && <LocalLibraryPanel tabsId={tabsId} snapshot={snapshot} busy={busy} mutate={mutate} t={t} bytes={bytes} assessment={assessment} setAssessModel={setAssessModel} request={request} changed={()=>setRevision(value=>value+1)} sessionId={sessionId} />}
-          {view === 'marketplace' && <LocalMarketplacePanel fitLabel={fitLabel} tabsId={tabsId} snapshot={snapshot} busy={busy} mutate={mutate} t={t} bytes={bytes} draft={draft} setDraft={setDraft} setQuery={setQuery} setRepo={setRepo} setRevision={setRevision} catalog={catalog} publishers={publishers} repo={repo} files={files} quantFilter={quantFilter} setQuantFilter={setQuantFilter} fitOnly={fitOnly} setFitOnly={setFitOnly} maxSize={maxSize} setMaxSize={setMaxSize} targetEngine={targetEngine} setTargetEngine={setTargetEngine} />}
+          {view === 'library' && <LocalLibraryPanel tabsId={tabsId} snapshot={snapshot} busy={busy} mutate={mutate} t={t} bytes={bytes} assessment={assessment} setAssessModel={setAssessModel} request={request} changed={()=>{ refreshLocalModels(); setRevision(value=>value+1) }} sessionId={sessionId} />}
+          {view === 'marketplace' && <LocalMarketplacePanel fitLabel={fitLabel} tabsId={tabsId} snapshot={snapshot} busy={busy} mutate={mutate} t={t} bytes={bytes} draft={draft} setDraft={setDraft} setQuery={setQuery} setRepo={setRepo} setRevision={setCatalogRevision} catalog={catalog} publishers={publishers} repo={repo} files={files} quantFilter={quantFilter} setQuantFilter={setQuantFilter} fitOnly={fitOnly} setFitOnly={setFitOnly} maxSize={maxSize} setMaxSize={setMaxSize} targetEngine={targetEngine} setTargetEngine={setTargetEngine} />}
           {snapshot.downloads.length > 0 && (
             <details className={`${css.details} ${css.preference}`} open={snapshot.downloads.some(job=>job.status==='downloading'||job.status==='queued')}>
               <summary>{t('downloads')}<span className={css.summaryMeta}>{snapshot.downloads.length}</span></summary>

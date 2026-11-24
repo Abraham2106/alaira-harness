@@ -1,0 +1,32 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "json-null-field",
+  "version": "1.0.0",
+  "title": "Return JSON with an explicit null field",
+  "modality": "text",
+  "input": {
+    "instructions": "Return JSON with error set to null.",
+    "fixtures": {
+      "prompt.txt": "Return {\"error\":null}.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "error": null
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "subset-match",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

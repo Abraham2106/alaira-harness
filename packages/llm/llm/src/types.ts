@@ -584,6 +584,8 @@ export interface GenerateOptions<Purpose extends string = LlmRequestPurpose> {
   /** Session-folded tool history used for route projection; omission sends complete declarations without tool updates. */
   toolHistory?: ToolHistory
   temperature?: number
+  /** Native sampler seed; callers must verify adapter support rather than assume it is honored. */
+  seed?: number
   maxTokens?: number
   /**
    * Stop sequences: generation halts as soon as the model produces any one of
@@ -604,6 +606,8 @@ export interface GenerateOptions<Purpose extends string = LlmRequestPurpose> {
    */
   purpose?: Purpose
 }
+
+export type { MessageId, ToolCallId, ProviderRequestId, LlmAttemptId, ReasoningEffortId } from './brand.ts'
 
 /** Content-free observation at an adapter's prepared payload boundary.
  * Values are sent settings, not native engine readback or proof of task success.

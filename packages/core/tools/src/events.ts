@@ -48,15 +48,13 @@ declare module '@deepseek-ai/cordis' {
      */
     'tools/result'(this: Scoped<ToolsService>, exec: Readonly<ToolExecution>, result: Readonly<ToolExecutionResult>): undefined
     /**
-     * Persist final observations for every completion, including failures before pre/post policy.
-     * All scoped listeners are awaited independently; one cannot short-circuit another.
-     * Failures make the returned result an error; they cannot undo an already executed body.
+     * Await every scoped completion observer before returning the final outcome.
+     * Observer failures turn the result into an error without undoing an executed body.
      * @param exec - frozen execution identity.
-     * @param result - frozen final outcome, before synchronous result notifications.
+     * @param result - frozen final result before synchronous result notifications.
      * @mode emit
      */
     'tools/settled'(this: Scoped<ToolsService>, exec: Readonly<ToolExecution>, result: Readonly<ToolExecutionResult>): Promise<void>
-
     /**
      * A tool was registered or unregistered, or a scoped restriction changed.
      * Unfiltered registry notification: scoped listeners receive changes from every

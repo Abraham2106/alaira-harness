@@ -72,9 +72,6 @@ export class WebController {
     } else {
       observation[Symbol.dispose]()
     }
-    void this.ctx.parallel('api-session/view-opened', request.address, opening.projections).catch((error: unknown) => {
-      this.ctx.logger.warn(`session-controller: view-opened observer failed for "${sessionId}": ${String(error)}`)
-    })
     yield opening
     yield* queue.items()
   }

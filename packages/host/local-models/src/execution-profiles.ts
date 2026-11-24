@@ -10,6 +10,7 @@ import { parseModelDefinition, type ModelDefinition } from './model-definitions.
 export interface ExecutionParameters {
   maxTokens: number
   temperature: number
+  seed?: number
   topP: number
   thinking: boolean
 }

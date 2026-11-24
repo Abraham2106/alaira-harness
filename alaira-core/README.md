@@ -1,0 +1,39 @@
+# @alaira/core
+
+Alaira's self-improvement core: the logic that decides whether a harness change is kept. It has no dependency on DeepSeek Harness or on any npm package; it uses only Node.js built-ins (Node 24 or later). See the [upstream guide](../docs/project/UPSTREAM.md#alaira-core) for how Harness consumes it.
+
+## Modules
+
+| Module | Responsibility |
+|---|---|
+| `src/protocol` | Preregistered conditions, execution plans, campaign metrics and paired statistics (McNemar, bootstrap, Holm) |
+| `src/ledger` | Append-only SQLite experiment ledger and host-only verification marks |
+| `src/gate` | Acceptance rule R1–R5, promotion, rollback and pointer reconciliation |
+| `src/userland` | Editable surfaces: profile store, active pointer, overlays, tool preflight, guards and verifiers |
+| `src/profile` | Surface manifests, diff admission and kernel integrity verification |
+| `src/tasks` | Task catalog, manifests, partitions, verifiers, isolated runs, campaign evaluation, sealed checkpoints and the host ports in `ports.ts`; task data lives in `tasks/`, `catalogs/` and `fixtures/` |
+| `src/proposer` | Failure mining, candidate worktrees and the `ProposerSession` contract a host proposer implements |
+| `src/loop` | The campaign loop (Algorithm 1), journal, merge, sealed regression and lineage projections |
+| `src/hosts/dsh-sdk` | Host and Docker SDK transports plus experimental task evaluators; each task uses a disposable runtime and the core imports no DeepSeek Harness code |
+| `src/schema.ts` | Strict runtime validation with type inference, in place of an external schema library |
+
+Deployment-specific data, such as the integrity pins of a particular DeepSeek Harness checkout, stays in the connector, not here.
+
+The SDK evaluator is experimental. A temporary home and working directory do not confine the runtime or its tools; it must not run untrusted candidates or claim container isolation. It rejects generation settings that it cannot enforce, including seeds, so it cannot yet run the preregistered campaign. It reports observed root-session token usage as incomplete because delegated work is not fully visible to the SDK. Its current fingerprint identifies paths, not the bytes of the runtime or patches; it is insufficient for scientific comparison.
+
+`DockerDshSdkRuntime` instead launches the SDK inside a verified, network-disabled Docker session with a pinned image, read-only root and no host mounts. `DockerDshSdkTextEvaluator` uses that transport for text tasks and verifies the response after confirming container removal. Its host must durably record each container name in the required `reserve` callback before creation; the evaluator does not provide crash recovery or storage itself. The SDK entry and patches must resolve to regular files under `/opt/alaira/` in the trusted image. It does not yet admit candidate patches, run file or Git tasks, connect a real model, attest the Docker engine, enforce generation seeds, or measure delegated costs. Its observed token cost is always marked incomplete; it is not ready for the preregistered campaign.
+
+## Checks
+
+```sh
+node scripts/check-imports.mjs
+node --experimental-transform-types --no-warnings --test "test/**/*.test.ts"
+```
+
+`check-imports` fails if any source or test imports anything other than `node:` built-ins or relative files. Tests use `node:test` through `test/harness.ts` and `test/expect.ts`, so no test framework is installed.
+
+An optional keyless wire smoke uses a local DSH source checkout and its test-only mock adapter. Set `ALAIRA_DSH_CHECKOUT` to that checkout's absolute path and run `node --experimental-transform-types --no-warnings --test test/hosts/dsh-sdk-real.test.ts`. The checkout needs its dependencies installed. This smoke does not test confinement, a real model, or the complete connector.
+
+The optional Docker SDK tests use `ALAIRA_EVAL_DOCKER` and an immutable image ID in `ALAIRA_REAL_DSH_DOCKER_IMAGE` for the published-runtime cases or `ALAIRA_SDK_DOCKER_IMAGE` for the scripted-runtime cases. A reproducible 0.2.2 fixture is maintained in the DSH checkout under `packages/alaira/sdk-conformance/fixtures/dsh-0.2.2`. Run `node --experimental-transform-types --no-warnings --test test/hosts/dsh-sdk-docker.test.ts`; these cases do not load a real model.
+
+The package includes generated declarations under `types/` for TypeScript consumers. After compiling the core declarations with a compatible TypeScript installation, run `node scripts/sync-types.mjs --from=<declaration-directory>` and commit the result; add `--check` to verify that the committed declarations match. The DSH integration's `tsconfig.alaira-core.json` emits a compatible declaration directory. Neither the core's runtime nor its tests depend on DSH or npm packages.

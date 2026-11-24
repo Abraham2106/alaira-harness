@@ -11,7 +11,7 @@ function fixture() {
   const release = vi.fn(() => Promise.resolve())
   const activation: SubagentActivation = {
     childId: brandString<SessionId>('synthetic-child'),
-    name: 'synthetic-child',
+    name: 'agent-1',
     result: Promise.resolve({ output: [{ type: 'text', text: 'done' }], stopReason: 'completed' }),
     dispose: release,
   }

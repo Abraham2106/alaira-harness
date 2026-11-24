@@ -1,3 +1,4 @@
+import { localModelDescription } from './model-display.ts'
 /** Local llama.cpp chat transport; Harness continues to own tool execution. */
 import OpenAI from 'openai'
 import { LlmAdapter, LlmError, ToolCallId, projectToolUpdates } from '@deepseek-ai/dsh-llm'
@@ -8,7 +9,7 @@ import type { ExecutionParameters } from './execution-profiles.ts'
 import { LocalEngineScheduler, type EnginePriority } from './engine-scheduler.ts'
 
 /** A library record whose bytes the library verifies before starting inference. */
-export interface LlamaModel { id: string; name: string; path: string }
+export interface LlamaModel { id: string; name: string; path: string; size?: number }
 
 /** Deployment limits shared by model metadata and the local request. */
 export interface LlamaAdapterOptions { contextWindow: number; maxTokens: number; temperature: number; topP: number; thinking?: boolean;dialect?:'llamacpp'|'openai' }
@@ -83,14 +84,14 @@ export class LlamaCppAdapter extends LlmAdapter {
   override providerInfo(provider: string) { return { id: provider, name: 'llama.cpp local' } }
 
   override listModels(provider: string): Promise<readonly LlmModelInfo[]> {
-    return Promise.resolve(this.models().map(model => ({ provider, id: model.id, name: model.name, inputModalities: ['text'] })))
+    return Promise.resolve(this.models().map(model => ({ provider, id: model.id, name: model.name, description: localModelDescription(model), inputModalities: ['text'] })))
   }
 
   override async resolveModel(provider: string, id: string): Promise<LlmResolvedModelInfo> {
     const model = this.models().find(entry => entry.id === id)
     if (!model) throw new LlmError('The selected GGUF is no longer registered in the local library.', 'UNKNOWN_MODEL')
     const profile=this.profile?await this.profile(id):this.options
-    return { provider, id, name: model.name, inputModalities: ['text'], context: { contextWindow: profile.contextWindow }, defaultMaxTokens: profile.maxTokens }
+    return { provider, id, name: model.name, description: localModelDescription(model), inputModalities: ['text'], context: { contextWindow: profile.contextWindow }, defaultMaxTokens: profile.maxTokens }
   }
 
   /** Preload or wake a chat's model without generating text or evicting a ready prompt cache.
@@ -138,6 +139,7 @@ export class LlamaCppAdapter extends LlmAdapter {
       await probeLocalChat(endpoint,signal)
     })
     for await (const _chunk of run) { /* The activation probe is not conversation output. */ }
+    this.preparationError = undefined
   }
 
   override stream(options: GenerateOptions): AsyncIterable<StreamChunk> {
@@ -188,7 +190,7 @@ export class LlamaCppAdapter extends LlmAdapter {
     } catch (error) {
       if (controller.signal.aborted) throw new LlmError('Local generation cancelled.', 'ABORTED', { cause: error })
       if (error instanceof LlmError) throw error
-      throw new LlmError(error instanceof Error ? error.message : String(error), 'PROVIDER_ERROR', { cause: error, ...(error instanceof OpenAI.APIError && typeof error.status==='number' ? { status: error.status } : {}) })
+      throw new LlmError(error instanceof Error ? error.message : String(error), 'UNKNOWN', { cause: error, ...(error instanceof OpenAI.APIError && typeof error.status==='number' ? { status: error.status } : {}) })
     } finally {
       controller.abort()
       this.controllers.delete(controller)
@@ -198,12 +200,16 @@ export class LlamaCppAdapter extends LlmAdapter {
   }
 
   private async * generate(endpoint: Endpoint, options: GenerateOptions, signal: AbortSignal): AsyncIterable<StreamChunk> {
+    if (options.seed !== undefined && (!Number.isInteger(options.seed) || options.seed < 0 || options.seed >= 0xffffffff)) {
+      throw new LlmError('Sampler seed must be an integer from 0 to 4294967294.', 'INVALID_REQUEST')
+    }
     if (options.reasoningEffort !== undefined) throw new LlmError('This local route controls reasoning through its configured chat template.', 'UNSUPPORTED_OPTION')
     const projected = messages(options)
     const profile=this.profile?await this.profile(options.model):{ ...this.options,generation:undefined }
     const parameters:ExecutionParameters={
       maxTokens:Math.min(options.maxTokens??profile.maxTokens,profile.maxTokens),
       temperature:options.temperature??profile.generation?.temperature??this.options.temperature,
+      ...(options.seed === undefined ? {} : { seed: options.seed }),
       topP:profile.generation?.topP??this.options.topP,
       thinking:(profile.generation?.thinking??this.options.thinking)===true,
     }
@@ -214,6 +220,7 @@ export class LlamaCppAdapter extends LlmAdapter {
       model: endpoint.model, messages: projected.messages, stream: true, stream_options: { include_usage: true },
       // oxlint-disable-next-line typescript/no-deprecated -- retain the established native llama.cpp compatibility payload.
       max_tokens:parameters.maxTokens,temperature:parameters.temperature,top_p:parameters.topP,
+      ...(parameters.seed === undefined ? {} : { seed: parameters.seed }),
       ...(this.dialect==='llamacpp'?{ chat_template_kwargs:{ enable_thinking:parameters.thinking },cache_prompt:true }:{}),
       ...(options.stop ? { stop: options.stop } : {}),
       ...(projected.tools?.length ? { tools: projected.tools.map(tool => ({ type: 'function' as const, function: { name: tool.name, description: tool.description, parameters: tool.parameters } })) } : {}),
@@ -277,7 +284,7 @@ export class LlamaCppAdapter extends LlmAdapter {
         }
       }
       if (!finish) throw new LlmError('The local completion ended before its finish marker.', 'INVALID_RESPONSE')
-      if (finish !== 'stop' && finish !== 'length' && finish !== 'tool_calls') throw new LlmError(`The local server stopped generation with ${finish}.`, 'PROVIDER_ERROR')
+      if (finish !== 'stop' && finish !== 'length' && finish !== 'tool_calls') throw new LlmError(`The local server stopped generation with ${finish}.`, 'UNKNOWN')
       yield* close()
       const ids = new Set<string>()
       for (const call of calls.values()) {

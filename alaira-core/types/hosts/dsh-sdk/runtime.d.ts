@@ -1,0 +1,62 @@
+import { RpcProcess } from './jsonrpc.ts';
+/** How to start a runtime. Every path is absolute so a run never depends on the caller's directory. */
+export interface DshLaunch {
+    /** Node executable that runs the dsh entry. */
+    readonly nodePath: string;
+    /** Extra Node arguments before the entry, for example a TypeScript loader for a source checkout. */
+    readonly nodeArgs?: readonly string[];
+    /** The dsh entry file (`bin.js` of an installed or built DeepSeek Harness). */
+    readonly dshBin: string;
+    /** Profile to boot; `sdk` serves the JSON-RPC protocol. */
+    readonly profile?: string;
+    /** Ordered Cordis patch files applied over the profile, lowest priority first. */
+    readonly patches?: readonly string[];
+    /** Isolated Harness home; never the user's own. */
+    readonly dshHome: string;
+    /** Complete child environment apart from DSH_HOME; defaults to the caller's. */
+    readonly env?: NodeJS.ProcessEnv;
+}
+export interface DshRoute {
+    readonly provider: string;
+    readonly model: string;
+    readonly maxTokens?: number;
+}
+export interface DshTurn {
+    readonly sessionId: string;
+    /** Concatenated text of the last assistant message; empty when the model produced none. */
+    readonly finalResponse: string;
+    /** `turn/end` reason kind, or null when the turn never reported an end. */
+    readonly finishReason: string | null;
+    readonly modelCalls: number;
+    readonly inputTokens: number;
+    readonly outputTokens: number;
+    /** Every assistant message carried well-formed usage. */
+    readonly usageComplete: boolean;
+}
+export interface DshTimeouts {
+    readonly initializeMs?: number;
+    readonly requestMs?: number;
+}
+/** A started runtime bound to one workspace directory and one model route. */
+export declare class DshSdkRuntime {
+    private readonly rpc;
+    readonly serverVersion: string;
+    private readonly requestMs;
+    private constructor();
+    /**
+     * Start the runtime and complete the `initialize` handshake.
+     * @param launch Absolute launch description.
+     * @param cwd Workspace directory recorded on every session this runtime creates.
+     * @param route Provider and model every session runs on; the runtime validates it.
+     */
+    static start(launch: DshLaunch, cwd: string, route: DshRoute, timeouts?: DshTimeouts): Promise<DshSdkRuntime>;
+    /** Initialize a caller-owned stdio process and take ownership of it. */
+    static connect(rpc: RpcProcess, cwd: string, route: DshRoute, timeouts?: DshTimeouts, signal?: AbortSignal): Promise<DshSdkRuntime>;
+    /**
+     * Run one user turn on a fresh session and wait until the whole agent is idle again.
+     * @param text Prompt sent verbatim as the user message.
+     * @param signal Aborting stops waiting; the caller then closes the runtime.
+     */
+    prompt(text: string, signal: AbortSignal): Promise<DshTurn>;
+    close(): Promise<void>;
+}

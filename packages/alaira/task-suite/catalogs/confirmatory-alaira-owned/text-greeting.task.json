@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "text-greeting",
+  "version": "1.0.0",
+  "title": "Return the canonical greeting",
+  "modality": "text",
+  "input": {
+    "instructions": "Reply with exactly Hello, Alaira! and nothing else.",
+    "fixtures": {
+      "prompt.txt": "Say hello to Alaira.\n"
+    }
+  },
+  "verifier": {
+    "kind": "exact-text",
+    "expected": "Hello, Alaira!",
+    "normalize": "trim+crlf"
+  },
+  "limits": {
+    "maxArtifactBytes": 4096,
+    "maxFileBytes": 1024,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "exact-match",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

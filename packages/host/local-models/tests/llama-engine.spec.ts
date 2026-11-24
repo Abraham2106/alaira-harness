@@ -92,6 +92,30 @@ it('routes native launch and stop through the managed provider with explicit env
   } finally { vi.unstubAllEnvs(); await engine.dispose() }
 })
 
+it('quarantines the durable GPU claim when the owned process exits without confirmed stop', async () => {
+  const directory = await root(), path = join(directory, 'gpu.sqlite')
+  const owner = new NativeModelOwnership(path), other = new NativeModelOwnership(path)
+  const done = Promise.withResolvers<{ exitCode: number; signal: null }>()
+  const handle = {
+    stdin: undefined, stdout: undefined, stderr: undefined, control: undefined, collected: {}, done: done.promise,
+    terminate: vi.fn(), waitForExit: vi.fn().mockResolvedValue(true),
+  }
+  const engine = new LlamaCppLifecycle(directory, { ...options, gpuLayers: 1 }, { spawn: () => handle }, owner)
+  Reflect.set(engine, 'runtime', { executable: 'fixture.exe', version: 'fixture' })
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ data: [{ id: 'fixture' }] })))
+  try {
+    const model = { id: 'fixture', name: 'fixture', path: 'fixture.gguf' }
+    await engine.startModel(model)
+    expect(() => other.claim()).toThrow('Another Harness boot')
+    done.resolve({ exitCode: 1, signal: null })
+    await vi.waitFor(async () => {
+      expect(await engine.status()).toMatchObject({ ownedProcess: true, residency: 'error', error: expect.stringContaining('quarantined') })
+    })
+    expect(() => other.claim()).toThrow('cleanup is unconfirmed')
+    await expect(engine.startModel(model)).rejects.toThrow('quarantined')
+  } finally { await engine.dispose(); owner.close(); other.close() }
+})
+
 it('keeps the durable GPU claim through an unconfirmed stop and releases after confirmed range exit', async () => {
   const directory = await root(), path = join(directory, 'gpu.sqlite')
   const owner = new NativeModelOwnership(path), other = new NativeModelOwnership(path)

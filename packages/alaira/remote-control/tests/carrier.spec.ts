@@ -1,10 +1,9 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
 /** Real HTTP/Connection/Peer/ACL/audit with synthetic Tailscale and credential providers, not a tailnet test. */
 import { Context } from '@deepseek-ai/cordis'
 import Loader,{ type ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
 import { mountRootInclude } from '@deepseek-ai/dsh-app-boot'
 import { HostConnectionService } from '@deepseek-ai/dsh-client-connection/src/rpc-host.ts'
-import type { BrowserAuth } from '@deepseek-ai/dsh-client-connection/src/browser-auth.ts'
+import { ConnectionAuthentication } from '@deepseek-ai/dsh-client-connection/src/authentication.ts'
 import type { CredentialProvider } from '@deepseek-ai/dsh-credentials'
 import type { SubprocessRuntime } from '@deepseek-ai/dsh-subprocess'
 import type {} from '@deepseek-ai/dsh-api-session-controller'
@@ -15,6 +14,7 @@ import ToolPolicy from '@deepseek-ai/dsh-alaira-tool-policy'
 import Approval from '@deepseek-ai/dsh-user-approval'
 import { mountAgentLoopTestDependencies,mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { executeModelToolFixture } from '@deepseek-ai/dsh-tool-testkit'
 import { ToolCallId } from '@deepseek-ai/dsh-llm'
 import { SessionId } from '@deepseek-ai/dsh-session'
 import { brandString } from '@deepseek-ai/dsh-brand'
@@ -44,7 +44,7 @@ async function setup(enabled=true,patch:Record<string,unknown>={}){
   } as unknown as CredentialProvider)
   // Prototype is synthetic; local CLI queries are the mocked external boundary in this carrier fixture.
   ctx.provide('subprocess',Object.create(LocalSubprocessRuntime.prototype) as SubprocessRuntime)
-  await ctx.plugin((owner)=>{new HostConnectionService(owner,[],{} as BrowserAuth)})
+  await ctx.plugin((owner)=>{new ConnectionAuthentication(owner);new HostConnectionService(owner,[])})
   await ctx.plugin(RemoteAccess)
   await ctx.plugin(Audit,{ path:join(root,'audit.sqlite'),maxRecords:100 })
   await mountAgentLoopTestDependencies(ctx)
@@ -182,7 +182,7 @@ it('admits a carrier-owned session while preserving denial of tools without cert
     name:'echo',description:'Synthetic tool',parameters:{},
     output:{ schema:{ type:'string' },render:(_args,value)=>[{ type:'text',text:value }] },execute:body,
   }))
-  const result=await executeToolFixture(f.ctx, {
+  const result=await executeModelToolFixture(f.ctx,{
     agent,name:'echo',arguments:{},callId:ToolCallId('remote-echo'),signal:new AbortController().signal,
   })
   expect(result.isError).toBe(true)

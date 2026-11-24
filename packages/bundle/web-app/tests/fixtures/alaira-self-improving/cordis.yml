@@ -1,0 +1,49 @@
+- id: drivers
+  name: '@deepseek-ai/dsh-alaira-kernel-contracts'
+- id: audit
+  name: '@deepseek-ai/dsh-alaira-audit'
+  config:
+    path: !!js process.cwd() + '/audit.sqlite'
+    maxRecords: 512
+- id: admission
+  name: '@deepseek-ai/dsh-alaira-harness-profile'
+  config:
+    version: 1
+    id: loader-campaign
+    surfaces: [userland/prompts]
+    fixed: { prompts: [], tools: [], guards: [] }
+    integrityRoot: !!js "process.env.ALAIRA_TEST_DEFAULT_KERNEL_ROOT ? undefined : process.cwd()"
+    integrity: !!js "process.env.ALAIRA_TEST_DEFAULT_KERNEL_ROOT ? undefined : { files: [{ path: 'kernel/immutable.txt', digest: 'd7bc309179ca7d2cd8faa1e5e7e6026962d008ad185c71044e03bf17ffe383c5' }] }"
+- id: model
+  name: './model.mjs'
+- id: self-improving
+  name: '@deepseek-ai/dsh-alaira-self-improving'
+  config:
+    enabled: !!js "process.env.ALAIRA_TEST_DISABLED ? undefined : true"
+    executionMode: !!js "process.env.ALAIRA_TEST_MODE || (process.env.ALAIRA_TEST_SEALED ? 'sealed' : 'campaign')"
+    baselineEvidencePath: !!js "process.env.ALAIRA_TEST_MODE === 'baseline' ? process.cwd() + '/baseline.sqlite' : undefined"
+    baselineTemperature: !!js "process.env.ALAIRA_TEST_MODE === 'baseline' ? 0 : undefined"
+    baselineMaxTokens: !!js "process.env.ALAIRA_TEST_MODE === 'baseline' ? 128 : undefined"
+    sealedEvaluation: !!js "process.env.ALAIRA_TEST_SEALED_CONFIG ? JSON.parse(process.env.ALAIRA_TEST_SEALED_CONFIG) : undefined"
+    maxRounds: 1
+    tauPar: 1
+    candidateCount: 1
+    rho: 0.1
+    costBudget: 1000
+    journalPath: !!js process.cwd() + '/journal.sqlite'
+    ledgerPath: !!js process.cwd() + '/ledger.sqlite'
+    ledgerMaxRecords: 256
+    gitRoot: !!js "process.env.ALAIRA_TEST_DEFAULTS ? undefined : process.cwd()"
+    profilesDirectory: !!js "process.env.ALAIRA_TEST_DEFAULTS ? undefined : process.cwd() + '/profiles'"
+    driverId: !!js "process.env.ALAIRA_TEST_DRIVER_ID || 'loader-fixture'"
+    identityDriverId: !!js "process.env.ALAIRA_TEST_DRIVER_ID || 'loader-fixture'"
+    identityModelId: fixed-model
+    campaignId: !!js "process.env.ALAIRA_TEST_DEFAULTS ? undefined : process.env.ALAIRA_TEST_CAMPAIGN_ID || 'loader-campaign'"
+    catalogDirectory: !!js process.cwd() + '/catalog'
+    partitionSeed: loader-campaign
+    repetitions: 1
+    markActor: loader-test-host
+    evaluationDocker: !!js "process.env.ALAIRA_TEST_INVALID_DOCKER ? { executable: 'relative-docker', image: 'sha256:' + '0'.repeat(64) } : (process.env.ALAIRA_EVAL_DOCKER || process.env.ALAIRA_EVAL_IMAGE) ? { executable: process.env.ALAIRA_EVAL_DOCKER, image: process.env.ALAIRA_EVAL_IMAGE } : undefined"
+    evaluationGitExecutable: !!js "process.env.ALAIRA_TEST_INVALID_GIT ? 'relative-git' : undefined"
+    gateAblation:
+      C4: !!js process.env.ALAIRA_TEST_ABLATION === 'C4'

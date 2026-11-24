@@ -1,4 +1,3 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
 /** Real tool pipeline and audit database; host invocation inputs are synthetic, not a live RC transport. */
 import { Context } from '@deepseek-ai/cordis'
 import { mkdtemp,rm } from 'node:fs/promises'
@@ -9,6 +8,7 @@ import { SessionId } from '@deepseek-ai/dsh-session'
 import { ToolCallId } from '@deepseek-ai/dsh-llm'
 import { LlmAdapter,createUserMessage,type GenerateOptions,type StreamChunk } from '@deepseek-ai/dsh-llm'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { executeModelToolFixture } from '@deepseek-ai/dsh-tool-testkit'
 import { brandString } from '@deepseek-ai/dsh-brand'
 import type { PeerId,RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
 import { mountAgentLoopTestDependencies,mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
@@ -52,7 +52,7 @@ async function setup(effect:ToolEffect='read-only',approvalPolicy:'ask'|'never'=
     output:{ schema:{ type:'string' },render:(_args,value)=>[{ type:'text',text:value }] },execute:body,
   }))
   const signal=new AbortController().signal
-  const invoke=()=>executeToolFixture(ctx, { agent,name:'echo',arguments:{},callId:ToolCallId('policy-call'),signal })
+  const invoke=()=>executeModelToolFixture(ctx,{ agent,name:'echo',arguments:{},callId:ToolCallId('policy-call'),signal })
   const invocation:RemoteInvocation={
     request:{ namespace:'session',method:'prompt',args:{ origin:'local' } },service:'sessionController',signal,
     peer:{ id:brandString<PeerId>('fixture-peer'),ctx,principal:{ kind:'owner' },signal,interactions:'answer',dispose:async()=>{} },
@@ -178,7 +178,7 @@ it('does not treat inherited object properties as configured tool classes',async
     name:'toString',description:'Synthetic unclassified tool',parameters:{},
     output:{ schema:{ type:'string' },render:(_args,value)=>[{ type:'text',text:value }] },execute:body,
   }))
-  const result=await executeToolFixture(ctx, {
+  const result=await executeModelToolFixture(ctx,{
     agent,name:'toString',arguments:{},callId:ToolCallId('unclassified-call'),signal:new AbortController().signal,
   })
   expect(result.isError).toBe(true)
@@ -459,7 +459,7 @@ it('admits a genuine in-process child of an authenticated local parent before it
     parent:f.agent,cwd:f.root,prompt:[{ type:'text',text:'Synthetic child input' }],
   })
   const result=await activation.result
-  expect(result).toMatchObject({ stopReason:'completed' })
+  expect(result.stopReason).toBe('completed')
   expect(f.body).toHaveBeenCalledOnce()
   const facts=(await f.ctx.alairaAudit.read()).map(record=>record.fact)
   expect(facts).toContainEqual(expect.objectContaining({ session:activation.childId,action:'session-admission',origin:'local',result:'allow' }))
@@ -476,7 +476,7 @@ it.each([false,true])('does not inherit authority from a forged navigation heade
   if(catalogued)f.agent.session.append('subagent/catalog',{
     version:1,childId:child.id,childCreatedAt:child.session.header.createdAt,mode:'continuable',label:'Synthetic forged catalog',
   })
-  expect((await executeToolFixture(f.ctx, {
+  expect((await executeModelToolFixture(f.ctx,{
     agent:child,name:'echo',arguments:{},callId:ToolCallId('forged-child'),signal:new AbortController().signal,
   })).isError).toBe(true)
   expect(f.body).not.toHaveBeenCalled()
@@ -497,22 +497,37 @@ it('never converts a real child of a remote parent into locally admitted authori
 })
 
 
-it.each(['pre-policy-throw','invalid-json','cancelled-before-dispatch'])('audits final completion even when post-execute is skipped: %s',async(mode)=>{
+it.each(['pre-policy-throw','invalid-json'])('audits final completion even when post-execute is skipped: %s',async(mode)=>{
   const f=await setup()
   await f.admit()
   if(mode==='pre-policy-throw')f.ctx.on('tools/pre-execute',()=>{throw new Error('synthetic early refusal')},true)
-  const abort=new AbortController()
-  if(mode==='cancelled-before-dispatch')abort.abort()
-  const result=await executeToolFixture(f.ctx, {
-    agent:f.agent,name:'echo',arguments:mode==='invalid-json'?{ value:NaN }:{},
-    callId:ToolCallId('early-final'),signal:abort.signal,
+  const signal=new AbortController().signal
+  // Raw text arguments reach the pipeline unparsed; a fixture cannot express invalid JSON.
+  const batch=await f.ctx.tools.execute({
+    calls:[{ type:'tool-call',id:ToolCallId('early-final'),name:'echo',arguments:mode==='invalid-json'?'{"value":':'{}' }],
+    signal,agent:f.agent,
   })
-  expect(result.isError).toBe(true)
+  expect(batch.results[0]?.result.isError).toBe(true)
   expect(f.body).not.toHaveBeenCalled()
   const facts=(await f.ctx.alairaAudit.read()).filter(record=>record.fact.action==='echo').map(record=>record.fact)
   expect(facts).toHaveLength(2)
-  expect(facts[0]).toMatchObject({ phase:'decision',result:'deny',origin:'local' })
-  expect(facts[1]).toMatchObject({ phase:'outcome',result:abort.signal.aborted?'cancelled':'deny',operation:facts[0]?.operation })
+  // Malformed arguments are delivered as text: policy classifies by tool name and allows, then validation fails the call.
+  const refused=mode==='pre-policy-throw'
+  expect(facts[0]).toMatchObject({ phase:'decision',result:refused?'deny':'allow',origin:'local' })
+  expect(facts[1]).toMatchObject({ phase:'outcome',result:refused?'deny':'failure',operation:facts[0]?.operation })
+})
+
+it('never enters policy or audit for a call cancelled before the batch dispatches it',async()=>{
+  const f=await setup()
+  await f.admit()
+  const abort=new AbortController()
+  abort.abort()
+  const result=await executeModelToolFixture(f.ctx,{
+    agent:f.agent,name:'echo',arguments:{},callId:ToolCallId('cancelled-before-dispatch'),signal:abort.signal,
+  })
+  expect(result.isError).toBe(true)
+  expect(f.body).not.toHaveBeenCalled()
+  expect((await f.ctx.alairaAudit.read()).filter(record=>record.fact.action==='echo')).toEqual([])
 })
 
 it('awaits completion observers and cannot skip audit when another observer throws',async()=>{

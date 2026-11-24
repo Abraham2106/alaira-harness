@@ -2,7 +2,7 @@
 
 [English](UPSTREAM.md) | 中文
 
-Alaira Harness 基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)，遵循 MIT 许可证。当前继承基线为 `0.2.2-rc.1` (`fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`)；在发布证据中记录准确的已集成提交。保留原始 Git 祖先关系、`LICENSE`、第三方声明以及已发布的会话格式。
+Alaira Harness 基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)，遵循 MIT 许可证。当前继承基线为 `0.2.2-rc.3`；在发布证据中记录准确的已集成提交。保留原始 Git 祖先关系、`LICENSE`、第三方声明以及已发布的会话格式。
 
 ## 远程仓库
 
@@ -35,6 +35,14 @@ git fetch upstream --tags
 6. 审阅集成后合并到 Alaira 默认分支，在发布说明中记录新上游版本。安装资产作为独立发布步骤生成。
 
 不承诺固定集成时长。即使 Git 合并无冲突，尚未稳定的内部 API 变化也可能要求修改适配器与 UI。
+
+## Alaira 核心
+
+自我改进逻辑位于 [alaira-core](../../alaira-core/)。该包独立运行，无需 Harness 或 npm 依赖。Harness 包通过 `@alaira/core/*` 引用它，`tsconfig.alaira-core.json` 将声明和 JavaScript 输出到 Git 忽略的 `.alaira-core/types`。发布的 bundle 内联核心代码。
+
+从源码运行 Alaira 测试前，先构建 `tsconfig.alaira-core.json`。Alaira 包的 `tsc -b` 通过项目引用自动构建它。Cordis 插件和其他宿主适配器保留在 Harness 包中。
+
+Alaira 包将核心声明为本地 pnpm 依赖，供 TypeScript 使用者解析核心子模块。构建产物后，运行 `pnpm run verify-alaira-core-types` 检查 NodeNext 下的声明导入。
 
 ## 控制差异范围
 

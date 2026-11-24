@@ -1,0 +1,107 @@
+/**
+ * Ports the core needs from a host that runs models and tools. Hosts adapt their own driver, request, audit and
+ * evaluator types to these shapes; the core never imports a host package. Each port names only the fields the
+ * core reads, so a host type with more fields is accepted as is.
+ */
+import type { TaskDefinition, TaskResult } from './types.ts'
+
+/** Token cost of one evaluation or proposal; a lower bound when `complete` is false. */
+export interface ModelTokenCost {
+  readonly unit: 'tokens'
+  /** Sum of observed input and output tokens. */
+  readonly total: number
+  readonly modelCalls: number
+  /** Every consumed call ended successfully and supplied valid usage. Zero calls is complete. */
+  readonly complete: boolean
+}
+
+/** Content-free identity of the weights a driver actually serves; absent means only the requested route is known. */
+export type DriverModelIdentity =
+  | Readonly<{ source: 'artifact-sha256' | 'artifact-set-sha256' | 'manifest-sha256', engine: string, digest: string, version?: string, device?: string }>
+  | Readonly<{ source: 'provider-reported', engine: string, digest?: string, version?: string, device?: string }>
+
+/** Driver declaration fields that enter comparability digests. */
+export interface DriverMetadataPort {
+  readonly apiVersion: number
+  readonly id: string
+  readonly kind: string
+  readonly tools: string
+  readonly implementation: { readonly name: string, readonly version: string }
+}
+
+/** A model driver as seen by the core: its declaration and an optional read-only identity probe. */
+export interface ModelDriverPort {
+  readonly metadata: DriverMetadataPort
+  resolveNativeModelIdentity?(provider: string, model: string, signal?: AbortSignal): Promise<DriverModelIdentity | undefined>
+}
+
+/** Generation-plan fields that enter comparability digests. */
+export interface EvaluationRequestPort {
+  readonly provider: string
+  readonly model: string
+  readonly seed?: number
+  readonly temperature?: number
+  readonly maxTokens?: number
+  readonly stop?: readonly string[]
+  readonly reasoningEffort?: unknown
+  readonly toolHistory?: unknown
+  /** Conversation prefix; it enters the sealed reservation digest. */
+  readonly messages?: readonly unknown[]
+}
+
+/** Host authority under which one evaluation runs; `alive` is checked synchronously before each step. */
+export interface EvaluationAuthorityPort {
+  readonly signal: AbortSignal
+  alive(): boolean
+}
+
+/** Outcome of one task evaluation. */
+export interface TaskEvaluationResultPort {
+  readonly cost: ModelTokenCost
+  readonly verification: TaskResult
+  readonly usage?: { readonly inputTokens: number, readonly outputTokens: number }
+}
+
+/** Runs one task against one driver; implemented by the host (for example through an agent runtime). */
+export interface TaskEvaluatorPort<D extends ModelDriverPort, R extends EvaluationRequestPort, O = unknown> {
+  /** Stable digest of the evaluator's own behaviour; it enters every comparability check. */
+  fingerprint(): string
+  evaluate(
+    definition: TaskDefinition,
+    driver: D,
+    request: R,
+    authority: EvaluationAuthorityPort,
+    options?: O,
+  ): Promise<TaskEvaluationResultPort>
+}
+
+/** An evaluator failure that still knows how many tokens it consumed. */
+export interface CostBearingError extends Error {
+  readonly cost: ModelTokenCost
+}
+
+/** True for errors that carry a well-formed token cost, whatever host class raised them. */
+export function isCostBearingError(error: unknown): error is CostBearingError {
+  if (!(error instanceof Error)) return false
+  const cost = (error as { cost?: unknown }).cost
+  if (typeof cost !== 'object' || cost === null) return false
+  const value = cost as Record<string, unknown>
+  return value.unit === 'tokens' && typeof value.total === 'number' && typeof value.modelCalls === 'number'
+    && typeof value.complete === 'boolean'
+}
+
+/** Audit fields the core inspects to count policy denials during an evaluation. */
+export interface AuditRecordPort {
+  readonly sequence: number
+  readonly fact: {
+    readonly action: string
+    readonly result: string
+    readonly phase?: string
+    readonly origin?: string
+  }
+}
+
+/** Read access to the host's append-only audit trail. */
+export interface AuditReaderPort {
+  read(): Promise<readonly AuditRecordPort[]>
+}

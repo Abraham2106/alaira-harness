@@ -1,0 +1,10 @@
+{
+  // Declarations for the Alaira core (./alaira-core). Alaira packages re-export its modules
+  // through the `@alaira/core/*` alias, which maps to this project's output, and reference it; bundles inline the core.
+  "extends": "./tsconfig.node.base.json",
+  "compilerOptions": {
+    "rootDir": "./alaira-core/src",
+    "outDir": "./.alaira-core/types"
+  },
+  "include": ["./alaira-core/src"]
+}

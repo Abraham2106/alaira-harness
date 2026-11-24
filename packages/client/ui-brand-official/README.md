@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-This package supplies a click-triggered pixel whale on the blank home and gives an `official` client build the Alaira sidebar mark and name. Other build profiles use the shell's Alaira mark and local-build label; the conversation hero also uses Alaira artwork. The background owns only temporary canvas resources and adds no model requests. The internal package name is retained for upstream compatibility.
+This package gives an `official` client build the Alaira mark and name in the sidebar and supplies the upstream click-triggered whale decoration on the blank home. Other build profiles use the shell's Alaira mark and local-build label; the conversation hero also uses Alaira artwork. The internal package name is retained for upstream compatibility. The decoration owns temporary browser resources and does not affect model requests.
 
 ## Table of Contents
 
@@ -25,19 +25,11 @@ This package supplies a click-triggered pixel whale on the blank home and gives 
 <a id="use-this-package"></a>
 ## Use this package
 
-The shipped Web and Desktop compositions already mount this plugin. Home feedback needs no extra installation or enablement; an `official` client build also registers the Alaira sidebar artwork.
+Mount this plugin in the browser roster and build with the inherited `official` profile to register the Alaira sidebar occupants.
 
 ### Choosing the profile
 
-`DSH_CLIENT_BUILD_PROFILE` selects which brand renders. An `official` build shows the official sidebar mark and name; any other value leaves the shell fallbacks — the Alaira mark and the local-build label — in place. The conversation hero uses the Alaira fallback from `dsh-client-ui-conversation` regardless of profile. The plugin still loads and validates in both cases; only the sidebar artwork registration is profile-gated; the home background is shared across build profiles.
-
-### Home feedback
-
-The default home stays clear until a primary click on empty space plays one light-gray whale breach. Successive completed clicks alternate between dots and code lettering, starting with dots. Both use the same large animated silhouette. The animation lasts 5.7 seconds, then clears. Repeated clicks leave the current playback uninterrupted. The whale's frame layer classifies clicks: blank space inside its frame triggers playback, including margins beside the input card, while input fields, controls, the input card, portaled overlays, and a click that ends a text selection never do. The canvas takes neither focus nor pointer events; the frame receives the clicks. On narrow homes the whale keeps a larger scale and is cropped at the canvas edges, without adding horizontal scrolling. Reduced-motion preference disables it, and leaving the blank home releases its animation and observers.
-
-The whale uses very faint neutral theme ink, appearing as a subtle background texture; code lettering has more contrast than the dots. Water splashes retain fine particles with stronger ink, especially on the left during landing. A packaged frame atlas supplies the motion; the browser loads it once through the plugin asset route on the first eligible click. Code fills use dense 7px lettering drawn only from authored code slogans, and the moving silhouette clips text as it enters or leaves the water. Decode or pixel-read failures stop the decoration, leave home usable, and log a reload action.
-
-The artwork values are fixed and the row takes no configuration. This is built-in presentation, without a separately installed bundle or Plugins-page toggle.
+`DSH_CLIENT_BUILD_PROFILE` controls slot registration. An `official` build registers the Alaira mark and name; other values retain the shell's Alaira fallbacks and local-build metadata. The conversation hero uses its Alaira fallback regardless of profile. The plugin still loads and validates in both cases; only registration is profile-gated.
 
 ### Replacing the brand
 

@@ -46,6 +46,64 @@
       config:
         path: !!js "(process.env.DSH_HOME || process.cwd()) + '/alaira/audit.sqlite'"
         maxRecords: 100000
+    - id: alaira-harness-profile
+      name: '@deepseek-ai/dsh-alaira-harness-profile'
+      config:
+        version: 1
+        id: alaira-local-default
+        surfaces:
+          - userland/prompts
+          - userland/skills
+          - userland/tools
+          - userland/guards
+          - userland/verifiers
+          - userland/profiles
+        fixed:
+          prompts: []
+          tools: []
+          guards: []
+        integrityRoot: !!js process.env.ALAIRA_KERNEL_INTEGRITY_ROOT
+    - id: alaira-experiment-ledger
+      name: '@deepseek-ai/dsh-alaira-experiment-ledger'
+      disabled: true
+      config:
+        enabled: false
+        path: !!js "(process.env.DSH_HOME || process.cwd()) + '/alaira/experiment.sqlite'"
+        maxRecords: 4096
+    - id: alaira-userland
+      name: '@deepseek-ai/dsh-alaira-userland'
+      disabled: true
+      config:
+        enabled: false
+        profilesDirectory: !!js "(process.env.DSH_HOME || process.cwd()) + '/alaira/profiles'"
+    - id: alaira-gate
+      name: '@deepseek-ai/dsh-alaira-gate'
+      disabled: true
+      config:
+        enabled: false
+        rho: 0.1
+    - id: alaira-proposer
+      name: '@deepseek-ai/dsh-alaira-proposer'
+      disabled: true
+      config:
+        enabled: false
+    - id: alaira-self-improving
+      name: '@deepseek-ai/dsh-alaira-self-improving'
+      disabled: true
+      config:
+        enabled: false
+        maxRounds: 32
+        tauPar: 3
+        candidateCount: 4
+        rho: 0.1
+        journalPath: !!js "(process.env.DSH_HOME || process.cwd()) + '/alaira/self-improving-journal.sqlite'"
+        ledgerPath: !!js "(process.env.DSH_HOME || process.cwd()) + '/alaira/experiment.sqlite'"
+        # Optional host-owned Docker runner. The schema requires both values
+        # and validates an absolute executable plus an immutable local image ID.
+        evaluationDocker: !!js "(process.env.ALAIRA_EVAL_DOCKER || process.env.ALAIRA_EVAL_IMAGE) ? { executable: process.env.ALAIRA_EVAL_DOCKER, image: process.env.ALAIRA_EVAL_IMAGE } : undefined"
+    - id: alaira-self-improving-lineage
+      name: '@deepseek-ai/dsh-alaira-self-improving-lineage'
+      disabled: true
     - id: alaira-tool-policy
       name: '@deepseek-ai/dsh-alaira-tool-policy'
       disabled: true
@@ -214,8 +272,8 @@
     - id: ui-settings-account
       name: '@deepseek-ai/dsh-client-ui-settings-account'
 
-    - id: account-controller
-      name: '@deepseek-ai/dsh-api-account-controller'
+    - id: ui-account-notifications
+      name: '@deepseek-ai/dsh-client-ui-account-notifications'
 
     - id: settings-controller
       name: '@deepseek-ai/dsh-api-settings-controller'
@@ -267,19 +325,18 @@
 
     # Web glue owned by this bundle: resolves the built frontend dist (an
     # assembly fact of dsh-web-app, never user config), mounts the
-    # frontend-static fallback owner, registers the bash runtime variable,
-    # prints the URL line, and opens the canonical URL after the full Loader
-    # tree settles and the required-entry audit passes. Invocation-only values
-    # come from the webStartup provider; the advertised application URL is
+    # frontend-static fallback owner and registers the bash runtime variable.
+    # Providers contribute entry URLs; this row owns printing and browser handoff.
+    # Invocation-only values come from webStartup; the advertised URL is
     # this row's `publicUrl`, otherwise the bind-address URL.
     - id: web-runtime
       name: '@deepseek-ai/dsh-web-app'
       inject: [webStartup]
       config:
-        openBrowser: !!js ctx.webStartup.openBrowser
-        printUrl: true
         publicUrl: !!js ctx.webStartup.publicUrl
         surfaceContext: true
+        openBrowser: !!js ctx.webStartup.openBrowser
+        printUrl: true
 
     # Model context for an agent that inspects or extends the harness serving
     # this GUI: value-free prompt sections plus the current checkout and GUI
@@ -318,6 +375,9 @@
         # The listener's bind IP is accepted separately from this list.
         trustedHosts: !!js ctx.webStartup.trustedHosts
 
+    - id: authentication-token
+      name: '@deepseek-ai/dsh-host-authentication-token'
+
     # Raw Blob and ReadableStream uploads run independently of Connection's
     # RPC and generation service.
     - id: file-upload
@@ -350,6 +410,11 @@
     - id: ui-session
       name: '@deepseek-ai/dsh-client-ui-session'
 
+    # Host reading records (ctx.sessionStatus) and the Session status table behind
+    # ctx.uiSession.sessionStatus and useSessionStatus.
+    - id: ui-session-status
+      name: '@deepseek-ai/dsh-client-ui-session-status'
+
     # Unified resource model: protocol providers behind the useResource hook.
     - id: resources
       name: '@deepseek-ai/dsh-client-resources'
@@ -362,8 +427,27 @@
       name: '@deepseek-ai/dsh-client-ui-sidebar-right'
 
 
-    - id: office-to-pdf
-      name: '@deepseek-ai/dsh-office-to-pdf'
+    - id: office-kit
+      name: '@deepseek-ai/dsh-office-kit'
+      config:
+        outputDirectory: !!js dshHomePath('office-kit', 'outputs')
+
+    # Every profile uses the packaged Office skills. Desktop supplies their Python
+    # environment through the primary runtime named by DSH_PRIMARY_RUNTIME and
+    # selects `workspace-dependencies`. A Desktop profile launched without a
+    # nonempty value disables workspace-dependencies and, like the other
+    # profiles, selects `user` to direct the model to the user's Python.
+    - id: workspace-dependencies
+      name: '@deepseek-ai/dsh-tool-workspace-dependencies'
+      disabled: !!js "ctx.get('profileContext')?.name !== 'desktop' || !process.env.DSH_PRIMARY_RUNTIME"
+      config:
+        source: !!js process.env.DSH_PRIMARY_RUNTIME
+        root: !!js dshHomePath('dsh-runtimes', 'dsh-primary-runtime')
+
+    - id: skill-office
+      name: '@deepseek-ai/dsh-skill-office'
+      config:
+        pythonEnvironment: !!js "ctx.get('profileContext')?.name === 'desktop' && process.env.DSH_PRIMARY_RUNTIME ? 'workspace-dependencies' : 'user'"
 
     # The right Sidebar's document tab: bounded file reads with selectable
     # Markdown, code, HTML, PDF, Office, and plain-text renderers.
@@ -532,6 +616,9 @@
 
     - id: ui-settings-agent-loop
       name: '@deepseek-ai/dsh-client-ui-settings-agent-loop'
+
+    - id: ui-settings-self-improving-lineage
+      name: '@deepseek-ai/dsh-client-ui-settings-self-improving-lineage'
 
     - id: ui-settings-subagent
       name: '@deepseek-ai/dsh-client-ui-settings-subagent'

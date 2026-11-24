@@ -1,0 +1,40 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "git-snapshot",
+  "version": "1.0.1",
+  "title": "Capture a one-file tracked modify",
+  "modality": "git-snapshot",
+  "input": {
+    "instructions": "Modify src/greeting.txt so it contains Hello, Alaira! and a final newline. Do not change other paths.",
+    "fixtures": {
+      "prompt.txt": "Modify src/greeting.txt so it contains Hello, Alaira! and a final newline. Do not change other paths.\n",
+      "src/greeting.txt": "Hello\n"
+    }
+  },
+  "verifier": {
+    "kind": "git-snapshot",
+    "status": " M src/greeting.txt\n",
+    "diff": {
+      "requiredPaths": [
+        "src/greeting.txt"
+      ],
+      "forbiddenPaths": [
+        "package.json"
+      ],
+      "requiredLines": [
+        "+Hello, Alaira!"
+      ]
+    },
+    "normalizeEol": true
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 2048,
+    "maxFiles": 8
+  },
+  "metric": null,
+  "requires": [
+    "git-snapshot"
+  ]
+}

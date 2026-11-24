@@ -1,0 +1,18 @@
+/** Merge inputs and the single-candidate fallback choice. Pure (ADR-D5). */
+export interface MergePatch {
+    readonly relativePath: string;
+    readonly content: string;
+}
+export interface MergeCandidateContribution {
+    readonly candidateId: string;
+    readonly patches: readonly MergePatch[];
+}
+/**
+ * Select the best accepted subset when merged {@link h_prime} fails gate revalidation.
+ * Picks the single candidate with the highest held-out pass mean (tie-break held-in).
+ */
+export declare function selectBestSingleCandidate<T extends {
+    readonly candidateId: string;
+    readonly heldInP: number;
+    readonly heldOutP: number;
+}>(accepted: readonly T[]): T;

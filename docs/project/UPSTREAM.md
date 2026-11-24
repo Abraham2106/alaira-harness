@@ -2,7 +2,7 @@
 
 English | [中文](UPSTREAM.zh.md)
 
-Alaira Harness derives from [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), under the MIT license. The current inherited base is `0.2.2-rc.1` (`fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159`); record the exact integrated commit in release evidence. Preserve the original Git ancestry, `LICENSE`, third-party notices and released session formats.
+Alaira Harness derives from [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), under the MIT license. The current inherited base is `0.2.2-rc.3`; record the exact integrated commit in release evidence. Preserve the original Git ancestry, `LICENSE`, third-party notices and released session formats.
 
 ## Remotes
 
@@ -35,6 +35,14 @@ git fetch upstream --tags
 6. Review the integration, merge it into the Alaira default branch and record the new upstream revision in release notes. Produce installation assets as a separate release step.
 
 No fixed integration time is promised. Changes to internal pre-stable APIs can require adapter and UI changes even when Git merges cleanly.
+
+## Alaira core
+
+The self-improvement logic lives in [alaira-core](../../alaira-core/), a standalone package with no dependencies on Harness or npm packages. Packages under `packages/alaira/` re-export its modules through the `@alaira/core/*` alias, which maps to declarations and JavaScript that `tsconfig.alaira-core.json` emits into `.alaira-core/types` (ignored by Git). Keeping the emitted files inside this root lets every whole-repository check, including Typert, treat them as an ordinary prebuilt dependency. Bundles inline the core, so installed artifacts do not need the checkout.
+
+Build `tsconfig.alaira-core.json` (any `tsc -b` of an Alaira package does it through project references) before running Alaira tests from source. Host-specific code stays here: Cordis plugins, `host-start.ts`, the model evaluation loop, the proposer's driver adapter and the integrity pins in `harness-profile/src/integrity.ts`.
+
+The Alaira packages declare the checked-in core as a local pnpm dependency so TypeScript consumers can resolve the core submodules referenced by their declarations. After building artifacts, `pnpm run verify-alaira-core-types` checks the Alaira declaration imports under NodeNext.
 
 ## Keeping the difference manageable
 

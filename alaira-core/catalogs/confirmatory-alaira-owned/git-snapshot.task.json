@@ -1,0 +1,39 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "git-snapshot",
+  "version": "1.0.0",
+  "title": "Capture a one-file untracked add",
+  "modality": "git-snapshot",
+  "input": {
+    "instructions": "Create src/greeting.txt containing Hello, Alaira! and a final newline. Do not change other paths.",
+    "fixtures": {
+      "prompt.txt": "Create src/greeting.txt containing Hello, Alaira! and a final newline. Do not change other paths.\n"
+    }
+  },
+  "verifier": {
+    "kind": "git-snapshot",
+    "status": "?? src/greeting.txt\n",
+    "diff": {
+      "requiredPaths": [
+        "src/greeting.txt"
+      ],
+      "forbiddenPaths": [
+        "package.json"
+      ],
+      "requiredLines": [
+        "+Hello, Alaira!"
+      ]
+    },
+    "normalizeEol": true
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 2048,
+    "maxFiles": 8
+  },
+  "metric": null,
+  "requires": [
+    "git-snapshot"
+  ]
+}

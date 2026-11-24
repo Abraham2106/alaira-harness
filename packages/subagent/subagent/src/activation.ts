@@ -49,8 +49,6 @@ interface ActivationBase {
   readonly provider: string
   /** Exact live subagent tree root owning this instance and its shared capacity. */
   readonly root: Agent
-  /** Exact live direct creator retained when this residency starts, or undefined for an unavailable creator. */
-  readonly creator: Agent | undefined
   /** Verified creation ancestors, from subagent tree root to direct creator. */
   readonly ancestors: readonly SessionId[]
   /** Slash-separated names from the root; undefined when this child or a creator below the root has no name. */

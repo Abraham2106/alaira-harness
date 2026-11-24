@@ -14,12 +14,13 @@ A local-first workspace for running, using and evaluating AI models. **Built on 
 
 Engine coverage and qualification differ. See [implementation status](docs/alaira/status.md) before relying on an optional backend or an experimental evaluation feature. No weights, credentials or native engine binaries are included. Prepared local inference needs no cloud account; initial downloads need internet, and optional cloud providers require their own credentials.
 
+<a id="develop"></a>
 <a id="run"></a>
 <a id="run-from-source"></a>
 
 ## Develop and run
 
-Use Node `^22.19.0 || >=24.0.0` and pnpm `11.28.5`. Native compiler requirements depend on platform; follow [development setup](docs/alaira/development.md).
+Use Node `>=24.9.0` and pnpm `11.28.5`. Native compiler requirements depend on platform; follow [development setup](docs/alaira/development.md).
 
 ```sh
 git clone https://github.com/Abraham2106/alaira-harness.git
