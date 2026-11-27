@@ -18,7 +18,7 @@ import { resolveSelfImprovingLineageExportHttp } from '../../self-improving-line
 import { SelfImprovingHarness, startSelfImprovingCampaignFromHost } from '../src/index.ts'
 
 const workspace = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../../')
-const preregPath = join(workspace, 'planificacion/evidencias/G4-preregistration-2026-11-12.json')
+const preregPath = join(workspace, 'archivo/planificacion/evidencias/G4-preregistration-2026-11-12.json')
 
 const profileConfig = {
   version: 1 as const,

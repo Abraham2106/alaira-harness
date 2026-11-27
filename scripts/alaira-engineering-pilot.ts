@@ -13,11 +13,12 @@ import { SelfImprovingJournal } from '../packages/alaira/self-improving/src/jour
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const workspace = resolve(repo, '..')
 const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
+const archived = (rel: string) => rel.replace(/^planificacion\//, 'archivo/planificacion/')
 async function main() {
-  const amendmentPath = join(workspace, 'planificacion/evidencias/G4-engineering-local-c1-2026-11-13.json')
+  const amendmentPath = join(workspace, archived('planificacion/evidencias/G4-engineering-local-c1-2026-11-13.json'))
   const bytes = await readFile(amendmentPath)
   const pilot = JSON.parse(bytes.toString())
-  const preregBytes = await readFile(join(workspace, pilot.preregistration))
+  const preregBytes = await readFile(join(workspace, archived(pilot.preregistration)))
   if (pilot.version !== 1 || pilot.kind !== 'local-engineering-pilot-not-study' || sha(preregBytes) !== pilot.preregistrationSha256) throw new Error('Pilot or historical preregistration identity invalid')
   const prereg = JSON.parse(preregBytes.toString())
   const cfg = pilot.hostConfig

@@ -8,7 +8,7 @@ import { splitTaskCatalog } from '../../task-suite/src/partitions.ts'
 import { preregistrationManifestDigest } from '../src/conditions.ts'
 
 const workspace = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../../')
-const preregPath = join(workspace, 'planificacion/evidencias/G4-preregistration-2026-11-12.json')
+const preregPath = join(workspace, 'archivo/planificacion/evidencias/G4-preregistration-2026-11-12.json')
 
 it('binds the 2026-11-12 JSON digest to the pilot catalog on disk', () => {
   const prereg = JSON.parse(readFileSync(preregPath, 'utf8')) as {

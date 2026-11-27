@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildExecutionPlan } from '../src/execution-plan.ts'
 
-const prereg = readFileSync(resolve(process.cwd(), '../planificacion/evidencias/G4-preregistration-2026-11-12.json'))
+const prereg = readFileSync(resolve(process.cwd(), '../archivo/planificacion/evidencias/G4-preregistration-2026-11-12.json'))
 const sha = (await import('node:crypto')).createHash('sha256').update(prereg).digest('hex')
 const amendment = { version: 1, preregistrationSha256: sha, campaign: 'pilot', proposerTemperature: 0.7, evaluationSeeds: ['eval-a', 'eval-b'], models: {
   local: { family: 'local', driverId: 'local', modelId: 'local-model', fingerprint: 'c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612' },
@@ -55,7 +55,7 @@ it('CLI lists frozen runs and refuses an unimplemented transfer before any model
   const root = mkdtempSync(join(tmpdir(), 'protocol-cli-'))
   try {
     const file = join(root, 'amendment.json'); writeFileSync(file, bytes(amendment))
-    const preregPath = resolve(process.cwd(), '../planificacion/evidencias/G4-preregistration-2026-11-12.json')
+    const preregPath = resolve(process.cwd(), '../archivo/planificacion/evidencias/G4-preregistration-2026-11-12.json')
     const cli = [resolve('node_modules/tsx/dist/cli.mjs'), resolve('scripts/alaira-protocol-run.ts'), '--preregistration', preregPath, '--amendment', file]
     const listed = spawnSync(process.execPath, [...cli, '--list'], { encoding:'utf8' })
     expect(listed.status).toBe(0)
