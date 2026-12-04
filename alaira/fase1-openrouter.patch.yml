@@ -1,0 +1,17 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      openrouter:
+        api: openai-completions
+        baseURL: https://openrouter.ai/api/v1
+        apiKeyEnv: OPENROUTER_API_KEY
+        models:
+          - id: thinkingmachines/inkling-2-small
+            contextWindow: 1048576
+- id: session-log-deepseek
+  config:
+    enabled: false
+- id: session-telemetry-otel
+  disabled: true
+- id: otel
+  disabled: true

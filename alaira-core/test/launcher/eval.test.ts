@@ -1,7 +1,7 @@
 /** Product eval CLI integration through the fake DSH wire protocol; it uses no model, network or GPU. */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -12,8 +12,8 @@ const bin = join(repoRoot, 'bin', 'alaira.ts')
 const fakeDsh = fileURLToPath(new URL('../hosts/fake-dsh.mjs', import.meta.url))
 const response = '{"code":"AC-17","status":"ready"}'
 
-function makeFixture(context: TestContext, runId = 'fixture-eval-cli') {
-  const root = mkdtempSync(join(tmpdir(), 'alaira-eval-cli-'))
+function makeFixture(context: TestContext, runId = 'fixture-eval-cli', smoke = false) {
+  const root = mkdtempSync(join(tmpdir(), 'alaira eval cli-'))
   context.after(() => rmSync(root, { recursive: true, force: true }))
   const suiteDirectory = join(root, 'suite')
   const reservedCatalogDirectory = join(root, 'reserved-catalog')
@@ -31,7 +31,7 @@ function makeFixture(context: TestContext, runId = 'fixture-eval-cli') {
   writeFileSync(join(suiteDirectory, 'fixture-product-task.task.json'), JSON.stringify(productTask), 'utf8')
   writeFileSync(join(suiteDirectory, 'fixture-product-task.case.json'), JSON.stringify({
     format: 'alaira-product-case', formatVersion: 1, taskId: 'fixture-product-task', taskVersion: '1.0.0',
-    family: 'F1', category: 'typical', split: 'dev', critical: false, smoke: false, groupId: 'fixture-product-task',
+    family: 'F1', category: 'typical', split: 'dev', critical: false, smoke, groupId: 'fixture-product-task',
     origin: 'authored', status: 'draft', author: 'agent:test',
   }), 'utf8')
   writeFileSync(join(suiteDirectory, 'samples', 'fixture-product-task.samples.json'), JSON.stringify({
@@ -137,6 +137,40 @@ test('API cost is incomplete when the fake DSH reports invalid token usage', con
   assert.equal(cost.complete, false)
   assert.equal(cost.perCompleted, null)
   assert.equal(cost.total, 0, 'invalid fake usage must not be invented as billable tokens')
+})
+
+test('draft smoke transport reports the actual subset without issuing a release receipt', context => {
+  const fixture = makeFixture(context, 'fixture-draft-smoke', true)
+  const recordTo = join(fixture.root, 'fake-dsh-initialize.json')
+  const script = { text: response, recordTo }
+  const selection = ['--split', 'dev', '--smoke']
+  const wrongCommand = invoke(['eval', 'run', fixture.configPath, ...selection], script)
+  assert.equal(wrongCommand.status, 2, wrongCommand.stderr || wrongCommand.stdout)
+  assert.match(wrongCommand.stderr, /smoke-requires-ten-dev-cases.*--phase execute/)
+  assert.equal(existsSync(recordTo), false, 'the release gate must reject before starting DSH')
+
+  const run = invoke(['eval', 'run', fixture.configPath, ...selection, '--phase', 'execute'], script)
+  assert.equal(run.status, 0, run.stderr || run.stdout)
+  const report = invoke(['eval', 'report', fixture.configPath, ...selection], script)
+  assert.equal(report.status, 0, report.stderr || report.stdout)
+  const { json, markdown, summary } = JSON.parse(report.stdout)
+  assert.equal(summary[0].planned, 1)
+  assert.equal(summary[0].attempted, 1)
+  assert.equal(summary[0].turnsCompleted, 1)
+  assert.equal(summary[0].responded, 1)
+  assert.equal(summary[0].passed, 1)
+  assert.equal(summary[0].cost.complete, true)
+  assert.ok(summary[0].tokens > 0)
+  const result = () => JSON.parse(readFileSync(json, 'utf8'))
+  assert.equal(result().format, 'alaira-smoke-execution-report')
+  assert.equal('response' in result().results[0].details[0], false)
+  assert.match(readFileSync(markdown, 'utf8'), /no aprueba el modelo/)
+  assert.equal(existsSync(join(fixture.evaluatorRoot, 'receipts')), false)
+
+  const fullReport = invoke(['eval', 'report', fixture.configPath, ...selection, '--include-text'], script)
+  assert.equal(fullReport.status, 0, fullReport.stderr || fullReport.stdout)
+  assert.equal(result().results[0].details[0].response, response)
+  assert.equal(result().results[0].details[0].task, 'Return the exact fixture answer as text.')
 })
 
 test('ordinary campaign validate remains available through the eval CLI entry point', context => {

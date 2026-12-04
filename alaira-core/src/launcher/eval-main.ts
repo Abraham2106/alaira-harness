@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs'
 import { SchemaError } from '../schema.ts'
 import { isRecord } from '../tasks/canonical.ts'
 import { runCalibration } from './eval-calibration.ts'
-import { issueSmokeReceipt, smokeEvidence, verifySmokeReceipt } from './eval-smoke.ts'
+import { issueSmokeReceipt, smokeEvidence, verifySmokeReceipt, writeSmokeExecutionReport } from './eval-smoke.ts'
+import { evaluateSmoke } from '../evals/smoke.ts'
 import { recordCanary } from './eval-drift.ts'
 import type { EvalSplit } from '../evals/types.ts'
 import { loadProductSuite } from '../evals/suite-loader.ts'
@@ -12,13 +13,14 @@ import { developmentDiagnosis } from './eval-diagnose.ts'
 import type { LauncherOutput } from './main.ts'
 
 class EvalUsageError extends Error {}
-const usage = 'usage: alaira eval <validate|run|report|diagnose|calibrate|receipt|verify-receipt|drift> <config.json> [--split dev|test] [--phase execute|judge|all] [--smoke] [--variant KEY]'
+const usage = 'usage: alaira eval <validate|run|report|diagnose|calibrate|receipt|verify-receipt|drift> <config.json> [--split dev|test] [--phase execute|judge|all] [--smoke] [--include-text (report --smoke)] [--variant KEY]'
 
 type Phase = 'execute' | 'judge' | 'all'
 interface RunOptions {
   split: EvalSplit
   phase: Phase
   smoke: boolean
+  includeText: boolean
   variantKey?: string
 }
 
@@ -27,6 +29,7 @@ function options(args: readonly string[], report: boolean): RunOptions {
   let split: EvalSplit | undefined
   let phase: Phase = 'all'
   let smoke = false
+  let includeText = false
   let variantKey: string | undefined
   for (let index = 0; index < args.length; index++) {
     const option = args[index]
@@ -41,8 +44,10 @@ function options(args: readonly string[], report: boolean): RunOptions {
       if (next !== 'execute' && next !== 'judge' && next !== 'all') throw new EvalUsageError('Invalid evaluation phase')
       phase = next
       index++
-    } else if (!report && option === '--smoke') {
+    } else if (option === '--smoke') {
       smoke = true
+    } else if (report && option === '--include-text') {
+      includeText = true
     } else if (!report && option === '--variant') {
       if (!next || next.startsWith('-')) throw new EvalUsageError('Specify a variant key')
       variantKey = next
@@ -53,7 +58,8 @@ function options(args: readonly string[], report: boolean): RunOptions {
   }
   if (!split) throw new EvalUsageError('Specify --split dev or --split test')
   if (smoke && split !== 'dev') throw new EvalUsageError('Smoke runs require --split dev')
-  return { split, phase, smoke, ...(variantKey ? { variantKey } : {}) }
+  if (includeText && !smoke) throw new EvalUsageError('--include-text requires report --smoke')
+  return { split, phase, smoke, includeText, ...(variantKey ? { variantKey } : {}) }
 }
 
 function reportOutput(config: ReturnType<typeof parseEvalConfig>, prepared: Awaited<ReturnType<typeof prepareEvaluation>>, split: EvalSplit): LauncherOutput {
@@ -166,7 +172,23 @@ export async function evalMain(argv: readonly string[]): Promise<LauncherOutput>
       }, null, 2)] }
     }
     const prepared = await prepareEvaluation(config)
-    if (command === 'report') return reportOutput(config, prepared, run.split)
+    if (command === 'report') {
+      if (!run.smoke) return reportOutput(config, prepared, run.split)
+      const { summary, json, markdown } = writeSmokeExecutionReport(config, prepared, run.includeText)
+      return { code: summary.every(item => item.turnsCompleted === item.planned && item.responded > 0) ? 0 : 3,
+        lines: [JSON.stringify({ summary, json, markdown }, null, 2)] }
+    }
+    if (run.smoke && run.phase !== 'execute') {
+      // The release-control smoke has a fixed historical denominator. Validate it
+      // before launching any work; a draft transport check uses --phase execute.
+      try { evaluateSmoke(prepared.suite, [], { judgeCalibrated: prepared.context.judgeCalibrated }) }
+      catch (error) {
+        if (error instanceof RangeError && error.message === 'smoke-requires-ten-dev-cases') {
+          throw new EvalUsageError(error.message + '; for a transport check use --phase execute')
+        }
+        throw error
+      }
+    }
     return await withCancellation(async signal => {
       const executions = await executeEvaluation(config, prepared, run.split, run.smoke, run.phase, run.variantKey, signal)
       if (run.phase !== 'execute' && run.smoke) {
