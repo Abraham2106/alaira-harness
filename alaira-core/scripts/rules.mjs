@@ -3,7 +3,7 @@
 /** The core runs only on Node 24 or later; a run on Node 22 is not valid evidence. */
 export function assertNode24(version = process.versions.node) {
   if (Number(version.split('.')[0]) < 24) {
-    throw new Error(`Node ${version} is not valid here. Use ../.runtime/node-v24.22.1-win-x64/node.exe`)
+    throw new Error(`Node ${version} is not valid here. Run with Node 24.22.1 for your platform.`)
   }
 }
 
