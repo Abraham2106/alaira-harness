@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "at": "2026-11-11T19:55:44.383Z",
+  "auth": "cursor-agent-login",
+  "keyPresent": false,
+  "models": {
+    "primary": "composer-2.5-fast",
+    "secondary": "composer-2.5",
+    "driverId": "cursor:composer"
+  },
+  "catalogHash": "028a6022a7ddcf7e2703a799b14003cde1f3447fcc7cbc3d380d734596726f01",
+  "preregistrationManifestDigest": "eaf9c845a052216839aa07aaf71e9dcfeb5394cbdf487e99261bc3e7b8af62db",
+  "preflight": {
+    "smokeA": {
+      "ok": true,
+      "provider": "cursor",
+      "modelId": "composer-2.5-fast",
+      "finish": "stop",
+      "usage": {
+        "inputTokens": 8674,
+        "outputTokens": 255,
+        "cacheReadTokens": 4160,
+        "cacheWriteTokens": 0
+      },
+      "auth": "cursor-agent-login"
+    },
+    "smokeB": {
+      "ok": true,
+      "provider": "cursor",
+      "modelId": "composer-2.5",
+      "finish": "stop",
+      "usage": {
+        "inputTokens": 15449,
+        "outputTokens": 1254,
+        "cacheReadTokens": 56320,
+        "cacheWriteTokens": 0
+      },
+      "auth": "cursor-agent-login"
+    }
+  },
+  "ledgerVerify": {
+    "recordCount": 0,
+    "verifyOk": null
+  },
+  "conditions": {
+    "C0": {
+      "status": "FAIL",
+      "usage": {
+        "inputTokens": 83884,
+        "outputTokens": 2974
+      },
+      "receipt": "planificacion/evidencias/G4-cursor-c0-2026-11-11.json"
+    },
+    "C1": {
+      "status": "FAIL",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "receipt": "planificacion/evidencias/G4-cursor-c1-2026-11-11.json"
+    },
+    "C2": {
+      "status": "PASS",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "receipt": "planificacion/evidencias/G4-cursor-c2-2026-11-11.json"
+    },
+    "C6": {
+      "status": "PASS",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      "receipt": "planificacion/evidencias/G4-cursor-c6-2026-11-11.json"
+    }
+  }
+}

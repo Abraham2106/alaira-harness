@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f1-01-incidente",
+  "version": "1.0.1",
+  "title": "Formato de un parte de mantenimiento",
+  "modality": "text",
+  "input": {
+    "instructions": "Devuelve exactamente un JSON compacto en una sola línea, con las claves ordenadas como se indican: {\"parte\":\"...\",\"equipo\":\"...\",\"estado\":\"...\"}. equipo es solo el código del equipo, sin el tipo de equipo. Usa estado abierto o cerrado y no agregues texto fuera del JSON.",
+    "fixtures": {
+      "parte.txt": "Parte MT-581. Equipo: ventilador V-8. El equipo está detenido y aún no se ha reparado.\n"
+    }
+  },
+  "verifier": {
+    "kind": "exact-text",
+    "expected": "{\"parte\":\"MT-581\",\"equipo\":\"V-8\",\"estado\":\"abierto\"}",
+    "normalize": "trim"
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

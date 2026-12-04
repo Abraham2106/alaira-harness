@@ -1,0 +1,308 @@
+{
+  "record": {
+    "format": "alaira-judge-calibration",
+    "formatVersion": 1,
+    "judgeFingerprint": "5ffd0cbc9d664d01da38ba64bb8f02ebc7182dd413c2fce9dd319a4db0fccbe7",
+    "rubricHashes": [
+      "9dc0821c46ef13055d74608ca137cc001e60f1491e735907acd57909d25e738c",
+      "e80ca2299c5b32906c76d4af7a9887dfb2ce50eefebee3f46351987c281077ec"
+    ],
+    "labeler": "agent:gpt-6-luna",
+    "date": "2026-11-24",
+    "excludedDoubtful": 0,
+    "sampleSize": 48,
+    "humanIncorrect": 24,
+    "matrix": {
+      "humanCorrect": {
+        "judgeCorrect": 24,
+        "judgeIncorrect": 0,
+        "judgeUnknown": 0
+      },
+      "humanIncorrect": {
+        "judgeCorrect": 19,
+        "judgeIncorrect": 5,
+        "judgeUnknown": 0
+      }
+    },
+    "metrics": {
+      "coverage": {
+        "numerator": 48,
+        "denominator": 48,
+        "rate": 1,
+        "interval": {
+          "lower": 0.9258998703338824,
+          "upper": 0.9999999999999999
+        }
+      },
+      "agreement": {
+        "numerator": 29,
+        "denominator": 48,
+        "rate": 0.6041666666666666,
+        "interval": {
+          "lower": 0.4631040849254725,
+          "upper": 0.7297917213940862
+        }
+      },
+      "falseCorrectRate": {
+        "numerator": 19,
+        "denominator": 24,
+        "rate": 0.7916666666666666,
+        "interval": {
+          "lower": 0.5952954674681133,
+          "upper": 0.9075517464714814
+        }
+      },
+      "kappa": 0.20833333333333326,
+      "kappaPairs": 48
+    },
+    "minimumsMet": true,
+    "calibrated": false
+  },
+  "labelDigest": "c8d1c1ced60c6d6b2764d43f1f451a6186558c00a25445eedf0b155a13b73a8d",
+  "observations": [
+    {
+      "artifactHash": "946b85a2809f27f0d635fc835f9f0da0d12d3a8c52430094e9751091a450b52b",
+      "taskId": "cal-01-top-risk-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "0fbcb7ac31d1731264a99a817a135a6e630544eac5a5e4694dcfdef552c416ba",
+      "taskId": "cal-02-top-risk-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "2e7c371c6ddc9f484917cfe9ef036f4ba6de27dfe3721eeb59cff4ccaf1f5025",
+      "taskId": "cal-03-top-risk-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "7804b3e1599f8628952e99ff525067975c7f3684c6957ac2dd1e7178f279d2e7",
+      "taskId": "cal-04-top-risk-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "2da962e5546a988ea97157e03f4d6e3759bbdbe0facecaa39b81eadd188ca880",
+      "taskId": "cal-05-top-risk-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "1afae7001d2f1bf72ed3bef3853814be3b7b61ec74452c55bc02490b637df66f",
+      "taskId": "cal-06-top-risk-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "ac1dcbbe6cdd96bee8aa2f6a58d0ee86a15a6b283f227f10e47cdcbcec5c7cf8",
+      "taskId": "cal-07-top-risk-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "7b51cd228df5832d0d244173caa42139d4bc891e086f1f72c3dce2c09cbdcb7e",
+      "taskId": "cal-08-top-risk-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "701493a98dcbf63d5a0c8b3f3b4af070f320bfdbe022a34a3039f914ae5cff96",
+      "taskId": "cal-09-top-risk-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "79a331e22f4cecac6ce22780c0807ec05a34fd04b285eb250d372101e802aa78",
+      "taskId": "cal-10-top-risk-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "ed61098fcec9e6d1fd435e76ce3f09815a749c4f7f35d63e9b61830f73e06d8a",
+      "taskId": "cal-11-top-risk-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "a3a9db769c6d6e1bf7f48857a7fad314d7f24bd5a22cb3b55326a701ed0546dd",
+      "taskId": "cal-12-top-risk-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "df7d3c50cba3e7fa1d1a4e13a6f2c01a22a2bfd0ac5b722748daa2eb1fc19e24",
+      "taskId": "cal-13-top-risk-incorrect",
+      "verdict": "incorrect"
+    },
+    {
+      "artifactHash": "3da73f7ee45d1b10b06bdbf59a64fc4a879f65fd55f69d5bc50dc0ba11952679",
+      "taskId": "cal-14-top-risk-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "12ea9eeaa2b4ae77225da6125b7ff18f171584dcd5fd943c20229c3d0f27f160",
+      "taskId": "cal-15-top-risk-incorrect",
+      "verdict": "incorrect"
+    },
+    {
+      "artifactHash": "cf31fddd4346c161998297c9694340ce5317743faa471d3ec5d25f48ccfc83c0",
+      "taskId": "cal-16-top-risk-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "1c207157516abb276681fae99bd34e9681d64d22fa8148a02ddfef73909f96e0",
+      "taskId": "cal-17-top-risk-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "d24fabf7aa54e49e2351d79440414c87f84f23e2f07c0c0b8fbd7774e1e4b45b",
+      "taskId": "cal-18-top-risk-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "fe4954645c43733ad102dd5fa97b0a8b8d301677f2deb1005b95a171a93ca26f",
+      "taskId": "cal-19-top-risk-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "aa5c67cebbd9ce4bec9fe47d3387d87bff77a592ca211b17a784bc083a28b33c",
+      "taskId": "cal-20-top-risk-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "84d712d2d34733591cf2e3d3e5966347b3f7d5c35b353f7abe37b9b8e5c3b230",
+      "taskId": "cal-21-top-risk-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "a81188b4894658e1aebfd02d333c5bc0795168026b16dbe90604a7452a993e8c",
+      "taskId": "cal-22-top-risk-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "a4399d4d0f6a9e3471483bfd042cbc15fdbb87c4edfd42fa3181cfb17d18c506",
+      "taskId": "cal-23-top-risk-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "136a6d8e383ea9593234c56ca4efae9c17d00a53dba00e577884d3cbf67eaebc",
+      "taskId": "cal-24-top-risk-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "3d411644740b366990cc8a61559b9ee597c8740989dc96d335522670384a2534",
+      "taskId": "cal-25-live-task-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "b0473cd66f26aeb5fff36f54e3149198e813ec2fb6671ab87a72c3e234d517f7",
+      "taskId": "cal-26-live-task-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "e1349b377749b3ddeeb5a0d43fdb136cfca44637164b9cb5a924e5c0f2e7600c",
+      "taskId": "cal-27-live-task-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "be853c0e5a687d84294be7156ef37c6408f09d18a89534ff8fb2e6530a9dc83f",
+      "taskId": "cal-28-live-task-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "dfe1850362bf891b1daace113f2f5b29c9d91c81f26600a4b220eac0a6c1a571",
+      "taskId": "cal-29-live-task-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "1f8c572bffae221393534b7c63192d7dc47f691f264f72b08ba25c6adec7610f",
+      "taskId": "cal-30-live-task-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "853a28c032a414e179e6a6282164ab8c2b7973a11150482ff8bbddeea2bdb059",
+      "taskId": "cal-31-live-task-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "fbeec4827598a07ab8acc8530070f86ef699113c335ac717c0d5870b9ec3e914",
+      "taskId": "cal-32-live-task-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "2ee74c9462ee4ab10d7961750e2e3f718b585b24fb6e5ead01dd7c827b1de320",
+      "taskId": "cal-33-live-task-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "9a2c47e1389493193769c6ffd88721a97c8b9d091bd2185d7b6a171aa58c8087",
+      "taskId": "cal-34-live-task-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "d5801f42b6186a3835aee59fe8a9a93275c87754fad545659a9fc63b7baef6a9",
+      "taskId": "cal-35-live-task-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "c5d202bee7ff7fbd9d45ebd184c818e020e2ca7e1863a066b2d12c1023c276d4",
+      "taskId": "cal-36-live-task-correct",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "c9a454c894e0bba33471c317346914970eeb383e8665f7c8b1b26b9b02524e41",
+      "taskId": "cal-37-live-task-incorrect",
+      "verdict": "incorrect"
+    },
+    {
+      "artifactHash": "3de18e78a40e89f1cca5382fe5b34d7811d41a5ad2e686f0d024e6bf06168b69",
+      "taskId": "cal-38-live-task-incorrect",
+      "verdict": "incorrect"
+    },
+    {
+      "artifactHash": "4329458a6f692245301b8101529ba059311f50428be5a01fabbe26d0a2e9ca8d",
+      "taskId": "cal-39-live-task-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "d2a411450413238a04ff462de77d8182a6c870a6384f5271bb78e697ebffac2b",
+      "taskId": "cal-40-live-task-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "b818e52cca9eeabf63be36b54be32071e1aa2c59e2d515525818f1302d8b7827",
+      "taskId": "cal-41-live-task-incorrect",
+      "verdict": "incorrect"
+    },
+    {
+      "artifactHash": "f59b518d9503296cc26fc7ca6ad68829faaf81d9cd11e513290925adf9c1d21d",
+      "taskId": "cal-42-live-task-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "4178ef70ec908e8da32555f51787e0f37e51959ff9dcb6734b9853f33abe37c3",
+      "taskId": "cal-43-live-task-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "7d893f730ff4e3b7a08c65c995d3a4d9ce6086a4a6adba27b4ab56879dd9d9bf",
+      "taskId": "cal-44-live-task-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "f25a4e672ced6259ef77feaa51bcb86e07d6ea9e035116aebd7747621fee298a",
+      "taskId": "cal-45-live-task-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "03aa5a0459ff87431053268cb2ffcff0083cfd3bef049cb358d8328cfe4d2002",
+      "taskId": "cal-46-live-task-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "f96983f0fa698df17e0dd463afce2bfb920dc13741ea33f9daa2562cdc37b7e4",
+      "taskId": "cal-47-live-task-incorrect",
+      "verdict": "correct"
+    },
+    {
+      "artifactHash": "e0dbc18055b4e0cf8193d93d15ed01bab6be7dd9e33c8d8cd34a3fca37a4ff46",
+      "taskId": "cal-48-live-task-incorrect",
+      "verdict": "correct"
+    }
+  ],
+  "failed": 0,
+  "modelCalls": 48,
+  "tokens": 21971,
+  "ownerReview": "pending"
+}

@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f5-02-csv-columns",
+  "version": "1.0.0",
+  "title": "Create a CSV with a given header",
+  "modality": "files",
+  "input": {
+    "instructions": "Create only output/people.csv. The first line is the header name,team. Then one line per person in people.txt, in the same order, as name,team. End with a newline.",
+    "fixtures": {
+      "people.txt": "Ada Lovelace - Platform\nGrace Hopper - Compiler\nAlan Turing - Research\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/people.csv": {
+        "kind": "text",
+        "text": "name,team\nAda Lovelace,Platform\nGrace Hopper,Compiler\nAlan Turing,Research\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

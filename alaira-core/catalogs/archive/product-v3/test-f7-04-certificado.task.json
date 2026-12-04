@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f7-04-certificado",
+  "version": "1.0.0",
+  "title": "Distinguir titular y entidad emisora",
+  "modality": "text",
+  "input": {
+    "instructions": "Extrae JSON holder, issuer, certificate_id y valid_until. No confundas titular con entidad emisora.",
+    "fixtures": {
+      "certificado.txt": "Titular: Cooperativa El Guayabo\nEmitido por: Laboratorio Regional de Suelos\nCertificado: CRS-7B-19\nVálido hasta: 2027-03-31\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "holder": "Cooperativa El Guayabo",
+      "issuer": "Laboratorio Regional de Suelos",
+      "certificate_id": "CRS-7B-19",
+      "valid_until": "2027-03-31"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

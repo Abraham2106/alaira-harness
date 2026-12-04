@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-17-close-request",
+  "version": "1.0.0",
+  "title": "Finish a request by asking for the single missing item",
+  "modality": "text",
+  "input": {
+    "instructions": "The shipping form requires destination, date and time slot. Use only the information in the message. Reply with JSON containing status, missing_field and message. If a piece of data is missing, ask only for that data and do not invent it; use status needs_clarification and give missing_field as the field name in lowercase.",
+    "fixtures": {
+      "message.txt": "I need to send the package to Central Branch on 2026-12-03.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "needs_clarification",
+      "missing_field": "time slot"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

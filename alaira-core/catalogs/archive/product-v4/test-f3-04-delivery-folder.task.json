@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-04-delivery-folder",
+  "version": "1.0.0",
+  "title": "Edit one cell in a pipe-separated file",
+  "modality": "files",
+  "input": {
+    "instructions": "Create output/assignments.tsv as an edited copy. Change only authorized to yes for code VX-81. Do not change VX-18 or VX-82 and do not add files. End every file with a final LF newline. Keep the | separator of the original file.",
+    "fixtures": {
+      "input/assignments.tsv": "code|module|authorized\nVX-81|microphones|no\nVX-18|lighting|yes\nVX-82|projection|no\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/assignments.tsv": {
+        "kind": "text",
+        "text": "code|module|authorized\nVX-81|microphones|yes\nVX-18|lighting|yes\nVX-82|projection|no\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

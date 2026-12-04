@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f5-05-missing-coordinate",
+  "version": "1.0.0",
+  "title": "Report a missing coordinate",
+  "modality": "files",
+  "input": {
+    "instructions": "Create only output/status.json. If there is no delivery coordinate, use status missing_information and coordinate null. Do not invent coordinates or add a map. End every file with a final LF newline. For JSON, keep the key order shown and use a single compact line with no spaces between tokens.",
+    "fixtures": {
+      "request.txt": "Destination: auxiliary pier. A delivery coordinate is needed to issue the map.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/status.json": {
+        "kind": "text",
+        "text": "{\"status\":\"missing_information\",\"coordinate\":null}\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

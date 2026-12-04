@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f1-01-log-line",
+  "version": "1.0.1",
+  "title": "Extract the fields of a log line",
+  "modality": "text",
+  "input": {
+    "instructions": "Extract the fields of the log line in build.log.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- timestamp (string): copied exactly\n- level (string): ERROR, WARN or INFO\n- service (string)\n- request_id (string): only the value after request_id=\nFormat example (different data, shape only): {\"timestamp\":\"2026-01-02T03:04:05Z\",\"level\":\"WARN\",\"service\":\"auth\",\"request_id\":\"r-1\"}",
+    "fixtures": {
+      "build.log": "2026-11-24T09:15:02Z ERROR payment-service timeout after 30s (request_id=r-7741)\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "timestamp": "2026-11-24T09:15:02Z",
+      "level": "ERROR",
+      "service": "payment-service",
+      "request_id": "r-7741"
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

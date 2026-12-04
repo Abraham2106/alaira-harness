@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-04-vat-account",
+  "version": "1.0.0",
+  "title": "Compute tax and total for a fictional order",
+  "modality": "text",
+  "input": {
+    "instructions": "Compute the subtotal, the 13 % VAT and the total for the order. Round each amount to two decimals with usual decimal rounding. Reply with JSON only containing subtotal, vat and total.",
+    "fixtures": {
+      "order.txt": "Coffee makers: 2 units at CRC 18,750.00 each. Shipping: CRC 2,000.00. VAT: 13 % on products and shipping.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "subtotal": 39500,
+      "vat": 5135,
+      "total": 44635
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

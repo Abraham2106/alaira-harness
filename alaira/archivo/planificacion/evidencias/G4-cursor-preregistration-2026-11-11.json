@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "at": "2026-11-11T19:45:04.379Z",
+  "kind": "g4-cursor-preregistration",
+  "catalogHash": "028a6022a7ddcf7e2703a799b14003cde1f3447fcc7cbc3d380d734596726f01",
+  "provider": "cursor",
+  "driverId": "cursor:composer",
+  "auth": "cursor-agent-login",
+  "models": {
+    "primary": "composer-2.5-fast",
+    "secondary": "composer-2.5",
+    "primaryProvider": "cursor",
+    "secondaryProvider": "cursor"
+  },
+  "preflight": {
+    "primarySmokeOk": true,
+    "secondarySmokeOk": true,
+    "smokeRequests": 2
+  },
+  "preregistrationManifest": {
+    "r": 2,
+    "K": 1,
+    "T": 1,
+    "rho": 0.1,
+    "partitionSizes": {
+      "nIn": 3,
+      "nHo": 2,
+      "nSl": 1
+    },
+    "seed": "alaira-protocol-seed-v1",
+    "splitsHash": "c95e017c858b93f79787a041c3f8ce7f15b9a52936b61cefdd3ea486038ad84c"
+  },
+  "preregistrationManifestDigest": "eaf9c845a052216839aa07aaf71e9dcfeb5394cbdf487e99261bc3e7b8af62db",
+  "conditions": [
+    "C0",
+    "C1",
+    "C2",
+    "C6"
+  ],
+  "note": "Cursor Composer via local login; isolated from local Nemotron G4."
+}

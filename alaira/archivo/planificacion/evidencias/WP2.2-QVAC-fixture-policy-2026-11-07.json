@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "at": "2026-11-07T06:45:48.44Z",
+  "checks": [
+    {
+      "name": "four-local-model-drivers-cold",
+      "passed": true,
+      "qvacChecked": false,
+      "lmStudioConnected": false
+    }
+  ],
+  "device": "cpu",
+  "syntheticGateway": true,
+  "nativeModel": "stories260K-f32.gguf",
+  "webStage": "settings/update",
+  "localDrivers": [
+    {
+      "id": "alaira-llamacpp",
+      "kind": "model",
+      "disposing": false
+    },
+    {
+      "id": "alaira-ollama",
+      "kind": "model",
+      "disposing": false
+    },
+    {
+      "id": "alaira-qvac",
+      "kind": "model",
+      "disposing": false
+    },
+    {
+      "id": "alaira-lmstudio",
+      "kind": "model",
+      "disposing": false
+    }
+  ],
+  "rpcFailure": {
+    "method": "settings/update",
+    "code": "settings/rejected",
+    "message": "invalid config:\n  - $.policies.checkpoint-api.synthetic-model.inputMicroUsdPerMillion missing required value (at policies.checkpoint-api.synthetic-model.inputMicroUsdPerMillion)"
+  },
+  "webFailure": {
+    "kind": "AssertionError",
+    "code": "ERR_ASSERTION",
+    "assertion": "RPC failed: settings/update"
+  },
+  "webHostExited": true,
+  "failed": {
+    "kind": "AssertionError",
+    "code": "ERR_ASSERTION"
+  },
+  "processRangeEmpty": true,
+  "exitCode": 1,
+  "fixtureDiagnosis": "Cold drivers activated, but the synthetic price policy fixture was incomplete; native QVAC had not been invoked."
+}

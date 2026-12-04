@@ -1,6 +1,6 @@
 import type { GitSnapshotter } from '../../tasks/git-snapshot.ts';
 import type { EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, ModelTokenCost, TaskEvaluationResultPort, TaskEvaluatorPort } from '../../tasks/ports.ts';
-import type { TaskDefinition } from '../../tasks/types.ts';
+import type { CandidateArtifact, TaskDefinition } from '../../tasks/types.ts';
 import { type DshLaunch, type DshTimeouts } from './runtime.ts';
 /** Version of this evaluator's observable behaviour; bump it when prompts, capture or accounting change. */
 export declare const DSH_SDK_EVALUATOR_VERSION = "dsh-sdk-evaluator-v2";
@@ -24,6 +24,8 @@ export interface DshSdkEvaluatorOptions {
 /** Per-evaluation options: the candidate harness as patch files applied above the launch's own patches. */
 export interface DshSdkEvaluateOptions {
     readonly patches?: readonly string[];
+    /** Host-only copy of the output, captured once before verification. */
+    readonly onArtifact?: (artifact: CandidateArtifact) => void;
 }
 /** An evaluation failure that keeps the tokens already consumed. */
 export declare class DshSdkEvaluationError extends Error {

@@ -1,0 +1,1 @@
+Entrega el formato pedido directamente. Si el entregable es JSON, incluido el mapa de archivos, emite un único valor JSON válido sin cercas de Markdown. No añadas explicación antes ni después del JSON.

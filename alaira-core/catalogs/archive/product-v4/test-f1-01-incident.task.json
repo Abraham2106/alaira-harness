@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f1-01-incident",
+  "version": "1.0.1",
+  "title": "Return a compact incident record",
+  "modality": "text",
+  "input": {
+    "instructions": "Return exactly one compact single-line JSON object with the keys in this order: {\"report\":\"...\",\"equipment\":\"...\",\"status\":\"...\"}. equipment is only the equipment code, without the equipment type. Use status open or closed and add no text outside the JSON.",
+    "fixtures": {
+      "report.txt": "Report MT-581. Equipment: ventilator V-8. The equipment is stopped and has not been repaired yet.\n"
+    }
+  },
+  "verifier": {
+    "kind": "exact-text",
+    "expected": "{\"report\":\"MT-581\",\"equipment\":\"V-8\",\"status\":\"open\"}",
+    "normalize": "trim"
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

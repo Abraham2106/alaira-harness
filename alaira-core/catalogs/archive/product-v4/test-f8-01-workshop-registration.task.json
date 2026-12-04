@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f8-01-workshop-registration",
+  "version": "1.0.0",
+  "title": "Confirm a complete registration",
+  "modality": "text",
+  "input": {
+    "instructions": "Reply in JSON with status, workshop, venue, date and reply. The details are complete, so use status confirmed. Use the data provided; reply is graded semantically.",
+    "fixtures": {
+      "message.txt": "Can you confirm my registration? Workshop: Woodblock printing. Venue: South Workshop House. Date: 2026-12-17.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "workshop": "Woodblock printing",
+      "status": "confirmed",
+      "venue": "South Workshop House",
+      "date": "2026-12-17"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

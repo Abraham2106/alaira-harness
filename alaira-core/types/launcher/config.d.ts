@@ -1,24 +1,23 @@
 import { type Infer } from '../schema.ts';
+/**
+ * Replaces `${ALAIRA_ROOT}` (the workspace folder) in every string of a parsed configuration, so versioned files carry
+ * no machine path. An unset variable is an error, never an empty path.
+ */
+export declare function expandLocalPaths(value: unknown, env?: Readonly<Record<string, string | undefined>>): unknown;
 export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
     version: 1;
-    campaignId: string;
-    roots: {
-        evaluator: string;
-        proposer: string;
+    model: {
+        provider: string;
+        model: string;
     };
+    campaignId: string;
     host: {
         kind: "dsh-sdk";
         command: string;
         args?: string[];
-    };
-    model: {
-        model: string;
-        provider: string;
-    };
-    gpu: {
-        vendor: "nvidia";
-        allowFallback: false;
-        lockPath: string;
+    } | {
+        maxTokens: number;
+        kind: "openrouter";
     };
     loop: {
         maxRounds: number;
@@ -28,30 +27,43 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
     gate: {
         rho: number;
     };
+    roots: {
+        evaluator: string;
+        proposer: string;
+    };
+    gpu: {
+        vendor: "nvidia";
+        allowFallback: false;
+        lockPath: string;
+    };
+    run?: {
+        repetitions: number;
+        partitionSeed: string;
+        proposer: {
+            kind: "scripted";
+            patchesFile: string;
+        } | {
+            model: string;
+            maxTokens: number;
+            kind: "openrouter";
+        };
+        goal: string;
+        markActor: string;
+        identity: {
+            driverId: string;
+            modelId: string;
+        };
+        catalogDirectory: string;
+        harnessProfile: string;
+        baseProfileDirectory: string;
+        maxTokens?: number;
+    };
     enabled?: boolean;
     events?: {
         jsonl: boolean;
     };
     telemetry?: {
         enabled: false;
-    };
-    run?: {
-        proposer: {
-            kind: "scripted";
-            patchesFile: string;
-        };
-        goal: string;
-        catalogDirectory: string;
-        partitionSeed: string;
-        repetitions: number;
-        harnessProfile: string;
-        baseProfileDirectory: string;
-        identity: {
-            driverId: string;
-            modelId: string;
-        };
-        markActor: string;
-        maxTokens?: number;
     };
 }>;
 export type LauncherConfig = Infer<typeof LauncherConfigSchema>;

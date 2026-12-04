@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "at": "2026-11-12T14:37:57.387Z",
+  "kind": "campaign-ui-isolated-home",
+  "g4": "OPEN",
+  "dshHomeIsUserDotDsh": false,
+  "isolatedHomePrefix": "alaira-campaign-ui-home-",
+  "mode": "enabled",
+  "base": "http://127.0.0.1:55661",
+  "probe": "http://127.0.0.1:55661/probe",
+  "checks": [
+    {
+      "name": "status",
+      "path": "/api/alaira/self-improving/campaign/status",
+      "status": 200,
+      "bodyPreview": "{\"enabled\":true,\"executionMode\":\"campaign\",\"campaignId\":\"ui-camp\",\"running\":false}"
+    },
+    {
+      "name": "start",
+      "path": "/api/alaira/self-improving/campaign/start",
+      "status": 200,
+      "bodyPreview": "{\"campaignId\":\"ui-camp\",\"roundsCompleted\":1,\"stopReason\":\"tau_par\"}"
+    },
+    {
+      "name": "panel",
+      "path": "/api/alaira/self-improving/lineage/panel",
+      "status": 200,
+      "bodyPreview": "{\"rounds\":[{\"roundId\":\"r1\",\"roundNumber\":1,\"decision\":\"keep\",\"candidateId\":\"c1\",\"diffDigest\":\"abababababababababababababababababababababababababababababababab\",\"reasonCodes\":[\"GATE_OK\"]}],\"activeProfile\":{\"profileDigest\":\"ababababababababab"
+    }
+  ],
+  "browser": {
+    "url": "http://127.0.0.1:55661/probe",
+    "clicks": [
+      {
+        "control": "GET status",
+        "status": 200,
+        "body": {
+          "enabled": true,
+          "executionMode": "campaign",
+          "campaignId": "ui-camp",
+          "running": false
+        }
+      },
+      {
+        "control": "POST start",
+        "status": 200,
+        "body": {
+          "campaignId": "ui-camp",
+          "roundsCompleted": 1,
+          "stopReason": "tau_par"
+        }
+      },
+      {
+        "control": "GET panel",
+        "status": 200,
+        "notes": "sanitized rounds GATE_OK"
+      }
+    ]
+  },
+  "failClosedModes": [
+    {
+      "mode": "disabled",
+      "checks": [
+        {
+          "name": "status",
+          "status": 404
+        },
+        {
+          "name": "start",
+          "status": 404
+        },
+        {
+          "name": "panel",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "mode": "sealed",
+      "checks": [
+        {
+          "name": "status",
+          "status": 200
+        },
+        {
+          "name": "start",
+          "status": 409
+        },
+        {
+          "name": "panel",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "mode": "busy",
+      "checks": [
+        {
+          "name": "status",
+          "status": 200
+        },
+        {
+          "name": "start",
+          "status": 409
+        },
+        {
+          "name": "panel",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}

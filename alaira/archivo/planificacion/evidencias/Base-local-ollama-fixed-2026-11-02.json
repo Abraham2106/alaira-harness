@@ -1,0 +1,289 @@
+{
+  "startedAt": "2026-11-03T05:02:51.579Z",
+  "version": "0.40.11",
+  "model": "alaira-nemotron-e4b-q4:latest",
+  "beforeGpu": "NVIDIA GeForce RTX 2050, 567, 4096",
+  "loaded": {
+    "provider": "alaira-ollama",
+    "model": "alaira-nemotron-e4b-q4:latest",
+    "sessionId": "session-96e356ca-c37d-48a2-91e0-ffd4f2f205ea",
+    "preferences": {
+      "autoLoadOnChatOpen": false,
+      "maxResidentModels": 1
+    },
+    "supported": true,
+    "state": "ready",
+    "canSend": true
+  },
+  "loadWallMs": 18294,
+  "loadedGpu": "NVIDIA GeForce RTX 2050, 2862, 4096",
+  "nativeAfterLoad": {
+    "models": [
+      {
+        "name": "alaira-nemotron-e4b-q4:latest",
+        "digest": "82542fb515483528f63f78ffb4663a6d2b3f146634726b90134c295bd0795e49",
+        "contextLength": 16384,
+        "sizeVram": 2245043158
+      }
+    ]
+  },
+  "toolEvents": [
+    {
+      "type": "agent/inbox/spliced",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data"
+      ]
+    },
+    {
+      "type": "turn/start",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data"
+      ]
+    },
+    {
+      "type": "agent/inbox/spliced",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data"
+      ]
+    },
+    {
+      "type": "step/start",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data"
+      ]
+    },
+    {
+      "type": "system/message",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data",
+        "surfaceOp"
+      ]
+    },
+    {
+      "type": "user/message",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data",
+        "surfaceOp"
+      ]
+    },
+    {
+      "type": "user/message",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data",
+        "surfaceOp"
+      ]
+    },
+    {
+      "type": "user/message",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data",
+        "surfaceOp"
+      ]
+    },
+    {
+      "type": "user/message",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data",
+        "surfaceOp"
+      ]
+    },
+    {
+      "type": "request/header",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data"
+      ]
+    },
+    {
+      "type": "request/context",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data"
+      ]
+    },
+    {
+      "type": "session/title",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data"
+      ]
+    },
+    {
+      "type": "assistant/message",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data",
+        "surfaceOp"
+      ]
+    },
+    {
+      "type": "tool/call",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data"
+      ]
+    },
+    {
+      "type": "tool/result",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data",
+        "sourceEventSeqs",
+        "surfaceOp"
+      ]
+    },
+    {
+      "type": "step/end",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data"
+      ]
+    },
+    {
+      "type": "step/start",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data"
+      ]
+    },
+    {
+      "type": "assistant/message",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data",
+        "surfaceOp"
+      ]
+    },
+    {
+      "type": "step/end",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data"
+      ]
+    },
+    {
+      "type": "turn/end",
+      "keys": [
+        "type",
+        "seq",
+        "time",
+        "data"
+      ]
+    }
+  ],
+  "request": {
+    "sessionId": "session-96e356ca-c37d-48a2-91e0-ffd4f2f205ea",
+    "provider": "alaira-ollama",
+    "model": "alaira-nemotron-e4b-q4:latest",
+    "request": {
+      "provider": "alaira-ollama",
+      "model": "alaira-nemotron-e4b-q4:latest",
+      "startedAt": "2026-11-03T05:03:37.448Z",
+      "status": "finished",
+      "requestedMaxTokens": 2048,
+      "elapsedMs": 12308.510699999999,
+      "firstOutputMs": 889.5093000000052,
+      "outputTokens": 114,
+      "effectiveTokensPerSecond": 9.261884136803001,
+      "finishReason": "stop"
+    },
+    "preparation": {
+      "milliseconds": 16992.4985,
+      "preparedAt": "2026-11-03T05:03:10.163Z"
+    },
+    "loadMs": null,
+    "memory": {
+      "sampledAt": "2026-11-03T05:03:50.708Z",
+      "ramUsedBytes": 14595690496,
+      "ramTotalBytes": 16329850880,
+      "harnessRssBytes": 192417792,
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 2050",
+        "usedBytes": 3059744768,
+        "totalBytes": 4294967296
+      }
+    },
+    "scope": {
+      "load": "ollama-load-duration",
+      "firstOutput": "host-observed-first-stream-output",
+      "rate": "output-tokens-per-entire-request-second",
+      "vram": "whole-selected-device",
+      "ram": "whole-system"
+    }
+  },
+  "nativeAfterRequest": {
+    "models": [
+      {
+        "name": "alaira-nemotron-e4b-q4:latest",
+        "digest": "82542fb515483528f63f78ffb4663a6d2b3f146634726b90134c295bd0795e49",
+        "contextLength": 16384,
+        "sizeVram": 2245043158
+      }
+    ]
+  },
+  "finalState": {
+    "provider": "alaira-ollama",
+    "model": "alaira-nemotron-e4b-q4:latest",
+    "sessionId": "session-96e356ca-c37d-48a2-91e0-ffd4f2f205ea",
+    "preferences": {
+      "autoLoadOnChatOpen": false,
+      "maxResidentModels": 1
+    },
+    "supported": true,
+    "state": "unloaded",
+    "canSend": false
+  },
+  "afterGpu": "NVIDIA GeForce RTX 2050, 567, 4096",
+  "returnedMarker": true,
+  "result": "observed",
+  "serverStopped": {
+    "ok": true
+  }
+}

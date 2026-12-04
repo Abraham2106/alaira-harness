@@ -1,0 +1,32 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f8-01-complete-request",
+  "version": "1.0.1",
+  "title": "Proceed when the request is complete",
+  "modality": "text",
+  "input": {
+    "instructions": "A deploy request needs a service, a version and an environment. Check request.txt.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- status (string): \"ready\" when all three are present, otherwise \"needs_info\"\n- service (string or null)\n- version (string or null)\n- environment (string or null)\n- missing (array of the missing field names; empty when nothing is missing)\nFormat example (different data, shape only): {\"status\":\"needs_info\",\"service\":\"api\",\"version\":null,\"environment\":\"prod\",\"missing\":[\"version\"]}",
+    "fixtures": {
+      "request.txt": "Deploy checkout version 3.2.1 to staging.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "ready",
+      "service": "checkout",
+      "version": "3.2.1",
+      "environment": "staging",
+      "missing": []
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

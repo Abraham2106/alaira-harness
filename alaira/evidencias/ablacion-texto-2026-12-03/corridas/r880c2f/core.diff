@@ -1,0 +1,255 @@
+diff --git a/architecture.json b/architecture.json
+index b74bb71..f1d3f19 100644
+--- a/architecture.json
++++ b/architecture.json
+@@ -56,6 +56,7 @@
+     "src/protocol/*": "domain",
+     "src/gate/gate.ts": "domain",
+     "src/gate/rules.ts": "domain",
++    "src/gate/explain.ts": "domain",
+     "src/gate/promote.ts": "application",
+     "src/profile/*": "domain",
+     "src/profile/integrity.ts": "adapter",
+diff --git a/src/gate/explain.ts b/src/gate/explain.ts
+new file mode 100644
+index 0000000..62edcde
+--- /dev/null
++++ b/src/gate/explain.ts
+@@ -0,0 +1,74 @@
++/**
++ * Per-rule explanation of a gate evaluation for reports. It never decides: `holds` comes from the rule objects, and
++ * `detail` echoes the inputs each rule looks at.
++ */
++import type { GateBaselineInput, GateCandidateInput, GateConfig, GateRequiredExecutions } from './gate.ts'
++import { gateDeltas, gateRulesFor, type GateRuleId } from './rules.ts'
++
++export interface GateRuleDetails {
++  readonly R1: { readonly heldIn: number, readonly heldOut: number, readonly samePlan: boolean }
++  readonly R2: { readonly violations: number }
++  readonly R3: {
++    readonly baselineCost: number
++    readonly candidateCost: number
++    /** Null when the baseline cost is not a non-negative safe integer or the ceiling is not finite. */
++    readonly ceiling: number | null
++    readonly complete: boolean
++  }
++  readonly R4: { readonly admissible: boolean, readonly toolTestsGreen: boolean }
++  readonly R5: Readonly<GateRequiredExecutions>
++}
++
++/** One entry per applied rule; `id` selects the shape of `detail`. */
++export type GateRuleExplanation = {
++  [Id in GateRuleId]: {
++    readonly id: Id
++    readonly statement: string
++    readonly holds: boolean
++    readonly detail: GateRuleDetails[Id]
++  }
++}[GateRuleId]
++
++const DETAILS: { readonly [Id in GateRuleId]: (baseline: GateBaselineInput, candidate: GateCandidateInput, config: GateConfig) => GateRuleDetails[Id] } = {
++  R1(baseline, candidate) {
++    const { heldIn, heldOut } = gateDeltas(baseline, candidate)
++    return { heldIn, heldOut, samePlan: baseline.context.samePlan && candidate.context.samePlan }
++  },
++  R2(_baseline, candidate) {
++    return { violations: candidate.metrics.heldIn.violations + candidate.metrics.heldOut.violations }
++  },
++  R3(baseline, candidate, config) {
++    const baselineCost = baseline.cost.total
++    const ceiling = (1 + config.rho) * baselineCost
++    return {
++      baselineCost,
++      candidateCost: candidate.cost.total,
++      ceiling: Number.isSafeInteger(baselineCost) && baselineCost >= 0 && Number.isFinite(ceiling) ? ceiling : null,
++      complete: baseline.cost.complete && candidate.cost.complete,
++    }
++  },
++  R4(_baseline, candidate) {
++    return { admissible: candidate.admissible, toolTestsGreen: candidate.toolTestsGreen }
++  },
++  R5(_baseline, candidate) {
++    const { required, completed, withinLimits, errorOrUnsupported } = candidate.requiredExecutions
++    return { required, completed, withinLimits, errorOrUnsupported }
++  },
++}
++
++/**
++ * Explain every rule that `gateRulesFor(config.ablation)` applies, in reporting order. Unlike `evaluateGate`, it does
++ * not validate `config.rho`. The result is frozen: the list, each entry and each detail.
++ */
++export function explainGate(
++  baseline: GateBaselineInput,
++  candidate: GateCandidateInput,
++  config: GateConfig,
++): readonly GateRuleExplanation[] {
++  return Object.freeze(gateRulesFor(config.ablation).map(rule => Object.freeze({
++    id: rule.id,
++    statement: rule.statement,
++    holds: rule.holds(baseline, candidate, config),
++    detail: Object.freeze(DETAILS[rule.id](baseline, candidate, config)),
++  }) as GateRuleExplanation))
++}
+diff --git a/src/gate/index.ts b/src/gate/index.ts
+index a82e76e..d4e6f4f 100644
+--- a/src/gate/index.ts
++++ b/src/gate/index.ts
+@@ -49,3 +49,4 @@ export {
+   type GateRule,
+   type GateRuleId,
+ } from './rules.ts'
++export { explainGate, type GateRuleDetails, type GateRuleExplanation } from './explain.ts'
+diff --git a/test/gate/explain.test.ts b/test/gate/explain.test.ts
+new file mode 100644
+index 0000000..dad8534
+--- /dev/null
++++ b/test/gate/explain.test.ts
+@@ -0,0 +1,91 @@
++/** explainGate: one frozen entry per applied rule, with the inputs each rule looks at. */
++import { expect, it } from '../harness.ts'
++import {
++  evaluateGate, explainGate, gateRulesFor,
++  type GateAblationConfig, type GateBaselineInput, type GateCandidateInput, type GateConfig, type GateRuleDetails,
++  type GateRuleExplanation, type GateRuleId,
++} from '../../src/gate/index.ts'
++
++const base: GateBaselineInput = {
++  cost: { unit: 'tokens', total: 100, complete: true },
++  metrics: { heldIn: { passMean: 0.5, costMean: 0, violations: 7 }, heldOut: { passMean: 0.5, costMean: 0, violations: 7 } },
++  context: { samePlan: true },
++}
++const good: GateCandidateInput = {
++  cost: { unit: 'tokens', total: 105, complete: true },
++  metrics: { heldIn: { passMean: 0.75, costMean: 0, violations: 0 }, heldOut: { passMean: 0.25, costMean: 0, violations: 0 } },
++  context: { samePlan: true },
++  admissible: true,
++  toolTestsGreen: true,
++  requiredExecutions: { required: 4, completed: 3, withinLimits: 2, errorOrUnsupported: 1 },
++}
++const config: GateConfig = { rho: 0.5 }
++
++function detailOf<Id extends GateRuleId>(entries: readonly GateRuleExplanation[], id: Id): GateRuleDetails[Id] {
++  const entry = entries.find(item => item.id === id)
++  if (entry === undefined) throw new Error(`missing ${id}`)
++  return entry.detail as GateRuleDetails[Id]
++}
++
++it('reports every production rule in order with its statement, outcome and detail', () => {
++  const rules = gateRulesFor(undefined)
++  expect(explainGate(base, good, config)).toEqual([
++    { id: 'R1', statement: rules[0]?.statement, holds: false, detail: { heldIn: 0.25, heldOut: -0.25, samePlan: true } },
++    { id: 'R2', statement: rules[1]?.statement, holds: true, detail: { violations: 0 } },
++    { id: 'R3', statement: rules[2]?.statement, holds: true, detail: { baselineCost: 100, candidateCost: 105, ceiling: 150, complete: true } },
++    { id: 'R4', statement: rules[3]?.statement, holds: true, detail: { admissible: true, toolTestsGreen: true } },
++    { id: 'R5', statement: rules[4]?.statement, holds: false, detail: { required: 4, completed: 3, withinLimits: 2, errorOrUnsupported: 1 } },
++  ])
++})
++
++it('follows the rule list of each ablation and agrees with evaluateGate', () => {
++  const ablations: readonly (GateAblationConfig | undefined)[] = [
++    undefined, {}, { C1: true }, { C4: true }, { skipR2Only: true }, { skipR3Only: true }, { skipR2Only: true, skipR3Only: true },
++  ]
++  for (const ablation of ablations) {
++    const applied: GateConfig = { ...config, ...(ablation === undefined ? {} : { ablation }) }
++    const entries = explainGate(base, good, applied)
++    expect(entries.map(entry => entry.id)).toEqual(gateRulesFor(ablation).map(rule => rule.id))
++    expect(entries.filter(entry => !entry.holds).map(entry => entry.id)).toEqual(evaluateGate(base, good, applied).reasonCodes)
++  }
++})
++
++it('sets samePlan only when both contexts share the plan', () => {
++  for (const [first, second] of [[true, false], [false, true], [false, false]] as const) {
++    const entries = explainGate({ ...base, context: { samePlan: first } }, { ...good, context: { samePlan: second } }, config)
++    expect(detailOf(entries, 'R1').samePlan).toBe(false)
++  }
++})
++
++it('adds candidate violations from both partitions', () => {
++  const metrics = { heldIn: { passMean: 0.5, costMean: 0, violations: 2 }, heldOut: { passMean: 0.5, costMean: 0, violations: 3 } }
++  expect(detailOf(explainGate(base, { ...good, metrics }, config), 'R2').violations).toBe(5)
++})
++
++it('marks costs complete only when both are', () => {
++  const incomplete = { unit: 'tokens' as const, total: 100, complete: false }
++  expect(detailOf(explainGate({ ...base, cost: incomplete }, good, config), 'R3').complete).toBe(false)
++  expect(detailOf(explainGate(base, { ...good, cost: incomplete }, config), 'R3').complete).toBe(false)
++})
++
++it('nulls the ceiling for a malformed baseline cost or a non-finite ceiling', () => {
++  const ceiling = (total: number, rho = 0.5) =>
++    detailOf(explainGate({ ...base, cost: { unit: 'tokens', total, complete: true } }, good, { rho }), 'R3').ceiling
++  for (const total of [-1, 1.5, Number.NaN, Number.POSITIVE_INFINITY, Number.MAX_SAFE_INTEGER + 1]) expect(ceiling(total)).toBe(null)
++  expect(ceiling(100, Number.NaN)).toBe(null)
++  expect(ceiling(100, Number.POSITIVE_INFINITY)).toBe(null)
++  expect(ceiling(Number.MAX_SAFE_INTEGER, Number.MAX_VALUE)).toBe(null)
++  expect(ceiling(0)).toBe(0)
++  const malformed = explainGate(base, { ...good, cost: { unit: 'tokens', total: -1, complete: true } }, config)
++  expect(detailOf(malformed, 'R3')).toEqual({ baselineCost: 100, candidateCost: -1, ceiling: 150, complete: true })
++})
++
++it('freezes the list, each entry and each detail without freezing the inputs', () => {
++  const entries = explainGate(base, good, config)
++  expect(Object.isFrozen(entries)).toBe(true)
++  for (const entry of entries) {
++    expect(Object.isFrozen(entry)).toBe(true)
++    expect(Object.isFrozen(entry.detail)).toBe(true)
++  }
++  expect(Object.isFrozen(good.requiredExecutions)).toBe(false)
++})
+diff --git a/types/gate/explain.d.ts b/types/gate/explain.d.ts
+new file mode 100644
+index 0000000..2cd6397
+--- /dev/null
++++ b/types/gate/explain.d.ts
+@@ -0,0 +1,42 @@
++/**
++ * Per-rule explanation of a gate evaluation for reports. It never decides: `holds` comes from the rule objects, and
++ * `detail` echoes the inputs each rule looks at.
++ */
++import type { GateBaselineInput, GateCandidateInput, GateConfig, GateRequiredExecutions } from './gate.ts';
++import { type GateRuleId } from './rules.ts';
++export interface GateRuleDetails {
++    readonly R1: {
++        readonly heldIn: number;
++        readonly heldOut: number;
++        readonly samePlan: boolean;
++    };
++    readonly R2: {
++        readonly violations: number;
++    };
++    readonly R3: {
++        readonly baselineCost: number;
++        readonly candidateCost: number;
++        /** Null when the baseline cost is not a non-negative safe integer or the ceiling is not finite. */
++        readonly ceiling: number | null;
++        readonly complete: boolean;
++    };
++    readonly R4: {
++        readonly admissible: boolean;
++        readonly toolTestsGreen: boolean;
++    };
++    readonly R5: Readonly<GateRequiredExecutions>;
++}
++/** One entry per applied rule; `id` selects the shape of `detail`. */
++export type GateRuleExplanation = {
++    [Id in GateRuleId]: {
++        readonly id: Id;
++        readonly statement: string;
++        readonly holds: boolean;
++        readonly detail: GateRuleDetails[Id];
++    };
++}[GateRuleId];
++/**
++ * Explain every rule that `gateRulesFor(config.ablation)` applies, in reporting order. Unlike `evaluateGate`, it does
++ * not validate `config.rho`. The result is frozen: the list, each entry and each detail.
++ */
++export declare function explainGate(baseline: GateBaselineInput, candidate: GateCandidateInput, config: GateConfig): readonly GateRuleExplanation[];
+diff --git a/types/gate/index.d.ts b/types/gate/index.d.ts
+index f36d08b..66be834 100644
+--- a/types/gate/index.d.ts
++++ b/types/gate/index.d.ts
+@@ -1,3 +1,4 @@
+ export { areRequiredExecutionsComplete, GATE_VERSION, canonicalCampaignMetricsDigest, evaluateGate, evaluateGateRules, metricsFromPartitionSnapshot, type GateAblationConfig, type GateBaselineInput, type GateCandidateInput, type GateConfig, type GateDecision, type GateEvaluationResult, type GateHeldMetrics, type GatePlanContext, type GateRequiredExecutions, type PartitionCampaignMetrics, } from './gate.ts';
+ export { DSL_CHECKPOINT_REGRESSION, SEALED_PARTITION_CONSUMED, promoteAcceptedCandidate, prepareAcceptedCandidate, parsePreparedPromotion, commitPreparedPromotion, type PreparedPromotion, reconcilePointerWithLedger, latestVerifiedPromotion, type VerifiedPromotion, rollbackAfterGateRegression, assertRollbackTargetMark, reconcileRollbackWithLedger, type GatePromotionContext, type GatePromotionOutcome, type PromotionReconcileHint, type GateRollbackContext, type GateRollbackOutcome, } from './promote.ts';
+ export { PRODUCTION_GATE_RULES, R1_NO_REGRESSION, R2_NO_VIOLATIONS, R3_COST_CEILING, R4_ADMISSIBLE, R5_COMPLETE, gateDeltas, gateRulesFor, requiredExecutionsComplete, type GateRule, type GateRuleId, } from './rules.ts';
++export { explainGate, type GateRuleDetails, type GateRuleExplanation } from './explain.ts';

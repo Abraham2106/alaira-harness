@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f7-01-outage-summary",
+  "version": "1.0.1",
+  "title": "Summarize an outage for a status page",
+  "modality": "text",
+  "input": {
+    "instructions": "Summarize the outage in ticket.txt for a status page. State the ticket id exactly as written, name the affected service, and give both times of the outage window exactly as written. Do not mention anything unrelated to the outage.\n\nOutput: plain text only. At most two lines.",
+    "fixtures": {
+      "ticket.txt": "Ticket INC-311. Between 02:10 and 02:45 the search service was unavailable after a bad configuration push. Traffic was rerouted to the backup region at 02:45. Customers saw empty results. Unrelated: the cafeteria menu changed this week.\n"
+    }
+  },
+  "verifier": {
+    "kind": "text-checks",
+    "required": [
+      "INC-311",
+      "02:10",
+      "02:45"
+    ],
+    "forbidden": [
+      "cafeteria",
+      "menu"
+    ],
+    "maxLines": 2
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

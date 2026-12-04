@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f8-02-query-closing",
+  "version": "1.0.0",
+  "title": "Close a query with availability",
+  "modality": "text",
+  "input": {
+    "instructions": "Reply with JSON containing status, item and available_until. The source confirms availability; use status available and copy the deadline date.",
+    "fixtures": {
+      "query.txt": "Spare part ZK-4 is reserved for this order until 2026-12-19 inclusive.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "available",
+      "item": "ZK-4",
+      "available_until": "2026-12-19"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

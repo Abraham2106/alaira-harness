@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f7-02-lote-semilla",
+  "version": "1.0.0",
+  "title": "Extraer campos de una ficha de semillas",
+  "modality": "text",
+  "input": {
+    "instructions": "Extrae JSON cultivar, lote, fecha_cosecha y germinacion_pct. No uses la fecha de recepción como fecha de cosecha.",
+    "fixtures": {
+      "ficha.txt": "Cultivar: Amaranto Sol-6\nLote: AS6-240\nCosecha: 2026-10-28\nRecibido en bodega: 2026-11-02\nGerminación: 91 %\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "cultivar": "Amaranto Sol-6",
+      "lote": "AS6-240",
+      "fecha_cosecha": "2026-10-28",
+      "germinacion_pct": 91
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

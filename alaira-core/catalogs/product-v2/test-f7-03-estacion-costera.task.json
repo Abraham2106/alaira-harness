@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f7-03-estacion-costera",
+  "version": "1.0.0",
+  "title": "Extraer riesgo principal de estación costera",
+  "modality": "text",
+  "input": {
+    "instructions": "Responde JSON con station, tide_window y top_risk. Copia station y tide_window; el riesgo principal se califica semánticamente.",
+    "fixtures": {
+      "nota.txt": "Estación: Punta Arena 4. Ventana: 06:10-07:00. La torre de transmisión perdió el anclaje norte y habrá ráfagas durante la madrugada. El muestreador secundario espera limpieza, pero hay otro disponible.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "station": "Punta Arena 4",
+      "tide_window": "06:10-07:00"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

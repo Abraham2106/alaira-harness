@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "at": "2026-11-07T07:39:34.222Z",
+  "checks": [
+    {
+      "name": "four-local-model-drivers-cold",
+      "passed": true,
+      "qvacChecked": false,
+      "lmStudioConnected": false
+    },
+    {
+      "name": "settings-form-valid-write-invalid-rollback",
+      "passed": true
+    },
+    {
+      "name": "shipped-web-gateway-session-tool",
+      "passed": true,
+      "anonymousStatus": 401,
+      "durationMs": 1832,
+      "pageRecordCount": 28,
+      "browserInteraction": false
+    }
+  ],
+  "nativeModel": true,
+  "baseline": false,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "requestedContext": 16384,
+  "syntheticGateway": true,
+  "model": {
+    "name": "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+    "sha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612",
+    "size": 6180446208
+  },
+  "webStage": "completed",
+  "localDrivers": [
+    {
+      "id": "alaira-llamacpp",
+      "kind": "model",
+      "disposing": false
+    },
+    {
+      "id": "alaira-ollama",
+      "kind": "model",
+      "disposing": false
+    },
+    {
+      "id": "alaira-qvac",
+      "kind": "model",
+      "disposing": false
+    },
+    {
+      "id": "alaira-lmstudio",
+      "kind": "model",
+      "disposing": false
+    }
+  ],
+  "standardToolNames": [
+    "working_directory",
+    "read",
+    "write",
+    "edit",
+    "glob",
+    "grep",
+    "job_output",
+    "job_list",
+    "job_kill",
+    "skill",
+    "web_search",
+    "web_fetch",
+    "artifact",
+    "present",
+    "pwsh",
+    "read_image",
+    "send_message",
+    "interrupt_agent",
+    "list_agents",
+    "todo_write",
+    "workflow",
+    "get_goal",
+    "create_goal",
+    "update_goal",
+    "ask_user_question",
+    "exit_plan_mode",
+    "subagent_fork",
+    "schedule_create",
+    "schedule_list",
+    "schedule_delete",
+    "schedule_update",
+    "subagent"
+  ],
+  "webAudit": [
+    {
+      "action": "session-admission",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    },
+    {
+      "action": "read",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "read",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    },
+    {
+      "action": "echo_probe",
+      "phase": "decision",
+      "result": "deny",
+      "origin": "local"
+    },
+    {
+      "action": "echo_probe",
+      "phase": "outcome",
+      "result": "deny",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    }
+  ],
+  "beforeGpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "totalMiB": 4096,
+    "usedMiB": 234
+  },
+  "nativeStage": "completed",
+  "loadMs": 42555,
+  "configuration": {
+    "contextWindow": 16384,
+    "contextWindowSource": "native",
+    "device": "NVIDIA GeForce RTX 2050",
+    "maxTokens": 1024
+  },
+  "loadedGpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "totalMiB": 4096,
+    "usedMiB": 3099
+  },
+  "evaluation": {
+    "passed": true,
+    "kind": "native-model-mediator-observation",
+    "nativeModel": true,
+    "baseline": false,
+    "durationMs": 5000,
+    "driver": {
+      "apiVersion": 1,
+      "id": "alaira-llamacpp",
+      "kind": "model",
+      "implementation": {
+        "name": "alaira-llamacpp-bridge",
+        "version": "1"
+      },
+      "tools": "declarative"
+    },
+    "steps": 2,
+    "verification": {
+      "taskId": "text-greeting",
+      "taskVersion": "1.0.0",
+      "manifestHash": "0c96f51f1f2904a326a58f10bc9d2ecea8e02fc15a9162b12b0db4452accf796",
+      "inputHash": "de0e0c3fd9edce60a449277162a8bad3c2f87d50ae19a0506caa0a805f05c88b",
+      "artifactHash": "c5e89517f685efec66160118188ae08e5440f4004b766bf09646e35440a3f5a9",
+      "evidenceKind": "synthetic",
+      "baseline": false,
+      "status": "pass",
+      "detail": null,
+      "checks": [
+        {
+          "id": "text.exact",
+          "status": "pass",
+          "detail": null
+        }
+      ],
+      "metric": {
+        "name": "exact-match",
+        "unit": "ratio"
+      },
+      "metricValue": 1
+    },
+    "nativeRuns": [
+      {
+        "state": "completed",
+        "epoch": 1,
+        "cleanupConfirmed": true,
+        "outputHash": "dc8422a5f4637161633dc472839eb3ad7e1a5db9763c65011ed5c63ef2423e92"
+      }
+    ],
+    "audit": [
+      {
+        "sequence": 12,
+        "operation": "07d3e6c4-7992-4d5d-9c0d-2b88724e2165",
+        "action": "evaluation-model",
+        "phase": "decision",
+        "result": "allow"
+      },
+      {
+        "sequence": 13,
+        "operation": "07d3e6c4-7992-4d5d-9c0d-2b88724e2165",
+        "action": "evaluation-model",
+        "phase": "outcome",
+        "result": "success"
+      },
+      {
+        "sequence": 14,
+        "operation": "94bb6f61-6797-4953-8324-95ed464eb729",
+        "action": "evaluation-tool",
+        "phase": "decision",
+        "result": "allow"
+      },
+      {
+        "sequence": 15,
+        "operation": "94bb6f61-6797-4953-8324-95ed464eb729",
+        "action": "evaluation-tool",
+        "phase": "outcome",
+        "result": "success"
+      },
+      {
+        "sequence": 16,
+        "operation": "60de2d28-7cad-4faa-9433-9ddbfb13a13a",
+        "action": "evaluation-model",
+        "phase": "decision",
+        "result": "allow"
+      },
+      {
+        "sequence": 17,
+        "operation": "60de2d28-7cad-4faa-9433-9ddbfb13a13a",
+        "action": "evaluation-model",
+        "phase": "outcome",
+        "result": "success"
+      }
+    ],
+    "routedRequestToolNames": [],
+    "request": {
+      "system": "TASK RULES: Execute requested scripts using run_isolated before writing a final answer. Never simulate tool execution. After a successful tool result, return only its stdout verbatim.",
+      "temperature": 0,
+      "maxTokens": 1024,
+      "prompt": "Use run_isolated exactly once with script printf \"Hello, Alaira!\". Then reply with exactly its stdout and nothing else. No explanations."
+    }
+  },
+  "cleanupState": "unloaded",
+  "afterGpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "totalMiB": 4096,
+    "usedMiB": 234
+  },
+  "webHostExited": true,
+  "processRangeEmpty": true,
+  "exitCode": 0,
+  "homeRemoved": true
+}

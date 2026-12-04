@@ -1,0 +1,33 @@
+{
+  "status": 200,
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "reasoning": "The user wants to call the `read` tool to read a specific file named `alaira-tool-check.txt`.\nI need to use the `read` function with the `path` argument set to `alaira-tool-check.txt`.",
+        "tool_calls": [
+          {
+            "id": "call_cbi339xu",
+            "index": 0,
+            "type": "function",
+            "function": {
+              "name": "read",
+              "arguments": "{\"path\":\"alaira-tool-check.txt\"}"
+            }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 74,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens": 78,
+    "total_tokens": 152
+  }
+}

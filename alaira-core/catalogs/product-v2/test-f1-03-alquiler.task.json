@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f1-03-alquiler",
+  "version": "1.0.0",
+  "title": "Estado de devolución de equipo",
+  "modality": "text",
+  "input": {
+    "instructions": "Responde JSON con asset_tag, returned y condition. Usa returned como booleano y condition como intacto, dañado o sin_revisar.",
+    "fixtures": {
+      "devolucion.txt": "Activo: CAM-044. Recibido hoy por bodega. Sin golpes visibles; lente y batería completos.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "asset_tag": "CAM-044",
+      "returned": true,
+      "condition": "intacto"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

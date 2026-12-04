@@ -1,0 +1,53 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f4-02-capacity",
+  "version": "1.0.1",
+  "title": "Assign jobs to days with capacity",
+  "modality": "text",
+  "input": {
+    "instructions": "Assign jobs in arrival order to days with remaining capacity. JSON with assignments (a list of objects with job and day, in arrival order; day is the day number, 1 or 2) and unused_hours (a list with the free hours of each day, in day order). Each day holds 6 hours; a job cannot be split.",
+    "fixtures": {
+      "jobs.txt": "Day 1 and day 2: 6 h each. Arrival: A (4 h), B (2 h), C (3 h), D (3 h).\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "assignments": [
+        {
+          "job": "A",
+          "day": 1
+        },
+        {
+          "job": "B",
+          "day": 1
+        },
+        {
+          "job": "C",
+          "day": 2
+        },
+        {
+          "job": "D",
+          "day": 2
+        }
+      ],
+      "unused_hours": [
+        0,
+        0
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

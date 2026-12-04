@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f8-05-code-not-included",
+  "version": "1.0.1",
+  "title": "Ask only for the missing authorization code",
+  "modality": "text",
+  "input": {
+    "instructions": "The pickup requires a delivery point and an authorization code. Reply with JSON containing status (needs_clarification when a piece of data is missing), missing_field (the name of the missing data, in lowercase) and question. If only the code is missing, do not invent it and do not ask for the delivery point again.",
+    "fixtures": {
+      "pickup.txt": "Delivery point: window 3 of the Civic Center. Authorization code: not provided.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "needs_clarification",
+      "missing_field": "authorization code"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

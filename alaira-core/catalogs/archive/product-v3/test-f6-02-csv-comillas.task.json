@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f6-02-csv-comillas",
+  "version": "1.0.1",
+  "title": "Leer punto y coma dentro de comillas",
+  "modality": "text",
+  "input": {
+    "instructions": "Interpreta CSV con separador punto y coma. El punto y coma dentro de comillas es parte del campo. Responde JSON con la clave rows: una lista, en orden de origen, de objetos con codigo y observacion.",
+    "fixtures": {
+      "muestras.csv": "codigo;observacion\nR-1;\"fisura; superficial\"\nR-2;sin daño\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "rows": [
+        {
+          "codigo": "R-1",
+          "observacion": "fisura; superficial"
+        },
+        {
+          "codigo": "R-2",
+          "observacion": "sin daño"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

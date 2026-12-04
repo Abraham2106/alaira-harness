@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "runId": "product-v1-local",
+  "roots": {
+    "evaluator": "C:/alaira-evidence/product"
+  },
+  "suiteDirectory": "C:/repos/alaira-core/catalogs/product-v1",
+  "reservedCatalogDirectory": "C:/repos/alaira-core/catalogs/confirmatory-alaira-owned",
+  "profileDirectory": "C:/repos/alaira-core/docs/evals-producto/perfiles/raw-json",
+  "host": {
+    "kind": "llama.cpp",
+    "command": "C:/alaira-models/llama-server.exe",
+    "device": "Vulkan1",
+    "routes": [
+      {
+        "key": "qwen-05",
+        "weights": "C:/alaira-models/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+        "baseUrl": "http://127.0.0.1:18641"
+      },
+      {
+        "key": "qwen-15",
+        "weights": "C:/alaira-models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "baseUrl": "http://127.0.0.1:18642"
+      }
+    ]
+  },
+  "gpu": {
+    "lockPath": "C:/ah/gpu.lock"
+  },
+  "variants": [
+    {
+      "key": "qwen-05",
+      "provider": "llama.cpp",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "maxTokens": 384,
+      "pricing": {
+        "kind": "local"
+      }
+    },
+    {
+      "key": "qwen-15",
+      "provider": "llama.cpp",
+      "model": "qwen2.5-1.5b-instruct-q4_k_m",
+      "maxTokens": 384,
+      "pricing": {
+        "kind": "local"
+      }
+    }
+  ],
+  "judge": {
+    "kind": "loopback",
+    "baseUrl": "http://127.0.0.1:18643",
+    "provider": "llama.cpp",
+    "model": "nemotron-bolt-e4b-q4-k-m",
+    "weights": "C:/alaira-models/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+    "gpuLayers": "auto"
+  },
+  "turnTimeoutMs": 120000,
+  "repository": "C:/repos/alaira-core"
+}

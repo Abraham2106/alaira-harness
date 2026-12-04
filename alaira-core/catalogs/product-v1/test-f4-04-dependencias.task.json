@@ -1,0 +1,37 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f4-04-dependencias",
+  "version": "1.0.0",
+  "title": "Ordenar tareas con dependencias y empate",
+  "modality": "text",
+  "input": {
+    "instructions": "Devuelve JSON con order. Respeta dependencias; si dos tareas están disponibles a la vez, elige primero el código alfabéticamente menor.",
+    "fixtures": {
+      "tareas.txt": "P requiere que R termine. Q requiere que R termine. R no tiene requisito. S requiere que P y Q terminen.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "order": [
+        "R",
+        "P",
+        "Q",
+        "S"
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

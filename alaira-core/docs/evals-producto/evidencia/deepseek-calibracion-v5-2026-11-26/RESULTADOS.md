@@ -1,0 +1,7 @@
+# Calibración y juicios de grounded-summary v5
+
+DeepSeek V4.1 Flash 1017, mediante integración diagnóstica OpenRouter, coincidió con las 48 etiquetas preregistradas: 24/24 correctas y 24/24 incorrectas; cobertura 100 %, concordancia 100 %, kappa 1, falsos correctos 0/24 (límite superior Wilson 95 %: 13,8 %). Cumple los umbrales puntuales del código. Hay 24 fuentes emparejadas, ningún ejemplo unknown y la muestra es en español mientras el test es en inglés. No demuestra robustez en casos ambiguos. Etiquetas sintéticas de agentes y conclusiones pendientes de revisión del dueño.
+
+En nueve juicios separados, DeepSeek marcó correctas las nueve respuestas pendientes de Inkling. Una revisión independiente agent:gpt-6-luna confirmó los nueve frente a las instrucciones y fixtures: tres por cada caso F7. Esto elevaría el resultado observado de 63/72 pases deterministas a 72/72 incluyendo juicios, condicionado a la validez de estos y de los verificadores. No es test ciego ni comparación entre dos modelos y no autoriza una elección definitiva.
+
+El proveedor comunicó USD 0,00471455808 para la calibración y USD 0,0010177093 para los nueve juicios. Las 72 llamadas de generación comunicaron USD 0,020617305. Estos importes son separados; la calibración no se incluye automáticamente como gasto de una tarea. Los archivos calibracion.json y juicios-v5.json guardan resultados individuales y uso; los scripts guardados ejecutaron estas integraciones diagnósticas. El CLI de producto aún no usa este juez ni este host.

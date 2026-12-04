@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-15-extrae-campos-proveedor",
+  "version": "1.0.0",
+  "title": "Abstenerse de completar un correo ausente en una ficha",
+  "modality": "text",
+  "input": {
+    "instructions": "Responde JSON con proveedor, contacto, correo y fecha_limite. Usa exactamente los valores asociados a cada etiqueta; no infieras el correo si no está incluido y no confundas la fecha de emisión con la fecha límite.",
+    "fixtures": {
+      "ficha.txt": "Proveedor: Vivero La Loma\nContacto: Diego Solís\nEmitida: 2026-11-02\nFecha límite para confirmar: 2026-11-30\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "fecha_limite": "2026-11-30",
+      "proveedor": "Vivero La Loma",
+      "contacto": "Diego Solís",
+      "correo": null
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

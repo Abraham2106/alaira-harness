@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f1-05-encargado-ausente",
+  "version": "1.0.0",
+  "title": "No inventar a la persona responsable",
+  "modality": "text",
+  "input": {
+    "instructions": "Responde JSON con ticket, responsable y estado. Si el parte no nombra a una persona responsable, usa responsable null y estado sin_asignar.",
+    "fixtures": {
+      "parte.txt": "Ticket AC-390. Área: archivo histórico. Guardia asignada: turno nocturno.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "ticket": "AC-390",
+      "responsable": null,
+      "estado": "sin_asignar"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

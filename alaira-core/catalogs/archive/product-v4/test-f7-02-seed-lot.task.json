@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f7-02-seed-lot",
+  "version": "1.0.0",
+  "title": "Extract a seed lot sheet",
+  "modality": "text",
+  "input": {
+    "instructions": "Extract JSON cultivar, lot, harvest_date and germination_pct. Do not use the receipt date as the harvest date.",
+    "fixtures": {
+      "sheet.txt": "Cultivar: Amaranth Sol-6\nLot: AS6-240\nHarvest: 2026-10-28\nReceived at warehouse: 2026-11-02\nGermination: 91 %\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "cultivar": "Amaranth Sol-6",
+      "lot": "AS6-240",
+      "harvest_date": "2026-10-28",
+      "germination_pct": 91
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

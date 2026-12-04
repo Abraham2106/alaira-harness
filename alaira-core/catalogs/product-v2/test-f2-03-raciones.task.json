@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f2-03-raciones",
+  "version": "1.0.0",
+  "title": "Escalar cantidades de una receta",
+  "modality": "text",
+  "input": {
+    "instructions": "Escala la receta de 4 a 10 porciones. Responde JSON con flour_g, water_ml y salt_g multiplicando cada ingrediente por el mismo factor.",
+    "fixtures": {
+      "receta.txt": "Para 4 porciones: harina 320 g, agua 240 ml, sal 8 g.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "flour_g": 800,
+      "water_ml": 600,
+      "salt_g": 20
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

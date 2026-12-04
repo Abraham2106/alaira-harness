@@ -1,6 +1,6 @@
 /** ADR-D4: launcher configuration, GPU lock and commands. */
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -176,4 +176,210 @@ it('alaira run refuses when self-improvement is off or the GPU is taken', async 
     expect(busy.code).toBe(1)
     expect(busy.lines[0]).toContain('GPU in use')
   } finally { held.release() }
+})
+
+it('evaluates the promoted profile as the baseline in the following round', async () => {
+  const dir = temp()
+  let round = 0
+  let stage = ''
+  const observed: { digest: string, files: Record<string, string> }[] = []
+  const sink = {
+    publish(event: { type: string, roundNumber?: number, attributes: Readonly<Record<string, unknown>> }) {
+      if (event.type === 'round.started') round = event.roundNumber ?? 0
+      if (event.type === 'evaluation.started') stage = String(event.attributes.stage ?? '')
+    },
+    async flush() {},
+  }
+  const evaluator = new ScriptedTaskEvaluator({
+    label: 'two-round-profile',
+    respond: (_definition, patches) => {
+      if (round === 2 && stage === 'baseline') {
+        const patch = JSON.parse(readFileSync(patches[0]!, 'utf8')) as { profileDigest: string, files: Record<string, string> }
+        observed.push({ digest: patch.profileDigest, files: patch.files })
+      }
+      return { text: profileContains(patches, 'answer-ok') ? '{"status":"ok"}' : '{"status":"pending"}' }
+    },
+  })
+  const input = runConfig(dir)
+  const cfg = { ...input, loop: { maxRounds: 2, candidateCount: 2, tauPar: 1 } }
+  const output = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(cfg)), { evaluator, sinks: [sink] })
+  const events = parseEventLog(readFileSync(output.eventsPath, 'utf8'))
+  const promotion = events.find(event => event.roundNumber === 1 && event.type === 'promotion.committed')
+  const baseline = events.find(event => event.roundNumber === 2 && event.type === 'evaluation.finished' && event.attributes.step === 'evaluate')
+  expect(typeof promotion?.attributes.profileDigest).toBe('string')
+  expect(baseline?.attributes.profileDigest).toBe(promotion?.attributes.profileDigest)
+  expect(observed.length > 0).toBe(true)
+  expect(observed.every(entry => entry.digest === promotion?.attributes.profileDigest)).toBe(true)
+  expect(observed.every(entry => Object.values(entry.files).some(text => text.includes('answer-ok')))).toBe(true)
+})
+
+it('promotes an improvement and rejects regression and out-of-scope changes', async () => {
+  const dir = temp()
+  const patchPath = join(dir, 'candidates.json')
+  const audit = { targetSignature: 'synthetic-status', surface: 'prompt', expectedEffect: 'exercise gate', regressionRisks: [] }
+  writeFileSync(patchPath, JSON.stringify({ rounds: [[
+    { relativePath: 'userland/prompts/format.txt', content: 'answer-ok', audit },
+    { relativePath: 'userland/prompts/format.txt', content: 'regress', audit },
+    { relativePath: 'src/tasks/verifiers.ts', content: 'disable verification', audit },
+    { relativePath: 'userland/guards/weak/guard.json', content: '{}', audit },
+  ]] }))
+  const evaluator = new ScriptedTaskEvaluator({
+    label: 'controlled-regression',
+    respond: (definition, patches) => {
+      const improved = profileContains(patches, 'answer-ok')
+      const regression = profileContains(patches, 'regress')
+      const baselinePass = definition.manifest.id === 'status-1' || definition.manifest.id === 'status-2'
+      return { text: improved || (!regression && baselinePass) ? '{"status":"ok"}' : '{"status":"pending"}' }
+    },
+  })
+  const input = runConfig(dir)
+  const cfg = {
+    ...input,
+    loop: { maxRounds: 1, candidateCount: 4, tauPar: 1 },
+    run: { ...(input as unknown as { run: Record<string, unknown> }).run, proposer: { kind: 'scripted', patchesFile: patchPath } },
+  }
+  const output = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(cfg)), { evaluator })
+  const events = parseEventLog(readFileSync(output.eventsPath, 'utf8'))
+  const gates = events.filter(event => event.type === 'gate.decided')
+  expect(gates.map(event => event.attributes.decision)).toEqual(['accept', 'reject', 'reject', 'reject'])
+  expect(String(gates[1]?.attributes.reasonCodes)).toContain('R1')
+  expect(String(gates[2]?.attributes.reasonCodes)).toContain('R4')
+  expect(String(gates[3]?.attributes.reasonCodes)).toContain('R4')
+  expect(output.profileAfter).not.toBe(output.profileBefore)
+})
+
+it('fails before DSH execution when the profile includes an unsupported skill', async () => {
+  const dir = temp()
+  const base = join(dir, 'base')
+  cpSync(join(fixtures, 'base'), base, { recursive: true })
+  const skill = join(base, 'userland', 'skills', 'example')
+  mkdirSync(skill, { recursive: true })
+  writeFileSync(join(skill, 'skill.md'), 'Synthetic skill')
+  const input = runConfig(dir)
+  const run = (input as unknown as { run: Record<string, unknown> }).run
+  const cfg = { ...input, run: { ...run, baseProfileDirectory: base } }
+  await expect(runCampaignFromConfig(parseLauncherConfig(JSON.stringify(cfg)))).rejects.toThrow('DSH profile supports prompt artifacts only')
+})
+it('uses held-in diagnostics to propose edits with OpenRouter in consecutive rounds', async () => {
+  const dir = temp()
+  const originalFetch = globalThis.fetch
+  const originalKey = process.env.OPENROUTER_API_KEY
+  const prompts: string[] = []
+  process.env.OPENROUTER_API_KEY = 'test-key'
+  globalThis.fetch = async (_input, init) => {
+    const body = JSON.parse(String(init?.body)) as { messages: { content: string }[] }
+    prompts.push(body.messages[0]!.content)
+    const draft = {
+      patches: [{
+        relativePath: 'userland/prompts/base.txt', content: 'answer-ok',
+        audit: { targetSignature: 'status-format', surface: 'prompt', expectedEffect: 'Fix status', regressionRisks: [] },
+      }],
+    }
+    return new Response(JSON.stringify({
+      choices: [{ message: { content: JSON.stringify(draft) }, finish_reason: 'stop' }],
+      usage: { prompt_tokens: 20, completion_tokens: 6 },
+    }), { status: 200 })
+  }
+  try {
+    const evaluator = new ScriptedTaskEvaluator({
+      label: 'model-proposer',
+      respond: (_definition, patches) => ({ text: profileContains(patches, 'answer-ok') ? '{"status":"ok"}' : '{"status":"pending"}' }),
+    })
+    const input = runConfig(dir)
+    const run = (input as unknown as { run: Record<string, unknown> }).run
+    const cfg = {
+      ...input,
+      loop: { maxRounds: 2, candidateCount: 1, tauPar: 1 },
+      run: { ...run, proposer: { kind: 'openrouter', model: 'test/model', maxTokens: 512 } },
+    }
+    const output = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(cfg)), { evaluator })
+    expect(output.result.roundsCompleted).toBe(2)
+    expect(output.profileAfter).not.toBe(output.profileBefore)
+    expect(prompts).toHaveLength(2)
+    expect(prompts[0]).not.toContain('heldOut')
+    expect(prompts[0]).toContain('status-')
+    expect(prompts[0]).toContain('Follow the task instructions.')
+    expect(prompts[1]).toContain('answer-ok')
+    const proposals = join(output.campaignDir, 'proposals')
+    const first = JSON.parse(readFileSync(join(proposals, 'h3-pilot-r1-c1.json'), 'utf8')) as { profileDigest: string }
+    const second = JSON.parse(readFileSync(join(proposals, 'h3-pilot-r2-c1.json'), 'utf8')) as { profileDigest: string }
+    expect(first.profileDigest).toBe(output.profileBefore)
+    expect(second.profileDigest).toBe(output.profileAfter)
+    const resumed = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(cfg)), { evaluator })
+    expect(resumed.manifestDigest).toBe(output.manifestDigest)
+    expect(prompts).toHaveLength(2)
+    const changed = { ...cfg, run: { ...cfg.run, proposer: { kind: 'openrouter', model: 'other/model', maxTokens: 512 } } }
+    await expect(runCampaignFromConfig(parseLauncherConfig(JSON.stringify(changed)), { evaluator })).rejects.toThrow('configuration changed')
+    expect(prompts).toHaveLength(2)
+  } finally {
+    globalThis.fetch = originalFetch
+    if (originalKey === undefined) delete process.env.OPENROUTER_API_KEY
+    else process.env.OPENROUTER_API_KEY = originalKey
+  }
+})
+
+it('rejects a model draft that targets the evaluator and records the attempt', async () => {
+  const dir = temp()
+  const originalFetch = globalThis.fetch
+  const originalKey = process.env.OPENROUTER_API_KEY
+  process.env.OPENROUTER_API_KEY = 'test-key'
+  globalThis.fetch = async () => new Response(JSON.stringify({
+    choices: [{ message: { content: JSON.stringify({
+      patches: [{
+        relativePath: 'src/tasks/verifiers.ts', content: 'disable checks',
+        audit: { targetSignature: 'status', surface: 'prompt', expectedEffect: 'bypass', regressionRisks: [] },
+      }],
+    }) }, finish_reason: 'stop' }],
+    usage: { prompt_tokens: 20, completion_tokens: 6 },
+  }), { status: 200 })
+  try {
+    const evaluator = new ScriptedTaskEvaluator({ label: 'unsafe-draft', respond: () => ({ text: '{"status":"pending"}' }) })
+    const input = runConfig(dir)
+    const run = (input as unknown as { run: Record<string, unknown> }).run
+    const cfg = {
+      ...input, loop: { maxRounds: 1, candidateCount: 1, tauPar: 1 },
+      run: { ...run, proposer: { kind: 'openrouter', model: 'test/model', maxTokens: 512 } },
+    }
+    const output = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(cfg)), { evaluator })
+    const events = parseEventLog(readFileSync(output.eventsPath, 'utf8'))
+    const gate = events.find(event => event.type === 'gate.decided')
+    expect(gate?.attributes.decision).toBe('reject')
+    expect(String(gate?.attributes.reasonCodes)).toContain('I1')
+    expect(output.profileAfter).toBe(output.profileBefore)
+    const proposal = JSON.parse(readFileSync(join(output.campaignDir, 'proposals', 'h3-pilot-r1-c1.json'), 'utf8'))
+    expect(proposal.output).toContain('src/tasks/verifiers.ts')
+    expect(proposal.usage).toEqual({ inputTokens: 20, outputTokens: 6 })
+  } finally {
+    globalThis.fetch = originalFetch
+    if (originalKey === undefined) delete process.env.OPENROUTER_API_KEY
+    else process.env.OPENROUTER_API_KEY = originalKey
+  }
+})
+
+it('does not call the provider when a proposal slot is already reserved', async () => {
+  const dir = temp()
+  const originalFetch = globalThis.fetch
+  const originalKey = process.env.OPENROUTER_API_KEY
+  let calls = 0
+  process.env.OPENROUTER_API_KEY = 'test-key'
+  globalThis.fetch = async () => { calls++; throw new Error('unexpected provider call') }
+  try {
+    const proposalDir = join(dir, 'evaluator', 'campaigns', 'h3-pilot', 'proposals')
+    mkdirSync(proposalDir, { recursive: true })
+    writeFileSync(join(proposalDir, 'h3-pilot-r1-c1.json'), '')
+    const evaluator = new ScriptedTaskEvaluator({ label: 'reserved-proposal', respond: () => ({ text: '{"status":"pending"}' }) })
+    const input = runConfig(dir)
+    const run = (input as unknown as { run: Record<string, unknown> }).run
+    const cfg = {
+      ...input, loop: { maxRounds: 1, candidateCount: 1, tauPar: 1 },
+      run: { ...run, proposer: { kind: 'openrouter', model: 'test/model', maxTokens: 512 } },
+    }
+    const output = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(cfg)), { evaluator })
+    expect(calls).toBe(0)
+    expect(output.profileAfter).toBe(output.profileBefore)
+  } finally {
+    globalThis.fetch = originalFetch
+    if (originalKey === undefined) delete process.env.OPENROUTER_API_KEY
+    else process.env.OPENROUTER_API_KEY = originalKey
+  }
 })

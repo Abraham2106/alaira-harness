@@ -1,0 +1,28 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f4-01-common-slot",
+  "version": "1.0.1",
+  "title": "Find the earliest shared meeting slot",
+  "modality": "text",
+  "input": {
+    "instructions": "Find the earliest start time of a 30-minute meeting that fits entirely inside every person's free windows listed in availability.txt (24-hour times, same day).\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- start (string in HH:MM format)\nFormat example (different data, shape only): {\"start\":\"09:30\"}",
+    "fixtures": {
+      "availability.txt": "Ana: 09:00-11:00, 14:00-16:00\nBen: 10:00-12:00, 14:30-17:00\nCora: 10:30-13:00, 14:00-15:30\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "start": "10:30"
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

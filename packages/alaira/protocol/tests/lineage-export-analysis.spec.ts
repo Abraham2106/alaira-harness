@@ -9,8 +9,8 @@ import {
   evaluateSyntheticPairedStudy,
 } from '../src/lineage-export-analysis.ts'
 
-const workspace = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../../')
-const preregPath = join(workspace, 'archivo/planificacion/evidencias/G4-preregistration-2026-11-12.json')
+const workspace = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../')
+const preregPath = join(workspace, 'alaira/archivo/planificacion/evidencias/G4-preregistration-2026-11-12.json')
 
 it('consumes sanitized lineage JSONL and analyzes labeled synthetic pairs without writing prereg results', () => {
   const jsonl = [

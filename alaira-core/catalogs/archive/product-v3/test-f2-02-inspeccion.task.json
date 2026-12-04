@@ -1,0 +1,47 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f2-02-inspeccion",
+  "version": "1.0.1",
+  "title": "Agrupar hallazgos por zona",
+  "modality": "text",
+  "input": {
+    "instructions": "Agrupa hallazgos por zona en JSON con la clave zones: una lista ordenada alfabéticamente por zona. Cada elemento es un objeto con zone y findings (la lista de códigos de esa zona en orden de entrada).",
+    "fixtures": {
+      "hallazgos.txt": "Z-4: H-17\nZ-2: H-09\nZ-4: H-18\nZ-2: H-11\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "zones": [
+        {
+          "zone": "Z-2",
+          "findings": [
+            "H-09",
+            "H-11"
+          ]
+        },
+        {
+          "zone": "Z-4",
+          "findings": [
+            "H-17",
+            "H-18"
+          ]
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

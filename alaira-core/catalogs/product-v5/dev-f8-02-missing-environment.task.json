@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f8-02-missing-environment",
+  "version": "1.0.1",
+  "title": "Ask for the one missing field",
+  "modality": "text",
+  "input": {
+    "instructions": "A deploy request needs a service, a version and an environment. Check request.txt. Never guess a missing field.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- status (string): \"ready\" when all three are present, otherwise \"needs_info\"\n- service (string or null)\n- version (string or null)\n- environment (string or null)\n- missing (array of the missing field names; empty when nothing is missing)\nFormat example (different data, shape only): {\"status\":\"needs_info\",\"service\":\"api\",\"version\":null,\"environment\":\"prod\",\"missing\":[\"version\"]}",
+    "fixtures": {
+      "request.txt": "Deploy checkout version 3.2.1.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "needs_info",
+      "service": "checkout",
+      "version": "3.2.1",
+      "environment": null,
+      "missing": [
+        "environment"
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

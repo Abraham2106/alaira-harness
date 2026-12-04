@@ -1,0 +1,11 @@
+# Checkpoint 15 — Ornith oficial como candidato declarativo
+
+Fuentes revisadas: https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF y https://github.com/ornith-ai/Ornith-1. La tarjeta declara licencia MIT y GGUF para inferencia local; no se ejecutan scripts de entrenamiento, trust-remote-code ni instalación de otro motor. Metadata oficial obtenida por API: revisión abdd624b12ebf020b767fff532ff44fe552b28c3, archivo Ornith-1.5-9B-Q4_K_M.gguf, tamaño5780090816bytes, SHA25670c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6.
+
+Implementado: model-recipes.ts añade una definición portátil con fuente fijada, motores declarados llama.cpp/Ollama, tools declarado y vision desconocida. Precise coding temperature0.6/top_p0.95 del editor; thinking true. Contexto16384 y salida2048 son límites de aplicación sujetos al fitter, no parámetros de sus benchmarks. Top-k/min-p/penalties oficiales no soportados por este puente no se fingen aplicados. La plantilla embedded del GGUF se conserva; compatibilidad real requiere load/probe y herramientas. ModelDefinitions mezcla recetas iniciales con registro privado; el usuario gana por identidad o digest, evitando propiedad duplicada.
+
+Ran: tipos host y bundle exit0,271.52kB. API real /definitions contiene receta; descarga encolada por ruta existente con revisión fijada, SHA verificado al completar y pausa/reanudación existentes. No autoload. C libre inicial~37.9GB. No duplicar descarga.
+
+En curso: instancia aislada dsh3082, handle5619; observador handle70528 sigue el downloadId1670d575-4a96-489e-be6b-c3c5fa28269d. Estado observado downloading,1472989955/5780090816bytes (~25%). Progreso vivo en Ornith-download-2026-11-02.json. Antes de continuar hay que recuperar handles/estado autoritativo; un timeout no es fallo ni motivo para reiniciar. No cerrar la instancia antes de completar o pausar explícitamente. No afirmar SHA comprobado, carga, herramientas, velocidad o compatibilidad de4GB mientras no se observen.
+
+Pendiente: completar descarga y SHA, probar carga híbrida en RTX2050, respuesta/herramientas/perfil; no prometer que todo el9B cabe en VRAM. Ollama podrá importar el GGUF con la infraestructura existente, pero la receta de GGUF no se convierte automáticamente en parámetros de un manifiesto nativo. Objetivo general activo.

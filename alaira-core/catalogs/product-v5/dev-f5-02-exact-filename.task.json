@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f5-02-exact-filename",
+  "version": "1.0.0",
+  "title": "Respect a file name with spaces and capitals",
+  "modality": "files",
+  "input": {
+    "instructions": "Create only output/Release Notes 2026.md (keep the spaces and capital letters exactly) containing the single line \"Notes for the November release\" followed by a newline.",
+    "fixtures": {
+      "request.txt": "Please prepare the November release notes file.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/Release Notes 2026.md": {
+        "kind": "text",
+        "text": "Notes for the November release\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

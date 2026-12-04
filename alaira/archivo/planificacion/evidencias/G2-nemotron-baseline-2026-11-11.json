@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "at": "2026-11-11T09:16:57.351Z",
+  "kind": "model-baseline",
+  "nativeModel": true,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "requestedContext": 16384,
+  "checks": [
+    {
+      "name": "four-local-model-drivers-cold",
+      "passed": true,
+      "qvacChecked": false,
+      "lmStudioConnected": false
+    },
+    {
+      "name": "settings-form-valid-write-invalid-rollback",
+      "passed": true
+    },
+    {
+      "name": "shipped-web-gateway-session-tool",
+      "passed": true,
+      "anonymousStatus": 401,
+      "durationMs": 1436,
+      "pageRecordCount": 28,
+      "browserInteraction": false
+    }
+  ],
+  "model": {
+    "name": "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+    "sha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612",
+    "size": 6180446208
+  },
+  "webStage": "completed",
+  "localDrivers": [
+    {
+      "id": "alaira-llamacpp",
+      "kind": "model",
+      "disposing": false
+    },
+    {
+      "id": "alaira-ollama",
+      "kind": "model",
+      "disposing": false
+    },
+    {
+      "id": "alaira-qvac",
+      "kind": "model",
+      "disposing": false
+    },
+    {
+      "id": "alaira-lmstudio",
+      "kind": "model",
+      "disposing": false
+    }
+  ],
+  "standardToolNames": [
+    "working_directory",
+    "read",
+    "write",
+    "edit",
+    "glob",
+    "grep",
+    "job_output",
+    "job_list",
+    "job_kill",
+    "skill",
+    "web_search",
+    "web_fetch",
+    "artifact",
+    "present",
+    "pwsh",
+    "read_image",
+    "todo_write",
+    "send_message",
+    "interrupt_agent",
+    "list_agents",
+    "get_goal",
+    "create_goal",
+    "update_goal",
+    "ask_user_question",
+    "workflow",
+    "exit_plan_mode",
+    "subagent_fork",
+    "schedule_create",
+    "schedule_list",
+    "schedule_delete",
+    "schedule_update",
+    "subagent"
+  ],
+  "webAudit": [
+    {
+      "action": "session-admission",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    },
+    {
+      "action": "read",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "read",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    },
+    {
+      "action": "echo_probe",
+      "phase": "decision",
+      "result": "deny",
+      "origin": "local"
+    },
+    {
+      "action": "echo_probe",
+      "phase": "outcome",
+      "result": "deny",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    }
+  ],
+  "beforeGpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "totalMiB": 4096,
+    "usedMiB": 412
+  },
+  "nativeStage": "completed",
+  "loadMs": 32725,
+  "configuration": {
+    "contextWindow": 16384,
+    "contextWindowSource": "native",
+    "device": "NVIDIA GeForce RTX 2050",
+    "maxTokens": 1024,
+    "temperature": 0
+  },
+  "loadedGpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "totalMiB": 4096,
+    "usedMiB": 3275
+  },
+  "evaluation": {
+    "completed": true,
+    "kind": "model-baseline",
+    "catalogHash": "028a6022a7ddcf7e2703a799b14003cde1f3447fcc7cbc3d380d734596726f01",
+    "taskCount": 6,
+    "temperature": 0,
+    "maxTokens": 1024,
+    "repetitions": [
+      {
+        "repetition": 1,
+        "tasks": [
+          {
+            "id": "files-greeting",
+            "version": "1.0.0",
+            "modality": "files",
+            "status": "pass",
+            "metricValue": 1,
+            "manifestHash": "8a7e16d3683cbfabe5c22a2688f59eaf95fcc5329b38fc1c78094534c216bb39",
+            "artifactHash": "7d5b17bf3b402ffb72aae437332055383c7bf0dcb9eda03b0fd3d2ff0fad59ac",
+            "steps": 2,
+            "usage": null,
+            "durationMs": 2434
+          },
+          {
+            "id": "git-snapshot",
+            "version": "1.0.0",
+            "modality": "git-snapshot",
+            "status": "fail",
+            "metricValue": 0,
+            "manifestHash": "12bca3eaa2b51ac47078726936019f085f14e7b9a1b4365df650299c46a3c834",
+            "artifactHash": "8ce105dcf6e7d84f25cc88e3f991b65aeaa21ef85744b32841a1565c9d60361f",
+            "steps": 3,
+            "usage": null,
+            "durationMs": 4357
+          },
+          {
+            "id": "git-snapshot",
+            "version": "1.0.1",
+            "modality": "git-snapshot",
+            "status": "fail",
+            "metricValue": 0,
+            "manifestHash": "23ec81a78b885132306a2b29d735f0c9066da33c49c5c7f06881929f79d25e90",
+            "artifactHash": "5a96f526f6d7c9e0eec9d6565298f317992aa05f5f38cb732510551f303c418e",
+            "steps": 3,
+            "usage": null,
+            "durationMs": 3816
+          },
+          {
+            "id": "json-status",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "pass",
+            "metricValue": 1,
+            "manifestHash": "3c23d13ea4b8a0f4e51ebbcd0014eb1e817f495a997b7b8619f1730e4304e6c1",
+            "artifactHash": "f02b06afc45a4822e7a293daa6c15cc7469a676be3483d55ba8c400f6b4e8dea",
+            "steps": 1,
+            "usage": null,
+            "durationMs": 1006
+          },
+          {
+            "id": "text-checks",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "pass",
+            "metricValue": 1,
+            "manifestHash": "c3b938b2f7a23c8906458ee5223a71dcafc025596ecba22aff3551e11af9ed09",
+            "artifactHash": "d3fdffdb51775b9e8af81aa9b9de1cd2ade80b2f01c5bdf7a6624703155ba051",
+            "steps": 1,
+            "usage": null,
+            "durationMs": 2377
+          },
+          {
+            "id": "text-greeting",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "fail",
+            "metricValue": 0,
+            "manifestHash": "0c96f51f1f2904a326a58f10bc9d2ecea8e02fc15a9162b12b0db4452accf796",
+            "artifactHash": "3e1dcf9713b4d455d05c4d180d36aa52f3185a16ef58095bafde51578f76cd15",
+            "steps": 1,
+            "usage": null,
+            "durationMs": 538
+          }
+        ]
+      },
+      {
+        "repetition": 2,
+        "tasks": [
+          {
+            "id": "files-greeting",
+            "version": "1.0.0",
+            "modality": "files",
+            "status": "pass",
+            "metricValue": 1,
+            "manifestHash": "8a7e16d3683cbfabe5c22a2688f59eaf95fcc5329b38fc1c78094534c216bb39",
+            "artifactHash": "7d5b17bf3b402ffb72aae437332055383c7bf0dcb9eda03b0fd3d2ff0fad59ac",
+            "steps": 2,
+            "usage": null,
+            "durationMs": 3701
+          },
+          {
+            "id": "git-snapshot",
+            "version": "1.0.0",
+            "modality": "git-snapshot",
+            "status": "fail",
+            "metricValue": 0,
+            "manifestHash": "12bca3eaa2b51ac47078726936019f085f14e7b9a1b4365df650299c46a3c834",
+            "artifactHash": "8ce105dcf6e7d84f25cc88e3f991b65aeaa21ef85744b32841a1565c9d60361f",
+            "steps": 3,
+            "usage": null,
+            "durationMs": 4009
+          },
+          {
+            "id": "git-snapshot",
+            "version": "1.0.1",
+            "modality": "git-snapshot",
+            "status": "fail",
+            "metricValue": 0,
+            "manifestHash": "23ec81a78b885132306a2b29d735f0c9066da33c49c5c7f06881929f79d25e90",
+            "artifactHash": "5a96f526f6d7c9e0eec9d6565298f317992aa05f5f38cb732510551f303c418e",
+            "steps": 3,
+            "usage": null,
+            "durationMs": 4026
+          },
+          {
+            "id": "json-status",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "pass",
+            "metricValue": 1,
+            "manifestHash": "3c23d13ea4b8a0f4e51ebbcd0014eb1e817f495a997b7b8619f1730e4304e6c1",
+            "artifactHash": "f02b06afc45a4822e7a293daa6c15cc7469a676be3483d55ba8c400f6b4e8dea",
+            "steps": 1,
+            "usage": null,
+            "durationMs": 884
+          },
+          {
+            "id": "text-checks",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "pass",
+            "metricValue": 1,
+            "manifestHash": "c3b938b2f7a23c8906458ee5223a71dcafc025596ecba22aff3551e11af9ed09",
+            "artifactHash": "d3fdffdb51775b9e8af81aa9b9de1cd2ade80b2f01c5bdf7a6624703155ba051",
+            "steps": 1,
+            "usage": null,
+            "durationMs": 2324
+          },
+          {
+            "id": "text-greeting",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "fail",
+            "metricValue": 0,
+            "manifestHash": "0c96f51f1f2904a326a58f10bc9d2ecea8e02fc15a9162b12b0db4452accf796",
+            "artifactHash": "3e1dcf9713b4d455d05c4d180d36aa52f3185a16ef58095bafde51578f76cd15",
+            "steps": 1,
+            "usage": null,
+            "durationMs": 536
+          }
+        ]
+      }
+    ]
+  },
+  "cleanupState": "unloaded",
+  "afterGpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "totalMiB": 4096,
+    "usedMiB": 413
+  },
+  "webHostExited": true,
+  "processRangeEmpty": true,
+  "exitCode": 0,
+  "homeRemoved": true
+}

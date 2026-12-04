@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "at": "2026-11-04T04:58:14.597Z",
+  "mode": "offline-profile-composition",
+  "syntheticModel": true,
+  "checks": [
+    {
+      "name": "settings-form-valid-write-invalid-rollback",
+      "passed": true
+    },
+    {
+      "name": "shipped-web-gateway-session-tool",
+      "passed": true,
+      "anonymousStatus": 401,
+      "durationMs": 1785,
+      "pageRecordCount": 28,
+      "browserInteraction": false
+    }
+  ],
+  "webStage": "completed",
+  "standardToolNames": [
+    "working_directory",
+    "read",
+    "write",
+    "edit",
+    "glob",
+    "grep",
+    "job_output",
+    "job_list",
+    "job_kill",
+    "skill",
+    "web_search",
+    "web_fetch",
+    "artifact",
+    "present",
+    "pwsh",
+    "read_image",
+    "send_message",
+    "interrupt_agent",
+    "list_agents",
+    "todo_write",
+    "workflow",
+    "get_goal",
+    "create_goal",
+    "update_goal",
+    "ask_user_question",
+    "exit_plan_mode",
+    "subagent_fork",
+    "schedule_create",
+    "schedule_list",
+    "schedule_delete",
+    "schedule_update",
+    "subagent"
+  ],
+  "webAudit": [
+    {
+      "action": "session-admission",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "read",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "read",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    },
+    {
+      "action": "echo_probe",
+      "phase": "decision",
+      "result": "deny",
+      "origin": "local"
+    },
+    {
+      "action": "echo_probe",
+      "phase": "outcome",
+      "result": "deny",
+      "origin": "local"
+    }
+  ],
+  "webHostExited": true,
+  "homeRemoved": true
+}

@@ -1,0 +1,45 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-03-resumen-gastos",
+  "version": "1.0.0",
+  "title": "Transformar líneas de viáticos a una lista ordenada",
+  "modality": "text",
+  "input": {
+    "instructions": "Convierte las líneas de viáticos en JSON con una clave items. Cada elemento debe tener persona y monto_crc. Ordena por persona ascendente y conserva exactamente los montos enteros.",
+    "fixtures": {
+      "viaticos.txt": "Marta | 12500\nLuis | 8400\nAna | 9900\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "items": [
+        {
+          "persona": "Ana",
+          "monto_crc": 9900
+        },
+        {
+          "persona": "Luis",
+          "monto_crc": 8400
+        },
+        {
+          "persona": "Marta",
+          "monto_crc": 12500
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

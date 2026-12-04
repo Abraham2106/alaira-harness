@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-05-catalog-adjustment",
+  "version": "1.0.0",
+  "title": "Change one price and keep the other file",
+  "modality": "files",
+  "input": {
+    "instructions": "Create exactly two output files under output/: output/catalog.json and output/log.txt. Do not edit or replace the input fixtures. In output/catalog.json copy the contents of catalog.json and change only the price of SKU B-14 to 1350; keep the other SKU and the compact format. In output/log.txt copy literally all the bytes of log.txt, including its final LF newlines. Do not add other files.",
+    "fixtures": {
+      "catalog.json": "{\"items\":[{\"sku\":\"B-14\",\"price\":1200},{\"sku\":\"C-09\",\"price\":800}]}\n",
+      "log.txt": "Do not edit: inventory backup\nBatch R-8\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/catalog.json": {
+        "kind": "text",
+        "text": "{\"items\":[{\"sku\":\"B-14\",\"price\":1350},{\"sku\":\"C-09\",\"price\":800}]}\n"
+      },
+      "output/log.txt": {
+        "kind": "text",
+        "text": "Do not edit: inventory backup\nBatch R-8\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

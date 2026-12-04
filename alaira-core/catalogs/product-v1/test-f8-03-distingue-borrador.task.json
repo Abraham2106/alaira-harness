@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f8-03-distingue-borrador",
+  "version": "1.0.0",
+  "title": "Cerrar flujo sin declarar aprobación inexistente",
+  "modality": "text",
+  "input": {
+    "instructions": "Devuelve JSON con record_id, stage y next_action. El registro sigue en borrador y no se ha enviado; indica lo que corresponde hacer antes del envío.",
+    "fixtures": {
+      "registro.txt": "Registro DR-52. Etapa: borrador. Firma del solicitante completa; el botón de envío aún no se ha usado.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "record_id": "DR-52",
+      "stage": "draft"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

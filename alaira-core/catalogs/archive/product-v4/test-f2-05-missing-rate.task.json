@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f2-05-missing-rate",
+  "version": "1.0.0",
+  "title": "Leave a missing exchange rate null",
+  "modality": "text",
+  "input": {
+    "instructions": "Compute the cost in colones. If the source gives no exchange rate, reply with JSON containing amount_usd, exchange_rate and total_crc; use null for data that cannot be determined.",
+    "fixtures": {
+      "purchase.txt": "Amount: USD 38.50. Date: 2026-11-18. No CRC/USD rate was included.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "amount_usd": 38.5,
+      "exchange_rate": null,
+      "total_crc": null
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

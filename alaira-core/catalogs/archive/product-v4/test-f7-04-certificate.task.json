@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f7-04-certificate",
+  "version": "1.0.0",
+  "title": "Tell the holder from the issuer",
+  "modality": "text",
+  "input": {
+    "instructions": "Extract JSON holder, issuer, certificate_id and valid_until. Do not confuse the holder with the issuing body.",
+    "fixtures": {
+      "certificate.txt": "Holder: El Guayabo Cooperative\nIssued by: Regional Soil Laboratory\nCertificate: CRS-7B-19\nValid until: 2027-03-31\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "holder": "El Guayabo Cooperative",
+      "issuer": "Regional Soil Laboratory",
+      "certificate_id": "CRS-7B-19",
+      "valid_until": "2027-03-31"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

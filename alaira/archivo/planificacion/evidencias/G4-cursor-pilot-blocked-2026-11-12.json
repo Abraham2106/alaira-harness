@@ -1,0 +1,55 @@
+{
+  "kind": "g4-cursor-pilot-blocked",
+  "at": "2026-11-12T16:02:00.000Z",
+  "notG4C0Pass": true,
+  "g4": "OPEN",
+  "gpuLoad": false,
+  "openRouterPurchase": false,
+  "nemotronLoaded": false,
+  "userLlamaServerTouched": false,
+  "commit": false,
+  "pairedStatsWritten": false,
+  "preregistrationManifestDigest": "c62bfd8863a8226415fabc7aaf5076d1a820edddd20b447a2894e46414627736",
+  "catalogHash": "b2d7e120ac256620de8cf80c48b52e176b87b205200cd8d4a6d024946594b221",
+  "skipChatSmoke": true,
+  "catalogEvaluation": false,
+  "cursorAgent": {
+    "installed": true,
+    "cmd": "%LOCALAPPDATA%\\cursor-agent\\cursor-agent.cmd",
+    "version": "2026.11.11-043ef28",
+    "cursorApiKeyEnv": false,
+    "whoamiText": "logged-in-email-redacted",
+    "statusJson": {
+      "status": "unauthenticated",
+      "isAuthenticated": false,
+      "hasAccessToken": false,
+      "hasRefreshToken": false,
+      "message": "Not logged in"
+    },
+    "about": {
+      "subscriptionTier": "Pro",
+      "modelDefault": "Composer 2.5"
+    },
+    "printSmoke": {
+      "ok": false,
+      "exitCode": 1,
+      "workspace": "isolated-temp",
+      "mode": "ask",
+      "errorClass": "authentication-required",
+      "message": "Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable.",
+      "streamed": false,
+      "tools": false,
+      "usagePresent": false
+    }
+  },
+  "usableUnpaid": false,
+  "blockReason": "Cursor CLI print/session is unauthenticated; about reports Subscription Tier Pro (paid/metered like Codex Pro cap). No login, no CURSOR_API_KEY, no C0–C6 dispatch.",
+  "conditions": {
+    "C0": { "status": "BLOCKED" },
+    "C1": { "status": "BLOCKED" },
+    "C2": { "status": "BLOCKED" },
+    "C6": { "status": "BLOCKED" }
+  },
+  "filesGitCompletedThisSlice": false,
+  "stories260kC0NotRewritten": true
+}

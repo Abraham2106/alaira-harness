@@ -65,7 +65,7 @@
   "scripts": {
     "check:imports": "node scripts/check-imports.mjs",
     "test": "node --experimental-transform-types --no-warnings --test \"test/**/*.test.ts\"",
-    "check": "node scripts/check-imports.mjs && node scripts/check-architecture.mjs && node --experimental-transform-types --no-warnings --test \"test/**/*.test.ts\"",
+    "check": "node --experimental-transform-types --no-warnings scripts/verify.mjs",
     "check:architecture": "node scripts/check-architecture.mjs",
     "test:packages": "node --experimental-transform-types --no-warnings --test \"packages/*/test/**/*.test.ts\"",
     "alaira": "node --experimental-transform-types --no-warnings bin/alaira.ts"

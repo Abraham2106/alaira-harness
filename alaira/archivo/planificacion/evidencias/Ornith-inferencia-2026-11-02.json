@@ -1,0 +1,310 @@
+{
+  "startedAt": "2026-11-03T05:26:52.252Z",
+  "unauthenticatedStatus": 401,
+  "qvacBeforeAction": {
+    "id": "qvac",
+    "name": "QVAC",
+    "available": false,
+    "pending": false,
+    "checked": false,
+    "models": [],
+    "installUrl": "https://docs.qvac.tether.io/sdk/",
+    "capabilities": {
+      "activation": false,
+      "ggufImport": false
+    }
+  },
+  "sessionId": "session-9678cae0-55e6-4a62-8638-277b0c0be400",
+  "beforeGpu": "NVIDIA GeForce RTX 2050, 675, 4096",
+  "loadWallMs": 35659,
+  "loadedGpu": "NVIDIA GeForce RTX 2050, 3439, 4096",
+  "configuration": {
+    "sessionId": "session-9678cae0-55e6-4a62-8638-277b0c0be400",
+    "provider": "alaira-llamacpp",
+    "requested": {
+      "modelId": "c98a3545-e81b-4461-8c93-3e8dd54b9280",
+      "modelSha256": "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6",
+      "engine": "llamacpp",
+      "engineVersion": "b11870",
+      "architecture": "qwen35",
+      "quantization": "Q4_K_M",
+      "declaredContext": 262144,
+      "contextWindow": 16384,
+      "maxTokens": 2048,
+      "cacheType": "q8_0",
+      "device": "NVIDIA GeForce RTX 2050",
+      "chatTemplate": "embedded",
+      "toolCalling": "unverified",
+      "kvEstimateBytes": 1176502272,
+      "memoryAssessment": "advisory",
+      "warnings": [
+        "The advisory memory budget is tight; native loading must confirm whether this profile fits."
+      ],
+      "hardware": {
+        "ramTotalBytes": 16329850880,
+        "gpuVramBytes": 4294967296
+      },
+      "requested": {
+        "load": {
+          "contextWindow": 16384
+        },
+        "generation": {
+          "maxTokens": 2048,
+          "temperature": 0.6,
+          "topP": 0.95,
+          "thinking": true
+        }
+      },
+      "generation": {
+        "maxTokens": 2048,
+        "temperature": 0.6,
+        "topP": 0.95,
+        "thinking": true
+      },
+      "fingerprint": "ad8d2b86b41a880f8816527b79fe7e3b6f05b777c9cec6f0306a647e5d56f0cf"
+    },
+    "applied": {
+      "modelId": "c98a3545-e81b-4461-8c93-3e8dd54b9280",
+      "modelSha256": "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6",
+      "engine": "llamacpp",
+      "engineVersion": "b11870",
+      "architecture": "qwen35",
+      "quantization": "Q4_K_M",
+      "declaredContext": 262144,
+      "contextWindow": 16384,
+      "maxTokens": 2048,
+      "cacheType": "q8_0",
+      "device": "NVIDIA GeForce RTX 2050",
+      "chatTemplate": "embedded",
+      "toolCalling": "unverified",
+      "kvEstimateBytes": 1176502272,
+      "memoryAssessment": "advisory",
+      "warnings": [],
+      "hardware": {
+        "ramTotalBytes": 16329850880,
+        "gpuVramBytes": 4294967296
+      },
+      "requested": {
+        "load": {
+          "contextWindow": 16384
+        },
+        "generation": {
+          "maxTokens": 2048,
+          "temperature": 0.6,
+          "topP": 0.95,
+          "thinking": true
+        }
+      },
+      "generation": {
+        "maxTokens": 2048,
+        "temperature": 0.6,
+        "topP": 0.95,
+        "thinking": true
+      },
+      "fingerprint": "807fca629d7155d4fffd37513040ac7f2621ada05466e0a01eef38dca3326be4"
+    },
+    "reloadRequired": false,
+    "declarations": {
+      "sha256": "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6",
+      "format": "gguf",
+      "engines": [
+        "llamacpp",
+        "ollama"
+      ],
+      "source": {
+        "repo": "ornith-ai/Ornith-1.5-9B-GGUF",
+        "revision": "abdd624b12ebf020b767fff532ff44fe552b28c3",
+        "file": "Ornith-1.5-9B-Q4_K_M.gguf"
+      },
+      "capabilities": {
+        "toolCalling": "declared",
+        "vision": "unknown"
+      },
+      "defaults": {
+        "load": {
+          "contextWindow": 16384
+        },
+        "generation": {
+          "maxTokens": 2048,
+          "temperature": 0.6,
+          "topP": 0.95,
+          "thinking": true
+        }
+      }
+    }
+  },
+  "returnedMarker": true,
+  "toolEvents": [
+    {
+      "type": "tool/call",
+      "name": "read"
+    },
+    {
+      "type": "tool/result",
+      "name": null
+    }
+  ],
+  "firstRequest": {
+    "sessionId": "session-9678cae0-55e6-4a62-8638-277b0c0be400",
+    "provider": "alaira-llamacpp",
+    "model": "c98a3545-e81b-4461-8c93-3e8dd54b9280",
+    "request": {
+      "provider": "alaira-llamacpp",
+      "model": "c98a3545-e81b-4461-8c93-3e8dd54b9280",
+      "startedAt": "2026-11-03T05:28:06.526Z",
+      "status": "finished",
+      "requestedMaxTokens": 2048,
+      "elapsedMs": 63166.58990000002,
+      "firstOutputMs": 48195.258300000045,
+      "outputTokens": 79,
+      "effectiveTokensPerSecond": 1.2506611505396459,
+      "execution": {
+        "parameters": {
+          "maxTokens": 2048,
+          "temperature": 0.6,
+          "topP": 0.95,
+          "thinking": true
+        },
+        "tools": {
+          "names": [
+            "artifact",
+            "ask_user_question",
+            "create_goal",
+            "edit",
+            "exit_plan_mode",
+            "get_goal",
+            "glob",
+            "grep",
+            "interrupt_agent",
+            "job_kill",
+            "job_list",
+            "job_output",
+            "list_agents",
+            "present",
+            "pwsh",
+            "read",
+            "read_image",
+            "schedule_create",
+            "schedule_delete",
+            "schedule_list",
+            "schedule_update",
+            "send_message",
+            "skill",
+            "subagent",
+            "subagent_fork",
+            "todo_write",
+            "update_goal",
+            "web_fetch",
+            "web_search",
+            "workflow",
+            "working_directory",
+            "write"
+          ],
+          "schemaSha256": "cc6ab91eca2f1b4230446f954043687ddcaf75da7cd4937c9e76d049b2dcf34f"
+        },
+        "profileFingerprint": "807fca629d7155d4fffd37513040ac7f2621ada05466e0a01eef38dca3326be4"
+      },
+      "finishReason": "stop"
+    },
+    "preparation": {
+      "milliseconds": 35484.0839,
+      "preparedAt": "2026-11-03T05:27:29.068Z"
+    },
+    "loadMs": 18431,
+    "memory": {
+      "sampledAt": "2026-11-03T05:29:10.317Z",
+      "ramUsedBytes": 15328604160,
+      "ramTotalBytes": 16329850880,
+      "harnessRssBytes": 364724224,
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 2050",
+        "usedBytes": 3623878656,
+        "totalBytes": 4294967296
+      }
+    },
+    "scope": {
+      "load": "native-process-preparation",
+      "firstOutput": "host-observed-first-stream-output",
+      "rate": "output-tokens-per-entire-request-second",
+      "vram": "whole-selected-device",
+      "ram": "whole-system"
+    }
+  },
+  "profile": {
+    "id": "6d4d2364-3b53-46d1-aa38-5c9a2a8a02d6",
+    "engine": {
+      "id": "llamacpp",
+      "version": "b11870",
+      "device": "NVIDIA GeForce RTX 2050"
+    },
+    "shards": [
+      "70c112196e0b7023803c9762752e46d29e612a92c83f995bc3ba1ceb07e8fab6"
+    ],
+    "tools": {
+      "names": [
+        "artifact",
+        "ask_user_question",
+        "create_goal",
+        "edit",
+        "exit_plan_mode",
+        "get_goal",
+        "glob",
+        "grep",
+        "interrupt_agent",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "present",
+        "pwsh",
+        "read",
+        "read_image",
+        "schedule_create",
+        "schedule_delete",
+        "schedule_list",
+        "schedule_update",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "web_fetch",
+        "web_search",
+        "workflow",
+        "working_directory",
+        "write"
+      ],
+      "schemaSha256": "cc6ab91eca2f1b4230446f954043687ddcaf75da7cd4937c9e76d049b2dcf34f"
+    },
+    "defaults": {
+      "load": {
+        "contextWindow": 16384,
+        "cacheType": "q8_0"
+      },
+      "generation": {
+        "maxTokens": 2048,
+        "temperature": 0.6,
+        "topP": 0.95,
+        "thinking": true
+      }
+    }
+  },
+  "exportBytes": 1935,
+  "exportContainsPrivatePath": false,
+  "reimportedId": "6d4d2364-3b53-46d1-aa38-5c9a2a8a02d6",
+  "finalState": {
+    "provider": "alaira-llamacpp",
+    "model": "c98a3545-e81b-4461-8c93-3e8dd54b9280",
+    "sessionId": "session-9678cae0-55e6-4a62-8638-277b0c0be400",
+    "preferences": {
+      "autoLoadOnChatOpen": false,
+      "maxResidentModels": 1
+    },
+    "supported": true,
+    "state": "unloaded",
+    "canSend": false
+  },
+  "afterGpu": "NVIDIA GeForce RTX 2050, 675, 4096",
+  "result": "observed"
+}

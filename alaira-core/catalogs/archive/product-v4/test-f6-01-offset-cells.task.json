@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f6-01-offset-cells",
+  "version": "1.0.2",
+  "title": "Parse lines with irregular spacing",
+  "modality": "text",
+  "input": {
+    "instructions": "Read the valid lines, which have irregular spacing around colons. Skip headers, blank lines and comments; JSON with the key entries: a list, in original order, of objects with code and state; if a line carries a label before the code, ignore it.",
+    "fixtures": {
+      "capture.txt": "# partial export\n code : A-91 : sealed \n\nB-10: open\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "entries": [
+        {
+          "code": "A-91",
+          "state": "sealed"
+        },
+        {
+          "code": "B-10",
+          "state": "open"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

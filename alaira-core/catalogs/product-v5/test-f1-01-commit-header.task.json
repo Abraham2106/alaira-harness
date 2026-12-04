@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f1-01-commit-header",
+  "version": "1.0.1",
+  "title": "Parse a Conventional Commit header",
+  "modality": "text",
+  "input": {
+    "instructions": "Parse the Conventional Commit header in commit.txt.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- type (string)\n- scope (string or null): the text in parentheses, or null if there is none\n- breaking (boolean): true when a ! appears right before the colon\n- summary (string): the text after \": \"\nFormat example (different data, shape only): {\"type\":\"fix\",\"scope\":null,\"breaking\":false,\"summary\":\"handle empty cart\"}",
+    "fixtures": {
+      "commit.txt": "feat(api)!: drop v1 endpoints\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "type": "feat",
+      "scope": "api",
+      "breaking": true,
+      "summary": "drop v1 endpoints"
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

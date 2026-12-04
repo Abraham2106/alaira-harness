@@ -1,0 +1,43 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f1-04-zero-reading",
+  "version": "1.0.2",
+  "title": "Keep a zero reading and null fields",
+  "modality": "text",
+  "input": {
+    "instructions": "Convert each label to JSON with the key sensors: a list of objects with sensor, reading and note. A numeric reading of 0 is kept as zero; a reading that was not recorded and a note that is not given are null. sensor holds only the sensor code, without the word \"Sensor\".",
+    "fixtures": {
+      "sensors.txt": "Sensor N-1: reading 0.\nSensor N-2: reading not recorded; note: check tomorrow.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "sensors": [
+        {
+          "sensor": "N-1",
+          "reading": 0,
+          "note": null
+        },
+        {
+          "sensor": "N-2",
+          "reading": null,
+          "note": "check tomorrow"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

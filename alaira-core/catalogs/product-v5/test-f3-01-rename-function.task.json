@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-01-rename-function",
+  "version": "1.0.0",
+  "title": "Rename a function at its definition and every call",
+  "modality": "files",
+  "input": {
+    "instructions": "Copy input/util.py to output/util.py, renaming the function parse_cfg to parse_config at its definition and at every call. Change nothing else. Keep the final newline. Deliver only that file.",
+    "fixtures": {
+      "input/util.py": "def parse_cfg(text):\n    return dict(line.split('=', 1) for line in text.splitlines())\n\n\ndef load(path):\n    return parse_cfg(open(path).read())\n\n\ndef reload(path):\n    return parse_cfg(open(path).read())\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/util.py": {
+        "kind": "text",
+        "text": "def parse_config(text):\n    return dict(line.split('=', 1) for line in text.splitlines())\n\n\ndef load(path):\n    return parse_config(open(path).read())\n\n\ndef reload(path):\n    return parse_config(open(path).read())\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

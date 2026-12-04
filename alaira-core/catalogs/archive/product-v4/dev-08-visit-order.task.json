@@ -1,0 +1,45 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-08-visit-order",
+  "version": "1.0.0",
+  "title": "Sort visits without changing the agreed time",
+  "modality": "text",
+  "input": {
+    "instructions": "Return JSON with visits, a list of objects {site, time}. Sort by time ascending and keep the 24-hour times.",
+    "fixtures": {
+      "schedule.txt": "South Warehouse — 14:30\nCentral Store — 09:15\nEast Office — 11:00\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "visits": [
+        {
+          "site": "Central Store",
+          "time": "09:15"
+        },
+        {
+          "site": "East Office",
+          "time": "11:00"
+        },
+        {
+          "site": "South Warehouse",
+          "time": "14:30"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

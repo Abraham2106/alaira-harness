@@ -1,0 +1,77 @@
+{
+  "at": "2026-11-11T09:10:33.661Z",
+  "kind": "live-codex-suite",
+  "cli": "codex",
+  "version": "0.159.3",
+  "account": "chatgpt",
+  "catalogHash": "028a6022a7ddcf7e2703a799b14003cde1f3447fcc7cbc3d380d734596726f01",
+  "catalogTasks": 6,
+  "executedTasks": 5,
+  "skippedTasks": [
+    {
+      "id": "git-snapshot",
+      "version": "1.0.0",
+      "reason": "legacy-unseeded-fixture",
+      "note": "1.0.0 has no tracked src/greeting.txt; live agents yield ?? not M. Canonical revision is 1.0.1."
+    }
+  ],
+  "gitSnapshotRootCause": {
+    "priorArtifactHash": "9f4b1500bea677f70f684ce80ecbcf9d9c3041ca7074abb05b4237d06ee219a1",
+    "diagnosis": "Codex left src/greeting.txt unchanged (porcelain status empty), matching verifier noop capture.",
+    "promptGap": "git-snapshot prompt.txt does not state the target greeting; verifier expects modified tracked file with +Hello, Alaira! in diff.",
+    "harnessMitigation": "skip git-snapshot@1.0.0 when 1.0.1 is active; append public files-greeting content requirement for live Codex."
+  },
+  "passed": true,
+  "tasks": [
+    {
+      "id": "files-greeting",
+      "version": "1.0.0",
+      "modality": "files",
+      "exitCode": 0,
+      "status": "pass",
+      "metricValue": 1,
+      "artifactHash": "7d5b17bf3b402ffb72aae437332055383c7bf0dcb9eda03b0fd3d2ff0fad59ac",
+      "durationMs": 49373
+    },
+    {
+      "id": "git-snapshot",
+      "version": "1.0.1",
+      "modality": "git-snapshot",
+      "exitCode": 0,
+      "status": "pass",
+      "metricValue": 1,
+      "artifactHash": "cb65f2bf510dd0a7fe4b8347d1f3f9926a393da546015a5fc71cf990c7c426da",
+      "durationMs": 31188
+    },
+    {
+      "id": "json-status",
+      "version": "1.0.0",
+      "modality": "text",
+      "exitCode": 0,
+      "status": "pass",
+      "metricValue": 1,
+      "artifactHash": "f02b06afc45a4822e7a293daa6c15cc7469a676be3483d55ba8c400f6b4e8dea",
+      "durationMs": 10502
+    },
+    {
+      "id": "text-checks",
+      "version": "1.0.0",
+      "modality": "text",
+      "exitCode": 0,
+      "status": "pass",
+      "metricValue": 1,
+      "artifactHash": "389cd183392af41e1185f418cb588d1716396212325032c92a85a380ffcf9e5c",
+      "durationMs": 7694
+    },
+    {
+      "id": "text-greeting",
+      "version": "1.0.0",
+      "modality": "text",
+      "exitCode": 0,
+      "status": "pass",
+      "metricValue": 1,
+      "artifactHash": "c5e89517f685efec66160118188ae08e5440f4004b766bf09646e35440a3f5a9",
+      "durationMs": 7526
+    }
+  ]
+}

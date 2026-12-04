@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f2-05-tarifa-faltante",
+  "version": "1.0.0",
+  "title": "No convertir una tarifa sin tipo de cambio",
+  "modality": "text",
+  "input": {
+    "instructions": "Calcula el costo en colones. Si la fuente no da tipo de cambio, responde JSON con amount_usd, exchange_rate y total_crc; usa null para los datos no determinables.",
+    "fixtures": {
+      "compra.txt": "Importe: USD 38,50. Fecha: 2026-11-18. No se incluyó cotización CRC/USD.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "amount_usd": 38.5,
+      "exchange_rate": null,
+      "total_crc": null
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

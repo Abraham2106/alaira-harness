@@ -1,0 +1,16 @@
+import React from 'react';
+export {useState} from 'react';
+const tokens={text:{primary:'CanvasText',secondary:'var(--muted)',tertiary:'var(--muted)'},bg:{editor:'Canvas',elevated:'var(--surface)'},fill:{secondary:'var(--surface)'},stroke:{tertiary:'var(--line)'},accent:{primary:'Highlight'}};
+export const useHostTheme=()=>tokens;
+export const Stack=({children,gap=12,style={}}:any)=><div style={{display:'flex',flexDirection:'column',gap,...style}}>{children}</div>;
+export const Row=({children,gap=8,wrap,style={}}:any)=><div style={{display:'flex',alignItems:'center',gap,flexWrap:wrap?'wrap':'nowrap',...style}}>{children}</div>;
+export const Grid=({children,columns,gap=16,align,style={}}:any)=><div style={{display:'grid',gridTemplateColumns:columns,gap,alignItems:align,...style}}>{children}</div>;
+export const H1=({children}:any)=><h1 style={{fontSize:24,lineHeight:1.3,margin:0}}>{children}</h1>;
+export const H2=({children}:any)=><h2 style={{fontSize:18,lineHeight:1.4,margin:0}}>{children}</h2>;
+export const Text=({children,tone,size,weight,style={}}:any)=><p style={{margin:0,lineHeight:1.65,fontSize:size==='small'?12:14,color:tone&&tone!=='primary'?'var(--muted)':'inherit',fontWeight:weight==='semibold'?600:400,...style}}>{children}</p>;
+export const Button=({children,variant,onClick}:any)=><button className={'button '+(variant==='primary'?'selected':'')} onClick={onClick}>{children}</button>;
+export const Pill=({children}:any)=><span className="pill">{children}</span>;
+export const Callout=({children,title}:any)=><section className="callout"><strong>{title}</strong><div style={{marginTop:8,lineHeight:1.65,fontSize:14}}>{children}</div></section>;
+export const Divider=()=> <hr style={{border:0,borderTop:'1px solid var(--line)',margin:0}}/>;
+export const Link=({children,href}:any)=><a href={href}>{children}</a>;
+export const Table=({headers=[],rows=[]}:any)=><div style={{overflowX:'auto',border:'1px solid var(--line)',borderRadius:8}}><table><thead><tr>{headers.map((h:any,i:number)=><th key={i}>{h}</th>)}</tr></thead><tbody>{rows.map((row:any,i:number)=><tr key={i}>{row.map((cell:any,j:number)=><td key={j}>{cell}</td>)}</tr>)}</tbody></table></div>;

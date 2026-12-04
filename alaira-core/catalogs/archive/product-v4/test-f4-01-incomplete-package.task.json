@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f4-01-incomplete-package",
+  "version": "1.0.1",
+  "title": "Check a package against required documents",
+  "modality": "text",
+  "input": {
+    "instructions": "Check the package against the three required documents. Reply with JSON containing status (pending if any document is missing, complete if none is missing), missing_count and next_step. The presence of the signed sheet is the only criterion for closing; next_step is graded semantically.",
+    "fixtures": {
+      "package.txt": "Required: policy, purchase order, signature sheet.\nReceived: policy, purchase order.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "pending",
+      "missing_count": 1
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

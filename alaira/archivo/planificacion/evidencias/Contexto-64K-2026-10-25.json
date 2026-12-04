@@ -1,0 +1,180 @@
+{
+  "startedAt": "2026-10-25T17:52:53.067Z",
+  "overlay": "- id: alaira-local-models\n  config:\n    dataDirectory: !!js \"process.env.DSH_HOME + '/alaira'\"\n    modelsRoot: !!js \"process.env.DSH_HOME + '/models'\"\n    ollamaBaseURL: http://127.0.0.1:11434\n    qvacContextWindow: 4096\n    qvacDevice: cpu\n    qvacProbeTimeoutMs: 60000\n    ollamaContextWindow: 4096\n    llamaDevice: NVIDIA GeForce RTX 2050\r\n    llamaContextWindow: 65536\r\n    llamaMaxTokens: 8192\n    llamaIdleSeconds: 15\n",
+  "measurements": [
+    {
+      "turn": 1,
+      "kind": "short",
+      "elapsedMs": 24716,
+      "peakVRAMMiB": 2992,
+      "end": {
+        "turn": 1,
+        "reason": {
+          "kind": "completed"
+        }
+      },
+      "stats": {
+        "turns": 1,
+        "steps": 1,
+        "llmMs": 23897,
+        "toolMs": 0,
+        "ttftMs": 23731,
+        "ttftSteps": 1,
+        "decodeMs": 166,
+        "decodeTokens": 3
+      },
+      "usage": {
+        "uncachedInputTokens": 9672,
+        "outputTokens": 3,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "context": {
+        "pressureTokens": 9672,
+        "projectedTokens": 9682,
+        "contextWindow": 65536
+      },
+      "output": "Listo."
+    },
+    {
+      "turn": 2,
+      "kind": "short",
+      "elapsedMs": 1789,
+      "peakVRAMMiB": 2992,
+      "end": {
+        "turn": 2,
+        "reason": {
+          "kind": "completed"
+        }
+      },
+      "stats": {
+        "turns": 2,
+        "steps": 2,
+        "llmMs": 25461,
+        "toolMs": 0,
+        "ttftMs": 25119,
+        "ttftSteps": 2,
+        "decodeMs": 342,
+        "decodeTokens": 6
+      },
+      "usage": {
+        "uncachedInputTokens": 9688,
+        "outputTokens": 6,
+        "cacheReadTokens": 9674,
+        "cacheWriteTokens": 0
+      },
+      "context": {
+        "pressureTokens": 9690,
+        "projectedTokens": 9700,
+        "contextWindow": 65536
+      },
+      "output": "Hola."
+    },
+    {
+      "turn": 3,
+      "kind": "large-input",
+      "elapsedMs": 127916,
+      "peakVRAMMiB": 2992,
+      "end": {
+        "turn": 3,
+        "reason": {
+          "kind": "completed"
+        }
+      },
+      "stats": {
+        "turns": 3,
+        "steps": 3,
+        "llmMs": 152094,
+        "toolMs": 0,
+        "ttftMs": 151616,
+        "ttftSteps": 3,
+        "decodeMs": 478,
+        "decodeTokens": 8
+      },
+      "usage": {
+        "uncachedInputTokens": 38510,
+        "outputTokens": 8,
+        "cacheReadTokens": 19366,
+        "cacheWriteTokens": 0
+      },
+      "context": {
+        "pressureTokens": 38514,
+        "projectedTokens": 38523,
+        "contextWindow": 65536
+      },
+      "output": "FIN"
+    }
+  ],
+  "sessionId": "session-e243361b-b4bf-4632-a21c-6f9606e76b63",
+  "gpuBefore": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "totalMiB": 4096,
+    "usedMiB": 106,
+    "utilization": 0
+  },
+  "loadMs": 17105,
+  "runtime": {
+    "id": "llamacpp",
+    "name": "llama.cpp",
+    "installed": true,
+    "available": true,
+    "pending": false,
+    "ownedProcess": true,
+    "installation": {
+      "status": "idle",
+      "receivedBytes": 0,
+      "totalBytes": 0
+    },
+    "models": [
+      {
+        "id": "88712261-ba6c-4039-9fcc-d8f3e7b5b248",
+        "name": "stories260K-f32.gguf",
+        "path": "${ALAIRA_ROOT}\\.runtime\\test-models\\stories260K-f32.gguf",
+        "size": 1185376,
+        "sha256": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d",
+        "format": "GGUF",
+        "engine": "gguf",
+        "external": true
+      },
+      {
+        "id": "c9fe6d4a-e124-45e5-a3e3-71e38f727924",
+        "name": "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+        "path": "${ALAIRA_ROOT}\\.runtime\\alaira-smoke-home\\models\\c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612.gguf",
+        "size": 6180446208,
+        "sha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612",
+        "format": "GGUF",
+        "engine": "gguf",
+        "external": false,
+        "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+        "revision": "1db54d5b12533ff1bcaa8e42cf4c667988a1f1be",
+        "file": "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf"
+      }
+    ],
+    "loadedModel": "c9fe6d4a-e124-45e5-a3e3-71e38f727924",
+    "residency": "ready",
+    "idleSeconds": 15,
+    "promptCacheMiB": 256,
+    "loadMs": 17040,
+    "device": "Vulkan1",
+    "deviceName": "NVIDIA GeForce RTX 2050",
+    "backend": "auto",
+    "autoFit": true,
+    "contextWindow": 65536,
+    "installUrl": "https://github.com/ggml-org/llama.cpp/releases",
+    "capabilities": {
+      "activation": true,
+      "ggufImport": true
+    },
+    "residentModels": [
+      "c9fe6d4a-e124-45e5-a3e3-71e38f727924"
+    ],
+    "maxResidentModels": 1
+  },
+  "gpuLoaded": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "totalMiB": 4096,
+    "usedMiB": 2919,
+    "utilization": 46
+  },
+  "completedAt": "2026-10-25T17:55:45.369Z"
+}

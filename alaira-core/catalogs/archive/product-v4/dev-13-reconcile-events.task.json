@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-13-reconcile-events",
+  "version": "1.0.0",
+  "title": "Resolve repeated events by timestamp",
+  "modality": "text",
+  "input": {
+    "instructions": "Consolidate one status per device using the most recent timestamp. Ignore a line with no time. Reply with JSON containing devices in alphabetical order; each element must have id and status.",
+    "fixtures": {
+      "events.txt": "D-2 | 08:15 | active\nD-1 | no-time | alert\nD-1 | 10:20 | normal\nD-2 | 09:05 | alert\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "devices": [
+        {
+          "id": "D-1",
+          "status": "normal"
+        },
+        {
+          "id": "D-2",
+          "status": "alert"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,5 @@
+#!/bin/sh
+if grep -qiE '^[[:space:]]*co-authored-by:.*(claude|anthropic|gpt|openai|codex|copilot|cursor|gemini|opencode|deepseek)|generated with .*(claude|codex|cursor|copilot)' "$1"; then
+  echo "commit rejected: AI credit lines are not allowed." >&2
+  exit 1
+fi

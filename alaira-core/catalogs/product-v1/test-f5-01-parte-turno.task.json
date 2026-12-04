@@ -1,0 +1,40 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f5-01-parte-turno",
+  "version": "1.0.0",
+  "title": "Crear el conjunto exacto de archivos de relevo",
+  "modality": "files",
+  "input": {
+    "instructions": "Entrega exactamente salida/relevo.txt y salida/datos.json. relevo.txt tiene una línea por paso, en orden. datos.json contiene jefe, zona y hora. No entregues otros archivos. Termina todos los archivos con un salto final LF. Para JSON, mantén el orden de claves indicado y usa una sola línea compacta sin espacios entre tokens. Numera las líneas de relevo con número, punto y espacio.",
+    "fixtures": {
+      "instrucciones.txt": "Jefe: Iván. Zona: cámara fría. Hora: 22:00. Pasos: comprobar sello; registrar temperatura; cerrar acceso.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "salida/relevo.txt": {
+        "kind": "text",
+        "text": "1. comprobar sello\n2. registrar temperatura\n3. cerrar acceso\n"
+      },
+      "salida/datos.json": {
+        "kind": "text",
+        "text": "{\"jefe\":\"Iván\",\"zona\":\"cámara fría\",\"hora\":\"22:00\"}\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

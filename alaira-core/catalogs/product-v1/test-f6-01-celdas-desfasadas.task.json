@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f6-01-celdas-desfasadas",
+  "version": "1.0.0",
+  "title": "Recuperar registros desplazados por espacios",
+  "modality": "text",
+  "input": {
+    "instructions": "Lee líneas válidas con espacios irregulares alrededor de dos puntos. Omite encabezados, líneas vacías y comentarios; JSON entries en orden original.",
+    "fixtures": {
+      "captura.txt": "# exportación parcial\n codigo : A-91 : sellado \n\nB-10: abierto\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "entries": [
+        {
+          "code": "A-91",
+          "state": "sellado"
+        },
+        {
+          "code": "B-10",
+          "state": "abierto"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

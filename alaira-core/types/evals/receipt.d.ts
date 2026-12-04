@@ -1,0 +1,34 @@
+import type { RunContext, Variant } from './types.ts';
+declare const schema: import("../schema.ts").Schema<{
+    required: number;
+    format: "alaira-smoke-receipt";
+    passed: number;
+    digest: string;
+    version: 1;
+    createdAt: string;
+    coreCommit: string;
+    context: {
+        profileDigest: string;
+        runId: string;
+        suiteHash: string;
+        policyHash: string;
+        subjectDigest: string;
+        evaluatorFingerprint: string;
+        hostDigest: string;
+        judgeCalibrated: boolean;
+        judgeFingerprint?: string;
+    };
+    variantKey: string;
+    provider: string;
+    model: string;
+    criticalFailures: number;
+    infraErrors: number;
+    missing: number;
+    pending: number;
+    runs: string[];
+    decision: "pass" | "fail";
+}>;
+export type SmokeReceipt = typeof schema['_type'];
+export declare function makeReceipt(fields: Omit<SmokeReceipt, 'digest' | 'format' | 'version' | 'decision'>): SmokeReceipt;
+export declare function verifyReceipt(raw: unknown, context: RunContext, variant: Variant, approvedPolicy: boolean, required: number, now: string): SmokeReceipt;
+export {};

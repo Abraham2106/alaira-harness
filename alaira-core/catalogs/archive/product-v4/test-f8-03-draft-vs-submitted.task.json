@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f8-03-draft-vs-submitted",
+  "version": "1.0.1",
+  "title": "Tell a draft from a submitted record",
+  "modality": "text",
+  "input": {
+    "instructions": "Return JSON with record_id, stage (draft or submitted) and next_action. The record is still a draft and has not been submitted; state what should be done before submitting.",
+    "fixtures": {
+      "record.txt": "Record DR-52. Stage: draft. Applicant signature complete; the submit button has not been used yet.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "record_id": "DR-52",
+      "stage": "draft"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

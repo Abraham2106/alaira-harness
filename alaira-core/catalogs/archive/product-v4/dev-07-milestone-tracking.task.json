@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-07-milestone-tracking",
+  "version": "1.0.0",
+  "title": "Combine progress and next milestone",
+  "modality": "text",
+  "input": {
+    "instructions": "Summarize the tracking in JSON with project, progress_percent, next_milestone and days_to_milestone. Use the percentage given and compute the days between 2026-11-24 and the milestone date, not counting the start day.",
+    "fixtures": {
+      "tracking.txt": "Project Lirio. Progress: 72 %. Next milestone: prototype validation, 2026-11-29.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "project": "Lirio",
+      "progress_percent": 72,
+      "next_milestone": "prototype validation",
+      "days_to_milestone": 5
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

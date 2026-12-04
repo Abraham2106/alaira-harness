@@ -5,13 +5,11 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it, onTestFinished } from '../harness.ts'
 import { DshSdkEvaluationError, DshSdkTaskEvaluator, RpcProcess, RpcTransportError } from '../../src/hosts/dsh-sdk/index.ts'
-import { loadTaskCatalog } from '../../src/tasks/catalog.ts'
+import { evaluatorFileTask, evaluatorGitTask } from '../fixtures/eval-tasks.ts'
 import { parseTaskManifest } from '../../src/tasks/manifest.ts'
 import type { ModelDriverPort } from '../../src/tasks/ports.ts'
-import type { TaskDefinition } from '../../src/tasks/types.ts'
 
 const fake = fileURLToPath(new URL('./fake-dsh.mjs', import.meta.url))
-const catalog = loadTaskCatalog(fileURLToPath(new URL('../../catalogs/confirmatory-alaira-owned', import.meta.url)))
 const driver: ModelDriverPort = {
   metadata: { apiVersion: 1, id: 'fixture', kind: 'model', tools: 'declarative', implementation: { name: 'fixture', version: '1' } },
 }
@@ -70,11 +68,8 @@ const textTask = parseTaskManifest({
   requires: ['text'],
 }, 'inline-sdk-text')
 
-function fileTask(): TaskDefinition {
-  const task = catalog.list().find(entry => entry.manifest.id === 'files-greeting')
-  if (!task) throw new Error('fixture catalog lost files-greeting')
-  return task
-}
+const fileTask = evaluatorFileTask
+const gitTask = evaluatorGitTask
 
 async function evaluator(script: Record<string, unknown>, turnTimeoutMs?: number) {
   const workRoot = await mkdtemp(join(tmpdir(), 'alaira-dsh-sdk-'))
@@ -101,7 +96,7 @@ it('passes a text task from the final assistant message and reports token cost',
 })
 
 it('verifies files the agent wrote, ignores untouched fixtures and removes the workspace', async () => {
-  const task = fileTask()
+  const task = fileTask
   const expected = (task.manifest.verifier as { expected: Record<string, { text: string }> }).expected
   const files = Object.fromEntries(Object.entries(expected).map(([path, spec]) => [path, spec.text]))
   const { evaluator: sut, workRoot } = await evaluator({ text: 'done', files })
@@ -164,12 +159,46 @@ it.each([
 })
 
 it('reports git tasks unsupported without a snapshotter and changes fingerprint with the launch', async () => {
-  const git = catalog.list().find(entry => entry.manifest.modality === 'git-snapshot')
-  if (!git) throw new Error('fixture catalog has no git task')
+  const git = gitTask
   const { evaluator: sut } = await evaluator({ text: 'OK' })
   expect((await sut.evaluate(git, driver, request, authority())).verification.status).toBe('unsupported')
   const { evaluator: other } = await evaluator({ text: 'different launch' })
   expect(sut.fingerprint()).toBe(other.fingerprint())
   const patched = new DshSdkTaskEvaluator({ launch: { nodePath: process.execPath, dshBin: fake, patches: [fake] }, workRoot: tmpdir() })
   expect(patched.fingerprint()).not.toBe(sut.fingerprint())
+})
+
+it('captures a private copy once before verifying it', async () => {
+  const { evaluator: sut } = await evaluator({ text: '{"status":"ok"}' })
+  let captures = 0
+  const result = await sut.evaluate(textTask, driver, request, authority(), {
+    onArtifact(artifact) {
+      captures++
+      expect(artifact).toEqual({ text: '{"status":"ok"}' })
+      const writable = artifact as { text: string }
+      writable.text = 'changed by the callback'
+    },
+  })
+  expect(captures).toBe(1)
+  expect(result.verification.status).toBe('pass')
+})
+
+it('keeps observed cost and cleans its workspace when artifact handling throws', async () => {
+  const { evaluator: sut, workRoot } = await evaluator({ text: '{"status":"ok"}' })
+  const error = await sut.evaluate(textTask, driver, request, authority(), {
+    onArtifact() { throw new Error('artifact destination unavailable') },
+  }).then(() => undefined, (value: unknown) => value)
+  expect(error).toBeInstanceOf(DshSdkEvaluationError)
+  expect((error as DshSdkEvaluationError).cost.total).toBe(18)
+  expect((await readdir(workRoot)).filter(name => name.startsWith('eval-'))).toEqual([])
+})
+
+it('does not capture an artifact when the model turn crashes', async () => {
+  const { evaluator: sut } = await evaluator({ crashOnPrompt: true })
+  let captures = 0
+  const error = await sut.evaluate(textTask, driver, request, authority(), {
+    onArtifact() { captures++ },
+  }).then(() => undefined, (value: unknown) => value)
+  expect(captures).toBe(0)
+  expect(error).toBeInstanceOf(DshSdkEvaluationError)
 })

@@ -1,0 +1,39 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f6-01-markdown-table",
+  "version": "1.0.1",
+  "title": "Convert a Markdown table to JSON rows",
+  "modality": "text",
+  "input": {
+    "instructions": "Convert the Markdown table in table.md into rows. Use the header names as keys. The qty column is a number; keep the other values as strings.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- rows (array of objects, one per table row, in order)\nFormat example (different data, shape only): {\"rows\":[{\"item\":\"x\",\"qty\":1,\"bin\":\"Z9\"}]}",
+    "fixtures": {
+      "table.md": "| item | qty | bin |\n|------|-----|-----|\n| bolt | 40 | A1 |\n| nut | 25 | B2 |\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "rows": [
+        {
+          "item": "bolt",
+          "qty": 40,
+          "bin": "A1"
+        },
+        {
+          "item": "nut",
+          "qty": 25,
+          "bin": "B2"
+        }
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

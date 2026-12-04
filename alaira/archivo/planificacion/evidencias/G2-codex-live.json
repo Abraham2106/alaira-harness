@@ -1,0 +1,68 @@
+{
+  "at": "2026-11-12T14:21:12.139Z",
+  "kind": "live-codex-suite",
+  "cli": "codex",
+  "version": "0.159.3",
+  "account": "chatgpt",
+  "catalogHash": "b2d7e120ac256620de8cf80c48b52e176b87b205200cd8d4a6d024946594b221",
+  "catalogTasks": 6,
+  "executedTasks": 6,
+  "skippedTasks": [],
+  "gitSnapshotRootCause": {
+    "priorArtifactHash": "9f4b1500bea677f70f684ce80ecbcf9d9c3041ca7074abb05b4237d06ee219a1",
+    "diagnosis": "Historical 2026-11-11 noop hash was empty porcelain because 1.0.0 expected M without a tracked seed. 1.0.0 now expects ?? untracked add; 1.0.1 remains tracked modify. Both prompts name Hello, Alaira!.",
+    "promptGap": null,
+    "harnessMitigation": "Do not skip 1.0.0. Live Codex 6/6 requires a new receipt; fixture tests are not that receipt."
+  },
+  "passed": false,
+  "tasks": [
+    {
+      "id": "files-greeting",
+      "version": "1.0.0",
+      "modality": "files",
+      "status": "error",
+      "message": "codex exit 1: annel closed, when Client(HttpRequest(HttpRequest(\"http/request failed: error sending request for url (http://127.0.0.1:8080/mcp)\")))\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgp",
+      "durationMs": 9645
+    },
+    {
+      "id": "git-snapshot",
+      "version": "1.0.0",
+      "modality": "git-snapshot",
+      "status": "error",
+      "message": "codex exit 1: annel closed, when Client(HttpRequest(HttpRequest(\"http/request failed: error sending request for url (http://127.0.0.1:8080/mcp)\")))\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgp",
+      "durationMs": 7749
+    },
+    {
+      "id": "git-snapshot",
+      "version": "1.0.1",
+      "modality": "git-snapshot",
+      "status": "error",
+      "message": "codex exit 1: annel closed, when Client(HttpRequest(HttpRequest(\"http/request failed: error sending request for url (http://127.0.0.1:8080/mcp)\")))\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgp",
+      "durationMs": 6656
+    },
+    {
+      "id": "json-status",
+      "version": "1.0.0",
+      "modality": "text",
+      "status": "error",
+      "message": "codex exit 1: annel closed, when Client(HttpRequest(HttpRequest(\"http/request failed: error sending request for url (http://127.0.0.1:8080/mcp)\")))\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgp",
+      "durationMs": 6770
+    },
+    {
+      "id": "text-checks",
+      "version": "1.0.0",
+      "modality": "text",
+      "status": "error",
+      "message": "codex exit 1: annel closed, when Client(HttpRequest(HttpRequest(\"http/request failed: error sending request for url (http://127.0.0.1:8080/mcp)\")))\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgp",
+      "durationMs": 6613
+    },
+    {
+      "id": "text-greeting",
+      "version": "1.0.0",
+      "modality": "text",
+      "status": "error",
+      "message": "codex exit 1: annel closed, when Client(HttpRequest(HttpRequest(\"http/request failed: error sending request for url (http://127.0.0.1:8080/mcp)\")))\nERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgp",
+      "durationMs": 6359
+    }
+  ]
+}

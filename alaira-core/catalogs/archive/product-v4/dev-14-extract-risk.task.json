@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-14-extract-risk",
+  "version": "1.0.0",
+  "title": "Extract report fields and the main risk",
+  "modality": "text",
+  "input": {
+    "instructions": "Read the report and reply with JSON only with project_id, stage and top_risk. Copy the identifier and the stage. In top_risk state the main risk described; do not add recommendations.",
+    "fixtures": {
+      "report.md": "# Project Medlar\nID: NI-29\nStage: integration\nThe client access to the test environment is not yet enabled and blocks the integration. The courier quote is also pending, but it does not block the current work.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "project_id": "NI-29",
+      "stage": "integration"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

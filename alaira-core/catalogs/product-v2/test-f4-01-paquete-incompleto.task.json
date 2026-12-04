@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f4-01-paquete-incompleto",
+  "version": "1.0.1",
+  "title": "Revisar documentos y señalar el paso siguiente",
+  "modality": "text",
+  "input": {
+    "instructions": "Revisa el paquete contra los tres documentos requeridos. Responde JSON con status (pending si falta algún documento, complete si no falta ninguno), missing_count y next_step. La presencia de la hoja firmada es el único criterio para cerrar; next_step se califica semánticamente.",
+    "fixtures": {
+      "paquete.txt": "Requeridos: póliza, orden de compra, hoja de firma.\nRecibidos: póliza, orden de compra.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "pending",
+      "missing_count": 1
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

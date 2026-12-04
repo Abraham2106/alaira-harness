@@ -1,0 +1,319 @@
+{
+  "startedAt": "2026-11-03T05:18:24.800Z",
+  "version": "0.40.11",
+  "model": "alaira-nemotron-e4b-q4:latest",
+  "beforeGpu": "NVIDIA GeForce RTX 2050, 675, 4096",
+  "loaded": {
+    "provider": "alaira-ollama",
+    "model": "alaira-nemotron-e4b-q4:latest",
+    "sessionId": "session-335f9f4b-e52a-4fe1-9e9c-463efdc18a55",
+    "preferences": {
+      "autoLoadOnChatOpen": false,
+      "maxResidentModels": 1
+    },
+    "supported": true,
+    "state": "ready",
+    "canSend": true
+  },
+  "loadWallMs": 19166,
+  "loadedGpu": "NVIDIA GeForce RTX 2050, 2969, 4096",
+  "nativeAfterLoad": {
+    "models": [
+      {
+        "name": "alaira-nemotron-e4b-q4:latest",
+        "digest": "82542fb515483528f63f78ffb4663a6d2b3f146634726b90134c295bd0795e49",
+        "contextLength": 16384,
+        "sizeVram": 2245043158
+      }
+    ]
+  },
+  "request": {
+    "sessionId": "session-335f9f4b-e52a-4fe1-9e9c-463efdc18a55",
+    "provider": "alaira-ollama",
+    "model": "alaira-nemotron-e4b-q4:latest",
+    "request": {
+      "provider": "alaira-ollama",
+      "model": "alaira-nemotron-e4b-q4:latest",
+      "startedAt": "2026-11-03T05:19:10.264Z",
+      "status": "finished",
+      "requestedMaxTokens": 1024,
+      "elapsedMs": 26236.957200000004,
+      "firstOutputMs": 21086.695800000016,
+      "outputTokens": 57,
+      "effectiveTokensPerSecond": 2.1725080223860713,
+      "nativeExecution": {
+        "manifestSha256": "82542fb515483528f63f78ffb4663a6d2b3f146634726b90134c295bd0795e49",
+        "engineVersion": "0.40.11",
+        "contextWindow": 16384,
+        "device": "NVIDIA GeForce RTX 2050"
+      },
+      "dispatch": {
+        "parameters": {
+          "maxTokens": 1024,
+          "temperature": 0.3,
+          "topP": 0.85
+        },
+        "tools": {
+          "names": [
+            "artifact",
+            "ask_user_question",
+            "create_goal",
+            "edit",
+            "exit_plan_mode",
+            "get_goal",
+            "glob",
+            "grep",
+            "interrupt_agent",
+            "job_kill",
+            "job_list",
+            "job_output",
+            "list_agents",
+            "present",
+            "pwsh",
+            "read",
+            "read_image",
+            "schedule_create",
+            "schedule_delete",
+            "schedule_list",
+            "schedule_update",
+            "send_message",
+            "skill",
+            "subagent",
+            "subagent_fork",
+            "todo_write",
+            "update_goal",
+            "web_fetch",
+            "web_search",
+            "workflow",
+            "working_directory",
+            "write"
+          ],
+          "schemaSha256": "5ff80f9c5fc5444f4c52e10daa3876d57a45c90ac0fff4b953c43c5b71e75d5d"
+        }
+      },
+      "finishReason": "stop"
+    },
+    "preparation": {
+      "milliseconds": 17805.935100000002,
+      "preparedAt": "2026-11-03T05:18:44.212Z"
+    },
+    "loadMs": null,
+    "memory": {
+      "sampledAt": "2026-11-03T05:19:37.107Z",
+      "ramUsedBytes": 15237513216,
+      "ramTotalBytes": 16329850880,
+      "harnessRssBytes": 146767872,
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 2050",
+        "usedBytes": 3171942400,
+        "totalBytes": 4294967296
+      }
+    },
+    "scope": {
+      "load": "ollama-load-duration",
+      "firstOutput": "host-observed-first-stream-output",
+      "rate": "output-tokens-per-entire-request-second",
+      "vram": "whole-selected-device",
+      "ram": "whole-system"
+    }
+  },
+  "profile": {
+    "version": 1,
+    "id": "6c82ebd8-7ef4-4a81-82bd-efe04c8f5eca",
+    "createdAt": "2026-11-03T05:19:37.170Z",
+    "definition": {
+      "version": 1,
+      "model": "ollama/82542fb515483528f63f78ffb4663a6d2b3f146634726b90134c295bd0795e49",
+      "variants": [
+        {
+          "sha256": "82542fb515483528f63f78ffb4663a6d2b3f146634726b90134c295bd0795e49",
+          "format": "ollama-manifest",
+          "engines": [
+            "ollama"
+          ],
+          "capabilities": {
+            "toolCalling": "unknown",
+            "vision": "unknown"
+          },
+          "defaults": {
+            "load": {},
+            "generation": {
+              "maxTokens": 1024,
+              "temperature": 0.3,
+              "topP": 0.85
+            }
+          }
+        }
+      ]
+    },
+    "engine": {
+      "id": "ollama",
+      "version": "0.40.11",
+      "device": "NVIDIA GeForce RTX 2050"
+    },
+    "contextWindow": 16384,
+    "shards": [],
+    "tools": {
+      "names": [
+        "artifact",
+        "ask_user_question",
+        "create_goal",
+        "edit",
+        "exit_plan_mode",
+        "get_goal",
+        "glob",
+        "grep",
+        "interrupt_agent",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "present",
+        "pwsh",
+        "read",
+        "read_image",
+        "schedule_create",
+        "schedule_delete",
+        "schedule_list",
+        "schedule_update",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "web_fetch",
+        "web_search",
+        "workflow",
+        "working_directory",
+        "write"
+      ],
+      "schemaSha256": "5ff80f9c5fc5444f4c52e10daa3876d57a45c90ac0fff4b953c43c5b71e75d5d"
+    }
+  },
+  "exportBytes": 1641,
+  "containsPrivatePath": false,
+  "reimportedId": "6c82ebd8-7ef4-4a81-82bd-efe04c8f5eca",
+  "restored": {
+    "restored": true,
+    "profile": "6c82ebd8-7ef4-4a81-82bd-efe04c8f5eca",
+    "toolsCheck": "enforced-before-next-request"
+  },
+  "restoredRequest": {
+    "sessionId": "session-335f9f4b-e52a-4fe1-9e9c-463efdc18a55",
+    "provider": "alaira-ollama",
+    "model": "alaira-nemotron-e4b-q4:latest",
+    "request": {
+      "provider": "alaira-ollama",
+      "model": "alaira-nemotron-e4b-q4:latest",
+      "startedAt": "2026-11-03T05:19:57.851Z",
+      "status": "finished",
+      "requestedMaxTokens": 1024,
+      "elapsedMs": 14585.57209999999,
+      "firstOutputMs": 11710.396999999997,
+      "outputTokens": 36,
+      "effectiveTokensPerSecond": 2.4681925229384745,
+      "nativeExecution": {
+        "manifestSha256": "82542fb515483528f63f78ffb4663a6d2b3f146634726b90134c295bd0795e49",
+        "engineVersion": "0.40.11",
+        "contextWindow": 16384,
+        "device": "NVIDIA GeForce RTX 2050"
+      },
+      "dispatch": {
+        "parameters": {
+          "maxTokens": 1024,
+          "temperature": 0.3,
+          "topP": 0.85
+        },
+        "tools": {
+          "names": [
+            "artifact",
+            "ask_user_question",
+            "create_goal",
+            "edit",
+            "exit_plan_mode",
+            "get_goal",
+            "glob",
+            "grep",
+            "interrupt_agent",
+            "job_kill",
+            "job_list",
+            "job_output",
+            "list_agents",
+            "present",
+            "pwsh",
+            "read",
+            "read_image",
+            "schedule_create",
+            "schedule_delete",
+            "schedule_list",
+            "schedule_update",
+            "send_message",
+            "skill",
+            "subagent",
+            "subagent_fork",
+            "todo_write",
+            "update_goal",
+            "web_fetch",
+            "web_search",
+            "workflow",
+            "working_directory",
+            "write"
+          ],
+          "schemaSha256": "5ff80f9c5fc5444f4c52e10daa3876d57a45c90ac0fff4b953c43c5b71e75d5d"
+        }
+      },
+      "finishReason": "stop"
+    },
+    "preparation": {
+      "milliseconds": 18482.42670000001,
+      "preparedAt": "2026-11-03T05:19:57.706Z"
+    },
+    "loadMs": null,
+    "memory": {
+      "sampledAt": "2026-11-03T05:20:13.378Z",
+      "ramUsedBytes": 14872219648,
+      "ramTotalBytes": 16329850880,
+      "harnessRssBytes": 148221952,
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 2050",
+        "usedBytes": 3171942400,
+        "totalBytes": 4294967296
+      }
+    },
+    "scope": {
+      "load": "ollama-load-duration",
+      "firstOutput": "host-observed-first-stream-output",
+      "rate": "output-tokens-per-entire-request-second",
+      "vram": "whole-selected-device",
+      "ram": "whole-system"
+    }
+  },
+  "nativeAfterRequest": {
+    "models": [
+      {
+        "name": "alaira-nemotron-e4b-q4:latest",
+        "digest": "82542fb515483528f63f78ffb4663a6d2b3f146634726b90134c295bd0795e49",
+        "contextLength": 16384,
+        "sizeVram": 2245043158
+      }
+    ]
+  },
+  "finalState": {
+    "provider": "alaira-ollama",
+    "model": "alaira-nemotron-e4b-q4:latest",
+    "sessionId": "session-335f9f4b-e52a-4fe1-9e9c-463efdc18a55",
+    "preferences": {
+      "autoLoadOnChatOpen": false,
+      "maxResidentModels": 1
+    },
+    "supported": true,
+    "state": "unloaded",
+    "canSend": false
+  },
+  "afterGpu": "NVIDIA GeForce RTX 2050, 675, 4096",
+  "result": "observed",
+  "serverStopped": {
+    "ok": true
+  }
+}

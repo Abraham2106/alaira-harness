@@ -186,21 +186,23 @@ function parseExactText(raw: Record<string, unknown>, source: string): VerifierS
 }
 
 function parseJsonSubset(raw: Record<string, unknown>, source: string): VerifierSpec {
-  allowedKeys(raw, ['kind', 'expected'], 'verifier', source)
+  allowedKeys(raw, ['kind', 'expected', 'allowExtra'], 'verifier', source)
   if (!('expected' in raw)) throw invalid('verifier.expected is required', source)
   if (!isJsonValue(raw.expected)) throw invalid('verifier.expected must be a JSON value', source)
-  return { kind: 'json-subset', expected: structuredClone(raw.expected) }
+  const allowExtra = raw.allowExtra === undefined ? true : requireBoolean(raw.allowExtra, 'verifier.allowExtra', source)
+  return { kind: 'json-subset', expected: structuredClone(raw.expected), allowExtra }
 }
 
 function parseTextChecks(raw: Record<string, unknown>, source: string): VerifierSpec {
-  allowedKeys(raw, ['kind', 'required', 'forbidden', 'maxLines'], 'verifier', source)
+  allowedKeys(raw, ['kind', 'required', 'forbidden', 'maxLines', 'ignoreCase'], 'verifier', source)
   const required = raw.required === undefined ? [] : requireLiteralArray(raw.required, 'verifier.required', source)
   const forbidden = raw.forbidden === undefined ? [] : requireLiteralArray(raw.forbidden, 'verifier.forbidden', source)
   const maxLines = raw.maxLines === undefined ? null : parsePositiveInteger(raw.maxLines, 'verifier.maxLines', source)
+  const ignoreCase = raw.ignoreCase === undefined ? false : requireBoolean(raw.ignoreCase, 'verifier.ignoreCase', source)
   if (required.length === 0 && forbidden.length === 0 && maxLines === null) {
     throw invalid('text-checks requires at least one assertion', source)
   }
-  return { kind: 'text-checks', required, forbidden, maxLines }
+  return { kind: 'text-checks', required, forbidden, maxLines, ignoreCase }
 }
 
 function parseFileSet(raw: Record<string, unknown>, source: string): VerifierSpec {

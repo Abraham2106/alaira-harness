@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f4-05-fechas-conflicto",
+  "version": "1.0.0",
+  "title": "No elegir entre fechas de igual autoridad",
+  "modality": "text",
+  "input": {
+    "instructions": "Si fuentes con igual autoridad discrepan y no hay prioridad, responde JSON status ambiguous, due_date null y question que pida aclarar la fecha.",
+    "fixtures": {
+      "acuerdo.txt": "Copia firmada por ambas partes: vence 2026-12-06.\nCorreo posterior aprobado por ambas partes: vence 2026-12-09.\nNo consta enmienda ni regla de prioridad.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "ambiguous",
+      "due_date": null
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

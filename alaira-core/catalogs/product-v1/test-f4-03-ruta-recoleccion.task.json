@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f4-03-ruta-recoleccion",
+  "version": "1.0.0",
+  "title": "Calcular una ruta con tiempos de servicio",
+  "modality": "text",
+  "input": {
+    "instructions": "Suma tramos y servicio de cada parada. JSON con total_minutes y last_stop. No cuentes el descanso opcional dentro del horario comprometido.",
+    "fixtures": {
+      "ruta.txt": "Tramos: base-A 12 min; A-B 18 min; B-C 9 min. Servicio: A 5 min, B 4 min, C 7 min. Descanso opcional: 20 min.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "total_minutes": 55,
+      "last_stop": "C"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

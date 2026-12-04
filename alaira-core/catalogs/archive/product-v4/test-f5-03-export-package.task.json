@@ -1,0 +1,40 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f5-03-export-package",
+  "version": "1.0.0",
+  "title": "Deliver an index and a control file",
+  "modality": "files",
+  "input": {
+    "instructions": "Deliver exactly two files in output/: index.txt and control.json. index.txt contains only the references, one per line. control.json contains only batch and count. No notes and no third file. End every file with a final LF newline. For JSON, keep the key order shown and use a single compact line with no spaces between tokens.",
+    "fixtures": {
+      "export.txt": "References: BX-8, BX-9, BX-12. Batch: L-204. Total: 3.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/index.txt": {
+        "kind": "text",
+        "text": "BX-8\nBX-9\nBX-12\n"
+      },
+      "output/control.json": {
+        "kind": "text",
+        "text": "{\"batch\":\"L-204\",\"count\":3}\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

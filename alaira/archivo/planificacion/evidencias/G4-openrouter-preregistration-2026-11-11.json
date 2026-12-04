@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "at": "2026-11-11T18:39:53.283Z",
+  "kind": "g4-opencode-zen-preregistration",
+  "catalogHash": "028a6022a7ddcf7e2703a799b14003cde1f3447fcc7cbc3d380d734596726f01",
+  "provider": "opencode",
+  "driverId": "api:opencode",
+  "zenOnly": true,
+  "models": {
+    "primary": "minimax-m3.1-flash-free",
+    "secondary": "beam-free",
+    "primaryProvider": "opencode",
+    "secondaryProvider": "opencode"
+  },
+  "preflight": {
+    "primarySmokeOk": false,
+    "smokeRequests": 1,
+    "blocked": true
+  },
+  "rateLimitProbe": {
+    "opencodeFree": true,
+    "zenOnly": true,
+    "openrouterSkipped": true
+  },
+  "preregistrationManifest": {
+    "r": 1,
+    "K": 1,
+    "T": 1,
+    "rho": 0.1,
+    "partitionSizes": {
+      "nIn": 3,
+      "nHo": 2,
+      "nSl": 1
+    },
+    "seed": "alaira-protocol-seed-v1",
+    "splitsHash": "c95e017c858b93f79787a041c3f8ce7f15b9a52936b61cefdd3ea486038ad84c"
+  },
+  "preregistrationManifestDigest": "826be26f2357e2c1db839018933051533f93e0d23bcbb15662108a641dd4bdac",
+  "conditions": [
+    "C0-opencode",
+    "C1",
+    "C2",
+    "C6"
+  ]
+}

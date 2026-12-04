@@ -1,0 +1,130 @@
+{
+  "kind": "g4-cpu-tiny-c0",
+  "at": "2026-11-12T15:42:04.051Z",
+  "notScientificResult": true,
+  "notScientificC0C7": true,
+  "conditions": {
+    "C0": "FAIL",
+    "C1": "not-run",
+    "C2": "not-run",
+    "C6": "not-run"
+  },
+  "note": "Tiny CPU C0 attempt on stories260K (1.1 MiB). Not Nemotron. ngl=0 port 18123. r=1 (prereg r=2 not used). Isolated temp home.",
+  "homePrefix": "alaira-g4-cpu-c0-",
+  "usedDshHome": false,
+  "gpuLoad": false,
+  "llamaServerPort": 18123,
+  "model": {
+    "id": "stories260K",
+    "file": "stories260K-f32.gguf",
+    "sizeMiB": 1.1
+  },
+  "pilotDigest": "c62bfd8863a8226415fabc7aaf5076d1a820edddd20b447a2894e46414627736",
+  "catalogDirectory": "${ALAIRA_ROOT}\\deepseek-harness\\packages\\alaira\\task-suite\\tasks",
+  "hostExit": 1,
+  "spawnError": null,
+  "printedError": null,
+  "hostError": "",
+  "evaluation": {
+    "condition": "C0",
+    "provider": "llamacpp",
+    "model": "stories260K",
+    "driverId": "api:llamacpp",
+    "driverVersion": "1",
+    "driverFingerprint": "00962b0c3c0df08258ce400ee756102ecaca2164794fbbbb122e763573fc5661",
+    "catalogHash": "b2d7e120ac256620de8cf80c48b52e176b87b205200cd8d4a6d024946594b221",
+    "repetitions": [
+      {
+        "repetition": 1,
+        "tasks": [
+          {
+            "id": "files-greeting",
+            "version": "1.0.0",
+            "modality": "files",
+            "status": "error",
+            "message": "Evaluation workspace is unsupported",
+            "durationMs": 227
+          },
+          {
+            "id": "git-snapshot",
+            "version": "1.0.0",
+            "modality": "git-snapshot",
+            "status": "error",
+            "message": "Evaluation workspace is unsupported",
+            "durationMs": 276
+          },
+          {
+            "id": "git-snapshot",
+            "version": "1.0.1",
+            "modality": "git-snapshot",
+            "status": "error",
+            "message": "Evaluation workspace is unsupported",
+            "durationMs": 300
+          },
+          {
+            "id": "json-status",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "error",
+            "message": "The estimated API input and output exceed the adapter-declared model context",
+            "durationMs": 21
+          },
+          {
+            "id": "text-checks",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "error",
+            "message": "The estimated API input and output exceed the adapter-declared model context",
+            "durationMs": 10
+          },
+          {
+            "id": "text-greeting",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "error",
+            "message": "The estimated API input and output exceed the adapter-declared model context",
+            "durationMs": 9
+          }
+        ]
+      }
+    ],
+    "completed": false,
+    "error": null
+  },
+  "taskStatuses": [
+    {
+      "id": "files-greeting",
+      "status": "error",
+      "message": "Evaluation workspace is unsupported"
+    },
+    {
+      "id": "git-snapshot",
+      "status": "error",
+      "message": "Evaluation workspace is unsupported"
+    },
+    {
+      "id": "git-snapshot",
+      "status": "error",
+      "message": "Evaluation workspace is unsupported"
+    },
+    {
+      "id": "json-status",
+      "status": "error",
+      "message": "The estimated API input and output exceed the adapter-declared model context"
+    },
+    {
+      "id": "text-checks",
+      "status": "error",
+      "message": "The estimated API input and output exceed the adapter-declared model context"
+    },
+    {
+      "id": "text-greeting",
+      "status": "error",
+      "message": "The estimated API input and output exceed the adapter-declared model context"
+    }
+  ],
+  "passCount": 0,
+  "usageCount": 0,
+  "pairedStatsWrittenToPrereg": false,
+  "status": "FAIL"
+}

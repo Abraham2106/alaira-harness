@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-02-inspection-flag",
+  "version": "1.0.0",
+  "title": "Flip one flag in a JSON file",
+  "modality": "files",
+  "input": {
+    "instructions": "In a new copy output/checks.json, change only revision to true for code FV-6. Keep revision false for FV-8 and leave the rest of the file unchanged. Do not deliver other files. End every file with a final LF newline. For JSON, keep the key order shown and use a single compact line with no spaces between tokens.",
+    "fixtures": {
+      "input/checks.json": "{\"checks\":[{\"code\":\"FV-6\",\"revision\":false},{\"code\":\"FV-8\",\"revision\":false}],\"facility\":\"Volcano Workshop\"}\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/checks.json": {
+        "kind": "text",
+        "text": "{\"checks\":[{\"code\":\"FV-6\",\"revision\":true},{\"code\":\"FV-8\",\"revision\":false}],\"facility\":\"Volcano Workshop\"}\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

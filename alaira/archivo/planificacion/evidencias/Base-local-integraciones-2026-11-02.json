@@ -1,0 +1,66 @@
+{
+  "startedAt": "2026-11-03T03:34:23.851Z",
+  "unauthenticatedStatus": 401,
+  "engines": [
+    {
+      "id": "llamacpp",
+      "available": true,
+      "connected": null,
+      "checked": null,
+      "models": 4
+    },
+    {
+      "id": "ollama",
+      "available": false,
+      "connected": null,
+      "checked": null,
+      "models": 0
+    },
+    {
+      "id": "qvac",
+      "available": false,
+      "connected": null,
+      "checked": false,
+      "models": 0
+    },
+    {
+      "id": "lmstudio",
+      "available": false,
+      "connected": false,
+      "checked": null,
+      "models": 0
+    }
+  ],
+  "persistedProfiles": [
+    {
+      "id": "91408b55-2fb5-45fc-97de-e8c4e5573821",
+      "version": 1,
+      "shards": 1,
+      "tools": 32
+    }
+  ],
+  "remoteAddress": {
+    "status": 400,
+    "value": {
+      "error": "LM Studio must use an HTTP loopback root such as http://127.0.0.1:1234"
+    }
+  },
+  "localConnection": {
+    "status": 400,
+    "value": {
+      "error": "Cannot connect to LM Studio. Start its local server and check the address and optional local token."
+    }
+  },
+  "connectionElapsedMs": 1687,
+  "after": {
+    "id": "lmstudio",
+    "name": "LM Studio",
+    "available": false,
+    "connected": false,
+    "models": [],
+    "baseURL": "http://127.0.0.1:1234",
+    "applied": null,
+    "installUrl": "https://lmstudio.ai/download"
+  },
+  "result": "observed"
+}

@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-13-concilia-eventos",
+  "version": "1.0.0",
+  "title": "Resolver eventos repetidos por marca de tiempo",
+  "modality": "text",
+  "input": {
+    "instructions": "Consolida un estado por dispositivo usando la marca de tiempo más reciente. Ignora una línea sin hora. Responde JSON con devices en orden alfabético; cada elemento debe tener id y estado.",
+    "fixtures": {
+      "eventos.txt": "D-2 | 08:15 | activo\nD-1 | sin-hora | alerta\nD-1 | 10:20 | normal\nD-2 | 09:05 | alerta\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "devices": [
+        {
+          "id": "D-1",
+          "estado": "normal"
+        },
+        {
+          "id": "D-2",
+          "estado": "alerta"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

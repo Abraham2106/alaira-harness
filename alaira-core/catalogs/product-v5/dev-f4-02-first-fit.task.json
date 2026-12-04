@@ -1,0 +1,40 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f4-02-first-fit",
+  "version": "1.0.1",
+  "title": "Assign jobs to servers with first fit",
+  "modality": "text",
+  "input": {
+    "instructions": "Assign each job in jobs.txt, in the order listed, to the first server that still has enough free capacity. Every server has capacity 8. Start with server 1 and open the next server only when no open server fits the job.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- servers (array with one array of job ids per server, in server order; inside each, job ids in the order they were assigned)\nFormat example (different data, shape only): {\"servers\":[[\"A\"],[\"B\"]]}",
+    "fixtures": {
+      "jobs.txt": "J1: 5\nJ2: 4\nJ3: 3\nJ4: 6\nJ5: 2\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "servers": [
+        [
+          "J1",
+          "J3"
+        ],
+        [
+          "J2",
+          "J5"
+        ],
+        [
+          "J4"
+        ]
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

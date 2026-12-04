@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f8-04-vigencia-inclusiva",
+  "version": "1.0.0",
+  "title": "Interpretar vencimiento inclusivo",
+  "modality": "text",
+  "input": {
+    "instructions": "El permiso es válido hasta la fecha indicada inclusive. Responde JSON con permit_id y valid_on_2026_12_20 como booleano.",
+    "fixtures": {
+      "permiso.txt": "Permiso PR-90. Vigente hasta el 20 de diciembre de 2026, inclusive.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "permit_id": "PR-90",
+      "valid_on_2026_12_20": true
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-15-extract-supplier-fields",
+  "version": "1.0.0",
+  "title": "Abstain from filling in a missing email",
+  "modality": "text",
+  "input": {
+    "instructions": "Reply with JSON containing supplier, contact, email and deadline. Use exactly the values associated with each label; do not infer the email if it is not included and do not confuse the issue date with the deadline.",
+    "fixtures": {
+      "sheet.txt": "Supplier: La Loma Nursery\nContact: Diego Solis\nIssued: 2026-11-02\nDeadline to confirm: 2026-11-30\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "deadline": "2026-11-30",
+      "supplier": "La Loma Nursery",
+      "contact": "Diego Solis",
+      "email": null
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

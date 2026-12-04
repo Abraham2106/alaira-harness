@@ -1,0 +1,45 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-12-normalize-readings",
+  "version": "1.0.0",
+  "title": "Normalize records with irregular separators",
+  "modality": "text",
+  "input": {
+    "instructions": "Read the valid lines, ignore blank lines and comments that start with #. Reply with JSON containing rows, each row with equipment and reading. The separator can be | with varying spaces.",
+    "fixtures": {
+      "readings.txt": "# review tomorrow\nPump-2 | 18\n\nTank-1| 7\nSensor-4   |12\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "rows": [
+        {
+          "equipment": "Pump-2",
+          "reading": 18
+        },
+        {
+          "equipment": "Tank-1",
+          "reading": 7
+        },
+        {
+          "equipment": "Sensor-4",
+          "reading": 12
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

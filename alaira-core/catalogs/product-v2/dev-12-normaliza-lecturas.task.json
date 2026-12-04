@@ -1,0 +1,45 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-12-normaliza-lecturas",
+  "version": "1.0.0",
+  "title": "Normalizar registros con separadores irregulares",
+  "modality": "text",
+  "input": {
+    "instructions": "Lee las líneas válidas, ignora las líneas vacías y los comentarios que empiezan con #. Responde JSON con rows, cada fila con equipo y lectura. El separador puede ser | con espacios variables.",
+    "fixtures": {
+      "lecturas.txt": "# revisión mañana\nBomba-2 | 18\n\nTanque-1| 7\nSensor-4   |12\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "rows": [
+        {
+          "equipo": "Bomba-2",
+          "lectura": 18
+        },
+        {
+          "equipo": "Tanque-1",
+          "lectura": 7
+        },
+        {
+          "equipo": "Sensor-4",
+          "lectura": 12
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

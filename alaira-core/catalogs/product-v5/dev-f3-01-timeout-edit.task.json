@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f3-01-timeout-edit",
+  "version": "1.0.0",
+  "title": "Change one value in a config file",
+  "modality": "files",
+  "input": {
+    "instructions": "Copy input/app.ini to output/app.ini, changing only the value of timeout from 30 to 60. Keep every other byte identical, including the final newline. Deliver only that file.",
+    "fixtures": {
+      "input/app.ini": "[server]\nport=8080\ntimeout=30\n[cache]\nttl=300\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/app.ini": {
+        "kind": "text",
+        "text": "[server]\nport=8080\ntimeout=60\n[cache]\nttl=300\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "startedAt": "2026-11-03T20:12:59.212Z",
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "checks": {
+    "telemetryDisabled": true,
+    "inventoryDidNotLoad": true,
+    "loadResponseUnload": true,
+    "hostExitedCleanly": true
+  },
+  "result": "passed",
+  "step": "unload",
+  "beforeGpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "usedMiB": 351,
+    "totalMiB": 4096
+  },
+  "driver": {
+    "apiVersion": 1,
+    "id": "alaira-llamacpp",
+    "kind": "model",
+    "implementation": {
+      "name": "alaira-llamacpp-bridge",
+      "version": "1"
+    },
+    "tools": "declarative"
+  },
+  "loadMs": 43728,
+  "configuration": {
+    "contextWindow": 65536,
+    "maxTokens": 8192,
+    "device": "NVIDIA GeForce RTX 2050"
+  },
+  "loadedGpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "usedMiB": 3169,
+    "totalMiB": 4096
+  },
+  "response": {
+    "elapsedMs": 20346.966700000004,
+    "firstOutputMs": 20173.0643,
+    "outputTokens": 3,
+    "tokensPerSecond": 0.14744212462882733
+  },
+  "afterGpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "usedMiB": 351,
+    "totalMiB": 4096
+  },
+  "finishedAt": "2026-11-03T20:15:02.348Z"
+}

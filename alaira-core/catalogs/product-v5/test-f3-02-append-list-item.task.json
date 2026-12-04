@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-02-append-list-item",
+  "version": "1.0.0",
+  "title": "Append a list item with matching indentation",
+  "modality": "files",
+  "input": {
+    "instructions": "Copy input/compose.yml to output/compose.yml, appending the line \"  - redis\" (two spaces, a hyphen, a space, then redis) as the last item of the services list. Keep the final newline. Deliver only that file.",
+    "fixtures": {
+      "input/compose.yml": "services:\n  - web\n  - worker\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/compose.yml": {
+        "kind": "text",
+        "text": "services:\n  - web\n  - worker\n  - redis\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

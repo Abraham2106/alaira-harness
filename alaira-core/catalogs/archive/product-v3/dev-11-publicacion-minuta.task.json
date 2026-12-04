@@ -1,0 +1,37 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-11-publicacion-minuta",
+  "version": "1.0.0",
+  "title": "Respetar nombre, formato y archivo de referencia",
+  "modality": "files",
+  "input": {
+    "instructions": "Crea un único archivo llamado minuta.md con exactamente estas tres líneas y un LF final: “# Minuta de relevo”, “- Llaves recibidas”, “- Alarma probada”. Usa un encabezado Markdown de nivel 1 y dos viñetas Markdown con guion y un espacio. No agregues líneas en blanco, texto ni otros archivos; no entregues plantilla.txt.",
+    "fixtures": {
+      "solicitud.txt": "Viñetas: “Llaves recibidas” y “Alarma probada”.\n",
+      "plantilla.txt": "Referencia interna; no entregar.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "minuta.md": {
+        "kind": "text",
+        "text": "# Minuta de relevo\n- Llaves recibidas\n- Alarma probada\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

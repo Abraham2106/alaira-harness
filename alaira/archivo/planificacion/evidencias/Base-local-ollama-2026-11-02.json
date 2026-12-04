@@ -1,0 +1,95 @@
+{
+  "startedAt": "2026-11-03T04:43:36.039Z",
+  "version": "0.40.11",
+  "model": "alaira-nemotron-e4b-q4:latest",
+  "beforeGpu": "NVIDIA GeForce RTX 2050, 642, 4096",
+  "loaded": {
+    "provider": "alaira-ollama",
+    "model": "alaira-nemotron-e4b-q4:latest",
+    "sessionId": "session-a02e6daa-9191-4921-954a-bf08c0640be4",
+    "preferences": {
+      "autoLoadOnChatOpen": false,
+      "maxResidentModels": 1
+    },
+    "supported": true,
+    "state": "ready",
+    "canSend": true
+  },
+  "loadWallMs": 26255,
+  "loadedGpu": "NVIDIA GeForce RTX 2050, 2940, 4096",
+  "nativeAfterLoad": {
+    "models": [
+      {
+        "name": "alaira-nemotron-e4b-q4:latest",
+        "digest": "82542fb515483528f63f78ffb4663a6d2b3f146634726b90134c295bd0795e49",
+        "contextLength": 16384,
+        "sizeVram": 2245043158
+      }
+    ]
+  },
+  "request": {
+    "sessionId": "session-a02e6daa-9191-4921-954a-bf08c0640be4",
+    "provider": "alaira-ollama",
+    "model": "alaira-nemotron-e4b-q4:latest",
+    "request": {
+      "provider": "alaira-ollama",
+      "model": "alaira-nemotron-e4b-q4:latest",
+      "startedAt": "2026-11-03T04:44:03.617Z",
+      "status": "finished",
+      "elapsedMs": 24700.844299999997,
+      "firstOutputMs": 12646.713799999998,
+      "outputTokens": 99,
+      "effectiveTokensPerSecond": 4.0079601651511165
+    },
+    "preparation": {
+      "milliseconds": 24576.780000000006,
+      "preparedAt": "2026-11-03T04:44:02.873Z"
+    },
+    "loadMs": null,
+    "memory": {
+      "sampledAt": "2026-11-03T04:44:29.418Z",
+      "ramUsedBytes": 14918553600,
+      "ramTotalBytes": 16329850880,
+      "harnessRssBytes": 118005760,
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 2050",
+        "usedBytes": 3138387968,
+        "totalBytes": 4294967296
+      }
+    },
+    "scope": {
+      "load": "ollama-load-duration",
+      "firstOutput": "host-observed-first-stream-output",
+      "rate": "output-tokens-per-entire-request-second",
+      "vram": "whole-selected-device",
+      "ram": "whole-system"
+    }
+  },
+  "nativeAfterRequest": {
+    "models": [
+      {
+        "name": "alaira-nemotron-e4b-q4:latest",
+        "digest": "82542fb515483528f63f78ffb4663a6d2b3f146634726b90134c295bd0795e49",
+        "contextLength": 16384,
+        "sizeVram": 2245043158
+      }
+    ]
+  },
+  "finalState": {
+    "provider": "alaira-ollama",
+    "model": "alaira-nemotron-e4b-q4:latest",
+    "sessionId": "session-a02e6daa-9191-4921-954a-bf08c0640be4",
+    "preferences": {
+      "autoLoadOnChatOpen": false,
+      "maxResidentModels": 1
+    },
+    "supported": true,
+    "state": "unloaded",
+    "canSend": false
+  },
+  "afterGpu": "NVIDIA GeForce RTX 2050, 642, 4096",
+  "result": "observed",
+  "serverStopped": {
+    "ok": true
+  }
+}

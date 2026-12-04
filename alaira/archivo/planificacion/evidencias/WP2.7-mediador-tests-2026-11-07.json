@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "date": "2026-11-07",
+  "kind": "model-mediator-integration",
+  "model": "scripted-fixture",
+  "nativeModel": false,
+  "nativeContainer": true,
+  "baseline": false,
+  "total": 19,
+  "passed": 19,
+  "failed": 0,
+  "skipped": 0,
+  "checks": [
+    {
+      "name": "verifies model text with real content-free audit without granting host tools",
+      "status": "passed",
+      "durationMs": 151.89899999999943
+    },
+    {
+      "name": "mediates a declared tool through durable CPU admission and correlates audit outcomes (synthetic model/range)",
+      "status": "passed",
+      "durationMs": 134.3139000000001
+    },
+    {
+      "name": "denies undeclared or malformed tools without native dispatch",
+      "status": "passed",
+      "durationMs": 87.45059999999921
+    },
+    {
+      "name": "denies undeclared or malformed tools without native dispatch",
+      "status": "passed",
+      "durationMs": 80.70739999999932
+    },
+    {
+      "name": "denies undeclared or malformed tools without native dispatch",
+      "status": "passed",
+      "durationMs": 74.0010000000002
+    },
+    {
+      "name": "revalidates revocation after the durable allow and before the model dispatch",
+      "status": "passed",
+      "durationMs": 74.73999999999978
+    },
+    {
+      "name": "fails closed on audit errors, including subsequent requests after the writer recovers",
+      "status": "passed",
+      "durationMs": 67.28520000000026
+    },
+    {
+      "name": "never claims a different queued run or releases its ownership",
+      "status": "passed",
+      "durationMs": 80.38780000000042
+    },
+    {
+      "name": "bounds complete model requests before any dispatch, including multibyte content",
+      "status": "passed",
+      "durationMs": 75.07409999999982
+    },
+    {
+      "name": "requires exactly one terminal before tools or verification",
+      "status": "passed",
+      "durationMs": 67.59839999999986
+    },
+    {
+      "name": "requires exactly one terminal before tools or verification",
+      "status": "passed",
+      "durationMs": 67.19860000000062
+    },
+    {
+      "name": "runs the scripted-model tool in a real isolated container, audits and verifies it (not a native model baseline)",
+      "status": "passed",
+      "durationMs": 1528.0211999999992
+    },
+    {
+      "name": "serializes claims across SQLite connections and never takes over an active owner on open",
+      "status": "passed",
+      "durationMs": 73.02049999999997
+    },
+    {
+      "name": "prioritizes pending user work and preserves FIFO within the same priority",
+      "status": "passed",
+      "durationMs": 59.41470000000004
+    },
+    {
+      "name": "checks the stored intent instead of trusting mutable claim fields and prevents duplicate launches",
+      "status": "passed",
+      "durationMs": 84.39829999999995
+    },
+    {
+      "name": "settles cancelled queued work without creating a native resource and admits the next run",
+      "status": "passed",
+      "durationMs": 69.89340000000004
+    },
+    {
+      "name": "enforces the retention bound across connections without deleting prior intents",
+      "status": "passed",
+      "durationMs": 66.47300000000007
+    },
+    {
+      "name": "quarantines an unexpected backend rejection without guessing that its native range is empty",
+      "status": "passed",
+      "durationMs": 69.57810000000006
+    },
+    {
+      "name": "rejects an old owner publishing after fencing without releasing quarantine (state-only backend)",
+      "status": "passed",
+      "durationMs": 69.66529999999989
+    }
+  ]
+}

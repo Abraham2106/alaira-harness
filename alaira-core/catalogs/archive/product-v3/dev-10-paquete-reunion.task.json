@@ -1,0 +1,40 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-10-paquete-reunion",
+  "version": "1.0.0",
+  "title": "Crear exactamente los dos archivos permitidos",
+  "modality": "files",
+  "input": {
+    "instructions": "Entrega exactamente dos archivos: agenda.txt y acuerdos.json. agenda.txt debe tener exactamente estas tres líneas, en este orden, sin líneas en blanco y con un LF final: “1. presupuesto”, “2. ruta de entrega”, “3. responsables”. acuerdos.json debe contener exactamente una línea de JSON compacto, sin espacios entre tokens ni claves extra, con las claves en este orden owner, fecha y los valores “Camila” y “2026-12-02”; termina el archivo con un LF. No incluyas otros archivos.",
+    "fixtures": {
+      "encargo.txt": "Temas: presupuesto, ruta de entrega, responsables. Owner: Camila. Fecha: 2026-12-02.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "agenda.txt": {
+        "kind": "text",
+        "text": "1. presupuesto\n2. ruta de entrega\n3. responsables\n"
+      },
+      "acuerdos.json": {
+        "kind": "text",
+        "text": "{\"owner\":\"Camila\",\"fecha\":\"2026-12-02\"}\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

@@ -13,6 +13,7 @@ import { SchemaError } from '../schema.ts'
 import { assertDisjointRoots } from '../proposer/root.ts'
 import { parseLauncherConfig, type LauncherConfig } from './config.ts'
 import { runCampaignFromConfig } from './compose.ts'
+import { evalMain } from './eval-main.ts'
 
 export interface LauncherOutput {
   readonly code: number
@@ -42,7 +43,7 @@ export function planCampaign(config: LauncherConfig): CampaignPlan {
     events: config.events?.jsonl === true ? join(campaignDir, 'events.jsonl') : null,
     manifest: join(campaignDir, 'manifest.json'),
     proposerRoot: join(config.roots.proposer, config.campaignId),
-    host: `${config.host.kind}:${config.host.command}`,
+    host: config.host.kind === 'dsh-sdk' ? `${config.host.kind}:${config.host.command}` : config.host.kind,
     model: `${config.model.provider}/${config.model.model}`,
     gpuLock: { path: config.gpu.lockPath, held: existsSync(config.gpu.lockPath) },
   })
@@ -61,6 +62,7 @@ const USAGE = 'usage: alaira <validate|plan|run> <config.json>'
 
 export async function main(argv: readonly string[]): Promise<LauncherOutput> {
   const [command, path] = argv
+  if (command === 'eval') return evalMain(argv.slice(1))
   try {
     if (command === 'validate') {
       const config = await load(path)

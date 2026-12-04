@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "at": "2026-11-06T23:58:16.858Z",
+  "nativeInference": false,
+  "confinementCertified": false,
+  "providers": [
+    {
+      "id": "codex",
+      "packageVersion": "0.153.4",
+      "reportedExecutableVersion": "0.153.4",
+      "probe": "package-local wrapper --version",
+      "protocol": "app-server JSONL",
+      "liveTask": "not-run",
+      "alairaAvailability": "unsupported-without-qualified-host-admission"
+    },
+    {
+      "id": "claude-code",
+      "packageVersion": "0.3.263",
+      "reportedExecutableVersion": null,
+      "protocol": "Claude Agent SDK",
+      "liveTask": "not-run",
+      "alairaAvailability": "unverified"
+    },
+    {
+      "id": "cursor",
+      "packageVersion": null,
+      "reportedExecutableVersion": null,
+      "protocol": "ACP documented; authenticate cursor_login required",
+      "liveTask": "not-run",
+      "alairaAvailability": "unsupported"
+    },
+    {
+      "id": "opencode",
+      "packageVersion": null,
+      "reportedExecutableVersion": null,
+      "protocol": "ACP documented",
+      "liveTask": "not-run",
+      "alairaAvailability": "unsupported"
+    }
+  ],
+  "sharedAcp": {
+    "sdkPackageVersion": "1.4.0",
+    "protocolVersion": 1,
+    "fixtureSubprocessCasesPassed": 3,
+    "nativeProductCertified": false
+  },
+  "limits": [
+    "Version output is self-reported, not binary attestation or task conformance",
+    "Initial version probe emitted blocked arg0 maintenance warnings; no account status was validated",
+    "Generic ACP client has no authenticate exchange",
+    "No commercial CLI task or account-validation request was issued"
+  ]
+}

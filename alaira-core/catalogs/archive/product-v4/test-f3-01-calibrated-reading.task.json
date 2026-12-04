@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-01-calibrated-reading",
+  "version": "1.0.0",
+  "title": "Correct one reading and copy a reference",
+  "modality": "files",
+  "input": {
+    "instructions": "In the copy output/measurements.csv change only CH-8 to 41.2. Copy reference.txt to output/reference.txt unchanged. Do not add files. End every file with a final LF newline.",
+    "fixtures": {
+      "input/measurements.csv": "channel,reading\nCH-8,40.2\nCH-9,18.0\n",
+      "input/reference.txt": "Units: degrees Celsius\nRevision: Q4\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/measurements.csv": {
+        "kind": "text",
+        "text": "channel,reading\nCH-8,41.2\nCH-9,18.0\n"
+      },
+      "output/reference.txt": {
+        "kind": "text",
+        "text": "Units: degrees Celsius\nRevision: Q4\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

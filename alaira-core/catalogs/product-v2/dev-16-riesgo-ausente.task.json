@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-16-riesgo-ausente",
+  "version": "1.0.0",
+  "title": "Representar explícitamente que no se declara un riesgo",
+  "modality": "text",
+  "input": {
+    "instructions": "Lee el informe y responde solo JSON con project_id, schedule_status y top_risk. Usa on_track, at_risk o delayed. Si el informe no declara un riesgo, top_risk debe ser null; no infieras riesgos.",
+    "fixtures": {
+      "informe.md": "# Proyecto AL-44\nEstado: en fecha.\nEl equipo trabaja según el plan y no se reportan bloqueos ni riesgos.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "project_id": "AL-44",
+      "schedule_status": "on_track",
+      "top_risk": null
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -11,9 +11,9 @@ import { splitTaskCatalog } from '../packages/alaira/task-suite/src/partitions.t
 import { SelfImprovingJournal } from '../packages/alaira/self-improving/src/journal.ts'
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const workspace = resolve(repo, '..')
+const workspace = repo
 const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
-const archived = (rel: string) => rel.replace(/^planificacion\//, 'archivo/planificacion/')
+const archived = (rel: string) => rel.replace(/^planificacion\//, 'alaira/archivo/planificacion/')
 async function main() {
   const amendmentPath = join(workspace, archived('planificacion/evidencias/G4-engineering-local-c1-2026-11-13.json'))
   const bytes = await readFile(amendmentPath)
@@ -24,7 +24,7 @@ async function main() {
   const cfg = pilot.hostConfig
   if (pilot.condition !== 'C1' || cfg.maxRounds !== 1 || cfg.candidateCount !== 1 || cfg.repetitions !== 1 || cfg.costBudget !== 8000 || cfg.tauPar !== 3 || cfg.rho !== 0.1 || cfg.partitionSeed !== prereg.partitionSeed || JSON.stringify(cfg.gateAblation) !== '{"C1":true}' || !prereg.proposerSeeds.includes(cfg.proposerSeed) || cfg.proposerTemperature !== 0.7) throw new Error('Pilot settings differ from frozen engineering amendment')
   if (pilot.modelSha256 !== prereg.modelFamilies.local.weightSha256 || pilot.catalogHash !== prereg.catalog.hash || pilot.splitsHash !== prereg.splitsHash) throw new Error('Pilot assets differ from historical pins')
-  const catalogDirectory = join(workspace, pilot.catalogDirectory)
+  const catalogDirectory = join(workspace, pilot.catalogDirectory.replace(/^deepseek-harness\//, ''))
   const catalog = loadTaskCatalog(catalogDirectory)
   if (catalog.hash !== pilot.catalogHash || splitTaskCatalog(catalog, { seed:cfg.partitionSeed }).splitsHash !== pilot.splitsHash) throw new Error('Catalog or split differs from pin')
   const model = join(workspace, pilot.model)

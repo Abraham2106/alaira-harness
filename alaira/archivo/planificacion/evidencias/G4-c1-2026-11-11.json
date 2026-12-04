@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "at": "2026-11-11T09:35:03.352Z",
+  "kind": "g4-condition-c1",
+  "condition": "C1",
+  "status": "FAIL",
+  "launched": true,
+  "exitCode": 1,
+  "error": "C1 campaign timed out",
+  "nativeModel": true,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "gateDecisions": null,
+  "tasks": null,
+  "campaign": null,
+  "model": {
+    "name": "Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+    "sha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612",
+    "size": 6180446208
+  },
+  "webStage": "session/selectModel",
+  "localDrivers": [
+    {
+      "id": "alaira-llamacpp",
+      "kind": "model",
+      "disposing": false
+    },
+    {
+      "id": "alaira-ollama",
+      "kind": "model",
+      "disposing": false
+    },
+    {
+      "id": "alaira-qvac",
+      "kind": "model",
+      "disposing": false
+    },
+    {
+      "id": "alaira-lmstudio",
+      "kind": "model",
+      "disposing": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "four-local-model-drivers-cold",
+      "passed": true,
+      "qvacChecked": false,
+      "lmStudioConnected": false
+    },
+    {
+      "name": "settings-form-valid-write-invalid-rollback",
+      "passed": true
+    },
+    {
+      "name": "shipped-web-gateway-session-tool",
+      "passed": true,
+      "anonymousStatus": 401,
+      "durationMs": 1367,
+      "pageRecordCount": 28,
+      "browserInteraction": false
+    }
+  ],
+  "standardToolNames": [
+    "working_directory",
+    "read",
+    "write",
+    "edit",
+    "glob",
+    "grep",
+    "job_output",
+    "job_list",
+    "job_kill",
+    "skill",
+    "web_search",
+    "web_fetch",
+    "artifact",
+    "present",
+    "pwsh",
+    "read_image",
+    "todo_write",
+    "send_message",
+    "interrupt_agent",
+    "list_agents",
+    "get_goal",
+    "create_goal",
+    "update_goal",
+    "ask_user_question",
+    "workflow",
+    "exit_plan_mode",
+    "subagent_fork",
+    "schedule_create",
+    "schedule_list",
+    "schedule_delete",
+    "schedule_update",
+    "subagent"
+  ],
+  "webAudit": [
+    {
+      "action": "session-admission",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    },
+    {
+      "action": "read",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "read",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    },
+    {
+      "action": "echo_probe",
+      "phase": "decision",
+      "result": "deny",
+      "origin": "local"
+    },
+    {
+      "action": "echo_probe",
+      "phase": "outcome",
+      "result": "deny",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "model/95fe984f7d6379b5824557ce",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    }
+  ],
+  "beforeGpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "totalMiB": 4096,
+    "usedMiB": 411
+  },
+  "nativeStage": "load",
+  "loadMs": 33963,
+  "loadedGpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "totalMiB": 4096,
+    "usedMiB": 3275
+  },
+  "webFailure": {
+    "kind": "AssertionError",
+    "code": "ERR_ASSERTION",
+    "assertion": "C1 campaign timed out"
+  },
+  "webHostExited": true
+}

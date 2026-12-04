@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f7-03-coastal-station",
+  "version": "1.0.0",
+  "title": "Copy station fields and state the main risk",
+  "modality": "text",
+  "input": {
+    "instructions": "Reply with JSON containing station, tide_window and top_risk. Copy station and tide_window; the main risk is graded semantically.",
+    "fixtures": {
+      "note.txt": "Station: Punta Arena 4. Window: 06:10-07:00. The transmission tower lost its north anchor and there will be gusts in the early morning. The secondary sampler is waiting for cleaning, but another one is available.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "station": "Punta Arena 4",
+      "tide_window": "06:10-07:00"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f7-01-incident-summary",
+  "version": "1.0.1",
+  "title": "Summarize an incident for a handover",
+  "modality": "text",
+  "input": {
+    "instructions": "Summarize the incident in report.txt for an on-call handover. State the ticket id and the time exactly as written, and name the affected service. Do not mention the disk-space warning.\n\nOutput: plain text only. At most two lines.",
+    "fixtures": {
+      "report.txt": "Ticket INC-204. At 17:30 the payment service started returning errors for card transactions. The team is investigating and has not found the cause yet. A separate warning about disk space on the logging host is also open.\n"
+    }
+  },
+  "verifier": {
+    "kind": "text-checks",
+    "required": [
+      "INC-204",
+      "17:30"
+    ],
+    "forbidden": [
+      "disk"
+    ],
+    "maxLines": 2
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

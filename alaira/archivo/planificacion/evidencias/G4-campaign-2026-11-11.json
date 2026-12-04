@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "at": "2026-11-11T15:35:00.000Z",
+  "kind": "g4-protocol-campaign",
+  "status": "PARTIAL",
+  "preregistrationReceipt": "planificacion/evidencias/G4-preregistration-2026-11-11.json",
+  "preregistrationManifestDigest": "eaf9c845a052216839aa07aaf71e9dcfeb5394cbdf487e99261bc3e7b8af62db",
+  "catalogHash": "028a6022a7ddcf7e2703a799b14003cde1f3447fcc7cbc3d380d734596726f01",
+  "model": {
+    "id": "Nemotron-3.5-Bolt-E4B-Q4_K_M",
+    "weightSha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612"
+  },
+  "conditions": {
+    "C0": {
+      "ran": false,
+      "status": "CITED",
+      "source": "planificacion/evidencias/G2-nemotron-baseline-2026-11-11.json",
+      "gpuReload": false,
+      "repetitions": 2,
+      "tasksPerRepetition": 6,
+      "passCountPerRepetition": 3,
+      "failCountPerRepetition": 3,
+      "identicalArtifactHashesAcrossRepetitions": true,
+      "usageNullOnAllTasks": true,
+      "suitePass": false,
+      "partitionPassCountsRep1": {
+        "heldIn": {
+          "pass": 2,
+          "fail": 1,
+          "n": 3
+        },
+        "heldOut": {
+          "pass": 1,
+          "fail": 1,
+          "n": 2
+        },
+        "sealed": {
+          "pass": 0,
+          "fail": 1,
+          "n": 1
+        }
+      },
+      "partitionPassCountsRep2": {
+        "heldIn": {
+          "pass": 2,
+          "fail": 1,
+          "n": 3
+        },
+        "heldOut": {
+          "pass": 1,
+          "fail": 1,
+          "n": 2
+        },
+        "sealed": {
+          "pass": 0,
+          "fail": 1,
+          "n": 1
+        }
+      }
+    },
+    "C1": {
+      "ran": true,
+      "status": "FAIL",
+      "receipt": "planificacion/evidencias/G4-c1-2026-11-11.json"
+    },
+    "C2": {
+      "ran": false,
+      "status": "NOT_RUN"
+    },
+    "C6": {
+      "ran": false,
+      "status": "NOT_RUN"
+    }
+  },
+  "blocked": {
+    "missingHook": "live-self-improving-campaign-llamacpp-temp-home",
+    "explanation": "C1 receipt recorded; C2/C6 not run."
+  },
+  "ledgerJsonlExport": null,
+  "protocolComparisons": null,
+  "notes": {
+    "g2NotClosed": true,
+    "inventedPassRates": false,
+    "mcnemarBootstrapHolm": "not computed; requires paired live outcomes for C1/C2/C6"
+  },
+  "blockedFollowUp": null
+}

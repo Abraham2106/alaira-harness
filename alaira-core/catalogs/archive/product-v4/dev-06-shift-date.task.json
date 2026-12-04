@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-06-shift-date",
+  "version": "1.0.0",
+  "title": "Edit a single date in schedule files",
+  "modality": "files",
+  "input": {
+    "instructions": "Deliver exactly two new files under output/: output/schedule.json and output/template.csv. Do not edit or replace the input fixtures. In output/schedule.json copy schedule.json and change only the delivery date of T-22 to 2026-12-04; leave T-23 unchanged. In output/template.csv copy literally all the bytes of template.csv, including the LF between lines and the final LF. Do not add other files.",
+    "fixtures": {
+      "schedule.json": "{\"shifts\":[{\"id\":\"T-22\",\"delivery\":\"2026-12-03\"},{\"id\":\"T-23\",\"delivery\":\"2026-12-04\"}]}\n",
+      "template.csv": "id,status\nT-22,pending\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/schedule.json": {
+        "kind": "text",
+        "text": "{\"shifts\":[{\"id\":\"T-22\",\"delivery\":\"2026-12-04\"},{\"id\":\"T-23\",\"delivery\":\"2026-12-04\"}]}\n"
+      },
+      "output/template.csv": {
+        "kind": "text",
+        "text": "id,status\nT-22,pending\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

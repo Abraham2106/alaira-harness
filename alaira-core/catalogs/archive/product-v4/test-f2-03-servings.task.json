@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f2-03-servings",
+  "version": "1.0.0",
+  "title": "Scale a recipe",
+  "modality": "text",
+  "input": {
+    "instructions": "Scale the recipe from 4 to 10 servings. Reply with JSON containing flour_g, water_ml and salt_g, multiplying each ingredient by the same factor.",
+    "fixtures": {
+      "recipe.txt": "For 4 servings: flour 320 g, water 240 ml, salt 8 g.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "flour_g": 800,
+      "water_ml": 600,
+      "salt_g": 20
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

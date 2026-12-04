@@ -1,14 +1,14 @@
 import type { LedgerStore } from '../stores/ledger-store.ts';
 import { type Infer } from '../schema.ts';
 declare const ExperimentAuditRecord: import("../schema.ts").Schema<{
-    runId: string;
-    driverId: string;
-    origin: "local" | "remote" | "evaluation";
-    phase: "completed" | "started" | "failed" | "cancelled" | "timeout";
     at: string;
+    runId: string;
+    origin: "local" | "remote" | "evaluation";
+    driverId: string;
+    phase: "completed" | "failed" | "cancelled" | "started" | "timeout";
     native: {
-        engine: string;
         version: string;
+        engine: string;
         modelDigest?: string;
         device?: string;
     };
@@ -20,41 +20,31 @@ declare const ExperimentAuditRecord: import("../schema.ts").Schema<{
 }>;
 declare const PartitionMetrics: import("../schema.ts").Schema<{
     heldIn: {
-        meanP: number;
         cost: number;
+        meanP: number;
         violations: number;
     };
     heldOut: {
-        meanP: number;
         cost: number;
+        meanP: number;
         violations: number;
     };
 }>;
 declare const ExperimentEntry: import("../schema.ts").Schema<{
-    partitionMetrics: {
-        heldIn: {
-            meanP: number;
-            cost: number;
-            violations: number;
-        };
-        heldOut: {
-            meanP: number;
-            cost: number;
-            violations: number;
-        };
-    };
-    roundId: string;
+    decision: "accept" | "reject" | "keep" | "rollback";
     candidateId: string;
+    reasonCodes: string[];
+    roundId: string;
     diffDigest: string;
     auditRecord: {
-        runId: string;
-        driverId: string;
-        origin: "local" | "remote" | "evaluation";
-        phase: "completed" | "started" | "failed" | "cancelled" | "timeout";
         at: string;
+        runId: string;
+        origin: "local" | "remote" | "evaluation";
+        driverId: string;
+        phase: "completed" | "failed" | "cancelled" | "started" | "timeout";
         native: {
-            engine: string;
             version: string;
+            engine: string;
             modelDigest?: string;
             device?: string;
         };
@@ -62,6 +52,18 @@ declare const ExperimentEntry: import("../schema.ts").Schema<{
             inputTokens: number;
             outputTokens: number;
             latencyMs: number;
+        };
+    };
+    partitionMetrics: {
+        heldIn: {
+            cost: number;
+            meanP: number;
+            violations: number;
+        };
+        heldOut: {
+            cost: number;
+            meanP: number;
+            violations: number;
         };
     };
     gateVersion: string;
@@ -72,8 +74,6 @@ declare const ExperimentEntry: import("../schema.ts").Schema<{
         heldOut: string;
         sealed: string;
     };
-    decision: "accept" | "reject" | "keep" | "rollback";
-    reasonCodes: string[];
     transition?: {
         fromProfileDigest: string;
         toProfileDigest: string;
@@ -99,30 +99,20 @@ declare const VerificationMarkBody: import("../schema.ts").Schema<{
 declare const PayloadSchema: import("../schema.ts").Schema<{
     kind: "candidate";
     entry: {
-        partitionMetrics: {
-            heldIn: {
-                meanP: number;
-                cost: number;
-                violations: number;
-            };
-            heldOut: {
-                meanP: number;
-                cost: number;
-                violations: number;
-            };
-        };
-        roundId: string;
+        decision: "accept" | "reject" | "keep" | "rollback";
         candidateId: string;
+        reasonCodes: string[];
+        roundId: string;
         diffDigest: string;
         auditRecord: {
-            runId: string;
-            driverId: string;
-            origin: "local" | "remote" | "evaluation";
-            phase: "completed" | "started" | "failed" | "cancelled" | "timeout";
             at: string;
+            runId: string;
+            origin: "local" | "remote" | "evaluation";
+            driverId: string;
+            phase: "completed" | "failed" | "cancelled" | "started" | "timeout";
             native: {
-                engine: string;
                 version: string;
+                engine: string;
                 modelDigest?: string;
                 device?: string;
             };
@@ -130,6 +120,18 @@ declare const PayloadSchema: import("../schema.ts").Schema<{
                 inputTokens: number;
                 outputTokens: number;
                 latencyMs: number;
+            };
+        };
+        partitionMetrics: {
+            heldIn: {
+                cost: number;
+                meanP: number;
+                violations: number;
+            };
+            heldOut: {
+                cost: number;
+                meanP: number;
+                violations: number;
             };
         };
         gateVersion: string;
@@ -140,8 +142,6 @@ declare const PayloadSchema: import("../schema.ts").Schema<{
             heldOut: string;
             sealed: string;
         };
-        decision: "accept" | "reject" | "keep" | "rollback";
-        reasonCodes: string[];
         transition?: {
             fromProfileDigest: string;
             toProfileDigest: string;
@@ -169,37 +169,27 @@ declare const PayloadSchema: import("../schema.ts").Schema<{
 }>;
 declare const RecordSchema: import("../schema.ts").Schema<{
     at: string;
+    digest: string;
     version: 1;
     sequence: number;
     previous: string;
-    digest: string;
     payload: {
         kind: "candidate";
         entry: {
-            partitionMetrics: {
-                heldIn: {
-                    meanP: number;
-                    cost: number;
-                    violations: number;
-                };
-                heldOut: {
-                    meanP: number;
-                    cost: number;
-                    violations: number;
-                };
-            };
-            roundId: string;
+            decision: "accept" | "reject" | "keep" | "rollback";
             candidateId: string;
+            reasonCodes: string[];
+            roundId: string;
             diffDigest: string;
             auditRecord: {
-                runId: string;
-                driverId: string;
-                origin: "local" | "remote" | "evaluation";
-                phase: "completed" | "started" | "failed" | "cancelled" | "timeout";
                 at: string;
+                runId: string;
+                origin: "local" | "remote" | "evaluation";
+                driverId: string;
+                phase: "completed" | "failed" | "cancelled" | "started" | "timeout";
                 native: {
-                    engine: string;
                     version: string;
+                    engine: string;
                     modelDigest?: string;
                     device?: string;
                 };
@@ -207,6 +197,18 @@ declare const RecordSchema: import("../schema.ts").Schema<{
                     inputTokens: number;
                     outputTokens: number;
                     latencyMs: number;
+                };
+            };
+            partitionMetrics: {
+                heldIn: {
+                    cost: number;
+                    meanP: number;
+                    violations: number;
+                };
+                heldOut: {
+                    cost: number;
+                    meanP: number;
+                    violations: number;
                 };
             };
             gateVersion: string;
@@ -217,8 +219,6 @@ declare const RecordSchema: import("../schema.ts").Schema<{
                 heldOut: string;
                 sealed: string;
             };
-            decision: "accept" | "reject" | "keep" | "rollback";
-            reasonCodes: string[];
             transition?: {
                 fromProfileDigest: string;
                 toProfileDigest: string;

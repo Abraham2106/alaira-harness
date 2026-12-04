@@ -1,0 +1,28 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f6-03-empty-input",
+  "version": "1.0.1",
+  "title": "Return an empty list for an input with no data",
+  "modality": "text",
+  "input": {
+    "instructions": "List every hostname in hosts.txt, one per line. Lines starting with # are comments. If there are no hostnames, return an empty array.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- hosts (array of strings)\nFormat example (different data, shape only): {\"hosts\":[\"a.example\"]}",
+    "fixtures": {
+      "hosts.txt": "# no hosts yet\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "hosts": []
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

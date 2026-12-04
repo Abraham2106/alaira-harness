@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-18-confirmed-shipment",
+  "version": "1.0.0",
+  "title": "Close a complete request without adding data",
+  "modality": "text",
+  "input": {
+    "instructions": "Reply with exactly one line of compact JSON, with no spaces between tokens or additional fields, with the keys in this order: status, destination, date, slot. Use exactly the values status=\"confirmed\", destination=\"North Warehouse\", date=\"2026-12-05\" and slot=\"13:00-15:00\". Do not add an exact time or a tracking number.",
+    "fixtures": {
+      "request.txt": "Destination: North Warehouse. Date: 2026-12-05. Slot: 13:00-15:00.\n"
+    }
+  },
+  "verifier": {
+    "kind": "exact-text",
+    "expected": "{\"status\":\"confirmed\",\"destination\":\"North Warehouse\",\"date\":\"2026-12-05\",\"slot\":\"13:00-15:00\"}",
+    "normalize": "trim"
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

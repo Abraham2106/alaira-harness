@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f4-02-ticket-order",
+  "version": "1.0.1",
+  "title": "Sort tickets by severity, then age, then id",
+  "modality": "text",
+  "input": {
+    "instructions": "Sort the tickets in tickets.txt: higher severity first (S1 is the highest, S3 the lowest); for equal severity, the ticket open for more days first; for equal severity and days, the smaller ticket id first.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- order (array of ticket ids)\nFormat example (different data, shape only): {\"order\":[\"T-1\",\"T-2\"]}",
+    "fixtures": {
+      "tickets.txt": "T-5 S2 open 3 days\nT-2 S1 open 1 days\nT-9 S2 open 7 days\nT-4 S1 open 1 days\nT-7 S3 open 9 days\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "order": [
+        "T-2",
+        "T-4",
+        "T-9",
+        "T-5",
+        "T-7"
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

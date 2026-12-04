@@ -1,0 +1,232 @@
+{
+  "condition": "C0",
+  "provider": "cursor",
+  "model": "composer-2.5-fast",
+  "driverId": "cursor:composer",
+  "auth": "cursor-agent-login",
+  "gpuLoad": false,
+  "status": "FAIL",
+  "error": null,
+  "evaluation": {
+    "condition": "C0",
+    "provider": "cursor",
+    "model": "composer-2.5-fast",
+    "driverId": "cursor:composer",
+    "driverVersion": "2026-11-11",
+    "driverFingerprint": "cc25c751a75dcf4655d0594a26ae3111675bf1ca1e0dc1099e063ab01a316a8e",
+    "catalogHash": "028a6022a7ddcf7e2703a799b14003cde1f3447fcc7cbc3d380d734596726f01",
+    "repetitions": [
+      {
+        "repetition": 1,
+        "tasks": [
+          {
+            "id": "files-greeting",
+            "version": "1.0.0",
+            "modality": "files",
+            "status": "error",
+            "metricValue": null,
+            "manifestHash": "8a7e16d3683cbfabe5c22a2688f59eaf95fcc5329b38fc1c78094534c216bb39",
+            "artifactHash": null,
+            "steps": 1,
+            "latencyMs": 18834,
+            "usage": {
+              "inputTokens": 9413,
+              "outputTokens": 242
+            },
+            "durationMs": 22389
+          },
+          {
+            "id": "git-snapshot",
+            "version": "1.0.0",
+            "modality": "git-snapshot",
+            "status": "error",
+            "metricValue": null,
+            "manifestHash": "12bca3eaa2b51ac47078726936019f085f14e7b9a1b4365df650299c46a3c834",
+            "artifactHash": null,
+            "steps": 1,
+            "latencyMs": 16814,
+            "usage": {
+              "inputTokens": 12805,
+              "outputTokens": 210
+            },
+            "durationMs": 23626
+          },
+          {
+            "id": "git-snapshot",
+            "version": "1.0.1",
+            "modality": "git-snapshot",
+            "status": "error",
+            "metricValue": null,
+            "manifestHash": "23ec81a78b885132306a2b29d735f0c9066da33c49c5c7f06881929f79d25e90",
+            "artifactHash": null,
+            "steps": 1,
+            "latencyMs": 15502,
+            "usage": {
+              "inputTokens": 9413,
+              "outputTokens": 304
+            },
+            "durationMs": 23202
+          },
+          {
+            "id": "json-status",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "error",
+            "metricValue": null,
+            "manifestHash": "3c23d13ea4b8a0f4e51ebbcd0014eb1e817f495a997b7b8619f1730e4304e6c1",
+            "artifactHash": null,
+            "steps": 1,
+            "latencyMs": 20671,
+            "usage": {
+              "inputTokens": 12357,
+              "outputTokens": 316
+            },
+            "durationMs": 20911
+          },
+          {
+            "id": "text-checks",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "error",
+            "metricValue": null,
+            "manifestHash": "c3b938b2f7a23c8906458ee5223a71dcafc025596ecba22aff3551e11af9ed09",
+            "artifactHash": null,
+            "steps": 1,
+            "latencyMs": 13013,
+            "usage": {
+              "inputTokens": 9413,
+              "outputTokens": 224
+            },
+            "durationMs": 13485
+          },
+          {
+            "id": "text-greeting",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "error",
+            "metricValue": null,
+            "manifestHash": "0c96f51f1f2904a326a58f10bc9d2ecea8e02fc15a9162b12b0db4452accf796",
+            "artifactHash": null,
+            "steps": 1,
+            "latencyMs": 19034,
+            "usage": {
+              "inputTokens": 11717,
+              "outputTokens": 194
+            },
+            "durationMs": 19579
+          }
+        ]
+      },
+      {
+        "repetition": 2,
+        "tasks": [
+          {
+            "id": "files-greeting",
+            "version": "1.0.0",
+            "modality": "files",
+            "status": "error",
+            "metricValue": null,
+            "manifestHash": "8a7e16d3683cbfabe5c22a2688f59eaf95fcc5329b38fc1c78094534c216bb39",
+            "artifactHash": null,
+            "steps": 1,
+            "latencyMs": 26656,
+            "usage": {
+              "inputTokens": 12011,
+              "outputTokens": 533
+            },
+            "durationMs": 31408
+          },
+          {
+            "id": "git-snapshot",
+            "version": "1.0.0",
+            "modality": "git-snapshot",
+            "status": "error",
+            "metricValue": null,
+            "manifestHash": "12bca3eaa2b51ac47078726936019f085f14e7b9a1b4365df650299c46a3c834",
+            "artifactHash": null,
+            "steps": 1,
+            "latencyMs": 26748,
+            "usage": {
+              "inputTokens": 69,
+              "outputTokens": 271
+            },
+            "durationMs": 31027
+          },
+          {
+            "id": "git-snapshot",
+            "version": "1.0.1",
+            "modality": "git-snapshot",
+            "status": "error",
+            "metricValue": null,
+            "manifestHash": "23ec81a78b885132306a2b29d735f0c9066da33c49c5c7f06881929f79d25e90",
+            "artifactHash": null,
+            "steps": 1,
+            "latencyMs": 11181,
+            "usage": {
+              "inputTokens": 29,
+              "outputTokens": 295
+            },
+            "durationMs": 14407
+          },
+          {
+            "id": "json-status",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "error",
+            "metricValue": null,
+            "manifestHash": "3c23d13ea4b8a0f4e51ebbcd0014eb1e817f495a997b7b8619f1730e4304e6c1",
+            "artifactHash": null,
+            "steps": 1,
+            "latencyMs": 11491,
+            "usage": {
+              "inputTokens": 8645,
+              "outputTokens": 157
+            },
+            "durationMs": 11758
+          },
+          {
+            "id": "text-checks",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "error",
+            "metricValue": null,
+            "manifestHash": "c3b938b2f7a23c8906458ee5223a71dcafc025596ecba22aff3551e11af9ed09",
+            "artifactHash": null,
+            "steps": 1,
+            "latencyMs": 11174,
+            "usage": {
+              "inputTokens": 8645,
+              "outputTokens": 241
+            },
+            "durationMs": 11430
+          },
+          {
+            "id": "text-greeting",
+            "version": "1.0.0",
+            "modality": "text",
+            "status": "error",
+            "metricValue": null,
+            "manifestHash": "0c96f51f1f2904a326a58f10bc9d2ecea8e02fc15a9162b12b0db4452accf796",
+            "artifactHash": null,
+            "steps": 1,
+            "latencyMs": 10562,
+            "usage": {
+              "inputTokens": 69,
+              "outputTokens": 277
+            },
+            "durationMs": 10914
+          }
+        ]
+      }
+    ],
+    "completed": false,
+    "error": null
+  },
+  "campaign": null,
+  "gateDecisions": null,
+  "tasks": null,
+  "usageTotals": {
+    "inputTokens": 94586,
+    "outputTokens": 3264
+  }
+}

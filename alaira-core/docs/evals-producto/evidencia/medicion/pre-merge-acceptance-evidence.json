@@ -1,0 +1,32 @@
+{
+  "kind": "scripted runtime with actual product CLI and structural checks",
+  "base": "3c41480",
+  "checks": [
+    {
+      "scenario": "planted",
+      "exit": 3,
+      "passed": 0,
+      "required": 9,
+      "receiptDecision": "fail",
+      "receiptDigest": "9456306c6c7f22ef0a4eb6c6e49db13269a090731ae3d67832230251ce1c9d67",
+      "subjectDigest": "fa5017100ad9fc9d54583ac0d1243476bef7372764eeeb0ffcf02a256d205adb",
+      "output": [
+        "RECEIPT_FAILED",
+        "Evaluation subject changed. Smoke receipt failed."
+      ]
+    },
+    {
+      "scenario": "restored",
+      "exit": 0,
+      "passed": 10,
+      "required": 9,
+      "receiptDecision": "pass",
+      "receiptDigest": "7ca793bc7416131970e6cf2221cf9f7f9fbd5440d63575da675bbcc12fad43e4",
+      "subjectDigest": "fa5017100ad9fc9d54583ac0d1243476bef7372764eeeb0ffcf02a256d205adb",
+      "output": [
+        "Smoke receipt passed: 7ca793bc7416131970e6cf2221cf9f7f9fbd5440d63575da675bbcc12fad43e4",
+        "Structural checks and smoke receipt passed."
+      ]
+    }
+  ]
+}

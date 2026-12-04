@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f3-02-similar-keys",
+  "version": "1.0.0",
+  "title": "Edit a key without touching a similar key",
+  "modality": "files",
+  "input": {
+    "instructions": "Copy input/service.env to output/service.env, changing only DEBUG from false to true. Do not change DEBUG_SQL or any other line. Keep the final newline. Deliver only that file.",
+    "fixtures": {
+      "input/service.env": "APP_NAME=demo\nDEBUG=false\nDEBUG_SQL=false\nPORT=3000\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/service.env": {
+        "kind": "text",
+        "text": "APP_NAME=demo\nDEBUG=true\nDEBUG_SQL=false\nPORT=3000\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

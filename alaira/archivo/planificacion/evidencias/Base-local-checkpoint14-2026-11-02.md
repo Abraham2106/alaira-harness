@@ -1,0 +1,13 @@
+# Checkpoint 14 — perfiles nativos Ollama
+
+Implementado: ExecutionProfile admite engine Ollama con definición ollama-manifest, shards vacío y contextWindow nativo aparte. Parser estricto conserva validación de perfiles llama.cpp, concrete generation, límites de tamaños/cantidades y exportación sin rutas. UI comparte listado/import/export/restore y muestra contexto nativo separado cuando corresponde.
+
+Captura exige petición terminada con dispatch numérico maxTokens/temperature/topP y snapshot nativo anterior al envío. Guarda manifiesto, versión, GPU fijada, contexto y herramientas wire. Save contrasta identidad nativa actual; sin GPU fijada o datos verificables rechaza guardar. Restore exige manifiesto instalado y versión/GPU compatibles, reutiliza unload/useInChat, compara contexto nativo y revisión de selección antes de bind. Los checks posteriores verifican manifest/runtime/context/device y parámetros/tool hash antes de enviar. No inventa configuración desconocida ni descarga assets al importar/restaurar.
+
+Tipos host/UI aprobados; bundles host/UI aprobados. Modificación posterior menor para iniciar Ollama instalado al restaurar pasó tipos host finales y requiere bundle final. Observación funcional en curso: primer intento falló en inicialización CUDA antes de captura, conservado en Base-local-ollama-profile-first-attempt-2026-11-02.json. RAM disponible verificada ~5.9 GiB; un reintento creó perfil Ollama junto al anterior llama.cpp. Esperar su resultado final en Base-local-ollama-profile-2026-11-02.json; no acreditar restauración/inferencia hasta leerlo. Sin suites de tests.
+
+## Resultado observado del reintento
+
+Recorrido positivo completo en Base-local-ollama-profile-2026-11-02.json: captura desde petición terminada, perfil exportado1641bytes, detector de rutas/credenciales false, reimportación idempotente conserva ID, restore true y segunda petición normal finishReason=stop. Perfil identifica manifiesto82542fb5…, Ollama0.40.11, RTX2050, contexto nativo16384. Dispatch real antes/después: maxTokens1024, temperature0.3, topP0.85 y huella wire de32 herramientas5ff80f9c…. Ambas observaciones incluyen identidad nativa coincidente y metadata de payload, acreditando también captura del checkpoint13.
+
+VRAM RTX2050:675→2969→675MiB. Final unloaded/canSend=false, servidor propio cerrado. No inferir velocidad pura nativa ni determinismo de respuesta. Bundle final host270.14kB exit0 tras soporte de arranque explícito al restaurar. El recorrido observado tenía el servidor ya iniciado, por lo que arranque desde servidor detenido, rechazo deliberado por parámetros/herramientas distintos y binding activo tras reinicio siguen sin observación directa. No se ejecutaron suites. No nueva revisión visual.

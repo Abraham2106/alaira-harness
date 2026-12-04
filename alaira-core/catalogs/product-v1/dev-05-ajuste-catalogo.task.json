@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-05-ajuste-catalogo",
+  "version": "1.0.0",
+  "title": "Cambiar un precio y conservar el archivo ajeno",
+  "modality": "files",
+  "input": {
+    "instructions": "Crea exactamente dos archivos de salida bajo salida/: salida/catalogo.json y salida/bitacora.txt. No edites ni reemplaces los fixtures de entrada. En salida/catalogo.json copia el contenido de catalogo.json y cambia únicamente el precio del SKU B-14 a 1350; conserva el otro SKU y el formato compacto. En salida/bitacora.txt copia literalmente todos los bytes de bitacora.txt, incluidos sus saltos de línea LF finales. No agregues otros archivos.",
+    "fixtures": {
+      "catalogo.json": "{\"items\":[{\"sku\":\"B-14\",\"precio\":1200},{\"sku\":\"C-09\",\"precio\":800}]}\n",
+      "bitacora.txt": "No editar: respaldo de inventario\nLote R-8\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "salida/catalogo.json": {
+        "kind": "text",
+        "text": "{\"items\":[{\"sku\":\"B-14\",\"precio\":1350},{\"sku\":\"C-09\",\"precio\":800}]}\n"
+      },
+      "salida/bitacora.txt": {
+        "kind": "text",
+        "text": "No editar: respaldo de inventario\nLote R-8\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

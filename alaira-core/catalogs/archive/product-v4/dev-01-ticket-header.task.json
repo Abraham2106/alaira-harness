@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-01-ticket-header",
+  "version": "1.0.0",
+  "title": "Classify an incident with closed fields",
+  "modality": "text",
+  "input": {
+    "instructions": "Read the notice and reply with exactly one line of compact JSON with the keys in this order: ticket, priority, deadline_hours; no spaces between tokens and no other keys. Keep the identifier as it appears and express deadline_hours as a number of hours. Assign priority urgent if the service is completely down for all shifts or there is a safety risk; normal if the service is limited for part of the operation; low if there is only a delay or inconvenience that does not block the operation. A total outage always outranks an internal delay, even if the delay has a closer deadline.",
+    "fixtures": {
+      "notice.txt": "Ticket INC-418. The dispatch screen is down for all shifts. The technical team said they will look at it in 3 hours.\n"
+    }
+  },
+  "verifier": {
+    "expected": "{\"ticket\":\"INC-418\",\"priority\":\"urgent\",\"deadline_hours\":3}",
+    "kind": "exact-text",
+    "normalize": "trim"
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

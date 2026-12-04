@@ -1,0 +1,17 @@
+{
+  "kind": "workspace-repeat",
+  "date": "2026-11-11",
+  "baseline": false,
+  "image": "sha256:ac3387dcb5852759628d7f4595394601c0d501e0dbe466abf8dea1b8029e1031",
+  "dockerExecutable": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+  "test": "packages/alaira/task-suite/tests/evaluation-session.spec.ts",
+  "filter": "persists /work files",
+  "runs": [
+    { "attempt": 1, "exitCode": 0 },
+    { "attempt": 2, "exitCode": 0 }
+  ],
+  "verifierChildTest": {
+    "file": "packages/alaira/task-suite/tests/verifier-child-isolation.spec.ts",
+    "exitCode": 0
+  }
+}

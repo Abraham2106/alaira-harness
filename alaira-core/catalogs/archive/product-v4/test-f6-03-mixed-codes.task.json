@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f6-03-mixed-codes",
+  "version": "1.0.0",
+  "title": "Match values to their labels",
+  "modality": "text",
+  "input": {
+    "instructions": "Associate each value with the label that appears before it. Ignore the comment line and reply with JSON containing serial, batch and station.",
+    "fixtures": {
+      "plate.txt": "serial = SN-440\n# format change\nBatch: L-33\nStation -> E7\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "serial": "SN-440",
+      "batch": "L-33",
+      "station": "E7"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

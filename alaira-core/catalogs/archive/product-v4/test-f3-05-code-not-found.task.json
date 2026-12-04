@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-05-code-not-found",
+  "version": "1.0.0",
+  "title": "Report a code that is not found",
+  "modality": "files",
+  "input": {
+    "instructions": "Check input/count.csv. If X-77 does not appear, create only output/result.json with status not_found and updated false. Do not invent a row or alter the sources. End every file with a final LF newline. For JSON, keep the key order shown and use a single compact line with no spaces between tokens.",
+    "fixtures": {
+      "input/count.csv": "code,units\nX-17,4\nX-71,2\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/result.json": {
+        "kind": "text",
+        "text": "{\"status\":\"not_found\",\"updated\":false}\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

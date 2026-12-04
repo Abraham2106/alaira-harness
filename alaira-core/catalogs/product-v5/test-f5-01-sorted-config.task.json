@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f5-01-sorted-config",
+  "version": "1.0.0",
+  "title": "Write a compact JSON config with sorted keys",
+  "modality": "files",
+  "input": {
+    "instructions": "Create only output/config.json from settings.txt. It must be one compact line (no spaces between tokens), with keys in alphabetical order, numbers written as JSON numbers, and a final newline.",
+    "fixtures": {
+      "settings.txt": "retries = 3\nhost = db.internal\nport = 5432\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/config.json": {
+        "kind": "text",
+        "text": "{\"host\":\"db.internal\",\"port\":5432,\"retries\":3}\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f5-02-reading-summary",
+  "version": "1.0.0",
+  "title": "Create one TSV file",
+  "modality": "files",
+  "input": {
+    "instructions": "Create exactly one file output/readings.tsv with columns code, value, unit separated by tabs. Keep the row order and do not create auxiliary files. End every file with a final LF newline.",
+    "fixtures": {
+      "readings.txt": "T-2 = 11 ppm\nT-1 = 6 ppm\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/readings.tsv": {
+        "kind": "text",
+        "text": "code\tvalue\tunit\nT-2\t11\tppm\nT-1\t6\tppm\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f4-05-date-conflict",
+  "version": "1.0.0",
+  "title": "Flag conflicting dates as ambiguous",
+  "modality": "text",
+  "input": {
+    "instructions": "If sources of equal authority disagree and there is no priority rule, reply with JSON status ambiguous, due_date null and question asking to clarify the date.",
+    "fixtures": {
+      "agreement.txt": "Copy signed by both parties: due 2026-12-06.\nLater email approved by both parties: due 2026-12-09.\nNo amendment or priority rule on record.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "ambiguous",
+      "due_date": null
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

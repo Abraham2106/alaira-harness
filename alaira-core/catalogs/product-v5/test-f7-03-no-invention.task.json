@@ -1,0 +1,37 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f7-03-no-invention",
+  "version": "1.0.1",
+  "title": "Summarize without inventing a cause",
+  "modality": "text",
+  "input": {
+    "instructions": "Summarize the ticket in ticket.txt. State the ticket id exactly as written and use the exact lowercase word \"unknown\" to say that the cause is not known. Do not name a cause.\n\nOutput: plain text only. At most two lines.",
+    "fixtures": {
+      "ticket.txt": "Ticket INC-502. Users reported slow page loads this morning. No cause has been identified.\n"
+    }
+  },
+  "verifier": {
+    "kind": "text-checks",
+    "required": [
+      "INC-502",
+      "unknown"
+    ],
+    "forbidden": [
+      "database",
+      "network",
+      "DNS",
+      "memory",
+      "CPU",
+      "deploy"
+    ],
+    "maxLines": 2
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f1-02-guia",
+  "version": "1.0.0",
+  "title": "Campos de una guía de laboratorio",
+  "modality": "text",
+  "input": {
+    "instructions": "Extrae en JSON guia, muestra, prioridad y requiere_revision. Usa booleano para requiere_revision.",
+    "fixtures": {
+      "guia.txt": "Guía GL-208. Muestra: agua de pozo P-3. Prioridad: alta. Requiere revisión manual: sí.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "guia": "GL-208",
+      "muestra": "agua de pozo P-3",
+      "prioridad": "alta",
+      "requiere_revision": true
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

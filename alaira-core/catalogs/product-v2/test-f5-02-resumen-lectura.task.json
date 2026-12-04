@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f5-02-resumen-lectura",
+  "version": "1.0.0",
+  "title": "Usar el nombre y columnas requeridos",
+  "modality": "files",
+  "input": {
+    "instructions": "Crea exactamente un archivo salida/lecturas.tsv con columnas codigo, valor, unidad separadas por tabulador. Mantén el orden de las filas y no crees archivos auxiliares. Termina todos los archivos con un salto final LF.",
+    "fixtures": {
+      "lecturas.txt": "T-2 = 11 ppm\nT-1 = 6 ppm\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "salida/lecturas.tsv": {
+        "kind": "text",
+        "text": "codigo\tvalor\tunidad\nT-2\t11\tppm\nT-1\t6\tppm\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

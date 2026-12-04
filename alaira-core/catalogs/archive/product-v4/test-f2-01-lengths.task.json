@@ -1,0 +1,37 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f2-01-lengths",
+  "version": "1.0.1",
+  "title": "Convert lengths to centimeters",
+  "modality": "text",
+  "input": {
+    "instructions": "Convert each measurement to centimeters and reply with JSON containing segments and total_cm. segments is a list of numbers, one per measurement and in source order; total_cm is a number. Do not put units or names inside the values.",
+    "fixtures": {
+      "measures.txt": "cable A: 1.25 m\ncable B: 0.8 m\ncable C: 2 m\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "segments": [
+        125,
+        80,
+        200
+      ],
+      "total_cm": 405
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

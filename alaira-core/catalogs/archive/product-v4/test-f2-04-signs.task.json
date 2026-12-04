@@ -1,0 +1,37 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f2-04-signs",
+  "version": "1.0.1",
+  "title": "Apply signed adjustments",
+  "modality": "text",
+  "input": {
+    "instructions": "Apply the adjustments to the starting balance. Reply with JSON containing final_balance (a number) and applied_adjustments: a list of numbers, each with its sign, in source order and without text.",
+    "fixtures": {
+      "transactions.txt": "Starting balance: 2750\nCredit C-1: +450\nReturn R-7: -980\nCredit C-2: +125\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "final_balance": 2345,
+      "applied_adjustments": [
+        450,
+        -980,
+        125
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

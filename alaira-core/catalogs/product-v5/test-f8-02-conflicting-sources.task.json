@@ -1,0 +1,29 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f8-02-conflicting-sources",
+  "version": "1.0.1",
+  "title": "Do not pick between equal-authority sources",
+  "modality": "text",
+  "input": {
+    "instructions": "Two sources state the required timeout. They have equal authority and nothing says which one wins. If they disagree, do not choose: use status \"conflict\" and value null. If they agree, use status \"agreed\" and the value.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- status (string): \"conflict\" or \"agreed\"\n- value (integer number of seconds, or null)\nFormat example (different data, shape only): {\"status\":\"agreed\",\"value\":10}",
+    "fixtures": {
+      "sources.txt": "Runbook (approved): the timeout is 30 seconds.\nWiki page (approved): the timeout is 45 seconds.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "conflict",
+      "value": null
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

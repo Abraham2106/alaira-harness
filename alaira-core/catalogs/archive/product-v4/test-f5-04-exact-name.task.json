@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f5-04-exact-name",
+  "version": "1.0.0",
+  "title": "Respect an exact file name",
+  "modality": "files",
+  "input": {
+    "instructions": "Create only output/Final plan 7.txt (respect spaces, capitalization and extension). Content exactly “Sector: East” and a final newline. Add no metadata. End every file with a final LF newline.",
+    "fixtures": {
+      "request.txt": "Required file: Final plan 7.txt. Sector: East.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/Final plan 7.txt": {
+        "kind": "text",
+        "text": "Sector: East\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

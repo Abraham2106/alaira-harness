@@ -1,0 +1,45 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-08-orden-visitas",
+  "version": "1.0.0",
+  "title": "Ordenar visitas sin alterar la hora acordada",
+  "modality": "text",
+  "input": {
+    "instructions": "Devuelve JSON con visits, una lista de objetos {site, hora}. Ordena por hora ascendente y conserva las horas de 24 horas.",
+    "fixtures": {
+      "agenda.txt": "Bodega Sur — 14:30\nTienda Central — 09:15\nOficina Este — 11:00\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "visits": [
+        {
+          "site": "Tienda Central",
+          "hora": "09:15"
+        },
+        {
+          "site": "Oficina Este",
+          "hora": "11:00"
+        },
+        {
+          "site": "Bodega Sur",
+          "hora": "14:30"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

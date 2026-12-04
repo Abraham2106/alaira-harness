@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f7-02-release-summary",
+  "version": "1.0.1",
+  "title": "Summarize a release and leave out the credits",
+  "modality": "text",
+  "input": {
+    "instructions": "Summarize the release note in notes.txt. Mention the version number exactly as written and use the exact lowercase word \"breaking\" to say that it contains a breaking change. Do not mention the contributors.\n\nOutput: plain text only. At most two lines.",
+    "fixtures": {
+      "notes.txt": "Version 2.4.0 is out. It removes the legacy /v1/export endpoint, which is a breaking change for clients still using it. Thanks to the contributors: dana, eli, farid.\n"
+    }
+  },
+  "verifier": {
+    "kind": "text-checks",
+    "required": [
+      "2.4.0",
+      "breaking"
+    ],
+    "forbidden": [
+      "dana",
+      "eli",
+      "farid"
+    ],
+    "maxLines": 2
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

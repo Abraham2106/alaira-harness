@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-04-carpeta-entrega",
+  "version": "1.0.0",
+  "title": "Cambiar una sola autorización entre códigos parecidos",
+  "modality": "files",
+  "input": {
+    "instructions": "Crea salida/asignaciones.tsv como copia editada. Cambia únicamente autorizado a si para el código VX-81. No cambies VX-18 ni VX-82 y no añadas archivos. Termina todos los archivos con un salto final LF. Conserva el separador | del archivo original.",
+    "fixtures": {
+      "entrada/asignaciones.tsv": "codigo|modulo|autorizado\nVX-81|microfonia|no\nVX-18|iluminacion|si\nVX-82|proyeccion|no\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "salida/asignaciones.tsv": {
+        "kind": "text",
+        "text": "codigo|modulo|autorizado\nVX-81|microfonia|si\nVX-18|iluminacion|si\nVX-82|proyeccion|no\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

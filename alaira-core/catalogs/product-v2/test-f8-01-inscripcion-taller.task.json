@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f8-01-inscripcion-taller",
+  "version": "1.0.0",
+  "title": "Confirmar una inscripción a un taller",
+  "modality": "text",
+  "input": {
+    "instructions": "Contesta en JSON con status, workshop, venue, date y reply. Usa los datos suministrados; reply se calificará semánticamente.",
+    "fixtures": {
+      "mensaje.txt": "¿Puedes confirmar mi inscripción? Taller: Grabado en madera. Sede: Casa Taller Sur. Fecha: 2026-12-17.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "workshop": "Grabado en madera",
+      "status": "confirmed",
+      "venue": "Casa Taller Sur",
+      "date": "2026-12-17"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

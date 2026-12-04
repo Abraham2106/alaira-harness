@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-02-compra-identidad",
+  "version": "1.0.0",
+  "title": "Conservar la identidad de una solicitud de compra",
+  "modality": "text",
+  "input": {
+    "instructions": "Extrae la solicitud y responde exclusivamente una línea de JSON compacto con las claves en este orden: request_id, proveedor, moneda, estado; no pongas espacios entre tokens ni agregues otras claves. Copia sin cambios el identificador, nombre del proveedor y código de moneda. Mapea el estado de origen “borrador” a draft, “enviada a revisión” a submitted y “aprobada” a approved; usa solo esos valores exactos.",
+    "fixtures": {
+      "solicitud.txt": "Solicitud SC-0721\nProveedor: Taller Norte\nMoneda: CRC\nEstado actual: enviada a revisión\n"
+    }
+  },
+  "verifier": {
+    "expected": "{\"request_id\":\"SC-0721\",\"proveedor\":\"Taller Norte\",\"moneda\":\"CRC\",\"estado\":\"submitted\"}",
+    "kind": "exact-text",
+    "normalize": "trim"
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

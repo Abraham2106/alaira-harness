@@ -1,0 +1,53 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f4-02-capacidad",
+  "version": "1.0.0",
+  "title": "Asignar trabajos sin rebasar capacidad diaria",
+  "modality": "text",
+  "input": {
+    "instructions": "Asigna en orden de llegada a días con capacidad restante. JSON con assignments y unused_hours. Cada día admite 6 horas; un trabajo no se divide.",
+    "fixtures": {
+      "trabajos.txt": "Día 1 y día 2: 6 h cada uno. Llegada: A (4 h), B (2 h), C (3 h), D (3 h).\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "assignments": [
+        {
+          "job": "A",
+          "day": 1
+        },
+        {
+          "job": "B",
+          "day": 1
+        },
+        {
+          "job": "C",
+          "day": 2
+        },
+        {
+          "job": "D",
+          "day": 2
+        }
+      ],
+      "unused_hours": [
+        0,
+        0
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -10,7 +10,10 @@ const fixed = patches.some(path => {
   try {
     const profile = JSON.parse(readFileSync(path, 'utf8'))
     return profile.format === 'alaira-profile-v0' && Object.values(profile.files).some(text => String(text).includes('answer-ok'))
-  } catch { return false }
+  } catch {
+    const patch = readFileSync(path, 'utf8')
+    return patch.includes('- id: system-prompt') && patch.includes('answer-ok')
+  }
 })
 if (process.env.SCRIPTED_RUNTIME_LOG) appendFileSync(process.env.SCRIPTED_RUNTIME_LOG, `${JSON.stringify({ patches: patches.length, fixed })}\n`)
 const send = message => process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', ...message })}\n`)

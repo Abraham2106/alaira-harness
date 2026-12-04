@@ -1,0 +1,37 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f4-04-dependencies",
+  "version": "1.0.0",
+  "title": "Order tasks by dependency",
+  "modality": "text",
+  "input": {
+    "instructions": "Return JSON with order. Respect dependencies; if two tasks are available at the same time, pick the alphabetically smaller code first.",
+    "fixtures": {
+      "tasks.txt": "P requires R to finish. Q requires R to finish. R has no prerequisite. S requires P and Q to finish.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "order": [
+        "R",
+        "P",
+        "Q",
+        "S"
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

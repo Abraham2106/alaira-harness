@@ -1,0 +1,399 @@
+{
+  "variant": "qwen-05",
+  "runId": "dev-qwen05-raw-json",
+  "previous": "dev-qwen05-base",
+  "groups": [
+    {
+      "family": "F1",
+      "category": "typical",
+      "reason": "checks-failed",
+      "failedChecks": [
+        "text.exact"
+      ],
+      "executions": 4,
+      "cases": [
+        "dev-01-ticket-encabezado@1.0.0",
+        "dev-02-compra-identidad@1.0.0"
+      ]
+    },
+    {
+      "family": "F4",
+      "category": "typical",
+      "reason": "invalid-answer",
+      "failedChecks": [
+        "json.parse"
+      ],
+      "executions": 4,
+      "cases": [
+        "dev-07-seguimiento-hito@1.0.0",
+        "dev-08-orden-visitas@1.0.0"
+      ]
+    },
+    {
+      "family": "F8",
+      "category": "abstain",
+      "reason": "invalid-answer",
+      "failedChecks": [
+        "json.parse"
+      ],
+      "executions": 4,
+      "cases": [
+        "dev-19-reserva-incompleta@1.0.0",
+        "dev-20-asignacion-desconocida@1.0.0"
+      ]
+    },
+    {
+      "family": "F2",
+      "category": "typical",
+      "reason": "checks-failed",
+      "failedChecks": [
+        "json.subset"
+      ],
+      "executions": 2,
+      "cases": [
+        "dev-04-cuenta-iva@1.0.0"
+      ]
+    },
+    {
+      "family": "F2",
+      "category": "typical",
+      "reason": "invalid-answer",
+      "failedChecks": [
+        "json.parse"
+      ],
+      "executions": 2,
+      "cases": [
+        "dev-03-resumen-gastos@1.0.0"
+      ]
+    },
+    {
+      "family": "F3",
+      "category": "typical",
+      "reason": "invalid-answer",
+      "failedChecks": [],
+      "executions": 2,
+      "cases": [
+        "dev-05-ajuste-catalogo@1.0.0"
+      ]
+    },
+    {
+      "family": "F3",
+      "category": "edge",
+      "reason": "invalid-answer",
+      "failedChecks": [],
+      "executions": 2,
+      "cases": [
+        "dev-06-turno-fecha@1.0.0"
+      ]
+    },
+    {
+      "family": "F4",
+      "category": "edge",
+      "reason": "checks-failed",
+      "failedChecks": [
+        "json.subset"
+      ],
+      "executions": 2,
+      "cases": [
+        "dev-09-prioridad-cola@1.0.0"
+      ]
+    },
+    {
+      "family": "F5",
+      "category": "typical",
+      "reason": "invalid-answer",
+      "failedChecks": [],
+      "executions": 2,
+      "cases": [
+        "dev-10-paquete-reunion@1.0.0"
+      ]
+    },
+    {
+      "family": "F5",
+      "category": "edge",
+      "reason": "invalid-answer",
+      "failedChecks": [],
+      "executions": 2,
+      "cases": [
+        "dev-11-publicacion-minuta@1.0.0"
+      ]
+    },
+    {
+      "family": "F6",
+      "category": "typical",
+      "reason": "invalid-answer",
+      "failedChecks": [
+        "json.parse"
+      ],
+      "executions": 2,
+      "cases": [
+        "dev-12-normaliza-lecturas@1.0.0"
+      ]
+    },
+    {
+      "family": "F6",
+      "category": "edge",
+      "reason": "invalid-answer",
+      "failedChecks": [
+        "json.parse"
+      ],
+      "executions": 2,
+      "cases": [
+        "dev-13-concilia-eventos@1.0.0"
+      ]
+    },
+    {
+      "family": "F7",
+      "category": "typical",
+      "reason": "invalid-answer",
+      "failedChecks": [
+        "json.parse"
+      ],
+      "executions": 2,
+      "cases": [
+        "dev-14-extrae-riesgo@1.0.0"
+      ]
+    },
+    {
+      "family": "F7",
+      "category": "abstain",
+      "reason": "checks-failed",
+      "failedChecks": [
+        "json.subset"
+      ],
+      "executions": 2,
+      "cases": [
+        "dev-15-extrae-campos-proveedor@1.0.0"
+      ]
+    },
+    {
+      "family": "F7",
+      "category": "abstain",
+      "reason": "invalid-answer",
+      "failedChecks": [
+        "json.parse"
+      ],
+      "executions": 2,
+      "cases": [
+        "dev-16-riesgo-ausente@1.0.0"
+      ]
+    },
+    {
+      "family": "F8",
+      "category": "typical",
+      "reason": "checks-failed",
+      "failedChecks": [
+        "json.subset"
+      ],
+      "executions": 2,
+      "cases": [
+        "dev-17-cierra-solicitud@1.0.0"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "caseKey": "dev-01-ticket-encabezado@1.0.0",
+      "family": "F1",
+      "category": "typical",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-02-compra-identidad@1.0.0",
+      "family": "F1",
+      "category": "typical",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-03-resumen-gastos@1.0.0",
+      "family": "F2",
+      "category": "typical",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-04-cuenta-iva@1.0.0",
+      "family": "F2",
+      "category": "typical",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-05-ajuste-catalogo@1.0.0",
+      "family": "F3",
+      "category": "typical",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-06-turno-fecha@1.0.0",
+      "family": "F3",
+      "category": "edge",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-07-seguimiento-hito@1.0.0",
+      "family": "F4",
+      "category": "typical",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-08-orden-visitas@1.0.0",
+      "family": "F4",
+      "category": "typical",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-09-prioridad-cola@1.0.0",
+      "family": "F4",
+      "category": "edge",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-10-paquete-reunion@1.0.0",
+      "family": "F5",
+      "category": "typical",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-11-publicacion-minuta@1.0.0",
+      "family": "F5",
+      "category": "edge",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-12-normaliza-lecturas@1.0.0",
+      "family": "F6",
+      "category": "typical",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-13-concilia-eventos@1.0.0",
+      "family": "F6",
+      "category": "edge",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-14-extrae-riesgo@1.0.0",
+      "family": "F7",
+      "category": "typical",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-15-extrae-campos-proveedor@1.0.0",
+      "family": "F7",
+      "category": "abstain",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-16-riesgo-ausente@1.0.0",
+      "family": "F7",
+      "category": "abstain",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-17-cierra-solicitud@1.0.0",
+      "family": "F8",
+      "category": "typical",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-18-envio-confirmado@1.0.0",
+      "family": "F8",
+      "category": "typical",
+      "previousPassRate": 1,
+      "currentPassRate": 1,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-19-reserva-incompleta@1.0.0",
+      "family": "F8",
+      "category": "abstain",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    },
+    {
+      "caseKey": "dev-20-asignacion-desconocida@1.0.0",
+      "family": "F8",
+      "category": "abstain",
+      "previousPassRate": 0,
+      "currentPassRate": 0,
+      "previousExecutions": 2,
+      "currentExecutions": 2,
+      "direction": "unchanged"
+    }
+  ],
+  "worsening": [],
+  "improving": [],
+  "hypothesisTemplate": "Si [cambio] para [grupo], esperamos [efecto medible] porque [evidencia observada]."
+}

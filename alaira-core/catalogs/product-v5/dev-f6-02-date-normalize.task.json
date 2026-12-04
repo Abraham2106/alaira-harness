@@ -1,0 +1,32 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f6-02-date-normalize",
+  "version": "1.0.1",
+  "title": "Normalize day-first dates to ISO format",
+  "modality": "text",
+  "input": {
+    "instructions": "Convert each date in dates.txt to ISO format YYYY-MM-DD. The dates are written day first (DD/MM/YYYY). Keep the order of the file.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- dates (array of strings)\nFormat example (different data, shape only): {\"dates\":[\"2026-01-02\"]}",
+    "fixtures": {
+      "dates.txt": "03/04/2026\n31/12/2025\n01/02/2027\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "dates": [
+        "2026-04-03",
+        "2025-12-31",
+        "2027-02-01"
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

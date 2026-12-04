@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "userDate": "2026-11-05",
+  "at": "2026-11-06T00:13:44.180Z",
+  "mode": "native-isolated-durable-fixture",
+  "nativeExecution": true,
+  "modelInvoked": false,
+  "gpuUsed": false,
+  "baseline": false,
+  "suiteHash": "ae06e09d40ddf6b733526ae7089e9fbe6d200d0d26ee2781eb532b4ead9246e4",
+  "image": "sha256:ac3387dcb5852759628d7f4595394601c0d501e0dbe466abf8dea1b8029e1031",
+  "execution": {
+    "status": "completed",
+    "stdout": "Hello, Alaira!",
+    "exitCode": 0,
+    "container": "4ef2dd9dd67180f52daae32bc00abde9599152d05c4f76eaca86c19a7eaec93d",
+    "cleanupConfirmed": true,
+    "interruption": null
+  },
+  "verification": {
+    "taskId": "text-greeting",
+    "taskVersion": "1.0.0",
+    "manifestHash": "0c96f51f1f2904a326a58f10bc9d2ecea8e02fc15a9162b12b0db4452accf796",
+    "inputHash": "de0e0c3fd9edce60a449277162a8bad3c2f87d50ae19a0506caa0a805f05c88b",
+    "artifactHash": "c5e89517f685efec66160118188ae08e5440f4004b766bf09646e35440a3f5a9",
+    "evidenceKind": "synthetic",
+    "baseline": false,
+    "status": "pass",
+    "detail": null,
+    "checks": [
+      {
+        "id": "text.exact",
+        "status": "pass",
+        "detail": null
+      }
+    ],
+    "metric": {
+      "name": "exact-match",
+      "unit": "ratio"
+    },
+    "metricValue": 1
+  },
+  "retained": {
+    "id": "e9e5d0ab-df05-48e9-8b78-25480f581e87",
+    "epoch": 1,
+    "state": "completed",
+    "task": "text-greeting@1.0.0",
+    "scriptHash": "6ac23bc8ede1e7b50bd795fa05a8ff0a351132cd47480bf032aa1b1fb0cb8930",
+    "created": 1793924022788,
+    "priority": "user",
+    "container": "alaira-eval-25f9330f-339e-4a08-98dc-cd10fb30c84c",
+    "outputHash": "dc8422a5f4637161633dc472839eb3ad7e1a5db9763c65011ed5c63ef2423e92",
+    "exitCode": 0,
+    "cleanupConfirmed": true,
+    "interruption": null
+  },
+  "reopenedSuccessfully": true
+}

@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "at": "2026-11-07T07:29:55.559Z",
+  "kind": "compiled-model-mediator",
+  "nativeModel": false,
+  "model": "scripted-fixture",
+  "nativeContainer": true,
+  "baseline": false,
+  "steps": 2,
+  "verification": {
+    "taskId": "greeting",
+    "taskVersion": "1.0.0",
+    "manifestHash": "144d16123d888352b88350ecfed0816c3ace7d9b32db4eb537f964d4a5facb4e",
+    "inputHash": "ba91ad1b4d53563fcb56c0ff75f880f178238649ffc1385e95b2054cc3330270",
+    "artifactHash": "c57069d53e9f36c407815cb786694844e477eafcd8a55919524e06a799fc9ab1",
+    "evidenceKind": "synthetic",
+    "baseline": false,
+    "status": "pass",
+    "detail": null,
+    "checks": [
+      {
+        "id": "text.exact",
+        "status": "pass",
+        "detail": null
+      }
+    ],
+    "metric": null,
+    "metricValue": 1
+  },
+  "run": {
+    "state": "completed",
+    "epoch": 1,
+    "cleanupConfirmed": true,
+    "outputHash": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3"
+  },
+  "audit": [
+    {
+      "sequence": 1,
+      "operation": "7a35176d-e73a-4d9a-8b8b-9574d6d74d42",
+      "origin": "evaluation",
+      "action": "evaluation-model",
+      "phase": "decision",
+      "result": "allow"
+    },
+    {
+      "sequence": 2,
+      "operation": "7a35176d-e73a-4d9a-8b8b-9574d6d74d42",
+      "origin": "evaluation",
+      "action": "evaluation-model",
+      "phase": "outcome",
+      "result": "success"
+    },
+    {
+      "sequence": 3,
+      "operation": "0a8bb34a-0a7c-4dcb-98f4-f69ba341f8a7",
+      "origin": "evaluation",
+      "action": "evaluation-tool",
+      "phase": "decision",
+      "result": "allow"
+    },
+    {
+      "sequence": 4,
+      "operation": "0a8bb34a-0a7c-4dcb-98f4-f69ba341f8a7",
+      "origin": "evaluation",
+      "action": "evaluation-tool",
+      "phase": "outcome",
+      "result": "success"
+    },
+    {
+      "sequence": 5,
+      "operation": "4a53d1ed-5b1a-4052-b0aa-71b274e1fa0b",
+      "origin": "evaluation",
+      "action": "evaluation-model",
+      "phase": "decision",
+      "result": "allow"
+    },
+    {
+      "sequence": 6,
+      "operation": "4a53d1ed-5b1a-4052-b0aa-71b274e1fa0b",
+      "origin": "evaluation",
+      "action": "evaluation-model",
+      "phase": "outcome",
+      "result": "success"
+    }
+  ]
+}

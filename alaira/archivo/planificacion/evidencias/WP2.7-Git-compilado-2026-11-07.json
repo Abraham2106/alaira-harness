@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "at": "2026-11-07T11:22:29.137Z",
+  "kind": "compiled-native-git-capture",
+  "nativeGit": true,
+  "nativeModel": false,
+  "baseline": false,
+  "gitVersion": "git version 2.44.0.windows.1",
+  "catalogHash": "028a6022a7ddcf7e2703a799b14003cde1f3447fcc7cbc3d380d734596726f01",
+  "catalogRevisions": 6,
+  "bundleSha256": "ba1695c5e85eb0294e32a0e72d21cc8a2670d13be85212a80a2553a1329d4158",
+  "verification": {
+    "taskId": "git-snapshot",
+    "taskVersion": "1.0.1",
+    "manifestHash": "23ec81a78b885132306a2b29d735f0c9066da33c49c5c7f06881929f79d25e90",
+    "inputHash": "630785a7d6a2b22b993d76877239c4fff2beefba6d153fca0f247b660f3c4416",
+    "artifactHash": "5552346e0ca31643d63bbfac59136ee8c10d6b29f6a1ae89610c073ba88fb81d",
+    "evidenceKind": "synthetic",
+    "baseline": false,
+    "status": "pass",
+    "detail": null,
+    "checks": [
+      {
+        "id": "git.status",
+        "status": "pass",
+        "detail": null
+      },
+      {
+        "id": "git.diff.required:0",
+        "status": "pass",
+        "detail": "path=src/greeting.txt"
+      },
+      {
+        "id": "git.diff.forbidden:0",
+        "status": "pass",
+        "detail": "path=package.json"
+      },
+      {
+        "id": "git.diff.line:0",
+        "status": "pass",
+        "detail": "line=+Hello, Alaira!"
+      }
+    ],
+    "metric": null,
+    "metricValue": 1
+  },
+  "forgedContentRejected": true
+}

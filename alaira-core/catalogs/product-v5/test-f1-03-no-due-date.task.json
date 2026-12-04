@@ -1,0 +1,30 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f1-03-no-due-date",
+  "version": "1.0.1",
+  "title": "Do not infer a due date that is not stated",
+  "modality": "text",
+  "input": {
+    "instructions": "Extract the task from update.txt. If no due date is stated, use null. Do not infer one.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- task_id (string)\n- owner (string)\n- due_date (string in YYYY-MM-DD format, or null)\nFormat example (different data, shape only): {\"task_id\":\"T-1\",\"owner\":\"Kai\",\"due_date\":\"2026-02-03\"}",
+    "fixtures": {
+      "update.txt": "Task T-88: migrate the staging database. Owner: Lucia. The schedule will be decided next week.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "task_id": "T-88",
+      "owner": "Lucia",
+      "due_date": null
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

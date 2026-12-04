@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-09-queue-priority",
+  "version": "1.0.0",
+  "title": "Prioritize requests by impact and urgency",
+  "modality": "text",
+  "input": {
+    "instructions": "Order the cases from highest to lowest priority. Reply with JSON only with one key order. Prioritize safety risks first, then total interruption; within the same category, the closest deadline wins.",
+    "fixtures": {
+      "queue.txt": "A-8: possible exposed cable; inspection today at 15:00.\nB-3: payment terminal down at one branch; deadline tomorrow.\nC-6: internal report delay; deadline today at 12:00.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "order": [
+        "A-8",
+        "B-3",
+        "C-6"
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

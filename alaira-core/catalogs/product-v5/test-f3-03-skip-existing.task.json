@@ -1,0 +1,32 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-03-skip-existing",
+  "version": "1.0.0",
+  "title": "Do not create a file that already exists",
+  "modality": "files",
+  "input": {
+    "instructions": "The request in input/request.txt asks to create notes.txt. Create output/notes.txt containing the word draft followed by a newline, but only if no file named notes.txt appears in input/listing.txt. If a file with that name is listed, create only output/SKIPPED.txt containing the word skipped followed by a newline. Deliver exactly one file.",
+    "fixtures": {
+      "input/request.txt": "Please create notes.txt.\n",
+      "input/listing.txt": "readme.md\nnotes.txt\nlicense\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/SKIPPED.txt": {
+        "kind": "text",
+        "text": "skipped\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

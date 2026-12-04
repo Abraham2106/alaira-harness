@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-20-unknown-assignment",
+  "version": "1.0.0",
+  "title": "Abstain from assigning an unidentified person",
+  "modality": "text",
+  "input": {
+    "instructions": "Return JSON with ticket, assignee and status. If the text does not name an assigned person, use assignee null and status unassigned. Do not infer from the team or the shift.",
+    "fixtures": {
+      "handoff.txt": "Ticket OP-61. Afternoon shift. The maintenance team will check the equipment when it is free.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "ticket": "OP-61",
+      "assignee": null,
+      "status": "unassigned"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f1-02-guide",
+  "version": "1.0.0",
+  "title": "Extract guide fields with a boolean",
+  "modality": "text",
+  "input": {
+    "instructions": "Extract JSON with guide, sample, priority and needs_review. Use a boolean for needs_review.",
+    "fixtures": {
+      "guide.txt": "Guide GL-208. Sample: well water P-3. Priority: high. Manual review required: yes.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "guide": "GL-208",
+      "sample": "well water P-3",
+      "priority": "high",
+      "needs_review": true
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

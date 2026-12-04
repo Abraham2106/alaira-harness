@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-03-lista-materiales",
+  "version": "1.0.0",
+  "title": "Añadir una columna sin perder filas",
+  "modality": "files",
+  "input": {
+    "instructions": "Crea salida/materiales.csv añadiendo recibido al CSV. Marca sí solo para M-21 y M-23; M-22 va como no. Incluye encabezado y filas en orden; sin otros archivos. Termina todos los archivos con un salto final LF.",
+    "fixtures": {
+      "entrada/materiales.csv": "codigo,cantidad\nM-21,3\nM-22,1\nM-23,8\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "salida/materiales.csv": {
+        "kind": "text",
+        "text": "codigo,cantidad,recibido\nM-21,3,sí\nM-22,1,no\nM-23,8,sí\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

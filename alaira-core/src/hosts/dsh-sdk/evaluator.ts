@@ -41,6 +41,8 @@ export interface DshSdkEvaluatorOptions {
 /** Per-evaluation options: the candidate harness as patch files applied above the launch's own patches. */
 export interface DshSdkEvaluateOptions {
   readonly patches?: readonly string[]
+  /** Host-only copy of the output, captured once before verification. */
+  readonly onArtifact?: (artifact: CandidateArtifact) => void
 }
 
 /** An evaluation failure that keeps the tokens already consumed. */
@@ -171,6 +173,7 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
         const files = await changedFiles(workspace, manifest.input.fixtures)
         artifact = git ? { git: await git.capture(manifest.input.fixtures, files, manifest.limits, authority.signal) } : { files }
       }
+      options?.onArtifact?.(structuredClone(artifact))
       const verification = await evaluateTaskInVerifierChild(definition, artifact)
       // Report a token split only when every model call reported it; otherwise the zeros would be invented.
       return { cost, verification, ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }

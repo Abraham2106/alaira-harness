@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "at": "2026-11-11T18:39:53.448Z",
+  "kind": "g4-openrouter-analysis",
+  "distinctFromG2Nemotron": true,
+  "c0Baseline": {
+    "source": "planificacion/evidencias/G4-openrouter-c0-2026-11-11.json",
+    "models": {
+      "primary": "minimax-m3.1-flash-free",
+      "secondary": "beam-free",
+      "primaryProvider": "opencode",
+      "secondaryProvider": "opencode"
+    }
+  },
+  "conditions": {
+    "C1": {
+      "status": "FAIL",
+      "pairedStats": null,
+      "reason": "no-task-vector"
+    },
+    "C2": {
+      "status": "FAIL",
+      "pairedStats": null,
+      "reason": "no-task-vector"
+    },
+    "C6": {
+      "status": "FAIL",
+      "pairedStats": null,
+      "reason": "no-task-vector"
+    }
+  },
+  "holmBonferroni": null,
+  "crossDriverTransfer": {
+    "primary": "minimax-m3.1-flash-free",
+    "secondary": "beam-free",
+    "arms": {
+      "shared-across-drivers": {
+        "lineageScope": "shared-across-drivers",
+        "status": "FAIL"
+      },
+      "per-model-profile": {
+        "lineageScope": "per-model-profile",
+        "status": "FAIL"
+      }
+    }
+  },
+  "preregistrationManifestDigest": "826be26f2357e2c1db839018933051533f93e0d23bcbb15662108a641dd4bdac"
+}

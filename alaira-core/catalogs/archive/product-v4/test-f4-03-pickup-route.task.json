@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f4-03-pickup-route",
+  "version": "1.0.0",
+  "title": "Add route legs and stops",
+  "modality": "text",
+  "input": {
+    "instructions": "Add up the legs and the service time of each stop. JSON with total_minutes and last_stop. Do not count the optional break inside the committed schedule.",
+    "fixtures": {
+      "route.txt": "Legs: base-A 12 min; A-B 18 min; B-C 9 min. Service: A 5 min, B 4 min, C 7 min. Optional break: 20 min.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "total_minutes": 55,
+      "last_stop": "C"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

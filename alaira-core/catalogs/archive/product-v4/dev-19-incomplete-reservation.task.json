@@ -1,0 +1,38 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-19-incomplete-reservation",
+  "version": "1.0.0",
+  "title": "Do not complete a reservation without a quantity",
+  "modality": "text",
+  "input": {
+    "instructions": "The reservation requires item, quantity and site. Reply with JSON only with status, item, quantity, site and missing. Do not assume the quantity if it is not given; use null and list only the missing field.",
+    "fixtures": {
+      "note.txt": "Reserve filters model FX-2 for the Pavas site.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "needs_clarification",
+      "item": "FX-2",
+      "quantity": null,
+      "site": "Pavas",
+      "missing": [
+        "quantity"
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f1-02-issue-refs",
+  "version": "1.0.1",
+  "title": "List issue numbers once, in order of first appearance",
+  "modality": "text",
+  "input": {
+    "instructions": "List the issue numbers mentioned in note.txt (written as #<number>), in order of first appearance, without duplicates.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- issues (array of integers)\nFormat example (different data, shape only): {\"issues\":[3,1]}",
+    "fixtures": {
+      "note.txt": "Fixes #12 and relates to #7. Also mentions #12 again; closes #31.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "issues": [
+        12,
+        7,
+        31
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

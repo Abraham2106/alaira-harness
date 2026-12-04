@@ -1,0 +1,43 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f1-04-lectura-cero",
+  "version": "1.0.2",
+  "title": "Distinguir cero de una lectura ausente",
+  "modality": "text",
+  "input": {
+    "instructions": "Convierte cada etiqueta a JSON con la clave sensors: una lista de objetos con sensor, lectura y nota. La lectura numérica 0 se conserva como cero; una lectura no registrada y una nota no indicada van como null. sensor lleva solo el código del sensor, sin la palabra «Sensor».",
+    "fixtures": {
+      "sensores.txt": "Sensor N-1: lectura 0.\nSensor N-2: lectura no registrada; nota: revisar mañana.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "sensors": [
+        {
+          "sensor": "N-1",
+          "lectura": 0,
+          "nota": null
+        },
+        {
+          "sensor": "N-2",
+          "lectura": null,
+          "nota": "revisar mañana"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

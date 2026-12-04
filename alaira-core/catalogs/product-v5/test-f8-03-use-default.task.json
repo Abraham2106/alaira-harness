@@ -1,0 +1,29 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f8-03-use-default",
+  "version": "1.0.1",
+  "title": "Use the documented default instead of asking",
+  "modality": "text",
+  "input": {
+    "instructions": "Choose the region for the new bucket. If request.txt names a region, use it. If it does not, use the documented default region eu-west-1. Do not ask a question.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- bucket (string)\n- region (string)\nFormat example (different data, shape only): {\"bucket\":\"logs\",\"region\":\"us-east-1\"}",
+    "fixtures": {
+      "request.txt": "Create a bucket named reports-archive. No region preference.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "bucket": "reports-archive",
+      "region": "eu-west-1"
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-17-cierra-solicitud",
+  "version": "1.0.0",
+  "title": "Terminar una solicitud pidiendo el único dato faltante",
+  "modality": "text",
+  "input": {
+    "instructions": "El formulario de envío requiere destino, fecha y franja horaria. Usa solo la información del mensaje. Responde JSON con status, missing_field y message. Si falta un dato, pide únicamente ese dato y no lo inventes.",
+    "fixtures": {
+      "mensaje.txt": "Necesito enviar el paquete a Sucursal Centro el 2026-12-03.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "needs_clarification",
+      "missing_field": "franja horaria"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

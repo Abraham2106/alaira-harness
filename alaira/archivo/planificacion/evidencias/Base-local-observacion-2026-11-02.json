@@ -1,0 +1,316 @@
+{
+  "startedAt": "2026-11-03T03:00:03.645Z",
+  "unauthenticatedStatus": 401,
+  "qvacBeforeAction": {
+    "id": "qvac",
+    "name": "QVAC",
+    "available": false,
+    "pending": false,
+    "checked": false,
+    "models": [],
+    "installUrl": "https://docs.qvac.tether.io/sdk/",
+    "capabilities": {
+      "activation": false,
+      "ggufImport": false
+    }
+  },
+  "sessionId": "session-a0b6742b-d149-4c1d-ac1b-3a911a1b040b",
+  "beforeGpu": "NVIDIA GeForce RTX 2050, 507, 4096",
+  "loadWallMs": 51650,
+  "loadedGpu": "NVIDIA GeForce RTX 2050, 3315, 4096",
+  "configuration": {
+    "requested": {
+      "modelId": "c9fe6d4a-e124-45e5-a3e3-71e38f727924",
+      "modelSha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612",
+      "engine": "llamacpp",
+      "engineVersion": "b11870",
+      "architecture": "gemma4",
+      "quantization": "Q4_K_M",
+      "declaredContext": 65536,
+      "contextWindow": 16384,
+      "maxTokens": 4096,
+      "cacheType": "q8_0",
+      "device": "NVIDIA GeForce RTX 2050",
+      "chatTemplate": "embedded",
+      "toolCalling": "unverified",
+      "kvEstimateBytes": 269058048,
+      "memoryAssessment": "advisory",
+      "warnings": [
+        "Context reduced for the current memory budget; native GPU fitting remains authoritative.",
+        "The advisory memory budget is tight; native loading must confirm whether this profile fits."
+      ],
+      "hardware": {
+        "ramTotalBytes": 16329850880,
+        "gpuVramBytes": 4294967296
+      },
+      "fingerprint": "be74f5465cef609c4883969a3e31531901b7ae43fa536f8e582e1c2248f2a708"
+    },
+    "applied": {
+      "modelId": "c9fe6d4a-e124-45e5-a3e3-71e38f727924",
+      "modelSha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612",
+      "engine": "llamacpp",
+      "engineVersion": "b11870",
+      "architecture": "gemma4",
+      "quantization": "Q4_K_M",
+      "declaredContext": 65536,
+      "contextWindow": 65536,
+      "maxTokens": 8192,
+      "cacheType": "q8_0",
+      "device": "NVIDIA GeForce RTX 2050",
+      "chatTemplate": "embedded",
+      "toolCalling": "unverified",
+      "kvEstimateBytes": 1017741312,
+      "memoryAssessment": "advisory",
+      "warnings": [],
+      "hardware": {
+        "ramTotalBytes": 16329850880,
+        "gpuVramBytes": 4294967296
+      },
+      "fingerprint": "4076707b7f605edd31976e4239123d3ec84fbcc09b3b89c68bee488d1d3b9327"
+    },
+    "reloadRequired": false,
+    "declarations": null
+  },
+  "firstRequest": {
+    "sessionId": "session-a0b6742b-d149-4c1d-ac1b-3a911a1b040b",
+    "provider": "alaira-llamacpp",
+    "model": "c9fe6d4a-e124-45e5-a3e3-71e38f727924",
+    "request": {
+      "provider": "alaira-llamacpp",
+      "model": "c9fe6d4a-e124-45e5-a3e3-71e38f727924",
+      "startedAt": "2026-11-03T03:01:03.990Z",
+      "status": "finished",
+      "elapsedMs": 22594.39,
+      "firstOutputMs": 22362.222500000003,
+      "outputTokens": 3,
+      "effectiveTokensPerSecond": 0.13277632190999625,
+      "execution": {
+        "parameters": {
+          "maxTokens": 8192,
+          "temperature": 1,
+          "topP": 0.95,
+          "thinking": false
+        },
+        "tools": {
+          "names": [
+            "artifact",
+            "ask_user_question",
+            "create_goal",
+            "edit",
+            "exit_plan_mode",
+            "get_goal",
+            "glob",
+            "grep",
+            "interrupt_agent",
+            "job_kill",
+            "job_list",
+            "job_output",
+            "list_agents",
+            "present",
+            "pwsh",
+            "read",
+            "read_image",
+            "schedule_create",
+            "schedule_delete",
+            "schedule_list",
+            "schedule_update",
+            "send_message",
+            "skill",
+            "subagent",
+            "subagent_fork",
+            "todo_write",
+            "update_goal",
+            "web_fetch",
+            "web_search",
+            "workflow",
+            "working_directory",
+            "write"
+          ],
+          "schemaSha256": "cc6ab91eca2f1b4230446f954043687ddcaf75da7cd4937c9e76d049b2dcf34f"
+        },
+        "profileFingerprint": "4076707b7f605edd31976e4239123d3ec84fbcc09b3b89c68bee488d1d3b9327"
+      }
+    },
+    "loadMs": 28530,
+    "memory": {
+      "sampledAt": "2026-11-03T03:01:27.079Z",
+      "ramUsedBytes": 15330291712,
+      "ramTotalBytes": 16329850880,
+      "harnessRssBytes": 173879296,
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 2050",
+        "usedBytes": 3547332608,
+        "totalBytes": 4294967296
+      }
+    },
+    "scope": {
+      "load": "native-process-preparation",
+      "firstOutput": "host-observed-first-stream-output",
+      "rate": "output-tokens-per-entire-request-second",
+      "vram": "whole-selected-device",
+      "ram": "whole-system"
+    }
+  },
+  "profile": {
+    "id": "91408b55-2fb5-45fc-97de-e8c4e5573821",
+    "engine": {
+      "id": "llamacpp",
+      "version": "b11870",
+      "device": "NVIDIA GeForce RTX 2050"
+    },
+    "shards": [
+      "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612"
+    ],
+    "tools": {
+      "names": [
+        "artifact",
+        "ask_user_question",
+        "create_goal",
+        "edit",
+        "exit_plan_mode",
+        "get_goal",
+        "glob",
+        "grep",
+        "interrupt_agent",
+        "job_kill",
+        "job_list",
+        "job_output",
+        "list_agents",
+        "present",
+        "pwsh",
+        "read",
+        "read_image",
+        "schedule_create",
+        "schedule_delete",
+        "schedule_list",
+        "schedule_update",
+        "send_message",
+        "skill",
+        "subagent",
+        "subagent_fork",
+        "todo_write",
+        "update_goal",
+        "web_fetch",
+        "web_search",
+        "workflow",
+        "working_directory",
+        "write"
+      ],
+      "schemaSha256": "cc6ab91eca2f1b4230446f954043687ddcaf75da7cd4937c9e76d049b2dcf34f"
+    },
+    "defaults": {
+      "load": {
+        "contextWindow": 65536,
+        "cacheType": "q8_0"
+      },
+      "generation": {
+        "maxTokens": 8192,
+        "temperature": 1,
+        "topP": 0.95,
+        "thinking": false
+      }
+    }
+  },
+  "exportBytes": 1788,
+  "exportContainsPrivatePath": false,
+  "reimportedId": "91408b55-2fb5-45fc-97de-e8c4e5573821",
+  "restoration": {
+    "restored": true,
+    "profile": "91408b55-2fb5-45fc-97de-e8c4e5573821",
+    "toolsCheck": "enforced-before-next-request"
+  },
+  "secondRequest": {
+    "sessionId": "session-a0b6742b-d149-4c1d-ac1b-3a911a1b040b",
+    "provider": "alaira-llamacpp",
+    "model": "c9fe6d4a-e124-45e5-a3e3-71e38f727924",
+    "request": {
+      "provider": "alaira-llamacpp",
+      "model": "c9fe6d4a-e124-45e5-a3e3-71e38f727924",
+      "startedAt": "2026-11-03T03:01:53.246Z",
+      "status": "finished",
+      "elapsedMs": 22362.468400000012,
+      "firstOutputMs": 22161.459000000003,
+      "outputTokens": 3,
+      "effectiveTokensPerSecond": 0.13415334775833596,
+      "execution": {
+        "parameters": {
+          "maxTokens": 8192,
+          "temperature": 1,
+          "topP": 0.95,
+          "thinking": false
+        },
+        "tools": {
+          "names": [
+            "artifact",
+            "ask_user_question",
+            "create_goal",
+            "edit",
+            "exit_plan_mode",
+            "get_goal",
+            "glob",
+            "grep",
+            "interrupt_agent",
+            "job_kill",
+            "job_list",
+            "job_output",
+            "list_agents",
+            "present",
+            "pwsh",
+            "read",
+            "read_image",
+            "schedule_create",
+            "schedule_delete",
+            "schedule_list",
+            "schedule_update",
+            "send_message",
+            "skill",
+            "subagent",
+            "subagent_fork",
+            "todo_write",
+            "update_goal",
+            "web_fetch",
+            "web_search",
+            "workflow",
+            "working_directory",
+            "write"
+          ],
+          "schemaSha256": "cc6ab91eca2f1b4230446f954043687ddcaf75da7cd4937c9e76d049b2dcf34f"
+        },
+        "profileFingerprint": "e52203440c03e931f9ce30635bb98d2f92a317dac234e45ec20986ae56657e5e"
+      }
+    },
+    "loadMs": 22060,
+    "memory": {
+      "sampledAt": "2026-11-03T03:02:15.959Z",
+      "ramUsedBytes": 15837986816,
+      "ramTotalBytes": 16329850880,
+      "harnessRssBytes": 167137280,
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 2050",
+        "usedBytes": 3530555392,
+        "totalBytes": 4294967296
+      }
+    },
+    "scope": {
+      "load": "native-process-preparation",
+      "firstOutput": "host-observed-first-stream-output",
+      "rate": "output-tokens-per-entire-request-second",
+      "vram": "whole-selected-device",
+      "ram": "whole-system"
+    }
+  },
+  "finalState": {
+    "provider": "alaira-llamacpp",
+    "model": "c9fe6d4a-e124-45e5-a3e3-71e38f727924",
+    "sessionId": "session-a0b6742b-d149-4c1d-ac1b-3a911a1b040b",
+    "preferences": {
+      "autoLoadOnChatOpen": false,
+      "maxResidentModels": 1
+    },
+    "supported": true,
+    "state": "unloaded",
+    "canSend": false
+  },
+  "afterGpu": "NVIDIA GeForce RTX 2050, 498, 4096",
+  "result": "observed"
+}

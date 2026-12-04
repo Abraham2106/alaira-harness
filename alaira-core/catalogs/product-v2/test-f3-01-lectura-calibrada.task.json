@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-01-lectura-calibrada",
+  "version": "1.0.0",
+  "title": "Actualizar una lectura en una copia nueva",
+  "modality": "files",
+  "input": {
+    "instructions": "En la copia salida/mediciones.csv corrige solo CH-8 a 41.2. Copia referencia.txt a salida/referencia.txt sin cambios. No agregues archivos. Termina todos los archivos con un salto final LF.",
+    "fixtures": {
+      "entrada/mediciones.csv": "canal,lectura\nCH-8,40.2\nCH-9,18.0\n",
+      "entrada/referencia.txt": "Unidades: grados Celsius\nRevisión: Q4\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "salida/mediciones.csv": {
+        "kind": "text",
+        "text": "canal,lectura\nCH-8,41.2\nCH-9,18.0\n"
+      },
+      "salida/referencia.txt": {
+        "kind": "text",
+        "text": "Unidades: grados Celsius\nRevisión: Q4\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

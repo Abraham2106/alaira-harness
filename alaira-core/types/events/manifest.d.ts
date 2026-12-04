@@ -1,27 +1,23 @@
 import { type Infer } from '../schema.ts';
 export declare const RunManifestSchema: import("../schema.ts").Schema<{
-    campaignId: string;
     version: 1;
-    proposer: {
-        kind: string;
-        seed?: string;
-        temperature?: number;
-    };
     createdAt: string;
+    model: {
+        provider: string;
+        model: string;
+        identitySource: string;
+        weightsSha256?: string;
+    };
+    campaignId: string;
     core: {
         version: string;
         commit: string;
+        sourceDigest?: string;
     };
     host: {
-        version: string;
         name: string;
+        version: string;
         commit?: string;
-    };
-    model: {
-        model: string;
-        provider: string;
-        identitySource: string;
-        weightsSha256?: string;
     };
     evaluator: {
         version: string;
@@ -34,19 +30,33 @@ export declare const RunManifestSchema: import("../schema.ts").Schema<{
         partitionSeed: string;
     };
     plan: {
-        planDigest: string;
         repetitions: number;
+        planDigest: string;
         maxTokens?: number;
     };
     profile: {
         baseDigest: string;
     };
+    proposer: {
+        kind: string;
+        model?: string;
+        maxTokens?: number;
+        seed?: string;
+        temperature?: number;
+    };
     gate: {
-        rho: number;
         version: string;
         rules: string[];
+        rho: number;
     };
     exporters: string[];
+    loop?: {
+        maxRounds: number;
+        candidateCount: number;
+        tauPar: number;
+    };
+    goal?: string;
+    markActor?: string;
 }>;
 export type RunManifest = Infer<typeof RunManifestSchema>;
 /** Canonical SHA-256 of a validated manifest, recorded in reports and preregistration checks. */

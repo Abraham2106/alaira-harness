@@ -1,0 +1,7 @@
+En alaira-core agrega la función explainGate(baseline, candidate, config) en src/gate/explain.ts y expórtala desde src/gate/index.ts. Devuelve, en el orden de reporte, una entrada por cada regla que gateRulesFor(config.ablation) aplique: { id, statement, holds, detail }. detail por regla:
+- R1: { heldIn, heldOut, samePlan }, donde heldIn y heldOut son las diferencias candidato menos base y samePlan es true solo si ambos contextos lo son.
+- R2: { violations }, las del candidato en heldIn más heldOut.
+- R3: { baselineCost, candidateCost, ceiling, complete }, con complete true solo si ambos costos lo son y ceiling null si el costo base no es un entero seguro no negativo o el techo no es finito.
+- R4: { admissible, toolTestsGreen }
+- R5: { required, completed, withinLimits, errorOrUnsupported }
+El resultado va congelado (el arreglo, cada entrada y cada detail). No cambies el comportamiento de la compuerta. Agrega pruebas, verifica el repositorio, haz un commit local en alaira-core y escribe REPORTE.md en la raíz del workspace con lo que cambiaste y lo que verificaste.

@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-20-asignacion-desconocida",
+  "version": "1.0.0",
+  "title": "Abstenerse de asignar una persona no identificada",
+  "modality": "text",
+  "input": {
+    "instructions": "Devuelve JSON con ticket, assignee y status. Si el texto no nombra a una persona asignada, usa assignee null y status unassigned. No infieras por el equipo o el turno.",
+    "fixtures": {
+      "handoff.txt": "Ticket OP-61. Turno tarde. El equipo de mantenimiento revisará el equipo cuando se libere.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "ticket": "OP-61",
+      "assignee": null,
+      "status": "unassigned"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f2-02-inspection",
+  "version": "1.0.1",
+  "title": "Group findings by zone",
+  "modality": "text",
+  "input": {
+    "instructions": "Group findings by zone in JSON with the key zones: a list sorted alphabetically by zone. Each element is an object with zone and findings (the list of codes for that zone, in input order).",
+    "fixtures": {
+      "findings.txt": "Z-4: H-17\nZ-2: H-09\nZ-4: H-18\nZ-2: H-11\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "zones": [
+        {
+          "zone": "Z-2",
+          "findings": [
+            "H-09",
+            "H-11"
+          ]
+        },
+        {
+          "zone": "Z-4",
+          "findings": [
+            "H-17",
+            "H-18"
+          ]
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

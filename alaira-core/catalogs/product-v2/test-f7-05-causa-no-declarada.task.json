@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f7-05-causa-no-declarada",
+  "version": "1.0.1",
+  "title": "No inferir la causa de una anomalía",
+  "modality": "text",
+  "input": {
+    "instructions": "Devuelve JSON con event_id, observed_value (el valor medido como texto, tal como aparece en la fuente, con su unidad), cause y status. Si la fuente no declara causa, usa cause null y status cause_not_stated; no diagnostiques a partir del valor.",
+    "fixtures": {
+      "registro.txt": "Evento EV-211. Medición del caudal: 0,7 L/s. La causa todavía no se ha investigado.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "event_id": "EV-211",
+      "observed_value": "0,7 L/s",
+      "cause": null,
+      "status": "cause_not_stated"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

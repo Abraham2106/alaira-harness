@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "evalplain": {
+      "description": "Plain answerer for evaluation: every action denied, so no tools, skills or MCP definitions are sent",
+      "mode": "primary",
+      "system": "Answer the user's message directly. Do not use tools.",
+      "permissions": [{ "action": "*", "resource": "*", "effect": "deny" }]
+    }
+  }
+}

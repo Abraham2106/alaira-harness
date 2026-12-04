@@ -1,0 +1,73 @@
+{
+  "condition": "C2",
+  "provider": "cursor",
+  "model": "composer-2.5-fast",
+  "driverId": "cursor:composer",
+  "auth": "cursor-agent-login",
+  "gpuLoad": false,
+  "status": "PASS",
+  "error": null,
+  "evaluation": null,
+  "campaign": {
+    "campaignId": "g4-cursor-c2-2026-11-11",
+    "roundsCompleted": 1,
+    "stopReason": "tau_par",
+    "summaries": [
+      {
+        "roundId": "g4-cursor-c2-2026-11-11-r1",
+        "roundNumber": 1,
+        "decision": "kept",
+        "acceptedCount": 0,
+        "rejectedCount": 2
+      }
+    ]
+  },
+  "gateDecisions": [
+    {
+      "step": "candidate_gate",
+      "roundNumber": 1,
+      "payload": {
+        "candidateId": "g4-cursor-c2-2026-11-11-r1-c1",
+        "decision": "reject",
+        "reason": "Command failed: C:\\Program Files\\Git\\cmd\\git.exe worktree add -b alaira-candidate/g4-cursor-c2-2026-11-11-r1-1 ${ALAIRA_ROOT}\\.runtime\\g4-cursor-c2-a13zPZ\\workspace\\.runtime\\candidates\\g4-cursor-c2-2026-11-11-r1-1 HEAD\nerror: missing config key GIT_CONFIG_KEY_0\nfatal: unable to parse command-line config\n",
+        "reasonCodes": [
+          "R4",
+          "I1"
+        ],
+        "digest": "386c24e92727c77747dec8399da4d6e81b911b368a069ba8bcfee079b7a58a70"
+      }
+    },
+    {
+      "step": "candidate_gate",
+      "roundNumber": 1,
+      "payload": {
+        "candidateId": "g4-cursor-c2-2026-11-11-r1-c2",
+        "decision": "reject",
+        "reason": "Command failed: C:\\Program Files\\Git\\cmd\\git.exe worktree add -b alaira-candidate/g4-cursor-c2-2026-11-11-r1-2 ${ALAIRA_ROOT}\\.runtime\\g4-cursor-c2-a13zPZ\\workspace\\.runtime\\candidates\\g4-cursor-c2-2026-11-11-r1-2 HEAD\nerror: missing config key GIT_CONFIG_KEY_0\nfatal: unable to parse command-line config\n",
+        "reasonCodes": [
+          "R4",
+          "I1"
+        ],
+        "digest": "114b6258b4021eb50f388195d67eee023b10d84d02ee342e91dcfc924e9e745b"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "step": "evaluate",
+      "roundNumber": 1,
+      "payload": {
+        "seeds": {
+          "heldIn": "8003d9381fcde776da9f2817d054983ac2c27faad9f12b8c050386678583ed1e",
+          "heldOut": "8a963db9d8690ab9bb0369121ea78e56e6e0ace6d7a3f7785f4002013e174875",
+          "sealed": "0134cc9a6ecc988a1d53ca4112a8eb022d8578774cb25ae3cf5441b7611d0728"
+        },
+        "digest": "f25011d944e7e605a47adf546bbfd5382c2e3a0c07ab1837c1bb0ff8df6ea104"
+      }
+    }
+  ],
+  "usageTotals": {
+    "inputTokens": 0,
+    "outputTokens": 0
+  }
+}

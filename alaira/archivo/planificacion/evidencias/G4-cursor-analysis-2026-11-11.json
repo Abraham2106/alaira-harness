@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "at": "2026-11-11T19:55:44.691Z",
+  "kind": "g4-cursor-analysis",
+  "auth": "cursor-agent-login",
+  "models": {
+    "primary": "composer-2.5-fast",
+    "secondary": "composer-2.5",
+    "primaryProvider": "cursor",
+    "secondaryProvider": "cursor"
+  },
+  "c0Baseline": {
+    "source": "planificacion/evidencias/G4-cursor-c0-2026-11-11.json",
+    "repetitions": {
+      "r1TaskCount": 6,
+      "r2TaskCount": 6
+    },
+    "partitionPassCountsRep1": {
+      "heldIn": 0,
+      "heldOut": 0,
+      "sealed": 0
+    }
+  },
+  "conditions": {
+    "C1": {
+      "status": "PASS",
+      "pairedStats": null,
+      "reason": "no-task-vector"
+    },
+    "C2": {
+      "status": "PASS",
+      "pairedStats": null,
+      "reason": "no-task-vector"
+    },
+    "C6": {
+      "status": "PASS",
+      "pairedStats": null,
+      "reason": "no-task-vector"
+    }
+  },
+  "holmBonferroni": null,
+  "gateSummary": {
+    "acceptanceRate": 0,
+    "rejectionBreakdown": {
+      "R1": 0,
+      "R2": 0,
+      "R3": 0,
+      "R4": 4,
+      "R5": 0
+    },
+    "accepted": 0,
+    "rejected": 4
+  },
+  "lateRegressions": 0,
+  "crossDriverTransfer": {
+    "matrix": {
+      "cursor:composer-fast": {
+        "cursor:composer": 0
+      }
+    },
+    "arms": {
+      "shared-across-drivers": {
+        "lineageScope": "shared-across-drivers",
+        "status": "PASS"
+      },
+      "per-model-profile": {
+        "lineageScope": "per-model-profile",
+        "status": "PASS"
+      }
+    }
+  },
+  "ledgerJsonl": {
+    "recordCount": 0,
+    "verifyOk": false
+  },
+  "preregistrationManifestDigest": "eaf9c845a052216839aa07aaf71e9dcfeb5394cbdf487e99261bc3e7b8af62db"
+}

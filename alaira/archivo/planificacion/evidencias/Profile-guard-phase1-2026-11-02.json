@@ -1,0 +1,80 @@
+{
+  "startedAt": "2026-11-03T05:39:41.797Z",
+  "serverWasStopped": true,
+  "sessionId": "session-60c00074-bcda-43bc-a783-97e43ec95183",
+  "profileId": "6c82ebd8-7ef4-4a81-82bd-efe04c8f5eca",
+  "restored": {
+    "restored": true,
+    "profile": "6c82ebd8-7ef4-4a81-82bd-efe04c8f5eca",
+    "toolsCheck": "enforced-before-next-request"
+  },
+  "denied": {
+    "request": {
+      "provider": "alaira-ollama",
+      "model": "alaira-nemotron-e4b-q4:latest",
+      "startedAt": "2026-11-03T05:40:33.143Z",
+      "status": "failed",
+      "requestedMaxTokens": 1024,
+      "elapsedMs": 132.4019999999946,
+      "firstOutputMs": null,
+      "outputTokens": 0,
+      "effectiveTokensPerSecond": null,
+      "nativeExecution": {
+        "manifestSha256": "82542fb515483528f63f78ffb4663a6d2b3f146634726b90134c295bd0795e49",
+        "engineVersion": "0.40.11",
+        "contextWindow": 16384,
+        "device": "NVIDIA GeForce RTX 2050"
+      },
+      "dispatch": {
+        "parameters": {
+          "maxTokens": 1024,
+          "temperature": 0.8,
+          "topP": 0.85
+        },
+        "tools": {
+          "names": [
+            "artifact",
+            "ask_user_question",
+            "create_goal",
+            "edit",
+            "exit_plan_mode",
+            "get_goal",
+            "glob",
+            "grep",
+            "interrupt_agent",
+            "job_kill",
+            "job_list",
+            "job_output",
+            "list_agents",
+            "present",
+            "pwsh",
+            "read",
+            "read_image",
+            "schedule_create",
+            "schedule_delete",
+            "schedule_list",
+            "schedule_update",
+            "send_message",
+            "skill",
+            "subagent",
+            "subagent_fork",
+            "todo_write",
+            "update_goal",
+            "web_fetch",
+            "web_search",
+            "workflow",
+            "working_directory",
+            "write"
+          ],
+          "schemaSha256": "5ff80f9c5fc5444f4c52e10daa3876d57a45c90ac0fff4b953c43c5b71e75d5d"
+        }
+      },
+      "finishReason": "error"
+    }
+  },
+  "result": "observed",
+  "binding": "6c82ebd8-7ef4-4a81-82bd-efe04c8f5eca",
+  "stopped": {
+    "ok": true
+  }
+}

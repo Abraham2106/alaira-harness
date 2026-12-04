@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "at": "2026-11-12T14:40:00.000Z",
+  "kind": "g4-c0-c1-c2-c6-intermediate",
+  "status": "BLOCKED",
+  "g4": "OPEN",
+  "reason": "missing-unpaid-openrouter-or-opencode-key",
+  "requirement": "An already-configured unpaid OpenRouter :free key (OPENROUTER_API_KEY / OPENROUTER_API_KEYS starting sk-or-) and/or OpenCode Zen free key (OPENCODE_API_KEY starting oc_sk_) in Process, User, or Machine env. Do not create accounts or purchase Pro.",
+  "searched": {
+    "processEnv": { "OPENROUTER_API_KEY": false, "OPENROUTER_API_KEYS": false, "OPENCODE_API_KEY": false, "ALAIRA_LIVE_OPENROUTER": false },
+    "userEnv": { "OPENROUTER_API_KEY": false, "OPENROUTER_API_KEYS": false, "OPENCODE_API_KEY": false },
+    "machineEnv": { "OPENROUTER_API_KEY": false, "OPENROUTER_API_KEYS": false, "OPENCODE_API_KEY": false },
+    "projectDotenv": false,
+    "desktopEnvWindowsMentionsOpenRouter": false,
+    "userProfileOpenrouterDir": false,
+    "userProfileOpencodeDir": false
+  },
+  "runnerNotExecuted": ".runtime/g4-openrouter-campaign-host.mjs / g4-openrouter-live.mjs",
+  "deepSeekOfficialIds": false,
+  "gpuNemotron": false,
+  "pairedStats": null,
+  "holmBonferroni": null,
+  "conditions": {
+    "C0": { "status": "BLOCKED", "skippedSilently": false },
+    "C1": { "status": "BLOCKED", "skippedSilently": false },
+    "C2": { "status": "BLOCKED", "skippedSilently": false },
+    "C6": { "status": "BLOCKED", "skippedSilently": false, "arms": ["shared-across-drivers", "per-model-profile"] },
+    "C3": { "status": "NOT_IN_SLICE" },
+    "C4": { "status": "NOT_IN_SLICE" },
+    "C5": { "status": "NOT_IN_SLICE" },
+    "C7": { "status": "NOT_IN_SLICE" }
+  },
+  "priorNov11": {
+    "note": "Historical receipts remain FAIL/BLOCKED; they are not a 2026-11-12 PASS.",
+    "openrouterSummary": "planificacion/evidencias/G4-openrouter-2026-11-11.json"
+  }
+}

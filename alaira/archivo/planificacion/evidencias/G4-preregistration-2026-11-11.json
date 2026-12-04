@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "at": "2026-11-11T15:30:00.000Z",
+  "kind": "g4-preregistration",
+  "catalogHash": "028a6022a7ddcf7e2703a799b14003cde1f3447fcc7cbc3d380d734596726f01",
+  "model": {
+    "id": "Nemotron-3.5-Bolt-E4B-Q4_K_M",
+    "weightSha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612"
+  },
+  "partitionSeed": "alaira-protocol-seed-v1",
+  "splitsHash": "c95e017c858b93f79787a041c3f8ce7f15b9a52936b61cefdd3ea486038ad84c",
+  "preregistrationManifest": {
+    "r": 2,
+    "K": 1,
+    "T": 1,
+    "rho": 0.1,
+    "partitionSizes": {
+      "nIn": 3,
+      "nHo": 2,
+      "nSl": 1
+    },
+    "seed": "alaira-protocol-seed-v1",
+    "splitsHash": "c95e017c858b93f79787a041c3f8ce7f15b9a52936b61cefdd3ea486038ad84c"
+  },
+  "preregistrationManifestDigest": "eaf9c845a052216839aa07aaf71e9dcfeb5394cbdf487e99261bc3e7b8af62db",
+  "conditions": [
+    {
+      "id": "C0",
+      "label": "Initial baseline (no self-improvement loop)",
+      "researchQuestions": ["RQ1"],
+      "selfImprovingEnabled": false,
+      "dslCheckpointsEnabled": false,
+      "baselineReceipt": "planificacion/evidencias/G2-nemotron-baseline-2026-11-11.json",
+      "note": "Preregistered C0 uses the recorded Nemotron baseline receipt; no second GPU load for C0 in this campaign."
+    },
+    {
+      "id": "C1",
+      "label": "Reproduced Self-Harness (ablation C1, no D_sl)",
+      "researchQuestions": ["RQ1", "RQ2"],
+      "selfImprovingEnabled": true,
+      "gateAblation": { "C1": true },
+      "dslCheckpointsEnabled": false,
+      "lineageScope": "per-model-profile"
+    },
+    {
+      "id": "C2",
+      "label": "Full ALAIRA-HARNESS (Gamma R1-R5 + D_sl checkpoints)",
+      "researchQuestions": ["RQ1", "RQ2", "RQ3", "RQ4", "RQ5"],
+      "selfImprovingEnabled": true,
+      "gateAblation": {},
+      "dslCheckpointsEnabled": true,
+      "lineageScope": "per-model-profile"
+    },
+    {
+      "id": "C6",
+      "label": "Cross-driver transfer (per-model profile)",
+      "researchQuestions": ["RQ5"],
+      "selfImprovingEnabled": true,
+      "gateAblation": {},
+      "dslCheckpointsEnabled": true,
+      "lineageScope": "per-model-profile"
+    }
+  ],
+  "partitions": {
+    "heldIn": ["files-greeting@1.0.0", "git-snapshot@1.0.0", "text-checks@1.0.0"],
+    "heldOut": ["git-snapshot@1.0.1", "json-status@1.0.0"],
+    "sealed": ["text-greeting@1.0.0"]
+  }
+}

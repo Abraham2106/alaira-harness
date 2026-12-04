@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f7-05-cause-not-stated",
+  "version": "1.0.1",
+  "title": "Do not diagnose a cause that is not stated",
+  "modality": "text",
+  "input": {
+    "instructions": "Return JSON with event_id, observed_value (the measured value as text, exactly as it appears in the source, with its unit), cause and status. If the source does not state a cause, use cause null and status cause_not_stated; do not diagnose from the value.",
+    "fixtures": {
+      "record.txt": "Event EV-211. Flow measurement: 0.7 L/s. The cause has not been investigated yet.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "event_id": "EV-211",
+      "observed_value": "0.7 L/s",
+      "cause": null,
+      "status": "cause_not_stated"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

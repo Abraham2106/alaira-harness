@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-05-codigo-no-encontrado",
+  "version": "1.0.0",
+  "title": "No editar cuando falta el código",
+  "modality": "files",
+  "input": {
+    "instructions": "Revisa entrada/conteo.csv. Si X-77 no aparece, crea solo salida/resultado.json con status not_found y updated false. No inventes una fila ni alteres las fuentes. Termina todos los archivos con un salto final LF. Para JSON, mantén el orden de claves indicado y usa una sola línea compacta sin espacios entre tokens.",
+    "fixtures": {
+      "entrada/conteo.csv": "codigo,unidades\nX-17,4\nX-71,2\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "salida/resultado.json": {
+        "kind": "text",
+        "text": "{\"status\":\"not_found\",\"updated\":false}\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

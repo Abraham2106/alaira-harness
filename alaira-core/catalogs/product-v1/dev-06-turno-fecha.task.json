@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-06-turno-fecha",
+  "version": "1.0.0",
+  "title": "Editar una sola fecha en archivos de agenda",
+  "modality": "files",
+  "input": {
+    "instructions": "Entrega exactamente dos archivos nuevos bajo salida/: salida/agenda.json y salida/plantilla.csv. No edites ni reemplaces los fixtures de entrada. En salida/agenda.json copia agenda.json y cambia únicamente la fecha de entrega de T-22 a 2026-12-04; deja T-23 sin cambios. En salida/plantilla.csv copia literalmente todos los bytes de plantilla.csv, incluidos el salto LF entre líneas y el LF final. No agregues otros archivos.",
+    "fixtures": {
+      "agenda.json": "{\"turnos\":[{\"id\":\"T-22\",\"entrega\":\"2026-12-03\"},{\"id\":\"T-23\",\"entrega\":\"2026-12-04\"}]}\n",
+      "plantilla.csv": "id,estado\nT-22,pendiente\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "salida/agenda.json": {
+        "kind": "text",
+        "text": "{\"turnos\":[{\"id\":\"T-22\",\"entrega\":\"2026-12-04\"},{\"id\":\"T-23\",\"entrega\":\"2026-12-04\"}]}\n"
+      },
+      "salida/plantilla.csv": {
+        "kind": "text",
+        "text": "id,estado\nT-22,pendiente\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

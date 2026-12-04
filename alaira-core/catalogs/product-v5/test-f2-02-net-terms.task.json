@@ -1,0 +1,28 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f2-02-net-terms",
+  "version": "1.0.1",
+  "title": "Add calendar days across a year boundary",
+  "modality": "text",
+  "input": {
+    "instructions": "Compute the payment due date. The terms \"net N\" mean N calendar days after the invoice date.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- due_date (string in YYYY-MM-DD format)\nFormat example (different data, shape only): {\"due_date\":\"2026-02-10\"}",
+    "fixtures": {
+      "invoice.txt": "Invoice date: 2026-12-15\nTerms: net 90\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "due_date": "2027-03-15"
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

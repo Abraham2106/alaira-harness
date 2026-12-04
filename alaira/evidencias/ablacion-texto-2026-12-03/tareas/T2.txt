@@ -1,0 +1,3 @@
+Audita el estado actual de alaira-core y dime si ya hay inferencia con un modelo local. Ejecuta sus pruebas (test/** y packages/*/test/**). No arranques llama-server ni uses la GPU, y no modifiques código. Escribe en la raíz del workspace dos archivos: REPORTE.md con tus hallazgos, y resultado.json con exactamente esta forma:
+{"node":"x.y.z","head":"<sha corto de alaira-core>","commits":0,"dirty":["rutas sin commitear en alaira-core"],"tests":{"passed":0,"failed":0,"skipped":0,"total":0},"n3_runs":0}
+tests suma ambos grupos. n3_runs es el número de corridas con un modelo real en GPU que el workspace demuestre.

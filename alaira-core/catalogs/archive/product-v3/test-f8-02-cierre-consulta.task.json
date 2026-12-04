@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f8-02-cierre-consulta",
+  "version": "1.0.0",
+  "title": "Cerrar consulta de disponibilidad",
+  "modality": "text",
+  "input": {
+    "instructions": "Responde JSON con status, item y available_until. La fuente confirma disponibilidad; usa status available y copia la fecha límite.",
+    "fixtures": {
+      "consulta.txt": "El repuesto ZK-4 está reservado para esta orden hasta 2026-12-19 inclusive.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "available",
+      "item": "ZK-4",
+      "available_until": "2026-12-19"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

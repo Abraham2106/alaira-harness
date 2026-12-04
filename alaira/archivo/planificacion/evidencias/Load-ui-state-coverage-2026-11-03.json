@@ -1,0 +1,63 @@
+{
+  "root": "${ALAIRA_ROOT}\\deepseek-harness\\packages\\client\\ui-settings-models\\src\\client",
+  "files_scanned": 41,
+  "passed": true,
+  "states": {
+    "loading": {
+      "present": true,
+      "matched_terms": [
+        "/loading/i",
+        "/pending/i"
+      ]
+    },
+    "empty": {
+      "present": true,
+      "matched_terms": [
+        "/empty/i"
+      ]
+    },
+    "error": {
+      "present": true,
+      "matched_terms": [
+        "/error/i",
+        "/failed/i",
+        "/catch\\s*\\(/i"
+      ]
+    },
+    "disabled": {
+      "present": true,
+      "matched_terms": [
+        "/disabled/i"
+      ]
+    },
+    "focus": {
+      "present": true,
+      "matched_terms": [
+        "/focus-visible/i",
+        "/:focus/i"
+      ]
+    },
+    "selected": {
+      "present": true,
+      "matched_terms": [
+        "/selected/i"
+      ]
+    },
+    "submitting": {
+      "present": true,
+      "matched_terms": [
+        "/saving/i"
+      ]
+    },
+    "success": {
+      "present": true,
+      "matched_terms": [
+        "/success/i",
+        "/saved/i",
+        "/complete/i"
+      ]
+    }
+  },
+  "missing": [],
+  "note": "All state markers found."
+}

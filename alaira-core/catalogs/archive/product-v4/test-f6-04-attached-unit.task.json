@@ -1,0 +1,48 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f6-04-attached-unit",
+  "version": "1.0.1",
+  "title": "Split a unit stuck to a number",
+  "modality": "text",
+  "input": {
+    "instructions": "Normalize each reading to JSON with the key readings: a list of objects with id, numeric value and unit. The final letter is the unit; keep the negative sign and the decimal.",
+    "fixtures": {
+      "readings.txt": "M1:-3.5C\nM2:0C\nM3:18.2C\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "readings": [
+        {
+          "id": "M1",
+          "value": -3.5,
+          "unit": "C"
+        },
+        {
+          "id": "M2",
+          "value": 0,
+          "unit": "C"
+        },
+        {
+          "id": "M3",
+          "value": 18.2,
+          "unit": "C"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

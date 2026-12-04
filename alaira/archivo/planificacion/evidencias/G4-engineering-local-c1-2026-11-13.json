@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "local-engineering-pilot-not-study",
+  "at": "2026-11-13T09:07:11Z",
+  "preregistrationSha256": "63c9aefae4cd70b60cc4d8b74fbd868fd9362da261951265838e7e60ad9028da",
+  "preregistration": "planificacion/evidencias/G4-preregistration-2026-11-12.json",
+  "limitations": "Engineering pilot only; C0-C7 and API families remain unexecuted as a study. Not confirmatory and not paper evidence. Parameters differ from the historical preregistration.",
+  "costBudgetSemantics": "8000 tokens is a post-call loop threshold; a model call in progress may overshoot it. It is not a hard spending ceiling.",
+  "condition": "C1",
+  "catalogDirectory": "deepseek-harness/packages/alaira/task-suite/tasks",
+  "catalogHash": "b2d7e120ac256620de8cf80c48b52e176b87b205200cd8d4a6d024946594b221",
+  "splitsHash": "a1aa6b5c05f0ee5d2ad0c64fd1d305bea2445466b198559e6ebad3033c9ad30a",
+  "model": ".runtime/g2-weights/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+  "modelSha256": "c8af2b8aea10a690a1d9491db744a9446660173cb38fc489612b556615a69612",
+  "runtime": ".runtime/alaira-smoke-home/alaira/engines/llama.cpp",
+  "home": ".runtime/pilot-c1-engineering-20261113",
+  "hostConfig": {
+    "partitionSeed": "alaira-protocol-seed-v1",
+    "repetitions": 1,
+    "maxRounds": 1,
+    "tauPar": 3,
+    "candidateCount": 1,
+    "rho": 0.1,
+    "costBudget": 8000,
+    "proposerSeed": "alaira-proposer-seed-alpha-2026-11-12",
+    "proposerTemperature": 0.7,
+    "gateAblation": { "C1": true },
+    "campaignId": "engineering-c1-local-20261113",
+    "evaluationDocker": { "executable": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe", "image": "sha256:ac3387dcb5852759628d7f4595394601c0d501e0dbe466abf8dea1b8029e1031" },
+    "evaluationGitExecutable": "C:\\Program Files\\Git\\cmd\\git.exe"
+  }
+}
+

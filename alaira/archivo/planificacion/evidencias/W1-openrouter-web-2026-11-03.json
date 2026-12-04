@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "at": "2026-11-04T02:41:01.281Z",
+  "provider": "openrouter",
+  "mode": "web",
+  "syntheticInput": true,
+  "checks": [
+    {
+      "name": "authentication",
+      "httpStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "shipped-web-gateway-session-tool",
+      "passed": true,
+      "anonymousStatus": 401,
+      "durationMs": 5639,
+      "pageRecordCount": 23,
+      "browserInteraction": false
+    }
+  ],
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "catalog": {
+    "contextWindow": 256000,
+    "pricing": {
+      "prompt": "0",
+      "completion": "0"
+    },
+    "source": "https://openrouter.ai/api/v1/models"
+  },
+  "webStage": "audit-readback",
+  "webAudit": [
+    {
+      "action": "session-admission",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "echo_probe",
+      "phase": "decision",
+      "result": "allow",
+      "origin": "local"
+    },
+    {
+      "action": "echo_probe",
+      "phase": "outcome",
+      "result": "success",
+      "origin": "local"
+    }
+  ],
+  "webHostExited": true,
+  "success": true,
+  "disposed": true
+}

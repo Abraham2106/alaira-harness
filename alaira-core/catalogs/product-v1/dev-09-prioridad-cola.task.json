@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-09-prioridad-cola",
+  "version": "1.0.0",
+  "title": "Priorizar solicitudes según impacto y urgencia",
+  "modality": "text",
+  "input": {
+    "instructions": "Ordena los casos de mayor a menor prioridad. Responde solo JSON con una clave orden. Prioriza primero riesgo de seguridad, luego interrupción total; dentro de la misma categoría, vence el plazo más cercano.",
+    "fixtures": {
+      "cola.txt": "A-8: posible cable expuesto; inspección hoy a las 15:00.\nB-3: terminal de cobro caída en una sucursal; plazo mañana.\nC-6: demora de reporte interno; plazo hoy a las 12:00.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "orden": [
+        "A-8",
+        "B-3",
+        "C-6"
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

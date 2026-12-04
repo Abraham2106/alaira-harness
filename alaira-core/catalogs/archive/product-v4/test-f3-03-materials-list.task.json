@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-03-materials-list",
+  "version": "1.0.0",
+  "title": "Add a received column",
+  "modality": "files",
+  "input": {
+    "instructions": "Create output/materials.csv by adding a received column to the CSV. Mark yes only for M-21 and M-23; M-22 is no. Include the header and rows in order; no other files. End every file with a final LF newline.",
+    "fixtures": {
+      "input/materials.csv": "code,quantity\nM-21,3\nM-22,1\nM-23,8\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/materials.csv": {
+        "kind": "text",
+        "text": "code,quantity,received\nM-21,3,yes\nM-22,1,no\nM-23,8,yes\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

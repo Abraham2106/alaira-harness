@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-02-purchase-identity",
+  "version": "1.0.0",
+  "title": "Preserve the identity of a purchase request",
+  "modality": "text",
+  "input": {
+    "instructions": "Extract the request and reply with exactly one line of compact JSON with the keys in this order: request_id, supplier, currency, status; no spaces between tokens and no other keys. Copy the identifier, supplier name and currency code unchanged. Map the source status “draft” to draft, “sent for review” to submitted and “approved” to approved; use only those exact values.",
+    "fixtures": {
+      "request.txt": "Request SC-0721\nSupplier: North Workshop\nCurrency: CRC\nCurrent status: sent for review\n"
+    }
+  },
+  "verifier": {
+    "expected": "{\"request_id\":\"SC-0721\",\"supplier\":\"North Workshop\",\"currency\":\"CRC\",\"status\":\"submitted\"}",
+    "kind": "exact-text",
+    "normalize": "trim"
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-03-expense-summary",
+  "version": "1.0.0",
+  "title": "Turn per-diem lines into a sorted list",
+  "modality": "text",
+  "input": {
+    "instructions": "Convert the per-diem lines into JSON with a key items. Each element must have person and amount_crc. Sort by person ascending and keep the whole-number amounts exactly.",
+    "fixtures": {
+      "per_diem.txt": "Marta | 12500\nLuis | 8400\nAna | 9900\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "items": [
+        {
+          "person": "Ana",
+          "amount_crc": 9900
+        },
+        {
+          "person": "Luis",
+          "amount_crc": 8400
+        },
+        {
+          "person": "Marta",
+          "amount_crc": 12500
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

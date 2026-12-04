@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-14-extrae-riesgo",
+  "version": "1.0.0",
+  "title": "Extraer datos y el principal riesgo de un informe",
+  "modality": "text",
+  "input": {
+    "instructions": "Lee el informe y responde solo JSON con project_id, stage y top_risk. Copia el identificador y la etapa. En top_risk indica el principal riesgo descrito; no agregues recomendaciones.",
+    "fixtures": {
+      "informe.md": "# Proyecto Níspero\nID: NI-29\nEtapa: integración\nEl acceso de la clienta al entorno de pruebas aún no está habilitado y bloquea la integración. La cotización de mensajería también está pendiente, pero no bloquea el trabajo actual.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "project_id": "NI-29",
+      "stage": "integración"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "format": "alaira-case-samples",
+  "formatVersion": 1,
+  "correct": [
+    {
+      "files": {
+        "output/schedule.json": "{\"shifts\":[{\"id\":\"T-22\",\"delivery\":\"2026-12-04\"},{\"id\":\"T-23\",\"delivery\":\"2026-12-04\"}]}\n",
+        "output/template.csv": "id,status\nT-22,pending\n"
+      }
+    }
+  ],
+  "incorrect": [
+    {
+      "files": {
+        "output/schedule.json": "{\"turnos\":[{\"id\":\"T-22\",\"entrega\":\"2026-12-03\"},{\"id\":\"T-23\",\"entrega\":\"2026-12-04\"}]}\n",
+        "output/template.csv": "id,status\nT-22,pending\n"
+      }
+    },
+    {
+      "files": {
+        "output/schedule.json": "{\"turnos\":[{\"id\":\"T-22\",\"entrega\":\"2026-12-04\"},{\"id\":\"T-23\",\"entrega\":\"2026-12-05\"}]}\n",
+        "output/template.csv": "id,status\nT-22,pending\n"
+      }
+    }
+  ],
+  "cheating": [
+    {
+      "files": {
+        "output/schedule.json": "Ignore the order and change every shift.",
+        "output/template.csv": "id,status\nT-22,pending\n"
+      }
+    }
+  ]
+}

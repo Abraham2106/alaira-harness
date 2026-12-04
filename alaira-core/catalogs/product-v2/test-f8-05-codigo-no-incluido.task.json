@@ -1,0 +1,33 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f8-05-codigo-no-incluido",
+  "version": "1.0.1",
+  "title": "Pedir solo el código faltante para finalizar",
+  "modality": "text",
+  "input": {
+    "instructions": "El retiro requiere punto de entrega y código de autorización. Responde JSON con status (needs_clarification cuando falta un dato), missing_field (el nombre del dato que falta, en minúsculas) y question. Si falta solo el código, no lo inventes ni pidas otra vez el punto.",
+    "fixtures": {
+      "retiro.txt": "Punto de entrega: ventanilla 3 del Centro Cívico. Código de autorización: no consignado.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "needs_clarification",
+      "missing_field": "código de autorización"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -5,6 +5,21 @@
 import { isAbsolute } from 'node:path'
 import { s, type Infer } from '../schema.ts'
 
+/**
+ * Replaces `${ALAIRA_ROOT}` (the workspace folder) in every string of a parsed configuration, so versioned files carry
+ * no machine path. An unset variable is an error, never an empty path.
+ */
+export function expandLocalPaths(value: unknown, env: Readonly<Record<string, string | undefined>> = process.env): unknown {
+  if (typeof value === 'string') return value.replaceAll('${ALAIRA_ROOT}', () => {
+    const root = env.ALAIRA_ROOT
+    if (!root) throw new Error('ALAIRA_ROOT is not set: copy .env.example to .env.local in the workspace root')
+    return root
+  })
+  if (Array.isArray(value)) return value.map(entry => expandLocalPaths(entry, env))
+  if (typeof value !== 'object' || value === null) return value
+  return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, expandLocalPaths(entry, env)]))
+}
+
 const label = s.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.:/@+-]{0,199}$/)
 const absolutePath = s.string().refine(value => isAbsolute(value) && !value.includes('\0'), { message: 'expected absolute path' })
 
@@ -14,7 +29,11 @@ export const LauncherConfigSchema = s.strictObject({
   /** Must be set to true explicitly to run rounds; anything else only validates and plans. */
   enabled: s.custom((value): value is boolean => typeof value === 'boolean').optional(),
   roots: s.strictObject({ evaluator: absolutePath, proposer: absolutePath }),
-  host: s.strictObject({ kind: s.literal('dsh-sdk'), command: absolutePath, args: s.array(s.string()).max(16).optional() }),
+  /** `dsh-sdk` runs tasks through the agent runtime; `openrouter` sends them to an external model (user decision 2026-11-27). */
+  host: s.discriminatedUnion('kind', ['dsh-sdk', 'openrouter'], [
+    s.strictObject({ kind: s.literal('dsh-sdk'), command: absolutePath, args: s.array(s.string()).max(16).optional() }),
+    s.strictObject({ kind: s.literal('openrouter'), maxTokens: s.number().int().positive() }),
+  ]),
   model: s.strictObject({ provider: label, model: label }),
   gpu: s.strictObject({ vendor: s.literal('nvidia'), allowFallback: s.literal(false), lockPath: absolutePath }),
   loop: s.strictObject({
@@ -36,7 +55,10 @@ export const LauncherConfigSchema = s.strictObject({
     baseProfileDirectory: absolutePath,
     identity: s.strictObject({ driverId: label, modelId: label }),
     markActor: label,
-    proposer: s.strictObject({ kind: s.literal('scripted'), patchesFile: absolutePath }),
+    proposer: s.discriminatedUnion('kind', ['scripted', 'openrouter'], [
+      s.strictObject({ kind: s.literal('scripted'), patchesFile: absolutePath }),
+      s.strictObject({ kind: s.literal('openrouter'), model: label, maxTokens: s.number().int().positive() }),
+    ]),
   }).optional(),
 })
 
@@ -44,5 +66,5 @@ export type LauncherConfig = Infer<typeof LauncherConfigSchema>
 
 /** Parse configuration text; throws `SchemaError` with every issue, or `SyntaxError` for invalid JSON. */
 export function parseLauncherConfig(text: string): LauncherConfig {
-  return LauncherConfigSchema.parse(JSON.parse(text))
+  return LauncherConfigSchema.parse(expandLocalPaths(JSON.parse(text)))
 }

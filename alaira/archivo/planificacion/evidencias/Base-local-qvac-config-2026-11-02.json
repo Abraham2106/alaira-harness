@@ -1,0 +1,88 @@
+{
+  "startedAt": "2026-11-03T04:20:49.969Z",
+  "before": {
+    "id": "qvac",
+    "name": "QVAC",
+    "available": false,
+    "pending": false,
+    "checked": false,
+    "models": [],
+    "installUrl": "https://docs.qvac.tether.io/sdk/",
+    "capabilities": {
+      "activation": false,
+      "ggufImport": false
+    }
+  },
+  "explicitCandidateDeclaration": true,
+  "initial": {
+    "status": 200,
+    "value": {
+      "engine": "qvac",
+      "requested": {
+        "load": {
+          "contextWindow": 16384
+        },
+        "generation": {
+          "maxTokens": 1024
+        }
+      },
+      "submitted": null,
+      "applied": null,
+      "appliedSource": "unavailable",
+      "reloadRequired": false
+    }
+  },
+  "unsupported": {
+    "status": 400,
+    "value": {
+      "error": "QVAC defaults do not support cache precision or thinking controls"
+    }
+  },
+  "llamaDefaultsPreserved": true,
+  "configured": {
+    "status": 200,
+    "value": {
+      "engine": "qvac",
+      "requested": {
+        "load": {
+          "contextWindow": 4096
+        },
+        "generation": {
+          "maxTokens": 512,
+          "temperature": 0.4,
+          "topP": 0.9
+        }
+      },
+      "submitted": null,
+      "applied": null,
+      "appliedSource": "unavailable",
+      "reloadRequired": false
+    }
+  },
+  "declaredSettings": {
+    "qvac": {
+      "load": {
+        "contextWindow": 4096
+      },
+      "generation": {
+        "maxTokens": 512,
+        "temperature": 0.4,
+        "topP": 0.9
+      }
+    }
+  },
+  "after": {
+    "id": "qvac",
+    "name": "QVAC",
+    "available": false,
+    "pending": false,
+    "checked": false,
+    "models": [],
+    "installUrl": "https://docs.qvac.tether.io/sdk/",
+    "capabilities": {
+      "activation": false,
+      "ggufImport": false
+    }
+  },
+  "result": "observed"
+}

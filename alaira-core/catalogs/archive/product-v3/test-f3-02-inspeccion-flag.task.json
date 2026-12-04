@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f3-02-inspeccion-flag",
+  "version": "1.0.0",
+  "title": "Cambiar un único indicador de inspección",
+  "modality": "files",
+  "input": {
+    "instructions": "En una copia nueva salida/controles.json, cambia solo revision a true para code FV-6. Conserva revision false para FV-8 y el resto del archivo sin cambios. No entregues otros archivos. Termina todos los archivos con un salto final LF. Para JSON, mantén el orden de claves indicado y usa una sola línea compacta sin espacios entre tokens.",
+    "fixtures": {
+      "entrada/controles.json": "{\"checks\":[{\"code\":\"FV-6\",\"revision\":false},{\"code\":\"FV-8\",\"revision\":false}],\"facility\":\"Taller Volcán\"}\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "salida/controles.json": {
+        "kind": "text",
+        "text": "{\"checks\":[{\"code\":\"FV-6\",\"revision\":true},{\"code\":\"FV-8\",\"revision\":false}],\"facility\":\"Taller Volcán\"}\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

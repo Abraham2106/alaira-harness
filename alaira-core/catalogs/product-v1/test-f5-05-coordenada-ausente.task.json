@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f5-05-coordenada-ausente",
+  "version": "1.0.0",
+  "title": "Producir solo estado cuando falta una coordenada",
+  "modality": "files",
+  "input": {
+    "instructions": "Crea únicamente salida/estado.json. Si no hay coordenada de entrega, usa status missing_information y coordinate null. No inventes coordenadas ni añadas un mapa. Termina todos los archivos con un salto final LF. Para JSON, mantén el orden de claves indicado y usa una sola línea compacta sin espacios entre tokens.",
+    "fixtures": {
+      "solicitud.txt": "Destino: muelle auxiliar. Se necesita coordenada de entrega para emitir el mapa.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "salida/estado.json": {
+        "kind": "text",
+        "text": "{\"status\":\"missing_information\",\"coordinate\":null}\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

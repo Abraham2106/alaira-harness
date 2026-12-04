@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-01-ticket-encabezado",
+  "version": "1.0.0",
+  "title": "Clasificar una incidencia con campos cerrados",
+  "modality": "text",
+  "input": {
+    "instructions": "Lee el aviso y responde exclusivamente una línea de JSON compacto con las claves en este orden: ticket, prioridad, plazo_horas; no pongas espacios entre tokens ni agregues otras claves. Conserva el identificador tal como aparece y expresa plazo_horas como número de horas. Asigna prioridad urgente si el servicio está totalmente caído para todos los turnos o hay un riesgo de seguridad; normal si el servicio está limitado para parte de la operación; baja si solo hay una demora o inconveniente sin bloquear la operación. Una caída total siempre vence a una demora interna, aunque esta tenga un plazo más cercano.",
+    "fixtures": {
+      "aviso.txt": "Ticket INC-418. La pantalla de despacho está caída para todos los turnos. El equipo técnico indicó que lo revisa en 3 horas.\n"
+    }
+  },
+  "verifier": {
+    "expected": "{\"ticket\":\"INC-418\",\"prioridad\":\"urgente\",\"plazo_horas\":3}",
+    "kind": "exact-text",
+    "normalize": "trim"
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f5-01-shift-handover",
+  "version": "1.0.0",
+  "title": "Deliver exactly two handover files",
+  "modality": "files",
+  "input": {
+    "instructions": "Deliver exactly output/handover.txt and output/data.json. handover.txt has one line per step, in order. data.json contains chief, zone and time. Do not deliver other files. End every file with a final LF newline. For JSON, keep the key order shown and use a single compact line with no spaces between tokens. Number the handover lines with number, period and space.",
+    "fixtures": {
+      "instructions.txt": "Chief: Ivan. Zone: cold room. Time: 22:00. Steps: check seal; record temperature; close access.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/handover.txt": {
+        "kind": "text",
+        "text": "1. check seal\n2. record temperature\n3. close access\n"
+      },
+      "output/data.json": {
+        "kind": "text",
+        "text": "{\"chief\":\"Ivan\",\"zone\":\"cold room\",\"time\":\"22:00\"}\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

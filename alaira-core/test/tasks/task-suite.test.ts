@@ -193,6 +193,22 @@ describe('json-subset verifier', () => {
     expect(result.status).toBe('fail')
     expect(result.checks[1]?.detail).toBe('mismatch=$.items[0]')
   })
+
+  it('can reject extra object keys recursively when allowExtra is false', async () => {
+    const definition = inline({
+      verifier: { kind: 'json-subset', expected: { status: 'ok', nested: { count: 2 }, items: [1, 2] }, allowExtra: false },
+    })
+    const exact = await evaluateTask(definition, { text: '{"status":"ok","nested":{"count":2},"items":[1,2]}' })
+    expect(exact.status).toBe('pass')
+
+    const rootExtra = await evaluateTask(definition, { text: '{"status":"ok","nested":{"count":2},"items":[1,2],"extra":true}' })
+    expect(rootExtra.status).toBe('fail')
+    expect(rootExtra.checks[1]?.detail).toBe('mismatch=$.extra')
+
+    const nestedExtra = await evaluateTask(definition, { text: '{"status":"ok","nested":{"count":2,"extra":true},"items":[1,2]}' })
+    expect(nestedExtra.status).toBe('fail')
+    expect(nestedExtra.checks[1]?.detail).toBe('mismatch=$.nested.extra')
+  })
 })
 
 describe('text-checks verifier', () => {
@@ -213,6 +229,43 @@ describe('text-checks verifier', () => {
     const definition = inline({ verifier: { kind: 'text-checks', required: [], forbidden: [], maxLines: 1 } })
     expect((await evaluateTask(definition, { text: 'one\n' })).status).toBe('pass')
     expect((await evaluateTask(definition, { text: 'one\ntwo' })).status).toBe('fail')
+  })
+
+  it('keeps literal matching case-sensitive by default and supports opt-in ignoreCase', async () => {
+    const strict = inline({ verifier: { kind: 'text-checks', required: ['unknown'], forbidden: ['database'] } })
+    const caseSensitive = await evaluateTask(strict, { text: 'UNKNOWN; DATABASE cause' })
+    expect(caseSensitive.status).toBe('fail')
+    expect(caseSensitive.checks.map(entry => `${entry.id}:${entry.status}`)).toEqual([
+      'text.required:0:fail',
+      'text.forbidden:0:pass',
+    ])
+    expect((await evaluateTask(strict, { text: 'UNKNOWN only' })).status).toBe('fail')
+
+    const insensitive = inline({
+      verifier: { kind: 'text-checks', required: ['search'], forbidden: ['cafeteria'], ignoreCase: true },
+    })
+    const pass = await evaluateTask(insensitive, { text: 'Search service is unavailable.' })
+    expect(pass.status).toBe('pass')
+    const forbidden = await evaluateTask(insensitive, { text: 'SEARCH is unavailable near the CAFETERIA.' })
+    expect(forbidden.status).toBe('fail')
+    expect(forbidden.checks.map(entry => `${entry.id}:${entry.status}`)).toEqual([
+      'text.required:0:pass',
+      'text.forbidden:0:fail',
+    ])
+  })
+
+  it('preserves defaults for in-memory definitions that omit new options', async () => {
+    const legacyJson = structuredClone(inline({
+      verifier: { kind: 'json-subset', expected: { status: 'ok' }, allowExtra: true },
+    }))
+    delete (legacyJson.manifest.verifier as { allowExtra?: boolean }).allowExtra
+    expect((await evaluateTask(legacyJson, { text: '{"status":"ok","extra":true}' })).status).toBe('pass')
+
+    const legacyText = structuredClone(inline({
+      verifier: { kind: 'text-checks', required: ['unknown'], forbidden: ['database'] },
+    }))
+    delete (legacyText.manifest.verifier as { ignoreCase?: boolean }).ignoreCase
+    expect((await evaluateTask(legacyText, { text: 'unknown DATABASE' })).status).toBe('pass')
   })
 })
 
@@ -405,6 +458,8 @@ describe('manifest validation', () => {
     expect(thrown(() => inline({ version: 'one' }))).toMatchObject({ code: 'INVALID_MANIFEST' })
     expect(thrown(() => inline({ metric: { name: 'm', unit: 'percent' } }))).toMatchObject({ code: 'INVALID_MANIFEST' })
     expect(thrown(() => inline({ verifier: { kind: 'text-checks', required: [], forbidden: [], maxLines: null } }))).toMatchObject({ code: 'INVALID_MANIFEST' })
+    expect(thrown(() => inline({ verifier: { kind: 'json-subset', expected: {}, allowExtra: 'false' } }))).toMatchObject({ code: 'INVALID_MANIFEST' })
+    expect(thrown(() => inline({ verifier: { kind: 'text-checks', required: ['x'], ignoreCase: 'true' } }))).toMatchObject({ code: 'INVALID_MANIFEST' })
     expect(thrown(() => inline({ modality: 'files', verifier: { kind: 'file-set', expected: {} } }))).toMatchObject({ code: 'INVALID_MANIFEST' })
     expect(thrown(() => inline({ modality: 'git-snapshot', verifier: { kind: 'git-snapshot' } }))).toMatchObject({ code: 'INVALID_MANIFEST' })
     expect(thrown(() => inline({ verifier: { kind: 'exact-text', expected: 'ok', normalize: 'upper' } }))).toMatchObject({ code: 'INVALID_MANIFEST' })

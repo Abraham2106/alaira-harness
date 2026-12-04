@@ -1,0 +1,30 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f2-03-missing-rate",
+  "version": "1.0.1",
+  "title": "Do not convert without an exchange rate",
+  "modality": "text",
+  "input": {
+    "instructions": "Convert the order total in order.txt to USD using only an exchange rate given in the file. If the file gives no exchange rate, use null for rate and usd.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- amount_eur (number)\n- rate (number or null): USD per EUR\n- usd (number or null)\nFormat example (different data, shape only): {\"amount_eur\":10,\"rate\":1.1,\"usd\":11}",
+    "fixtures": {
+      "order.txt": "Order total: 250.00 EUR. The customer asked for a USD price.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "amount_eur": 250,
+      "rate": null,
+      "usd": null
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

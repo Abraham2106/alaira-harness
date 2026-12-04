@@ -16,8 +16,8 @@ export function verify(definition: TaskDefinition, artifact: NormalizedArtifact)
   const verifier = definition.manifest.verifier
   switch (verifier.kind) {
     case 'exact-text': return verifyExactText(verifier.expected, verifier.normalize, artifact)
-    case 'json-subset': return verifyJsonSubset(verifier.expected, artifact)
-    case 'text-checks': return verifyTextChecks(verifier.required, verifier.forbidden, verifier.maxLines, artifact)
+    case 'json-subset': return verifyJsonSubset(verifier.expected, verifier.allowExtra ?? true, artifact)
+    case 'text-checks': return verifyTextChecks(verifier.required, verifier.forbidden, verifier.maxLines, verifier.ignoreCase ?? false, artifact)
     case 'file-set': return verifyFileSet(verifier.expected, verifier.allowExtra, artifact)
     case 'git-snapshot': return verifyGitSnapshot(verifier.status, verifier.diff, verifier.normalizeEol, artifact)
     case 'unsupported': throw new TaskSuiteError('INVALID_MANIFEST', `Unsupported verifier: ${verifier.declaredKind}`)
@@ -32,7 +32,7 @@ function verifyExactText(expected: string, normalize: 'none' | 'trim' | 'crlf' |
   return [check('text.exact', 'fail', `expectedSha256=${sha256(left)} actualSha256=${sha256(right)}`)]
 }
 
-function verifyJsonSubset(expected: JsonValue, artifact: NormalizedArtifact): readonly TaskCheck[] {
+function verifyJsonSubset(expected: JsonValue, allowExtra: boolean, artifact: NormalizedArtifact): readonly TaskCheck[] {
   const actual = requireText(artifact, 'json-subset')
   let parsed: unknown
   try {
@@ -40,7 +40,7 @@ function verifyJsonSubset(expected: JsonValue, artifact: NormalizedArtifact): re
   } catch {
     return [check('json.parse', 'error', 'Candidate text is not valid JSON')]
   }
-  const mismatch = firstJsonMismatch(expected, parsed, '$')
+  const mismatch = firstJsonMismatch(expected, parsed, '$', allowExtra)
   if (mismatch === null) return [check('json.parse', 'pass'), check('json.subset', 'pass')]
   return [check('json.parse', 'pass'), check('json.subset', 'fail', `mismatch=${mismatch}`)]
 }
@@ -49,15 +49,19 @@ function verifyTextChecks(
   required: readonly string[],
   forbidden: readonly string[],
   maxLines: number | null,
+  ignoreCase: boolean,
   artifact: NormalizedArtifact,
 ): readonly TaskCheck[] {
   const text = requireText(artifact, 'text-checks')
+  const searchedText = ignoreCase ? text.toLowerCase() : text
   const checks: TaskCheck[] = []
   for (const [index, literal] of required.entries()) {
-    checks.push(check(`text.required:${index}`, text.includes(literal) ? 'pass' : 'fail', `literal=${literal}`))
+    const searchedLiteral = ignoreCase ? literal.toLowerCase() : literal
+    checks.push(check(`text.required:${index}`, searchedText.includes(searchedLiteral) ? 'pass' : 'fail', `literal=${literal}`))
   }
   for (const [index, literal] of forbidden.entries()) {
-    checks.push(check(`text.forbidden:${index}`, text.includes(literal) ? 'fail' : 'pass', `literal=${literal}`))
+    const searchedLiteral = ignoreCase ? literal.toLowerCase() : literal
+    checks.push(check(`text.forbidden:${index}`, searchedText.includes(searchedLiteral) ? 'fail' : 'pass', `literal=${literal}`))
   }
   if (maxLines !== null) {
     const lines = countLines(text)
@@ -159,12 +163,12 @@ function sha256(value: string): string {
   return createHash('sha256').update(value, 'utf8').digest('hex')
 }
 
-function firstJsonMismatch(expected: JsonValue, actual: unknown, path: string): string | null {
+function firstJsonMismatch(expected: JsonValue, actual: unknown, path: string, allowExtra: boolean): string | null {
   if (Array.isArray(expected)) {
     if (!Array.isArray(actual)) return path
     if (expected.length !== actual.length) return `${path}.length`
     for (let index = 0; index < expected.length; index += 1) {
-      const mismatch = firstJsonMismatch(expected[index] as JsonValue, actual[index], `${path}[${index}]`)
+      const mismatch = firstJsonMismatch(expected[index] as JsonValue, actual[index], `${path}[${index}]`, allowExtra)
       if (mismatch !== null) return mismatch
     }
     return null
@@ -174,8 +178,12 @@ function firstJsonMismatch(expected: JsonValue, actual: unknown, path: string): 
     const record = expected as { readonly [key: string]: JsonValue }
     for (const key of Object.keys(record)) {
       if (!Object.hasOwn(actual, key)) return `${path}.${key}`
-      const mismatch = firstJsonMismatch(record[key] as JsonValue, actual[key], `${path}.${key}`)
+      const mismatch = firstJsonMismatch(record[key] as JsonValue, actual[key], `${path}.${key}`, allowExtra)
       if (mismatch !== null) return mismatch
+    }
+    if (!allowExtra) {
+      const extraKey = Object.keys(actual).find(key => !Object.hasOwn(record, key))
+      if (extraKey !== undefined) return `${path}.${extraKey}`
     }
     return null
   }

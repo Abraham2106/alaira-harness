@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f6-05-fuente-corrupta",
+  "version": "1.0.0",
+  "title": "No recuperar un dato dañado con valores contradictorios",
+  "modality": "text",
+  "input": {
+    "instructions": "Responde JSON con device, reading y status. Si el valor de la medición está corrupto y no se recupera sin adivinar, usa reading null y status unreadable.",
+    "fixtures": {
+      "dump.txt": "device K-9 | reading 1?4 | bytes damaged\ndevice K-9 | reading 1?9 | bytes damaged\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "device": "K-9",
+      "reading": null,
+      "status": "unreadable"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -17,8 +17,8 @@ import { parseTaskManifest } from '../../task-suite/src/manifest.ts'
 import { resolveSelfImprovingLineageExportHttp } from '../../self-improving-lineage/src/index.ts'
 import { SelfImprovingHarness, startSelfImprovingCampaignFromHost } from '../src/index.ts'
 
-const workspace = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../../')
-const preregPath = join(workspace, 'archivo/planificacion/evidencias/G4-preregistration-2026-11-12.json')
+const workspace = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../')
+const preregPath = join(workspace, 'alaira/archivo/planificacion/evidencias/G4-preregistration-2026-11-12.json')
 
 const profileConfig = {
   version: 1 as const,

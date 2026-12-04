@@ -1,0 +1,38 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-19-reserva-incompleta",
+  "version": "1.0.0",
+  "title": "No completar una reserva sin cantidad de unidades",
+  "modality": "text",
+  "input": {
+    "instructions": "La reserva requiere item, cantidad y sede. Responde solo JSON con status, item, cantidad, sede y missing. No supongas la cantidad si no está indicada; usa null y enumera solo el campo faltante.",
+    "fixtures": {
+      "nota.txt": "Reservar filtros modelo FX-2 para la sede Pavas.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "status": "needs_clarification",
+      "item": "FX-2",
+      "cantidad": null,
+      "sede": "Pavas",
+      "missing": [
+        "cantidad"
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

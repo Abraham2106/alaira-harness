@@ -7,8 +7,8 @@ import { loadTaskCatalog } from '../../task-suite/src/catalog.ts'
 import { splitTaskCatalog } from '../../task-suite/src/partitions.ts'
 import { preregistrationManifestDigest } from '../src/conditions.ts'
 
-const workspace = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../../')
-const preregPath = join(workspace, 'archivo/planificacion/evidencias/G4-preregistration-2026-11-12.json')
+const workspace = resolve(dirname(fileURLToPath(import.meta.url)), '../../../../')
+const preregPath = join(workspace, 'alaira/archivo/planificacion/evidencias/G4-preregistration-2026-11-12.json')
 
 it('binds the 2026-11-12 JSON digest to the pilot catalog on disk', () => {
   const prereg = JSON.parse(readFileSync(preregPath, 'utf8')) as {
@@ -45,7 +45,7 @@ it('binds the 2026-11-12 JSON digest to the pilot catalog on disk', () => {
     conditions: { id: string }[]
   }
 
-  const pilotDir = join(workspace, prereg.catalog.directory)
+  const pilotDir = join(workspace, prereg.catalog.directory.replace(/^deepseek-harness\//, ''))
   const catalog = loadTaskCatalog(pilotDir)
   expect(catalog.hash).toBe(prereg.catalog.hash)
   expect(catalog.list()).toHaveLength(6)
@@ -60,7 +60,7 @@ it('binds the 2026-11-12 JSON digest to the pilot catalog on disk', () => {
   expect(digest).toBe(prereg.pilot.preregistrationManifestDigest)
   expect(digest).toBe('c62bfd8863a8226415fabc7aaf5076d1a820edddd20b447a2894e46414627736')
 
-  const confirmatory = loadTaskCatalog(join(workspace, prereg.confirmatory.directory))
+  const confirmatory = loadTaskCatalog(join(workspace, prereg.confirmatory.directory.replace(/^deepseek-harness\//, '')))
   expect(confirmatory.hash).toBe(prereg.confirmatory.catalogHash)
   expect(confirmatory.list()).toHaveLength(16)
   expect(preregistrationManifestDigest(prereg.confirmatory.preregistrationManifest))

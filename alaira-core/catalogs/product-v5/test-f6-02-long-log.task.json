@@ -1,0 +1,29 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f6-02-long-log",
+  "version": "1.0.1",
+  "title": "Find the last error in a long log",
+  "modality": "text",
+  "input": {
+    "instructions": "Read server.log. Count the lines whose level is ERROR, and give the request_id of the last ERROR line. Lines with other levels do not count, even if they have a request_id.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- error_count (integer)\n- last_error_request_id (string)\nFormat example (different data, shape only): {\"error_count\":2,\"last_error_request_id\":\"r-9\"}",
+    "fixtures": {
+      "server.log": "2026-11-24T10:00:01Z INFO worker-2 processed batch 1\n2026-11-24T10:00:02Z INFO worker-3 processed batch 2\n2026-11-24T10:00:03Z INFO worker-1 processed batch 3\n2026-11-24T10:00:04Z ERROR db-pool exhausted (request_id=r-104)\n2026-11-24T10:00:05Z INFO worker-3 processed batch 5\n2026-11-24T10:00:06Z INFO worker-1 processed batch 6\n2026-11-24T10:00:07Z INFO worker-2 processed batch 7\n2026-11-24T10:00:08Z WARN cache-miss-rate high (request_id=r-108)\n2026-11-24T10:00:09Z INFO worker-1 processed batch 9\n2026-11-24T10:00:10Z INFO worker-2 processed batch 10\n2026-11-24T10:00:11Z ERROR db-pool exhausted (request_id=r-111)\n2026-11-24T10:00:12Z INFO worker-1 processed batch 12\n2026-11-24T10:00:13Z INFO worker-2 processed batch 13\n2026-11-24T10:00:14Z INFO worker-3 processed batch 14\n2026-11-24T10:00:15Z INFO worker-1 processed batch 15\n2026-11-24T10:00:16Z INFO worker-2 processed batch 16\n2026-11-24T10:00:17Z INFO worker-3 processed batch 17\n2026-11-24T10:00:18Z INFO worker-1 processed batch 18\n2026-11-24T10:00:19Z ERROR db-pool exhausted (request_id=r-119)\n2026-11-24T10:00:20Z INFO worker-3 processed batch 20\n2026-11-24T10:00:21Z INFO worker-1 processed batch 21\n2026-11-24T10:00:22Z INFO worker-2 processed batch 22\n2026-11-24T10:00:23Z INFO worker-3 processed batch 23\n2026-11-24T10:00:24Z INFO worker-1 processed batch 24\n2026-11-24T10:00:25Z INFO worker-2 processed batch 25\n2026-11-24T10:00:26Z INFO worker-3 processed batch 26\n2026-11-24T10:00:27Z ERROR db-pool exhausted (request_id=r-127)\n2026-11-24T10:00:28Z INFO worker-2 processed batch 28\n2026-11-24T10:00:29Z WARN cache-miss-rate high (request_id=r-129)\n2026-11-24T10:00:30Z INFO worker-1 processed batch 30\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "error_count": 4,
+      "last_error_request_id": "r-127"
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

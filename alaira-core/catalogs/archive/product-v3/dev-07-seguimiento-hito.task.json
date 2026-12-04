@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-07-seguimiento-hito",
+  "version": "1.0.0",
+  "title": "Combinar avance y próximo hito",
+  "modality": "text",
+  "input": {
+    "instructions": "Resume el seguimiento en JSON con proyecto, porcentaje_avance, proximo_hito y dias_hasta_hito. Usa el porcentaje indicado y calcula los días entre 2026-11-24 y la fecha del hito, sin contar el día inicial.",
+    "fixtures": {
+      "seguimiento.txt": "Proyecto Lirio. Avance: 72 %. Próximo hito: validación de prototipo, 2026-11-29.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "proyecto": "Lirio",
+      "porcentaje_avance": 72,
+      "proximo_hito": "validación de prototipo",
+      "dias_hasta_hito": 5
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

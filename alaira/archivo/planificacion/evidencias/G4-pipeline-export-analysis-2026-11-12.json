@@ -1,0 +1,74 @@
+{
+  "kind": "pipeline-verification",
+  "date": "2026-11-12",
+  "notScientificResult": true,
+  "notC0C7": true,
+  "preregistrationPairedStatsStillNull": true,
+  "unpaidKeyFound": false,
+  "pilotExecuted": false,
+  "exportMatchedRealLedger": true,
+  "isolatedHomePrefix": "alaira-pipeline-export-",
+  "productPaths": {
+    "exportLineageJsonl": true,
+    "resolveSelfImprovingLineageExportHttp": true,
+    "httpStatus": 200,
+    "httpBodyEqualsServiceJsonl": true
+  },
+  "jsonlAssertions": {
+    "minRecords": 3,
+    "hadReject": true,
+    "hadAccept": true,
+    "hadVerificationMark": true,
+    "digestsHex64": true,
+    "omitted": [
+      "partitionMetrics",
+      "heldOut",
+      "sealedDecision",
+      "apiKey",
+      "seeds",
+      "auditRecord"
+    ],
+    "forbiddenHits": []
+  },
+  "syntheticAnalysis": {
+    "label": "synthetic-fixture-not-preregistered",
+    "source": "fixture-synthetic-vectors",
+    "notPreregistered": true,
+    "notC0C7": true,
+    "bootstrap": {
+      "seed": "g4-pipeline-verification-synthetic-2026-11-12",
+      "resamples": 4000,
+      "alpha": 0.05
+    },
+    "comparisons": [
+      {
+        "id": "synthetic-A-not-C0C7",
+        "mcnemar": { "b": 3, "c": 1, "discordant": 4, "pValue": 0.625 },
+        "bootstrap": {
+          "mean": 0.3333333333333333,
+          "lower": -0.3333333333333333,
+          "upper": 0.8333333333333334,
+          "resamples": 4000
+        }
+      },
+      {
+        "id": "synthetic-B-not-C0C7",
+        "mcnemar": { "b": 3, "c": 0, "discordant": 3, "pValue": 0.25 },
+        "bootstrap": { "mean": 0.75, "lower": 0.25, "upper": 1, "resamples": 4000 }
+      },
+      {
+        "id": "synthetic-C-tied-not-C0C7",
+        "mcnemar": { "b": 0, "c": 0, "discordant": 0, "pValue": 1 },
+        "bootstrap": { "mean": 0, "lower": 0, "upper": 0, "resamples": 4000 }
+      }
+    ],
+    "holm": { "adjusted": [1, 0.75, 1], "order": [1, 0, 2] }
+  },
+  "vitest": {
+    "files": [
+      "packages/alaira/protocol/tests/lineage-export-analysis.spec.ts",
+      "packages/alaira/self-improving/tests/pipeline-export-analysis.spec.ts"
+    ],
+    "passed": "2/2"
+  }
+}

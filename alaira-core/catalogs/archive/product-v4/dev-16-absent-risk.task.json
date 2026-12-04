@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-16-absent-risk",
+  "version": "1.0.0",
+  "title": "State explicitly that no risk is declared",
+  "modality": "text",
+  "input": {
+    "instructions": "Read the report and reply with JSON only with project_id, schedule_status and top_risk. Use on_track, at_risk or delayed. If the report states no risk, top_risk must be null; do not infer risks.",
+    "fixtures": {
+      "report.md": "# Project AL-44\nStatus: on schedule.\nThe team is working according to plan and no blockers or risks are reported.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "project_id": "AL-44",
+      "schedule_status": "on_track",
+      "top_risk": null
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

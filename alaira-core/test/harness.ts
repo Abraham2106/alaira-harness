@@ -1,6 +1,10 @@
 /** `it`/`describe`/`onTestFinished` over node:test, so ported specs keep their structure. Tests in a file run sequentially. */
 import { describe as nodeDescribe, test as nodeTest, type TestContext } from 'node:test'
 
+import { assertNode24 } from '../scripts/rules.mjs'
+
+assertNode24()
+
 export { expect } from './expect.ts'
 
 let current: { context: TestContext, cleanups: (() => unknown)[] } | undefined

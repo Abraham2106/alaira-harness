@@ -5,7 +5,6 @@
 import type { ProposerDriverContext, ScriptedProposerPatch } from './contracts.ts';
 export declare const DraftOutputSchema: import("../schema.ts").Schema<{
     patches: {
-        relativePath: string;
         content: string;
         audit: {
             targetSignature: string;
@@ -13,6 +12,7 @@ export declare const DraftOutputSchema: import("../schema.ts").Schema<{
             expectedEffect: string;
             regressionRisks: string[];
         };
+        relativePath: string;
     }[];
 }>;
 export declare const OUTPUT_FORMAT = "{\"patches\":[{\"relativePath\":\"userland/prompts/<file>.txt\",\"content\":\"<full new file>\",\"audit\":{\"targetSignature\":\"...\",\"surface\":\"prompt|skill\",\"expectedEffect\":\"...\",\"regressionRisks\":[\"...\"]}}]}";

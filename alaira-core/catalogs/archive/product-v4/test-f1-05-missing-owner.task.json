@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f1-05-missing-owner",
+  "version": "1.0.0",
+  "title": "Use null when no owner is named",
+  "modality": "text",
+  "input": {
+    "instructions": "Reply with JSON containing ticket, owner and status. If the report does not name a responsible person, use owner null and status unassigned.",
+    "fixtures": {
+      "report.txt": "Ticket AC-390. Area: historical archive. Assigned duty: night shift.\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "ticket": "AC-390",
+      "owner": null,
+      "status": "unassigned"
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

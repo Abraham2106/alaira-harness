@@ -1,0 +1,48 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f6-04-unidad-pegada",
+  "version": "1.0.1",
+  "title": "Separar número y unidad sin espacios",
+  "modality": "text",
+  "input": {
+    "instructions": "Normaliza cada lectura a JSON con la clave readings: una lista de objetos con id, value numérico y unit. La letra final es la unidad; conserva signo negativo y decimal.",
+    "fixtures": {
+      "lecturas.txt": "M1:-3.5C\nM2:0C\nM3:18.2C\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "readings": [
+        {
+          "id": "M1",
+          "value": -3.5,
+          "unit": "C"
+        },
+        {
+          "id": "M2",
+          "value": 0,
+          "unit": "C"
+        },
+        {
+          "id": "M3",
+          "value": 18.2,
+          "unit": "C"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

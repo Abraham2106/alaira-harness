@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f5-01-two-files",
+  "version": "1.0.0",
+  "title": "Create exactly the two requested files",
+  "modality": "files",
+  "input": {
+    "instructions": "Create exactly two files and nothing else. output/VERSION contains the version from version.txt followed by a newline. output/CHANGELOG.md contains two lines, \"# Changelog\" and \"- first release\", each ending with a newline.",
+    "fixtures": {
+      "version.txt": "1.0.0\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "output/VERSION": {
+        "kind": "text",
+        "text": "1.0.0\n"
+      },
+      "output/CHANGELOG.md": {
+        "kind": "text",
+        "text": "# Changelog\n- first release\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

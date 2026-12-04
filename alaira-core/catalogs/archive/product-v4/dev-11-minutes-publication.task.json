@@ -1,0 +1,37 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-11-minutes-publication",
+  "version": "1.0.0",
+  "title": "Respect name, format and reference file",
+  "modality": "files",
+  "input": {
+    "instructions": "Create a single file named minutes.md with exactly these three lines and a final LF: “# Handover minutes”, “- Keys received”, “- Alarm tested”. Use a level-1 Markdown heading and two Markdown bullets with a hyphen and a space. Add no blank lines, text or other files; do not deliver template.txt.",
+    "fixtures": {
+      "request.txt": "Bullets: “Keys received” and “Alarm tested”.\n",
+      "template.txt": "Internal reference; do not deliver.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "minutes.md": {
+        "kind": "text",
+        "text": "# Handover minutes\n- Keys received\n- Alarm tested\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

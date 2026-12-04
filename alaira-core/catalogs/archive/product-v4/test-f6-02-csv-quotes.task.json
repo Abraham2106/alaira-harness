@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f6-02-csv-quotes",
+  "version": "1.0.1",
+  "title": "Parse CSV with a quoted semicolon",
+  "modality": "text",
+  "input": {
+    "instructions": "Parse CSV with a semicolon separator. A semicolon inside quotes is part of the field. Reply with JSON with the key rows: a list, in source order, of objects with code and observation.",
+    "fixtures": {
+      "samples.csv": "code;observation\nR-1;\"hairline crack; superficial\"\nR-2;no damage\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "rows": [
+        {
+          "code": "R-1",
+          "observation": "hairline crack; superficial"
+        },
+        {
+          "code": "R-2",
+          "observation": "no damage"
+        }
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

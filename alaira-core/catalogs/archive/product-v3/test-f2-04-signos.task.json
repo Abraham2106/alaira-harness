@@ -1,0 +1,37 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f2-04-signos",
+  "version": "1.0.1",
+  "title": "Transformar ajustes positivos y negativos",
+  "modality": "text",
+  "input": {
+    "instructions": "Aplica los ajustes al saldo inicial. Responde JSON con saldo_final (un número) y ajustes_aplicados: una lista de números, cada uno con su signo, en el orden de origen y sin texto.",
+    "fixtures": {
+      "movimientos.txt": "Saldo inicial: 2750\nCrédito C-1: +450\nDevolución D-7: -980\nCrédito C-2: +125\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "saldo_final": 2345,
+      "ajustes_aplicados": [
+        450,
+        -980,
+        125
+      ]
+    }
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

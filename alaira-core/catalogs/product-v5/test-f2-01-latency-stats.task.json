@@ -1,0 +1,30 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f2-01-latency-stats",
+  "version": "1.0.1",
+  "title": "Compute latency statistics",
+  "modality": "text",
+  "input": {
+    "instructions": "Compute statistics for the request latencies in latencies.txt (milliseconds, one per line).\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- count (integer)\n- mean_ms (number, rounded to 2 decimals)\n- max_ms (number)\nFormat example (different data, shape only): {\"count\":2,\"mean_ms\":10.5,\"max_ms\":11}",
+    "fixtures": {
+      "latencies.txt": "120\n95\n210\n180\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "count": 4,
+      "mean_ms": 151.25,
+      "max_ms": 210
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

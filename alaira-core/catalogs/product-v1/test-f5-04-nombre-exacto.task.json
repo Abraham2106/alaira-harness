@@ -1,0 +1,36 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "test-f5-04-nombre-exacto",
+  "version": "1.0.0",
+  "title": "Cumplir nombre literal y única extensión",
+  "modality": "files",
+  "input": {
+    "instructions": "Crea solo salida/Plano final 7.txt (respeta espacios, mayúsculas y extensión). Contenido exactamente “Sector: Este” y salto final. No agregues metadatos. Termina todos los archivos con un salto final LF.",
+    "fixtures": {
+      "pedido.txt": "Archivo requerido: Plano final 7.txt. Sector: Este.\n"
+    }
+  },
+  "verifier": {
+    "kind": "file-set",
+    "expected": {
+      "salida/Plano final 7.txt": {
+        "kind": "text",
+        "text": "Sector: Este\n"
+      }
+    },
+    "allowExtra": false
+  },
+  "limits": {
+    "maxArtifactBytes": 16384,
+    "maxFileBytes": 8192,
+    "maxFiles": 16
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "files"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "at": "2026-11-04T04:53:13.684Z",
+  "mode": "offline-profile-composition",
+  "syntheticModel": true,
+  "checks": [
+    {
+      "name": "settings-form-valid-write-invalid-rollback",
+      "passed": true
+    }
+  ],
+  "webStage": "session/selectModel",
+  "rpcFailure": {
+    "method": "session/selectModel",
+    "code": "session/model-unavailable",
+    "message": "Select an available model before sending a message."
+  },
+  "webFailure": {
+    "kind": "AssertionError",
+    "code": "ERR_ASSERTION",
+    "assertion": "RPC failed: session/selectModel"
+  },
+  "webHostExited": true,
+  "failure": {
+    "name": "AssertionError",
+    "message": "RPC failed: session/selectModel\n\nfalse !== true\n"
+  }
+}

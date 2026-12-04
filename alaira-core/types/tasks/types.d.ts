@@ -76,6 +76,8 @@ export interface JsonSubsetVerifier {
     readonly kind: 'json-subset';
     /** Expected JSON value; objects may omit fields that are not asserted. */
     readonly expected: JsonValue;
+    /** Require exact object keys recursively when false; defaults to true for subset matching. */
+    readonly allowExtra?: boolean;
 }
 /** Inspect candidate text through literal presence and line-count checks. */
 export interface TextChecksVerifier {
@@ -86,6 +88,8 @@ export interface TextChecksVerifier {
     readonly forbidden: readonly string[];
     /** Maximum number of lines, or `null` when line count is not asserted. */
     readonly maxLines: number | null;
+    /** Compare required and forbidden literals without regard to case when true. Defaults to false. */
+    readonly ignoreCase?: boolean;
 }
 /** One expected file, asserted by exact text or SHA-256 digest. */
 export type ExpectedFile = {

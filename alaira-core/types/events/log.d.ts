@@ -1,8 +1,8 @@
 import { type CampaignEvent, type CampaignEventType, type EventAttributeValue } from './catalog.ts';
 export declare const CampaignEventSchema: import("../schema.ts").Schema<{
+    at: string;
     schemaVersion: 1;
     eventId: string;
-    at: string;
     type: CampaignEventType;
     campaignId: string;
     attributes: Record<string, EventAttributeValue>;

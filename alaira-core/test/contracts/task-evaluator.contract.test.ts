@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { onTestFinished } from '../harness.ts'
 import { DshSdkTaskEvaluator } from '../../src/hosts/dsh-sdk/index.ts'
-import { loadTaskCatalog } from '../../src/tasks/catalog.ts'
+import { evaluatorFileTask } from '../fixtures/eval-tasks.ts'
 import { parseTaskManifest } from '../../src/tasks/manifest.ts'
 import type { ModelDriverPort } from '../../src/tasks/ports.ts'
 import { taskEvaluatorContract, type EvaluatorScenario } from './task-evaluator.contract.ts'
@@ -13,12 +13,8 @@ import { ScriptedTaskEvaluator } from './doubles.ts'
 import type { CandidateArtifact, TaskDefinition } from '../../src/tasks/types.ts'
 
 const fake = fileURLToPath(new URL('../hosts/fake-dsh.mjs', import.meta.url))
-const catalog = loadTaskCatalog(fileURLToPath(new URL('../../catalogs/confirmatory-alaira-owned', import.meta.url)))
-const fileTask = catalog.list().find(entry => entry.manifest.id === 'files-greeting')
-if (!fileTask) throw new Error('fixture catalog lost files-greeting')
-const expectedFiles = Object.fromEntries(Object.entries(
-  (fileTask.manifest.verifier as { expected: Record<string, { text: string }> }).expected,
-).map(([path, spec]) => [path, spec.text]))
+const fileTask = evaluatorFileTask
+const expectedFiles = { 'alpha.txt': 'alpha', 'beta.txt': 'beta' }
 
 const scripts: Record<EvaluatorScenario, Record<string, unknown>> = {
   'text-correct': { text: '{"status":"ok"}' },

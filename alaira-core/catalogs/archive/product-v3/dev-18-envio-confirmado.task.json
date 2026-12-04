@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-18-envio-confirmado",
+  "version": "1.0.0",
+  "title": "Cerrar una solicitud completa sin añadir datos",
+  "modality": "text",
+  "input": {
+    "instructions": "Responde exclusivamente con una línea de JSON compacto, sin espacios entre tokens ni campos adicionales, con las claves en este orden: status, destino, fecha, franja. Usa exactamente los valores status=\"confirmed\", destino=\"Bodega Norte\", fecha=\"2026-12-05\" y franja=\"13:00-15:00\". No añadas hora exacta ni número de guía.",
+    "fixtures": {
+      "solicitud.txt": "Destino: Bodega Norte. Fecha: 2026-12-05. Franja: 13:00-15:00.\n"
+    }
+  },
+  "verifier": {
+    "kind": "exact-text",
+    "expected": "{\"status\":\"confirmed\",\"destino\":\"Bodega Norte\",\"fecha\":\"2026-12-05\",\"franja\":\"13:00-15:00\"}",
+    "normalize": "trim"
+  },
+  "limits": {
+    "maxArtifactBytes": 8192,
+    "maxFileBytes": 4096,
+    "maxFiles": 8
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}
