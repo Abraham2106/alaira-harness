@@ -27,7 +27,7 @@ export const RunManifestSchema = s.strictObject({
   markActor: label.optional(),
   gate: s.strictObject({
     version: label, rules: s.array(label).max(8), rho: s.number().nonnegative(),
-    r2AuditCoverage: s.literal('unavailable').optional(),
+    r2AuditCoverage: s.enum(['unavailable', 'required']).optional(),
   }),
   exporters: s.array(label).max(8),
 })

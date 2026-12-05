@@ -215,6 +215,7 @@ function toGateCandidate(
     admissible,
     toolTestsGreen,
     requiredExecutions: result.executions,
+    ...(result.policyAuditComplete === undefined ? {} : { policyAuditComplete: result.policyAuditComplete }),
   })
 }
 
@@ -624,6 +625,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         cost: candidateEval.cost,
         ...(candidateEval.evaluationId === undefined ? {} : { evaluationId: candidateEval.evaluationId }),
         metrics: { heldIn: candidateEval.heldIn.metrics, heldOut: candidateEval.heldOut.metrics },
+        ...(candidateEval.policyAuditComplete === undefined ? {} : { policyAuditComplete: candidateEval.policyAuditComplete }),
         comparison: candidateEval.comparison,
         candidateId,
         executions: candidateEval.executions,

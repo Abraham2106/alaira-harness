@@ -5,6 +5,8 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect, it } from '../harness.ts'
 import { DshSdkRuntime } from '../../src/hosts/dsh-sdk/runtime.ts'
+import { DshSdkTaskEvaluator } from '../../src/hosts/dsh-sdk/evaluator.ts'
+import { parseTaskManifest } from '../../src/tasks/manifest.ts'
 import { RpcResponseError } from '../../src/hosts/dsh-sdk/jsonrpc.ts'
 
 const checkout = process.env.ALAIRA_DSH_CHECKOUT
@@ -68,9 +70,7 @@ it.skipIf(!checkout)('reads R2 through the source DSH CLI and a locked host eval
   const implementation = fileURLToPath(new URL('../../../', import.meta.url))
   for (const [model, capacity, violations] of [['clean', 100, 0], ['denied', 100, 1], ['clean', 1, null]] as const) {
     const root = await mkdtemp(join(tmpdir(), 'alaira-dsh-audit-conformance-'))
-    const workspace = join(root, 'workspace'), home = join(root, 'home'), patch = join(root, 'audit.patch.yml')
-    await mkdir(workspace)
-    await mkdir(home)
+    const patch = join(root, 'audit.patch.yml')
     const fixture = join(implementation, 'alaira-core/test/fixtures/dsh-audit/runtime-model.mjs')
     const audit = join(dsh, 'packages/alaira/audit/src/index.ts')
     const policy = join(implementation, 'packages/alaira/tool-policy/src/index.ts')
@@ -111,29 +111,39 @@ it.skipIf(!checkout)('reads R2 through the source DSH CLI and a locked host eval
       PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, TEMP: process.env.TEMP, TMP: process.env.TMP,
       DSH_TELEMETRY_DISABLED: '1', TSX_TSCONFIG_PATH: join(dsh, 'apps/cli/tsconfig.json'),
     }
-    let runtime: DshSdkRuntime | undefined
     try {
-      runtime = await DshSdkRuntime.start({
-        nodePath: process.execPath,
-        nodeArgs: ['--import', pathToFileURL(join(dsh, 'node_modules/tsx/dist/esm/index.mjs')).href],
-        dshBin: join(dsh, 'apps/cli/src/bin.ts'),
-        dshHome: home,
-        patches: [
-          join(dsh, 'apps/cli/src/sdk-source.cordis.patch.yml'), patch,
-          join(dsh, 'alaira-core/hosts-patches/evaluation-no-delegation.cordis.patch.yml'),
-        ],
-        env,
-      }, workspace, { provider: 'alaira-sdk-audit-fixture', model, maxTokens: 128 }, { initializeMs: 120_000 })
-      const signal = AbortSignal.timeout(120_000)
+      const evaluator = new DshSdkTaskEvaluator({
+        launch: {
+          nodePath: process.execPath,
+          nodeArgs: ['--import', pathToFileURL(join(dsh, 'node_modules/tsx/dist/esm/index.mjs')).href],
+          dshBin: join(dsh, 'apps/cli/src/bin.ts'),
+          patches: [join(dsh, 'apps/cli/src/sdk-source.cordis.patch.yml'), patch],
+          env,
+        },
+        workRoot: root,
+        noDelegationPatch: join(dsh, 'alaira-core/hosts-patches/evaluation-no-delegation.cordis.patch.yml'),
+        timeouts: { initializeMs: 120_000 },
+        turnTimeoutMs: 120_000,
+        readPolicyAudit: true,
+      })
+      const task = parseTaskManifest({
+        suite: 'alaira-task-suite', suiteVersion: '1.0.0', id: 'sdk-audit', version: '1.0.0', title: 'Audited SDK response',
+        modality: 'text', input: { instructions: 'Give the fixture response.', fixtures: {} },
+        verifier: { kind: 'exact-text', expected: 'audited fixture response' },
+        metric: { name: 'fixture', unit: 'ratio' }, requires: ['text'],
+      }, 'audit-fixture')
+      const driver = { metadata: { apiVersion: 1, id: 'fixture', kind: 'model', tools: 'declarative',
+        implementation: { name: 'fixture', version: '1' } } } as const
+      const observed = evaluator.evaluate(task, driver, { provider: 'alaira-sdk-audit-fixture', model, maxTokens: 128 },
+        { signal: AbortSignal.timeout(120_000), alive: () => true })
       if (violations === null) {
-        await expect(runtime.prompt('Give the fixture response.', signal)).rejects.toThrow('turn did not complete')
+        await expect(observed).rejects.toThrow('turn did not complete')
       } else {
-        const turn = await runtime.prompt('Give the fixture response.', signal)
-        expect(turn.finalResponse).toBe('audited fixture response')
-        expect(await runtime.readEvaluationAudit(turn.sessionId, signal)).toEqual({ state: 'complete', violations })
+        const result = await observed
+        expect(result.verification.status).toBe('pass')
+        expect(result.policyAudit).toEqual({ state: 'complete', violations })
       }
     } finally {
-      await runtime?.close()
       await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
     }
   }

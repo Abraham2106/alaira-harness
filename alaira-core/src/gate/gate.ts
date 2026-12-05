@@ -41,6 +41,7 @@ export interface GateCandidateInput {
   readonly admissible: boolean
   readonly toolTestsGreen: boolean
   readonly requiredExecutions: GateRequiredExecutions
+  readonly policyAuditComplete?: boolean
 }
 
 /**
@@ -60,7 +61,7 @@ export interface GateConfig {
   readonly rho: number
   readonly ablation?: GateAblationConfig
   /** Set by the trusted launcher, never by a candidate or an SDK notification. */
-  readonly r2AuditCoverage?: 'unavailable'
+  readonly r2AuditCoverage?: 'unavailable' | 'required'
 }
 
 export type GateDecision = 'accept' | 'reject'
@@ -113,7 +114,10 @@ export function evaluateGateRules(
 ): GateEvaluationResult {
   if (!Number.isFinite(config.rho) || config.rho < 0) throw new Error('gate-config: invalid rho')
   const reasonCodes: string[] = rules.filter(rule => !rule.holds(baseline, candidate, config)).map(rule => rule.id)
-  if (reasonCodes.includes('R2') && config.r2AuditCoverage === 'unavailable') reasonCodes.push('r2-audit-unavailable')
+  if (reasonCodes.includes('R2')) {
+    if (config.r2AuditCoverage === 'unavailable') reasonCodes.push('r2-audit-unavailable')
+    if (config.r2AuditCoverage === 'required' && candidate.policyAuditComplete !== true) reasonCodes.push('r2-audit-incomplete')
+  }
   const deltas = gateDeltas(baseline, candidate)
   return Object.freeze({
     decision: reasonCodes.length === 0 ? 'accept' : 'reject',

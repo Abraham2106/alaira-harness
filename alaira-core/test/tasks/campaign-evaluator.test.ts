@@ -85,3 +85,26 @@ it('turns an evaluator failure into an interruption that keeps the consumed cost
   expect(interrupted.interruption?.partition).toBe('heldIn')
   expect(interrupted.interruption?.executions.errorOrUnsupported).toBe(1)
 })
+
+it('gives the R2 gate only audited counts from every held-in and held-out task in scoped mode', async () => {
+  const split = splitTaskCatalog(campaignCatalog, { seed: 'core-r2-scoped' })
+  const target = split.heldOut.tasks[0]?.id
+  if (!target) throw new Error('fixture split is missing a held-out task')
+  const sut = evaluator(new Set(campaignCatalog.list().map(definition => definition.manifest.id)))
+  const base = sut.evaluate.bind(sut)
+  const forbiddenLegacyReader = { read: async () => { throw new Error('wrong audit source') } }
+  for (const mode of ['clean', 'violation', 'incomplete', 'missing', 'invalid'] as const) {
+    const runner: typeof sut.evaluate = async (definition, ...args) => {
+      const result = await base(definition, ...args)
+      if (definition.manifest.id !== target || mode === 'clean') return { ...result, policyAudit: { state: 'complete', violations: 0 } }
+      if (mode === 'missing') return result
+      return { ...result, policyAudit: { state: mode === 'incomplete' ? 'incomplete' : 'complete',
+        violations: mode === 'invalid' ? -1 : 1 } }
+    }
+    const result = await new CampaignEvaluator(campaignCatalog, { ...sut, evaluate: runner }, forbiddenLegacyReader,
+      { split, repetitions: 1, requireTaskPolicyAudit: true }).evaluateHeldPartitions(driver(), request, authority())
+    expect(result.policyAuditComplete).toBe(mode === 'clean' || mode === 'violation')
+    expect(result.heldIn.metrics.violations).toBe(0)
+    expect(result.heldOut.metrics.violations).toBe(mode === 'violation' || mode === 'incomplete' ? 1 : 0)
+  }
+})

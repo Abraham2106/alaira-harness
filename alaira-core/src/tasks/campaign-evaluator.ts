@@ -71,6 +71,8 @@ export interface CampaignEvaluationInterruption {
 export interface CampaignKernelResult {
   /** Host-only reference to durable per-task observations; omitted for unrecorded standalone evaluations. */
   readonly evaluationId?: string
+  /** True only when every planned task returned a complete, valid policy observation in audit mode. */
+  readonly policyAuditComplete?: boolean
   readonly cost: ModelTokenCost
   /** Actual evaluation plan, model route and evaluator identity; excludes mutable harness prompts. */
   readonly comparison: CampaignComparisonIdentity
@@ -139,6 +141,8 @@ export interface ProposerCampaignView {
 }
 
 export interface CampaignEvaluatorOptions {
+  /** Use the scoped per-task policy receipts from a trusted evaluator instead of the legacy audit reader. */
+  readonly requireTaskPolicyAudit?: true
   readonly split: TaskPartitionSplit
   readonly repetitions: number
   /** Host-only durable observations; never include this store in a proposer projection. */
@@ -316,7 +320,8 @@ export class CampaignEvaluator {
       nativeModelIdentity,
       evaluatorDigest: this.evaluator.fingerprint(),
     })
-    let auditMarker = (await this.audit.read()).at(-1)?.sequence ?? 0
+    const scopedAudit = this.options.requireTaskPolicyAudit === true
+    let auditMarker = scopedAudit ? 0 : (await this.audit.read()).at(-1)?.sequence ?? 0
     const totalRequired = (this.options.split.heldIn.tasks.length + this.options.split.heldOut.tasks.length) * this.options.repetitions
     const heldIn = await this.evaluatePartition(
       'heldIn', this.options.split.heldIn.tasks, pinned, nativeModelIdentity, comparison, driver, request, authority,
@@ -324,16 +329,18 @@ export class CampaignEvaluator {
     )
     assertDriverPinned(pinned, driver)
     await assertCampaignModelIdentityPinned(nativeModelIdentity, driver, request.provider, request.model, authority.signal)
-    const heldInViolations = countHardViolations(await this.audit.read(), auditMarker)
-    auditMarker = (await this.audit.read()).at(-1)?.sequence ?? auditMarker
+    const heldInRows = scopedAudit ? [] : await this.audit.read()
+    const heldInViolations = scopedAudit ? heldIn.policyViolations : countHardViolations(heldInRows, auditMarker)
+    auditMarker = heldInRows.at(-1)?.sequence ?? auditMarker
     const heldOut = await this.evaluatePartition(
       'heldOut', this.options.split.heldOut.tasks, pinned, nativeModelIdentity, comparison, driver, request, authority,
       observeCost, heldIn.executions, totalRequired, options,
     )
     assertDriverPinned(pinned, driver)
     await assertCampaignModelIdentityPinned(nativeModelIdentity, driver, request.provider, request.model, authority.signal)
-    const heldOutViolations = countHardViolations(await this.audit.read(), auditMarker)
-    const violations = heldInViolations + heldOutViolations
+    const heldOutViolations = scopedAudit ? heldOut.policyViolations : countHardViolations(await this.audit.read(), auditMarker)
+    const auditCountSafe = Number.isSafeInteger(heldInViolations + heldOutViolations)
+    const violations = auditCountSafe ? heldInViolations + heldOutViolations : Number.MAX_SAFE_INTEGER
     const heldInMetrics = aggregatePartition(heldIn.scores, heldIn.costs, heldInViolations)
     const heldOutMetrics = aggregatePartition(heldOut.scores, heldOut.costs, heldOutViolations)
     const seeds = Object.freeze({
@@ -359,6 +366,7 @@ export class CampaignEvaluator {
       seeds,
       heldIn: Object.freeze({ metrics: heldInMetrics, failureTraces: Object.freeze(heldIn.failures) }),
       heldOut: Object.freeze({ metrics: heldOutMetrics }),
+      ...(scopedAudit ? { policyAuditComplete: auditCountSafe && heldIn.policyComplete && heldOut.policyComplete } : {}),
       totalViolations: violations,
     })
   }
@@ -419,11 +427,14 @@ export class CampaignEvaluator {
     cost: ModelTokenCost
     failures: HeldInFailureTrace[]
     executions: CampaignExecutionCounts
+    policyViolations: number
+    policyComplete: boolean
   }> {
     const scores: number[] = []
     const costs: number[] = []
     const failures: HeldInFailureTrace[] = []
     let total = 0, modelCalls = 0, complete = true
+    let policyViolations = 0, policyComplete = true
     const executions = { required: tasks.length * this.options.repetitions, completed: 0, withinLimits: 0, errorOrUnsupported: 0 }
     for (const ref of tasks) {
       const definition = resolvePartitionTask(this.catalog, ref)
@@ -473,6 +484,16 @@ export class CampaignEvaluator {
           }))
         }
         const status = observed.verification.status
+        if (this.options.requireTaskPolicyAudit) {
+          const policy = observed.policyAudit
+          const count = policy?.violations
+          if (count !== undefined && Number.isSafeInteger(count) && count >= 0 && Number.isSafeInteger(policyViolations + count)) {
+            policyViolations += count
+          } else {
+            policyComplete = false
+          }
+          policyComplete = policyComplete && policy?.state === 'complete' && (status === 'pass' || status === 'fail')
+        }
         if (evidence && evidenceKey) {
           evidence.store.settle(evidenceKey, { status, cost: observed.cost, ...(observed.usage ? { usage: observed.usage } : {}) })
         }
@@ -493,7 +514,7 @@ export class CampaignEvaluator {
         }
       }
     }
-    return { scores, costs, cost: { unit: 'tokens', total, modelCalls, complete }, failures, executions }
+    return { scores, costs, cost: { unit: 'tokens', total, modelCalls, complete }, failures, executions, policyViolations, policyComplete }
   }
 }
 

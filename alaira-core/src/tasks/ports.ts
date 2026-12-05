@@ -75,10 +75,17 @@ export interface ModelMeteringEvidence {
   readonly retryEvents: number
 }
 
+/** Content-free observations from a policy on the trusted evaluator side. */
+export interface TaskPolicyAudit {
+  readonly state: 'complete' | 'incomplete'
+  readonly violations: number
+}
+
 /** Outcome of one task evaluation. */
 export interface TaskEvaluationResultPort {
   readonly cost: ModelTokenCost
   readonly verification: TaskResult
+  readonly policyAudit?: TaskPolicyAudit
   readonly metering?: ModelMeteringEvidence
   readonly usage?: { readonly inputTokens: number, readonly outputTokens: number }
 }

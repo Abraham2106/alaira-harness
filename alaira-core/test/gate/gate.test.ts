@@ -406,3 +406,15 @@ it('restores the prior verified mark, isolates models and respects a newer promo
   expect(reopened.active).toEqual(beforeLegacy)
   expect(ledger.read()).toEqual(legacyRecords)
 })
+
+it('only accepts an audited zero when the trusted deployment requires scoped policy coverage', () => {
+  const config = { ...gateConfig, r2AuditCoverage: 'required' } as const
+  expect(evaluateGate(baseline, candidate({}), config).reasonCodes).toEqual(['R2', 'r2-audit-incomplete'])
+  expect(evaluateGate(baseline, { ...candidate({}), policyAuditComplete: false }, config).decision).toBe('reject')
+  expect(evaluateGate(baseline, { ...candidate({}), policyAuditComplete: true }, config).decision).toBe('accept')
+  const violations = {
+    heldIn: { ...baselineMetrics.heldIn, passMean: 0.6 },
+    heldOut: { ...baselineMetrics.heldOut, violations: 1 },
+  }
+  expect(evaluateGate(baseline, { ...candidate({ metrics: violations }), policyAuditComplete: true }, config).reasonCodes).toEqual(['R2'])
+})
