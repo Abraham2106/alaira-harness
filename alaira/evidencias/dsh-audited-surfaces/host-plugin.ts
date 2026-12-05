@@ -10,8 +10,12 @@ import { authorizationFor, parseSurfaceProfile, readSyntheticRecord, skillName, 
 export const name = 'alaira-audited-surfaces-lab'
 export const inject = ['alairaToolPolicy', 'skills', 'tools']
 
-export function apply(ctx: Context, config: { profile: unknown }) {
+export function apply(ctx: Context, config: { profile: unknown; proposalEvidence?: string }) {
   const profile = parseSurfaceProfile(config.profile)
+  const proposalEvidence = config.proposalEvidence
+  if (proposalEvidence !== undefined && (typeof proposalEvidence !== 'string' || proposalEvidence.length > 1024)) {
+    throw new Error('Invalid host-side held-in evidence')
+  }
   const lifetime = new AbortController()
   ctx.effect(() => () => lifetime.abort())
   ctx.skills.register({
@@ -24,13 +28,30 @@ export function apply(ctx: Context, config: { profile: unknown }) {
     output: { schema: { type: 'string' }, render: (_args, value) => [{ type: 'text', text: value }] },
     execute: async args => readSyntheticRecord(profile, args),
   }))
+  if (proposalEvidence !== undefined) {
+    ctx.tools.register(defineTool({
+      name: 'alaira_read_held_in',
+      description: 'Read one protected held-in failure summary. No held-out records are available.',
+      parameters: {},
+      output: { schema: { type: 'string' }, render: (_args, value) => [{ type: 'text', text: value }] },
+      execute: async () => proposalEvidence,
+    }))
+  }
   const policy: SdkEvaluationPolicy = {
     admit(agent) {
       const authorize = authorizationFor(profile)
+      let evidenceToken: unknown
       return ctx.alairaToolPolicy.admitEvaluation(agent, {
         actor: brandString<AuditActorId>('alaira-surface-lab-' + randomUUID()),
         origin: 'evaluation', signal: lifetime.signal, alive: () => !lifetime.signal.aborted,
-        authorize: async (execution, effect) => authorize(execution, effect),
+        authorize: async (execution, effect) => {
+          if (proposalEvidence === undefined) return authorize(execution, effect)
+          if (execution.name !== 'alaira_read_held_in' || effect !== 'read-only' || execution.parent !== undefined
+            || execution.signal.aborted || execution.arguments === null || typeof execution.arguments !== 'object'
+            || Array.isArray(execution.arguments) || Object.keys(execution.arguments).length !== 0) return false
+          evidenceToken ??= execution.token
+          return evidenceToken === execution.token
+        },
       })
     },
   }
