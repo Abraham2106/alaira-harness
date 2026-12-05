@@ -3,7 +3,7 @@ import { posix } from 'node:path'
 import { DockerEvaluationSession } from '../../tasks/isolation.ts'
 import type { IsolationConfig } from '../../tasks/types.ts'
 import { RpcProcess } from './jsonrpc.ts'
-import { DshSdkRuntime, type DshRoute, type DshTimeouts, type DshTurn } from './runtime.ts'
+import { DshSdkRuntime, type DshPolicyAudit, type DshRoute, type DshTimeouts, type DshTurn } from './runtime.ts'
 
 /** A runtime and its container have the same owner; close confirms container removal. */
 export class DockerDshSdkRuntime {
@@ -53,6 +53,11 @@ export class DockerDshSdkRuntime {
   /** Run one SDK turn. Cancellation must be followed by `close()` to remove the container. */
   prompt(text: string, signal: AbortSignal): Promise<DshTurn> {
     return this.runtime.prompt(text, signal)
+  }
+
+  /** Read the exact completed session's audit from the pinned SDK before container removal. */
+  readEvaluationAudit(sessionId: string, signal: AbortSignal): Promise<DshPolicyAudit> {
+    return this.runtime.readEvaluationAudit(sessionId, signal)
   }
 
   /** Read one file from the confined workspace before closing it. */

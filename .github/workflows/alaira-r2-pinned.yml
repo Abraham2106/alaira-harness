@@ -1,0 +1,56 @@
+name: Alaira pinned R2 SDK (opt-in)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/alaira-r2-pinned.yml'
+      - 'alaira-core/src/hosts/dsh-sdk/**'
+      - 'alaira-core/test/hosts/dsh-sdk-docker.test.ts'
+      - 'alaira-core/test/hosts/fake-dsh.mjs'
+
+permissions:
+  contents: read
+
+jobs:
+  keyless-r2:
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || (github.event.pull_request.head.repo.full_name == github.repository
+          && startsWith(github.head_ref, 'verify/r2-pin-'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DSH_TELEMETRY_DISABLED: '1'
+      ALAIRA_NODE_BASE: node@sha256:0468540aa58203ff9e40c2aab3907c52644ab818af6176b1c70a026137dc92a2
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: 24
+      - name: Read an R2 receipt through a confined fixture SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ALAIRA_EVAL_DOCKER="$(command -v docker)"
+          endpoint='unix:///var/run/docker.sock'
+          "$ALAIRA_EVAL_DOCKER" --host "$endpoint" info --format '{{.OSType}}' | grep -Fx linux
+          root="$(mktemp -d)"
+          trap 'rm -rf -- "$root"' EXIT
+          cp alaira-core/test/hosts/fake-dsh.mjs "$root/bin.mjs"
+          printf '[]\n' > "$root/audit.patch.yml"
+          cat > "$root/Dockerfile" <<'DOCKER'
+          ARG BASE_IMAGE
+          FROM ${BASE_IMAGE}
+          WORKDIR /opt/alaira/dsh
+          COPY bin.mjs audit.patch.yml ./
+          ENV FAKE_DSH_SCRIPT='{"text":"audit fixture","audit":{"state":"complete","violations":0}}'
+          DOCKER
+          tag="alaira-r2-test:${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          "$ALAIRA_EVAL_DOCKER" --host "$endpoint" build --platform linux/amd64 --build-arg "BASE_IMAGE=$ALAIRA_NODE_BASE" -t "$tag" "$root"
+          export ALAIRA_AUDITED_SDK_DOCKER_IMAGE="$("$ALAIRA_EVAL_DOCKER" --host "$endpoint" image inspect --format '{{.Id}}' "$tag")"
+          [[ "$ALAIRA_AUDITED_SDK_DOCKER_IMAGE" =~ ^sha256:[a-f0-9]{64}$ ]]
+          node --experimental-transform-types --no-warnings --test --test-name-pattern 'reads the scoped R2 result' alaira-core/test/hosts/dsh-sdk-docker.test.ts
