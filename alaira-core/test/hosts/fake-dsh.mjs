@@ -1,6 +1,6 @@
 // Scripted stand-in for `dsh --profile sdk`: speaks the same newline-delimited JSON-RPC, no model.
 // Behaviour comes from FAKE_DSH_SCRIPT (JSON): { text, files, usage, crashOnPrompt, hang, recordTo }.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { createInterface } from 'node:readline'
 
@@ -35,6 +35,7 @@ createInterface({ input: process.stdin }).on('line', (line) => {
   event(sessionId, 'agent/inbox/spliced', { inserted: [{ id: 'message-1' }] })
   if (script.hang || prompt === 'fixture-hang') return
   if (prompt === 'fixture-write') writeFileSync(join(cwd, 'result.txt'), 'container output')
+  for (const path of script.deleteFixtures ?? []) rmSync(join(cwd, path))
   for (const [path, text] of Object.entries(script.files ?? {})) {
     const target = join(cwd, path)
     mkdirSync(dirname(target), { recursive: true })

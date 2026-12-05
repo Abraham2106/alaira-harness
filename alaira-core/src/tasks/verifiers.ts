@@ -76,7 +76,7 @@ function verifyFileSet(
   artifact: NormalizedArtifact,
 ): readonly TaskCheck[] {
   if (!artifact.filesProvided) throw new TaskSuiteError('INVALID_ARTIFACT', 'File-set task requires a files artifact')
-  const checks: TaskCheck[] = []
+  const checks: TaskCheck[] = artifact.deletedFiles.map(path => check(`file.deleted:${path}`, 'fail', 'A fixture was removed'))
   for (const [path, file] of Object.entries(expected)) {
     const actual = artifact.files.get(path)
     if (actual === undefined) {
@@ -92,7 +92,7 @@ function verifyFileSet(
   }
   if (!allowExtra) {
     for (const path of artifact.files.keys()) {
-      if (!(path in expected)) checks.push(check(`file.extra:${path}`, 'fail', 'unexpected'))
+      if (!Object.hasOwn(expected, path)) checks.push(check(`file.extra:${path}`, 'fail', 'unexpected'))
     }
   }
   return checks

@@ -3,7 +3,7 @@ import type { EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, M
 import type { CandidateArtifact, TaskDefinition } from '../../tasks/types.ts';
 import { type DshLaunch, type DshTimeouts } from './runtime.ts';
 /** Version of this evaluator's observable behaviour; bump it when prompts, capture or accounting change. */
-export declare const DSH_SDK_EVALUATOR_VERSION = "dsh-sdk-evaluator-v4";
+export declare const DSH_SDK_EVALUATOR_VERSION = "dsh-sdk-evaluator-v6";
 export interface DshSdkEvaluatorOptions {
     /** Runtime launch without a home; each evaluation gets its own empty home. */
     readonly launch: Omit<DshLaunch, 'dshHome'>;

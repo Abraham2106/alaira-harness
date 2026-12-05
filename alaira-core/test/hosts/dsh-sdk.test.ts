@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { expect, it, onTestFinished } from '../harness.ts'
 import { DshSdkEvaluationError, DshSdkTaskEvaluator, RpcProcess, RpcTransportError } from '../../src/hosts/dsh-sdk/index.ts'
 import { evaluatorFileTask, evaluatorGitTask } from '../fixtures/eval-tasks.ts'
+import { GitSnapshotter } from '../../src/tasks/git-snapshot.ts'
 import { parseTaskManifest } from '../../src/tasks/manifest.ts'
 import type { ModelDriverPort } from '../../src/tasks/ports.ts'
 
@@ -71,7 +72,7 @@ const textTask = parseTaskManifest({
 const fileTask = evaluatorFileTask
 const gitTask = evaluatorGitTask
 
-async function evaluator(script: Record<string, unknown>, turnTimeoutMs?: number) {
+async function evaluator(script: Record<string, unknown>, turnTimeoutMs?: number, git?: GitSnapshotter) {
   const workRoot = await mkdtemp(join(tmpdir(), 'alaira-dsh-sdk-'))
   onTestFinished(() => rm(workRoot, { recursive: true, force: true }))
   const recordTo = join(workRoot, 'launch.json')
@@ -81,6 +82,7 @@ async function evaluator(script: Record<string, unknown>, turnTimeoutMs?: number
     evaluator: new DshSdkTaskEvaluator({
       launch: { nodePath: process.execPath, dshBin: fake, env: { ...process.env, FAKE_DSH_SCRIPT: JSON.stringify({ ...script, recordTo }) } },
       workRoot,
+      ...(git === undefined ? {} : { git }),
       ...(turnTimeoutMs === undefined ? {} : { turnTimeoutMs }),
       timeouts: { initializeMs: 20_000, requestMs: 20_000 },
     }),
@@ -104,6 +106,51 @@ it('verifies files the agent wrote, ignores untouched fixtures and removes the w
   expect((await readdir(workRoot)).filter(name => name.startsWith('eval-'))).toEqual([])
   const { evaluator: idle } = await evaluator({ text: 'done' })
   expect((await idle.evaluate(task, driver, request, authority())).verification.status).toBe('fail')
+})
+
+it('fails a correct output when a fixture was deleted and excludes Harness-private directories', async () => {
+  const { evaluator: sut } = await evaluator({
+    deleteFixtures: ['starter.txt'], meteredAttempt: true,
+    files: { 'alpha.txt': 'alpha', 'beta.txt': 'beta', '.dsh-home/private.txt': 'ignored', '.dsh/private.txt': 'ignored' },
+  })
+  const result = await sut.evaluate(fileTask, driver, request, authority(), {
+    onArtifact: artifact => {
+      expect(artifact.deletedFiles).toEqual(['starter.txt'])
+      expect(Object.keys(artifact.files ?? {}).sort()).toEqual(['alpha.txt', 'beta.txt'])
+    },
+  })
+  expect(result.verification.status).toBe('fail')
+  expect(result.verification.checks.find(item => item.id === 'file.deleted:starter.txt')?.status).toBe('fail')
+  expect(result.cost).toEqual({ unit: 'tokens', total: 32, modelCalls: 2, complete: false })
+  expect(result.metering?.attempts.map(attempt => attempt.cacheReadTokens)).toEqual([2, 2])
+})
+
+const gitExecutable = process.env.ALAIRA_EVAL_GIT
+it.skipIf(!gitExecutable)('captures a valid Git modification and refuses to mask a fixture removal', async () => {
+  const git = new GitSnapshotter(gitExecutable!)
+  const { verifier } = gitTask.manifest
+  if (verifier.kind !== 'git-snapshot') throw new Error('expected a Git verifier')
+  const nativeTask = { ...gitTask, manifest: { ...gitTask.manifest, verifier: { ...verifier, status: ' M tracked.txt\n' } } }
+  const { evaluator: valid } = await evaluator({ files: { 'tracked.txt': 'after' } }, undefined, git)
+  const result = await valid.evaluate(nativeTask, driver, request, authority(), {
+    onArtifact(artifact) {
+      expect(artifact.git?.status).toBe(' M tracked.txt\n')
+      expect(artifact.git?.diff).toContain('+after')
+    },
+  })
+  expect(result.verification.status).toBe('pass')
+
+  const { evaluator: deleted, workRoot } = await evaluator({ deleteFixtures: ['tracked.txt'] }, undefined, git)
+  let captures = 0
+  const error = await deleted.evaluate(gitTask, driver, request, authority(), {
+    onArtifact() { captures++ },
+  }).then(() => undefined, (value: unknown) => value)
+  expect(error).toBeInstanceOf(DshSdkEvaluationError)
+  expect((error as DshSdkEvaluationError).message).toBe('dsh-sdk: git-snapshot removed a fixture')
+  expect((error as DshSdkEvaluationError).cost.total).toBe(18)
+  expect((error as DshSdkEvaluationError).metering?.attempts[0]?.cacheReadTokens).toBe(2)
+  expect(captures).toBe(0)
+  expect((await readdir(workRoot)).filter(name => name.startsWith('eval-'))).toEqual([])
 })
 
 it('launches the sdk profile with an isolated home, the route and candidate patches in order', async () => {

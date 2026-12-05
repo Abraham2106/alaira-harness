@@ -16,6 +16,7 @@ export interface NormalizedArtifact {
   readonly text: string | null
   readonly files: ReadonlyMap<string, string>
   readonly filesProvided: boolean
+  readonly deletedFiles: readonly string[]
   readonly git: NormalizedGitArtifact | null
 }
 
@@ -54,6 +55,9 @@ export function normalizeArtifact(raw: unknown, limits: TaskLimits): { artifact:
     }
   }
 
+  const deletedFiles = normalizeDeletedFiles(raw.deletedFiles, filesRaw !== null, files, limits)
+  for (const path of deletedFiles) totalBytes += Buffer.byteLength(path, 'utf8')
+
   if (totalBytes > limits.maxArtifactBytes) {
     throw new TaskSuiteError('LIMIT_EXCEEDED', `Artifact exceeds ${limits.maxArtifactBytes} bytes`)
   }
@@ -61,14 +65,33 @@ export function normalizeArtifact(raw: unknown, limits: TaskLimits): { artifact:
     throw new TaskSuiteError('INVALID_ARTIFACT', 'Artifact must contain text, files or Git output')
   }
 
-  const artifact: NormalizedArtifact = { text, files, filesProvided: filesRaw !== null, git }
+  const artifact: NormalizedArtifact = { text, files, filesProvided: filesRaw !== null, deletedFiles, git }
   return { artifact, hash: hashValue(serializeArtifact(artifact)) }
 }
 
 function serializeArtifact(artifact: NormalizedArtifact): unknown {
   const files: Record<string, string> = Object.create(null) as Record<string, string>
   for (const [path, content] of artifact.files) files[path] = content
-  return { text: artifact.text, files: artifact.filesProvided ? files : null, git: artifact.git }
+  return { text: artifact.text, files: artifact.filesProvided ? files : null, git: artifact.git,
+    ...(artifact.deletedFiles.length ? { deletedFiles: artifact.deletedFiles } : {}) }
+}
+
+function normalizeDeletedFiles(value: unknown, filesProvided: boolean, files: ReadonlyMap<string, string>, limits: TaskLimits): readonly string[] {
+  if (value === undefined) return []
+  if (!filesProvided || !Array.isArray(value)) {
+    throw new TaskSuiteError('INVALID_ARTIFACT', 'Artifact deletedFiles requires a files artifact and a list of paths')
+  }
+  if (value.length + files.size > limits.maxFiles) {
+    throw new TaskSuiteError('LIMIT_EXCEEDED', `Artifact exceeds ${limits.maxFiles} files`)
+  }
+  const deleted = new Set<string>()
+  for (const item of value) {
+    if (typeof item !== 'string') throw new TaskSuiteError('INVALID_ARTIFACT', 'Deleted path must be a string')
+    const path = normalizeTaskPath(item)
+    if (deleted.has(path) || files.has(path)) throw new TaskSuiteError('INVALID_ARTIFACT', 'Duplicate or conflicting deleted path')
+    deleted.add(path)
+  }
+  return [...deleted].sort()
 }
 
 function optionalString(value: unknown, label: string): string | null {

@@ -9,6 +9,7 @@ export interface NormalizedArtifact {
     readonly text: string | null;
     readonly files: ReadonlyMap<string, string>;
     readonly filesProvided: boolean;
+    readonly deletedFiles: readonly string[];
     readonly git: NormalizedGitArtifact | null;
 }
 /** Build one verifier observation. */
