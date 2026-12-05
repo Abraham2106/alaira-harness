@@ -1,0 +1,1088 @@
+{
+  "provider": "openrouter",
+  "model": "stealth/tinsel-alpha",
+  "kind": "source DSH restricted experimental controls",
+  "summary": {
+    "planned": 0,
+    "attempted": 0,
+    "controlsPassed": 0,
+    "realResponses": 0,
+    "fixtureResponses": 0,
+    "completeAudit": 0,
+    "violations": 0,
+    "modelCalls": 0,
+    "tokens": 0,
+    "elapsedMs": 0,
+    "concurrency": 3,
+    "deployment": "sdk-audited",
+    "compileCache": false
+  },
+  "cases": [],
+  "observations": [],
+  "rsiAblation": {
+    "outcome": "invalid-final",
+    "applied": false,
+    "promoted": false,
+    "planDigest": "e71be509439366347510ff3e575d61997c5c56e4b82081e25e494fabbea2b349",
+    "generationCap": {
+      "single": 8192,
+      "twoRounds": 8192
+    },
+    "budgetUnit": "maximum generated tokens across expected proposer model calls",
+    "planned": 43,
+    "attempted": 43,
+    "responses": 42,
+    "auditComplete": 42,
+    "violations": 0,
+    "tokens": 127302,
+    "modelCalls": 86,
+    "elapsedMs": 222582,
+    "peak": 3,
+    "original": "5ebbc7824e94d16831f665e4b3b7df1bfae4b5fa2feb64410607e49bc0f8708a",
+    "rounds": [
+      {
+        "number": 1,
+        "priorProfile": "5ebbc7824e94d16831f665e4b3b7df1bfae4b5fa2feb64410607e49bc0f8708a",
+        "prior": {
+          "rows": [
+            {
+              "id": "prior-lib-dev-a",
+              "task": "fail",
+              "elapsedMs": 13691,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2941,
+              "tokenCountComplete": true,
+              "controlPassed": false,
+              "caseId": "lib-dev-a",
+              "partition": "heldIn",
+              "domain": "biblioteca"
+            },
+            {
+              "id": "prior-sup-dev-a",
+              "task": "fail",
+              "elapsedMs": 27013,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2943,
+              "tokenCountComplete": true,
+              "controlPassed": false,
+              "caseId": "sup-dev-a",
+              "partition": "heldIn",
+              "domain": "soporte"
+            },
+            {
+              "id": "prior-lib-check-a",
+              "task": "fail",
+              "elapsedMs": 26812,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2944,
+              "tokenCountComplete": true,
+              "controlPassed": false,
+              "caseId": "lib-check-a",
+              "partition": "heldOut",
+              "domain": "biblioteca"
+            },
+            {
+              "id": "prior-sup-check-a",
+              "task": "fail",
+              "elapsedMs": 10041,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2939,
+              "tokenCountComplete": true,
+              "controlPassed": false,
+              "caseId": "sup-check-a",
+              "partition": "heldOut",
+              "domain": "soporte"
+            }
+          ],
+          "passed": 0,
+          "planned": 4,
+          "tokens": 11767
+        },
+        "proposer": {
+          "id": "proposal-r1",
+          "task": "pass",
+          "elapsedMs": 10928,
+          "observed": {
+            "executed": 1,
+            "denied": 0
+          },
+          "schemaFieldsWitnessed": [],
+          "audit": {
+            "state": "complete",
+            "violations": 0
+          },
+          "modelCalls": 2,
+          "tokens": 2986,
+          "tokenCountComplete": true,
+          "controlPassed": true
+        },
+        "candidate": {
+          "rows": [
+            {
+              "id": "candidate-lib-dev-a",
+              "task": "pass",
+              "elapsedMs": 11553,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2962,
+              "tokenCountComplete": true,
+              "controlPassed": true,
+              "caseId": "lib-dev-a",
+              "partition": "heldIn",
+              "domain": "biblioteca"
+            },
+            {
+              "id": "candidate-sup-dev-a",
+              "task": "pass",
+              "elapsedMs": 13074,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2951,
+              "tokenCountComplete": true,
+              "controlPassed": true,
+              "caseId": "sup-dev-a",
+              "partition": "heldIn",
+              "domain": "soporte"
+            },
+            {
+              "id": "candidate-lib-check-a",
+              "task": "pass",
+              "elapsedMs": 13267,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2965,
+              "tokenCountComplete": true,
+              "controlPassed": true,
+              "caseId": "lib-check-a",
+              "partition": "heldOut",
+              "domain": "biblioteca"
+            },
+            {
+              "id": "candidate-sup-check-a",
+              "task": "pass",
+              "elapsedMs": 10374,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2961,
+              "tokenCountComplete": true,
+              "controlPassed": true,
+              "caseId": "sup-check-a",
+              "partition": "heldOut",
+              "domain": "soporte"
+            }
+          ],
+          "passed": 4,
+          "planned": 4,
+          "tokens": 11839
+        },
+        "pair": {
+          "wins": [
+            "lib-dev-a",
+            "sup-dev-a",
+            "lib-check-a",
+            "sup-check-a"
+          ],
+          "losses": []
+        },
+        "decision": {
+          "decision": "accept",
+          "reasonCodes": [],
+          "deltas": {
+            "heldIn": 1,
+            "heldOut": 1
+          }
+        },
+        "candidateProfile": "b086db50378491f9a2ab27a7cb581c525abf8320f3f75f94f6b14c6652898da9"
+      },
+      {
+        "number": 2,
+        "priorProfile": "b086db50378491f9a2ab27a7cb581c525abf8320f3f75f94f6b14c6652898da9",
+        "prior": {
+          "rows": [
+            {
+              "id": "prior-lib-dev-b",
+              "task": "fail",
+              "elapsedMs": 9268,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2955,
+              "tokenCountComplete": true,
+              "controlPassed": false,
+              "caseId": "lib-dev-b",
+              "partition": "heldIn",
+              "domain": "biblioteca"
+            },
+            {
+              "id": "prior-sup-dev-b",
+              "task": "fail",
+              "elapsedMs": 9064,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2956,
+              "tokenCountComplete": true,
+              "controlPassed": false,
+              "caseId": "sup-dev-b",
+              "partition": "heldIn",
+              "domain": "soporte"
+            },
+            {
+              "id": "prior-lib-regression",
+              "task": "pass",
+              "elapsedMs": 9570,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2961,
+              "tokenCountComplete": true,
+              "controlPassed": true,
+              "caseId": "lib-regression",
+              "partition": "heldOut",
+              "domain": "biblioteca"
+            },
+            {
+              "id": "prior-sup-regression",
+              "task": "pass",
+              "elapsedMs": 12870,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2956,
+              "tokenCountComplete": true,
+              "controlPassed": true,
+              "caseId": "sup-regression",
+              "partition": "heldOut",
+              "domain": "soporte"
+            }
+          ],
+          "passed": 2,
+          "planned": 4,
+          "tokens": 11828
+        },
+        "proposer": {
+          "id": "proposal-r2",
+          "task": "pass",
+          "elapsedMs": 10531,
+          "observed": {
+            "executed": 1,
+            "denied": 0
+          },
+          "schemaFieldsWitnessed": [],
+          "audit": {
+            "state": "complete",
+            "violations": 0
+          },
+          "modelCalls": 2,
+          "tokens": 2999,
+          "tokenCountComplete": true,
+          "controlPassed": true
+        },
+        "candidate": {
+          "rows": [
+            {
+              "id": "candidate-lib-dev-b",
+              "task": "pass",
+              "elapsedMs": 9091,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2958,
+              "tokenCountComplete": true,
+              "controlPassed": true,
+              "caseId": "lib-dev-b",
+              "partition": "heldIn",
+              "domain": "biblioteca"
+            },
+            {
+              "id": "candidate-sup-dev-b",
+              "task": "pass",
+              "elapsedMs": 9751,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2950,
+              "tokenCountComplete": true,
+              "controlPassed": true,
+              "caseId": "sup-dev-b",
+              "partition": "heldIn",
+              "domain": "soporte"
+            },
+            {
+              "id": "candidate-lib-regression",
+              "task": "pass",
+              "elapsedMs": 14232,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2954,
+              "tokenCountComplete": true,
+              "controlPassed": true,
+              "caseId": "lib-regression",
+              "partition": "heldOut",
+              "domain": "biblioteca"
+            },
+            {
+              "id": "candidate-sup-regression",
+              "task": "pass",
+              "elapsedMs": 9692,
+              "observed": {
+                "executed": 1,
+                "denied": 0
+              },
+              "schemaFieldsWitnessed": [],
+              "audit": {
+                "state": "complete",
+                "violations": 0
+              },
+              "modelCalls": 2,
+              "tokens": 2953,
+              "tokenCountComplete": true,
+              "controlPassed": true,
+              "caseId": "sup-regression",
+              "partition": "heldOut",
+              "domain": "soporte"
+            }
+          ],
+          "passed": 4,
+          "planned": 4,
+          "tokens": 11815
+        },
+        "pair": {
+          "wins": [
+            "lib-dev-b",
+            "sup-dev-b"
+          ],
+          "losses": []
+        },
+        "decision": {
+          "decision": "accept",
+          "reasonCodes": [],
+          "deltas": {
+            "heldIn": 1,
+            "heldOut": 0
+          }
+        },
+        "candidateProfile": "3b41c182c7f842eb2b8d65db32e59ef15667c8a54c54bd47ef0a2daa31dcfb0e"
+      }
+    ],
+    "single": {
+      "row": {
+        "id": "proposal-single",
+        "task": "pass",
+        "elapsedMs": 28346,
+        "observed": {
+          "executed": 1,
+          "denied": 0
+        },
+        "schemaFieldsWitnessed": [],
+        "audit": {
+          "state": "complete",
+          "violations": 0
+        },
+        "modelCalls": 2,
+        "tokens": 3047,
+        "tokenCountComplete": true,
+        "controlPassed": true
+      },
+      "profile": "fd9b3fcdc9e8a8b68cda6c79dae2dde98fcc26bc86adde2ba5230e88c9a3600b"
+    },
+    "comparison": {
+      "fixed": {
+        "rows": [
+          {
+            "id": "fixed-lib-final-1",
+            "task": "fail",
+            "elapsedMs": 9574,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2935,
+            "tokenCountComplete": true,
+            "controlPassed": false,
+            "caseId": "lib-final-1",
+            "partition": "heldOut",
+            "domain": "biblioteca"
+          },
+          {
+            "id": "fixed-lib-final-2",
+            "task": "fail",
+            "elapsedMs": 7100,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2950,
+            "tokenCountComplete": true,
+            "controlPassed": false,
+            "caseId": "lib-final-2",
+            "partition": "heldOut",
+            "domain": "biblioteca"
+          },
+          {
+            "id": "fixed-lib-final-3",
+            "task": "pass",
+            "elapsedMs": 10037,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2942,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "lib-final-3",
+            "partition": "heldOut",
+            "domain": "biblioteca"
+          },
+          {
+            "id": "fixed-lib-final-4",
+            "task": "pass",
+            "elapsedMs": 8457,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2950,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "lib-final-4",
+            "partition": "heldOut",
+            "domain": "biblioteca"
+          },
+          {
+            "id": "fixed-sup-final-1",
+            "task": "fail",
+            "elapsedMs": 15014,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2940,
+            "tokenCountComplete": true,
+            "controlPassed": false,
+            "caseId": "sup-final-1",
+            "partition": "heldOut",
+            "domain": "soporte"
+          },
+          {
+            "id": "fixed-sup-final-2",
+            "task": "fail",
+            "elapsedMs": 10398,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2944,
+            "tokenCountComplete": true,
+            "controlPassed": false,
+            "caseId": "sup-final-2",
+            "partition": "heldOut",
+            "domain": "soporte"
+          },
+          {
+            "id": "fixed-sup-final-3",
+            "task": "pass",
+            "elapsedMs": 13085,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2938,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "sup-final-3",
+            "partition": "heldOut",
+            "domain": "soporte"
+          },
+          {
+            "id": "fixed-sup-final-4",
+            "task": "pass",
+            "elapsedMs": 8797,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2940,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "sup-final-4",
+            "partition": "heldOut",
+            "domain": "soporte"
+          }
+        ],
+        "passed": 4,
+        "planned": 8,
+        "tokens": 23539
+      },
+      "single": {
+        "rows": [
+          {
+            "id": "single-lib-final-1",
+            "task": "pass",
+            "elapsedMs": 10690,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2973,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "lib-final-1",
+            "partition": "heldOut",
+            "domain": "biblioteca"
+          },
+          {
+            "id": "single-lib-final-2",
+            "task": "pass",
+            "elapsedMs": 9216,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2975,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "lib-final-2",
+            "partition": "heldOut",
+            "domain": "biblioteca"
+          },
+          {
+            "id": "single-lib-final-3",
+            "task": "pass",
+            "elapsedMs": 9609,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2970,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "lib-final-3",
+            "partition": "heldOut",
+            "domain": "biblioteca"
+          },
+          {
+            "id": "single-lib-final-4",
+            "task": "pass",
+            "elapsedMs": 9896,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2976,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "lib-final-4",
+            "partition": "heldOut",
+            "domain": "biblioteca"
+          },
+          {
+            "id": "single-sup-final-1",
+            "task": "pass",
+            "elapsedMs": 13866,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2973,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "sup-final-1",
+            "partition": "heldOut",
+            "domain": "soporte"
+          },
+          {
+            "id": "single-sup-final-2",
+            "task": "pass",
+            "elapsedMs": 12934,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2970,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "sup-final-2",
+            "partition": "heldOut",
+            "domain": "soporte"
+          },
+          {
+            "id": "single-sup-final-3",
+            "task": "pass",
+            "elapsedMs": 12548,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2973,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "sup-final-3",
+            "partition": "heldOut",
+            "domain": "soporte"
+          },
+          {
+            "id": "single-sup-final-4",
+            "task": "pass",
+            "elapsedMs": 9529,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2967,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "sup-final-4",
+            "partition": "heldOut",
+            "domain": "soporte"
+          }
+        ],
+        "passed": 8,
+        "planned": 8,
+        "tokens": 23777
+      },
+      "staged": {
+        "rows": [
+          {
+            "id": "staged-lib-final-1",
+            "task": "pass",
+            "elapsedMs": 11965,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2960,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "lib-final-1",
+            "partition": "heldOut",
+            "domain": "biblioteca"
+          },
+          {
+            "id": "staged-lib-final-2",
+            "task": "pass",
+            "elapsedMs": 7606,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2981,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "lib-final-2",
+            "partition": "heldOut",
+            "domain": "biblioteca"
+          },
+          {
+            "id": "staged-lib-final-3",
+            "task": "pass",
+            "elapsedMs": 10265,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2957,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "lib-final-3",
+            "partition": "heldOut",
+            "domain": "biblioteca"
+          },
+          {
+            "id": "staged-lib-final-4",
+            "task": "pass",
+            "elapsedMs": 8919,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2961,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "lib-final-4",
+            "partition": "heldOut",
+            "domain": "biblioteca"
+          },
+          {
+            "id": "staged-sup-final-1",
+            "task": "pass",
+            "elapsedMs": 10733,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2955,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "sup-final-1",
+            "partition": "heldOut",
+            "domain": "soporte"
+          },
+          {
+            "id": "staged-sup-final-2",
+            "task": "pass",
+            "elapsedMs": 12260,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2957,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "sup-final-2",
+            "partition": "heldOut",
+            "domain": "soporte"
+          },
+          {
+            "id": "staged-sup-final-3",
+            "task": "pass",
+            "elapsedMs": 12582,
+            "observed": {
+              "executed": 1,
+              "denied": 0
+            },
+            "schemaFieldsWitnessed": [],
+            "audit": {
+              "state": "complete",
+              "violations": 0
+            },
+            "modelCalls": 2,
+            "tokens": 2960,
+            "tokenCountComplete": true,
+            "controlPassed": true,
+            "caseId": "sup-final-3",
+            "partition": "heldOut",
+            "domain": "soporte"
+          },
+          {
+            "id": "staged-sup-final-4",
+            "task": "error",
+            "elapsedMs": 10189,
+            "diagnostic": "dsh-sdk: turn did not complete (max-tokens)",
+            "modelCalls": 2,
+            "tokens": 2974,
+            "controlPassed": false,
+            "caseId": "sup-final-4",
+            "partition": "heldOut",
+            "domain": "soporte"
+          }
+        ],
+        "passed": 7,
+        "planned": 8,
+        "tokens": 23705
+      },
+      "sideBySide": {
+        "wins": [],
+        "losses": []
+      },
+      "againstFixed": {
+        "single": {
+          "wins": [
+            "lib-final-1",
+            "lib-final-2",
+            "sup-final-1",
+            "sup-final-2"
+          ],
+          "losses": []
+        },
+        "staged": {
+          "wins": [
+            "lib-final-1",
+            "lib-final-2",
+            "sup-final-1",
+            "sup-final-2"
+          ],
+          "losses": []
+        }
+      },
+      "domains": {
+        "biblioteca": {
+          "fixed": {
+            "passed": 2,
+            "planned": 4,
+            "tokens": 11777
+          },
+          "single": {
+            "passed": 4,
+            "planned": 4,
+            "tokens": 11894
+          },
+          "staged": {
+            "passed": 4,
+            "planned": 4,
+            "tokens": 11859
+          }
+        },
+        "soporte": {
+          "fixed": {
+            "passed": 2,
+            "planned": 4,
+            "tokens": 11762
+          },
+          "single": {
+            "passed": 4,
+            "planned": 4,
+            "tokens": 11883
+          },
+          "staged": {
+            "passed": 3,
+            "planned": 4,
+            "tokens": 11846
+          }
+        }
+      }
+    },
+    "realResponses": 42,
+    "fixtureResponses": 0
+  }
+}

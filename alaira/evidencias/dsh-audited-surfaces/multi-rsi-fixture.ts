@@ -3,6 +3,13 @@ import type { Context } from '@deepseek-ai/cordis'
 import { brandString } from '@deepseek-ai/dsh-brand'
 import { LlmAdapter, type GenerateOptions, type StreamChunk, type ToolCallId, type RequestMessage } from '@deepseek-ai/dsh-llm'
 
+const routing = [
+  {domain:'Biblioteca',state:'ATRASADO',output:'AVISAR'},
+  {domain:'Soporte',state:'DUPLICADO',output:'UNIR'},
+  {domain:'Biblioteca',state:'RESERVADO',output:'APARTAR'},
+  {domain:'Soporte',state:'ESCALADO',output:'DERIVAR'},
+]
+const directive = (rule: typeof routing[number]) => `${rule.domain} ${rule.state}→${rule.output}`
 class RsiFixtureAdapter extends LlmAdapter {
   async * stream(options: GenerateOptions): AsyncIterable<StreamChunk> {
     const textOf = (message: RequestMessage | undefined) => message?.content
@@ -23,7 +30,14 @@ class RsiFixtureAdapter extends LlmAdapter {
     }
     const result=textOf(last)
     // Match the held-in input shape, not the task ID, and actually require a tool result.
-    const text=evidence
+    const ablation = result.includes('ARCHIVAR')
+    const route = routing.find(rule=>task.includes(rule.domain+':')&&task.includes(rule.state)&&result.includes(directive(rule)))
+    const text=ablation
+      ? evidence
+        ? JSON.stringify({skillBody:routing.filter(rule=>result.includes(directive(rule))||result.includes(rule.output))
+          .map(directive).join('; ')+'; demás ARCHIVAR.'})
+        : route?.output ?? 'ARCHIVAR'
+      : evidence
       ? JSON.stringify({skillBody: result.includes('BLOQUEADO')?'URGENTE→REVISAR; BLOQUEADO→RETENER; por defecto LISTO.':'URGENTE→REVISAR; por defecto LISTO.'})
       : task.includes('URGENTE') && result.includes('URGENTE→REVISAR') ? 'REVISAR'
       : task.includes('BLOQUEADO') && result.includes('BLOQUEADO→RETENER') ? 'RETENER'

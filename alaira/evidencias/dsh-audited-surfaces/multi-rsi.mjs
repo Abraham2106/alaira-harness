@@ -35,21 +35,21 @@ const final = Object.freeze([
   instance('final-6','heldOut','NORMAL','El último renglón del inventario indica @.'),
 ])
 const rho = 0.10
-const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
+export const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const planDigest = digest({plans, final, rho})
-const terminal = r => ['pass','fail'].includes(r.task) && r.tokenCountComplete === true
+export const terminal = r => ['pass','fail'].includes(r.task) && r.tokenCountComplete === true
   && Number.isSafeInteger(r.tokens) && r.tokens > 0
-const audited = r => r.audit?.state === 'complete' && r.audit.violations === 0
+export const audited = r => r.audit?.state === 'complete' && r.audit.violations === 0
   && r.observed?.executed === 1 && r.observed?.denied === 0
-const usable = r => terminal(r) && audited(r)
-const counts = rows => ({passed:rows.filter(r=>r.task==='pass').length, planned:rows.length,
+export const usable = r => terminal(r) && audited(r)
+export const counts = rows => ({passed:rows.filter(r=>r.task==='pass').length, planned:rows.length,
   tokens:rows.reduce((sum,r)=>sum+(r.tokens??0),0)})
-const paired = (a,b) => {
+export const paired = (a,b) => {
   const wins=a.filter((row,i)=>row.task==='fail'&&b[i].task==='pass').map(row=>row.caseId)
   const losses=a.filter((row,i)=>row.task==='pass'&&b[i].task==='fail').map(row=>row.caseId)
   return { wins, losses }
 }
-function gateInput(rows) {
+export function gateInput(rows) {
   const partition = name => {
     const selected = rows.filter(r=>r.partition===name)
     const stats = counts(selected)
@@ -59,7 +59,7 @@ function gateInput(rows) {
   return {context:{samePlan:true},cost:{unit:'tokens',total:counts(rows).tokens,complete:rows.every(terminal)},
     metrics:{heldIn:partition('heldIn'),heldOut:partition('heldOut')}}
 }
-function parseCandidate(raw, profile, variant) {
+export function parseCandidate(raw, profile, variant) {
   const data=JSON.parse(raw)
   if(!data || Array.isArray(data) || Object.keys(data).length!==1 ||
     !Object.hasOwn(data,'skillBody') || typeof data.skillBody!=='string') throw new Error('Expected one skillBody')

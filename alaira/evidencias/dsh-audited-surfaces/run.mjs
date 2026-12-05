@@ -5,6 +5,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { DatabaseSync } from 'node:sqlite'
 import { spawnSync } from 'node:child_process'
 import { performance } from 'node:perf_hooks'
+import { runRsiAblation } from './ablation-rsi.mjs'
 import { runMultiRsi } from './multi-rsi.mjs'
 import { runShadowRsi } from './shadow-rsi.mjs'
 import { createSlots } from './slots.mjs'
@@ -18,6 +19,8 @@ const checkout = process.env.ALAIRA_DSH_CHECKOUT || impl
 const keyless = process.env.ALAIRA_R2_SURFACES_KEYLESS === '1'
 const args = process.argv.slice(2)
 const multi = args.includes('--multi-rsi')
+const ablation = args.includes('--rsi-ablation')
+const suiteMode = multi || ablation
 const fast = args.includes('--fast')
 // Benchmark only: cache trusted JS compilation, never model output, sessions, approvals or audit.
 const compileCache = keyless && args.includes('--bench') ? process.env.ALAIRA_BENCH_CODE_CACHE : undefined
@@ -31,8 +34,8 @@ try {
   throw new Error('DSH source and dependencies are missing; install in this checkout or set ALAIRA_DSH_CHECKOUT')
 }
 const dsh = resolve(checkout)
-const model = keyless ? multi ? 'rsi-fixture' : 'time-context-mock' : 'stealth/tinsel-alpha'
-const provider = keyless ? multi ? 'rsi-fixture' : 'time-context-mock' : 'openrouter'
+const model = keyless ? suiteMode ? 'rsi-fixture' : 'time-context-mock' : 'stealth/tinsel-alpha'
+const provider = keyless ? suiteMode ? 'rsi-fixture' : 'time-context-mock' : 'openrouter'
 const base = {
   version: 1,
   skill: { description: 'Formato sintético del laboratorio; usar si la tarea menciona alaira-format-lab.',
@@ -112,7 +115,7 @@ async function evaluate(c) {
       name: ${JSON.stringify(join(impl,'packages/sdk/server/src/index.ts'))}
       inject: [sdkAppStartup, loader, sdkEvaluationPolicy]
       config: { requireEvaluationPolicy: true }
-${keyless ? '    - id: surfaces-bootstrap-model\n      name: '+JSON.stringify((multi ? join(here,'multi-rsi-fixture.ts') : join(dsh,'packages/context/time-context/tests/fixtures/mock-llm.ts'))) : ''}
+${keyless ? '    - id: surfaces-bootstrap-model\n      name: '+JSON.stringify((suiteMode ? join(here,'multi-rsi-fixture.ts') : join(dsh,'packages/context/time-context/tests/fixtures/mock-llm.ts'))) : ''}
 - id: sdk-jsonrpc-server
   disabled: true
 - id: schedule
@@ -148,7 +151,7 @@ ${keyless ? '    - id: surfaces-bootstrap-model\n      name: '+JSON.stringify((m
       verifier:c.proposalEvidence === undefined ? {kind:'exact-text',expected:c.output,normalize:'trim'}
         : {kind:'json-subset',expected:{},allowExtra:true},metric:{name:'fixture',unit:'ratio'},requires:['text'],
     },c.id)
-    const maxTokens = multi && c.proposalEvidence !== undefined ? 768 : 384
+    const maxTokens = c.maxTokens ?? (multi && c.proposalEvidence !== undefined ? 768 : 384)
     const observed = await evaluator.evaluate(definition,driver,{provider,model,maxTokens},
       {signal:AbortSignal.timeout(65000),alive:()=>true},{onArtifact:artifact=>{ if(c.proposalEvidence !== undefined)capturedText=artifact.text }})
     if(c.fields && observed.policyAudit?.state==='complete') fields=c.fields // The exact-key validator admitted the only observed execution.
@@ -174,16 +177,17 @@ async function runBatch(input, concurrency) {
   })))
   return {elapsedMs:Math.round(performance.now()-began),rows}
 }
-if (args.some(a=>a.startsWith('--')&&!['--rsi','--all','--bench','--fast','--multi-rsi'].includes(a))
+if (args.some(a=>a.startsWith('--')&&!['--rsi','--all','--bench','--fast','--multi-rsi','--rsi-ablation'].includes(a))
   || (args.includes('--bench')&&!keyless)
   || (args.includes('--rsi')&&args.includes('--all'))
-  || (multi&&args.some(a=>!['--multi-rsi','--fast'].includes(a)))) throw new Error('Invalid mode; use --all, --rsi, --multi-rsi, or keyless --bench')
+  || (ablation&&args.some(a=>!['--rsi-ablation','--fast'].includes(a)))
+  || (multi&&args.some(a=>!['--multi-rsi','--fast'].includes(a)))) throw new Error('Invalid mode; use --all, --rsi, --multi-rsi, --rsi-ablation, or keyless --bench')
 if (args.some(a=>!a.startsWith('--')&&!cases.some(c=>c.id===a))) throw new Error('Unknown surface control')
 
 const withRsi=args.includes('--rsi')||args.includes('--all')
 const onlyRsi=args.includes('--rsi')&&!args.includes('--all')
 const selection=args.filter(a=>!a.startsWith('--'))
-const chosen=multi ? [] : keyless ? Array.from({length:args.includes('--bench')?3:1},(_,n)=>({
+const chosen=suiteMode ? [] : keyless ? Array.from({length:args.includes('--bench')?3:1},(_,n)=>({
   ...cases[0],id:'bootstrap-probe-'+(n+1),prompt:'Give a fixture response.',output:'time context sampled',allowed:0,
 }))
   : onlyRsi ? [] : selection.length?cases.filter(c=>selection.includes(c.id)):cases
@@ -208,13 +212,19 @@ console.log(JSON.stringify({summary}))
 if(withRsi && chosen.length && !keyless)await sleep(61000) // Separate the two finite real API batches.
 const rsi=withRsi&&!keyless&&rows.length===chosen.length&&rows.every(r=>r.controlPassed)?await runShadowRsi({evaluate,variant,base,here,concurrency,mode:process.env.ALAIRA_RSI_BARRIER==='1'?'barrier':'dag'}):undefined
 if(rsi)console.log(JSON.stringify({rsi}))
-const experiment=multi?await runMultiRsi({evaluate,variant,base,concurrency,testsGreen:
+const experiment=suiteMode?await (ablation?runRsiAblation:runMultiRsi)({evaluate,variant,base,concurrency,testsGreen:
   spawnSync(process.execPath,['--test',join(here,'profile.test.mjs')],{
     stdio:'ignore',env:{PATH:process.env.PATH,...(process.env.SystemRoot?{SystemRoot:process.env.SystemRoot}:{})},
   }).status===0}):undefined
-if(experiment)console.log(JSON.stringify({multiRsi:experiment}))
+const experimentalReceipt=experiment ? ablation
+  ? {rsiAblation:{...experiment,realResponses:keyless?0:experiment.responses,fixtureResponses:keyless?experiment.responses:0}}
+  : {multiRsi:{...experiment,realResponses:keyless?0:experiment.completeResponses,fixtureResponses:keyless?experiment.completeResponses:0}}
+  : {}
+if(experiment)console.log(JSON.stringify(experimentalReceipt))
 const output=process.env.ALAIRA_R2_SURFACES_RESULT
-if(output)await writeFile(resolve(output),JSON.stringify({provider,model,kind:keyless?(multi?'source DSH multi-round scripted fixture':'source DSH fixture bootstrap'):'source DSH restricted experimental controls',
+if(output)await writeFile(resolve(output),JSON.stringify({provider,model,kind:keyless?(suiteMode?'source DSH scripted RSI fixture':'source DSH fixture bootstrap'):'source DSH restricted experimental controls',
   summary,cases:chosen.map(({id,profile,prompt,output,tool,allowed,denied})=>({id,profile,prompt,output,tool,expected:{allowed,denied}})),
-  observations:rows,...(rsi?{rsi}:{}),...(experiment?{multiRsi:{...experiment,realResponses:keyless?0:experiment.completeResponses,fixtureResponses:keyless?experiment.completeResponses:0}}:{})},null,2)+'\n',{mode:0o600,flag:'wx'})
+  observations:rows,...(rsi?{rsi}:{}),...experimentalReceipt},null,2)+'\n',{mode:0o600,flag:'wx'})
 if(summary.controlsPassed!==summary.planned||withRsi&&!keyless&&rsi?.decision?.decision!=='accept'||multi&&experiment?.outcome!=='accumulated-in-benchmark')process.exitCode=1
+
+if(ablation && !['tie','mixed','single-wins','two-rounds-win','final-cost-over-budget'].includes(experiment?.outcome)) process.exitCode=1
