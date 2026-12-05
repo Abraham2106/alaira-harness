@@ -52,3 +52,20 @@ En la [ronda optimizada](rsi-full-profile-dag.json) se conservaron las cuatro ta
 El ahorro proviene de eliminar espera entre fases independientes. No se eliminó ninguna validación; las pruebas controlan el máximo de procesos, que el proponente no reciba datos reservados, que no se evalúe un candidato si falla la línea base y que una violación de R2 vete aun con respuestas perfectas.
 
 En una segunda [prueba de arranque con el perfil completo](full-profile-cache-benchmark.json), los mismos tres procesos pasaron con y sin caché de compilación. A tres en paralelo, se midieron 4,454 s sin caché y 2,970 s con caché caliente (1,50×). Comparado con la referencia de un proceso a la vez (8,078 s), las dos medidas juntas dieron 2,72×. No es el tiempo de inferencia ni un resultado en caliente del proceso: solo se reutilizó código compilado y se conservaron procesos y sesiones frescos. La caché es opcional para el benchmark y no se usa en las corridas reales de este laboratorio. [Documentación de la caché de módulos de Node](https://nodejs.org/api/module.html#module-compile-cache).
+
+## Dos rondas con control fijo
+
+`run.mjs --multi-rsi --fast` conserva el perfil SDK completo, la política auditada y una sesión temporal por caso. Admite hasta tres procesos simultáneos. El primer caso del control verifica la disponibilidad del proveedor y cuenta como evaluación; ante fallo de transporte o auditoría no se inicia el lote. Usa la variable `OPENROUTER_API_KEY` en la sesión, nunca en el archivo de salida.
+
+El protocolo fija dos rondas de cuatro fichas cada una (dos de desarrollo y dos reservadas) antes de abrir la primera sesión. En cada ronda, el perfil original y el último perfil aceptado se miden por separado. El proponente recibe exclusivamente el cuerpo vigente de la skill y los casos de desarrollo de esa ronda. El único cambio permitido es un cuerpo de skill válido; R1–R5 y la ausencia de regresiones por caso deciden si ese candidato pasa a ser el perfil evaluado en la siguiente ronda. El coste del proponente se contabiliza aparte de la comparación R3. El perfil activo no cambia.
+
+Tras cerrar la búsqueda, se comparan una sola vez el perfil original y el perfil final en seis casos nuevos. Se exige un beneficio en al menos un caso, ninguna regresión, auditoría y costes completos, y que el coste final no supere el original en más de 10%. Solo se informa `accumulated-in-benchmark` si también fueron aceptadas las dos rondas. El alcance es un contrato sintético de inventario y una sola trayectoria; no mide el desempeño general o la estabilidad entre modelos.
+
+Para ensayar sin gastar, con un checkout DSH ya preparado:
+
+```sh
+ALAIRA_R2_SURFACES_KEYLESS=1 ALAIRA_R2_SURFACES_RESULT=/tmp/alaira-multi-fixture.json \
+  node --experimental-transform-types alaira/evidencias/dsh-audited-surfaces/run.mjs --multi-rsi --fast
+```
+
+Si se halla en otro checkout, define `ALAIRA_DSH_CHECKOUT` con su ruta absoluta. Para una corrida real, quita `ALAIRA_R2_SURFACES_KEYLESS` y elige otra ruta de salida. El recorrido completo permite 38 evaluaciones: 24 casos de ronda, 2 propuestas y 12 casos finales. La salida JSON distingue respuestas reales y respuestas del proveedor de prueba; un fallo o un rechazo no se convierte en una mejora. El archivo de salida no se sobrescribe.
