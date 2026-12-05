@@ -69,3 +69,5 @@ ALAIRA_R2_SURFACES_KEYLESS=1 ALAIRA_R2_SURFACES_RESULT=/tmp/alaira-multi-fixture
 ```
 
 Si se halla en otro checkout, define `ALAIRA_DSH_CHECKOUT` con su ruta absoluta. Para una corrida real, quita `ALAIRA_R2_SURFACES_KEYLESS` y elige otra ruta de salida. El recorrido completo permite 38 evaluaciones: 24 casos de ronda, 2 propuestas y 12 casos finales. La salida JSON distingue respuestas reales y respuestas del proveedor de prueba; un fallo o un rechazo no se convierte en una mejora. El archivo de salida no se sobrescribe.
+
+Los casos conservan el presupuesto de generación de 384 tokens. El proponente tiene un máximo independiente de 768: con 384, la primera corrida real se detuvo en la propuesta por `max-tokens` antes de evaluar un candidato. El límite de 320 caracteres del cambio no aumenta.

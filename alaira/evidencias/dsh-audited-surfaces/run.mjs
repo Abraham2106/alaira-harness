@@ -148,7 +148,8 @@ ${keyless ? '    - id: surfaces-bootstrap-model\n      name: '+JSON.stringify((m
       verifier:c.proposalEvidence === undefined ? {kind:'exact-text',expected:c.output,normalize:'trim'}
         : {kind:'json-subset',expected:{},allowExtra:true},metric:{name:'fixture',unit:'ratio'},requires:['text'],
     },c.id)
-    const observed = await evaluator.evaluate(definition,driver,{provider,model,maxTokens:384},
+    const maxTokens = multi && c.proposalEvidence !== undefined ? 768 : 384
+    const observed = await evaluator.evaluate(definition,driver,{provider,model,maxTokens},
       {signal:AbortSignal.timeout(65000),alive:()=>true},{onArtifact:artifact=>{ if(c.proposalEvidence !== undefined)capturedText=artifact.text }})
     if(c.fields && observed.policyAudit?.state==='complete') fields=c.fields // The exact-key validator admitted the only observed execution.
     const witness = auditCounts(ledger,c.tool)
