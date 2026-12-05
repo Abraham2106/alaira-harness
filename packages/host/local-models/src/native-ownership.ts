@@ -2,7 +2,7 @@
 import { randomUUID } from 'node:crypto'
 import { closeSync, lstatSync, mkdirSync, openSync } from 'node:fs'
 import { dirname, isAbsolute } from 'node:path'
-import { DatabaseSync } from 'node:sqlite'
+import type { DatabaseSync } from 'node:sqlite'
 
 export interface NativeClaim { readonly id: string; readonly epoch: number }
 
@@ -24,6 +24,9 @@ export class NativeModelOwnership {
     catch (error) { if (!(error instanceof Error) || !('code' in error) || error.code !== 'EEXIST') throw error }
     const file = lstatSync(this.path)
     if (!file.isFile() || file.isSymbolicLink()) throw new Error('Native ownership requires a regular file')
+    // The Web profile registers local models at boot, but only native claims
+    // need SQLite. Load it here without making the ownership fence asynchronous.
+    const { DatabaseSync } = process.getBuiltinModule('node:sqlite')
     const db = new DatabaseSync(this.path)
     try {
       db.exec('PRAGMA busy_timeout=1000; PRAGMA synchronous=FULL; BEGIN IMMEDIATE')
