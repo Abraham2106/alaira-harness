@@ -1,6 +1,6 @@
 /** Model defaults editor; drafts remain local until the owner explicitly saves. */
 import { useId } from 'react'
-import { Button, Tag, IconFollowsystemOutlineRegular, IconRefreshOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Tag, IconFollowsystemOutlineRegular, IconRefreshOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { LocalConfiguration } from './local-models-api.ts'
 import type { LocalModelsKey } from './local-models-copy.ts'
 import css from './LocalModelsSection.module.css'

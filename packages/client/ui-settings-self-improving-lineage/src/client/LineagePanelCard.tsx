@@ -1,7 +1,7 @@
 /** Self-improving lineage panel plus a fail-closed campaign start control. */
 import { useState } from 'react'
 import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { LineagePanelFace } from './lineage-panel-controller.ts'
 import {
   LINEAGE_EXPORT_FILENAME,

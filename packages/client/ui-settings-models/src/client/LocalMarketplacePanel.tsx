@@ -1,5 +1,5 @@
 /** Presentational marketplace panel within the existing Harness settings shell. */
-import { Button, IconSearchOutlineRegular, IconDownloadOutlineRegular, IconChevronLeftOutlineRegular, IconPlayOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, IconSearchOutlineRegular, IconDownloadOutlineRegular, IconChevronLeftOutlineRegular, IconPlayOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { Dispatch, SetStateAction } from 'react'
 import type { ResourceSnapshot } from '@deepseek-ai/dsh-client-resources/client'
 import type { LocalSnapshot, LocalCatalog, LocalFiles, LocalPublishers } from './local-models-api.ts'

@@ -29,7 +29,7 @@ export interface SelfImprovingLineagePanelSnapshot {
   readonly marks: readonly LineageMarkRow[]
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface ResourceProtocolMap {
     'alaira-self-improving-lineage': SelfImprovingLineagePanelSnapshot
   }

@@ -16,7 +16,7 @@ export function observeJournal(journal: JournalStore, sink: CampaignEventSink, n
   return {
     appendStep(campaignId, roundNumber, step, payload) {
       const record = journal.appendStep(campaignId, roundNumber, step, payload)
-      try { sink.publish(eventFromJournalStep(record, newId())) } catch { /* observability never alters a campaign */ }
+      try { sink.publish(eventFromJournalStep(record, newId())) } catch (_observerError) { /* observability never alters a campaign */ }
       return record
     },
     readSteps: () => journal.readSteps(),

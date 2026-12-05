@@ -1,6 +1,6 @@
 /** Presentational engines panel within the existing Harness settings shell. */
 import { useId } from 'react'
-import { Button, Tag, IconDownloadOutlineRegular, IconPlayOutlineRegular, IconStopFillRegular, IconGaugeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Tag, IconDownloadOutlineRegular, IconPlayOutlineRegular, IconStopFillRegular, IconGaugeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { LocalSnapshot } from './local-models-api.ts'
 import type { LocalModelsKey } from './local-models-copy.ts'
 import css from './LocalModelsSection.module.css'

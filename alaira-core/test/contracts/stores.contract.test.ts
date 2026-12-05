@@ -32,7 +32,7 @@ async function temp(prefix: string): Promise<string> {
   return dir
 }
 
-const closing = <T extends { close(): void }>(value: T): T => { onTestFinished(() => { try { value.close() } catch { /* already closed */ } }); return value }
+const closing = <T extends { close(): void }>(value: T): T => { onTestFinished(() => { try { value.close() } catch (_closeError) { /* already closed */ } }); return value }
 
 // ---------------------------------------------------------------------------------------------------- JournalStore
 const journals: [string, () => Promise<JournalStore>][] = [

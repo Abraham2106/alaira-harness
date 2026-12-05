@@ -22,7 +22,7 @@ export function guardedSink(sinks: readonly CampaignEventSink[], onFailure: (err
   const live = new Set(sinks)
   const fail = (sink: CampaignEventSink, error: unknown) => {
     if (!live.delete(sink)) return
-    try { onFailure(error) } catch { /* a failing reporter must not reach the campaign either */ }
+    try { onFailure(error) } catch (_reporterError) { /* a failing reporter must not reach the campaign either */ }
   }
   return {
     publish(event) {

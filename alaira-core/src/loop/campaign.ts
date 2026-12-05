@@ -371,7 +371,7 @@ export async function runSelfImprovingCampaignWith(deps: BoundCampaignDeps): Pro
   const clock = deps.events.clock ?? deps.adapters.clock
   const now = () => clock.now()
   const publish = (type: CampaignEventType, attributes: Record<string, unknown>) => {
-    try { sink.publish(campaignEvent(type, deps.campaignId, newId(), now(), attributes)) } catch { /* never reaches the loop */ }
+    try { sink.publish(campaignEvent(type, deps.campaignId, newId(), now(), attributes)) } catch (_observerError) { /* never reaches the loop */ }
   }
   publish('campaign.started', { maxRounds: deps.config.maxRounds, candidateCount: deps.config.candidateCount })
   try {

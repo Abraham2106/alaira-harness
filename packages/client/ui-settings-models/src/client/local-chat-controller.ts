@@ -200,6 +200,6 @@ export class LocalChatController {
   }
 }
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface ResourceProtocolMap { 'alaira-chat': LocalChatState }
 }

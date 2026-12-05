@@ -1,6 +1,6 @@
 /** Compact artifact entries beside the existing turn deliverables. */
-import { Button, IconDeliverDocRegular } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, IconDeliverDocRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ArtifactCard } from './artifact-turns.ts'
 import type { NS } from './locales.ts'
 import css from './Deliverables.module.css'

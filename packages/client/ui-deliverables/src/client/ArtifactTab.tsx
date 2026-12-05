@@ -1,7 +1,7 @@
 /** Source, immutable revisions and an isolated preview for a session artifact. */
 import { useMemo, useState } from 'react'
-import { Button, IconDownloadOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, IconDownloadOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ArtifactRevision } from '@deepseek-ai/dsh-tool-present/types'
 import { artifactPreview } from './artifact-preview.ts'
 import type { NS } from './locales.ts'

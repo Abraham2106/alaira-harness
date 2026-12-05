@@ -183,7 +183,7 @@ export async function createCandidateWorktree(
     try {
       await git(gitRoot, ['branch', '-D', branchName])
     }
-    catch {
+    catch (_branchCleanupError) {
       /* branch may already be gone */
     }
   }

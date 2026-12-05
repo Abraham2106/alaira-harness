@@ -12,7 +12,9 @@
 import { Context } from '@deepseek-ai/cordis'
 import type { Readable, Writable } from 'node:stream'
 import Schema from '@deepseek-ai/schemastery'
+import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
 import { JsonRpcLineTransport } from '@deepseek-ai/dsh-sdk-protocol'
+import { observeRuntime, type RuntimeProcessEvents } from './process-events.ts'
 import { HarnessSdkJsonRpcServer, type SdkEvaluationPolicy } from './server.ts'
 
 export * from './server.ts'
@@ -32,6 +34,8 @@ declare module '@deepseek-ai/cordis' {
 export interface JsonRpcConfig {
   /** Report max-token turn/subagent termination as a successful SDK result. */
   maxTokensAsSuccess?: boolean
+  /** Longest `initialize` wait, in milliseconds, for startup work that finishes after Loader settlement; `0` skips it. */
+  startupWaitMs?: number
   /** Require the host evaluation policy at startup and disable interactive RPCs. */
   requireEvaluationPolicy?: boolean
   /** Transport input override; production uses `process.stdin`. */
@@ -40,10 +44,13 @@ export interface JsonRpcConfig {
   output?: Writable
   /** Process-exit override; production uses `process.exit`. */
   exit?: (code: number) => void
+  /** Process-event override; production uses `process`. */
+  processEvents?: RuntimeProcessEvents
 }
 
 export const Config: Schema<JsonRpcConfig> = Schema.object({
   maxTokensAsSuccess: Schema.boolean().default(false),
+  startupWaitMs: Schema.natural().max(MAX_TIMER_DELAY_MS).default(0),
   requireEvaluationPolicy: Schema.boolean().default(false),
 })
 
@@ -55,7 +62,7 @@ export const Config: Schema<JsonRpcConfig> = Schema.object({
  */
 export function apply(ctx: Context, config: JsonRpcConfig): void {
   // Cordis applies the schema default before invoking the plugin.
-  const resolvedConfig = config as JsonRpcConfig & { maxTokensAsSuccess: boolean }
+  const resolvedConfig = config as JsonRpcConfig & { maxTokensAsSuccess: boolean; startupWaitMs: number }
   // Protocol shutdown owns the complete runtime process, so it must await the
   // root lifecycle (including persistence) before exiting.
   const rootFiber = ctx[Context.root].fiber
@@ -65,12 +72,16 @@ export function apply(ctx: Context, config: JsonRpcConfig): void {
   const output = config.output ?? process.stdout
   /* v8 ignore next -- production exit wiring; tests always inject the runtime hooks */
   const exit = config.exit ?? ((code: number): void => { process.exit(code) })
+  /* v8 ignore next -- production process wiring; tests always inject the runtime hooks */
+  const processEvents = config.processEvents ?? process
 
   const evaluationPolicy = config.requireEvaluationPolicy ? ctx.get('sdkEvaluationPolicy') : undefined
   if (config.requireEvaluationPolicy && !evaluationPolicy) throw new Error('Required SDK evaluation policy is unavailable')
   const transport = new JsonRpcLineTransport(input, output)
   const server = new HarnessSdkJsonRpcServer(ctx, transport, {
     maxTokensAsSuccess: resolvedConfig.maxTokensAsSuccess,
+    startupWaitMs: resolvedConfig.startupWaitMs,
+    runtime: observeRuntime(ctx, rootFiber, processEvents, input),
     ...evaluationPolicy === undefined ? {} : { evaluationPolicy },
   })
   // Compositions can order Schedule after its activation handler is installed.

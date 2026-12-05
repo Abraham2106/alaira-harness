@@ -62,7 +62,7 @@ export function acquireGpuLock(path: string, purpose: string, isAlive: (pid: num
       if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
       const holder = readOwner(path)
       if (attempt === 0 && holder !== null && !isAlive(holder.pid)) {
-        try { unlinkSync(path) } catch { /* another process took it first; the retry will see that */ }
+        try { unlinkSync(path) } catch (_staleLockRemovalError) { /* another process took it first; the retry will see that */ }
         continue
       }
       throw new GpuLockError(holder, holder === null
