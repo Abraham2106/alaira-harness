@@ -1,0 +1,3232 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/process/2026-07-21-serial-cross-platform-ci-reference.md",
+      "blob": "41b6666d6b40c16fa243853827f826af9f886008",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Historical status metadata is not current CI evidence."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify both locale links resolve; use the opposite locale in each document."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "An independent completeness oracle is useful even when required jobs pass; graph parity can be tested separately."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Separate elapsed-time performance goals from correctness timeouts; judge based on completed runs."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Build an unsharded serial aggregate inventory check per selected platform."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Diagnostic kernel evidence versus required merge capacity is a tradeoff, not an infrastructure permission."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Check workflow trigger split and verdict dependencies structurally."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Assert unsharded references use single-worker and serial gate environment configuration."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Verify POSIX backend exclusion is narrow and portable suites still run on Windows."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Check macOS selects forks without losing inventory and other lanes retain intended pools, then qualify historical crash claim separately."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Check real-kernel matrix triggers only on approved reference events and never becomes a required PR dependency unintentionally."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Ensure diagnostic/reference jobs are not checked as required merges; performance separately uses timestamp evidence."
+        ],
+        [
+          31,
+          31,
+          "needs-review",
+          "Historical runner labels and disabled jobs need current workflow/config comparison rather than static instructions."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Latency target as deadline discards measurement evidence; justify exceptions based on the actual workload."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Independent serial graph can catch correlated concurrent inventory errors; this rationale is not derivable from YAML."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Decide PR-wide reference costs separately from completeness of required Linux/Windows coverage."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Master-only diagnostics accept a different detection window from blocking checks."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Separate named jobs improve inspectability over another selection matrix."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Independent runner resilience versus resource cost is a deployment decision."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Deliberately duplicated setup trades authoring cost for readable complete lane commands."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Use platform failure to classify supported scope, not to justify silently weakening checks."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Accepted post-merge detection delay is a risk decision for real-kernel coverage."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Coverage ownership and startup trade-off accompany measurable platform test inventories."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Record elapsed time from completed hosted jobs and capture warnings without lowering correctness checks."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-07-21-serial-cross-platform-ci-reference.zh.md",
+      "blob": "8a725acc3be5c1cbb47a7172799042d735a600d6",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Historical status metadata is not current CI evidence."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "验证中文串行 CI 说明链接至英文同伴。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "An independent completeness oracle is useful even when required jobs pass; graph parity can be tested separately."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Separate elapsed-time performance goals from correctness timeouts; judge based on completed runs."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Build an unsharded serial aggregate inventory check per selected platform."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Diagnostic kernel evidence versus required merge capacity is a tradeoff, not an infrastructure permission."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Check workflow trigger split and verdict dependencies structurally."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Assert unsharded references use single-worker and serial gate environment configuration."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Verify POSIX backend exclusion is narrow and portable suites still run on Windows."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Check macOS selects forks without losing inventory and other lanes retain intended pools, then qualify historical crash claim separately."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Check real-kernel matrix triggers only on approved reference events and never becomes a required PR dependency unintentionally."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Ensure diagnostic/reference jobs are not checked as required merges; performance separately uses timestamp evidence."
+        ],
+        [
+          31,
+          31,
+          "needs-review",
+          "运行器现状和禁用作业应由固定工作流与实际运行证据确认，不沿用旧清单。"
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Latency target as deadline discards measurement evidence; justify exceptions based on the actual workload."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Independent serial graph can catch correlated concurrent inventory errors; this rationale is not derivable from YAML."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Decide PR-wide reference costs separately from completeness of required Linux/Windows coverage."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Master-only diagnostics accept a different detection window from blocking checks."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Separate named jobs improve inspectability over another selection matrix."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Independent runner resilience versus resource cost is a deployment decision."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Deliberately duplicated setup trades authoring cost for readable complete lane commands."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Use platform failure to classify supported scope, not to justify silently weakening checks."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Accepted post-merge detection delay is a risk decision for real-kernel coverage."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Coverage ownership and startup trade-off accompany measurable platform test inventories."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Record elapsed time from completed hosted jobs and capture warnings without lowering correctness checks."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-07-26-ci-failover-runbook.md",
+      "blob": "29ee652acda5665f5aaf1a11a2d1f2c3e3e255e3",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Document status does not establish present infrastructure readiness."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify counterpart link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Recovery without requiring the already-blocked merge motivates independent failover; live runner inventories need verification."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "ci-workflow.spec.ts is the seam to validate platform selection, bounded workers, dependency jobs and trusted-event predicates."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "A cancelled drill is not readiness evidence; assess completed run age and source revision with policy context."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Test rehearsal routing and trusted-event eligibility separately from protected publication; no actual external operation is needed."
+        ],
+        [
+          23,
+          23,
+          "needs-review",
+          "Historical shared VM inventory needs current operator evidence; do not load actual host state during prose audit."
+        ],
+        [
+          27,
+          27,
+          "needs-review",
+          "Runner instance count, machine size and image tools require current deployment inventory rather than stale documentation."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Toggle independent mock runner selections and verify one platform does not redirect the other."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Changing live routing is an operator action requiring authorization; static configuration tests can prove allowed values only."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Handling stuck queued jobs depends on observed service behavior and current incident approval; do not automatically cancel or retrigger."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Test expected worker budgets and cache strategy for a mocked failover variant."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Verify trusted-event check excludes the intended dependency automation from persistent workers without assuming ephemeral pools use the same rules."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Writer-level routing authority is a security governance decision; current repository permissions must be separately verified."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Workload capacity can be modeled from trusted job counts and measured timelines rather than replaying unrelated jobs."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Return to normal runner selection requires an authorized operator decision; a fixture can check fallback matrix without live changes."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Persistent-runner trust scope requires a security owner decision; test current configuration defensively without operational evasion detail."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Requiring a merge during a required-worker outage would block restoration; recovery design keeps controls separate."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Always-on standby would trade one availability dependency for another; reversible failover is the policy choice."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Capacity readiness depends on completed, relevant drills, not a prose claim about current pools."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-07-26-ci-failover-runbook.zh.md",
+      "blob": "57e4e4748e0a30b33f70160d4d63df8ccde7a416",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Document status does not establish present infrastructure readiness."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "检查中文故障切换指引返回英文版本。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Recovery without requiring the already-blocked merge motivates independent failover; live runner inventories need verification."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "ci-workflow.spec.ts is the seam to validate platform selection, bounded workers, dependency jobs and trusted-event predicates."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "A cancelled drill is not readiness evidence; assess completed run age and source revision with policy context."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Test rehearsal routing and trusted-event eligibility separately from protected publication; no actual external operation is needed."
+        ],
+        [
+          23,
+          23,
+          "needs-review",
+          "Historical shared VM inventory needs current operator evidence; do not load actual host state during prose audit."
+        ],
+        [
+          27,
+          27,
+          "needs-review",
+          "Runner instance count, machine size and image tools require current deployment inventory rather than stale documentation."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Toggle independent mock runner selections and verify one platform does not redirect the other."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Changing live routing is an operator action requiring authorization; static configuration tests can prove allowed values only."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Handling stuck queued jobs depends on observed service behavior and current incident approval; do not automatically cancel or retrigger."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Test expected worker budgets and cache strategy for a mocked failover variant."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Verify trusted-event check excludes the intended dependency automation from persistent workers without assuming ephemeral pools use the same rules."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "仓库写者和流水线权限是部署治理问题，不从旧文推断现行控制，也不去更改生产配置。"
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Workload capacity can be modeled from trusted job counts and measured timelines rather than replaying unrelated jobs."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Return to normal runner selection requires an authorized operator decision; a fixture can check fallback matrix without live changes."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "自托管池的授权范围由安全所有者审查；仅验证当前工作流中的静态防护，不复现绕过。"
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Requiring a merge during a required-worker outage would block restoration; recovery design keeps controls separate."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Always-on standby would trade one availability dependency for another; reversible failover is the policy choice."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Capacity readiness depends on completed, relevant drills, not a prose claim about current pools."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-07-30-generated-third-party-notices.md",
+      "blob": "5c6029aac73e6e0a80c4f67dfb68d6c5f03cc21e",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Note status is not compliance evidence."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify translation peer link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Defining useful distribution disclosure is a legal/product choice; automate manifest completeness without promising compliance sufficiency."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Mechanized generation is justified by anticipated inventory drift."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Generator and input ownership are declared in gen-third-party-notices.ts and manifests."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "gen-third-party-notices.spec.ts byte comparison is the existing freshness gate."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Assert direct packages and separately bundled payload sets match pinned runtime metadata."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Fixture tests should check actual production placement rather than classify by dependency section alone."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Conservative disclosure includes mountable plugins by policy; mechanics can check exported runtime distribution."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Check workspace member expansion and installed-package metadata sync."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Authorization for named upstream software is a narrow owner decision, not a reusable license override or permission to distribute other packages."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Fixture coverage can be read from the generator spec; successful current run needs evidence."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Check exact package identity, preserved license metadata and derived payload membership with stub manifests."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Rejecting manual release-only review trades generator work for durable completeness."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Reusing existing test lane avoids process overhead; measure current overhead rather than assuming permanent zero cost."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Direct-versus-transitive disclosure scope is a usability decision; retain lockfile paths."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Dependency-section tiering is insufficient; test counterexamples rather than retaining a categorical mnemonic alone."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Shipped default assembly is too narrow for optional mounts; policy should err toward full distribution disclosure."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Keep exact authorization exception narrow and represented accurately; do not relabel non-permissive terms."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Monolingual generated root table balances little translatable content and drift; scope behavior is testable."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Assert metadata edit causes stale-notice failure and reports the correct generator task."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Fixture missing metadata and missing install tree fail with actionable remedies instead of silently emitting blank licenses."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Compare new workspace area classification with explicit DEV_ONLY_AREAS rule and documented output."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Test current pinned SDK and payload completeness and Host match before producing notices; distribution approval remains separate."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-07-30-generated-third-party-notices.zh.md",
+      "blob": "954820e257e68a0cb3dcbc7bfc013f9012047546",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Note status is not compliance evidence."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "检查中文第三方披露决策的英文同伴链接。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Defining useful distribution disclosure is a legal/product choice; automate manifest completeness without promising compliance sufficiency."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Mechanized generation is justified by anticipated inventory drift."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Generator and input ownership are declared in gen-third-party-notices.ts and manifests."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "gen-third-party-notices.spec.ts byte comparison is the existing freshness gate."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Assert direct packages and separately bundled payload sets match pinned runtime metadata."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Fixture tests should check actual production placement rather than classify by dependency section alone."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Conservative disclosure includes mountable plugins by policy; mechanics can check exported runtime distribution."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Check workspace member expansion and installed-package metadata sync."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "单一供应商例外不是普遍发布许可。实际分发和许可范围须由授权记录与维护者确认。"
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Fixture coverage can be read from the generator spec; successful current run needs evidence."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Check exact package identity, preserved license metadata and derived payload membership with stub manifests."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Rejecting manual release-only review trades generator work for durable completeness."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Reusing existing test lane avoids process overhead; measure current overhead rather than assuming permanent zero cost."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Direct-versus-transitive disclosure scope is a usability decision; retain lockfile paths."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Dependency-section tiering is insufficient; test counterexamples rather than retaining a categorical mnemonic alone."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Shipped default assembly is too narrow for optional mounts; policy should err toward full distribution disclosure."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Keep exact authorization exception narrow and represented accurately; do not relabel non-permissive terms."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Monolingual generated root table balances little translatable content and drift; scope behavior is testable."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Assert metadata edit causes stale-notice failure and reports the correct generator task."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Fixture missing metadata and missing install tree fail with actionable remedies instead of silently emitting blank licenses."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Compare new workspace area classification with explicit DEV_ONLY_AREAS rule and documented output."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "用虚拟 SDK 清单验证版本和配套制品对应，保留许可分类，不把通过校验解读成新的分发批准。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-08-02-native-github-stacks-and-optional-rebases.md",
+      "blob": "b9e9402f1307f45058695eb75035076fcb851a1c",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Status is a note marker and no proof of live GitHub support."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify translated counterpart link."
+        ],
+        [
+          7,
+          7,
+          "needs-review",
+          "Supersession needs a retained link to current rerere policy; don't enforce mutually inconsistent historical sync preferences."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Native stack identity and service-managed ordering motivate moving beyond ad hoc base links."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "The tradeoff between stable reviewed revisions and official sync benefits requires branch owner judgment."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Trusted authorship and conflict resolution are approval boundaries; run only mock stack metadata checks in audit."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "A mock merge-plan verifier can enforce declared stack prefix and verify each selected PR reaches landed state; no execution implied."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Reject raw forced history edits and check exact expected remote tip in isolated fixture; choice of refresh method depends on current policy."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Require fresh validation evidence tied to changed heads and review state; no automatic publication without authority."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Linked skills/cookbook own workflow; use current verified links, not duplicate landing commands."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Official stack identity versus plain chains is a deliberate interoperability choice."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Restricting all sync after review would sacrifice official behavior; evaluate explicit history approvals separately."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Existing conflict-resolution checkpoints can justify preserving merge commits, subject to latest policy."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Conflicting shared metadata must not be dissolved without explicit owner direction."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "The stack map/CI data reflect external provider state, not enforceable by a repetitive prose summary."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Shared authorship and conflict ownership determine when human approval is needed."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Recheck current review/check states and exact heads after authorized rewrite."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Require evidence gate after stack sync before any affected merge, using metadata-only fixtures."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "The cost of extra merge commits versus preserved checkpoints is an actual decision, not accidental drift."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-08-02-native-github-stacks-and-optional-rebases.zh.md",
+      "blob": "dbfcf227e60de25d0876f313952e872d09789196",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Status is a note marker and no proof of live GitHub support."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "检查中文 stack 决策对应的英文文档。"
+        ],
+        [
+          7,
+          7,
+          "needs-review",
+          "明确保留已被 rerere 决策替代的范围，仅保留仍适用的政策，不混用两份规则。"
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Native stack identity and service-managed ordering motivate moving beyond ad hoc base links."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "The tradeoff between stable reviewed revisions and official sync benefits requires branch owner judgment."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "同作者链、跨仓链及冲突元数据须区分，历史流程不能替代用户已给权限。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "A mock merge-plan verifier can enforce declared stack prefix and verify each selected PR reaches landed state; no execution implied."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Reject raw forced history edits and check exact expected remote tip in isolated fixture; choice of refresh method depends on current policy."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Require fresh validation evidence tied to changed heads and review state; no automatic publication without authority."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Linked skills/cookbook own workflow; use current verified links, not duplicate landing commands."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Official stack identity versus plain chains is a deliberate interoperability choice."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Restricting all sync after review would sacrifice official behavior; evaluate explicit history approvals separately."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Existing conflict-resolution checkpoints can justify preserving merge commits, subject to latest policy."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Conflicting shared metadata must not be dissolved without explicit owner direction."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "The stack map/CI data reflect external provider state, not enforceable by a repetitive prose summary."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Shared authorship and conflict ownership determine when human approval is needed."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Recheck current review/check states and exact heads after authorized rewrite."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Require evidence gate after stack sync before any affected merge, using metadata-only fixtures."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "The cost of extra merge commits versus preserved checkpoints is an actual decision, not accidental drift."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-08-08-native-windows-pull-request-ci.md",
+      "blob": "c7c8be3f26cd4218431d9cacd1080b00db27fd8f",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Historical implementation metadata is not a currently completed verdict."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify both document locale links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Wine/native evidence cover different correctness surfaces; neither proves the other."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Compare native coverage inventory against all supported sources, guarding narrow platform exclusions."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify Wine event scope, checksum gate, confined install and no changed verdict requirements through workflow tests."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Validate native job set, isolated immutable installs, allowed labels and failover selection without changing live infrastructure."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Assert build and process tests gate verdict; diagnostics can warn and coverage remains observable without blocking."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "ci-workflow and coverage-partition fixtures can compare intended Windows workers, source resolution, narrow source coverage ignores and ordering of built observations."
+        ],
+        [
+          23,
+          23,
+          "needs-review",
+          "Historical benchmark trial timings need archived run evidence before treating 16 cores as current optimal."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Portable file fixtures can reproduce corrected basename and alias normalization behavior without reading actual machine paths."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Enforce portable fixture practices with path checks and platform-specific tests only where the interface differs."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Validate watcher identity across aliases and missing descendants plus equivalent non-directory error with synthetic temporary paths."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Probe JSONL native root/path handling and platform-appropriate process/entry behavior in isolated Windows suite."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Assert shutdown races suppress only owned termination and unrelated HMR errors remain visible."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Exercise local tokenizer readiness and recorded tool-schema matching without running external agent actions."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Faster required verdict versus maximal immediate native confidence is a CI policy decision."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Wine cannot replace independent native platform evidence."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Keep observational continue-on-error narrowly applied; test blocking build and visibly failing optional coverage independently."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Preserve supported behavioral evidence rather than excluding uncomfortable fixtures."
+        ],
+        [
+          47,
+          47,
+          "needs-review",
+          "Historical performance and hosted sizing require fresh completed-run comparisons."
+        ],
+        [
+          49,
+          49,
+          "needs-review",
+          "Historical 32/64 core comparisons do not establish present CI capacity or performance."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Assert warning and failure summary remain visible while nonblocking diagnostic result doesn't mutate verdict."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Reusing one build workspace trades elapsed time against resource duplication; assess current evidence."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Two intentionally different topologies need separate interpretation; validate both statically without making them appear equivalent."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-08-08-native-windows-pull-request-ci.zh.md",
+      "blob": "12ffd61a2c5fa31d05ea89d8cfffb5b0558c9b2f",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Historical implementation metadata is not a currently completed verdict."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "检查中文 Windows CI 决策的英文版本链接。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Wine/native evidence cover different correctness surfaces; neither proves the other."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Compare native coverage inventory against all supported sources, guarding narrow platform exclusions."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify Wine event scope, checksum gate, confined install and no changed verdict requirements through workflow tests."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Validate native job set, isolated immutable installs, allowed labels and failover selection without changing live infrastructure."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Assert build and process tests gate verdict; diagnostics can warn and coverage remains observable without blocking."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "用工作流结构与本地夹具核查原生覆盖率、观测步骤顺序及严格限定的例外。"
+        ],
+        [
+          23,
+          23,
+          "needs-review",
+          "Historical benchmark trial timings need archived run evidence before treating 16 cores as current optimal."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Portable file fixtures can reproduce corrected basename and alias normalization behavior without reading actual machine paths."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Enforce portable fixture practices with path checks and platform-specific tests only where the interface differs."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Validate watcher identity across aliases and missing descendants plus equivalent non-directory error with synthetic temporary paths."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Probe JSONL native root/path handling and platform-appropriate process/entry behavior in isolated Windows suite."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Assert shutdown races suppress only owned termination and unrelated HMR errors remain visible."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Exercise local tokenizer readiness and recorded tool-schema matching without running external agent actions."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Faster required verdict versus maximal immediate native confidence is a CI policy decision."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Wine cannot replace independent native platform evidence."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Keep observational continue-on-error narrowly applied; test blocking build and visibly failing optional coverage independently."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Preserve supported behavioral evidence rather than excluding uncomfortable fixtures."
+        ],
+        [
+          47,
+          47,
+          "needs-review",
+          "Historical performance and hosted sizing require fresh completed-run comparisons."
+        ],
+        [
+          49,
+          49,
+          "needs-review",
+          "Historical 32/64 core comparisons do not establish present CI capacity or performance."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "验证观测警告不会改变其他必需判定，且观测失败仍在摘要可见。"
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Reusing one build workspace trades elapsed time against resource duplication; assess current evidence."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Two intentionally different topologies need separate interpretation; validate both statically without making them appear equivalent."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-08-08-unified-github-label-taxonomy.md",
+      "blob": "1748f9b77ed2922035c5e75ac4a2eee047f413d3",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Historical implemented marker is not live label evidence."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Validate translated counterpart."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Intent versus semantic areas should remain separate; relevance cannot be inferred from changed paths."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Native Issue Type and Issue source metadata answer questions distinct from PR labels."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Check count and shape in static/bot policy; evaluate terminal/nonmerged exception separately."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Keep kind schema closed in a tested policy enum."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Kind table heading is formatting."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Markdown alignment adds no policy."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Behavior-changing work uses feature classification; this depends on requested intent, not size."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Deciding incorrect versus intentional behavior requires product context."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Documentation dominant intent is editorial judgment."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Tests-only classification depends on production behavior remaining unchanged even if fixtures are broad."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Cleanup requires behavior preservation, best judged with tests and review."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Dependency changes may be secondary to another objective; distinguish the dominant one."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Deliberate taxonomy evolution and dominant-intent judgment cannot be replaced by count checks."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Test rejected exact reserved aliases and unknown kind names in repository policy."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Durable semantic scope versus incidental paths and parent/child label redundancy is classification judgment."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Graphical, editor and protocol impact boundaries guide reviewer routing; path patterns alone cannot choose."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Planning and executable workflow categories are ownership semantics, not mere string patterns."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Existing artifact grouping should split only for useful independent review."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Generic tool contract area applies to changed interfaces, not automatically every concrete tool."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Hooks/infra/native Windows distinct scopes describe impact rather than file prefix ownership."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Scope and durability of a proposed label require judgment. Repo prose alone does not authorize creating external metadata."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Check Issue Type and optional areas separately from PR kind and Issue-only source namespaces."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Use issue-management policy tests for safe predictable repair and actionable comments only when owner input remains."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Verify migration restores only explicit replacements and never deletes still-used definitions; destructive repository changes need permission."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Namespaced labels reduce semantic ambiguity; used to explain the design rather than infer live labels."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Presence of an arbitrary label is not evidence both classification questions were considered."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Intentional extensibility calls for human judgment alongside validation of label syntax."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Path-based labels overname incidental edits; semantic change scope is an author responsibility."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Split by meaningful independent review dimensions, not every implementation surface."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Product concerns and generic engineering areas may overlap but need evidence of each behavior changed."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "Issue native Type is preferred to duplicate PR labels; automated policy can catch concrete copies."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Deterministic repair safe cases are distinguished from human resolution of ambiguity."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Multiple materially affected domains are meaningful; count validation cannot choose them."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Test repair never overwrites unrelated Issue metadata and obsolete comments retire once violations clear."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-08-08-unified-github-label-taxonomy.zh.md",
+      "blob": "3b221a5f3db43597656f46dfc505cdfda38c75db",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Historical implemented marker is not live label evidence."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "检查中文标签规则的英文链接。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Intent versus semantic areas should remain separate; relevance cannot be inferred from changed paths."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Native Issue Type and Issue source metadata answer questions distinct from PR labels."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Check count and shape in static/bot policy; evaluate terminal/nonmerged exception separately."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Keep kind schema closed in a tested policy enum."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Kind table heading is formatting."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Markdown alignment adds no policy."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Behavior-changing work uses feature classification; this depends on requested intent, not size."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Deciding incorrect versus intentional behavior requires product context."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Documentation dominant intent is editorial judgment."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Tests-only classification depends on production behavior remaining unchanged even if fixtures are broad."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Cleanup requires behavior preservation, best judged with tests and review."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Dependency changes may be secondary to another objective; distinguish the dominant one."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Deliberate taxonomy evolution and dominant-intent judgment cannot be replaced by count checks."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Test rejected exact reserved aliases and unknown kind names in repository policy."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Durable semantic scope versus incidental paths and parent/child label redundancy is classification judgment."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Graphical, editor and protocol impact boundaries guide reviewer routing; path patterns alone cannot choose."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Planning and executable workflow categories are ownership semantics, not mere string patterns."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Existing artifact grouping should split only for useful independent review."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Generic tool contract area applies to changed interfaces, not automatically every concrete tool."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Hooks/infra/native Windows distinct scopes describe impact rather than file prefix ownership."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "是否构成可复用领域需人工判断，旧文并不能给出新的对外修改权限。"
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Check Issue Type and optional areas separately from PR kind and Issue-only source namespaces."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Use issue-management policy tests for safe predictable repair and actionable comments only when owner input remains."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Verify migration restores only explicit replacements and never deletes still-used definitions; destructive repository changes need permission."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Namespaced labels reduce semantic ambiguity; used to explain the design rather than infer live labels."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Presence of an arbitrary label is not evidence both classification questions were considered."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Intentional extensibility calls for human judgment alongside validation of label syntax."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Path-based labels overname incidental edits; semantic change scope is an author responsibility."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Split by meaningful independent review dimensions, not every implementation surface."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Product concerns and generic engineering areas may overlap but need evidence of each behavior changed."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "Issue native Type is preferred to duplicate PR labels; automated policy can catch concrete copies."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Deterministic repair safe cases are distinguished from human resolution of ambiguity."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Multiple materially affected domains are meaningful; count validation cannot choose them."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Test repair never overwrites unrelated Issue metadata and obsolete comments retire once violations clear."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-08-10-event-directed-pr-review-status.md",
+      "blob": "ddb4e0867f61cce853bc59f94471c099d7f68925",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Note status does not establish current workflow behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify counterpart link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Project handoff and upstream mergeability answer different questions; stale review aggregates motivate event semantics."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Rejecting full round reconstruction limits complexity; event transition shape can be tested."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "issue-management policy.test.mjs can verify repeated review requests and submitted changes-request transitions."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Table-test ordinary forward-only transitions, commands, terminal protection and guarded backward transitions."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Probe exact same-repo resolving references, no status invention and absence of scheduler dependency."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "ci-workflow.spec.ts can verify subscribed event split between separate workflows."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Existing test inventory is authoritative in policy/test source, not note prose."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "GitHub aggregate review is insufficient for this workflow handoff; rationale is distinct from state-machine enforcement."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Pure forward progression loses reviewer-return workflow semantics."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Preserving human edits on backward transitions is an authorization/design boundary; back it with tests."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Avoiding redundant events/debounce keeps workflow simple without losing explicit commands."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Check intended workflow transition sequence with repeated reviews and unrelated events, keeping one latest command in local fixtures."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Event-driven projection has residual race/atomicity limits and no repair guarantee; do not imply race resolution from concurrency alone."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-08-10-event-directed-pr-review-status.zh.md",
+      "blob": "ff42c089d3c3c49999f51053bf3230244fada398",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Note status does not establish current workflow behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "检查中文评审状态决策的英文链接。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Project handoff and upstream mergeability answer different questions; stale review aggregates motivate event semantics."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Rejecting full round reconstruction limits complexity; event transition shape can be tested."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "issue-management policy.test.mjs can verify repeated review requests and submitted changes-request transitions."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Table-test ordinary forward-only transitions, commands, terminal protection and guarded backward transitions."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Probe exact same-repo resolving references, no status invention and absence of scheduler dependency."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "ci-workflow.spec.ts can verify subscribed event split between separate workflows."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Existing test inventory is authoritative in policy/test source, not note prose."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "GitHub aggregate review is insufficient for this workflow handoff; rationale is distinct from state-machine enforcement."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Pure forward progression loses reviewer-return workflow semantics."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Preserving human edits on backward transitions is an authorization/design boundary; back it with tests."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Avoiding redundant events/debounce keeps workflow simple without losing explicit commands."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Check intended workflow transition sequence with repeated reviews and unrelated events, keeping one latest command in local fixtures."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "并发策略和人工归属检查降低风险，不保证原子更新或漏事件修复。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-08-10-npm-release-sequences.md",
+      "blob": "68b3b067a9969d2ced84c6a6cb203856eac56f50",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Note marker records historical status rather than publication proof."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify opposite-language counterpart links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "The initial missing registry path is historical context, not current capability or approval."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Separating release families reflects different lifecycle, platform tooling and version ownership."
+        ],
+        [
+          13,
+          13,
+          "needs-review",
+          "Historical private/peer counts need commit-specific verification; range semantics can be tested independently."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Keep the credentialed legacy command outside routine CI and verify artifact validation remains reusable."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Test each family's version, trigger and release graph independently."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Release family table headings are structural labels."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Markdown separator has no publishing rule."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "families.spec.ts can prove public DSH set, private bump-only entries and tag/workflow naming against repository metadata."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Test per-vendor member baseline/tag and isolation of pack versus publish workflow."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Verify native family membership, version policy and tag/workflow independently."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Check publishConfig.access per packaged manifest and reject overriding route flags without calling a registry."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Test bump writes in a temporary fake workspace and protected workflows do not require source write; tag/publication require explicit authorization."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Verify root/public/private version coherence and prerelease tag mapping through helper tests."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Compare SemVer precedence independent of mutable dist-tags with deterministic version fixtures."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Test higher-of-manifest/tag version calculation and patch advancement without contacting registry."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Package-history table header is presentation."
+        ],
+        [
+          44,
+          44,
+          "code-restatement",
+          "Markdown divider has no release authority."
+        ],
+        [
+          45,
+          45,
+          "needs-review",
+          "Historic Cordis first publication version requires release artifact/registry receipt, not merely a tag."
+        ],
+        [
+          46,
+          46,
+          "needs-review",
+          "Historic Cordis Loader first publication number needs committed release evidence."
+        ],
+        [
+          47,
+          47,
+          "needs-review",
+          "Historic Cosmokit version transition should be tied to exact upstream and first artifact records."
+        ],
+        [
+          48,
+          48,
+          "needs-review",
+          "Historic Schemastery first publication needs artifact or immutable release evidence."
+        ],
+        [
+          49,
+          49,
+          "needs-review",
+          "Historic Cordis HMR publication claim requires evidence independent of current manifest."
+        ],
+        [
+          50,
+          50,
+          "needs-review",
+          "Historic Include package publication number should be verified from archived release evidence."
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "Historic Timer package publication number requires initial published artifact evidence."
+        ],
+        [
+          52,
+          52,
+          "needs-review",
+          "Historic Group package listed version needs a release receipt or historical pack evidence."
+        ],
+        [
+          53,
+          53,
+          "needs-review",
+          "Historic Console Logger first publication number should not be inferred from version tag alone."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Test continued version uniqueness across resync and stable/prerelease ordering and retain family-specific dist-tag default."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Verify bump plans complete vendored membership and all distinct per-member version sequences, irrespective of directory diff."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Version reservation and observed publication completion are distinct operator evidence."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Verify packaged Cordis exports corresponding src files for every advertised public path."
+        ],
+        [
+          65,
+          65,
+          "needs-review",
+          "Historical assertion no local publishing path needs scope against legacy baseline script; current protected workflow does not grant authority."
+        ],
+        [
+          67,
+          67,
+          "code-restatement",
+          "Registry state table headings introduce later cases."
+        ],
+        [
+          68,
+          68,
+          "code-restatement",
+          "Markdown separator only."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Simulate absent package/version and assert only intended planned upload is requested in a stub."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Compare exact integrity for identical re-run and assert no write is attempted."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Simulate mismatched existing bytes and assert fail-before-write."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "publisher tests should verify rerun idempotence and no successful merge of differing same-version artifacts."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Test native publisher shares same integrity/idempotence behavior through local registry stubs only."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Mock throttled/failing registry responses, monotonic clock and observed landed writes; do not make external attempts."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Probe dist-tag validation/preflight across every packed member and unable-to-confirm outcomes, no uploads or automatic retag."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Host coordination and approval remain necessary because check and tag updates aren't one atomic action; verify prerelease isolation in artifact metadata."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "check-workspace-constraints can enforce exact versus tilde by dependency target; ABI stability is separately reviewed."
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "Workspace graph/range check and fixer are implemented in checked-in scripts, not a manual classification list."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "Published-face dependency roster and rules derive from verify-package-dependencies plus its owning note."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Measuring loopback metadata can be useful without setting unstable aggregate time thresholds; command definitions belong to package scripts."
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "Optional means installed absence must not break unrelated startup; consumer motivation complements tool enforcement."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "verify-optional-dependency-imports.spec.ts should pin bound type-only imports, value/re-export/deferred loads and scope."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Dynamic loading does not erase dependency availability; choose type-only or explicitly handled runtime optionality based on actual feature."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "verify-package-dependencies tests can recognize literal lazy require as a runtime edge and validate failure/cache semantics separately."
+        ],
+        [
+          107,
+          107,
+          "judgment",
+          "Family class and workflow composition encode different release semantics without coupling every change to common core."
+        ],
+        [
+          109,
+          109,
+          "code-restatement",
+          "Domain-object table titles are presentation."
+        ],
+        [
+          110,
+          110,
+          "code-restatement",
+          "Divider has no executable requirement."
+        ],
+        [
+          111,
+          111,
+          "code-restatement",
+          "ReleaseFamily owns membership and naming/version/payload contract in source."
+        ],
+        [
+          112,
+          112,
+          "code-restatement",
+          "ReleaseMember is the source manifest/directory record shape."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Test dependency ordering, name tie breaks, installed cycle rejection and explicit unorderable peer handling."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Test fresh pack directory contents and stable ordering metadata without uploading anything."
+        ],
+        [
+          115,
+          115,
+          "mechanically-enforceable",
+          "Verify tag family, checked payload and printed deterministic order in local helpers."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "verify-packed-install.spec.ts can test isolated cache and consumer execution against synthetic tarballs."
+        ],
+        [
+          117,
+          117,
+          "code-restatement",
+          "The publish state cases derive from checked-in publisher and spec."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Import test ensures guarded modules have no spawn/read/write effects at import time."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Inspect source/maps tarball layout for DSH and expected vendor retention from manifests."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Verify full pack ordering/artifact boundaries before release; one artifact does not prove remote publication is atomic."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "Check pack workflows credential-free and publication workflow separately scoped to authorized events; no workflow changes or dispatch."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Test DSH installed probe takes vendor pack outputs explicitly without leaking private registry or production credentials."
+        ],
+        [
+          130,
+          130,
+          "mechanically-enforceable",
+          "Verify portable install rehearsal does not claim native optional payload conformance; test platform package coverage independently."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "Ensure failed local install preserves enough sanitized diagnostic context without disclosing registry credentials."
+        ],
+        [
+          136,
+          136,
+          "code-restatement",
+          "Historical change-log table labels only organize rows."
+        ],
+        [
+          137,
+          137,
+          "code-restatement",
+          "Markdown separator carries no state."
+        ],
+        [
+          138,
+          138,
+          "code-restatement",
+          "Public release manifest shape derives from current package fields; don't apply old migration commands."
+        ],
+        [
+          139,
+          139,
+          "needs-review",
+          "Historic universal member list conflicts with current private exceptions; test actual family selection."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "Workspace reference rules already owned by constraint checker and package manifests."
+        ],
+        [
+          141,
+          141,
+          "needs-review",
+          "Historic root instructions need current source comparison rather than explaining an already completed migration as action."
+        ],
+        [
+          142,
+          142,
+          "code-restatement",
+          "Vendored source payload is verifiable from manifest and export inventory; README adds history, not runtime authority."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "Verify native access settings and no undesired CLI override from emitted workflow."
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "Version identifiers based on pre-bump commit IDs conflict with keeping source of release version at the published commit."
+        ],
+        [
+          149,
+          149,
+          "judgment",
+          "Tag versus separate ledger trades single recorded commit reference against maintaining another mutable state copy."
+        ],
+        [
+          151,
+          151,
+          "judgment",
+          "Per-member tags convey real package version better than opaque event serials once publisher verifies registry state."
+        ],
+        [
+          153,
+          153,
+          "judgment",
+          "Independent vendor lines preserve upstream lineage and compatibility."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Release all vendored members intentionally because changed bytes may not follow directory diff; costs extra version transitions."
+        ],
+        [
+          157,
+          157,
+          "judgment",
+          "Skipping same version alone misses mismatched bytes; preserve integrity rationale alongside tests."
+        ],
+        [
+          159,
+          159,
+          "judgment",
+          "Cost of local registry rehearsal is judged against what installed artifacts and metadata fixtures establish; do not conflate unpacking and solving."
+        ],
+        [
+          161,
+          161,
+          "judgment",
+          "Import closure misses mountable packages chosen at runtime; distribution is a product decision."
+        ],
+        [
+          163,
+          163,
+          "judgment",
+          "Keep credential-free pack separate from protected publishing rather than extending historical combined command."
+        ],
+        [
+          165,
+          165,
+          "judgment",
+          "Separating workflow YAML by family reduces conditional complexity, not a correctness guarantee by itself."
+        ],
+        [
+          167,
+          167,
+          "judgment",
+          "Publication-only dependency rewriting reduces local reproducibility and obscures effective release metadata."
+        ],
+        [
+          169,
+          169,
+          "judgment",
+          "Automated source version pushes require write authority and conflict handling; design reserves those operations."
+        ],
+        [
+          173,
+          173,
+          "mechanically-enforceable",
+          "Run import side-effect checks and helper tests for tags, ordering, versions and payload independently of release execution."
+        ],
+        [
+          175,
+          175,
+          "mechanically-enforceable",
+          "Credential-free pack/probe validation can assert built package reaches its version command in local throwaway consumer; doesn't prove production publish."
+        ],
+        [
+          177,
+          177,
+          "code-restatement",
+          "Tradeoff lead-in contributes no separate rule."
+        ],
+        [
+          179,
+          179,
+          "judgment",
+          "Release action and registry completion need separate verified outcomes; a tag alone is not delivery."
+        ],
+        [
+          180,
+          180,
+          "mechanically-enforceable",
+          "Check full required tag history before computing vendor baseline and fail closed on insufficient history."
+        ],
+        [
+          181,
+          181,
+          "needs-review",
+          "Historical changed-declaration count needs diff evidence; effective workspace-versus-packed range behavior should come from tests."
+        ],
+        [
+          182,
+          182,
+          "needs-review",
+          "Historical private install/access and unshipped native assumptions require current manifest/artifact checks; do not request production credentials."
+        ],
+        [
+          183,
+          183,
+          "judgment",
+          "Host identity and repository metadata mismatch need owner-coordinated release policy; verify committed metadata separate from live claims."
+        ],
+        [
+          184,
+          184,
+          "needs-review",
+          "Reproducibility is not established by this assumption; controlled two-pack test needs measured byte/integrity evidence."
+        ],
+        [
+          185,
+          185,
+          "mechanically-enforceable",
+          "Simulate old artifact against current channel/version and verify intentional tag protections; never mutate real dist-tags in audit."
+        ],
+        [
+          186,
+          186,
+          "judgment",
+          "Initial full-family rollout risk motivates authorized prerelease rehearsal; historic concern is not a publish instruction."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-08-10-npm-release-sequences.zh.md",
+      "blob": "d3437eecaeec50b477268ee5af0f2acc0796d328",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Note marker records historical status rather than publication proof."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "核实中文迁回英文 ADR 的链接，而不是自链接。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "The initial missing registry path is historical context, not current capability or approval."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Separating release families reflects different lifecycle, platform tooling and version ownership."
+        ],
+        [
+          13,
+          13,
+          "needs-review",
+          "历史包数量和 peer 统计需要对应提交证据；依赖区间语义另外可用本地测试验证。"
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Keep the credentialed legacy command outside routine CI and verify artifact validation remains reusable."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Test each family's version, trigger and release graph independently."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Release family table headings are structural labels."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Markdown separator has no publishing rule."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "families.spec.ts can prove public DSH set, private bump-only entries and tag/workflow naming against repository metadata."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Test per-vendor member baseline/tag and isolation of pack versus publish workflow."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Verify native family membership, version policy and tag/workflow independently."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "扫描打包清单确认各发布族权限字段和工作流不覆盖它，不调用 registry。"
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Test bump writes in a temporary fake workspace and protected workflows do not require source write; tag/publication require explicit authorization."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Verify root/public/private version coherence and prerelease tag mapping through helper tests."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Compare SemVer precedence independent of mutable dist-tags with deterministic version fixtures."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Test higher-of-manifest/tag version calculation and patch advancement without contacting registry."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Package-history table header is presentation."
+        ],
+        [
+          44,
+          44,
+          "code-restatement",
+          "Markdown divider has no release authority."
+        ],
+        [
+          45,
+          45,
+          "needs-review",
+          "Historic Cordis first publication version requires release artifact/registry receipt, not merely a tag."
+        ],
+        [
+          46,
+          46,
+          "needs-review",
+          "Historic Cordis Loader first publication number needs committed release evidence."
+        ],
+        [
+          47,
+          47,
+          "needs-review",
+          "Historic Cosmokit version transition should be tied to exact upstream and first artifact records."
+        ],
+        [
+          48,
+          48,
+          "needs-review",
+          "Historic Schemastery first publication needs artifact or immutable release evidence."
+        ],
+        [
+          49,
+          49,
+          "needs-review",
+          "Historic Cordis HMR publication claim requires evidence independent of current manifest."
+        ],
+        [
+          50,
+          50,
+          "needs-review",
+          "Historic Include package publication number should be verified from archived release evidence."
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "Historic Timer package publication number requires initial published artifact evidence."
+        ],
+        [
+          52,
+          52,
+          "needs-review",
+          "Historic Group package listed version needs a release receipt or historical pack evidence."
+        ],
+        [
+          53,
+          53,
+          "needs-review",
+          "Historic Console Logger first publication number should not be inferred from version tag alone."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Test continued version uniqueness across resync and stable/prerelease ordering and retain family-specific dist-tag default."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Verify bump plans complete vendored membership and all distinct per-member version sequences, irrespective of directory diff."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Version reservation and observed publication completion are distinct operator evidence."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Verify packaged Cordis exports corresponding src files for every advertised public path."
+        ],
+        [
+          65,
+          65,
+          "needs-review",
+          "中文“没有本机路径”要对照旧 baseline 脚本和当前保护型流程；不能当作授权。"
+        ],
+        [
+          67,
+          67,
+          "code-restatement",
+          "Registry state table headings introduce later cases."
+        ],
+        [
+          68,
+          68,
+          "code-restatement",
+          "Markdown separator only."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Simulate absent package/version and assert only intended planned upload is requested in a stub."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Compare exact integrity for identical re-run and assert no write is attempted."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Simulate mismatched existing bytes and assert fail-before-write."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "publisher tests should verify rerun idempotence and no successful merge of differing same-version artifacts."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Test native publisher shares same integrity/idempotence behavior through local registry stubs only."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "用虚拟 registry 响应和假时钟测退避、查重及失败后实际上已写入的结果。"
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Probe dist-tag validation/preflight across every packed member and unable-to-confirm outcomes, no uploads or automatic retag."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "标签预检并非原子预留；未经明确授权不要更改标签，预发布隔离可用包清单验证。"
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "check-workspace-constraints can enforce exact versus tilde by dependency target; ABI stability is separately reviewed."
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "Workspace graph/range check and fixer are implemented in checked-in scripts, not a manual classification list."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "Published-face dependency roster and rules derive from verify-package-dependencies plus its owning note."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Measuring loopback metadata can be useful without setting unstable aggregate time thresholds; command definitions belong to package scripts."
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "Optional means installed absence must not break unrelated startup; consumer motivation complements tool enforcement."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "用现有 gate 夹具检查 type-only、值导入、re-export 和延迟导入在两种编译侧的解析。"
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Dynamic loading does not erase dependency availability; choose type-only or explicitly handled runtime optionality based on actual feature."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "verify-package-dependencies tests can recognize literal lazy require as a runtime edge and validate failure/cache semantics separately."
+        ],
+        [
+          107,
+          107,
+          "judgment",
+          "Family class and workflow composition encode different release semantics without coupling every change to common core."
+        ],
+        [
+          109,
+          109,
+          "code-restatement",
+          "Domain-object table titles are presentation."
+        ],
+        [
+          110,
+          110,
+          "code-restatement",
+          "Divider has no executable requirement."
+        ],
+        [
+          111,
+          111,
+          "code-restatement",
+          "ReleaseFamily owns membership and naming/version/payload contract in source."
+        ],
+        [
+          112,
+          112,
+          "code-restatement",
+          "ReleaseMember is the source manifest/directory record shape."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Test dependency ordering, name tie breaks, installed cycle rejection and explicit unorderable peer handling."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Test fresh pack directory contents and stable ordering metadata without uploading anything."
+        ],
+        [
+          115,
+          115,
+          "mechanically-enforceable",
+          "Verify tag family, checked payload and printed deterministic order in local helpers."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "verify-packed-install.spec.ts can test isolated cache and consumer execution against synthetic tarballs."
+        ],
+        [
+          117,
+          117,
+          "code-restatement",
+          "The publish state cases derive from checked-in publisher and spec."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Import test ensures guarded modules have no spawn/read/write effects at import time."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Inspect source/maps tarball layout for DSH and expected vendor retention from manifests."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Verify full pack ordering/artifact boundaries before release; one artifact does not prove remote publication is atomic."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "检查无凭据 pack 与受保护发布的事件边界，不触发实际工作流。"
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Test DSH installed probe takes vendor pack outputs explicitly without leaking private registry or production credentials."
+        ],
+        [
+          130,
+          130,
+          "mechanically-enforceable",
+          "Verify portable install rehearsal does not claim native optional payload conformance; test platform package coverage independently."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "Ensure failed local install preserves enough sanitized diagnostic context without disclosing registry credentials."
+        ],
+        [
+          136,
+          136,
+          "code-restatement",
+          "Historical change-log table labels only organize rows."
+        ],
+        [
+          137,
+          137,
+          "code-restatement",
+          "Markdown separator carries no state."
+        ],
+        [
+          138,
+          138,
+          "code-restatement",
+          "Public release manifest shape derives from current package fields; don't apply old migration commands."
+        ],
+        [
+          139,
+          139,
+          "needs-review",
+          "Historic universal member list conflicts with current private exceptions; test actual family selection."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "Workspace reference rules already owned by constraint checker and package manifests."
+        ],
+        [
+          141,
+          141,
+          "needs-review",
+          "Historic root instructions need current source comparison rather than explaining an already completed migration as action."
+        ],
+        [
+          142,
+          142,
+          "code-restatement",
+          "Vendored source payload is verifiable from manifest and export inventory; README adds history, not runtime authority."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "Verify native access settings and no undesired CLI override from emitted workflow."
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "Version identifiers based on pre-bump commit IDs conflict with keeping source of release version at the published commit."
+        ],
+        [
+          149,
+          149,
+          "judgment",
+          "Tag versus separate ledger trades single recorded commit reference against maintaining another mutable state copy."
+        ],
+        [
+          151,
+          151,
+          "judgment",
+          "Per-member tags convey real package version better than opaque event serials once publisher verifies registry state."
+        ],
+        [
+          153,
+          153,
+          "judgment",
+          "Independent vendor lines preserve upstream lineage and compatibility."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Release all vendored members intentionally because changed bytes may not follow directory diff; costs extra version transitions."
+        ],
+        [
+          157,
+          157,
+          "judgment",
+          "Skipping same version alone misses mismatched bytes; preserve integrity rationale alongside tests."
+        ],
+        [
+          159,
+          159,
+          "judgment",
+          "Cost of local registry rehearsal is judged against what installed artifacts and metadata fixtures establish; do not conflate unpacking and solving."
+        ],
+        [
+          161,
+          161,
+          "judgment",
+          "Import closure misses mountable packages chosen at runtime; distribution is a product decision."
+        ],
+        [
+          163,
+          163,
+          "judgment",
+          "Keep credential-free pack separate from protected publishing rather than extending historical combined command."
+        ],
+        [
+          165,
+          165,
+          "judgment",
+          "Separating workflow YAML by family reduces conditional complexity, not a correctness guarantee by itself."
+        ],
+        [
+          167,
+          167,
+          "judgment",
+          "Publication-only dependency rewriting reduces local reproducibility and obscures effective release metadata."
+        ],
+        [
+          169,
+          169,
+          "judgment",
+          "Automated source version pushes require write authority and conflict handling; design reserves those operations."
+        ],
+        [
+          173,
+          173,
+          "mechanically-enforceable",
+          "Run import side-effect checks and helper tests for tags, ordering, versions and payload independently of release execution."
+        ],
+        [
+          175,
+          175,
+          "mechanically-enforceable",
+          "Credential-free pack/probe validation can assert built package reaches its version command in local throwaway consumer; doesn't prove production publish."
+        ],
+        [
+          177,
+          177,
+          "code-restatement",
+          "Tradeoff lead-in contributes no separate rule."
+        ],
+        [
+          179,
+          179,
+          "judgment",
+          "Release action and registry completion need separate verified outcomes; a tag alone is not delivery."
+        ],
+        [
+          180,
+          180,
+          "mechanically-enforceable",
+          "Check full required tag history before computing vendor baseline and fail closed on insufficient history."
+        ],
+        [
+          181,
+          181,
+          "needs-review",
+          "Historical changed-declaration count needs diff evidence; effective workspace-versus-packed range behavior should come from tests."
+        ],
+        [
+          182,
+          182,
+          "needs-review",
+          "Historical private install/access and unshipped native assumptions require current manifest/artifact checks; do not request production credentials."
+        ],
+        [
+          183,
+          183,
+          "judgment",
+          "Host identity and repository metadata mismatch need owner-coordinated release policy; verify committed metadata separate from live claims."
+        ],
+        [
+          184,
+          184,
+          "needs-review",
+          "字节可复现性必须有受控重复打包与哈希证据，历史假设不是实测。"
+        ],
+        [
+          185,
+          185,
+          "mechanically-enforceable",
+          "用替身验证旧制品不会错误变更当前发布标签；不操作真实 registry。"
+        ],
+        [
+          186,
+          186,
+          "judgment",
+          "Initial full-family rollout risk motivates authorized prerelease rehearsal; historic concern is not a publish instruction."
+        ]
+      ]
+    }
+  ]
+}

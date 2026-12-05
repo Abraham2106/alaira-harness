@@ -1,0 +1,1156 @@
+{
+  "files": [
+    {
+      "path": "alaira-core/README.md",
+      "blob": "946c9f2ed23ebb1c789114e36dfe9e7a130fee5d",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "package.json engines and check-imports.mjs define runtime and dependency contract; keep upstream onboarding link."
+        ],
+        [
+          9,
+          18,
+          "code-restatement",
+          "Module tree and architecture.json are canonical; regenerate a module inventory instead of a standing maintenance instruction."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Connector versus core responsibility is a boundary choice; no universal check of deployment-specific data."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Temporary paths do not supply confinement; do not infer untrusted workload authorization."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "hosts/dsh-sdk/evaluator.ts rejects unsupported settings; dsh-sdk-delegation.test.ts checks accounting scope."
+        ],
+        [
+          22,
+          22,
+          "needs-review",
+          "Fingerprint limitation is too broad: evaluator now pins trusted overlays and bytes in some modes; compare mode before editing."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "tasks/isolation.ts and dsh-sdk-docker.test.ts enforce image/runtime path checks and reserve-before-launch; no full crash recovery."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Capabilities still absent and Docker trust limits matter to users; retain at the interface or document unsupported modes."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "dsh-sdk-docker.test.ts checks exact deployment match; pinning does not attest deployment or meter R3."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "launcher.test.ts and gate.test.ts prove ordinary paths reject unavailable audit; eval launcher does not publish profiles."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "packages/sdk/server/tests/evaluation-audit.spec.ts tests disposed owner and shutdown failure; underlying plugin failures can be unobservable."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "launcher.test.ts requires scoped receipts for embedding; gate.test.ts checks violations and incomplete audit."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Trusted host must independently own runtime and isolation; protocol support does not grant authority."
+        ],
+        [
+          38,
+          40,
+          "code-restatement",
+          "src/gate policy-description API and its contract are canonical; separate descriptions from runtime enablement."
+        ],
+        [
+          44,
+          49,
+          "code-restatement",
+          "package.json scripts and check-imports.mjs are executable sources; retain a concise discoverability link."
+        ],
+        [
+          51,
+          54,
+          "judgment",
+          "Optional SDK checkout/Docker instructions give operator setup and limits not guaranteed by a standard CI run."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Declaration emit plus sync-types.mjs --check now runs in CI on audit branch; local regeneration still needs an entrypoint."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Gate tests and launcher/pointer implementation check writer fencing and exact ledger publication; not a proof for external writers."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Controlled crash/recovery guarantee and explicit lack of two-file or power-loss atomicity should remain visible."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Catalog and campaign-evaluator tests check exact keys, immutable plans and reconstructed partition members."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Campaign acceptance and lineage tests cover exact marks and existing IDs; derive cursor semantics from implementation."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Loop self-improving tests cover resume stops, preserved observed cost and evidence settlement."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Campaign evaluator and launcher tests cover independent reservations, cap, per-partition scheduling and admission failure."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Campaign evidence store schema and tests enforce content-free receipt fields and v1-to-v2 compatibility."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Sealed rollback tests bind source and target verification marks and reject stale same-content evidence."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Launcher embedding and SDK tests cover pinned concurrency and cleanup preserving cost without certifying success."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Campaign journal tests cover prefix and rewind; no external anchor after reopening, so retain that limitation."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Launcher/gpu-lock and campaign controller tests cover exclusive ownership of shared campaigns."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "Profile snapshot/archive tests verify copied bytes and clean partial output."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Profile archive tests cover no replacement and publication ordering; durability claim explicitly excludes power loss."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Profile identity registration tests distinguish pointer, writer reservation and validation against actual archived model."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Overlay behavior tested for verification before registration and reverse compensation."
+        ],
+        [
+          89,
+          89,
+          "mechanically-enforceable",
+          "Gate and campaign tests reject missing baseline coverage; canonical model-token-cost validation distinguishes unknown usage."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Campaign/gate tests bind the promoted artifact to the verified archive and accepted source mark."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "Campaign resume and journal source define recovery from a previously verified snapshot."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/00-INICIO.md",
+      "blob": "7f01c957c1d7386e63f03a8d589e5276da19d705",
+      "claims": [
+        [
+          3,
+          7,
+          "judgment",
+          "Paused design; points at roadmap, not current normative authority. Do not execute historical phase prompts."
+        ],
+        [
+          11,
+          22,
+          "judgment",
+          "Records the original product-versus-RSI goal and planned work; source and current roadmap decide present capability."
+        ],
+        [
+          26,
+          30,
+          "judgment",
+          "Teaching/navigation rather than enforceable behavior; not needed in initial context."
+        ],
+        [
+          34,
+          37,
+          "judgment",
+          "Scoped original work and authority over held-out data; actual import boundaries and overlap are separate gates."
+        ],
+        [
+          38,
+          39,
+          "mechanically-enforceable",
+          "src/evals/stats.ts, cost.ts and check-imports.mjs encode denominator, cost completeness and dependency rules."
+        ],
+        [
+          40,
+          40,
+          "needs-review",
+          "Architecture guard does not claim to enforce all implicit clock/randomness/fetch operations."
+        ],
+        [
+          41,
+          44,
+          "judgment",
+          "External actions, private sessions, commit granularity and evidence language require authority and judgment."
+        ],
+        [
+          48,
+          75,
+          "needs-review",
+          "Historic one-off snapshot recipe assumes an old worktree and dirty branch; not a standing operation."
+        ],
+        [
+          79,
+          86,
+          "judgment",
+          "Historical rebase guidance; do not infer permission or reuse the old checkout assumptions."
+        ],
+        [
+          90,
+          98,
+          "needs-review",
+          "Dated baseline; verify.mjs and current engines outrank counts and old Node viability."
+        ],
+        [
+          100,
+          107,
+          "needs-review",
+          "Old declaration exception is superseded by locally verified generation and the new CI parity check."
+        ],
+        [
+          111,
+          119,
+          "judgment",
+          "Historical work sequencing; current implementation and acceptance criteria determine which gates matter."
+        ],
+        [
+          123,
+          123,
+          "judgment",
+          "Historical launch prompt duplicates phase workflow; keep as record only, exclude from default instructions."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/01-contexto-y-decisiones.md",
+      "blob": "94cb366d0d64a7afcc8959cab19375f8833d3fd6",
+      "claims": [
+        [
+          5,
+          9,
+          "code-restatement",
+          "Core tree, manifest types, DSH runtime adapter and campaign partitions are implemented. Preserve only useful navigation."
+        ],
+        [
+          10,
+          10,
+          "needs-review",
+          "Dated H3–H5 state and freeze trigger require independently verified current milestone."
+        ],
+        [
+          16,
+          22,
+          "judgment",
+          "Distinct RSI/product purposes and approximation concerns justify the split; actual dependencies in architecture.json."
+        ],
+        [
+          25,
+          34,
+          "code-restatement",
+          "Runner, judge, run-store and report data flow should be derived from code on demand."
+        ],
+        [
+          41,
+          44,
+          "mechanically-enforceable",
+          "classify.test.ts, runner.test.ts and SDK evaluator tests cover child errors, onArtifact and unsupported generation."
+        ],
+        [
+          45,
+          49,
+          "needs-review",
+          "Historical fingerprint, cache accounting and patch-path claims are mode-specific or stale."
+        ],
+        [
+          50,
+          51,
+          "judgment",
+          "Local SDK not a sandbox and Docker limitations are product/operating boundaries; retain."
+        ],
+        [
+          52,
+          53,
+          "needs-review",
+          "Historical remote/session observations are not verified current requirements; do not inspect sessions to update."
+        ],
+        [
+          57,
+          59,
+          "judgment",
+          "Alternative design decisions motivate separation and immutable manifest compatibility."
+        ],
+        [
+          61,
+          63,
+          "judgment",
+          "A real holdout and relevant confidence criteria are policy/design; code only evaluates chosen policy and overlap."
+        ],
+        [
+          65,
+          67,
+          "mechanically-enforceable",
+          "runner.test.ts and decide/report code prove deterministic-first and no calibrated selection on unready inputs."
+        ],
+        [
+          69,
+          75,
+          "judgment",
+          "Provider approval, unsigned-receipt threat model, human interpretation and freeze authority are not TypeScript facts."
+        ],
+        [
+          79,
+          88,
+          "judgment",
+          "Owner decision checklist and human-label authority; current evidence must distinguish agent/synthetic approval."
+        ],
+        [
+          92,
+          96,
+          "judgment",
+          "Scope and glossary support optional navigation; do not treat planned exclusions as current facts without source."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/02-contratos.md",
+      "blob": "b09a82e5c6895096d3c8ac16c94872ce3c96355f",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "Source and emitted declarations now override 2026 design snippets, which were checked against a different base."
+        ],
+        [
+          9,
+          19,
+          "code-restatement",
+          "Current architecture.json and physical src/evals paths classify the implemented domain files."
+        ],
+        [
+          20,
+          21,
+          "needs-review",
+          "batch-judge.ts and live-policy.ts not in current src/evals tree; planned, not current contracts."
+        ],
+        [
+          22,
+          27,
+          "code-restatement",
+          "architecture.json and actual module files specify ports/application/adapters."
+        ],
+        [
+          28,
+          28,
+          "needs-review",
+          "live-inbox.ts not in current src/evals tree."
+        ],
+        [
+          29,
+          34,
+          "code-restatement",
+          "Architecture checker and package export map are current; proposed path fragments should not shadow them."
+        ],
+        [
+          38,
+          226,
+          "needs-review",
+          "Design-time domain declaration copy mixes still-valid names with later metering and report changes; use src/evals/types.ts + generated types instead of maintaining this duplicate."
+        ],
+        [
+          227,
+          307,
+          "needs-review",
+          "Port sketches include future integrations and historical signatures; src/evals/ports.ts and declarations are authoritative for shipped interfaces."
+        ],
+        [
+          308,
+          326,
+          "needs-review",
+          "Function sketch list mixes intended and existing routines; resolve each against source rather than treating it as a live API."
+        ],
+        [
+          327,
+          331,
+          "mechanically-enforceable",
+          "src/evals/schemas.ts and schemas.test.ts enforce runtime shapes; copied or future fields need exact parity before removal."
+        ],
+        [
+          333,
+          335,
+          "judgment",
+          "Design rationale for sharing code rather than duplicating algorithms; actual dependencies are inspectable."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/03-metricas.md",
+      "blob": "ac76c3a5a5058410f0bc5897db35180660382230",
+      "claims": [
+        [
+          5,
+          5,
+          "code-restatement",
+          "requiredFloor in src/evals/floor.ts with floor.test.ts covers bounds and formula."
+        ],
+        [
+          7,
+          9,
+          "judgment",
+          "Business choice of weekly absorbable errors and critical harm; example is not configuration."
+        ],
+        [
+          13,
+          30,
+          "mechanically-enforceable",
+          "classify.ts/classify.test.ts and runner.test.ts cover status ordering, reservation semantics and cause-specific classification."
+        ],
+        [
+          34,
+          46,
+          "mechanically-enforceable",
+          "stats.ts and stats.test.ts enforce aggregation and Wilson; independence rationale useful in reference docs."
+        ],
+        [
+          48,
+          60,
+          "mechanically-enforceable",
+          "Check analytic vectors against executable stats/floor tests; do not preserve the full table as agent instructions."
+        ],
+        [
+          64,
+          66,
+          "code-restatement",
+          "floor.ts and floor.test.ts encode tolerance and attainability; generate any numeric examples."
+        ],
+        [
+          68,
+          77,
+          "judgment",
+          "Interpreting statistical support and selecting owner thresholds cannot be delegated to mechanical pass/fail."
+        ],
+        [
+          81,
+          94,
+          "mechanically-enforceable",
+          "cost.ts and cost.test.ts verify rates, fallback, trusted usage/cost completeness and denominator."
+        ],
+        [
+          98,
+          107,
+          "mechanically-enforceable",
+          "decide.ts and report.test.ts check incomplete/rejected/provisional/eligible and selection conditions."
+        ],
+        [
+          109,
+          111,
+          "mechanically-enforceable",
+          "report.ts and report.test.ts verify paired comparison reporting and overuse signals; do not claim causality."
+        ],
+        [
+          115,
+          119,
+          "judgment",
+          "Intervention sequence and when upgrading the model are research decisions."
+        ],
+        [
+          121,
+          121,
+          "code-restatement",
+          "diagnosis.ts and diagnosis.test.ts implement shouldEscalate; documented defaults are examples."
+        ],
+        [
+          123,
+          123,
+          "mechanically-enforceable",
+          "Verifiers require a single parsed JSON value in json-subset; the product regression can assert outside prose fails."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/04-casos-y-rubricas.md",
+      "blob": "6373e0182075856580533c40028433554bb08d6f",
+      "claims": [
+        [
+          5,
+          12,
+          "code-restatement",
+          "suite-loader.ts and committed catalog layout are authoritative."
+        ],
+        [
+          16,
+          23,
+          "judgment",
+          "Distribution target and quotas are sampling design, not universal schema validation."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Task-family interpretation and limitations help design new cases; use actual catalog metadata for implementation facts."
+        ],
+        [
+          29,
+          74,
+          "judgment",
+          "Illustrative constructed task and rubric choice; use catalog fixtures when the objective is schema/verification."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "suite-loader.ts checks counts and passing/failing sample groups, including judgeIncorrect."
+        ],
+        [
+          80,
+          86,
+          "judgment",
+          "Human quality, independence, correctness and sensitive input review require judgment; overlap subset is tested."
+        ],
+        [
+          88,
+          88,
+          "needs-review",
+          "Current code verifies distinct IDs but not human identity; see agent approvals caveat in CAMBIOS-DE-DISENO."
+        ],
+        [
+          92,
+          94,
+          "mechanically-enforceable",
+          "suite-loader.test.ts verifies boundary/review/overlap rejects; verify exact error-code list against current implementation."
+        ],
+        [
+          98,
+          116,
+          "judgment",
+          "Provisional policy example is not an owner-approved operating threshold; current catalog policy is machine readable."
+        ],
+        [
+          120,
+          131,
+          "judgment",
+          "Schema can enforce metadata but completeness and usefulness of rubric examples are human judgments."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/05-juez.md",
+      "blob": "89f671c54a28a0b0b644d157b3555dd59c104439",
+      "claims": [
+        [
+          5,
+          7,
+          "mechanically-enforceable",
+          "judge-prompt.ts and judge-prompt.test.ts cover content assembly and size; do not assert behavioral model calibration."
+        ],
+        [
+          11,
+          21,
+          "code-restatement",
+          "Current judge-prompt source and tests are canonical for shipped prompt structure, escaping and identity."
+        ],
+        [
+          25,
+          37,
+          "mechanically-enforceable",
+          "judging.ts, judge-prompt.ts and loopback-judge.test.ts cover parsed verdict shape, retries and stop behavior."
+        ],
+        [
+          41,
+          45,
+          "mechanically-enforceable",
+          "Host loopback adapter and tests specify URL, request body and credentials restrictions."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Provider implementation/version compatibility is empirical, not guaranteed by request schema."
+        ],
+        [
+          47,
+          50,
+          "mechanically-enforceable",
+          "Host adapter and tests cover finish, time/bytes and accounting; fingerprint is declarative."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "eval-config.ts/eval-compose.ts check distinct declared route/weights; aliases still need review."
+        ],
+        [
+          55,
+          57,
+          "judgment",
+          "Relative judge competence, device scheduling and not reusing explanations as instructions are deployment/research constraints."
+        ],
+        [
+          61,
+          62,
+          "judgment",
+          "Sampling, independent human labels and applicability are empirical requirements, not proven by string fields."
+        ],
+        [
+          63,
+          75,
+          "mechanically-enforceable",
+          "calibration.ts and calibration.test.ts implement thresholds, confusion counts and statistical calculations."
+        ],
+        [
+          76,
+          80,
+          "mechanically-enforceable",
+          "calibration.ts/eval-calibration.ts bind identities and scoped examples; owner review and sample adequacy remain separate."
+        ],
+        [
+          84,
+          84,
+          "needs-review",
+          "Optional remote package location and protocol are a historical design; verify repository adapter and actual provider independently."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/06-ejecucion.md",
+      "blob": "14c388785afcfd4eeef65e4e0ee7cd4ec4995754",
+      "claims": [
+        [
+          5,
+          11,
+          "mechanically-enforceable",
+          "DSH evaluator and runner.test.ts define onArtifact and observed cost; historical only-change assertion not current."
+        ],
+        [
+          15,
+          48,
+          "needs-review",
+          "Historical runner algorithm pseudocode: use runner.ts/tests for implemented reservation and identity; unsupported options remain proposals."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "run-store.ts and tests check judge-pending resolution and incomplete reports; subsequent retry policy expanded."
+        ],
+        [
+          56,
+          69,
+          "mechanically-enforceable",
+          "SqliteEvalRunStore and run-store.test.ts are actual durable contract; copied DDL may be older than current schema."
+        ],
+        [
+          73,
+          89,
+          "needs-review",
+          "Illustrative v1 config is not full current schema; eval-config.ts controls supported providers and nesting rules."
+        ],
+        [
+          91,
+          93,
+          "judgment",
+          "DSH fixture gives a real configuration pattern; pinning declared host files is narrower than attesting dependencies."
+        ],
+        [
+          97,
+          107,
+          "code-restatement",
+          "eval-main.ts dispatches commands; table can be generated from an implemented CLI registry rather than duplicated."
+        ],
+        [
+          109,
+          109,
+          "mechanically-enforceable",
+          "eval-main.ts and eval CLI tests check exit categories and flags; exact command combinations should remain executable."
+        ],
+        [
+          113,
+          115,
+          "mechanically-enforceable",
+          "report.ts/report.test.ts cover dev/test privacy, reports, Markdown escaping and deterministic output; verify atomic writes in actual helper."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/07-smoke-y-fusion.md",
+      "blob": "b983cb633200ef0577986a0c5bd076258bba0f3d",
+      "claims": [
+        [
+          7,
+          10,
+          "judgment",
+          "Structural tests and real capability have different evidentiary value; no implied accuracy."
+        ],
+        [
+          14,
+          16,
+          "mechanically-enforceable",
+          "subject.ts and subject tests/pre-merge tests check path binding, clean inputs and profile; planned paths must be read from source."
+        ],
+        [
+          20,
+          22,
+          "mechanically-enforceable",
+          "smoke.ts and smoke.test.ts enforce valid evaluated rows and bounded confirmation."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Interpretation of small smoke is human, not proof of a product-quality floor."
+        ],
+        [
+          28,
+          48,
+          "code-restatement",
+          "Use actual SmokeReceipt declaration in receipt.ts and generated declarations instead of historical pasted shape."
+        ],
+        [
+          50,
+          52,
+          "mechanically-enforceable",
+          "receipt.ts and receipt.test.ts check digest, scope and expiry; unsigned receipts do not resist malicious tampering."
+        ],
+        [
+          56,
+          56,
+          "needs-review",
+          "Current pre-merge CLI context may also require --config (USO-LOCAL); inspect script rather than old invocation alone."
+        ],
+        [
+          60,
+          68,
+          "judgment",
+          "Template, actual workflow activation and branch protection are operational authority; do not infer active CI."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Design of negative control and model-dependent outcome; report only results actually measured."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/08-lotes-y-drift.md",
+      "blob": "842e7460e7f8f71aeb26466475bdddd46fb9eb6b",
+      "claims": [
+        [
+          5,
+          7,
+          "mechanically-enforceable",
+          "eval-nightly.mjs and eval-nightly.test.ts cover ordered stages/budget; model setup and actual unattended capability need operator verification."
+        ],
+        [
+          9,
+          26,
+          "needs-review",
+          "Remote batch and recovery described as planned; do not infer implemented BatchJudgePort or verified remote billing from this design."
+        ],
+        [
+          30,
+          35,
+          "judgment",
+          "Two-series attribution and follow-up are research judgment; canary implemented independently of planned live series."
+        ],
+        [
+          39,
+          46,
+          "needs-review",
+          "Unshipped live inbox assumptions must not authorize use of sessions or imply consent/redaction/retention controls beyond code."
+        ],
+        [
+          50,
+          59,
+          "mechanically-enforceable",
+          "drift.ts and drift.test.ts cover history, smoothing and thresholds; check configured constants rather than duplicate equations."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Drift flags should prompt investigation, not automatic deployment."
+        ],
+        [
+          65,
+          69,
+          "judgment",
+          "Human confirmation, sanitization and holdout source evidence are approval/data decisions; typed flags alone cannot certify them."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/09-wbs.md",
+      "blob": "ca71777f5cfbcfbcbb471fcb50124cef928244f1",
+      "claims": [
+        [
+          3,
+          18,
+          "judgment",
+          "Original milestones and sizes are planning, not implementation or a current instruction."
+        ],
+        [
+          22,
+          49,
+          "judgment",
+          "Original task dependency/authorization table; standing authority belongs to the owner/current plan."
+        ],
+        [
+          53,
+          87,
+          "code-restatement",
+          "Diagram duplicates the work breakdown dependency table, not executable state."
+        ],
+        [
+          89,
+          108,
+          "judgment",
+          "Historical milestones, implementation order and fallback priorities depend on owner decisions; not default context."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/10-verificacion.md",
+      "blob": "64673d898f8a521b9d57fc763c0e3002bff76958",
+      "claims": [
+        [
+          5,
+          12,
+          "judgment",
+          "Evidence level distinctions remain relevant; actual per-run evidence must not be read from this historical verification plan."
+        ],
+        [
+          16,
+          30,
+          "mechanically-enforceable",
+          "verify.mjs and architecture/import checkers provide executable subset; older phase-specific change bans need explicit scope."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Change style and deciding meaningful assertions are review concerns."
+        ],
+        [
+          38,
+          56,
+          "mechanically-enforceable",
+          "Use extant stats, suite-loader, runner, report, judge and receipt tests for covered matrix entries."
+        ],
+        [
+          57,
+          60,
+          "needs-review",
+          "Batch and live inbox portions of verification matrix are planned; architecture pass is not implementation proof."
+        ],
+        [
+          64,
+          73,
+          "judgment",
+          "Milestone fit, representative real evaluation and owner validation are empirical gates."
+        ],
+        [
+          77,
+          86,
+          "judgment",
+          "Risk responses depend on operational context; real effects and costs must be checked before acting."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/CAMBIOS-DE-DISENO.md",
+      "blob": "7eca850b5b318cd7d8d4fbf7d7168653d0b05412",
+      "claims": [
+        [
+          5,
+          5,
+          "judgment",
+          "Record documents why reserved execution was replaced with fixtures; do not treat old timings as current."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Freeze timing and approval authority remain decision evidence; agent approval is not owner review."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "suite-loader.ts and tests cover frozen policy, conditional attainability and artifact content hashes."
+        ],
+        [
+          15,
+          17,
+          "judgment",
+          "Historical deployment comparisons and absent capabilities cannot be inferred for current production."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "calibration.ts, eval-calibration.ts and tests enforce scoped identity; human adequacy stays separate."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Verifier source/tests own allowExtra and ignoreCase defaults; semantic quality remains outside literal checks."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical catalog adjustments and exposed-holdout status are source evidence evidence, not rules for other versions."
+        ],
+        [
+          33,
+          39,
+          "mechanically-enforceable",
+          "Profile patch and launcher tests cover admitted prompts, manifests and reservation; identity/external-model trust limitations remain."
+        ],
+        [
+          43,
+          45,
+          "mechanically-enforceable",
+          "Cost/report logic verifies comparable cost bases, no selection on incomplete evidence and outcome semantics."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Judge prompt/calibration tests cover field metadata identity; prior judge results and task distribution are historical evidence."
+        ],
+        [
+          53,
+          55,
+          "needs-review",
+          "Historical adapter design and provider limits do not establish current CLI connectivity or actual spending authority."
+        ],
+        [
+          59,
+          61,
+          "needs-review",
+          "Current source/tests supersede historical acknowledged cost gaps; do not use notes as rollback instructions."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/CASOS-V2.md",
+      "blob": "2bb0c6f100b886134780735583a5a5059621f8e7",
+      "claims": [
+        [
+          3,
+          36,
+          "judgment",
+          "Old catalog revision source evidence and rationale from versioned record; retained as evidence, not operating instructions."
+        ],
+        [
+          38,
+          67,
+          "needs-review",
+          "Historical measurements not loaded as instructions or validated in this audit; no opening recorded raw runs."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/ESTADO.md",
+      "blob": "9f6ce00e0c79f9b9f530b7245f03e44061a218b5",
+      "claims": [
+        [
+          3,
+          37,
+          "needs-review",
+          "Dated status summary is not a current executable gate; current roadmap, actual branch and commands outrank it."
+        ],
+        [
+          39,
+          53,
+          "judgment",
+          "Owner approval and out-of-scope decisions are retained decision records."
+        ],
+        [
+          55,
+          181,
+          "needs-review",
+          "Historical experiment/status log; not current instructions, no access to underlying raw evaluation evidence."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/REVISION-PENDIENTE.md",
+      "blob": "18785b2babe91a95743fed409e3c9f54a12e291a",
+      "claims": [
+        [
+          3,
+          23,
+          "judgment",
+          "Owner review queue and risk rationale; no inference or new approval comes from checkboxes or past agent approvals."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/USO-LOCAL.md",
+      "blob": "2790a4c5ec8442c54e5241d213fd0ae7c63170cb",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The old evals/product branch is not authority now; runnable example and path requirements need current operator context."
+        ],
+        [
+          5,
+          12,
+          "code-restatement",
+          "Actual eval main CLI and launcher tests are command/exit authority; keep usage examples as optional operator help."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "cost.ts/cost.test.ts support denominator and monetary unit claims; quality of tariff source is judgment."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "Host distinctions and what was empirically recognized prevent false extrapolation."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Controlled iteration, profile freeze and avoiding test contamination are policy decisions."
+        ],
+        [
+          24,
+          32,
+          "mechanically-enforceable",
+          "pre-merge-check.mjs, subject.ts and receipt tests enforce the input binding; setup and chosen deployment variant are operator decisions."
+        ],
+        [
+          36,
+          41,
+          "mechanically-enforceable",
+          "eval-nightly, runner and drift tests support reusing settled work, scoped histories and once-only alert."
+        ],
+        [
+          43,
+          44,
+          "judgment",
+          "Routes to source evidence notes; archived catalogs are not current configuration."
+        ]
+      ]
+    },
+    {
+      "path": "alaira-core/docs/evals-producto/opencode-agente-limpio.md",
+      "blob": "8e482a000687e4475ad5cb05146932f527f3f15c",
+      "claims": [
+        [
+          3,
+          20,
+          "judgment",
+          "Design rationale for controlling unrelated agent context; not a standing tool or deployment authorization."
+        ],
+        [
+          22,
+          31,
+          "needs-review",
+          "Historical estimates with synthetic provider and non-tokenizer proxy; do not extrapolate to measured tokens."
+        ],
+        [
+          33,
+          56,
+          "judgment",
+          "Reproduction-specific setup and observed pitfalls; preserve only on demand, do not apply to live environment."
+        ],
+        [
+          58,
+          62,
+          "judgment",
+          "Explicit unverified limitations must remain attached to the result."
+        ]
+      ]
+    }
+  ]
+}

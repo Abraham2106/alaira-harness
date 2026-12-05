@@ -1,0 +1,676 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/tools.md",
+      "blob": "d7836e1f8e08ed5828236849ad1c0572155e63e0",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language switch is reader navigation and carries no execution instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Orienting links distinguish model wire schema from plugin authoring contract; no standalone rule."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Three source backlinks can be verified by a path checker instead of manually maintained."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Test projected wire-key allowlist and deny host callbacks. schema.ts explicitly also keeps true deferLoading; do not freeze only three keys."
+        ],
+        [
+          13,
+          23,
+          "code-restatement",
+          "contracts.ts owns required output schema and pure renderer/presentation projection interface."
+        ],
+        [
+          25,
+          111,
+          "needs-review",
+          "Mixed contract copy includes stale three-key claim: schema.ts projectToolSchema also includes true deferLoading. Derive actual interface and test cooperative cancellation separately."
+        ],
+        [
+          113,
+          141,
+          "code-restatement",
+          "ToolGuidance declaration owns scoped section/order/text/retirement; preference against new guidance is policy rather than current type enforcement."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "Compiler fixture can verify body/render inference; invalid-args fixture should still reach finalizer without trusting arguments and preserve executor fields."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "schema.ts defines author node types and explicit object additionalProperties, unlike open parameter root."
+        ],
+        [
+          149,
+          149,
+          "mechanically-enforceable",
+          "Schema source backlink is mechanically checkable."
+        ],
+        [
+          151,
+          163,
+          "code-restatement",
+          "ValueSchemaSpec union is already the schema package's enumeration of ten node types."
+        ],
+        [
+          165,
+          168,
+          "code-restatement",
+          "ParameterPropertySpec adds only optional required:true to a value spec."
+        ],
+        [
+          170,
+          179,
+          "code-restatement",
+          "ParameterSchemaSpec declaration rejects symbol keys and documents implicit open root."
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "Compile-test bounded recursive inference plus arbitrary JSON output roots, and separately assert runtime still validates deeper nesting."
+        ],
+        [
+          183,
+          189,
+          "code-restatement",
+          "InferValue alias and depth helper are authoritative; no duplicate limit comment required."
+        ],
+        [
+          191,
+          194,
+          "code-restatement",
+          "InferArgs compiler alias delegates required/optional inference to InferProperties."
+        ],
+        [
+          196,
+          196,
+          "mechanically-enforceable",
+          "Test schema/type parity for dense arrays and own enumerable keys; fixture should distinguish INVALID_ARGS from INVALID_TOOL_OUTPUT and reject unsupported keywords."
+        ],
+        [
+          198,
+          198,
+          "mechanically-enforceable",
+          "Registration tests can require output and enforce positive finite timeout; add explicit check that schema projection exposes no host callbacks."
+        ],
+        [
+          202,
+          202,
+          "mechanically-enforceable",
+          "Registry fixtures should intersect ancestor filters, preserve own includes, and distinguish future deny and allow behavior."
+        ],
+        [
+          204,
+          216,
+          "code-restatement",
+          "ToolRestriction interface is readonly optional allow/deny, neither is a public Set."
+        ],
+        [
+          220,
+          220,
+          "code-restatement",
+          "ToolRegistry's register/include/get/getAll reveal live lookup; batch belongs to ToolsService."
+        ],
+        [
+          222,
+          263,
+          "code-restatement",
+          "Registry interface documents ownership through exact disposers and scoped lookup/conflict semantics."
+        ],
+        [
+          265,
+          265,
+          "mechanically-enforceable",
+          "Composition fixture should assert nearest root, absent/unloaded root fails closed, shadowing ambiguity, late contributions and recursive read detection."
+        ],
+        [
+          267,
+          267,
+          "judgment",
+          "Design preference against new guidance belongs in rationale if it wins ablation; scoped rendering and section precedence are independently testable in guidance.spec.ts."
+        ],
+        [
+          269,
+          269,
+          "mechanically-enforceable",
+          "Test captured ToolStep identity against same-name replacements, midstream additions and provider withdrawal; program-only entry rejection is before pre-policy."
+        ],
+        [
+          271,
+          271,
+          "mechanically-enforceable",
+          "Batch fixture can distinguish setup vs dispatch failure, maintain accepted root through unload, and omit call/result logging when log is absent but Agent is present."
+        ],
+        [
+          273,
+          306,
+          "code-restatement",
+          "ToolBatchInput type owns optional agent, step admission and log fields; runtime validates cross-field requirements."
+        ],
+        [
+          308,
+          314,
+          "code-restatement",
+          "ToolCallResult pairs original ToolCallId with settled normalized result."
+        ],
+        [
+          316,
+          323,
+          "code-restatement",
+          "ToolBatchResult declaration owns order-bearing results, accepted contexts and conclusion flag."
+        ],
+        [
+          327,
+          327,
+          "code-restatement",
+          "pipeline.ts is the shared invocation path; ToolsService and PTC dispatch own their respective entrypoint boundaries."
+        ],
+        [
+          329,
+          332,
+          "code-restatement",
+          "ToolExecutionToken is a branded symbol, not public execution state."
+        ],
+        [
+          334,
+          372,
+          "code-restatement",
+          "ToolExecutionInput owns optional parent token and binding-time schema, required caller signal and untrusted args."
+        ],
+        [
+          374,
+          374,
+          "mechanically-enforceable",
+          "Nested-dispatch regression can assert deferred message reaches only the outer settled result, preserving source instead of inserting inside open call."
+        ],
+        [
+          376,
+          403,
+          "code-restatement",
+          "ToolRunContext extends execution with deferContext and concludeTurn methods; success-only conclusion encoded by result type."
+        ],
+        [
+          405,
+          405,
+          "mechanically-enforceable",
+          "Execution mode fixtures can assert exclusive barriers drain prior calls and parallel groups respect cap."
+        ],
+        [
+          407,
+          415,
+          "code-restatement",
+          "ToolExecutionMode type already has parallel and exclusive tags; supplier and scheduler tests own semantics."
+        ],
+        [
+          417,
+          417,
+          "mechanically-enforceable",
+          "Session append probe can assert schema/description absent from nested events and transformed durable text does not change program outcome."
+        ],
+        [
+          419,
+          443,
+          "code-restatement",
+          "PtcDispatchLog type owns parent execution, scope, subcall id, name, error flag and durable content copy."
+        ],
+        [
+          445,
+          467,
+          "code-restatement",
+          "ToolExecution refines optional rootCallId to required and adds token and exact resolved definition."
+        ],
+        [
+          469,
+          479,
+          "code-restatement",
+          "ToolDispatchExecution declaration makes signal replaceable without exposing a mutable identity."
+        ],
+        [
+          481,
+          481,
+          "mechanically-enforceable",
+          "Assert immutability, JSON-only arguments, opaque token identity and preservation of caller cancellation under signal replacement."
+        ],
+        [
+          483,
+          483,
+          "mechanically-enforceable",
+          "Guard monotonicity is represented in result union; fixture must prove no pre-policy allow or listener order can undo a final denial."
+        ],
+        [
+          485,
+          495,
+          "code-restatement",
+          "ToolGuard declaration has only deny or no-op, no allow case."
+        ],
+        [
+          497,
+          505,
+          "code-restatement",
+          "ToolGuardDenial source owns required model-facing reason and optional structured info."
+        ],
+        [
+          507,
+          515,
+          "code-restatement",
+          "ToolFailure type separates human message from optional structured info."
+        ],
+        [
+          517,
+          530,
+          "code-restatement",
+          "Success type carries canonical JSON value and optionally concludesTurn; durable projection omits canonical value independently."
+        ],
+        [
+          532,
+          543,
+          "code-restatement",
+          "Failure type rules out value and concludesTurn using never."
+        ],
+        [
+          545,
+          548,
+          "code-restatement",
+          "ToolExecutionResult is source's success/failure union by isError."
+        ],
+        [
+          550,
+          558,
+          "code-restatement",
+          "ToolErrorInfo type declares name, code and optional raw reason; sink exclusion needs serialization coverage."
+        ],
+        [
+          560,
+          560,
+          "mechanically-enforceable",
+          "Table-driven fixtures should check cancellation stage, approval denial categories, thrown HarnessError mapping, no fabricated identity, and omission of canonical value/raw reason from model output."
+        ],
+        [
+          562,
+          562,
+          "mechanically-enforceable",
+          "Assert invalid projector output becomes JSON-safe error and a success observer gets frozen canonical value plus durable-safe presentation."
+        ],
+        [
+          564,
+          564,
+          "mechanically-enforceable",
+          "Exercise invalid pre-final fields and assert exactly one finalizer call and final snapshot frozen before observer."
+        ],
+        [
+          566,
+          566,
+          "code-restatement",
+          "events.ts and contracts.ts define pre/around/post waterfall signatures, not alternate untyped hooks."
+        ],
+        [
+          568,
+          583,
+          "code-restatement",
+          "PreToolDecision source owns distinct allow/deny/cancel/ask cases and optional localized approval display reason."
+        ],
+        [
+          585,
+          595,
+          "code-restatement",
+          "PostToolDecision declaration enforces mutually exclusive content/value replacements and block feedback."
+        ],
+        [
+          597,
+          597,
+          "mechanically-enforceable",
+          "Probe allowed-once vs absent/non-grant approval and argument immutability across history, UI and execution."
+        ],
+        [
+          599,
+          599,
+          "judgment",
+          "Critical semantic warning: changing rendered content does not hide the canonical program value. Mechanically verify replacement recomputation and blocking separately."
+        ],
+        [
+          603,
+          603,
+          "mechanically-enforceable",
+          "json-schema.spec.ts can enforce supported roots, exactly-one matching, annotation semantics and object-only claimant boundary."
+        ],
+        [
+          605,
+          608,
+          "code-restatement",
+          "JsonSchemaScalar source permits string, number, boolean and null; not object enum members."
+        ],
+        [
+          610,
+          613,
+          "code-restatement",
+          "JsonSchemaType enumerates the source validator's single-type keyword values."
+        ],
+        [
+          615,
+          647,
+          "code-restatement",
+          "json-schema.ts declaration is authoritative for raw node fields; supported combination enforcement is runtime, not inferred from optional properties."
+        ],
+        [
+          649,
+          652,
+          "code-restatement",
+          "ObjectJsonSchema source refines type to required object root."
+        ],
+        [
+          656,
+          656,
+          "code-restatement",
+          "presentation.ts defines provider-neutral card unions without a client dependency; retain architectural rationale only if it earns space."
+        ],
+        [
+          658,
+          658,
+          "code-restatement",
+          "Presentation source owns pending generic, terminal and diff variants and file metadata fields."
+        ],
+        [
+          659,
+          659,
+          "code-restatement",
+          "Presentation types already declare completed card fields; fallback and replacement behavior needs client tests, not copied catalog."
+        ],
+        [
+          661,
+          661,
+          "code-restatement",
+          "presentation.ts owns ToolCallKind, FileLocation, FileDiff and ReadFileLine; host-client bridge policy is separate."
+        ],
+        [
+          663,
+          663,
+          "judgment",
+          "Navigation to source, shell and jobs does not impose a formatter or tool-selection rule."
+        ],
+        [
+          665,
+          665,
+          "mechanically-enforceable",
+          "Generated catalog boundary should be maintained by generator and freshness check, not hand-edit."
+        ],
+        [
+          667,
+          667,
+          "mechanically-enforceable",
+          "Cordis surface anchor can be tested for stable incoming links."
+        ],
+        [
+          671,
+          671,
+          "code-restatement",
+          "gen-cordis-catalog.ts and package scripts are authoritative for generation and freshness; primer is navigation."
+        ],
+        [
+          673,
+          673,
+          "mechanically-enforceable",
+          "ToolsService service slug belongs to link-checkable generated catalog."
+        ],
+        [
+          677,
+          677,
+          "code-restatement",
+          "ToolsService registry routing is implemented in index.ts; native/PTC root adapter behavior belongs to respective source."
+        ],
+        [
+          679,
+          801,
+          "code-restatement",
+          "Generated service API lists register/include/restrict/lookup/root/execute/guard contracts from ToolsService source; retain typed API and tests."
+        ],
+        [
+          803,
+          803,
+          "mechanically-enforceable",
+          "ToolsService ScopeKey backlink can be link-checked."
+        ],
+        [
+          805,
+          805,
+          "mechanically-enforceable",
+          "Service catalog source link points to tools/src/index.ts."
+        ],
+        [
+          807,
+          807,
+          "mechanically-enforceable",
+          "Tools-event group anchor has no behavior and can be checked by link validation."
+        ],
+        [
+          811,
+          811,
+          "mechanically-enforceable",
+          "Change emit anchor is generated from event symbol and dispatch mode."
+        ],
+        [
+          815,
+          815,
+          "mechanically-enforceable",
+          "Fixture can check throwing listener causes rollback/re-notification on contribution, never resurrects removal and receives cross-scope changes."
+        ],
+        [
+          817,
+          832,
+          "code-restatement",
+          "events.ts already declares zero-argument unfiltered tools/change emit and lifecycle comments."
+        ],
+        [
+          834,
+          834,
+          "mechanically-enforceable",
+          "Change event catalog source pointer refers to events.ts."
+        ],
+        [
+          836,
+          836,
+          "mechanically-enforceable",
+          "Execute waterfall anchor is generated link metadata."
+        ],
+        [
+          840,
+          840,
+          "mechanically-enforceable",
+          "Hook fixtures should test only signal is replaceable, signal fusion binds cancellation, and wrappers drain before return."
+        ],
+        [
+          842,
+          854,
+          "code-restatement",
+          "Around-dispatch event source owns scoped dispatch execution and next-to-result type."
+        ],
+        [
+          856,
+          856,
+          "mechanically-enforceable",
+          "Execute catalog's Scoped backlink is mechanically checkable."
+        ],
+        [
+          858,
+          858,
+          "mechanically-enforceable",
+          "Execute event source link should match events.ts source evidence."
+        ],
+        [
+          860,
+          860,
+          "mechanically-enforceable",
+          "Post-execute waterfall slug preserves generated deep links."
+        ],
+        [
+          864,
+          864,
+          "mechanically-enforceable",
+          "Test throwing body still reaches post-policy and cancel replaces only accepted success after pending listener settles."
+        ],
+        [
+          866,
+          879,
+          "code-restatement",
+          "Post-execute declaration owns readonly result and PostToolDecision waterfall type."
+        ],
+        [
+          881,
+          881,
+          "mechanically-enforceable",
+          "Post-execute Scoped type link can be checked."
+        ],
+        [
+          883,
+          883,
+          "mechanically-enforceable",
+          "Post-execute event source evidence points to events.ts."
+        ],
+        [
+          885,
+          885,
+          "mechanically-enforceable",
+          "Pre-execute waterfall anchor is generated document structure."
+        ],
+        [
+          889,
+          889,
+          "mechanically-enforceable",
+          "Test cancellation while gate awaits, including no early settlement, no dispatch and canonical result; missing approval is not allow."
+        ],
+        [
+          891,
+          903,
+          "code-restatement",
+          "Pre-execute declaration owns exact ToolExecution and decision waterfall signature."
+        ],
+        [
+          905,
+          905,
+          "mechanically-enforceable",
+          "Pre-execute Scoped type link is checkable metadata."
+        ],
+        [
+          907,
+          907,
+          "mechanically-enforceable",
+          "Pre-execute event source link can be regenerated."
+        ],
+        [
+          909,
+          909,
+          "mechanically-enforceable",
+          "PTC dispatch-log waterfall slug is generated."
+        ],
+        [
+          913,
+          913,
+          "mechanically-enforceable",
+          "Probe durable-only transformation, exact returned value retained and throwing hook falls back to original content; avoid using it as secrecy boundary."
+        ],
+        [
+          915,
+          930,
+          "code-restatement",
+          "PTC runtime-types source owns scoped PtcDispatchLog and block replacement continuation."
+        ],
+        [
+          932,
+          932,
+          "mechanically-enforceable",
+          "PTC log catalog links to ContentBlock and Scoped; both references can be checked."
+        ],
+        [
+          934,
+          934,
+          "mechanically-enforceable",
+          "PTC event's separate registry source link should be generated."
+        ],
+        [
+          936,
+          936,
+          "mechanically-enforceable",
+          "Result emit slug is a stable event catalog link."
+        ],
+        [
+          940,
+          940,
+          "mechanically-enforceable",
+          "Assert final observer input deeply frozen/JSON-safe and a throwing observer cannot alter outcome."
+        ],
+        [
+          942,
+          951,
+          "code-restatement",
+          "Result event declaration already expresses scoped readonly inputs and undefined return."
+        ],
+        [
+          953,
+          953,
+          "mechanically-enforceable",
+          "Result catalog Scope type link is mechanically checkable."
+        ],
+        [
+          955,
+          955,
+          "mechanically-enforceable",
+          "Result event location in events.ts can be checked independently of adjacent source link."
+        ],
+        [
+          957,
+          957,
+          "needs-review",
+          "Second bare index.ts source pointer is orphaned before settled anchor; verify generator ownership before preserving either source evidence marker."
+        ],
+        [
+          959,
+          959,
+          "mechanically-enforceable",
+          "Settled event anchor is generated navigation, not proof of signature freshness."
+        ],
+        [
+          963,
+          963,
+          "mechanically-enforceable",
+          "Pipeline fixture should assert all observers called, even bypassed policy paths, and aggregate failures without undoing body effects."
+        ],
+        [
+          965,
+          975,
+          "needs-review",
+          "Stale generated settled signature says Scoped<ToolRuntime> but events.ts declares Scoped<ToolsService>; regenerate/check surface before reusing doc."
+        ],
+        [
+          977,
+          977,
+          "mechanically-enforceable",
+          "Settled Scoped type link itself is checkable even though neighboring signature is stale."
+        ],
+        [
+          979,
+          980,
+          "needs-review",
+          "Tail names tools/src/index.ts for settled, while authoritative declaration is events.ts; preserve end marker and verify generation before editing."
+        ]
+      ]
+    }
+  ]
+}

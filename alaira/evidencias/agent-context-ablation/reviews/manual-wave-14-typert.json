@@ -1,0 +1,2008 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-02-typert-remote-method-calls.md",
+      "blob": "383f9ef9faf355d56feee547cb766573a3d054db",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Historical status denotes note lifecycle, not proof of current code."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify the Chinese Typert decision link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Separating lifecycles from the former Host API Proxy is architecture motivation."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical scope explains unary decision separately from later streams/interactions; don't infer current limitations."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "One owning business Service as source of remote contract is design ownership; derived surfaces can be tested."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Compile isolated Host and Browser Programs and reject Host Cordis merge/browser implementation leakage through public declarations."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Exercise both base-class and explicit binding discovery; prove source generation runs only declared Remote methods."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Verify artifact shape, navigability to source and DTO symbol identity through generator and packaging contracts."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Test descriptor-local generation and shared carrier payload in fake transport, not a real endpoint."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Compile business consumers through the assembled facade, validate explicit contributions and prevent Gateway runtime leakage into client packages."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Component/responsibility table labels are presentation."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Markdown divider adds no architecture claim."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Enforce protocol package dependency boundary, allowing Zod but not compiler, Connection or Browser dependencies."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Typert registry inventories local reflection/remotes/lookups/contexts directly in service contract."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Generator/loader responsibilities are already represented by package artifact consumers."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "Gateway component list summarizes its source implementation; exercise real authority and codec behavior separately."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "'Future WebSocket' marks historical context; update source evidence before treating carrier inventory as current."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Client namespace Service construction and Connection delegation are source-owned."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "BFF entrypoints and selected contribution imports are assembly code, not extra policy."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Static declaration merges and domain-owned resolver registrations derive from source."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Business binding and canonical DTO ownership can be seen in package declarations and /remote exports."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Enforce package dependency boundaries to forbid concrete domain Service coupling and encapsulate physical carrier."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "When to retain a business method versus add a distinct boundary adapter depends on contract differences; decorator syntax can be checked."
+        ],
+        [
+          47,
+          63,
+          "needs-review",
+          "The GoalService excerpt contains schematic placeholder method bodies; use a minimal compile fixture and pinned real source for signatures."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Test default namespace follows declared key and explicit override is only reflected when actually supplied."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Compile scope mode and ensure the scoped identity does not become a business-method parameter."
+        ],
+        [
+          69,
+          80,
+          "mechanically-enforceable",
+          "Validate a stub scoped service resolves receiver through the selected context and keeps payload business-only."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Compile mutually exclusive invocation modes, never infer scope from missing parameters."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Test pure remote-info import and package dependency boundary separately from complete root exports."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Test final global AbortSignal detection, optional consumer parameter and no signal encoding on wire."
+        ],
+        [
+          90,
+          90,
+          "needs-review",
+          "Option list is stale: current RemoteMethodOptions extends RemoteScopeOptions, which includes resources. Use current typed declaration and authorization tests; retain only historical context here."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Test cross-package marker compatibility and no instance/method mutation, using harmless toy class."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "lazy-info and remote-info suites can cover named input mode and no change to normal result factory; require strict-parsing parity."
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Compiler fixtures can reject dynamic binding keys and confirm no hidden source mutations."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "Enforce domain lookup extensibility without explicit Agent/Session branches in Gateway."
+        ],
+        [
+          102,
+          114,
+          "mechanically-enforceable",
+          "Use harmless fake canonical id/object provider to test static-vs-runtime binding pair."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Check missing declaration/provider errors and canonical live object lookup without cross-session exposure."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Compile reject inferred/nested/array lookups and validate independent JSON field semantics."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Verify scope registry extension dispatches by declared Context provider and the exact service key."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Test scoped namespace binding stays current and does not enumerate or duplicate per-Agent methods."
+        ],
+        [
+          126,
+          126,
+          "code-restatement",
+          "The shared InvocationDescriptor is source-owned."
+        ],
+        [
+          128,
+          144,
+          "needs-review",
+          "The historical pseudo-type may omit new scope/stream/permission fields; use current declarations for an authoritative example."
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "Exercise direct and scoped receiver selection and implementation/short method name distinction."
+        ],
+        [
+          148,
+          148,
+          "mechanically-enforceable",
+          "Compile positive exact-one matching lookup/context symbol fixtures and negative multiple or mismatching tokens; no Host invocation mode change."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "Probe ordered named wire decode and separate final signal; malformed or missing business data must not determine context or invocation mode."
+        ],
+        [
+          152,
+          152,
+          "mechanically-enforceable",
+          "Verify schema success caching, canonical symbol identity and no Client materialization for ordinary input; binary result decoding is a separate test."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "Verify only canonical arguments cross a test transport and descriptor mapping stays local to each side."
+        ],
+        [
+          158,
+          163,
+          "code-restatement",
+          "Registry faces mirror actual service shape rather than add a workflow."
+        ],
+        [
+          165,
+          165,
+          "mechanically-enforceable",
+          "Test disposal invalidates SRC endpoint cache and resolves live collaborators afresh after mount changes."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "Verify withdrawn lookup retains meaning, explicit unavailable failure, and rejects incompatible re-registration rather than treating id as arbitrary JSON."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Exercise policy-before-provider and no activation/permission without live provider; verify unloading changes only its own routing."
+        ],
+        [
+          171,
+          171,
+          "mechanically-enforceable",
+          "Compile Client registry face without Host Context declaration leakage."
+        ],
+        [
+          175,
+          175,
+          "mechanically-enforceable",
+          "Check DTS imports point at the original public type-only declarations and never shadow DTOs."
+        ],
+        [
+          177,
+          180,
+          "code-restatement",
+          "The type-only imports are source-dependent examples; generated emitter identifies canonical symbols."
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "Compare TS symbols by declaration and navigation rather than structural equality alone."
+        ],
+        [
+          184,
+          184,
+          "mechanically-enforceable",
+          "Probe emitted declaration maps resolve decorated method tokens, especially renamed adapter exports."
+        ],
+        [
+          186,
+          186,
+          "mechanically-enforceable",
+          "Test strict Host parameter codecs and different normal/binary response validation; unsupported complex types must fail generation."
+        ],
+        [
+          188,
+          188,
+          "mechanically-enforceable",
+          "Verify compiler rejects public boundary imports that pull implementation or Host Context; allow supported primitive compositions."
+        ],
+        [
+          190,
+          190,
+          "mechanically-enforceable",
+          "Check generated consumer sees branded ID shape instead of Host Agent class."
+        ],
+        [
+          194,
+          194,
+          "mechanically-enforceable",
+          "Verify two separate Programs and three artifact owners via build output, not manually maintained diagrams."
+        ],
+        [
+          196,
+          206,
+          "code-restatement",
+          "Artifact tree mirrors source generator emit targets and build topology."
+        ],
+        [
+          208,
+          208,
+          "mechanically-enforceable",
+          "Build check should isolate Host-produced projection from Host reflection registry and forbid implementation classes leaking."
+        ],
+        [
+          210,
+          210,
+          "code-restatement",
+          "Build sequencing is owned by current source-first metadata tooling and development commands."
+        ],
+        [
+          212,
+          212,
+          "mechanically-enforceable",
+          "Clean build, typecheck and vendor workflows should prepare generated contracts before consuming them."
+        ],
+        [
+          214,
+          214,
+          "mechanically-enforceable",
+          "Gate graph can require typert-contracts readiness before semantic analyses and verify no clean lane uses stale outputs."
+        ],
+        [
+          218,
+          218,
+          "mechanically-enforceable",
+          "Package manifest check should require /remote exports for packages producing the Remote projection."
+        ],
+        [
+          220,
+          225,
+          "code-restatement",
+          "Example export mapping mirrors package manifests; derive and verify it there."
+        ],
+        [
+          227,
+          227,
+          "judgment",
+          "Select intended Remote capabilities at a consumer assembly boundary; import existence is not permission to invoke them."
+        ],
+        [
+          229,
+          231,
+          "code-restatement",
+          "Single Goal contribution import is a source-shaped example and can be a compiler fixture."
+        ],
+        [
+          233,
+          233,
+          "mechanically-enforceable",
+          "Compile with and without the import and verify default runtime value matches the exact typed descriptor namespace."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "Package inspection should verify map file and source target alongside DTS and JS, not rely on the export alone."
+        ],
+        [
+          237,
+          237,
+          "mechanically-enforceable",
+          "Confirm type-only import extends static surface without executing registration; runtime mounts require explicit contribution."
+        ],
+        [
+          239,
+          239,
+          "mechanically-enforceable",
+          "Check tsconfig resolution maps /remote to generated artifact before broad workspace SRC mapping."
+        ],
+        [
+          243,
+          243,
+          "mechanically-enforceable",
+          "Compile declaration merges without modifying global Host Context from projection."
+        ],
+        [
+          245,
+          272,
+          "needs-review",
+          "Historical namespace-map example is illustrative and may be behind current result and scope APIs; generate the actual declarations."
+        ],
+        [
+          274,
+          274,
+          "mechanically-enforceable",
+          "Use declaration-map navigation tests and name collision fixtures for non-ASCII namespace encoding."
+        ],
+        [
+          276,
+          276,
+          "code-restatement",
+          "Scope-map projection type is defined by generated and protocol declarations."
+        ],
+        [
+          278,
+          281,
+          "mechanically-enforceable",
+          "Use a fresh fake Context to compare root explicit ID and scoped inferred ID calls."
+        ],
+        [
+          283,
+          283,
+          "mechanically-enforceable",
+          "Compile direct-scoped/root and scoped-only constraints and verify runtime rejection of invalid context without adding alternate authority."
+        ],
+        [
+          285,
+          285,
+          "needs-review",
+          "Blanket every-method claim has unary historical scope. Validate unary outcome wrapper separately from ways stream handles terminate."
+        ],
+        [
+          287,
+          287,
+          "judgment",
+          "Platform-neutral consumer API and TUI deferral are architecture decisions; test only marked surfaces."
+        ],
+        [
+          291,
+          291,
+          "code-restatement",
+          "Local and imported Remote reflection live in separate typed registries."
+        ],
+        [
+          293,
+          296,
+          "code-restatement",
+          "Bilingual registry example names existing runtime faces, not another guarantee."
+        ],
+        [
+          298,
+          298,
+          "code-restatement",
+          "Selected assembly packages can be read from api-remotes/client imports."
+        ],
+        [
+          300,
+          306,
+          "needs-review",
+          "Assembly example might not match current namespace ownership or mounted contributions; verify live source before reusing snippet."
+        ],
+        [
+          308,
+          308,
+          "mechanically-enforceable",
+          "Lint Client package dependency edges and verify BFF can select or omit capabilities without importing all Host implementations."
+        ],
+        [
+          310,
+          310,
+          "mechanically-enforceable",
+          "Test explicit mount ready and unload state, duplicate/conflicting endpoint declarations and scoped cleanup."
+        ],
+        [
+          312,
+          312,
+          "mechanically-enforceable",
+          "Check arity, named args, optional cancellation and contribution unload with a fake transport."
+        ],
+        [
+          314,
+          314,
+          "mechanically-enforceable",
+          "Verify caller Context capture on method access and correct binder identity without per-scope function copies."
+        ],
+        [
+          316,
+          326,
+          "mechanically-enforceable",
+          "Use local recording transport to assert both root and scoped flows reach canonical endpoint/args without leaking the owning Context."
+        ],
+        [
+          328,
+          328,
+          "mechanically-enforceable",
+          "Compile no root scoped-only access and test dynamic refusal and registration-name conflicts."
+        ],
+        [
+          330,
+          330,
+          "mechanically-enforceable",
+          "Verify generated JS contains schema metadata and declarations but not Host implementation dependencies."
+        ],
+        [
+          334,
+          334,
+          "judgment",
+          "Consumer-neutral design should not be confused with universal deployed carrier support."
+        ],
+        [
+          336,
+          336,
+          "mechanically-enforceable",
+          "Enforce pure protocol dependency graph and compile against non-browser consumers."
+        ],
+        [
+          338,
+          338,
+          "judgment",
+          "Same-process reuse must not imply additional authority; TUI integration remains a boundary decision."
+        ],
+        [
+          340,
+          340,
+          "judgment",
+          "Explicit deferred TUI task list does not describe current support."
+        ],
+        [
+          342,
+          342,
+          "needs-review",
+          "Historical complete lib start and no watcher claim should be verified against current build/start implementations before relying on it."
+        ],
+        [
+          346,
+          346,
+          "mechanically-enforceable",
+          "Test source startup with harmless classes and unsupported ambiguous signatures; use marker compatibility proof, not permissive process access."
+        ],
+        [
+          348,
+          348,
+          "mechanically-enforceable",
+          "Check SRC classifier maps lookup ID and business request faithfully, keeping signal separate without starting compiler or hooks."
+        ],
+        [
+          350,
+          350,
+          "mechanically-enforceable",
+          "Verify failure timing of ambiguous SRC parameters and no silent inference or fallback that relaxes declared boundary."
+        ],
+        [
+          352,
+          352,
+          "mechanically-enforceable",
+          "Generator fixtures cover invalid endpoint types/lookup conflicts and exact final signal validation at build time."
+        ],
+        [
+          354,
+          354,
+          "mechanically-enforceable",
+          "Smoke-test built descriptors and source-derived behavior via inert targets, without compiler runtime dependency."
+        ],
+        [
+          356,
+          356,
+          "judgment",
+          "Moving remaining coverage to LIB is a test strategy discussion, not proof all routes already run there."
+        ],
+        [
+          360,
+          360,
+          "mechanically-enforceable",
+          "Verify one interceptor and endpoint cache invalidation under service changes rather than duplicate route registration."
+        ],
+        [
+          362,
+          362,
+          "mechanically-enforceable",
+          "Test withdrawn strict descriptors refuse, never silently using weaker SRC, until explicit re-registration restores declared authority."
+        ],
+        [
+          364,
+          364,
+          "mechanically-enforceable",
+          "Assert direct receiver, descriptor argument ordering and carrier signal on a stub method."
+        ],
+        [
+          366,
+          366,
+          "mechanically-enforceable",
+          "Verify scope resolver uses explicit decoded identity and only the intended service, without injecting extra business args."
+        ],
+        [
+          368,
+          377,
+          "needs-review",
+          "Historical invoke pseudocode omits explicit Peer seen in current Gateway API; not safe as a current use example."
+        ],
+        [
+          379,
+          379,
+          "mechanically-enforceable",
+          "Test carrier-neutral completion without template RPC response, and preserve distinct typed errors."
+        ],
+        [
+          383,
+          383,
+          "mechanically-enforceable",
+          "Verify ownership matcher/handler mount onto a single shared channel rather than a second HTTP route."
+        ],
+        [
+          385,
+          395,
+          "needs-review",
+          "Historical interceptor snippet needs current required Peer and invoker context confirmation before reuse."
+        ],
+        [
+          397,
+          397,
+          "mechanically-enforceable",
+          "Test exact route/claimed/unknown ordering and preserve claim after invalid local invocation without fallthrough to a second endpoint."
+        ],
+        [
+          399,
+          399,
+          "mechanically-enforceable",
+          "Validate composite dispatch order and common serialization with local Route fixtures; shared channel doesn't authorize all endpoints."
+        ],
+        [
+          401,
+          403,
+          "code-restatement",
+          "The route format is derived from actual Connection/Gateway mapping."
+        ],
+        [
+          405,
+          405,
+          "mechanically-enforceable",
+          "Test payload only includes named args and clearly refuses arrays and misplaced descriptor fields on the fixture."
+        ],
+        [
+          407,
+          416,
+          "mechanically-enforceable",
+          "Convert Goal example into an inert request-shape snapshot, not an actual mutation or permission grant."
+        ],
+        [
+          418,
+          418,
+          "code-restatement",
+          "Lead-in introduces sequence example without independent statement."
+        ],
+        [
+          420,
+          433,
+          "mechanically-enforceable",
+          "Trace local request normalization, scope resolution, outcome mapping and cancellation without real external calls or identifying data."
+        ],
+        [
+          435,
+          435,
+          "mechanically-enforceable",
+          "Verify unary result/error envelopes are not double-wrapped and unknown errors are safely classified."
+        ],
+        [
+          437,
+          437,
+          "needs-review",
+          "Historical absence of per-method permissions is superseded by Peer/access architecture; don't reuse as an operative security guarantee."
+        ],
+        [
+          441,
+          441,
+          "judgment",
+          "Clear ownership separation is design rationale; compile/transport checks should police measurable cross-layer dependencies."
+        ],
+        [
+          443,
+          443,
+          "mechanically-enforceable",
+          "Probe exact route/interceptor/404 precedence and one carrier ownership with disposable server simulation."
+        ],
+        [
+          447,
+          447,
+          "code-restatement",
+          "Protocol package export inventory is already typed in source."
+        ],
+        [
+          448,
+          448,
+          "code-restatement",
+          "Generator inputs and outputs are already declared by build/package code."
+        ],
+        [
+          449,
+          449,
+          "code-restatement",
+          "Runtime registry facets restate source API partition."
+        ],
+        [
+          450,
+          450,
+          "code-restatement",
+          "Host and Client runtime roles restate Gateway source faces; check package boundary separately."
+        ],
+        [
+          451,
+          451,
+          "code-restatement",
+          "BFF responsibilities follow application contribution and readiness sources."
+        ],
+        [
+          452,
+          452,
+          "needs-review",
+          "'Future WebSocket' is historical wording, not current supported-carrier evidence."
+        ],
+        [
+          453,
+          453,
+          "code-restatement",
+          "Domain lookup/type-only ownership is discoverable from registration/type exports."
+        ],
+        [
+          454,
+          454,
+          "mechanically-enforceable",
+          "Test shared resume/ownership fence for applicable Agent/Session lookups and endpoint authorization separately."
+        ],
+        [
+          455,
+          455,
+          "code-restatement",
+          "Canonical declared DTO/method and export structure restates package manifest/generator model."
+        ],
+        [
+          459,
+          459,
+          "mechanically-enforceable",
+          "Use Gateway fixture to verify root/scoped call path and subagent ownership refusal without invoking operational Goal endpoints."
+        ],
+        [
+          461,
+          461,
+          "judgment",
+          "Decision scope keeps follow-up areas distinct; don't treat exclusion as current absence or permission."
+        ],
+        [
+          463,
+          463,
+          "code-restatement",
+          "Package topology belongs to source workspace dependency graph; historical relocation is not an instruction."
+        ],
+        [
+          467,
+          467,
+          "judgment",
+          "Rejecting one API Proxy reduced duplicate surfaces and mixed lifecycles, a design tradeoff."
+        ],
+        [
+          469,
+          469,
+          "judgment",
+          "Erased types motivate generation and explicit bindings; test source artifacts instead of runtime reflection assumptions."
+        ],
+        [
+          471,
+          471,
+          "judgment",
+          "Avoiding source preload and compiler hooks is a startup complexity tradeoff."
+        ],
+        [
+          473,
+          473,
+          "judgment",
+          "Generated client interfaces preserve canonical declarations and reduce manual drift; artifacts can be tested."
+        ],
+        [
+          475,
+          475,
+          "judgment",
+          "Editor plugin avoidance balances consumer portability and setup overhead."
+        ],
+        [
+          477,
+          477,
+          "judgment",
+          "Host graph isolation is a design principle backed by negative dependency and type tests, not imported shortcuts."
+        ],
+        [
+          479,
+          479,
+          "judgment",
+          "Paired metadata JS and DTS avoid split registries; minimal payload remains an implementation choice."
+        ],
+        [
+          481,
+          481,
+          "judgment",
+          "Explicit mount owns lifetimes; static import never means execution authority."
+        ],
+        [
+          483,
+          483,
+          "judgment",
+          "One shared transport ownership limits duplicate lifecycle, not a grant to call everything."
+        ],
+        [
+          487,
+          487,
+          "code-restatement",
+          "Current Goal adapter/decorator inventory can be derived from GoalService source."
+        ],
+        [
+          488,
+          488,
+          "mechanically-enforceable",
+          "Produce JS/DTS/maps in a clean ordered build artifact check."
+        ],
+        [
+          489,
+          489,
+          "mechanically-enforceable",
+          "Verify fresh source commands prepare contracts and orchestration waits before dependent jobs."
+        ],
+        [
+          490,
+          490,
+          "mechanically-enforceable",
+          "Test import presence/absence and declaration navigation for generated Goal client API."
+        ],
+        [
+          491,
+          491,
+          "mechanically-enforceable",
+          "Stub JS contribution mount and verify descriptors materialize expected methods without declaration-only stubs."
+        ],
+        [
+          492,
+          492,
+          "mechanically-enforceable",
+          "Assert call transport and receiver parity with synthetic Goal contract; only intended identity and args are forwarded."
+        ],
+        [
+          493,
+          493,
+          "mechanically-enforceable",
+          "Verify cold resume dedup and deny subagent-owned target before invoking stub business method."
+        ],
+        [
+          494,
+          494,
+          "mechanically-enforceable",
+          "Build an isolated non-browser fixture and verify only marked methods enter generated maps."
+        ],
+        [
+          495,
+          495,
+          "mechanically-enforceable",
+          "Probe full withdrawal/remount matrix and explicit refusal without raw-ID fallback or stale references."
+        ],
+        [
+          496,
+          496,
+          "mechanically-enforceable",
+          "Verify signal mapping/merge through source and built paths without encoding it."
+        ],
+        [
+          497,
+          497,
+          "mechanically-enforceable",
+          "Test 404 and route withdrawal under isolated dispatch."
+        ],
+        [
+          501,
+          501,
+          "mechanically-enforceable",
+          "CI dependency graph should prevent dirty generated output from hiding missing clean-build prerequisites."
+        ],
+        [
+          503,
+          503,
+          "mechanically-enforceable",
+          "Verify published map plus its source target via package artifact inspection."
+        ],
+        [
+          505,
+          505,
+          "needs-review",
+          "SRC permissiveness versus strict generation is historical; watcher absence and rebuild requirement need checked against current tooling."
+        ],
+        [
+          507,
+          507,
+          "mechanically-enforceable",
+          "Enforce public type entry boundaries at generation and reject source copies hiding an illegal import."
+        ],
+        [
+          509,
+          509,
+          "mechanically-enforceable",
+          "Require explicit omitted-runtime-mount failure despite static type augmentation; no side effects on import-only paths."
+        ],
+        [
+          511,
+          511,
+          "mechanically-enforceable",
+          "Compare generated symbol identity and binary success validation, not JavaScript schema identity across realms."
+        ],
+        [
+          513,
+          513,
+          "mechanically-enforceable",
+          "Return explicit capability-unavailable when consumer import does not correspond to a mounted Host Service."
+        ],
+        [
+          515,
+          515,
+          "judgment",
+          "Keeping physical transport surfaces private supports multiple carriers; use package-boundary tests for concrete leaks."
+        ],
+        [
+          517,
+          517,
+          "needs-review",
+          "'Every accepted authority can invoke' is historical and overly broad after method-level Remote policy. Do not present as current claim; use auth tests."
+        ],
+        [
+          519,
+          519,
+          "mechanically-enforceable",
+          "Assert historical strict ownership persists across unload within registry and no permissive fallback appears until required re-registration."
+        ],
+        [
+          521,
+          521,
+          "mechanically-enforceable",
+          "Verify cooperative cancellation through inert delayed business method and signal remains outside payload."
+        ],
+        [
+          523,
+          523,
+          "judgment",
+          "Key-scoped policy versus per-endpoint live-only semantics is a tradeoff with a current explicit limitation; do not infer resumed state from object shape."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-02-typert-remote-method-calls.zh.md",
+      "blob": "4c8530a3146e09f52f9bb7d684db1822e850da25",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Historical status denotes note lifecycle, not proof of current code."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify Chinese Typert ADR links to English peer."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Separating lifecycles from the former Host API Proxy is architecture motivation."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "按单次请求/结果限定了原始设计范围；不要把历史范围误读为现行流式能力限制。"
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "One owning business Service as source of remote contract is design ownership; derived surfaces can be tested."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "编译独立 Host 与 Browser Program，并检查生成声明不会污染 Client 的 Cordis Context；TUI 只是未来兼容目标。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Exercise both base-class and explicit binding discovery; prove source generation runs only declared Remote methods."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "检查生成三类文件及符号与源码导航，不把文档内的文件列表当成实际打包证据。"
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Test descriptor-local generation and shared carrier payload in fake transport, not a real endpoint."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Compile business consumers through the assembled facade, validate explicit contributions and prevent Gateway runtime leakage into client packages."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Component/responsibility table labels are presentation."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Markdown divider adds no architecture claim."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Enforce protocol package dependency boundary, allowing Zod but not compiler, Connection or Browser dependencies."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Typert registry inventories local reflection/remotes/lookups/contexts directly in service contract."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Generator/loader responsibilities are already represented by package artifact consumers."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "Gateway component list summarizes its source implementation; exercise real authority and codec behavior separately."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "中文条目称 WebSocket 为未来工作；此为历史叙述，不能作为当前支持范围。"
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Client namespace Service construction and Connection delegation are source-owned."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "BFF entrypoints and selected contribution imports are assembly code, not extra policy."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Static declaration merges and domain-owned resolver registrations derive from source."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Business binding and canonical DTO ownership can be seen in package declarations and /remote exports."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Enforce package dependency boundaries to forbid concrete domain Service coupling and encapsulate physical carrier."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "When to retain a business method versus add a distinct boundary adapter depends on contract differences; decorator syntax can be checked."
+        ],
+        [
+          47,
+          63,
+          "needs-review",
+          "The GoalService excerpt contains schematic placeholder method bodies; use a minimal compile fixture and pinned real source for signatures."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Test default namespace follows declared key and explicit override is only reflected when actually supplied."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Compile scope mode and ensure the scoped identity does not become a business-method parameter."
+        ],
+        [
+          69,
+          80,
+          "mechanically-enforceable",
+          "Validate a stub scoped service resolves receiver through the selected context and keeps payload business-only."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Compile mutually exclusive invocation modes, never infer scope from missing parameters."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Test pure remote-info import and package dependency boundary separately from complete root exports."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Test final global AbortSignal detection, optional consumer parameter and no signal encoding on wire."
+        ],
+        [
+          90,
+          90,
+          "needs-review",
+          "中文段落的“仅包含 name 和 mode”已过时；当前 RemoteScopeOptions 还定义 resources，应以类型与方法授权测试为准。"
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Test cross-package marker compatibility and no instance/method mutation, using harmless toy class."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "lazy-info and remote-info suites can cover named input mode and no change to normal result factory; require strict-parsing parity."
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Compiler fixtures can reject dynamic binding keys and confirm no hidden source mutations."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "Enforce domain lookup extensibility without explicit Agent/Session branches in Gateway."
+        ],
+        [
+          102,
+          114,
+          "mechanically-enforceable",
+          "Use harmless fake canonical id/object provider to test static-vs-runtime binding pair."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Check missing declaration/provider errors and canonical live object lookup without cross-session exposure."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "检查顶层 lookup 约束，并拒绝从嵌套对象、数组或解构中推测目标身份。"
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Verify scope registry extension dispatches by declared Context provider and the exact service key."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Test scoped namespace binding stays current and does not enumerate or duplicate per-Agent methods."
+        ],
+        [
+          126,
+          126,
+          "code-restatement",
+          "The shared InvocationDescriptor is source-owned."
+        ],
+        [
+          128,
+          144,
+          "needs-review",
+          "描述符是历史示意，缺少当前授权资源等字段；从规范源生成示例。"
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "Exercise direct and scoped receiver selection and implementation/short method name distinction."
+        ],
+        [
+          148,
+          148,
+          "mechanically-enforceable",
+          "Compile positive exact-one matching lookup/context symbol fixtures and negative multiple or mismatching tokens; no Host invocation mode change."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "检查参数顺序、具名 wire 字段和取消信号分离；不能从用户输入推断上下文授权。"
+        ],
+        [
+          152,
+          152,
+          "mechanically-enforceable",
+          "Verify schema success caching, canonical symbol identity and no Client materialization for ordinary input; binary result decoding is a separate test."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "Verify only canonical arguments cross a test transport and descriptor mapping stays local to each side."
+        ],
+        [
+          158,
+          163,
+          "code-restatement",
+          "Registry faces mirror actual service shape rather than add a workflow."
+        ],
+        [
+          165,
+          165,
+          "mechanically-enforceable",
+          "Test disposal invalidates SRC endpoint cache and resolves live collaborators afresh after mount changes."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "Verify withdrawn lookup retains meaning, explicit unavailable failure, and rejects incompatible re-registration rather than treating id as arbitrary JSON."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Exercise policy-before-provider and no activation/permission without live provider; verify unloading changes only its own routing."
+        ],
+        [
+          171,
+          171,
+          "mechanically-enforceable",
+          "Compile Client registry face without Host Context declaration leakage."
+        ],
+        [
+          175,
+          175,
+          "mechanically-enforceable",
+          "验证消费方声明链接到纯类型出口的原始符号，而非复制 DTO 或引入 Host entry。"
+        ],
+        [
+          177,
+          180,
+          "code-restatement",
+          "The type-only imports are source-dependent examples; generated emitter identifies canonical symbols."
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "Compare TS symbols by declaration and navigation rather than structural equality alone."
+        ],
+        [
+          184,
+          184,
+          "mechanically-enforceable",
+          "检查重命名后的远程方法声明导航能回到真正的装饰方法 token。"
+        ],
+        [
+          186,
+          186,
+          "mechanically-enforceable",
+          "Test strict Host parameter codecs and different normal/binary response validation; unsupported complex types must fail generation."
+        ],
+        [
+          188,
+          188,
+          "mechanically-enforceable",
+          "Verify compiler rejects public boundary imports that pull implementation or Host Context; allow supported primitive compositions."
+        ],
+        [
+          190,
+          190,
+          "mechanically-enforceable",
+          "Check generated consumer sees branded ID shape instead of Host Agent class."
+        ],
+        [
+          194,
+          194,
+          "mechanically-enforceable",
+          "Verify two separate Programs and three artifact owners via build output, not manually maintained diagrams."
+        ],
+        [
+          196,
+          206,
+          "code-restatement",
+          "Artifact tree mirrors source generator emit targets and build topology."
+        ],
+        [
+          208,
+          208,
+          "mechanically-enforceable",
+          "Build check should isolate Host-produced projection from Host reflection registry and forbid implementation classes leaking."
+        ],
+        [
+          210,
+          210,
+          "code-restatement",
+          "Build sequencing is owned by current source-first metadata tooling and development commands."
+        ],
+        [
+          212,
+          212,
+          "mechanically-enforceable",
+          "Clean build, typecheck and vendor workflows should prepare generated contracts before consuming them."
+        ],
+        [
+          214,
+          214,
+          "mechanically-enforceable",
+          "以门禁依赖图验证 clean lane 使用预生成约定，不能依赖旧产物。"
+        ],
+        [
+          218,
+          218,
+          "mechanically-enforceable",
+          "Package manifest check should require /remote exports for packages producing the Remote projection."
+        ],
+        [
+          220,
+          225,
+          "code-restatement",
+          "Example export mapping mirrors package manifests; derive and verify it there."
+        ],
+        [
+          227,
+          227,
+          "judgment",
+          "Select intended Remote capabilities at a consumer assembly boundary; import existence is not permission to invoke them."
+        ],
+        [
+          229,
+          231,
+          "code-restatement",
+          "Single Goal contribution import is a source-shaped example and can be a compiler fixture."
+        ],
+        [
+          233,
+          233,
+          "mechanically-enforceable",
+          "Compile with and without the import and verify default runtime value matches the exact typed descriptor namespace."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "Package inspection should verify map file and source target alongside DTS and JS, not rely on the export alone."
+        ],
+        [
+          237,
+          237,
+          "mechanically-enforceable",
+          "区分 type import 与运行时挂载；类型出现不证明服务可调用或已获授权。"
+        ],
+        [
+          239,
+          239,
+          "mechanically-enforceable",
+          "Check tsconfig resolution maps /remote to generated artifact before broad workspace SRC mapping."
+        ],
+        [
+          243,
+          243,
+          "mechanically-enforceable",
+          "Compile declaration merges without modifying global Host Context from projection."
+        ],
+        [
+          245,
+          272,
+          "needs-review",
+          "Historical namespace-map example is illustrative and may be behind current result and scope APIs; generate the actual declarations."
+        ],
+        [
+          274,
+          274,
+          "mechanically-enforceable",
+          "Use declaration-map navigation tests and name collision fixtures for non-ASCII namespace encoding."
+        ],
+        [
+          276,
+          276,
+          "code-restatement",
+          "Scope-map projection type is defined by generated and protocol declarations."
+        ],
+        [
+          278,
+          281,
+          "mechanically-enforceable",
+          "Use a fresh fake Context to compare root explicit ID and scoped inferred ID calls."
+        ],
+        [
+          283,
+          283,
+          "mechanically-enforceable",
+          "Compile direct-scoped/root and scoped-only constraints and verify runtime rejection of invalid context without adding alternate authority."
+        ],
+        [
+          285,
+          285,
+          "needs-review",
+          "“每个生成方法”是早期 unary 范围，当前 stream 返回不同类型；区分两个契约。"
+        ],
+        [
+          287,
+          287,
+          "judgment",
+          "Platform-neutral consumer API and TUI deferral are architecture decisions; test only marked surfaces."
+        ],
+        [
+          291,
+          291,
+          "code-restatement",
+          "Local and imported Remote reflection live in separate typed registries."
+        ],
+        [
+          293,
+          296,
+          "code-restatement",
+          "Bilingual registry example names existing runtime faces, not another guarantee."
+        ],
+        [
+          298,
+          298,
+          "code-restatement",
+          "Selected assembly packages can be read from api-remotes/client imports."
+        ],
+        [
+          300,
+          306,
+          "needs-review",
+          "Assembly example might not match current namespace ownership or mounted contributions; verify live source before reusing snippet."
+        ],
+        [
+          308,
+          308,
+          "mechanically-enforceable",
+          "Lint Client package dependency edges and verify BFF can select or omit capabilities without importing all Host implementations."
+        ],
+        [
+          310,
+          310,
+          "mechanically-enforceable",
+          "Test explicit mount ready and unload state, duplicate/conflicting endpoint declarations and scoped cleanup."
+        ],
+        [
+          312,
+          312,
+          "mechanically-enforceable",
+          "Check arity, named args, optional cancellation and contribution unload with a fake transport."
+        ],
+        [
+          314,
+          314,
+          "mechanically-enforceable",
+          "Verify caller Context capture on method access and correct binder identity without per-scope function copies."
+        ],
+        [
+          316,
+          326,
+          "mechanically-enforceable",
+          "Use local recording transport to assert both root and scoped flows reach canonical endpoint/args without leaking the owning Context."
+        ],
+        [
+          328,
+          328,
+          "mechanically-enforceable",
+          "Compile no root scoped-only access and test dynamic refusal and registration-name conflicts."
+        ],
+        [
+          330,
+          330,
+          "mechanically-enforceable",
+          "Verify generated JS contains schema metadata and declarations but not Host implementation dependencies."
+        ],
+        [
+          334,
+          334,
+          "judgment",
+          "Consumer-neutral design should not be confused with universal deployed carrier support."
+        ],
+        [
+          336,
+          336,
+          "mechanically-enforceable",
+          "Enforce pure protocol dependency graph and compile against non-browser consumers."
+        ],
+        [
+          338,
+          338,
+          "judgment",
+          "Same-process reuse must not imply additional authority; TUI integration remains a boundary decision."
+        ],
+        [
+          340,
+          340,
+          "judgment",
+          "Explicit deferred TUI task list does not describe current support."
+        ],
+        [
+          342,
+          342,
+          "needs-review",
+          "“无增量 watcher”与完整构建要求需对照当前开发脚本核实。"
+        ],
+        [
+          346,
+          346,
+          "mechanically-enforceable",
+          "Test source startup with harmless classes and unsupported ambiguous signatures; use marker compatibility proof, not permissive process access."
+        ],
+        [
+          348,
+          348,
+          "mechanically-enforceable",
+          "Check SRC classifier maps lookup ID and business request faithfully, keeping signal separate without starting compiler or hooks."
+        ],
+        [
+          350,
+          350,
+          "mechanically-enforceable",
+          "Verify failure timing of ambiguous SRC parameters and no silent inference or fallback that relaxes declared boundary."
+        ],
+        [
+          352,
+          352,
+          "mechanically-enforceable",
+          "Generator fixtures cover invalid endpoint types/lookup conflicts and exact final signal validation at build time."
+        ],
+        [
+          354,
+          354,
+          "mechanically-enforceable",
+          "Smoke-test built descriptors and source-derived behavior via inert targets, without compiler runtime dependency."
+        ],
+        [
+          356,
+          356,
+          "judgment",
+          "Moving remaining coverage to LIB is a test strategy discussion, not proof all routes already run there."
+        ],
+        [
+          360,
+          360,
+          "mechanically-enforceable",
+          "Verify one interceptor and endpoint cache invalidation under service changes rather than duplicate route registration."
+        ],
+        [
+          362,
+          362,
+          "mechanically-enforceable",
+          "已撤回 strict descriptor 不可退回更宽松 SRC；重挂载前仍应显式拒绝。"
+        ],
+        [
+          364,
+          364,
+          "mechanically-enforceable",
+          "Assert direct receiver, descriptor argument ordering and carrier signal on a stub method."
+        ],
+        [
+          366,
+          366,
+          "mechanically-enforceable",
+          "Verify scope resolver uses explicit decoded identity and only the intended service, without injecting extra business args."
+        ],
+        [
+          368,
+          377,
+          "needs-review",
+          "历史调用示例缺少当前的 Peer 参数，不能复用为现行调用示例。"
+        ],
+        [
+          379,
+          379,
+          "mechanically-enforceable",
+          "Test carrier-neutral completion without template RPC response, and preserve distinct typed errors."
+        ],
+        [
+          383,
+          383,
+          "mechanically-enforceable",
+          "Verify ownership matcher/handler mount onto a single shared channel rather than a second HTTP route."
+        ],
+        [
+          385,
+          395,
+          "needs-review",
+          "旧拦截器示意忽略现行权威来源，需重按真实接口生成。"
+        ],
+        [
+          397,
+          397,
+          "mechanically-enforceable",
+          "Test exact route/claimed/unknown ordering and preserve claim after invalid local invocation without fallthrough to a second endpoint."
+        ],
+        [
+          399,
+          399,
+          "mechanically-enforceable",
+          "Validate composite dispatch order and common serialization with local Route fixtures; shared channel doesn't authorize all endpoints."
+        ],
+        [
+          401,
+          403,
+          "code-restatement",
+          "The route format is derived from actual Connection/Gateway mapping."
+        ],
+        [
+          405,
+          405,
+          "mechanically-enforceable",
+          "Test payload only includes named args and clearly refuses arrays and misplaced descriptor fields on the fixture."
+        ],
+        [
+          407,
+          416,
+          "mechanically-enforceable",
+          "Convert Goal example into an inert request-shape snapshot, not an actual mutation or permission grant."
+        ],
+        [
+          418,
+          418,
+          "code-restatement",
+          "Lead-in introduces sequence example without independent statement."
+        ],
+        [
+          420,
+          433,
+          "mechanically-enforceable",
+          "Trace local request normalization, scope resolution, outcome mapping and cancellation without real external calls or identifying data."
+        ],
+        [
+          435,
+          435,
+          "mechanically-enforceable",
+          "Verify unary result/error envelopes are not double-wrapped and unknown errors are safely classified."
+        ],
+        [
+          437,
+          437,
+          "needs-review",
+          "中文旧叙述称 Gateway 不做逐方法权限或身份判断，但固定提交源码调用 remoteAccess.decide；必须保留历史限定。"
+        ],
+        [
+          441,
+          441,
+          "judgment",
+          "Clear ownership separation is design rationale; compile/transport checks should police measurable cross-layer dependencies."
+        ],
+        [
+          443,
+          443,
+          "mechanically-enforceable",
+          "Probe exact route/interceptor/404 precedence and one carrier ownership with disposable server simulation."
+        ],
+        [
+          447,
+          447,
+          "code-restatement",
+          "Protocol package export inventory is already typed in source."
+        ],
+        [
+          448,
+          448,
+          "code-restatement",
+          "Generator inputs and outputs are already declared by build/package code."
+        ],
+        [
+          449,
+          449,
+          "code-restatement",
+          "Runtime registry facets restate source API partition."
+        ],
+        [
+          450,
+          450,
+          "code-restatement",
+          "Host and Client runtime roles restate Gateway source faces; check package boundary separately."
+        ],
+        [
+          451,
+          451,
+          "code-restatement",
+          "BFF responsibilities follow application contribution and readiness sources."
+        ],
+        [
+          452,
+          452,
+          "needs-review",
+          "“未来 WebSocket”保留历史语境；当前载体能力由现行 Connection/Gateway 代码定义。"
+        ],
+        [
+          453,
+          453,
+          "code-restatement",
+          "Domain lookup/type-only ownership is discoverable from registration/type exports."
+        ],
+        [
+          454,
+          454,
+          "mechanically-enforceable",
+          "Test shared resume/ownership fence for applicable Agent/Session lookups and endpoint authorization separately."
+        ],
+        [
+          455,
+          455,
+          "code-restatement",
+          "Canonical declared DTO/method and export structure restates package manifest/generator model."
+        ],
+        [
+          459,
+          459,
+          "mechanically-enforceable",
+          "Use Gateway fixture to verify root/scoped call path and subagent ownership refusal without invoking operational Goal endpoints."
+        ],
+        [
+          461,
+          461,
+          "judgment",
+          "原始决策排除了若干后续工作，不代表如今不存在，也不代表可跳过授权。"
+        ],
+        [
+          463,
+          463,
+          "code-restatement",
+          "Package topology belongs to source workspace dependency graph; historical relocation is not an instruction."
+        ],
+        [
+          467,
+          467,
+          "judgment",
+          "Rejecting one API Proxy reduced duplicate surfaces and mixed lifecycles, a design tradeoff."
+        ],
+        [
+          469,
+          469,
+          "judgment",
+          "Erased types motivate generation and explicit bindings; test source artifacts instead of runtime reflection assumptions."
+        ],
+        [
+          471,
+          471,
+          "judgment",
+          "Avoiding source preload and compiler hooks is a startup complexity tradeoff."
+        ],
+        [
+          473,
+          473,
+          "judgment",
+          "Generated client interfaces preserve canonical declarations and reduce manual drift; artifacts can be tested."
+        ],
+        [
+          475,
+          475,
+          "judgment",
+          "Editor plugin avoidance balances consumer portability and setup overhead."
+        ],
+        [
+          477,
+          477,
+          "judgment",
+          "Host graph isolation is a design principle backed by negative dependency and type tests, not imported shortcuts."
+        ],
+        [
+          479,
+          479,
+          "judgment",
+          "Paired metadata JS and DTS avoid split registries; minimal payload remains an implementation choice."
+        ],
+        [
+          481,
+          481,
+          "judgment",
+          "Explicit mount owns lifetimes; static import never means execution authority."
+        ],
+        [
+          483,
+          483,
+          "judgment",
+          "One shared transport ownership limits duplicate lifecycle, not a grant to call everything."
+        ],
+        [
+          487,
+          487,
+          "code-restatement",
+          "Current Goal adapter/decorator inventory can be derived from GoalService source."
+        ],
+        [
+          488,
+          488,
+          "mechanically-enforceable",
+          "Produce JS/DTS/maps in a clean ordered build artifact check."
+        ],
+        [
+          489,
+          489,
+          "mechanically-enforceable",
+          "Verify fresh source commands prepare contracts and orchestration waits before dependent jobs."
+        ],
+        [
+          490,
+          490,
+          "mechanically-enforceable",
+          "Test import presence/absence and declaration navigation for generated Goal client API."
+        ],
+        [
+          491,
+          491,
+          "mechanically-enforceable",
+          "Stub JS contribution mount and verify descriptors materialize expected methods without declaration-only stubs."
+        ],
+        [
+          492,
+          492,
+          "mechanically-enforceable",
+          "只用本地惰性服务验证 root/scoped 调用序列、Receiver 与结果信封，不实际修改 Goal。"
+        ],
+        [
+          493,
+          493,
+          "mechanically-enforceable",
+          "Verify cold resume dedup and deny subagent-owned target before invoking stub business method."
+        ],
+        [
+          494,
+          494,
+          "mechanically-enforceable",
+          "Build an isolated non-browser fixture and verify only marked methods enter generated maps."
+        ],
+        [
+          495,
+          495,
+          "mechanically-enforceable",
+          "Probe full withdrawal/remount matrix and explicit refusal without raw-ID fallback or stale references."
+        ],
+        [
+          496,
+          496,
+          "mechanically-enforceable",
+          "Verify signal mapping/merge through source and built paths without encoding it."
+        ],
+        [
+          497,
+          497,
+          "mechanically-enforceable",
+          "Test 404 and route withdrawal under isolated dispatch."
+        ],
+        [
+          501,
+          501,
+          "mechanically-enforceable",
+          "CI dependency graph should prevent dirty generated output from hiding missing clean-build prerequisites."
+        ],
+        [
+          503,
+          503,
+          "mechanically-enforceable",
+          "Verify published map plus its source target via package artifact inspection."
+        ],
+        [
+          505,
+          505,
+          "needs-review",
+          "核实当前 Web/类型生成监听与 SRC 结构校验范围，避免复制已变更的历史限制。"
+        ],
+        [
+          507,
+          507,
+          "mechanically-enforceable",
+          "Enforce public type entry boundaries at generation and reject source copies hiding an illegal import."
+        ],
+        [
+          509,
+          509,
+          "mechanically-enforceable",
+          "Require explicit omitted-runtime-mount failure despite static type augmentation; no side effects on import-only paths."
+        ],
+        [
+          511,
+          511,
+          "mechanically-enforceable",
+          "Compare generated symbol identity and binary success validation, not JavaScript schema identity across realms."
+        ],
+        [
+          513,
+          513,
+          "mechanically-enforceable",
+          "Return explicit capability-unavailable when consumer import does not correspond to a mounted Host Service."
+        ],
+        [
+          515,
+          515,
+          "judgment",
+          "Keeping physical transport surfaces private supports multiple carriers; use package-boundary tests for concrete leaks."
+        ],
+        [
+          517,
+          517,
+          "needs-review",
+          "trusted-host 不是逐方法授权。旧文档的已接纳来源都可调用结论已被 Peer 权限设计替代。"
+        ],
+        [
+          519,
+          519,
+          "mechanically-enforceable",
+          "Assert historical strict ownership persists across unload within registry and no permissive fallback appears until required re-registration."
+        ],
+        [
+          521,
+          521,
+          "mechanically-enforceable",
+          "在本地惰性任务验证协作取消，不把信号放入 JSON，也不保证不监听的工作自动停止。"
+        ],
+        [
+          523,
+          523,
+          "judgment",
+          "Key-scoped policy versus per-endpoint live-only semantics is a tradeoff with a current explicit limitation; do not infer resumed state from object shape."
+        ]
+      ]
+    }
+  ]
+}

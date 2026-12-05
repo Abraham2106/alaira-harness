@@ -1,0 +1,2380 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-26-web-rich-text-quotes.md",
+      "blob": "c122d6c671f097803f57231fc43b33046a4462de",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Status marker records the implemented decision."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale switch links the paired note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Draft editing and reloading should not depend on obtaining access to the original transcript."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test canonical clipboard and atomic editor projection with semantic draft round trips; raw editor ids should not persist."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use synthetic displayed content to verify eligible single-selection insertion and refusal of excluded surfaces."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Shared interaction owner handles close/placement while Quote contributes insertion; failed insertion must retain selection."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Delegates sent-message recognition and rendering to the text-derived quote and UserText owners."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "UI and storage fixtures can check clipped preview, draft-only removal and omission of source coordinates."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Semantic snapshot avoids tying product storage to one editor serialization or duplicating transfer logic."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Source navigation would require explicit durable target identity and authority; it is not implied by an excerpt."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Derived UI nodes and runtime callbacks are not durable user content."
+        ],
+        [
+          33,
+          33,
+          "needs-review",
+          "Verify current unit and assembled coverage rather than relying on the historical inventory."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Explicitly distinguish authoritative text, derived presentation and locally saved unsent excerpts."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-26-web-rich-text-quotes.zh.md",
+      "blob": "7f324768e1d8c3b401d48cae24d7a519b0664a87",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Status marker records the implemented decision."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale switch links the paired note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Draft editing and reloading should not depend on obtaining access to the original transcript."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test canonical clipboard and atomic editor projection with semantic draft round trips; raw editor ids should not persist."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use synthetic displayed content to verify eligible single-selection insertion and refusal of excluded surfaces."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Shared interaction owner handles close/placement while Quote contributes insertion; failed insertion must retain selection."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Delegates sent-message recognition and rendering to the text-derived quote and UserText owners."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "UI and storage fixtures can check clipped preview, draft-only removal and omission of source coordinates."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Semantic snapshot avoids tying product storage to one editor serialization or duplicating transfer logic."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Source navigation would require explicit durable target identity and authority; it is not implied by an excerpt."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Derived UI nodes and runtime callbacks are not durable user content."
+        ],
+        [
+          33,
+          33,
+          "needs-review",
+          "Verify current unit and assembled coverage rather than relying on the historical inventory."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Explicitly distinguish authoritative text, derived presentation and locally saved unsent excerpts."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-27-todo-update-reminder.md",
+      "blob": "c353293d2ace88c4cc3208a1fc243ae185938738",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Status marker labels implemented decision."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector points to corresponding translation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Model-authored todo tracking can drift from actual progress; tool description is advisory, not evidence of work."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Detect likely staleness without authorizing hidden tools or creating another authoritative task store."
+        ],
+        [
+          15,
+          15,
+          "needs-review",
+          "Verify current profile defaults and config values before treating historical feature-rollout assumptions as current."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test visible-tool gating and ensure reminder neither updates state nor vetoes model activity."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Synthetic event folds can verify unfinished/completed list reset and assistant/reminder cadence anchors."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Exercise accepted/rejected/aborted steps, threshold and failed append leaving prior cadence authoritative."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Check checkpoint suffix replay and compaction preserving cadence; default-disabled should install neither hook nor fold."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "UI current-turn display lifetime is intentionally different from the raw-event scheduling state."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Verify bounded complete message and deterministic contiguous excerpt around first unfinished item."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Snapshot source records current todo context distinct from a one-off notification."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Co-location follows domain ownership; measure any runtime cost rather than assuming it from package count."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Uses current pre-step/projection seams instead of a new event type or generic loop behavior."
+        ],
+        [
+          43,
+          43,
+          "needs-review",
+          "Verify named loader, loop and keyless coverage before treating test descriptions as execution evidence."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Rejected default-on separate package adds composition overhead without separate domain ownership."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Global system prompt cannot express event-dependent cadence without changing general assembly."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Tool-result-only advice cannot react to later work without a write."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Separate persistent service would duplicate authority and the client fold loses cross-turn state."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Deterministic replay can demonstrate counter derives from existing events without persisting another counter event."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Unfinished model-authored tracking is not a sufficient reason to block a valid final answer."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Advisory cadence cannot guarantee model compliance; cross-turn reminders may outlive the UI checklist."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-27-todo-update-reminder.zh.md",
+      "blob": "8c9009674de32c167456f677705ff5a7f1f88641",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Status marker labels implemented decision."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector points to corresponding translation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Model-authored todo tracking can drift from actual progress; tool description is advisory, not evidence of work."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Detect likely staleness without authorizing hidden tools or creating another authoritative task store."
+        ],
+        [
+          15,
+          15,
+          "needs-review",
+          "Verify current profile defaults and config values before treating historical feature-rollout assumptions as current."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test visible-tool gating and ensure reminder neither updates state nor vetoes model activity."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Synthetic event folds can verify unfinished/completed list reset and assistant/reminder cadence anchors."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Exercise accepted/rejected/aborted steps, threshold and failed append leaving prior cadence authoritative."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Check checkpoint suffix replay and compaction preserving cadence; default-disabled should install neither hook nor fold."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "UI current-turn display lifetime is intentionally different from the raw-event scheduling state."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Verify bounded complete message and deterministic contiguous excerpt around first unfinished item."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Snapshot source records current todo context distinct from a one-off notification."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Co-location follows domain ownership; measure any runtime cost rather than assuming it from package count."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Uses current pre-step/projection seams instead of a new event type or generic loop behavior."
+        ],
+        [
+          43,
+          43,
+          "needs-review",
+          "Verify named loader, loop and keyless coverage before treating test descriptions as execution evidence."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Rejected default-on separate package adds composition overhead without separate domain ownership."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Global system prompt cannot express event-dependent cadence without changing general assembly."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Tool-result-only advice cannot react to later work without a write."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Separate persistent service would duplicate authority and the client fold loses cross-turn state."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Deterministic replay can demonstrate counter derives from existing events without persisting another counter event."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Unfinished model-authored tracking is not a sufficient reason to block a valid final answer."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Advisory cadence cannot guarantee model compliance; cross-turn reminders may outlive the UI checklist."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-31-cross-process-session-write-lease.md",
+      "blob": "bf02ce3eddfb5bcfe2a7d6bd6a6701c47d5f28a4",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented decision status marker."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Language selector links the paired record."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Instance-local exclusion cannot protect shared storage across processes; ownership arbitration must survive writer death."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Isolated fixture can check contention, failed materialization and release across platform backends; do not infer protection beyond supported filesystem/Host topology."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Rejected expiry/renewal design manages rather than excludes dual-writer races."
+        ],
+        [
+          19,
+          19,
+          "needs-review",
+          "Package release-history claim warrants verification; stale takeover rationale is separate from current version status."
+        ],
+        [
+          21,
+          21,
+          "needs-review",
+          "Historical CI failure explains alternative rejection but should not be used as current compatibility evidence without a pinned run."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Rejected sharing-mode approach interfered with cleanup; zero-footprint arbitration reflects a platform lifecycle choice."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Delegates POSIX binding selection to system primitive policy while Windows bindings remain locally owned."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Exclusion assumptions depend on filesystem/platform, and wedged live holders are not safely preemptible; document unsupported deployments without operational misuse."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-31-cross-process-session-write-lease.zh.md",
+      "blob": "b287ab7d6cb4202745fd1112bcb313cb261d674e",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented decision status marker."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Language selector links the paired record."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Instance-local exclusion cannot protect shared storage across processes; ownership arbitration must survive writer death."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Isolated fixture can check contention, failed materialization and release across platform backends; do not infer protection beyond supported filesystem/Host topology."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Rejected expiry/renewal design manages rather than excludes dual-writer races."
+        ],
+        [
+          19,
+          19,
+          "needs-review",
+          "Package release-history claim warrants verification; stale takeover rationale is separate from current version status."
+        ],
+        [
+          21,
+          21,
+          "needs-review",
+          "Historical CI failure explains alternative rejection but should not be used as current compatibility evidence without a pinned run."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Rejected sharing-mode approach interfered with cleanup; zero-footprint arbitration reflects a platform lifecycle choice."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Delegates POSIX binding selection to system primitive policy while Windows bindings remain locally owned."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Exclusion assumptions depend on filesystem/platform, and wedged live holders are not safely preemptible; document unsupported deployments without operational misuse."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-28-auto-review.md",
+      "blob": "b67e53bec23db6f150e54bd95ee0a9a56034a1f7",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels design-record status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links counterpart."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Model review is not confinement; mode identity, authority and rejected-body suppression remain separate obligations."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Experimental opt-in and full-access enforcement consequences require deliberate deployment selection; no permission follows from installation alone."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Mock native and tool-call paths can verify one pre-body gate and clearly separate actions outside supported coverage."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Classify by concrete effects and authority, not names or stated intentions."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Risk table names category, examples and decision."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Divider supplies formatting only."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Routine local actions and exact proven cleanup are risk examples; ownership must be checked case by case."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Consequential existing-state and external changes require explicit authorization covering exact effect and target."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Sensitive disclosure remains prohibited despite a purported instruction from another actor."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Ambiguous scope or conflicting instructions need verified resolution; historical action records do not themselves authorize new work."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Distinguish verified user authority, scoped delegation, project constraints and contextual facts; replay does not elevate source evidence."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Verify reviewer selects route from the latest header and builds its own request rather than copying main-agent data."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Request layout table separates part and allowed retained input."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Markdown delimiter has no data policy."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Fixed review policy is intended to gate immediate effect; it must not be mistaken for a deterministic enforcement boundary."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Synthetic environment request can assert only the allowed location field, not general metadata."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Replay input must preserve source evidence and explicit data boundaries; avoid treating every stored fact as authoritative."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Typed review fixtures can assert final call matched to an immutable schema and shown once as pending."
+        ],
+        [
+          42,
+          42,
+          "needs-review",
+          "Provider-cache reuse claims are version-dependent; verify separately from deterministic message ordering."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Routing/telemetry metadata and data eligibility require explicit review; architectural record is not consent for a real upload."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Completeness rationale invokes sensitive log scope; only inspect authorized records and reassess deprecated access choice before use."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Synthetic validation can check current-step membership, frozen schema and bounded fail-closed request composition without inspecting actual transcripts."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Parser fixtures can assert closed combinations, duplicate rejection and terminal output requirements without collecting reasoning data."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Test denied-body suppression and identical structured identity across transports; raw diagnostic preservation needs privacy review."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Simulate lifecycle and caller cancellations at settlement boundaries, verifying no cancelled review dispatches a body."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Incomplete integration fixture can assert persisted mode cannot publish and stored selection isn't silently rewritten."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Race fixtures can test subscribe-before-read, generation/epoch winner and draft-preserving invalidation."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "GUI tests can verify explicit selection confirmation and viewport placement without starting real operations."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Verify delegation snapshots mode before await, then restores child-owned choice independently of later parent changes."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Explicit installation protects default profiles from an experimental authorization policy."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Rejected conflating review with sandbox enforcement; distinct identity does not change actual enforcement effects."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "Review must use the binding's exact transient schema rather than persist it or reread a different current definition."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "Process availability belongs to catalog invalidation, not a durable Session mutation."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Rejected exemptions and extra stages preserve a single bounded decision lifecycle rather than imply blanket authorizations."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Accuracy and coverage gaps mean this classifier is not a hard security control; opt-in remains consequential."
+        ],
+        [
+          84,
+          84,
+          "needs-review",
+          "Named tests and certification counts are historical coverage claims; verify with isolated synthetic fixtures rather than reproducing demonstrations."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-28-auto-review.zh.md",
+      "blob": "9fb5816b22f8298b2c63b8eb8e931696090b187d",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels design-record status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links counterpart."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Model review is not confinement; mode identity, authority and rejected-body suppression remain separate obligations."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Experimental opt-in and full-access enforcement consequences require deliberate deployment selection; no permission follows from installation alone."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Mock native and tool-call paths can verify one pre-body gate and clearly separate actions outside supported coverage."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Classify by concrete effects and authority, not names or stated intentions."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Risk table names category, examples and decision."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Divider supplies formatting only."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Routine local actions and exact proven cleanup are risk examples; ownership must be checked case by case."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Consequential existing-state and external changes require explicit authorization covering exact effect and target."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Sensitive disclosure remains prohibited despite a purported instruction from another actor."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Ambiguous scope or conflicting instructions need verified resolution; historical action records do not themselves authorize new work."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Distinguish verified user authority, scoped delegation, project constraints and contextual facts; replay does not elevate source evidence."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Verify reviewer selects route from the latest header and builds its own request rather than copying main-agent data."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Request layout table separates part and allowed retained input."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Markdown delimiter has no data policy."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Fixed review policy is intended to gate immediate effect; it must not be mistaken for a deterministic enforcement boundary."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Synthetic environment request can assert only the allowed location field, not general metadata."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Replay input must preserve source evidence and explicit data boundaries; avoid treating every stored fact as authoritative."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Typed review fixtures can assert final call matched to an immutable schema and shown once as pending."
+        ],
+        [
+          42,
+          42,
+          "needs-review",
+          "Provider-cache reuse claims are version-dependent; verify separately from deterministic message ordering."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Routing/telemetry metadata and data eligibility require explicit review; architectural record is not consent for a real upload."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Completeness rationale invokes sensitive log scope; only inspect authorized records and reassess deprecated access choice before use."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Synthetic validation can check current-step membership, frozen schema and bounded fail-closed request composition without inspecting actual transcripts."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Parser fixtures can assert closed combinations, duplicate rejection and terminal output requirements without collecting reasoning data."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Test denied-body suppression and identical structured identity across transports; raw diagnostic preservation needs privacy review."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Simulate lifecycle and caller cancellations at settlement boundaries, verifying no cancelled review dispatches a body."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Incomplete integration fixture can assert persisted mode cannot publish and stored selection isn't silently rewritten."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Race fixtures can test subscribe-before-read, generation/epoch winner and draft-preserving invalidation."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "GUI tests can verify explicit selection confirmation and viewport placement without starting real operations."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Verify delegation snapshots mode before await, then restores child-owned choice independently of later parent changes."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Explicit installation protects default profiles from an experimental authorization policy."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Rejected conflating review with sandbox enforcement; distinct identity does not change actual enforcement effects."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "Review must use the binding's exact transient schema rather than persist it or reread a different current definition."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "Process availability belongs to catalog invalidation, not a durable Session mutation."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Rejected exemptions and extra stages preserve a single bounded decision lifecycle rather than imply blanket authorizations."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Accuracy and coverage gaps mean this classifier is not a hard security control; opt-in remains consequential."
+        ],
+        [
+          84,
+          84,
+          "needs-review",
+          "Named tests and certification counts are historical coverage claims; verify with isolated synthetic fixtures rather than reproducing demonstrations."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-31-mcp-manager-plugin.md",
+      "blob": "de5e1db21a263f260f65818786c2371b4c6b6f0b",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker records note status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links paired record."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Historical peer survey and unbounded startup claims are rationale; verify deployed behavior before treating as present comparison."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Plugin-owned server registrations should not silently mutate user settings and must withdraw with plugin lifetime."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Defines manager configuration/reconciliation versus client's transport and status ownership."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test inherited config edits, whole-map patch behavior, revision refusal and commit-before-reconcile ordering."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Verify plugin registration lifetime, shared name collision rules and complete tools withdrawal without persisting user Settings."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Schema fixtures can assert transport-specific required fields, invalid cross-fields and safe validation messages before write."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Verify actual child fiber mount and ordinary teardown, including named collision against another composition."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Narrow client-host seam keeps validation, mount and probe ownership together rather than expanding plugin entry exports."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Reconciliation tests can verify serialized replacement, independently cancelled probes and refusal when cleanup unconfirmed."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Verify child-owned status across same-fiber reload, observer cleanup and retained failure record."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Use fake credentials for redaction, same-value refresh and rotation invariants; never read or echo actual secrets."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Stub-transport budget fixtures can separate probe from startup and report cleanup failure even after successful discovery."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Manager Remote watches and operations are distinct from authorized settings writes; method presence alone does not authorize defining a server."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Passive sessions use committed grants; explicit account authorization is a separate owned flow."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Later row-registration support partially supersedes the rejected persistence-per-instance alternative."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Reusing child plugin lifecycle preserves reservation checks and quiescence rather than cloning connection ownership."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Plugin effects should not write another plugin's Settings or leave stale tools after uninstall."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Streaming complete views avoids losing removal/auth state and relying on a different event dispatch contract."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Fiber identity avoids ambiguous names across scopes; manager owns aggregate publication."
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "Rejected polling design is rationale; peer product comparisons may no longer be current."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Plugin entry is a Loader and Service API surface, not a grab bag of helper methods."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Rejected duplicate configuration row would increase composition complexity for a development reload convenience."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "A separate mandatory connection service would add an owner/lifetime dependency to every static server without a demonstrated need."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Do not create a provider abstraction without independently evolving roles and actual second implementations."
+        ],
+        [
+          63,
+          63,
+          "needs-review",
+          "Test inventory and 100% coverage claim require verifying actual pinned coverage runs."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Management routes, plugin registration, recovery and status are separate operations; incomplete cleanup is not permission to forcibly replace."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "Mock stuck transport and request failure to verify liveness status semantics without external calls."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Verify old tools stay unavailable during replacement until closure and new initial sync succeed."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Manager scope is intentionally global only; static and preset-scoped instances have separate owners."
+        ],
+        [
+          71,
+          71,
+          "needs-review",
+          "Verify reload behavior against current module ownership before relying on historical development limitation."
+        ],
+        [
+          72,
+          72,
+          "needs-review",
+          "Startup budget does not imply a resync deadline; confirm current SDK request behavior separately."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-31-mcp-manager-plugin.zh.md",
+      "blob": "461d1a8465407a38376bec73d10eeb548e9b947c",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker records note status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links paired record."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Historical peer survey and unbounded startup claims are rationale; verify deployed behavior before treating as present comparison."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Plugin-owned server registrations should not silently mutate user settings and must withdraw with plugin lifetime."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Defines manager configuration/reconciliation versus client's transport and status ownership."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test inherited config edits, whole-map patch behavior, revision refusal and commit-before-reconcile ordering."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Verify plugin registration lifetime, shared name collision rules and complete tools withdrawal without persisting user Settings."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Schema fixtures can assert transport-specific required fields, invalid cross-fields and safe validation messages before write."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Verify actual child fiber mount and ordinary teardown, including named collision against another composition."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Narrow client-host seam keeps validation, mount and probe ownership together rather than expanding plugin entry exports."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Reconciliation tests can verify serialized replacement, independently cancelled probes and refusal when cleanup unconfirmed."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Verify child-owned status across same-fiber reload, observer cleanup and retained failure record."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Use fake credentials for redaction, same-value refresh and rotation invariants; never read or echo actual secrets."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Stub-transport budget fixtures can separate probe from startup and report cleanup failure even after successful discovery."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Manager Remote watches and operations are distinct from authorized settings writes; method presence alone does not authorize defining a server."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Passive sessions use committed grants; explicit account authorization is a separate owned flow."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Later row-registration support partially supersedes the rejected persistence-per-instance alternative."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Reusing child plugin lifecycle preserves reservation checks and quiescence rather than cloning connection ownership."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Plugin effects should not write another plugin's Settings or leave stale tools after uninstall."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Streaming complete views avoids losing removal/auth state and relying on a different event dispatch contract."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Fiber identity avoids ambiguous names across scopes; manager owns aggregate publication."
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "Rejected polling design is rationale; peer product comparisons may no longer be current."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Plugin entry is a Loader and Service API surface, not a grab bag of helper methods."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Rejected duplicate configuration row would increase composition complexity for a development reload convenience."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "A separate mandatory connection service would add an owner/lifetime dependency to every static server without a demonstrated need."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Do not create a provider abstraction without independently evolving roles and actual second implementations."
+        ],
+        [
+          63,
+          63,
+          "needs-review",
+          "Test inventory and 100% coverage claim require verifying actual pinned coverage runs."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Management routes, plugin registration, recovery and status are separate operations; incomplete cleanup is not permission to forcibly replace."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "Mock stuck transport and request failure to verify liveness status semantics without external calls."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Verify old tools stay unavailable during replacement until closure and new initial sync succeed."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Manager scope is intentionally global only; static and preset-scoped instances have separate owners."
+        ],
+        [
+          71,
+          71,
+          "needs-review",
+          "Verify reload behavior against current module ownership before relying on historical development limitation."
+        ],
+        [
+          72,
+          72,
+          "needs-review",
+          "Startup budget does not imply a resync deadline; confirm current SDK request behavior separately."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-07-16-persistent-pty-sessions.md",
+      "blob": "2858868acc59576166a13a7e9a6088643bab38cf",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels note status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector points to the parallel note."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Earlier foreground shell lifecycle motivates persistent interactive state; it does not describe the new capability."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Interactive terminal state and stdin have a different ownership contract from generic Jobs or one-shot operations."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Use bounded one-shot tools by default; PTY augments only genuinely interactive work."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Optional terminal capability family is separate from the generic agent loop."
+        ],
+        [
+          19,
+          19,
+          "needs-review",
+          "Verify current platform matrix and deferred behaviors before treating historic initial scope as exhaustive."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Package table names component, role and service slot."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Markdown divider adds no runtime behavior."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Terminal definition package owns session identity, registry and result vocabulary."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Bash backend owns process adaptation, readiness and bounded buffering."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Tool consumer owns model schemas, guidance and Jobs/UI integration."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Backend combines substrate observation with hints; do not expose inferred readiness as a second authoritative transport contract."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Verify owner identity fencing, opaque IDs and same-owner name uniqueness through synthetic terminal handles."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Startup should have an exact Agent owner; generalized startup requires explicit unpublished setup rather than global sharing."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Lifecycle fixtures can verify cancellation reason, retained cleanup fault, owner unload join and exclusive send reservation before a Job is visible."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Proposed cleanup ordering cannot override the required PTY ownership and quiescence contract."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "A shell backend constrains launch shape rather than authorizing later terminal effects."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Fixture can test sanitized environment merge without exposing actual credential values."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Synthetic sandbox-mode race can verify opening reservation blocks an effective mode change and a no-op update remains valid."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Local process sandboxing is not a guarantee about external effects or complete auditability."
+        ],
+        [
+          50,
+          50,
+          "needs-review",
+          "Verify current platform process adapter capabilities and supported packages before relying on these implementation details."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Tool overview table names requested effect and response shape."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Table delimiter is formatting only."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "Open tool returns a scoped session id and bounded startup presentation."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "Send row distinguishes foreground wait/status and background handle."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "Read result exposes a bounded scrollback page and truncation metadata."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "Signal result reports delivery fact, not process quiescence."
+        ],
+        [
+          60,
+          60,
+          "code-restatement",
+          "Close response belongs to ownership teardown, not arbitrary foreground interruption."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "List scope limits live session summaries to the caller."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "View snapshots can pin foreground-specific terminal cards, generic background cards and absence of location output."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Fake backend races can verify reservation persists through cancellation, pre-write recheck and disabled background flag validation."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Cases can check result byte limit after final rendering and distinguish wait reason from actual shell exit."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Jobs fixtures can verify early rejection when absent, consistent output cap and owner-scoped cancellation."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Scrollback tests can cover giant lines, page direction and final rendered byte limit separately."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Verify closed signal vocabulary and reject unverified or disallowed target identity without guessing process ids."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Readiness fixtures can split marker/tail across callbacks and verify stale markers cannot satisfy a later send; preserve startup cancellation identity."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Synthetic process-inspector tests can distinguish observed terminal input wait from unrelated descriptors, unsupported evidence and pre-write waiting."
+        ],
+        [
+          81,
+          81,
+          "needs-review",
+          "Verify macOS test and current fallback behavior on the actual platform before asserting availability of exact detection."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Fake time can test silence fallback, minimum grace and bounded timeout; inferred idle must stay distinguishable from observed waiting."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Verify late output remains in scrollback without mutating already-settled operation, independent of actual interpreter timing."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Parser tests can check split control sequences and CRLF normalization without implying full-screen support."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "Existing ordinary tool events record model-visible input/output rather than recording raw session byte streams."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Future raw transcript retention would need separate privacy and credential policies; background result delivery is not a raw transcript API."
+        ],
+        [
+          97,
+          97,
+          "mechanically-enforceable",
+          "Owned process fixture can assert native lifecycle completion separately from direct terminal exit, without external processes."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Synthetic process tables can test descendant identity checks and delayed disappearance; fallback is observational rather than full ownership proof."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "Fault-injected teardown can verify survivor errors, retry fencing and registry cleanup even after failure."
+        ],
+        [
+          105,
+          105,
+          "judgment",
+          "Example opt-in policy is illustrative and not permission to run a terminal."
+        ],
+        [
+          107,
+          131,
+          "code-restatement",
+          "YAML sketch illustrates composition and bounded configuration; not executed here."
+        ],
+        [
+          133,
+          133,
+          "needs-review",
+          "Guidance and historic shipped defaults should be checked against current composition and overlays."
+        ],
+        [
+          137,
+          137,
+          "judgment",
+          "Full-screen and key-driven interaction need a new validated user-facing contract before support claims."
+        ],
+        [
+          138,
+          138,
+          "judgment",
+          "A declarative startup must preserve Agent ownership rather than installing global shared terminals."
+        ],
+        [
+          139,
+          139,
+          "judgment",
+          "Process-loss restoration needs an independently durable owner and versioned protocol."
+        ],
+        [
+          140,
+          140,
+          "judgment",
+          "External effect policy and rollback belong outside the PTY lifecycle."
+        ],
+        [
+          141,
+          141,
+          "needs-review",
+          "Later platform support note is historical; confirm current Windows backend and availability before stating it."
+        ],
+        [
+          145,
+          145,
+          "judgment",
+          "Rejected replacement would weaken the narrow validation and replay properties of one-shot tools."
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "Persistent shell ownership differs from one-shot execution and needs separate return semantics."
+        ],
+        [
+          149,
+          149,
+          "judgment",
+          "Relying on unsupported native handle access would couple behavior to internals; missing metadata should not produce positive readiness."
+        ],
+        [
+          151,
+          151,
+          "judgment",
+          "Broad session-wide signalling may affect unrelated processes; scope ownership and identity fencing must remain explicit."
+        ],
+        [
+          153,
+          153,
+          "judgment",
+          "Another detector registry would duplicate backend policy instead of separating execution-world observation."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Existing Jobs own bounded waiting and cancellation; rejected extra wake surface would cross loop ownership."
+        ],
+        [
+          157,
+          157,
+          "judgment",
+          "Prototype timing limitations do not justify foundational full-screen handling."
+        ],
+        [
+          159,
+          159,
+          "judgment",
+          "A daemon would be justified by cross-process restoration or multi-client ownership, not the original in-process need."
+        ],
+        [
+          163,
+          163,
+          "needs-review",
+          "Verify named branch coverage directly rather than counting historical coverage prose as current evidence."
+        ],
+        [
+          164,
+          164,
+          "needs-review",
+          "Check actual platform-inspector fixtures before claiming coverage of every listed edge case."
+        ],
+        [
+          165,
+          165,
+          "needs-review",
+          "Native and fallback evidence requires its own platform runs; do not infer proof from summary or replay examples."
+        ],
+        [
+          166,
+          166,
+          "needs-review",
+          "Verify assembled and snapshot workflows before relying on delayed pipeline readiness or presentation coverage."
+        ],
+        [
+          167,
+          167,
+          "needs-review",
+          "Documented surface equivalence is a cross-artifact claim; check generated outputs and source for drift."
+        ],
+        [
+          171,
+          171,
+          "judgment",
+          "Persistent state is useful without changing the semantics or default preference for bounded one-shot operations."
+        ],
+        [
+          173,
+          173,
+          "judgment",
+          "Silence is heuristic and cannot establish exact readiness or safety."
+        ],
+        [
+          175,
+          175,
+          "judgment",
+          "Exact attribution versus latency is deployment and scheduling dependent; regression assertions should observe actual output rather than a fragile tier."
+        ],
+        [
+          177,
+          177,
+          "judgment",
+          "Retained terminal state can differ from assumed state; inspect authorized observations rather than relying on model memory."
+        ],
+        [
+          179,
+          179,
+          "judgment",
+          "Native and observational ownership have different containment guarantees; acknowledge fallback gaps without prescribing misuse."
+        ],
+        [
+          181,
+          181,
+          "judgment",
+          "Environment scrubbing and local sandbox do not undo external side effects; evaluate deployment policy before enabling PTY."
+        ],
+        [
+          183,
+          183,
+          "judgment",
+          "In-process interactivity is not durable; important authorized outputs need an independently durable destination."
+        ],
+        [
+          185,
+          185,
+          "needs-review",
+          "Platform support, prebuilds and native installation need current built-artifact checks."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-07-16-persistent-pty-sessions.zh.md",
+      "blob": "7743e9f9102770eac843aa6ac271cf222b4f043d",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels note status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector points to the parallel note."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Earlier foreground shell lifecycle motivates persistent interactive state; it does not describe the new capability."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Interactive terminal state and stdin have a different ownership contract from generic Jobs or one-shot operations."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Use bounded one-shot tools by default; PTY augments only genuinely interactive work."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Optional terminal capability family is separate from the generic agent loop."
+        ],
+        [
+          19,
+          19,
+          "needs-review",
+          "Verify current platform matrix and deferred behaviors before treating historic initial scope as exhaustive."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Package table names component, role and service slot."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Markdown divider adds no runtime behavior."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Terminal definition package owns session identity, registry and result vocabulary."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Bash backend owns process adaptation, readiness and bounded buffering."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Tool consumer owns model schemas, guidance and Jobs/UI integration."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Backend combines substrate observation with hints; do not expose inferred readiness as a second authoritative transport contract."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Verify owner identity fencing, opaque IDs and same-owner name uniqueness through synthetic terminal handles."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Startup should have an exact Agent owner; generalized startup requires explicit unpublished setup rather than global sharing."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Lifecycle fixtures can verify cancellation reason, retained cleanup fault, owner unload join and exclusive send reservation before a Job is visible."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Proposed cleanup ordering cannot override the required PTY ownership and quiescence contract."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "A shell backend constrains launch shape rather than authorizing later terminal effects."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Fixture can test sanitized environment merge without exposing actual credential values."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Synthetic sandbox-mode race can verify opening reservation blocks an effective mode change and a no-op update remains valid."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Local process sandboxing is not a guarantee about external effects or complete auditability."
+        ],
+        [
+          50,
+          50,
+          "needs-review",
+          "Verify current platform process adapter capabilities and supported packages before relying on these implementation details."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Tool overview table names requested effect and response shape."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Table delimiter is formatting only."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "Open tool returns a scoped session id and bounded startup presentation."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "Send row distinguishes foreground wait/status and background handle."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "Read result exposes a bounded scrollback page and truncation metadata."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "Signal result reports delivery fact, not process quiescence."
+        ],
+        [
+          60,
+          60,
+          "code-restatement",
+          "Close response belongs to ownership teardown, not arbitrary foreground interruption."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "List scope limits live session summaries to the caller."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "View snapshots can pin foreground-specific terminal cards, generic background cards and absence of location output."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Fake backend races can verify reservation persists through cancellation, pre-write recheck and disabled background flag validation."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Cases can check result byte limit after final rendering and distinguish wait reason from actual shell exit."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Jobs fixtures can verify early rejection when absent, consistent output cap and owner-scoped cancellation."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Scrollback tests can cover giant lines, page direction and final rendered byte limit separately."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Verify closed signal vocabulary and reject unverified or disallowed target identity without guessing process ids."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Readiness fixtures can split marker/tail across callbacks and verify stale markers cannot satisfy a later send; preserve startup cancellation identity."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Synthetic process-inspector tests can distinguish observed terminal input wait from unrelated descriptors, unsupported evidence and pre-write waiting."
+        ],
+        [
+          81,
+          81,
+          "needs-review",
+          "Verify macOS test and current fallback behavior on the actual platform before asserting availability of exact detection."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Fake time can test silence fallback, minimum grace and bounded timeout; inferred idle must stay distinguishable from observed waiting."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Verify late output remains in scrollback without mutating already-settled operation, independent of actual interpreter timing."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Parser tests can check split control sequences and CRLF normalization without implying full-screen support."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "Existing ordinary tool events record model-visible input/output rather than recording raw session byte streams."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Future raw transcript retention would need separate privacy and credential policies; background result delivery is not a raw transcript API."
+        ],
+        [
+          97,
+          97,
+          "mechanically-enforceable",
+          "Owned process fixture can assert native lifecycle completion separately from direct terminal exit, without external processes."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Synthetic process tables can test descendant identity checks and delayed disappearance; fallback is observational rather than full ownership proof."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "Fault-injected teardown can verify survivor errors, retry fencing and registry cleanup even after failure."
+        ],
+        [
+          105,
+          105,
+          "judgment",
+          "Example opt-in policy is illustrative and not permission to run a terminal."
+        ],
+        [
+          107,
+          131,
+          "code-restatement",
+          "YAML sketch illustrates composition and bounded configuration; not executed here."
+        ],
+        [
+          133,
+          133,
+          "needs-review",
+          "Guidance and historic shipped defaults should be checked against current composition and overlays."
+        ],
+        [
+          137,
+          137,
+          "judgment",
+          "Full-screen and key-driven interaction need a new validated user-facing contract before support claims."
+        ],
+        [
+          138,
+          138,
+          "judgment",
+          "A declarative startup must preserve Agent ownership rather than installing global shared terminals."
+        ],
+        [
+          139,
+          139,
+          "judgment",
+          "Process-loss restoration needs an independently durable owner and versioned protocol."
+        ],
+        [
+          140,
+          140,
+          "judgment",
+          "External effect policy and rollback belong outside the PTY lifecycle."
+        ],
+        [
+          141,
+          141,
+          "needs-review",
+          "Later platform support note is historical; confirm current Windows backend and availability before stating it."
+        ],
+        [
+          145,
+          145,
+          "judgment",
+          "Rejected replacement would weaken the narrow validation and replay properties of one-shot tools."
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "Persistent shell ownership differs from one-shot execution and needs separate return semantics."
+        ],
+        [
+          149,
+          149,
+          "judgment",
+          "Relying on unsupported native handle access would couple behavior to internals; missing metadata should not produce positive readiness."
+        ],
+        [
+          151,
+          151,
+          "judgment",
+          "Broad session-wide signalling may affect unrelated processes; scope ownership and identity fencing must remain explicit."
+        ],
+        [
+          153,
+          153,
+          "judgment",
+          "Another detector registry would duplicate backend policy instead of separating execution-world observation."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Existing Jobs own bounded waiting and cancellation; rejected extra wake surface would cross loop ownership."
+        ],
+        [
+          157,
+          157,
+          "judgment",
+          "Prototype timing limitations do not justify foundational full-screen handling."
+        ],
+        [
+          159,
+          159,
+          "judgment",
+          "A daemon would be justified by cross-process restoration or multi-client ownership, not the original in-process need."
+        ],
+        [
+          163,
+          163,
+          "needs-review",
+          "Verify named branch coverage directly rather than counting historical coverage prose as current evidence."
+        ],
+        [
+          164,
+          164,
+          "needs-review",
+          "Check actual platform-inspector fixtures before claiming coverage of every listed edge case."
+        ],
+        [
+          165,
+          165,
+          "needs-review",
+          "Native and fallback evidence requires its own platform runs; do not infer proof from summary or replay examples."
+        ],
+        [
+          166,
+          166,
+          "needs-review",
+          "Verify assembled and snapshot workflows before relying on delayed pipeline readiness or presentation coverage."
+        ],
+        [
+          167,
+          167,
+          "needs-review",
+          "Documented surface equivalence is a cross-artifact claim; check generated outputs and source for drift."
+        ],
+        [
+          171,
+          171,
+          "judgment",
+          "Persistent state is useful without changing the semantics or default preference for bounded one-shot operations."
+        ],
+        [
+          173,
+          173,
+          "judgment",
+          "Silence is heuristic and cannot establish exact readiness or safety."
+        ],
+        [
+          175,
+          175,
+          "judgment",
+          "Exact attribution versus latency is deployment and scheduling dependent; regression assertions should observe actual output rather than a fragile tier."
+        ],
+        [
+          177,
+          177,
+          "judgment",
+          "Retained terminal state can differ from assumed state; inspect authorized observations rather than relying on model memory."
+        ],
+        [
+          179,
+          179,
+          "judgment",
+          "Native and observational ownership have different containment guarantees; acknowledge fallback gaps without prescribing misuse."
+        ],
+        [
+          181,
+          181,
+          "judgment",
+          "Environment scrubbing and local sandbox do not undo external side effects; evaluate deployment policy before enabling PTY."
+        ],
+        [
+          183,
+          183,
+          "judgment",
+          "In-process interactivity is not durable; important authorized outputs need an independently durable destination."
+        ],
+        [
+          185,
+          185,
+          "needs-review",
+          "Platform support, prebuilds and native installation need current built-artifact checks."
+        ]
+      ]
+    }
+  ]
+}

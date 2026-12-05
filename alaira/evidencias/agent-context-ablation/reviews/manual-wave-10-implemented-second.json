@@ -1,0 +1,2890 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-13-twin-llm-adapters.md",
+      "blob": "10e7c42e5408b4ee5a5a233544b2fa0ea03d5bbe",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Provider-neutral chunk variants are declared by the stream protocol and mirrored in the canonical reference."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Two independent implementations trade integration maintenance for real portability evidence; mocks cannot validate provider quirks."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Implementation/package and protocol facts can be derived from the current package sources and manifests."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Implementation/package and protocol facts can be derived from the current package sources and manifests."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Use one shared canonical stream conformance corpus across both adapters, testing every neutral event family."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Two independent implementations trade integration maintenance for real portability evidence; mocks cannot validate provider quirks."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Two independent implementations trade integration maintenance for real portability evidence; mocks cannot validate provider quirks."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Two independent implementations trade integration maintenance for real portability evidence; mocks cannot validate provider quirks."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Implementation/package and protocol facts can be derived from the current package sources and manifests."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-13-twin-llm-adapters.zh.md",
+      "blob": "b55bd6cbcbf221b1b21094dae238cd50c7994265",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Provider-neutral chunk variants are declared by the stream protocol and mirrored in the canonical reference."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Two independent implementations trade integration maintenance for real portability evidence; mocks cannot validate provider quirks."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Implementation/package and protocol facts can be derived from the current package sources and manifests."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Implementation/package and protocol facts can be derived from the current package sources and manifests."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Use one shared canonical stream conformance corpus across both adapters, testing every neutral event family."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Two independent implementations trade integration maintenance for real portability evidence; mocks cannot validate provider quirks."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Two independent implementations trade integration maintenance for real portability evidence; mocks cannot validate provider quirks."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Two independent implementations trade integration maintenance for real portability evidence; mocks cannot validate provider quirks."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Implementation/package and protocol facts can be derived from the current package sources and manifests."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-18-session-surface.md",
+      "blob": "3ac1707390022e7ad505d779f1dfc6d226cf5272",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical design rationale: explain durable manipulation, endpoint semantics, representation simplicity, and rejected full replay separately from behavior."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Assert presence, eligibility, earlier unique source references, and typed/runtime acceptance parity with synthetic events."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Assert presence, eligibility, earlier unique source references, and typed/runtime acceptance parity with synthetic events."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Table-driven fixtures can test append/replacement order, atomic rejection, and derivation through validated surface alone."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Table-driven fixtures can test append/replacement order, atomic rejection, and derivation through validated surface alone."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Table-driven fixtures can test append/replacement order, atomic rejection, and derivation through validated surface alone."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Count visits or benchmark fixed sizes for unchanged and append-only projections; avoid claiming complexity from wall-clock alone."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Table-driven fixtures can test append/replacement order, atomic rejection, and derivation through validated surface alone."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Test persistence round trip and deterministic synthetic repair of incomplete history without reaching real session data."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Test persistence round trip and deterministic synthetic repair of incomplete history without reaching real session data."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Assert presence, eligibility, earlier unique source references, and typed/runtime acceptance parity with synthetic events."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Assert presence, eligibility, earlier unique source references, and typed/runtime acceptance parity with synthetic events."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Historical design rationale: explain durable manipulation, endpoint semantics, representation simplicity, and rejected full replay separately from behavior."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Historical design rationale: explain durable manipulation, endpoint semantics, representation simplicity, and rejected full replay separately from behavior."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Historical design rationale: explain durable manipulation, endpoint semantics, representation simplicity, and rejected full replay separately from behavior."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Historical design rationale: explain durable manipulation, endpoint semantics, representation simplicity, and rejected full replay separately from behavior."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          64,
+          64,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Test compaction and correct replacement identity while rejecting changes to data outside the approved mutable field."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "Test compaction and correct replacement identity while rejecting changes to data outside the approved mutable field."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-18-session-surface.zh.md",
+      "blob": "d556142fde36b762db12eb6b829dc91ccbb5646c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical design rationale: explain durable manipulation, endpoint semantics, representation simplicity, and rejected full replay separately from behavior."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Assert presence, eligibility, earlier unique source references, and typed/runtime acceptance parity with synthetic events."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Assert presence, eligibility, earlier unique source references, and typed/runtime acceptance parity with synthetic events."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Table-driven fixtures can test append/replacement order, atomic rejection, and derivation through validated surface alone."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Table-driven fixtures can test append/replacement order, atomic rejection, and derivation through validated surface alone."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Table-driven fixtures can test append/replacement order, atomic rejection, and derivation through validated surface alone."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Count visits or benchmark fixed sizes for unchanged and append-only projections; avoid claiming complexity from wall-clock alone."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Table-driven fixtures can test append/replacement order, atomic rejection, and derivation through validated surface alone."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Test persistence round trip and deterministic synthetic repair of incomplete history without reaching real session data."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Test persistence round trip and deterministic synthetic repair of incomplete history without reaching real session data."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Assert presence, eligibility, earlier unique source references, and typed/runtime acceptance parity with synthetic events."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Assert presence, eligibility, earlier unique source references, and typed/runtime acceptance parity with synthetic events."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Historical design rationale: explain durable manipulation, endpoint semantics, representation simplicity, and rejected full replay separately from behavior."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Historical design rationale: explain durable manipulation, endpoint semantics, representation simplicity, and rejected full replay separately from behavior."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Historical design rationale: explain durable manipulation, endpoint semantics, representation simplicity, and rejected full replay separately from behavior."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Historical design rationale: explain durable manipulation, endpoint semantics, representation simplicity, and rejected full replay separately from behavior."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          64,
+          64,
+          "code-restatement",
+          "Implementation and ownership overview duplicates SurfaceManager, protocol definitions, and persistence modules."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Test compaction and correct replacement identity while rejecting changes to data outside the approved mutable field."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "Test compaction and correct replacement identity while rejecting changes to data outside the approved mutable field."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-21-bounded-llm-request-recovery.md",
+      "blob": "8687f9d5246122595b6d360f0a28863951b5a1a5",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          29,
+          39,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Check one serializable failure taxonomy and stable conversion/ownership with stub providers and malformed observations."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Check one serializable failure taxonomy and stable conversion/ownership with stub providers and malformed observations."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Check one serializable failure taxonomy and stable conversion/ownership with stub providers and malformed observations."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Check one serializable failure taxonomy and stable conversion/ownership with stub providers and malformed observations."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Check one serializable failure taxonomy and stable conversion/ownership with stub providers and malformed observations."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Check one serializable failure taxonomy and stable conversion/ownership with stub providers and malformed observations."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Use fake timers and one-attempt adapters to validate budget, cancellation, delegation, timing and original failure retention."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Use fake timers and one-attempt adapters to validate budget, cancellation, delegation, timing and original failure retention."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Pin launch-profile ownership and event/turn persistence with synthetic retry histories rather than live requests."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Use fake timers and one-attempt adapters to validate budget, cancellation, delegation, timing and original failure retention."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Pin launch-profile ownership and event/turn persistence with synthetic retry histories rather than live requests."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Use fake timers and one-attempt adapters to validate budget, cancellation, delegation, timing and original failure retention."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Use fake timers and one-attempt adapters to validate budget, cancellation, delegation, timing and original failure retention."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "Use fake timers and one-attempt adapters to validate budget, cancellation, delegation, timing and original failure retention."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Pin launch-profile ownership and event/turn persistence with synthetic retry histories rather than live requests."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Pin launch-profile ownership and event/turn persistence with synthetic retry histories rather than live requests."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          94,
+          94,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          95,
+          95,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          99,
+          99,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          100,
+          100,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          102,
+          102,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          103,
+          103,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          104,
+          104,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          105,
+          105,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          109,
+          109,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          112,
+          112,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          115,
+          115,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          117,
+          117,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          121,
+          121,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          125,
+          125,
+          "mechanically-enforceable",
+          "Verify history attribution and idle-time behavior through logged events and controlled cancel/rearm tests."
+        ],
+        [
+          126,
+          126,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          127,
+          127,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          129,
+          129,
+          "mechanically-enforceable",
+          "Verify history attribution and idle-time behavior through logged events and controlled cancel/rearm tests."
+        ],
+        [
+          130,
+          130,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          134,
+          134,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          135,
+          135,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          136,
+          136,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          137,
+          137,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          138,
+          138,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          139,
+          139,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-21-bounded-llm-request-recovery.zh.md",
+      "blob": "f39125afebd42a779429c7ab507a85939972cbdd",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          29,
+          39,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Check one serializable failure taxonomy and stable conversion/ownership with stub providers and malformed observations."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Check one serializable failure taxonomy and stable conversion/ownership with stub providers and malformed observations."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Check one serializable failure taxonomy and stable conversion/ownership with stub providers and malformed observations."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Check one serializable failure taxonomy and stable conversion/ownership with stub providers and malformed observations."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Check one serializable failure taxonomy and stable conversion/ownership with stub providers and malformed observations."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Check one serializable failure taxonomy and stable conversion/ownership with stub providers and malformed observations."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Use fake timers and one-attempt adapters to validate budget, cancellation, delegation, timing and original failure retention."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Use fake timers and one-attempt adapters to validate budget, cancellation, delegation, timing and original failure retention."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Pin launch-profile ownership and event/turn persistence with synthetic retry histories rather than live requests."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Use fake timers and one-attempt adapters to validate budget, cancellation, delegation, timing and original failure retention."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Pin launch-profile ownership and event/turn persistence with synthetic retry histories rather than live requests."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Use fake timers and one-attempt adapters to validate budget, cancellation, delegation, timing and original failure retention."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "Package-level stream, payload, retry entrance, configuration, or earlier behavior is defined by types/code; old gaps are historical baseline."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Use fake timers and one-attempt adapters to validate budget, cancellation, delegation, timing and original failure retention."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "Use fake timers and one-attempt adapters to validate budget, cancellation, delegation, timing and original failure retention."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Pin launch-profile ownership and event/turn persistence with synthetic retry histories rather than live requests."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Pin launch-profile ownership and event/turn persistence with synthetic retry histories rather than live requests."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          94,
+          94,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          95,
+          95,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          99,
+          99,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          100,
+          100,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          102,
+          102,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          103,
+          103,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          104,
+          104,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          105,
+          105,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          109,
+          109,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          112,
+          112,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          115,
+          115,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          117,
+          117,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          121,
+          121,
+          "mechanically-enforceable",
+          "Named coverage claims belong in a repeatable keyless probe or checked suite; assert separately what each test exercises."
+        ],
+        [
+          125,
+          125,
+          "mechanically-enforceable",
+          "Verify history attribution and idle-time behavior through logged events and controlled cancel/rearm tests."
+        ],
+        [
+          126,
+          126,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          127,
+          127,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          129,
+          129,
+          "mechanically-enforceable",
+          "Verify history attribution and idle-time behavior through logged events and controlled cancel/rearm tests."
+        ],
+        [
+          130,
+          130,
+          "judgment",
+          "Prior gap, intentional scope exclusion, rejected tradeoff, or policy/UX rationale; do not infer a new production guarantee."
+        ],
+        [
+          134,
+          134,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          135,
+          135,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          136,
+          136,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          137,
+          137,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          138,
+          138,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          139,
+          139,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-24-web-capability-seam.md",
+      "blob": "b1fe6636ab78b285afed02728f44da862f00dad4",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          45,
+          52,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          56,
+          64,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          68,
+          68,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          70,
+          70,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          76,
+          105,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          109,
+          109,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          115,
+          115,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          117,
+          117,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          121,
+          121,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          122,
+          122,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          123,
+          123,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          125,
+          125,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          127,
+          127,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          129,
+          129,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          131,
+          131,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          133,
+          151,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          153,
+          153,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          157,
+          157,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          161,
+          161,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          163,
+          163,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          165,
+          165,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          167,
+          167,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          170,
+          170,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          171,
+          171,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          172,
+          172,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          174,
+          174,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          176,
+          196,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          198,
+          198,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          200,
+          200,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          202,
+          202,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          206,
+          206,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          208,
+          208,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          210,
+          210,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          212,
+          212,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          214,
+          214,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          216,
+          231,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          237,
+          237,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          239,
+          239,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          241,
+          241,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          242,
+          242,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          243,
+          243,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          244,
+          244,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          245,
+          245,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          247,
+          247,
+          "judgment",
+          "Historical deployment exposure statement. Retain as a caveat pending defensive review; not a workflow to exercise."
+        ],
+        [
+          251,
+          251,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          253,
+          253,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          255,
+          255,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          259,
+          259,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          261,
+          261,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          265,
+          265,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          267,
+          267,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          268,
+          268,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          269,
+          269,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          270,
+          270,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          271,
+          271,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          272,
+          272,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          273,
+          273,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          274,
+          274,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          275,
+          275,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          276,
+          276,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          277,
+          277,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          278,
+          278,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          279,
+          279,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          281,
+          281,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          283,
+          283,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          287,
+          287,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          293,
+          293,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          297,
+          297,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          301,
+          301,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          305,
+          305,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          309,
+          309,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          313,
+          313,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          317,
+          317,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          321,
+          321,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          325,
+          325,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          327,
+          327,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          329,
+          329,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          331,
+          331,
+          "mechanically-enforceable",
+          "Use benign fake-provider changes and oversized fixtures to verify per-call resolution and bounded rendered output."
+        ],
+        [
+          333,
+          333,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          335,
+          335,
+          "mechanically-enforceable",
+          "Use benign fake-provider changes and oversized fixtures to verify per-call resolution and bounded rendered output."
+        ],
+        [
+          339,
+          339,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          340,
+          340,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          341,
+          341,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          345,
+          345,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-24-web-capability-seam.zh.md",
+      "blob": "7977f68d348465de0893902642dd56869aee9a2a",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          45,
+          52,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          56,
+          64,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          68,
+          68,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          70,
+          70,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          76,
+          105,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          109,
+          109,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          115,
+          115,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          117,
+          117,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          121,
+          121,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          122,
+          122,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          123,
+          123,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          125,
+          125,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          127,
+          127,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          129,
+          129,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          131,
+          131,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          133,
+          151,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          153,
+          153,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          157,
+          157,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          161,
+          161,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          163,
+          163,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          165,
+          165,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          167,
+          167,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          170,
+          170,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          171,
+          171,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          172,
+          172,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          174,
+          174,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          176,
+          196,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          198,
+          198,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          200,
+          200,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          202,
+          202,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          206,
+          206,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          208,
+          208,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          210,
+          210,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          212,
+          212,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          214,
+          214,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          216,
+          231,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          237,
+          237,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          239,
+          239,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          241,
+          241,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          242,
+          242,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          243,
+          243,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          244,
+          244,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          245,
+          245,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          247,
+          247,
+          "judgment",
+          "Historical deployment exposure statement. Retain as a caveat pending defensive review; not a workflow to exercise."
+        ],
+        [
+          251,
+          251,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          253,
+          253,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          255,
+          255,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          259,
+          259,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          261,
+          261,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          265,
+          265,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          267,
+          267,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          268,
+          268,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          269,
+          269,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          270,
+          270,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          271,
+          271,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          272,
+          272,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          273,
+          273,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          274,
+          274,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          275,
+          275,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          276,
+          276,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          277,
+          277,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          278,
+          278,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          279,
+          279,
+          "code-restatement",
+          "Types, config examples, package ownership or exported error-code vocabulary are derivable from code and schema."
+        ],
+        [
+          281,
+          281,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          283,
+          283,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          287,
+          287,
+          "mechanically-enforceable",
+          "Use owned fake providers/transport and bounded fixtures to verify stable tools, provider selection, defensive request rejection, result bounds, or structured outcomes. No live destinations."
+        ],
+        [
+          293,
+          293,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          297,
+          297,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          301,
+          301,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          305,
+          305,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          309,
+          309,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          313,
+          313,
+          "judgment",
+          "Scope, ownership, rejected architecture, or deployment rationale; retain on-demand if useful, not as default instructions."
+        ],
+        [
+          315,
+          315,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          318,
+          318,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          322,
+          322,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          326,
+          326,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          328,
+          328,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          330,
+          330,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          332,
+          332,
+          "mechanically-enforceable",
+          "Use benign fake-provider changes and oversized fixtures to verify per-call resolution and bounded rendered output."
+        ],
+        [
+          334,
+          334,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          336,
+          336,
+          "mechanically-enforceable",
+          "Use benign fake-provider changes and oversized fixtures to verify per-call resolution and bounded rendered output."
+        ],
+        [
+          338,
+          338,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          342,
+          342,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          343,
+          343,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          344,
+          344,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ],
+        [
+          348,
+          348,
+          "judgment",
+          "External trust and feature-scope tradeoffs or deferred product behavior. No implied permission or capability expansion."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-30-event-domain-semantics.md",
+      "blob": "91d9cc2dff6e9ac9ca4a3e12e999d547bb1a9ac0",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical motivation and event ownership taxonomy explain why durable facts must not be conflated with live policy callbacks."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Named domains and discontinued event vocabulary are visible in event maps and generated Cordis declarations."
+        ],
+        [
+          12,
+          12,
+          "code-restatement",
+          "Named domains and discontinued event vocabulary are visible in event maps and generated Cordis declarations."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Named domains and discontinued event vocabulary are visible in event maps and generated Cordis declarations."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical motivation and event ownership taxonomy explain why durable facts must not be conflated with live policy callbacks."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Historical motivation and event ownership taxonomy explain why durable facts must not be conflated with live policy callbacks."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical motivation and event ownership taxonomy explain why durable facts must not be conflated with live policy callbacks."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Named domains and discontinued event vocabulary are visible in event maps and generated Cordis declarations."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Named domains and discontinued event vocabulary are visible in event maps and generated Cordis declarations."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Named domains and discontinued event vocabulary are visible in event maps and generated Cordis declarations."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical motivation and event ownership taxonomy explain why durable facts must not be conflated with live policy callbacks."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Named domains and discontinued event vocabulary are visible in event maps and generated Cordis declarations."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "A benign event log fixture asserts single durable emission, no premature step opening and isolation of post-commit observer errors."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "A benign event log fixture asserts single durable emission, no premature step opening and isolation of post-commit observer errors."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "A benign event log fixture asserts single durable emission, no premature step opening and isolation of post-commit observer errors."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Historical motivation and event ownership taxonomy explain why durable facts must not be conflated with live policy callbacks."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Named domains and discontinued event vocabulary are visible in event maps and generated Cordis declarations."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Document status, anchor, language navigation or table formatting; not a default instruction."
+        ]
+      ]
+    }
+  ]
+}

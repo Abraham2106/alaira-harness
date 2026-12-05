@@ -1,0 +1,526 @@
+{
+  "files": [
+    {
+      "path": "docs/architecture.md",
+      "blob": "507e76cf9c73d0fa117da84b120d603f59139855",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "verify-md-links can check the Chinese peer link; translation-pairing covers existence, not equivalence."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Preserve the stable events fragment for inbound links; verify-md-links can detect local consumers of that explicit anchor."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Preserve the turn-flow fragment used by documentation links; generate or verify the anchor rather than treating HTML markup as instructions."
+        ]
+      ]
+    },
+    {
+      "path": "docs/architecture.zh.md",
+      "blob": "463d9d02eb21efc7f41ca04daecffc0d5f278845",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The link to the English peer is mechanically verifiable; bilingual parity needs separate review."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Advises broad reading before any package change and offers optional Cordis onboarding paths. Judgment about when that preparation is useful, not a product invariant."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Cordis services, typed events and effect scopes describe mechanisms; the overarching promise that model, tools, session and loop can all be substituted is a design expectation beyond individual registration types."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Verify plugin-scoped registration cleanup through mount/dispose contract tests; the absence of a privileged kernel is rationale, not something cleanup alone proves."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "The running plugin tree being resolved by boot layers restates the app-boot profile composition implementation."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "The profile fields and shipped list can be derived from app-boot profile metadata and published templates, rather than repeating the profile inventory."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "A bundle as distributable mount/patch content follows the app-boot package metadata and loader. The ordered-patch rule is separate at line 25."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Validate dsh.profile metadata and dsh.bundle patch references with the app-boot package-meta contracts; both are machine-readable manifest fields."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "The list of shared/base and app bundles, including the explicit sdk-minimal exception, can be compared to profile manifests and acceptance-tested by resolving each composition."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "app-boot user-patches and profile-resolution suites are evidence for testing layer precedence; add explicit nested preset and whole-config replacement fixtures if not already covered."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Snapshot the resolved default HMR registration per bundled profile and a profile patch override; reload/promise coordination needs its own lifecycle test."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "The base bundle's exported plugin-manager registration and the linked package provide the discoverable fact."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "A human navigation cue for discovering the local resolved configuration, not a constraint on source."
+        ],
+        [
+          33,
+          35,
+          "mechanically-enforceable",
+          "app-boot config-dump tests provide the behavior seam; CLI smoke-test the exact documented invocation independently if the snippet is kept."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Check a dump/patch round trip for top-level and nested replaceable entries. A universal replaceability statement is stronger than mere existence of the dump flag."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Check app-boot profiles and generated catalog links via verify-md-links; whether these are the best discovery destinations remains editorial."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "verify-application-entrypoints covers unified boot routing, not the entire paragraph. Add argv and SDK runtime-resolution contracts for reserved plugin names, aliases and supplied profile/patch options."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "This is the explicit scope/category description of scripts/verify-application-entrypoints.ts; bin and root-script classifications belong to its allowlist."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Verify built Python wheel layout and subprocess argv for default SDK, sdk-minimal, and ordered patch options; avoid claiming a historical parser is absent unless the package/entrypoint inventory proves it."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Desktop release checks can validate embedded runtime version; test desktop and CLI isolation with separate plugin selections and locks, and test that dependency reconciliation does not replace pnpm-owned packages."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Test real host boot with private Node IPC, port-zero default and override, renderer activation after bootstrap, and use of bundled pnpm for shell-owned transactions. One happy-path startup is not sufficient."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "Table header is a presentation label, not an independent requirement; use the underlying target descriptions."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "Markdown alignment syntax makes no architectural claim."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "The append-only event surface and ctx.sessions service restate the core/session API."
+        ],
+        [
+          60,
+          60,
+          "code-restatement",
+          "ctx.systemPrompt and its prompt assembly interface restate core/system-prompt's service registration."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "ctx.tools scoped registry/execution description restates core/tools; test gate ordering separately."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "Agent interface and active-agent registry/event typings in core/agent already define this surface."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "ctx.agentLoop and the default-driver implementation can be derived from core/agent-loop exports."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "The claim that core/scope has no Context key is an absence contract; check service registration/augmentation and keep the scope registry API as source."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "ctx.llm and its stream/message/adapter types are discoverable in packages/llm/llm."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "The events anchor is necessary where referenced; check fragment resolution rather than judging it as prose."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "The three event domains are a useful extension-planning taxonomy, not a claim that every event literal can be inferred from its name."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Session append-and-publish semantics can be checked by persistence and replay. Choosing when a new fact needs durability is still a design judgment."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Live Agent event payloads and names restate the agent event typings; classification should follow the actual interface rather than hard-coded prose."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Ensure ability providers can use fs/tools/telemetry event seams without runtime imports from agent-loop; enforce package-layer edges."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Test that subagent activation owns live membership across activation and teardown rather than deriving it from persistent session records."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "agent-loop serial listener and resource lifecycle regressions are the relevant checks; a queued kickoff before created or disposal before cancellation settles should fail."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "Validate the linked event producer/consumer map destination, not completeness of the linked catalog."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Preserve or update turn-flow fragment consumers; href resolution is an executable check."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Validate event pairing/order in a session replay: a turn may contain zero steps; a step encompasses one model call flow and its tool executions. Exercise queued follow-on input."
+        ],
+        [
+          89,
+          110,
+          "mechanically-enforceable",
+          "Replace the sequence sketch with event-order traces from scenarios covering pre-step reject/empty/enter, request preparation, cancelled writes, stream settlement, tool pipeline, and repeat steps. Do not treat one nominal trace as proving all branches."
+        ],
+        [
+          112,
+          112,
+          "mechanically-enforceable",
+          "Derive persistent names from the session event registry and test waterfall next versus serial stopping. Separately test message/attempt commit before live stream end; the sole remote consumer claim needs an import/registration scan."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "agent-loop fork-source and resource-lifecycle suites expose parent-prefix and registration-order behavior; check factory setup after session/created but before agent/created, and final records before removal."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Use inbox projection and settlement scenarios for claimed-but-unopened input after loop teardown; ordinary injection must not require early activation."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Probe captured model and ToolStep, adapter reasoning defaults, rejected/empty first claims, and startsRequestSeries propagation through a wrapping pre-step hook; splitting tests avoids one brittle giant snapshot."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Cancellation and request reconstruction specs are relevant; assert no system/user records before prepareCall admission and freeze provider/model/reasoning while permitting supported controls."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Extend retry fixtures for capture reuse, image omission and surface changes opening a series, and first attempt after compaction resetting retained system deltas via normal events."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "agent-loop request-freeze and cancel tests cover seams available for immutable envelopes, cancellation after preparation and reuse only of fully deep-frozen evidence."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "For an interrupted tool step, probe that every outstanding call receives a reconstructed result; a README link alone does not verify this."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "The lifecycle, tool-pipeline and anchor links can be checked mechanically; they are navigation, not statements of precise callback order."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "Build successful and failed stream settlement fixtures and compare durable projections against live frames; verify failed attempts do not change model history and a pre-settlement abort cannot fabricate an attempt."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "Session storage fixture matrix can assert generation selection, header-only stat/list, future-version rejection, contiguous migration dispatch, isolated read/open behavior, exclusive publication, and the specific sealed-restart repair."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Compare outbound model inputs to replayed SessionEvents under pure projection handlers; request reconstruction provides a starting point but plugin projection registration/purity and the separate tool-history provider need their own probes."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Test projection registration lifetime and snapshot folding, then type-check the turnBoundaryOf/session, loop modelSelection and inbox interfaces separately."
+        ],
+        [
+          140,
+          140,
+          "mechanically-enforceable",
+          "Test cwd changes against original project identity, sandbox roots and an already-started process; existence of a working-directory API does not establish isolation."
+        ],
+        [
+          144,
+          144,
+          "judgment",
+          "The service definition/provider/consumer decomposition is a design lens, deliberately allowing one package to fulfill multiple roles; a crude package-count rule would reject valid designs."
+        ],
+        [
+          146,
+          146,
+          "judgment",
+          "Explains why a shared execution world matters and contrasts distinct subagent implementations. A provider substitution integration test is possible, but choosing appropriate alternative providers is not reducible to a generic lint."
+        ],
+        [
+          148,
+          148,
+          "mechanically-enforceable",
+          "Assert Agent Teams state initialization follows root Session opening and tool registrations remain available for plain subagents without the shared-task package."
+        ],
+        [
+          152,
+          152,
+          "judgment",
+          "Picking a documented extension point instead of changing the loop is architecture judgment; behavior-driven contracts can reduce drift but cannot decide the best seam."
+        ],
+        [
+          154,
+          154,
+          "code-restatement",
+          "The goals/mechanisms header adds no requirement."
+        ],
+        [
+          155,
+          155,
+          "code-restatement",
+          "Alignment separators are formatting, not claims."
+        ],
+        [
+          156,
+          156,
+          "code-restatement",
+          "Model adapter registration follows the ctx.llm provider API."
+        ],
+        [
+          157,
+          157,
+          "mechanically-enforceable",
+          "Test that a registered model-visible tool contributes its schema to the captured step, rather than inferring exposure from registry existence."
+        ],
+        [
+          158,
+          158,
+          "mechanically-enforceable",
+          "Check preset service rows for correctly declared isolate realms and probe independent tool surfaces for two sessions."
+        ],
+        [
+          159,
+          159,
+          "code-restatement",
+          "The ctx.shell backend and its local delegation to ctx.subprocess are discoverable from the provider composition and local implementation."
+        ],
+        [
+          160,
+          160,
+          "code-restatement",
+          "The terminal provider and dsh-tool-terminal pairing restates the terminal/tool package composition."
+        ],
+        [
+          161,
+          161,
+          "mechanically-enforceable",
+          "Check user command dispatch without a model step; a typed ctx.commands method alone cannot prove that behavior."
+        ],
+        [
+          162,
+          162,
+          "code-restatement",
+          "The jobs service and job_* read/stop operations can be derived from service and tool definitions."
+        ],
+        [
+          163,
+          163,
+          "mechanically-enforceable",
+          "Exercise a trusted webhook rule and its provider adapter; verify rejected rules do not create sessions rather than testing just registration."
+        ],
+        [
+          164,
+          164,
+          "code-restatement",
+          "ctx.fs provider and fs/* hooks restate the typed filesystem extension interfaces."
+        ],
+        [
+          165,
+          165,
+          "mechanically-enforceable",
+          "Test that applicable process consumers invoke sandbox argv wrapping before spawn; merely implementing a backend is not enough."
+        ],
+        [
+          166,
+          166,
+          "mechanically-enforceable",
+          "Test request/tool interceptors using their real callback contracts and a turn-stopping listener that ends a turn; event enum presence cannot ensure stopping behavior."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "Assert agent.inject input appears in the next admitted request and is not lost on a rejected claim; agent-loop inbox tests are the appropriate seam."
+        ],
+        [
+          168,
+          168,
+          "judgment",
+          "Recommends session/event for durable render integration via ctx.agents; not every UI concern belongs on persistent session events (live streams are separate)."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Register a keyed renderer and derive a conversation node in a client test; compile-time ConversationNodeDefinition typing proves only the registration shape."
+        ],
+        [
+          170,
+          170,
+          "mechanically-enforceable",
+          "Compile-check the SessionEventMap extension and assert deterministic rendering/replay of a persisted fixture; map augmentation alone does not ensure replay."
+        ],
+        [
+          171,
+          171,
+          "mechanically-enforceable",
+          "Enforce singleton ctx.sessionTitle provider registration with a conflicting-provider fixture or config validation."
+        ],
+        [
+          172,
+          172,
+          "mechanically-enforceable",
+          "Check ctx.goals same-session continuation through agent lifecycle events; verify that it neither creates a new Session nor silently drops a pending goal."
+        ],
+        [
+          173,
+          173,
+          "mechanically-enforceable",
+          "fork-source coverage should assert that the supplied inherited prefix plus child events are persisted before publication when using seeded create, and invalid boundary/prefix data is rejected."
+        ],
+        [
+          174,
+          174,
+          "code-restatement",
+          "SessionPersistence lists create/open/stat/list/export and the shared handle scaffolding is the source of the API contract."
+        ],
+        [
+          175,
+          175,
+          "mechanically-enforceable",
+          "Scope lifecycle tests can detect bleed when a registration intended for agent.ctx becomes visible to a sibling or root."
+        ],
+        [
+          177,
+          177,
+          "mechanically-enforceable",
+          "The extension cookbook, four how-to links, and conversation subsystem destination are verifiable by link checks; guide completeness is editorial."
+        ]
+      ]
+    }
+  ]
+}

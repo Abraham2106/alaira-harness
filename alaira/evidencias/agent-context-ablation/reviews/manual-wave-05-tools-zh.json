@@ -1,0 +1,682 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/tools.zh.md",
+      "blob": "2fed75633e3e9cbbc646c44f2fbc832f0ac8c531",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Bilingual selector gives readers locale control rather than stating a runtime contract."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Keep ownership distinction between tool authoring API and model request protocol; feature readers need to know which owner governs a change."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Three source backlinks identify tool runtime, schema and rendering authorities without adding a requirement."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Exercise actual provider request projection with a full definition and assert exact allowlisted model fields, excluding Host callbacks and metadata."
+        ],
+        [
+          13,
+          23,
+          "code-restatement",
+          "ToolOutputDefinition source type owns canonical schema, pure renderer and optional presentation projector."
+        ],
+        [
+          25,
+          111,
+          "code-restatement",
+          "ToolDefinition source declaration owns its fields, including cancellation and execution contracts duplicated in this type-equivalence fence."
+        ],
+        [
+          113,
+          141,
+          "judgment",
+          "ToolGuidance shape is source-derived, but discouraging new prompt sections and choosing schema descriptions instead is an editorial policy, not a type guarantee."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "Typed argument inference and invalid-input finalizer tests can show why raw execute uses unknown and finalization cannot assume valid args."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "schema.ts owns author-side nodes, explicit object openness and per-property required flags; schema validator owns branch matching."
+        ],
+        [
+          149,
+          149,
+          "code-restatement",
+          "Schema source pointer identifies authority rather than extending vocabulary."
+        ],
+        [
+          151,
+          163,
+          "code-restatement",
+          "ValueSchemaSpec union already enumerates nine supported author node forms."
+        ],
+        [
+          165,
+          168,
+          "code-restatement",
+          "ParameterPropertySpec intersection directly defines the optional true marker."
+        ],
+        [
+          170,
+          179,
+          "code-restatement",
+          "ParameterSchemaSpec string index and forbidden symbol index are enforced by its source declaration."
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "Compile depth-bound literal inference assertions and test full-depth runtime schema validation independently; permit non-object output roots."
+        ],
+        [
+          183,
+          189,
+          "code-restatement",
+          "InferValue alias and its JSDoc mirror the bounded inference declaration."
+        ],
+        [
+          191,
+          194,
+          "code-restatement",
+          "InferArgs alias repeats the source-level parameter-property inference entry point."
+        ],
+        [
+          196,
+          196,
+          "mechanically-enforceable",
+          "Probe own enumerable schema shape, dense arrays, rejected unsupported keywords and distinct invalid-argument/output codes through actual defineTool usage."
+        ],
+        [
+          198,
+          198,
+          "mechanically-enforceable",
+          "Registry tests can reject missing output, unsupported output schema and nonpositive/nonfinite timeouts, then check public projection omits callbacks."
+        ],
+        [
+          202,
+          202,
+          "mechanically-enforceable",
+          "Exercise nested inherited restrictions and own contributions with late allow/deny names and included registries across ancestor scopes."
+        ],
+        [
+          204,
+          216,
+          "code-restatement",
+          "ToolRestriction interface and source docs own the allow and deny fields and intended inherited-only scope."
+        ],
+        [
+          218,
+          218,
+          "code-restatement",
+          "Tool-registry section anchor is link metadata."
+        ],
+        [
+          222,
+          222,
+          "mechanically-enforceable",
+          "Prove an inclusion reflects later changes from the owning registry, while executing a batch uses ToolsService rather than the registry interface."
+        ],
+        [
+          224,
+          265,
+          "code-restatement",
+          "ToolRegistry source declaration lists entry access, registration and disposal operations; it intentionally contains no batch method."
+        ],
+        [
+          267,
+          267,
+          "mechanically-enforceable",
+          "Combine small registry fixtures for root propagation/selection, conflict shadowing, circular inclusion, unloaded-root errors, PTC-only entries and notification cases."
+        ],
+        [
+          269,
+          269,
+          "judgment",
+          "Available guidance visibility is testable, but whether another tool should get prose, share a section, or refer to a separate plugin needs owner review."
+        ],
+        [
+          271,
+          271,
+          "mechanically-enforceable",
+          "Capture a real model step, change or withdraw tools midstep, and assert exact bound definition, callable entries and rejection before policy for program-only entries."
+        ],
+        [
+          273,
+          273,
+          "mechanically-enforceable",
+          "Exercise a running accepted batch across root unload and distinguish preparation vs dispatch composition failure and agent-scoped calls without root event logging."
+        ],
+        [
+          275,
+          308,
+          "code-restatement",
+          "ToolBatchInput declaration defines call/signal, scoped ownership, scheduler cap and optional model-step logging."
+        ],
+        [
+          310,
+          316,
+          "code-restatement",
+          "ToolCallResult source interface correlates only callId and execution result."
+        ],
+        [
+          318,
+          325,
+          "code-restatement",
+          "ToolBatchResult declaration gives model-ordered results, next-step contexts and concluded flag."
+        ],
+        [
+          329,
+          329,
+          "code-restatement",
+          "Shared invocation pipeline and native/PTC entry points define execution ownership; prose repeats the existing boundary."
+        ],
+        [
+          331,
+          334,
+          "code-restatement",
+          "Opaque token brand and symbol identity are in the authoritative type declaration."
+        ],
+        [
+          336,
+          374,
+          "code-restatement",
+          "ToolExecutionInput source declares parsed args, captured schema, root id and caller context before token assignment."
+        ],
+        [
+          376,
+          376,
+          "mechanically-enforceable",
+          "Use nested fake tools to assert deferred context reaches only the enclosing response and is not injected before settlement."
+        ],
+        [
+          378,
+          405,
+          "code-restatement",
+          "ToolRunContext interface and JSDoc own deferContext and the additional runtime operations."
+        ],
+        [
+          407,
+          407,
+          "mechanically-enforceable",
+          "Test exclusive barrier ordering and actual rolling-pool overlap in batch scheduling rather than assuming a type implies concurrency behavior."
+        ],
+        [
+          409,
+          417,
+          "code-restatement",
+          "ToolExecutionMode closed union directly names parallel and exclusive branches."
+        ],
+        [
+          419,
+          419,
+          "mechanically-enforceable",
+          "Durable event regression can assert no schema/description serialization and prove log projection changes don't affect nested value, outer result or failure identity."
+        ],
+        [
+          421,
+          445,
+          "code-restatement",
+          "PtcDispatchLog source supplies parent/call/settled fields and explicitly separates rendered content from program value."
+        ],
+        [
+          447,
+          469,
+          "code-restatement",
+          "ToolExecution declaration defines readonly token and resolved root owner; freezing behavior is enforced in pipeline, not by this copy."
+        ],
+        [
+          471,
+          481,
+          "code-restatement",
+          "ToolDispatchExecution intentionally gives only the signal a mutable override in the source type."
+        ],
+        [
+          483,
+          483,
+          "mechanically-enforceable",
+          "Test readonly identity, invalid JSON rejection before policy, original signal preservation after wrapper replacement and frozen final identity."
+        ],
+        [
+          485,
+          485,
+          "mechanically-enforceable",
+          "Assert last-stage guards can only preserve or deny and structured denial identity survives result conversion regardless of guard ordering."
+        ],
+        [
+          487,
+          497,
+          "code-restatement",
+          "ToolGuard source function type excludes an allow-result constructor."
+        ],
+        [
+          499,
+          507,
+          "code-restatement",
+          "ToolGuardDenial source owns model-facing reason and optional structured failure identity."
+        ],
+        [
+          509,
+          517,
+          "code-restatement",
+          "ToolFailure source distinguishes human-readable message from optional routing metadata."
+        ],
+        [
+          519,
+          532,
+          "code-restatement",
+          "ToolExecutionSuccess source explicitly owns value, rendered content, metadata, contexts and optional conclusion."
+        ],
+        [
+          534,
+          545,
+          "code-restatement",
+          "ToolExecutionFailure type excludes canonical value and turn conclusion via never."
+        ],
+        [
+          547,
+          550,
+          "code-restatement",
+          "ToolExecutionResult is the source discriminated union, reproduced here unchanged."
+        ],
+        [
+          552,
+          560,
+          "code-restatement",
+          "ToolErrorInfo declaration defines name/code and separate raw-facing optional reason."
+        ],
+        [
+          562,
+          562,
+          "mechanically-enforceable",
+          "Table-test persisted vs live value, stable identity, user-only detail and structured causes across cancellation timings, approval outcomes, timeout and policy blocks."
+        ],
+        [
+          564,
+          564,
+          "mechanically-enforceable",
+          "Exercise invalid canonical returns and malformed rendering/presentation; verify final observers only see JSON-safe fields and immutable successful values."
+        ],
+        [
+          566,
+          566,
+          "mechanically-enforceable",
+          "Assert finalizer sees converted failure, runs exactly once and its final result is materialized/frozen before observers."
+        ],
+        [
+          568,
+          568,
+          "code-restatement",
+          "Event definitions and Decision types own each waterfall signature and which result shape it accepts."
+        ],
+        [
+          570,
+          585,
+          "code-restatement",
+          "PreToolDecision union encodes allow, deny, ask and cancel without argument rewrite."
+        ],
+        [
+          587,
+          597,
+          "code-restatement",
+          "PostToolDecision type makes content/value replacement mutually exclusive and permits block and context."
+        ],
+        [
+          599,
+          599,
+          "mechanically-enforceable",
+          "Probe missing approval service/no-agent, allowed-once, refusal and last guard through an actual fake tool; verify logged arguments stay identical."
+        ],
+        [
+          601,
+          601,
+          "judgment",
+          "Keep distinction between visual replacement and withholding canonical program value; test mutually exclusive projections and normalized nested failures separately."
+        ],
+        [
+          605,
+          605,
+          "code-restatement",
+          "json-schema.ts owns validation functions and supported oneOf/object-root behavior; per-consumer calls retain object-only boundaries."
+        ],
+        [
+          607,
+          610,
+          "code-restatement",
+          "JsonSchemaScalar declaration supplies exact enum/const scalar union."
+        ],
+        [
+          612,
+          615,
+          "code-restatement",
+          "JsonSchemaType type directly supplies accepted single-type keywords."
+        ],
+        [
+          617,
+          649,
+          "code-restatement",
+          "JsonSchemaNode source owns raw field vocabulary while runtime assert checks legal combinations."
+        ],
+        [
+          651,
+          654,
+          "code-restatement",
+          "ObjectJsonSchema intersection already constrains consumer root to an object."
+        ],
+        [
+          658,
+          658,
+          "judgment",
+          "Provider-neutral card intent is a meaningful layering decision separate from the compiler's discriminated union."
+        ],
+        [
+          660,
+          660,
+          "code-restatement",
+          "ToolCallView declaration and presentation source contain pending card variants and detail shapes."
+        ],
+        [
+          661,
+          661,
+          "mechanically-enforceable",
+          "Snapshot completed read/search/web/diff/terminal intent and fallback mappings, including pending-to-completed replacement and truncated result disclosure."
+        ],
+        [
+          663,
+          663,
+          "code-restatement",
+          "ToolCallKind/FileLocation/FileDiff/ReadFileLine exist in presentation.ts; rendering implementations decide how icons and shapes appear."
+        ],
+        [
+          665,
+          665,
+          "judgment",
+          "Navigation routes presentation, shell and generic background control to separate owners rather than a testable rule."
+        ],
+        [
+          667,
+          667,
+          "code-restatement",
+          "Generated Cordis block marker delimits source-produced API text."
+        ],
+        [
+          669,
+          669,
+          "code-restatement",
+          "Cordis surface anchor provides navigation only."
+        ],
+        [
+          673,
+          673,
+          "code-restatement",
+          "The catalog generator/verification command own freshness and interface extraction; explanation is tooling source evidence."
+        ],
+        [
+          675,
+          675,
+          "code-restatement",
+          "ToolsService anchor identifies generated subsection."
+        ],
+        [
+          679,
+          679,
+          "code-restatement",
+          "Generated service summary duplicates root-routing, restrictions and native/PTC distinction in source docs."
+        ],
+        [
+          681,
+          803,
+          "code-restatement",
+          "Generated ToolsService signatures copy registration, lookups, root management and invocation contracts from index.ts."
+        ],
+        [
+          805,
+          805,
+          "code-restatement",
+          "ScopeKey cross-reference is generated type navigation."
+        ],
+        [
+          807,
+          807,
+          "code-restatement",
+          "Tool service source backlink identifies canonical implementation."
+        ],
+        [
+          809,
+          809,
+          "code-restatement",
+          "Tool events anchor groups generated event sections."
+        ],
+        [
+          813,
+          813,
+          "code-restatement",
+          "Change emit anchor adds no notification semantics."
+        ],
+        [
+          817,
+          817,
+          "code-restatement",
+          "Summary duplicates source JSDoc on contribution rollback, later included changes and unfiltered notification; enforcement requires actual event test rather than trusting summary."
+        ],
+        [
+          819,
+          834,
+          "code-restatement",
+          "Change listener signature and rollback description are generated from events.ts."
+        ],
+        [
+          836,
+          836,
+          "code-restatement",
+          "Change source link points to event declaration."
+        ],
+        [
+          838,
+          838,
+          "code-restatement",
+          "Execute waterfall anchor is navigational."
+        ],
+        [
+          842,
+          842,
+          "code-restatement",
+          "Around-dispatch prose repeats signal, quiescence and scope semantics from execution event docs."
+        ],
+        [
+          844,
+          856,
+          "code-restatement",
+          "Execute waterfall fence reproduces event type and normalized next signature."
+        ],
+        [
+          858,
+          858,
+          "code-restatement",
+          "Execute scope link explains carrier type location only."
+        ],
+        [
+          860,
+          860,
+          "code-restatement",
+          "Execute event source backlink identifies event module."
+        ],
+        [
+          862,
+          862,
+          "code-restatement",
+          "Post-execute anchor identifies the corresponding waterfall."
+        ],
+        [
+          866,
+          866,
+          "code-restatement",
+          "Post-execute summary is generated from source JSDoc documenting cancellation after listener settlement and thrown-tool visibility."
+        ],
+        [
+          868,
+          881,
+          "code-restatement",
+          "Post-execute event signature has exec, normalized result and typed next directly from declaration."
+        ],
+        [
+          883,
+          883,
+          "code-restatement",
+          "Post-execute scope link is cross-reference only."
+        ],
+        [
+          885,
+          885,
+          "code-restatement",
+          "Post-execute source backlink adds source evidence rather than a separate policy."
+        ],
+        [
+          887,
+          887,
+          "code-restatement",
+          "Pre-execute anchor is stable generated section id."
+        ],
+        [
+          891,
+          891,
+          "code-restatement",
+          "Pre-execute summary mirrors source description of defaults, approval fallback and waiting for asynchronous gates."
+        ],
+        [
+          893,
+          905,
+          "code-restatement",
+          "Pre-execute declaration supplies scoped execution and typed continuation."
+        ],
+        [
+          907,
+          907,
+          "code-restatement",
+          "Pre-execute scope reference identifies carrier type source."
+        ],
+        [
+          909,
+          909,
+          "code-restatement",
+          "Pre-execute event link points to authoritative declaration."
+        ],
+        [
+          911,
+          911,
+          "code-restatement",
+          "PTC dispatch log anchor defines no data retention rule."
+        ],
+        [
+          915,
+          915,
+          "code-restatement",
+          "Generated durable-copy-only summary duplicates source docs; it says nothing about altering the program result."
+        ],
+        [
+          917,
+          932,
+          "code-restatement",
+          "PTC log waterfall configuration and return type are generated from runtime-types.ts."
+        ],
+        [
+          934,
+          934,
+          "code-restatement",
+          "PTC content/scope links serve generated type navigation."
+        ],
+        [
+          936,
+          936,
+          "code-restatement",
+          "PTC event source points to registry runtime types rather than central tool event module."
+        ],
+        [
+          938,
+          938,
+          "code-restatement",
+          "Result event anchor provides navigation only."
+        ],
+        [
+          942,
+          942,
+          "code-restatement",
+          "Result event introduction duplicates source description of frozen observation and per-agent scope."
+        ],
+        [
+          944,
+          953,
+          "code-restatement",
+          "Result emit signature contains readonly execution/result and no transform return."
+        ],
+        [
+          955,
+          955,
+          "code-restatement",
+          "Result scope reference is type navigation."
+        ],
+        [
+          957,
+          957,
+          "code-restatement",
+          "Result event source link gives declaration location."
+        ],
+        [
+          959,
+          959,
+          "code-restatement",
+          "Additional tools index backlink points to implementation and adds no standalone claim."
+        ],
+        [
+          961,
+          961,
+          "code-restatement",
+          "Settled emit anchor identifies final observation event section."
+        ],
+        [
+          965,
+          965,
+          "code-restatement",
+          "Settled summary repeats source JSDoc on independent awaited observers and no rollback of a finished body."
+        ],
+        [
+          967,
+          977,
+          "code-restatement",
+          "Settled signature returns Promise<void> in the generated scope carrier declaration."
+        ],
+        [
+          979,
+          979,
+          "code-restatement",
+          "Settled scope reference points to common type semantics."
+        ],
+        [
+          981,
+          982,
+          "code-restatement",
+          "Source backlink and end marker delimit generated surface rather than describe another runtime behavior."
+        ]
+      ]
+    }
+  ]
+}

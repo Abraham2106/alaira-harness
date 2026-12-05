@@ -1,0 +1,1384 @@
+{
+  "files": [
+    {
+      "path": ".agents/skills/agent-experience/SKILL.md",
+      "blob": "4b77eff24051f1b11b222f838235d34a9b7fd38c",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          6,
+          6,
+          "judgment",
+          "Tool-model wording and discoverability require semantic UI judgment; this entry adds only a navigation link to shipped dsh-doc tool-design guidance."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/cordis-styling-nitpicking/SKILL.md",
+      "blob": "acfaf3549204f64e2c8f0e06e9dc46c388d36178",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          15,
+          "judgment",
+          "Focus audit on reachable plugin effects; reference the owning Cordis and defensive-pattern docs rather than duplicating implementation."
+        ],
+        [
+          19,
+          24,
+          "judgment",
+          "Prove a reachable resource owner, exact dependency and earliest failing interleaving before reporting."
+        ],
+        [
+          27,
+          29,
+          "mechanically-enforceable",
+          "Narrow AST check could flag top-level mutable registries/static owners; lifecycle ownership and immutable exceptions still require review."
+        ],
+        [
+          33,
+          34,
+          "judgment",
+          "Detect actual resource leakage, not syntax alone; registration or timer acquisition must be paired with observable teardown."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Cordis effects and registrations own their reversal; inspect vendor/cordis/src/fiber.ts and registration implementations."
+        ],
+        [
+          39,
+          40,
+          "judgment",
+          "Select the actual listeners and resources on which an asynchronous cleanup depends."
+        ],
+        [
+          41,
+          42,
+          "code-restatement",
+          "Concurrent sibling disposal is a snapshot of vendor/cordis/src/fiber.ts, not standing semantic text."
+        ],
+        [
+          43,
+          59,
+          "mechanically-enforceable",
+          "Encode demonstrable cases as effect-disposal order tests and barrier-based regression tests; retain case-selection judgment only."
+        ],
+        [
+          63,
+          65,
+          "judgment",
+          "Report only findings with ownership and real impact in this specialized review; durable unresolved rationale is case-specific."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-archive-agent-notes/SKILL.md",
+      "blob": "6052cbf1fc51460533b0443eab9e282104cce6d9",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          16,
+          "judgment",
+          "Apply semantic supersession and current decision authority, not a quota nor a word limit."
+        ],
+        [
+          20,
+          27,
+          "judgment",
+          "Decide whether historical rationale still prevents a plausible error; note metadata alone cannot classify future relevance."
+        ],
+        [
+          29,
+          52,
+          "judgment",
+          "Calibration examples and different statuses are editorial judgments; keep optional and condense only after a documentation task tests them."
+        ],
+        [
+          56,
+          58,
+          "mechanically-enforceable",
+          "Triplet layout, freeze and digest are checked by verify-archived-agent-notes and verify-translation-pairing; archive transformation could be a command instead of a recipe."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Choose the right live destination for each inbound reference; valid link is not correct authority."
+        ],
+        [
+          60,
+          62,
+          "code-restatement",
+          "verify-archived-agent-notes already preserves previous seals in append-only mode and rejects frozen triplet mutation."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Existing named focused tests and run-gates doc-sync own their command checklist; archive report could collect exit receipts."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "State which notes changed and the disposition; explanation depends on the decisions, not file metadata alone."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-ci-test-reliability/SKILL.md",
+      "blob": "ba97a377453d629c6e356d20249612acfc4875b0",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          16,
+          "judgment",
+          "Choose the relevant platform, lifecycle, and test surface before selecting checks."
+        ],
+        [
+          20,
+          29,
+          "judgment",
+          "Determine worker/job topology and sharing for each fixture; do not serialize entire suites to fix one owner."
+        ],
+        [
+          33,
+          41,
+          "mechanically-enforceable",
+          "Express port zero, atomic temp allocation and namespacing via shared helpers or focused fixture lint; literal parser fixtures need scope exceptions."
+        ],
+        [
+          45,
+          54,
+          "mechanically-enforceable",
+          "Use scoped restoration APIs for env/cwd/fake timers and regression tests for exact absence/value; scopes must be identified explicitly."
+        ],
+        [
+          58,
+          65,
+          "judgment",
+          "Windows/POSIX behavior is platform-owned; preserve meaningful cross-platform assertions rather than auto-normalizing them."
+        ],
+        [
+          69,
+          73,
+          "mechanically-enforceable",
+          "Can enforce a declared lane timeout/outer budget relation, not the stress workload's correctness."
+        ],
+        [
+          77,
+          83,
+          "mechanically-enforceable",
+          "Encode deterministic readiness and fake-clock helpers; a narrow lint can flag bare sleep in fixture synchronization but time tests need exclusions."
+        ],
+        [
+          87,
+          89,
+          "mechanically-enforceable",
+          "Helper or fixture tests can track awaited disposal/quiescence; generic invocation name is not sufficient proof."
+        ],
+        [
+          93,
+          100,
+          "mechanically-enforceable",
+          "Negative control, barrier, independent process stress and external state assertions can be captured as executed receipts for named cases."
+        ],
+        [
+          104,
+          116,
+          "judgment",
+          "Diagnose the cause; blanket bans on timeouts/retries cannot decide when a constrained budget or external exception is legitimate."
+        ],
+        [
+          120,
+          120,
+          "judgment",
+          "Operational diagnostics link to the independent flake workflow."
+        ],
+        [
+          124,
+          131,
+          "judgment",
+          "Match requested validation to changed behavior and report exact evidence, not exhaustive repeated runs."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-client-ui-ux/SKILL.md",
+      "blob": "4455609b71cbf2cf245304a43b245ed3af249055",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          19,
+          "judgment",
+          "Scope the designer's visual inspection by changed region, affected neighbors and shared consumers."
+        ],
+        [
+          23,
+          38,
+          "judgment",
+          "Select real scenes, viewport constraints, states, and comparison needs; screenshots do not themselves prove usable composition."
+        ],
+        [
+          42,
+          59,
+          "judgment",
+          "Choose rule owners and existing composition reuse; typed sidebar registration can back the specific API fact."
+        ],
+        [
+          63,
+          64,
+          "judgment",
+          "Reuse established tokens and compare live foreground/background combinations."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "A selector-scoped CSS font-weight check with Markdown exceptions could enforce the numeric ceiling; no existing complete check established."
+        ],
+        [
+          66,
+          67,
+          "judgment",
+          "Select typography, alignment and icon treatment using target-page context."
+        ],
+        [
+          71,
+          80,
+          "judgment",
+          "Choose semantic component and enclosure geometry; preserve appropriate contours rather than imposing universal numeric rules."
+        ],
+        [
+          86,
+          91,
+          "judgment",
+          "Choose toast vs inline failures by ownership, lifetime, and user recovery."
+        ],
+        [
+          95,
+          96,
+          "mechanically-enforceable",
+          "Tests can cover one pending treatment per configured surface and state transitions; treatment selection is contextual."
+        ],
+        [
+          99,
+          105,
+          "mechanically-enforceable",
+          "Shared primitives and browser probes can test outside click/Escape, viewport, scrollbar clipping and frame clearance."
+        ],
+        [
+          109,
+          119,
+          "judgment",
+          "Judge assembled visuals, own each rule in one place, and seek human product review when perception changes."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-code-review/SKILL.md",
+      "blob": "0264219ad56de4fb3f212695a2ddf2ad3d9311b4",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          10,
+          "mechanically-enforceable",
+          "Exact base/head and executed gates are mechanically disposable into a review preflight; do not hardwire remote access into lint."
+        ],
+        [
+          14,
+          30,
+          "judgment",
+          "A changed-path reader should resolve current owner/contract; the link list can be generated but applicability and priority need judgment."
+        ],
+        [
+          34,
+          35,
+          "judgment",
+          "Compare prose meaning with behavior and published facts; green syntax is not semantic accuracy."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Check subsystem vocabulary as part of generated contract gates; verify-subsystem-pages owns important structural checks."
+        ],
+        [
+          37,
+          38,
+          "judgment",
+          "Need actual lifecycle reasoning and relevant evidence severity, not just lint or diff metadata."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Locale ownership for supported syntactic sites already has verify-client-ui-i18n; untranslated intent still needs review."
+        ],
+        [
+          43,
+          54,
+          "judgment",
+          "Review actual ownership, usage and scope, exception handling, final resource bounds and model effects."
+        ],
+        [
+          55,
+          58,
+          "mechanically-enforceable",
+          "Execute packaged entry path, negative controls and observable tests; keep selection judgment so evidence is not vacuous."
+        ],
+        [
+          59,
+          61,
+          "judgment",
+          "Decide what durable rationale and semantic translation remain true; use snapshot/pairing gates for structural portions only."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Localize actionable findings and disclose unverified surface honestly."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-create-upgrade-guide/SKILL.md",
+      "blob": "2a4142433f588de892ec8c9f6d4be39a33752ffb",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          20,
+          "judgment",
+          "Classify external breakage (including persisted and SDK shapes) versus internal pre-stable coordination."
+        ],
+        [
+          24,
+          28,
+          "mechanically-enforceable",
+          "Directory naming and triplet presence have verify-upgrade-guides/verify-translation-pairing structural checks; a generator can derive version and slug inputs from manifest and explicit name."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Decide which unreleased migration description or released generation is authoritative; use release metadata in tooling."
+        ],
+        [
+          36,
+          40,
+          "code-restatement",
+          "Exact sections, frontmatter kind, and English word ceiling are already owned by verify-upgrade-guides."
+        ],
+        [
+          42,
+          46,
+          "judgment",
+          "Explain affected users and real migration and preserve accurate bilingual meaning; format checks cannot determine it."
+        ],
+        [
+          50,
+          54,
+          "code-restatement",
+          "Commands already map to the verify-upgrade-guides, verify-translation-pairing and verify-md-links scripts."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-cua-macos-signing/SKILL.md",
+      "blob": "9162a25a463e730bd34ec4514030189fa30a8bb5",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          10,
+          16,
+          "judgment",
+          "Distinguish source-worktree developers from regular app users, and obtain authority for personal identity changes."
+        ],
+        [
+          20,
+          22,
+          "code-restatement",
+          "Source signing defaults/choice and config fields belong to packages/experimental/cua-macos and its README/schema."
+        ],
+        [
+          26,
+          38,
+          "code-restatement",
+          "setup command, marker/ownership, JSON output, damaged record failure and reuse are implemented by scripts/signing_identity.py; preservation of credential privacy is authorization/safety judgment, not executable convention."
+        ],
+        [
+          42,
+          54,
+          "mechanically-enforceable",
+          "A typed home-config merge helper could validate the known fields without clobbering unrelated patches; choosing whose home to edit needs explicit authority."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "Keychain unlock/reuse is behavior owned by signing_identity.py setup."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Verify the actual authorized local permissions and accessibility workflow; do not automate user approval."
+        ],
+        [
+          62,
+          68,
+          "code-restatement",
+          "scripts/signing_e2e.py implements temporary mechanism test, not production consent."
+        ],
+        [
+          72,
+          78,
+          "judgment",
+          "Separate authorized identity removal from config migration, using the script's marker protection; do not treat ownership marker as permission."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-doc-writing/SKILL.md",
+      "blob": "77964d78596b648072b01aec3bc112da2884bdad",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          10,
+          24,
+          "judgment",
+          "Define reader objective; navigation can be generated from real headings rather than occupying default context."
+        ],
+        [
+          28,
+          33,
+          "judgment",
+          "Classify audience and content owner, then establish prerequisites, success and likely failure."
+        ],
+        [
+          34,
+          35,
+          "mechanically-enforceable",
+          "Structural kinds, templates and bilingual pairs are gateable; verify-package-meta, verify-translation-pairing and site checks cover portions."
+        ],
+        [
+          36,
+          37,
+          "judgment",
+          "Pick trustworthy factual evidence and suitable test scope for each claim."
+        ],
+        [
+          41,
+          46,
+          "judgment",
+          "Verify product operations directly and do not carry over stale assumptions; fetching a remote is not automatic authority."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Pair-record mutation is owned by verify-translation-pairing --write."
+        ],
+        [
+          51,
+          62,
+          "code-restatement",
+          "Kind names and template targets can be discovered from metadata/templates; keep a generated index, not a manual catalog."
+        ],
+        [
+          66,
+          83,
+          "judgment",
+          "Audience-first summaries, current behavior, controlled language and newcomer completeness require editorial judgment."
+        ],
+        [
+          85,
+          93,
+          "judgment",
+          "Use semantic auditing beyond counts; appropriate reference depth and prose quality vary by audience and claim."
+        ],
+        [
+          97,
+          97,
+          "code-restatement",
+          "Existing verify-doc-budgets owns numeric ceilings."
+        ],
+        [
+          101,
+          101,
+          "code-restatement",
+          "Website generation is owned by website/docs.ts and its doc-site gates."
+        ],
+        [
+          105,
+          115,
+          "judgment",
+          "Reference selection belongs in discoverable optional indexes rather than default context."
+        ],
+        [
+          119,
+          122,
+          "mechanically-enforceable",
+          "Validate YAML kinds and pairing structure with implemented metadata/pairing gates; do not claim semantic translation is machine validated."
+        ],
+        [
+          123,
+          123,
+          "judgment",
+          "A good tutorial goes through the real entry path; coverage requires case selection."
+        ],
+        [
+          124,
+          128,
+          "code-restatement",
+          "Generated freshness, package summary ceiling, skill metadata and quick docs commands already have named executable scripts."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-error-handling/SKILL.md",
+      "blob": "4312455bed24cb99f42d9ac99154ba2abb3e4198",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          12,
+          "judgment",
+          "Choose ownership and typed/recoverable distinctions by consumer need."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Enforce coded error inheritance on new internal classes with a narrow AST rule; adapters for external failures need explicit exceptions."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "Decide where a dependency is owned and where errors are translated."
+        ],
+        [
+          20,
+          27,
+          "code-restatement",
+          "ToolArgsError/FsError, tool/result storage and the tool failure types are package-owned facts; keep distinct policy variants where behavior differs."
+        ],
+        [
+          29,
+          35,
+          "judgment",
+          "Persisted discriminant compatibility and containment/recovery require caller reasoning."
+        ],
+        [
+          39,
+          68,
+          "code-restatement",
+          "verify-empty-catch enforces specific AST restrictions (single try statement, expected binding and comment); examples restate that gate, not the meaning of safety."
+        ],
+        [
+          69,
+          77,
+          "judgment",
+          "Reason about which expected error is safe to discard; validate that unexpected failures propagate for each relevant case."
+        ],
+        [
+          81,
+          89,
+          "judgment",
+          "Select truthful localized operator actions and check externally observed outcome, not merely exception capture."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-find-simplifications/SKILL.md",
+      "blob": "d1ad560b81b58cf7c6a8ff1456c0690de59e2069",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          12,
+          "judgment",
+          "Decide which maintained obligations can be removed and establish owner/authority."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "Existing adapter/persistence topology should be discovered in package and shipped profile manifests; do not re-document as search heuristics."
+        ],
+        [
+          16,
+          27,
+          "judgment",
+          "Independent decomposition and examples are optional discovery judgment; don't delegate without task authority."
+        ],
+        [
+          31,
+          41,
+          "judgment",
+          "Reachability and acceptable behavior loss require real consumer analysis; a symbol match is not proof."
+        ],
+        [
+          45,
+          47,
+          "mechanically-enforceable",
+          "Affected resource paths can get deterministic mutation/disposer/ordering regression tests once owners are identified."
+        ],
+        [
+          51,
+          55,
+          "judgment",
+          "Judge replacement risk and maintenance cost with actual representative mismatches."
+        ],
+        [
+          57,
+          63,
+          "judgment",
+          "Select durable rationale, supersession, and branches by scope; artifacts need semantic decisions."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "Named doc-sync, lint and diff checks already own their commands."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-merging-stacked-prs/SKILL.md",
+      "blob": "69a7869df5b4e679c9700605c2f4fca03ff53e51",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          20,
+          "mechanically-enforceable",
+          "Native command capability, clean checkout and current PR base/head metadata are scriptable preflight; stop rather than bypass on failure."
+        ],
+        [
+          22,
+          48,
+          "mechanically-enforceable",
+          "A read-only stack graph checker could encode exact member order, repository, parent OIDs and pagination; no live GitHub behavior asserted."
+        ],
+        [
+          52,
+          66,
+          "judgment",
+          "Linking changes remote state; identical authors and existing shape can be checked mechanically but not used as permission."
+        ],
+        [
+          70,
+          75,
+          "judgment",
+          "Decide when a refresh or explicitly authorized rewrite is appropriate."
+        ],
+        [
+          79,
+          81,
+          "mechanically-enforceable",
+          "Re-query open/ready/checks state mechanically; partial landing still requires a human-selected boundary."
+        ],
+        [
+          85,
+          99,
+          "mechanically-enforceable",
+          "Implement official stack command argument/options validation, never demand workarounds or automatically remove protective constraints."
+        ],
+        [
+          103,
+          117,
+          "mechanically-enforceable",
+          "Re-query merged state and dependency count with explicit deletion permission; observation before deletion is a testable precondition."
+        ],
+        [
+          121,
+          127,
+          "mechanically-enforceable",
+          "Replace repetitive checklist with one preflight/result report if supported endpoints and approvals have been established."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-official-plugin-artwork/SKILL.md",
+      "blob": "e112b89ee1bb11731adecdee034035a762e2584d",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          14,
+          "judgment",
+          "Use the correct design reference depending on page or feature preview."
+        ],
+        [
+          18,
+          21,
+          "judgment",
+          "Brand ownership and designer-approved reuse are contextual; inspect actual assembly."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Test per-instance SVG IDs in DOM render on a surface with two icons."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Consider dependency/exports cost relative to the scope of the asset."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Choose when to present alternatives and solicit designer input."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "verify-package-meta has package metadata and artwork checks; no manual restatement of structural rules needed."
+        ],
+        [
+          29,
+          30,
+          "judgment",
+          "Inspect assembled rendering and get any required author/design decisions; isolated SVG validity is not UX acceptance."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-pr-description/SKILL.md",
+      "blob": "d36b7fc3576d21d45bf262c48d94a8a31ac27ecc",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          4,
+          4,
+          "code-restatement",
+          "Invocation flags are direct machine-readable metadata; do not repeat these values in prose."
+        ],
+        [
+          13,
+          15,
+          "judgment",
+          "Scope body to this PR layer and keep claims current as review changes."
+        ],
+        [
+          19,
+          26,
+          "mechanically-enforceable",
+          "Required headings and issue-reference grammar could be checked by a local PR-body parser; problem and proper issue still require judgment."
+        ],
+        [
+          30,
+          33,
+          "judgment",
+          "Explain consequences and only claim what is covered."
+        ],
+        [
+          37,
+          43,
+          "mechanically-enforceable",
+          "Manifest dependency edges can be generated from the diff, as can list/table shape; meaningful responsibility and flow descriptions need review."
+        ],
+        [
+          45,
+          78,
+          "judgment",
+          "Long illustrative body is a training example, not code authority; candidate to shrink out of default context."
+        ],
+        [
+          82,
+          99,
+          "judgment",
+          "Choose test design by claim, preserve truthful results and share only approved evidence."
+        ],
+        [
+          103,
+          110,
+          "mechanically-enforceable",
+          "Trigger structured disclosures for allowlisted diff surfaces; artistic/semantic adequacy of GIF or translations is not machine inferable."
+        ],
+        [
+          114,
+          176,
+          "judgment",
+          "AI involvement tiers require honest human-role attribution and authorized evidence; never automate private transcript access."
+        ],
+        [
+          180,
+          190,
+          "mechanically-enforceable",
+          "Encode version, badge mapping and highest level in a generator instead of memorizing URLs in default text."
+        ],
+        [
+          194,
+          211,
+          "mechanically-enforceable",
+          "Validate stage row enum/order, badge and markers with templates/checker; no current CI proof asserted."
+        ],
+        [
+          212,
+          214,
+          "judgment",
+          "Keep statements concise truthful and redact personally attributed rationale."
+        ],
+        [
+          218,
+          222,
+          "mechanically-enforceable",
+          "Template initial n/a and calculate highest level from stage values; actual changed stages and completed review are judgment."
+        ],
+        [
+          226,
+          244,
+          "judgment",
+          "Illustrative declaration is not required standing context."
+        ],
+        [
+          248,
+          250,
+          "mechanically-enforceable",
+          "PR-body structure and pre-edit snapshot can be a local command; publishing uses normal user authorization."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-pre-push-checks/SKILL.md",
+      "blob": "81a98c473f1298daba2350b234f38d032c606412",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          12,
+          25,
+          "code-restatement",
+          "Git status, exact root, change-scope and verified base are existing repository/tool operations; don't duplicate command semantics."
+        ],
+        [
+          29,
+          43,
+          "judgment",
+          "Choose smallest relevant evidence for affected behavior, runtime, and actual credential authorization."
+        ],
+        [
+          45,
+          53,
+          "code-restatement",
+          "Package/Vitest argument forwarding can be verified via existing package scripts; reserve no-repeat guidance for optional workflow."
+        ],
+        [
+          57,
+          76,
+          "judgment",
+          "Distinguish coverage and selection; dynamic reach requires targeted cases scripts cannot infer entirely."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Rehearse full suite only when requested, diagnosing CI, or irreducibly broad."
+        ],
+        [
+          84,
+          86,
+          "judgment",
+          "Rewrites and reviews require explicit authorized ownership and fresh remote; exact expected ref can be guarded mechanically."
+        ],
+        [
+          90,
+          97,
+          "mechanically-enforceable",
+          "After sync, automated enumeration + evidence status can guard partially updated stacks; diagnose failures explicitly."
+        ],
+        [
+          101,
+          108,
+          "judgment",
+          "Decide whether a failure is environment-specific from concrete evidence; changes to hooks require authority."
+        ],
+        [
+          114,
+          126,
+          "mechanically-enforceable",
+          "Branch equality, fixer diff and current check status can be an executable receipt."
+        ],
+        [
+          129,
+          139,
+          "judgment",
+          "Attribute failures or readiness using actual merge state and CI outcomes; pending/no-checks is not equivalent to passed."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-prose-standard/SKILL.md",
+      "blob": "df4a4d854adef7d3d319340a43f7ef4b4ca0f076",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          12,
+          "judgment",
+          "Preserve non-obvious contracts; verify-concrete-terms can catch supported terminology patterns but not editorial meaning."
+        ],
+        [
+          16,
+          24,
+          "judgment",
+          "Scope and write authority are task-level decisions; exclude vendor and frozen archives, not merely by convention."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Derivative artifacts may be user/executable inputs; trace owners and regenerate rather than edit by instinct."
+        ],
+        [
+          30,
+          42,
+          "judgment",
+          "Identify actors, modality, failure and timing to retain meaning before shortening."
+        ],
+        [
+          46,
+          61,
+          "judgment",
+          "Decide what the audience needs at each location; verify-export-jsdoc/locale gates cover structural subsets only."
+        ],
+        [
+          65,
+          71,
+          "judgment",
+          "Confirm task scope/current owner, classify edits, and report evidence and deliberate keeps."
+        ],
+        [
+          75,
+          81,
+          "judgment",
+          "Borderline decisions require human comparison of genuinely equivalent forms rather than forced deletion."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-responsive-ui/SKILL.md",
+      "blob": "44b2fbe977c0471d7bc1b628f7dad87d9b4494bf",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          8,
+          "judgment",
+          "Scope visual review by consumer and actual impact."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "Encode 390px minimum and collision/overflow probes for named rendered views."
+        ],
+        [
+          16,
+          31,
+          "judgment",
+          "Decide hierarchy, wrapping and where secondary text remains discoverable without hiding actionable state."
+        ],
+        [
+          35,
+          40,
+          "judgment",
+          "Icon-only choice is semantic; accessibility label/tooltip existence can be checked by component/browser tests."
+        ],
+        [
+          44,
+          56,
+          "mechanically-enforceable",
+          "Use pointer/media selectors and interaction probes to verify tap/hover, tooltip behavior, focus and intended keyboard activation."
+        ],
+        [
+          60,
+          61,
+          "mechanically-enforceable",
+          "Test input translation of CSS pointer coarse and 16px minimum against computed styles rather than documenting numeric CSS."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-session-projection/SKILL.md",
+      "blob": "1384fdb128e0de4fae02178669a6c19c6e344fc8",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          10,
+          12,
+          "judgment",
+          "Identify which derived facts and persisted authority belong in Projection; distinguish raw and ephemeral state."
+        ],
+        [
+          14,
+          20,
+          "mechanically-enforceable",
+          "Enforce private projection handles with export checks and synchronous init/apply type; test deterministic replay and accepted durable JSON/version."
+        ],
+        [
+          22,
+          24,
+          "judgment",
+          "Select representative bounds and a cache invalidation strategy; enforce identified budgets/rebuild parity with tests."
+        ],
+        [
+          26,
+          28,
+          "mechanically-enforceable",
+          "Use typed readiness or callbacks plus explicit ordering tests so projection availability isn't inferred from unrelated recovery."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Trace actual SDK/CLI/UI consumers and decide what owner should expose."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Execute real consumer changes, recovery, errors and parity; check exact observable outcomes per affected profile."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-speed-up-perf/SKILL.md",
+      "blob": "491e39f81c440d0ef15978579ce55dd3dc56f0ac",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          16,
+          "judgment",
+          "Agree on accepted workload, current base, constraints and user-visible completion."
+        ],
+        [
+          20,
+          29,
+          "judgment",
+          "Choose measurements across dimensions and prioritize reachable impact, not isolated hot code."
+        ],
+        [
+          33,
+          35,
+          "judgment",
+          "Select benchmark owner and get permission before reading local workload data."
+        ],
+        [
+          37,
+          47,
+          "mechanically-enforceable",
+          "Encode preregistration card as typed input with fixed dimensions, boundaries, limits and behavior witnesses."
+        ],
+        [
+          49,
+          57,
+          "mechanically-enforceable",
+          "Harness can enforce built/source lane, fresh-process policy, raw sample retention and reproducible aggregation."
+        ],
+        [
+          61,
+          74,
+          "judgment",
+          "Choose causally meaningful changes and preserve baseline evidence; inventory optimization patterns are reference, not mandates."
+        ],
+        [
+          78,
+          82,
+          "judgment",
+          "Preserve visible behavior and report losses/acceptance rather than relying on narrower benchmark."
+        ],
+        [
+          86,
+          92,
+          "judgment",
+          "Choose scope of rationale and PR sequencing; structured receipts can generate quantitative portions."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-translate-docs/SKILL.md",
+      "blob": "6ff2650c74c7f581e6ff7f095b36eb82584c785c",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          4,
+          5,
+          "code-restatement",
+          "Invocation flags are direct machine-readable metadata; do not repeat these values in prose."
+        ],
+        [
+          10,
+          12,
+          "code-restatement",
+          "Manual-only invocation has explicit frontmatter and verify-skill-invocation-metadata; user's permission still cannot be inferred from text."
+        ],
+        [
+          16,
+          24,
+          "judgment",
+          "Classify semantic diff and frozen note exclusions; pair removal/rename is a structural part fit for a command."
+        ],
+        [
+          30,
+          34,
+          "mechanically-enforceable",
+          "Brief generation, mechanical --apply and scoped verify/write already have scripts; prose translation ownership and authority require judgment."
+        ],
+        [
+          38,
+          54,
+          "judgment",
+          "Semantic translation, terminology choices and verification remain review rather than structural validation."
+        ],
+        [
+          55,
+          56,
+          "code-restatement",
+          "verify-translation-pairing already checks fenced content, structure and sidecar integrity within its contract."
+        ],
+        [
+          60,
+          69,
+          "code-restatement",
+          "Existing list/brief/fixer and pair/source metadata own repeatable mechanics; don't restate them as policy."
+        ],
+        [
+          70,
+          74,
+          "judgment",
+          "Report evidence of relevant pair improvements and handle reviewer meaning questions."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-trim-cot-leakage/SKILL.md",
+      "blob": "bdab794297fc1bc42e0a499929278a7ef25faf9b",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          12,
+          "judgment",
+          "Decide whether a passage relies on a hidden authoring vantage or remains useful at HEAD."
+        ],
+        [
+          16,
+          23,
+          "mechanically-enforceable",
+          "High-precision lexical candidates can be lint warnings with false-positive calibration, not universal deletion."
+        ],
+        [
+          27,
+          37,
+          "judgment",
+          "Distinguish valid rationale, citations, measured bounds and runtime old/new states from prose residue."
+        ],
+        [
+          41,
+          45,
+          "judgment",
+          "Apply owner-first edits and preserve complete verified claims; use recall batteries as discovery, not an automated semantic decision."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/record-browser-gif/SKILL.md",
+      "blob": "1fa60fcb4f4b1c5f1ceb2ef197798b7fc4ec70c1",
+      "claims": [
+        [
+          2,
+          3,
+          "judgment",
+          "Discovery description describes when to load this optional skill; only validate schema or use telemetry to determine reach."
+        ],
+        [
+          8,
+          16,
+          "judgment",
+          "Choose truthful GUI evidence, exact server and model; a checker can only verify artifact existence or declared identity."
+        ],
+        [
+          20,
+          23,
+          "judgment",
+          "Separate local recording from authorized publication and never disclose credentials or secrets."
+        ],
+        [
+          27,
+          32,
+          "mechanically-enforceable",
+          "A preflight command can verify clean tested commit, one scratch server per origin, and owned PID teardown."
+        ],
+        [
+          36,
+          42,
+          "judgment",
+          "Select real browser and approved recording scope; package declares Playwright fallback but availability is contextual."
+        ],
+        [
+          46,
+          70,
+          "mechanically-enforceable",
+          "Use executable recorder setup to lock viewport and video codec/dimensions; the recipe is reusable code once parameterized."
+        ],
+        [
+          72,
+          76,
+          "judgment",
+          "Choose meaningful visible states, timing, and inspect for sensitive or unrelated content before publishing."
+        ],
+        [
+          80,
+          105,
+          "code-restatement",
+          "scripts/encode_gif.py owns its flags, validation and output encoding; usage examples need not be auto-injected."
+        ],
+        [
+          109,
+          114,
+          "mechanically-enforceable",
+          "Make media size and interval checks and encoder test commands executable; visual QA still needs inspection."
+        ],
+        [
+          118,
+          126,
+          "judgment",
+          "Publishing to a destination needs authority; CLI version and output size checks can be code."
+        ],
+        [
+          128,
+          143,
+          "mechanically-enforceable",
+          "Generate body-local attachments and verify current head without duplicating gh usage; do not automatically publish after a capability check."
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "Historical media branch choices are reference, not default instructions."
+        ]
+      ]
+    }
+  ]
+}

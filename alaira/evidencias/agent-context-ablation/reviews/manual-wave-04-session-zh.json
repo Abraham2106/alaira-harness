@@ -1,0 +1,994 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/session.zh.md",
+      "blob": "f43763ab21637d44c218a3873d69995c4d1ec3c1",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language switch helps Chinese readers choose source independently of runtime."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Establishes event log versus persistence ownership, the necessary reading frame when both documents describe replay."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Canonical type source backlink is navigation rather than another type claim."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "The event-map augmentations and generated persistence catalog own current event names and surface classifications."
+        ],
+        [
+          13,
+          18,
+          "code-restatement",
+          "UserMessage declaration expresses the role discriminator directly in types.ts."
+        ],
+        [
+          20,
+          174,
+          "code-restatement",
+          "SessionEventMap and its source JSDoc govern payloads from turn boundaries through seed markers; preserve document UI only as generated projection."
+        ],
+        [
+          176,
+          176,
+          "mechanically-enforceable",
+          "Verify user-role records retain frozen identity after queue wrapping and event append while driver metadata stays separate."
+        ],
+        [
+          178,
+          178,
+          "code-restatement",
+          "Request-header HTML anchor is stable navigation, not a data field."
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "Compare prepared calls to event-log reconstruction across initial, resume, changed and same-header series, including standalone system-node changes."
+        ],
+        [
+          184,
+          203,
+          "code-restatement",
+          "EpochHeader source type owns adapter defaults and tools plus the retired-system never field."
+        ],
+        [
+          205,
+          205,
+          "mechanically-enforceable",
+          "Exercise append, seed and released-log decoding for noncanonical empty fields and retired events; distinguish migration from admission."
+        ],
+        [
+          209,
+          209,
+          "mechanically-enforceable",
+          "Emit a before/after route transition fixture proving unchanged routing avoids duplicate metadata and omitted fields clear previous values without affecting history."
+        ],
+        [
+          211,
+          223,
+          "code-restatement",
+          "RequestContext declaration owns route identifiers and optional context/update fields."
+        ],
+        [
+          227,
+          227,
+          "code-restatement",
+          "Discriminator correlation is carried by the mapped union, and core append assignment owns sequence and timestamps."
+        ],
+        [
+          229,
+          232,
+          "code-restatement",
+          "Existing event position is encoded in branded SessionSeq, not its mirrored declaration."
+        ],
+        [
+          234,
+          237,
+          "code-restatement",
+          "SessionLogOffset brand already distinguishes gap/index offsets including the tail."
+        ],
+        [
+          239,
+          242,
+          "code-restatement",
+          "SessionSeqCursor type states its inclusive watermark and prelog sentinel."
+        ],
+        [
+          244,
+          247,
+          "code-restatement",
+          "OptionalSessionSeq explicitly represents missing position with null."
+        ],
+        [
+          249,
+          249,
+          "code-restatement",
+          "Source constructors enforce safe integers and negative-zero rejection; number brand behavior comes from compiler."
+        ],
+        [
+          251,
+          289,
+          "needs-review",
+          "Mirrored SessionEvent payload shape is useful as generated output, but JSDoc surface enumeration omits developer/message shown in the later union."
+        ],
+        [
+          291,
+          291,
+          "mechanically-enforceable",
+          "Type-aware lint could reject assertNever in SessionEvent switches without barring it for closed types elsewhere."
+        ],
+        [
+          293,
+          293,
+          "mechanically-enforceable",
+          "Use malformed surface/unknown-envelope fixtures and tool failure-result cases to enforce semantic metadata constraints beyond TypeScript."
+        ],
+        [
+          295,
+          295,
+          "code-restatement",
+          "Surface-types anchor serves links only."
+        ],
+        [
+          299,
+          299,
+          "mechanically-enforceable",
+          "Assert reserved first system node can only accept exact system replacement while later system nodes can be shadowed."
+        ],
+        [
+          303,
+          316,
+          "code-restatement",
+          "SurfaceEventType union lists five message-producing members in its authoritative declaration."
+        ],
+        [
+          320,
+          337,
+          "code-restatement",
+          "SurfaceOp closed union and implementation specify append versus replacement; use source generation for the signature."
+        ],
+        [
+          339,
+          339,
+          "mechanically-enforceable",
+          "Test inclusive surface-order ranges where numeric seq order differs, exact one-node replacement and rejection of invalid citations."
+        ],
+        [
+          343,
+          357,
+          "code-restatement",
+          "SurfaceIntent conditional type gives mandatory placement and assistant never source list without narrative copy."
+        ],
+        [
+          359,
+          359,
+          "judgment",
+          "Separation of human transcript from model-visible compaction is an important consumer design distinction even when type shape is checked."
+        ],
+        [
+          361,
+          361,
+          "code-restatement",
+          "Assistant source prohibition appears in SurfaceIntent and runtime event validation; stream payload lives in event map."
+        ],
+        [
+          363,
+          363,
+          "code-restatement",
+          "Plugin-owned-projection anchor adds no requirement itself."
+        ],
+        [
+          366,
+          366,
+          "mechanically-enforceable",
+          "Exercise registration, append, restoration, detached folding and cache after unload through public adapters; do not infer those behaviors merely from annotation."
+        ],
+        [
+          368,
+          380,
+          "code-restatement",
+          "Projection context declaration maps base offset, prior events/nodes and projected messages directly."
+        ],
+        [
+          382,
+          397,
+          "code-restatement",
+          "Pure interpreter signature and contract are copied source JSDoc; immutability/id behavior needs separate tests if not already present."
+        ],
+        [
+          401,
+          401,
+          "code-restatement",
+          "Readonly SessionSurface shape and getter/manager encode view ownership and private validation."
+        ],
+        [
+          403,
+          403,
+          "mechanically-enforceable",
+          "Validate absolute windows and rejected replacements whose starting node was clipped by baseSeq."
+        ],
+        [
+          405,
+          412,
+          "code-restatement",
+          "SystemSurfaceNode declaration and source docs distinguish no blocks from empty text blocks."
+        ],
+        [
+          414,
+          426,
+          "code-restatement",
+          "SessionSurface source provides fields for ordered system nodes and replace/content generations."
+        ],
+        [
+          430,
+          430,
+          "mechanically-enforceable",
+          "Compare live and standalone folding for equivalent membership, actual shadowed sequence lists and generation counts."
+        ],
+        [
+          432,
+          444,
+          "code-restatement",
+          "SurfaceFoldReplacement source defines removed entries versus declared endpoints."
+        ],
+        [
+          446,
+          456,
+          "code-restatement",
+          "SurfaceFoldResult source type directly describes nodes, replacements and projected message map."
+        ],
+        [
+          462,
+          467,
+          "code-restatement",
+          "SessionEventInput tuple mapped union is a duplicate of typed construction."
+        ],
+        [
+          469,
+          469,
+          "code-restatement",
+          "Tuple requirements for payload and surface intent already come from conditional type."
+        ],
+        [
+          471,
+          471,
+          "code-restatement",
+          "Declaration synchronization workflow duplicates the signature comparison machinery; linked generated store section is navigation."
+        ],
+        [
+          473,
+          704,
+          "code-restatement",
+          "Session public signature mirrors class accessors, frozen/snapshot methods and overloads; keep source as authority, not a manually parallel signature."
+        ],
+        [
+          708,
+          708,
+          "mechanically-enforceable",
+          "Compare incremental cached history against event-by-event pure projection across appends and replacements, and assert the returned array doesn't share mutable history state."
+        ],
+        [
+          710,
+          710,
+          "code-restatement",
+          "deriveEventMessage owns exact user-content mapping from logged event."
+        ],
+        [
+          711,
+          711,
+          "mechanically-enforceable",
+          "Test empty assistant settlement retains usage and stream evidence but produces no extra model transcript message."
+        ],
+        [
+          712,
+          712,
+          "code-restatement",
+          "Tool-result one-message projection is encoded by deriveEventMessage and ToolResultMessage."
+        ],
+        [
+          713,
+          713,
+          "mechanically-enforceable",
+          "Assert injected messages preserve original content and chronology while producer identity remains in logged source."
+        ],
+        [
+          715,
+          715,
+          "mechanically-enforceable",
+          "Probe structural events, failed-attempt accounting, explicit route validation and current-versus-migrated decode as distinct contracts."
+        ],
+        [
+          719,
+          719,
+          "code-restatement",
+          "Store create seeded API and fork implementation define raw versus policy operations."
+        ],
+        [
+          721,
+          721,
+          "code-restatement",
+          "SessionStore.fork implementation owns selected inherited length, closure seed and inherited cwd with no parent header field."
+        ],
+        [
+          723,
+          723,
+          "needs-review",
+          "The asserted rejection of an open explicit boundary conflicts with generated fork docs describing synthetic closers; verify actual boundary checks and which API it describes."
+        ],
+        [
+          725,
+          725,
+          "code-restatement",
+          "Turn-end-reason anchor is pure navigation."
+        ],
+        [
+          729,
+          729,
+          "mechanically-enforceable",
+          "Use fixture to separate live cancellation cause from imported legacy cause; verify idle injected context doesn't become a trigger field."
+        ],
+        [
+          731,
+          734,
+          "code-restatement",
+          "TurnEndCancelCause union directly encodes the legacy import branch."
+        ],
+        [
+          736,
+          770,
+          "code-restatement",
+          "TurnEndReasonMap source is the authority for structured reason variants and extensibility."
+        ],
+        [
+          772,
+          772,
+          "mechanically-enforceable",
+          "Exercise truncation earlier than final resumed step, preserved cancel/error outcomes and origin-specific interrupted/forked reasons."
+        ],
+        [
+          776,
+          776,
+          "mechanically-enforceable",
+          "Test log-only inter-turn events preserve sequence without inventing turns, and test explicit flush as durability barrier separately."
+        ],
+        [
+          778,
+          778,
+          "judgment",
+          "Plugin owner must decide which extension events require open execution context; core should not infer that from a name."
+        ],
+        [
+          782,
+          782,
+          "mechanically-enforceable",
+          "Verify exact seed-marker position before synthetic fork closers and absence from model projection; the producer-only rule needs checking if not enforced."
+        ],
+        [
+          784,
+          784,
+          "mechanically-enforceable",
+          "Test lineage derives from last tagged marker, lifecycle from final marker of either form, and restores do not duplicate terminal markers."
+        ],
+        [
+          786,
+          786,
+          "judgment",
+          "Essential distinction: inherited lifecycle boundary is not concurrent-writer liveness, and plugin owns bracket semantics rather than core repair."
+        ],
+        [
+          788,
+          788,
+          "mechanically-enforceable",
+          "Activity sort regression can prove reopen-only marker doesn't advance last human activity."
+        ],
+        [
+          792,
+          792,
+          "code-restatement",
+          "SessionEventMap augmentations and generated persistence catalog own the latest log-only plugin namespace inventory."
+        ],
+        [
+          794,
+          794,
+          "mechanically-enforceable",
+          "Build contract probes for multi-event Conversation Node families requiring stable correlation identifiers across unrelated interleaving."
+        ],
+        [
+          796,
+          796,
+          "mechanically-enforceable",
+          "Probe hook handler IDs and opening-order cases, especially SessionStart pending before turn one versus hooks inside a turn."
+        ],
+        [
+          800,
+          800,
+          "code-restatement",
+          "Session plugin-record APIs and owner validation contract define typed writes, unknown reads and ignorable namespace."
+        ],
+        [
+          802,
+          810,
+          "code-restatement",
+          "PluginRecordType string template mirrors declaration; segment syntax depends on actual runtime validation."
+        ],
+        [
+          812,
+          820,
+          "code-restatement",
+          "PluginRecordMap empty augmentation target already declares the current typed write extension point."
+        ],
+        [
+          822,
+          839,
+          "code-restatement",
+          "PluginRecord source distinguishes its stored payload from current typed writers and supplies durable metadata."
+        ],
+        [
+          843,
+          843,
+          "mechanically-enforceable",
+          "Roundtrip varied event batches and compact assistant stream timing, enforce contiguity and reject unsupported JSON event data at append rather than flush."
+        ],
+        [
+          845,
+          845,
+          "code-restatement",
+          "Persistence cross-reference contains no new backend requirement."
+        ],
+        [
+          849,
+          849,
+          "code-restatement",
+          "ModelCatalog and session controller modelCatalog method own grouping, defaults and provider-failure fields."
+        ],
+        [
+          851,
+          851,
+          "mechanically-enforceable",
+          "Exercise public path-open behavior on session cwd resolution, native reveal/default actions and typed error outcomes without altering OS behavior."
+        ],
+        [
+          853,
+          853,
+          "mechanically-enforceable",
+          "Test chooser output and application selection leave system defaults unchanged with an injected desktop adapter."
+        ],
+        [
+          857,
+          857,
+          "mechanically-enforceable",
+          "Verify exclusion executes before reading/preparing log data and matching suppresses both contribution and callback."
+        ],
+        [
+          859,
+          867,
+          "code-restatement",
+          "SessionLogUploadRequest declaration owns session identity and optional purpose."
+        ],
+        [
+          869,
+          876,
+          "code-restatement",
+          "SessionLogUploadExclusion source provides predicate signature and omit-condition contract wording."
+        ],
+        [
+          878,
+          878,
+          "code-restatement",
+          "Generated block marker is tooling scaffolding, not an instruction to preserve every displayed payload in context."
+        ],
+        [
+          880,
+          880,
+          "code-restatement",
+          "Cordis-surface anchor exists for document navigation."
+        ],
+        [
+          884,
+          884,
+          "code-restatement",
+          "Generator and verification scripts define catalog source link and code fences; dispatch semantics live in primer."
+        ],
+        [
+          886,
+          886,
+          "code-restatement",
+          "SessionController anchor identifies a generated service subsection."
+        ],
+        [
+          890,
+          890,
+          "code-restatement",
+          "Generated controller intro repeats the relationship declared by Remote registration."
+        ],
+        [
+          892,
+          1091,
+          "code-restatement",
+          "Generated SessionController source signatures cover model listing, workspace handoff, prompt admission, paging and stream routes; not independent prose authority."
+        ],
+        [
+          1093,
+          1093,
+          "code-restatement",
+          "Generated references point to actual SessionId and query contracts, not extra rules."
+        ],
+        [
+          1095,
+          1095,
+          "code-restatement",
+          "Controller index path is source backlink."
+        ],
+        [
+          1097,
+          1097,
+          "code-restatement",
+          "Upload service anchor labels generated section."
+        ],
+        [
+          1101,
+          1101,
+          "code-restatement",
+          "Service introduction duplicates incremental contribution and exclusion role already in declaration."
+        ],
+        [
+          1103,
+          1113,
+          "code-restatement",
+          "registerExclusion generated callback signature and failure/cleanup JSDoc come from plugin source."
+        ],
+        [
+          1115,
+          1115,
+          "code-restatement",
+          "Upload implementation link is source evidence, not a second contract."
+        ],
+        [
+          1117,
+          1117,
+          "code-restatement",
+          "SessionStore anchor supports links into generated surface."
+        ],
+        [
+          1121,
+          1121,
+          "code-restatement",
+          "Generated short service description duplicates the in-memory SessionStore declaration."
+        ],
+        [
+          1123,
+          1123,
+          "judgment",
+          "The intentional boundary between store entry and agent-owned persistence matters to callers choosing an owner, beyond a type declaration."
+        ],
+        [
+          1125,
+          1260,
+          "code-restatement",
+          "Generated store block reflects projection ownership, lifecycle split, flush and fork APIs; regenerate rather than editing independently."
+        ],
+        [
+          1262,
+          1262,
+          "code-restatement",
+          "Store options and SessionId links route readers to source-generated type definitions."
+        ],
+        [
+          1264,
+          1264,
+          "code-restatement",
+          "Store implementation backlink supplies source evidence only."
+        ],
+        [
+          1266,
+          1266,
+          "code-restatement",
+          "API session events anchor is navigation marker."
+        ],
+        [
+          1270,
+          1270,
+          "code-restatement",
+          "Activity emit anchor adds no separate event semantics."
+        ],
+        [
+          1274,
+          1274,
+          "code-restatement",
+          "Generated activity description repeats the event's durable true-user activity criterion in types.ts."
+        ],
+        [
+          1276,
+          1284,
+          "code-restatement",
+          "Activity signature and updatedAt meaning are copied from event declaration."
+        ],
+        [
+          1286,
+          1286,
+          "code-restatement",
+          "SessionId type reference is navigation for the activity payload."
+        ],
+        [
+          1288,
+          1288,
+          "code-restatement",
+          "Activity source link names declaration owner."
+        ],
+        [
+          1290,
+          1290,
+          "code-restatement",
+          "Added-event anchor provides stable subsection link."
+        ],
+        [
+          1294,
+          1294,
+          "code-restatement",
+          "Added summary replacement behavior is generated from documented Session event interface rather than a Chinese-specific rule."
+        ],
+        [
+          1296,
+          1304,
+          "code-restatement",
+          "Added emit signature over SessionSummary mirrors interface."
+        ],
+        [
+          1306,
+          1306,
+          "code-restatement",
+          "Added event source evidence points directly at controller types."
+        ],
+        [
+          1308,
+          1308,
+          "code-restatement",
+          "Admission waterfall anchor adds no identity or ordering rule."
+        ],
+        [
+          1312,
+          1312,
+          "code-restatement",
+          "Generated admission summary is sourced from Host admission event JSDoc; enforcement must be tested at actual Gateway-to-inbox boundary, not inferred from doc."
+        ],
+        [
+          1314,
+          1324,
+          "code-restatement",
+          "Admission signature copies optional RemoteInvocation and continuation callback from source."
+        ],
+        [
+          1326,
+          1326,
+          "code-restatement",
+          "Invocation and session identity cross-references only describe where types are documented."
+        ],
+        [
+          1328,
+          1328,
+          "code-restatement",
+          "Admission source backlink identifies controller implementation."
+        ],
+        [
+          1330,
+          1330,
+          "code-restatement",
+          "Error emit anchor is section metadata."
+        ],
+        [
+          1334,
+          1334,
+          "code-restatement",
+          "Generated error description distinguishes failure outside a durable turn using source event JSDoc."
+        ],
+        [
+          1336,
+          1344,
+          "code-restatement",
+          "Error event declaration mirrors SessionId and a user-safe string chain."
+        ],
+        [
+          1346,
+          1346,
+          "code-restatement",
+          "Error payload type pointer adds no error conditions."
+        ],
+        [
+          1348,
+          1348,
+          "code-restatement",
+          "Error event source is controller types.ts."
+        ],
+        [
+          1350,
+          1350,
+          "code-restatement",
+          "Removed-event anchor is navigation artifact."
+        ],
+        [
+          1354,
+          1354,
+          "code-restatement",
+          "Generated registry removal description duplicates source emission description."
+        ],
+        [
+          1356,
+          1363,
+          "code-restatement",
+          "Removed event callable signature already defined in controller boundary."
+        ],
+        [
+          1365,
+          1365,
+          "code-restatement",
+          "Removed event SessionId link serves type navigation only."
+        ],
+        [
+          1367,
+          1367,
+          "code-restatement",
+          "Removed event declaration backlink provides source evidence."
+        ],
+        [
+          1369,
+          1369,
+          "code-restatement",
+          "Running-status anchor is a stable section identifier."
+        ],
+        [
+          1373,
+          1373,
+          "code-restatement",
+          "Generated summary repeats running-state transition description from source."
+        ],
+        [
+          1375,
+          1383,
+          "code-restatement",
+          "Status event emits SessionId and a boolean in authority type."
+        ],
+        [
+          1385,
+          1385,
+          "code-restatement",
+          "Status payload identifier link is reference metadata."
+        ],
+        [
+          1387,
+          1387,
+          "code-restatement",
+          "Status event source link gives location, not semantics."
+        ],
+        [
+          1389,
+          1389,
+          "code-restatement",
+          "View-opened parallel anchor is generated navigational metadata."
+        ],
+        [
+          1393,
+          1393,
+          "code-restatement",
+          "Generated view-opened summary duplicates Host-only nonblocking observer contract in source JSDoc; tests can enforce fail isolation separately."
+        ],
+        [
+          1395,
+          1405,
+          "code-restatement",
+          "View-opened signature carries exact address/baseline and parallel mode from source."
+        ],
+        [
+          1407,
+          1407,
+          "code-restatement",
+          "Address and projection baseline links point to owning query types."
+        ],
+        [
+          1409,
+          1409,
+          "code-restatement",
+          "View-opened source backlink identifies controller types."
+        ],
+        [
+          1411,
+          1411,
+          "code-restatement",
+          "Store events section anchor is navigation, not a dispatch mode."
+        ],
+        [
+          1415,
+          1415,
+          "code-restatement",
+          "Creation-event anchor repeats section identifier only."
+        ],
+        [
+          1419,
+          1419,
+          "code-restatement",
+          "Creation JSDoc summary duplicates synchronous veto, rollback, scope and asynchronous rejection claims in generated declaration."
+        ],
+        [
+          1421,
+          1435,
+          "code-restatement",
+          "Creation signature/JSDoc mirrors index.ts shared Session event contracts, independent of translation text."
+        ],
+        [
+          1437,
+          1437,
+          "code-restatement",
+          "Scope carrier type reference is navigational metadata."
+        ],
+        [
+          1439,
+          1439,
+          "code-restatement",
+          "Creation declaration source reference is source evidence."
+        ],
+        [
+          1441,
+          1441,
+          "code-restatement",
+          "Disposal emit anchor is generated linking scaffolding."
+        ],
+        [
+          1445,
+          1445,
+          "code-restatement",
+          "Summary mirrors source distinction of announced versus unannounced entries and rollback."
+        ],
+        [
+          1447,
+          1457,
+          "code-restatement",
+          "Disposal declaration through Scoped Session and its one-emission JSDoc come from index.ts."
+        ],
+        [
+          1459,
+          1459,
+          "code-restatement",
+          "Disposal scope type reference does not add a lifetime guarantee."
+        ],
+        [
+          1461,
+          1461,
+          "code-restatement",
+          "Disposal source link points to authoritative Store emitter."
+        ],
+        [
+          1463,
+          1463,
+          "code-restatement",
+          "Append-event anchor identifies generated subsection."
+        ],
+        [
+          1467,
+          1467,
+          "code-restatement",
+          "Generated summary reflects postcommit ordering, observer containment, complete batch state and scoped delivery from source JSDoc."
+        ],
+        [
+          1469,
+          1484,
+          "code-restatement",
+          "Event signature and batch publication semantics are generated from store source."
+        ],
+        [
+          1486,
+          1486,
+          "code-restatement",
+          "Append scope reference provides type navigation."
+        ],
+        [
+          1488,
+          1488,
+          "code-restatement",
+          "Append publication backlink identifies index.ts."
+        ],
+        [
+          1490,
+          1490,
+          "code-restatement",
+          "Flush parallel anchor is stable subsection metadata."
+        ],
+        [
+          1494,
+          1494,
+          "code-restatement",
+          "Generated flush intro repeats source contract of waiting for every durability observer without veto."
+        ],
+        [
+          1496,
+          1505,
+          "code-restatement",
+          "Scoped parallel flush signature and timing description duplicate store JSDoc."
+        ],
+        [
+          1507,
+          1507,
+          "code-restatement",
+          "Flush scope reference supplies a type pointer only."
+        ],
+        [
+          1509,
+          1509,
+          "code-restatement",
+          "Flush implementation backlink supplies source evidence."
+        ],
+        [
+          1511,
+          1511,
+          "code-restatement",
+          "Timeline events anchor separates generated domain group."
+        ],
+        [
+          1515,
+          1515,
+          "code-restatement",
+          "Installation-event anchor is navigational scaffolding."
+        ],
+        [
+          1519,
+          1519,
+          "code-restatement",
+          "Source-supplied description states nearest scope owns planning tools; not another independent maintenance rule."
+        ],
+        [
+          1521,
+          1531,
+          "code-restatement",
+          "Installation event signature and shared reply array duplicate delegation source."
+        ],
+        [
+          1533,
+          1533,
+          "code-restatement",
+          "Agent and scope pointers describe type locations, not another precedence rule."
+        ],
+        [
+          1535,
+          1535,
+          "code-restatement",
+          "Timeline delegation backlink anchors authoritative source."
+        ],
+        [
+          1537,
+          1537,
+          "code-restatement",
+          "Timeline priority event anchor is generated metadata."
+        ],
+        [
+          1541,
+          1541,
+          "code-restatement",
+          "Priority summary repeats distinction between saved user edits and model patches from source JSDoc."
+        ],
+        [
+          1543,
+          1550,
+          "code-restatement",
+          "Timeline priority event signature is a catalog projection from storage source."
+        ],
+        [
+          1552,
+          1553,
+          "code-restatement",
+          "Storage source backlink and generated end marker provide source evidence and tool delimiters only."
+        ]
+      ]
+    }
+  ]
+}

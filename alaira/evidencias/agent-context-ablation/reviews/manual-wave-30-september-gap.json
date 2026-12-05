@@ -1,0 +1,3112 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-19-projection-cache-listing-identity-and-cached-rows.md",
+      "blob": "f0235d8040b8765e28ef62bdf21fa4a2707a0e90",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          44,
+          44,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          68,
+          68,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          69,
+          69,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          70,
+          70,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          71,
+          71,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          79,
+          79,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          85,
+          85,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          90,
+          90,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          92,
+          92,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          94,
+          94,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          95,
+          95,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          96,
+          96,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          97,
+          97,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          98,
+          98,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          99,
+          99,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          101,
+          101,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          108,
+          108,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          109,
+          109,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          110,
+          110,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          111,
+          111,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          112,
+          112,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          117,
+          117,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          123,
+          123,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          125,
+          125,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          127,
+          127,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          129,
+          129,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          131,
+          131,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          133,
+          133,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          135,
+          135,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          139,
+          139,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          141,
+          141,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          142,
+          142,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          144,
+          144,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          146,
+          146,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          148,
+          148,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          149,
+          149,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          150,
+          150,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          151,
+          151,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          152,
+          152,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          156,
+          156,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          157,
+          157,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          158,
+          158,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          159,
+          159,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          160,
+          160,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          161,
+          161,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          162,
+          162,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          163,
+          163,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-19-projection-cache-listing-identity-and-cached-rows.zh.md",
+      "blob": "326e6f028b91c96b5a188c50f200f650c215e138",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          44,
+          44,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          68,
+          68,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          69,
+          69,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          70,
+          70,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          71,
+          71,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          79,
+          79,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          85,
+          85,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          90,
+          90,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          92,
+          92,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          94,
+          94,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          95,
+          95,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          96,
+          96,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          97,
+          97,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          98,
+          98,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          99,
+          99,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          101,
+          101,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          108,
+          108,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          109,
+          109,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          110,
+          110,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          111,
+          111,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          112,
+          112,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          117,
+          117,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          123,
+          123,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          125,
+          125,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          127,
+          127,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          129,
+          129,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          131,
+          131,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          133,
+          133,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          135,
+          135,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          139,
+          139,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          141,
+          141,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          142,
+          142,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          144,
+          144,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          146,
+          146,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          148,
+          148,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          149,
+          149,
+          "code-restatement",
+          "Cache and client store APIs, helper ownership, row kinds and writer paths define the current data and lifetimes."
+        ],
+        [
+          150,
+          150,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          151,
+          151,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          152,
+          152,
+          "judgment",
+          "Historical fork symptom, acceptance limits, and rejected storage strategies explain why cached listing is distinct from exact replay."
+        ],
+        [
+          156,
+          156,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          157,
+          157,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          158,
+          158,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          159,
+          159,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          160,
+          160,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          161,
+          161,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          162,
+          162,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ],
+        [
+          163,
+          163,
+          "mechanically-enforceable",
+          "Synthetic cache and reconnect tests can pin fork summaries, exact replacement, omitted-key clearing and sequence precedence."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-19-timed-user-question-two-settlements.md",
+      "blob": "014912c9a817dc18024e0d401e3acf147c718c07",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          95,
+          95,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          104,
+          104,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          109,
+          109,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          111,
+          111,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          112,
+          112,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          113,
+          113,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          114,
+          114,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          115,
+          115,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          116,
+          116,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-19-timed-user-question-two-settlements.zh.md",
+      "blob": "91ddd5c6b441368cb42195e3704dc5c41adbb206",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "Question schema, projection, answer service and UI definitions implement the two paths and current message shapes."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          95,
+          95,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          104,
+          104,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "Fake clocks, claims and inbox tests can verify exact ownership, one durable outcome, cancellation, and non-interruptive handling."
+        ],
+        [
+          109,
+          109,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          111,
+          111,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          112,
+          112,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          113,
+          113,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          114,
+          114,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          115,
+          115,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ],
+        [
+          116,
+          116,
+          "judgment",
+          "Human-interaction tradeoffs and failure boundaries explain the separation between tool settlement and eventual answer."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-19-window-drag-coverage-contract.md",
+      "blob": "567f579d10246372664817740df9260fbc346d1b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-19-window-drag-coverage-contract.zh.md",
+      "blob": "d6090d75bfa8b48c06b91e5ae89edb9b753bf636",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Region geometry, shell declarations, watcher and overlay CSS implement the current layout model."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Browser and layout probes can assert region coverage, interactive exclusions, overflow movement and watcher behavior."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "Historical and native-machine evidence, human gesture qualification and rejected CSS strategies remain contextual."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-20-device-local-shortcut-preferences.md",
+      "blob": "3da3d3a29c5fd068f3498de78c2de84d3f30fe45",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Shortcut preference schema and storage service define the versioned local values."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Local simulated preference tests can pin dormant overrides and default precedence."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-20-device-local-shortcut-preferences.zh.md",
+      "blob": "3c5420e8708bf168a61d3d60e6a6a2add60a9455",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Shortcut preference schema and storage service define the versioned local values."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Local simulated preference tests can pin dormant overrides and default precedence."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Device constraints and rejected synchronization strategies explain local preference ownership."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-20-dynamic-tool-updates.md",
+      "blob": "8a8976aacbacb14eacfe8ad357a46c15cae64508",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Durable headers, incremental tool history and adapter types express active versus translated updates."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Durable headers, incremental tool history and adapter types express active versus translated updates."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Durable headers, incremental tool history and adapter types express active versus translated updates."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Durable headers, incremental tool history and adapter types express active versus translated updates."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Durable headers, incremental tool history and adapter types express active versus translated updates."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Keyless synthetic tool-schema changes can verify correct replacement and routing after replay."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Keyless synthetic tool-schema changes can verify correct replacement and routing after replay."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-20-dynamic-tool-updates.zh.md",
+      "blob": "e9f48c8a028fcc45aef5693a97523e493469ee5e",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Durable headers, incremental tool history and adapter types express active versus translated updates."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Durable headers, incremental tool history and adapter types express active versus translated updates."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Durable headers, incremental tool history and adapter types express active versus translated updates."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Durable headers, incremental tool history and adapter types express active versus translated updates."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Durable headers, incremental tool history and adapter types express active versus translated updates."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Keyless synthetic tool-schema changes can verify correct replacement and routing after replay."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Keyless synthetic tool-schema changes can verify correct replacement and routing after replay."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Provider capability and rejected history representations explain why translation occurs after projection; real API scenario was not run."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-20-sidebar-retained-tab-layout.md",
+      "blob": "96191e1f3c1dd54a186cba474333f2ef29dc5aef",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-20-sidebar-retained-tab-layout.zh.md",
+      "blob": "9d1335141f19bb9b2dcbc48344cd45ce39309946",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "Layout component wiring, session references and navigation types express the current ownership and mount shape."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Native guest and UI tradeoffs explain retained browser state versus reconstructable tabs."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Local UI fixtures can verify retention, stable identity through moves, collapse, session switches and cleanup on generation end."
+        ]
+      ]
+    }
+  ]
+}

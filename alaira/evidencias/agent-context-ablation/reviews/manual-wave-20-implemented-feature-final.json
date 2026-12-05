@@ -1,0 +1,2638 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-11-deepseek-chat-export-import.zh.md",
+      "blob": "71bbf6a46fa10092d66136ed4a1b4e344da17acc",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, language navigation or table structure; not a default instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, language navigation or table structure; not a default instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Status, language navigation or table structure; not a default instruction."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Status, language navigation or table structure; not a default instruction."
+        ],
+        [
+          46,
+          46,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          61,
+          73,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          79,
+          79,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          81,
+          81,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          85,
+          85,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          88,
+          88,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          89,
+          89,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          90,
+          90,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          97,
+          97,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          107,
+          107,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          109,
+          109,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          111,
+          111,
+          "judgment",
+          "Status, language navigation or table structure; not a default instruction."
+        ],
+        [
+          112,
+          112,
+          "judgment",
+          "Status, language navigation or table structure; not a default instruction."
+        ],
+        [
+          113,
+          113,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          114,
+          114,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          115,
+          115,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          116,
+          116,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          117,
+          117,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          118,
+          118,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          126,
+          126,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          128,
+          128,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          130,
+          130,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          134,
+          134,
+          "judgment",
+          "Status, language navigation or table structure; not a default instruction."
+        ],
+        [
+          135,
+          135,
+          "judgment",
+          "Status, language navigation or table structure; not a default instruction."
+        ],
+        [
+          136,
+          136,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          137,
+          137,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          138,
+          138,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          139,
+          139,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          141,
+          141,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          142,
+          142,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          143,
+          143,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          144,
+          144,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          145,
+          145,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          146,
+          146,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          148,
+          148,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          149,
+          149,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          150,
+          150,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          151,
+          151,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          153,
+          153,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          157,
+          157,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          159,
+          159,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          163,
+          163,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          165,
+          165,
+          "judgment",
+          "Status, language navigation or table structure; not a default instruction."
+        ],
+        [
+          166,
+          166,
+          "judgment",
+          "Status, language navigation or table structure; not a default instruction."
+        ],
+        [
+          167,
+          167,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          168,
+          168,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          169,
+          169,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          170,
+          170,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          171,
+          171,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          173,
+          173,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          177,
+          177,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          179,
+          179,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          180,
+          180,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          183,
+          183,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          184,
+          184,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          186,
+          186,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          190,
+          190,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          191,
+          191,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          192,
+          192,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          193,
+          193,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          194,
+          194,
+          "code-restatement",
+          "Typed route, composition and conversion behavior lives in source and machine-visible schemas; do not copy raw records or executable examples into guidance."
+        ],
+        [
+          198,
+          198,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          200,
+          200,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          204,
+          204,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          205,
+          205,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          206,
+          206,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          207,
+          207,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          211,
+          211,
+          "judgment",
+          "Status, language navigation or table structure; not a default instruction."
+        ],
+        [
+          212,
+          212,
+          "judgment",
+          "Status, language navigation or table structure; not a default instruction."
+        ],
+        [
+          213,
+          213,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          214,
+          214,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          215,
+          215,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          216,
+          216,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          217,
+          217,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          218,
+          218,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          219,
+          219,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          220,
+          220,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          221,
+          221,
+          "mechanically-enforceable",
+          "Use entirely invented, harmless archives and mocks to assert request bounds, branch/event ordering, deterministic persistence/projection, error handling and preservation of import scope without network or actual user data."
+        ],
+        [
+          225,
+          225,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          227,
+          227,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          229,
+          229,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          231,
+          231,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          233,
+          233,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          235,
+          235,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          237,
+          237,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          239,
+          239,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          241,
+          241,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          243,
+          243,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          245,
+          245,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          247,
+          247,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          249,
+          249,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          251,
+          251,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          255,
+          255,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          257,
+          257,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          258,
+          258,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          259,
+          259,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          260,
+          260,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          261,
+          261,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          262,
+          262,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          263,
+          263,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          264,
+          264,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          265,
+          265,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ],
+        [
+          266,
+          266,
+          "judgment",
+          "Versioned format assumptions, user workflow, rejected tradeoffs and known coverage/data-loss limits. Do not inspect actual exports, historical reasoning, attachments or private session data."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-11-forge-provider-command-rules.md",
+      "blob": "86e647a4ce03a450414170b16d51c37f7851bdf8",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use invented command records and a fake registry to verify token recognition and cached-state regeneration only on rule revisions."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use invented command records and a fake registry to verify token recognition and cached-state regeneration only on rule revisions."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-11-forge-provider-command-rules.zh.md",
+      "blob": "e91f7c5398ae8a59c5bc9bd349805f910d20130a",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use invented command records and a fake registry to verify token recognition and cached-state regeneration only on rule revisions."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use invented command records and a fake registry to verify token recognition and cached-state regeneration only on rule revisions."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical command-recognition and cache evolution tradeoffs; no actual command invocation or repository use."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-11-forge-review-page.md",
+      "blob": "ac3bd903f1d2172b2a8cd2ee13a98b3d15f2028f",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Review UX, scope and rejected placement alternatives do not authorize remote interaction."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Navigation registration, optional capability classes and stable errors derive from composition and source types."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Review UX, scope and rejected placement alternatives do not authorize remote interaction."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Review UX, scope and rejected placement alternatives do not authorize remote interaction."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Review UX, scope and rejected placement alternatives do not authorize remote interaction."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Review UX, scope and rejected placement alternatives do not authorize remote interaction."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Navigation registration, optional capability classes and stable errors derive from composition and source types."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-11-forge-review-page.zh.md",
+      "blob": "734425db80d0d707a6d17eac80578300488dfb0a",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Review UX, scope and rejected placement alternatives do not authorize remote interaction."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Navigation registration, optional capability classes and stable errors derive from composition and source types."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Inert review objects and fake forge providers can verify independent pages, readonly projections, warnings, and no writes across unsupported capabilities."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Review UX, scope and rejected placement alternatives do not authorize remote interaction."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Review UX, scope and rejected placement alternatives do not authorize remote interaction."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Review UX, scope and rejected placement alternatives do not authorize remote interaction."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Review UX, scope and rejected placement alternatives do not authorize remote interaction."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Navigation registration, optional capability classes and stable errors derive from composition and source types."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-11-liveshare-owner-state-host-claim.md",
+      "blob": "77656a5f18750deb8b0d83f17ee5d3002fd28960",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Owner claim and runtime registration relationship live in source."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "An owned scratch directory with inert competing holders can check atomic, isolated publication, never partial visibility."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-11-liveshare-owner-state-host-claim.zh.md",
+      "blob": "80efd5e1c5bd77759494adcb3b4a80b2dbb5663b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Owner claim and runtime registration relationship live in source."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "An owned scratch directory with inert competing holders can check atomic, isolated publication, never partial visibility."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Architectural ownership, storage race and rejected alternatives; not permission to use credentials, real shares, or circumvent controls."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-16-session-panel-makes-room.md",
+      "blob": "676c2addf4a76e61f9755844c7306ad1abbd2fb2",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Synthetic widths and local UI fixtures can test boundaries, one-axis drag, coordinated motion and preserved visible content."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Named style/geometry data and source ownership are visible in layout modules."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Named style/geometry data and source ownership are visible in layout modules."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Synthetic widths and local UI fixtures can test boundaries, one-axis drag, coordinated motion and preserved visible content."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Synthetic widths and local UI fixtures can test boundaries, one-axis drag, coordinated motion and preserved visible content."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Synthetic widths and local UI fixtures can test boundaries, one-axis drag, coordinated motion and preserved visible content."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Synthetic widths and local UI fixtures can test boundaries, one-axis drag, coordinated motion and preserved visible content."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Named style/geometry data and source ownership are visible in layout modules."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Synthetic widths and local UI fixtures can test boundaries, one-axis drag, coordinated motion and preserved visible content."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-16-session-panel-makes-room.zh.md",
+      "blob": "92cb849ae3fe48a35127a6110a34eded5ba25c5d",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Synthetic widths and local UI fixtures can test boundaries, one-axis drag, coordinated motion and preserved visible content."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Named style/geometry data and source ownership are visible in layout modules."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Named style/geometry data and source ownership are visible in layout modules."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Synthetic widths and local UI fixtures can test boundaries, one-axis drag, coordinated motion and preserved visible content."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Synthetic widths and local UI fixtures can test boundaries, one-axis drag, coordinated motion and preserved visible content."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Synthetic widths and local UI fixtures can test boundaries, one-axis drag, coordinated motion and preserved visible content."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Synthetic widths and local UI fixtures can test boundaries, one-axis drag, coordinated motion and preserved visible content."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Layout/product tradeoffs and historical measurements; retain on demand without implying guaranteed frame timing."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Named style/geometry data and source ownership are visible in layout modules."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Synthetic widths and local UI fixtures can test boundaries, one-axis drag, coordinated motion and preserved visible content."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-17-live-subagent-model-selection-setting.md",
+      "blob": "eb5cc148133007cf6f26514ca388012fe02ce93c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Authorization is current rather than reconstructed; design rationale and compatibility are conditional."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Inert provider/query mocks can verify prompt authorization reread, route revocation and neutral impact on unrelated Session creation."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Persisted event definitions and current runtime composition are executable sources."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Authorization is current rather than reconstructed; design rationale and compatibility are conditional."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Authorization is current rather than reconstructed; design rationale and compatibility are conditional."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Authorization is current rather than reconstructed; design rationale and compatibility are conditional."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Inert provider/query mocks can verify prompt authorization reread, route revocation and neutral impact on unrelated Session creation."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Authorization is current rather than reconstructed; design rationale and compatibility are conditional."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Inert provider/query mocks can verify prompt authorization reread, route revocation and neutral impact on unrelated Session creation."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Inert provider/query mocks can verify prompt authorization reread, route revocation and neutral impact on unrelated Session creation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-17-live-subagent-model-selection-setting.zh.md",
+      "blob": "a6ebc06b1ac61f24ca9db80d39119d41102372ec",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Authorization is current rather than reconstructed; design rationale and compatibility are conditional."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Inert provider/query mocks can verify prompt authorization reread, route revocation and neutral impact on unrelated Session creation."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Persisted event definitions and current runtime composition are executable sources."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Authorization is current rather than reconstructed; design rationale and compatibility are conditional."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Authorization is current rather than reconstructed; design rationale and compatibility are conditional."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Authorization is current rather than reconstructed; design rationale and compatibility are conditional."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Inert provider/query mocks can verify prompt authorization reread, route revocation and neutral impact on unrelated Session creation."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Authorization is current rather than reconstructed; design rationale and compatibility are conditional."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Inert provider/query mocks can verify prompt authorization reread, route revocation and neutral impact on unrelated Session creation."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Inert provider/query mocks can verify prompt authorization reread, route revocation and neutral impact on unrelated Session creation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-17-sidebar-scrollbar-fade-in-css.md",
+      "blob": "b5bb8a864235adc762e92ad2fd0ff350caee1c69",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Scrollbar style declarations and registered computed colors are already explicit in CSS."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Scrollbar style declarations and registered computed colors are already explicit in CSS."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "A synthetic pointer and resize harness can test entered/left under changing geometry without live browser interaction."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-17-sidebar-scrollbar-fade-in-css.zh.md",
+      "blob": "6f71491baf1a1e9df55a1c77da2e52f7e0426be1",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Scrollbar style declarations and registered computed colors are already explicit in CSS."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Scrollbar style declarations and registered computed colors are already explicit in CSS."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "A synthetic pointer and resize harness can test entered/left under changing geometry without live browser interaction."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Historical UX preference, engine limitations and rejected timer/display alternatives. Do not generalize beyond verified rendering technology."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-23-apply-patch-follows-edit.md",
+      "blob": "a9edd84fee249f53988f7077aae5815b5f0f1833",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical preset reasoning and token-budget reproducibility; enabling a tool is not authorization."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "An isolated registry fixture can assert explicit override precedence and schema visibility without filesystem mutation."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "Effective profile values can be derived from checked-in configurations."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical preset reasoning and token-budget reproducibility; enabling a tool is not authorization."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Historical preset reasoning and token-budget reproducibility; enabling a tool is not authorization."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical preset reasoning and token-budget reproducibility; enabling a tool is not authorization."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "An isolated registry fixture can assert explicit override precedence and schema visibility without filesystem mutation."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "An isolated registry fixture can assert explicit override precedence and schema visibility without filesystem mutation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-23-apply-patch-follows-edit.zh.md",
+      "blob": "b9b522e56ed24dfca7d1cdd5b3a0952f2a7ab646",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical preset reasoning and token-budget reproducibility; enabling a tool is not authorization."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "An isolated registry fixture can assert explicit override precedence and schema visibility without filesystem mutation."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "Effective profile values can be derived from checked-in configurations."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical preset reasoning and token-budget reproducibility; enabling a tool is not authorization."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Historical preset reasoning and token-budget reproducibility; enabling a tool is not authorization."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical preset reasoning and token-budget reproducibility; enabling a tool is not authorization."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "An isolated registry fixture can assert explicit override precedence and schema visibility without filesystem mutation."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "An isolated registry fixture can assert explicit override precedence and schema visibility without filesystem mutation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-23-read-aloud-segment-pacing.md",
+      "blob": "393bc4d899575557bad3323925718a250d96c88d",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Fake synthesis chunks, playback clock and invented source messages can verify pacing, ownership and observable control state without transmitting data."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Fake synthesis chunks, playback clock and invented source messages can verify pacing, ownership and observable control state without transmitting data."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Fake synthesis chunks, playback clock and invented source messages can verify pacing, ownership and observable control state without transmitting data."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-23-read-aloud-segment-pacing.zh.md",
+      "blob": "aeefb78602f80380e9286e7fe8fb686b28c82023",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Fake synthesis chunks, playback clock and invented source messages can verify pacing, ownership and observable control state without transmitting data."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Fake synthesis chunks, playback clock and invented source messages can verify pacing, ownership and observable control state without transmitting data."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Fake synthesis chunks, playback clock and invented source messages can verify pacing, ownership and observable control state without transmitting data."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Playback/product tradeoffs, service observations and deferred recovery; no authority to use a user\u2019s content, audio or credentials."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-24-connector-recommendations.md",
+      "blob": "e1720633f9f9c2f235b0e3f7a7407eb197d9c78b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Recommendation template, card type and package ownership are checked-in assets."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "An inert mock installer and access decision can verify explicit card action, progress/failure and no automatic installation."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Recommendation template, card type and package ownership are checked-in assets."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-11-24-connector-recommendations.zh.md",
+      "blob": "82c83e988b5daf8ef88bb43fb12cc148f234d30e",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Note status or translation navigation; not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Recommendation template, card type and package ownership are checked-in assets."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "An inert mock installer and access decision can verify explicit card action, progress/failure and no automatic installation."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Recommendation template, card type and package ownership are checked-in assets."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical recommendation and setup tradeoffs, with consent requirements retained; no authority to install or start a connector."
+        ]
+      ]
+    }
+  ]
+}

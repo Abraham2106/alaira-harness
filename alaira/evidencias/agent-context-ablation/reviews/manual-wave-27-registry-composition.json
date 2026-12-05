@@ -1,0 +1,280 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-19-composable-tool-registries.md",
+      "blob": "804ff182279675664fb707a2404088f6826e5c5b",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Paired translation link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "One compositional interface avoids divergent program implementations and duplicated bindings."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Step-time polling and a second visibility concept motivated provider-owned availability."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Registry types own registration and lookup, with independently scoped batch execution."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Scope fixtures verify root selection, inheritance, cycle refusal, ambiguity and unavailable state with safe local definitions."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Prompt fixture ties guidance to exact tool identity and scopes, tests sharing without eager global context."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Fake scope intervals verify nearest Timeline result and withdraw on disposal without cross-app visibility."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Provider fixtures cover late mounting, per-agent updates, absent caller rejection and independent readiness changes."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "ToolStep integration verifies fixed declarations, exact binding identity and fail-closed revocation before dispatch."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Reusing central composition prevents each execution entry from reimplementing restrictions."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Public lookup should answer what the selected root offers rather than expose hidden program handles."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Separate copied stores would multiply ordering and causality problems."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Exact registration identity is better than asking every prompt owner to infer access."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Restricting plugin should not need to know other plugins' guidance section names."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Provider ownership avoids routinely checking unchanged conditions for each step."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "A precise fresh check competes with per-step cost; events leave explicit staleness windows."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Availability ownership should preserve inherited filtering rather than altering the authority boundary."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Parallel binding tables risk divergence from actual scoped definitions."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Integration matrix checks projection/dispatch boundaries, missing root errors and safe withheld access with inert tools."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Reconcile provider triggers, retired guidance, old prompts and revocation races with synthetic scopes; migrations need source links."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Named behavioral fixtures and provider tests are direct scoped evidence rather than coverage prose."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-19-composable-tool-registries.zh.md",
+      "blob": "55c224736ed5c2b5b71cf4e3c01752a3b6c4919d",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Paired translation link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "One compositional interface avoids divergent program implementations and duplicated bindings."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Step-time polling and a second visibility concept motivated provider-owned availability."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Registry types own registration and lookup, with independently scoped batch execution."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Scope fixtures verify root selection, inheritance, cycle refusal, ambiguity and unavailable state with safe local definitions."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Prompt fixture ties guidance to exact tool identity and scopes, tests sharing without eager global context."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Fake scope intervals verify nearest Timeline result and withdraw on disposal without cross-app visibility."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Provider fixtures cover late mounting, per-agent updates, absent caller rejection and independent readiness changes."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "ToolStep integration verifies fixed declarations, exact binding identity and fail-closed revocation before dispatch."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Reusing central composition prevents each execution entry from reimplementing restrictions."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Public lookup should answer what the selected root offers rather than expose hidden program handles."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Separate copied stores would multiply ordering and causality problems."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Exact registration identity is better than asking every prompt owner to infer access."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Restricting plugin should not need to know other plugins' guidance section names."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Provider ownership avoids routinely checking unchanged conditions for each step."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "A precise fresh check competes with per-step cost; events leave explicit staleness windows."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Availability ownership should preserve inherited filtering rather than altering the authority boundary."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Parallel binding tables risk divergence from actual scoped definitions."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Integration matrix checks projection/dispatch boundaries, missing root errors and safe withheld access with inert tools."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Reconcile provider triggers, retired guidance, old prompts and revocation races with synthetic scopes; migrations need source links."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Named behavioral fixtures and provider tests are direct scoped evidence rather than coverage prose."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3322 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/shared-texture.md",
+      "blob": "67fea9c2eedb9240f319226c5118d672e1872511",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The language switch targets shared-texture.zh.md."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "The seam transports GPU frame leases without JavaScript pixel copies and splits Host abstraction from renderer Client export."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "The entry-point table names entry, exports and role columns."
+        ],
+        [
+          10,
+          10,
+          "mechanically-enforceable",
+          "The package entry-point delimiter matches three columns."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "The root package exports the abstract Host service types, while providers own native transport and exclusivity."
+        ],
+        [
+          12,
+          12,
+          "code-restatement",
+          "The types-only entry is Cordis-free for preload and IPC compilation."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "The Client entry projects Desktop's texture export and provides no service in unsupported documents."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Runtime validation should cover Desktop-side control messages and service absence when no host supplies the capability."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "The begin marker delimits generated shared-texture signatures."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "The cordis-surface anchor identifies the generated API."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Doc-sync checks regeneration of source signatures and localized cross-links."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "The abstract sharedtexture seam anchor identifies the Host service."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Providers subclass the common Host service and enforce native transport and claim concurrency."
+        ],
+        [
+          31,
+          40,
+          "code-restatement",
+          "Claim is exclusive to a scope, ends on release/disposal and invalidates its connection's pending frames."
+        ],
+        [
+          42,
+          43,
+          "mechanically-enforceable",
+          "The shared-texture index link and closing marker finish the generated section."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/voice-input.md",
+      "blob": "c93e4e7aefb3cd3e1a7c3c7866ddefca6ad6c13a",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The language switch points to voice-input.zh.md."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Speech definition routes providers, SenseVoice does local inference, Remote serves the browser and an optional bundle owns microphone composition."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Resolution captures one provider instance and must reject withdrawal or replacement rather than sending audio to another provider."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Auto chooses a ready provider before capture, cloud is ordered before local, and incompatible language hints become automatic instead of changing provider."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Transcribe takes a complete recording plus cancellation; local provider bounds and serializes worker work."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "The Remote input can validate canonical PCM16 WAV, authentication and catalog-advertised recording limits before recognition."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Draft insertion must match a captured revision and remain editable; late transcription must not write a Session event or act on a switched Session."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Download sources are task-local hints; an explicit SenseVoice source does not fall back or change mid-prepare."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "One Host prep task outlives observers, retaining ordered progress, terminal steps and verified files across UI and Session changes."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Download failure separates classified Client recovery metadata from raw Host diagnostics."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "The composer activity owns transient capture/expansion and discards on cancel or page hide; activation points missing-model users to setup."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "The experimental voice input decision link targets the transient-audio and provider design note."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "The begin marker delimits generated speech APIs."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "The cordis-surface anchor exposes those generated APIs."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Catalog verification regenerates paired signatures and source JSDoc."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "The ctxspeechcontroller--speechcontroller anchor denotes the browser controller."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Speech Remote calls must not activate an Agent or submit a message."
+        ],
+        [
+          49,
+          91,
+          "code-restatement",
+          "The controller exposes catalog, follow, preferences, preparation/cancellation and explicit transcribe without writing Session events."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "SpeechController cites the API package source index."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "The ctxspeechtotext--speechtotext anchor denotes the Host registry."
+        ],
+        [
+          99,
+          99,
+          "code-restatement",
+          "One composition registry serves all transcription consumers."
+        ],
+        [
+          101,
+          166,
+          "code-restatement",
+          "The registry captures recognizer identity, detaches readiness, owns preferences/preparation and rejects fallback when the captured instance is removed."
+        ],
+        [
+          168,
+          169,
+          "mechanically-enforceable",
+          "The speech service source and closing marker finish the catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/webhook.md",
+      "blob": "8bc71ab1215dff9842419165b078453c59ff1b05",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The language switch links to webhook.zh.md."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Adapters authenticate and normalize external input, trusted rules decide actions and runtime owns callbacks and Workspace-backed Session creation."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Opaque delivery id is provider identity only, not a durable receipt or deduplication key."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "The provider event map is extensible and unknown event kinds use lossless JSON."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Verify normalized deliveries are validated, detached and frozen before multiple rules receive them."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Each rule has unique id, provider kind and cancellable callback that returns no action or one Session request."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Session requests require workspace/title/prompt/presets; explicit route uses adapter defaults, omission captures the full deployment selection."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Dispatch returns before any independent callback settles; disposal prevents new admission and then aborts/drains accepted callbacks."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "No durable queue, retries, deduplication or completion tracking exists; active work bookkeeping only serves teardown."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Snapshot and validate a rule result before async Workspace/Agent preflight, then durably attach before prompt admission."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "The accepted ordinary webhook-source inbox event commits the action, without special flush or turn waiting."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Attachment failure disposes before prompt; later pre-admission failure attempts detach/disposal while preserving the original error and shared Workspace."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Ingress tests should require signature verification on unchanged JSON bytes before parsing and return acceptance only after normalized dispatch."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Isolate external webhook ingress from browser API exposure with separate carrier ownership."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "The generator begin marker delimits webhook runtime signatures."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "The cordis-surface anchor exposes the webhook catalog."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Doc-sync regenerates source signatures with locale-specific document links."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "The ctxwebhookruntime--webhookruntime anchor identifies the service."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "WebhookRuntime is fire-and-forget, with Session creation as its sole builtin action."
+        ],
+        [
+          53,
+          67,
+          "code-restatement",
+          "The generated register returns a draining disposer and dispatch accepts verified data or rejects malformed/closing states."
+        ],
+        [
+          69,
+          70,
+          "mechanically-enforceable",
+          "The webhook package source link and end marker close the generated catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/system-prompt.md",
+      "blob": "403cdbcb9847fc9c121bc241f47a8d8f47372d41",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The locale switch targets system-prompt.zh.md."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "The system-prompt package owns cross-package assembly values; its README owns registration and rendering procedures."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "The API source reference resolves to system-prompt/src/index.ts."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Assembly owns scope/Session and compares captured sections to committed Session text only when updates are requested."
+        ],
+        [
+          13,
+          26,
+          "code-restatement",
+          "AssembleContext carries optional Session, scope and AbortSignal, with missing scope limited to global providers/listeners."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Check TOOL_APPLY_PATCH ordering at 1350 between EDIT and GLOB."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Schemas are visible model tools; knownNames distinguishes unknown config typos from intentionally hidden registered tools."
+        ],
+        [
+          34,
+          42,
+          "code-restatement",
+          "ToolProviderResult carries schemas and an optional pre-restriction name list."
+        ],
+        [
+          46,
+          46,
+          "code-restatement",
+          "Persona prefix and suffix are named overrideable deployment sections with central order constants and optional complete mode on prefix."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "Scope and recency select effective sections; retirement, replacement and post-compaction reset are computed from captured versus committed state."
+        ],
+        [
+          50,
+          88,
+          "code-restatement",
+          "PromptSection declares name/order, text, interpolation, complete mode and optional replacement and retirement notices."
+        ],
+        [
+          92,
+          92,
+          "code-restatement",
+          "Context contributions are cache-safe snapshots appended after retained history only when changed or lost to compaction."
+        ],
+        [
+          94,
+          108,
+          "code-restatement",
+          "PromptContext has name, order, text and optional literal interpolation and required flags."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Tests can verify required contributions remain when optional inputs are suppressed, and disabled interpolation preserves literal text."
+        ],
+        [
+          112,
+          122,
+          "code-restatement",
+          "AssembledContext carries name, resolved text and interpolation policy."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "The begin marker identifies generated prompt API material."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "The cordis-surface anchor locates the generated interfaces."
+        ],
+        [
+          130,
+          130,
+          "mechanically-enforceable",
+          "Doc-sync regenerates source-derived signatures and localized linked paths."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "The ctxsystemprompt--systemprompt anchor identifies registry API."
+        ],
+        [
+          136,
+          136,
+          "code-restatement",
+          "SystemPrompt is the registry for each model step's assembled inputs."
+        ],
+        [
+          138,
+          220,
+          "code-restatement",
+          "Registry operations register scoped sections/contexts and resolve centrally ordered assembly, preserving retirement and provider-driven inputs."
+        ],
+        [
+          222,
+          222,
+          "mechanically-enforceable",
+          "The registry service source link resolves to system-prompt/src/index.ts."
+        ],
+        [
+          224,
+          224,
+          "mechanically-enforceable",
+          "The system-prompt-events anchor identifies the event section."
+        ],
+        [
+          228,
+          228,
+          "mechanically-enforceable",
+          "The system-promptassemble--waterfall anchor identifies interception."
+        ],
+        [
+          232,
+          232,
+          "code-restatement",
+          "Scoped presentation can omit, empty or retire sections with distinct meanings; provider tools stay owned and complete sections are restored after listeners."
+        ],
+        [
+          234,
+          251,
+          "code-restatement",
+          "The generated assemble waterfall operates on Scoped presentation for one request and does not let listeners overwrite a complete section."
+        ],
+        [
+          253,
+          253,
+          "mechanically-enforceable",
+          "The Scoped parameter links to scope.md."
+        ],
+        [
+          255,
+          255,
+          "mechanically-enforceable",
+          "The assemble event source link resolves to system-prompt/src/index.ts."
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "The system-promptchange--emit anchor identifies registry change notification."
+        ],
+        [
+          261,
+          261,
+          "code-restatement",
+          "Provider change is unfiltered because global changes affect every scope."
+        ],
+        [
+          263,
+          270,
+          "code-restatement",
+          "The generated change event is an unfiltered payload-free emit."
+        ],
+        [
+          272,
+          273,
+          "mechanically-enforceable",
+          "The final source link and end marker close the prompt catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/workflow.md",
+      "blob": "e257178a0ca4ea89edaf41dec94cf5fd5486ed5e",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The locale switch targets workflow.zh.md."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Workflow is optional script orchestration, with one engine per context rather than a parallel provider registry."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "The engine shares PTC runtime and calling Session file policy; workflow and optional Ralph tools consume the seam."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "The type links distinguish browser-safe types.ts from host runtime-types.ts."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Validate JSON metadata before any script execution; keep parent attribution required and caller policy flags outside script control."
+        ],
+        [
+          15,
+          37,
+          "code-restatement",
+          "WorkflowStartRequest includes script, JSON meta/args, live parent and optional caller-owned limits, selection and cancellation."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Metadata phases name progress groups only and do not structure execution."
+        ],
+        [
+          43,
+          61,
+          "code-restatement",
+          "WorkflowMeta is plain JSON with required name/description and optional annotations validated before execution."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Exhaust stopReason and prevent partial values from counting as success on error or cancellation."
+        ],
+        [
+          67,
+          96,
+          "code-restatement",
+          "WorkflowResult declares JSON value, terminal reason, optional fatal code/error and accepted-agent count with a host-observed fallback on termination."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "Runs settle without promise rejection; cancellation aborts the managed process and disposal joins child/provider cleanup without a second deadline."
+        ],
+        [
+          102,
+          117,
+          "code-restatement",
+          "WorkflowRun is a holder-owned result, cancel and idempotent dispose handle."
+        ],
+        [
+          121,
+          121,
+          "code-restatement",
+          "Fatal hook misuse propagates through combinators with stable outcome codes; ordinary child/stage failures can map to null and outer abort stays distinct."
+        ],
+        [
+          125,
+          125,
+          "mechanically-enforceable",
+          "Observer fixtures can enforce cloned metadata, no lifecycle handles/result aliasing and listener failure containment."
+        ],
+        [
+          129,
+          129,
+          "code-restatement",
+          "Only top-level tool writes a display record after accept, pairs members by run/seq and completes after disposal; append failure leaves a legal prefix."
+        ],
+        [
+          131,
+          131,
+          "mechanically-enforceable",
+          "Validate start/end uniqueness, member pairing and terminal ordering while allowing incomplete final prefixes as interruption."
+        ],
+        [
+          133,
+          133,
+          "code-restatement",
+          "The UI folds four events into one workflow-run node, deriving phase groups only from real member starts and marking closed incomplete locations interrupted."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "The begin marker delimits generated workflow APIs."
+        ],
+        [
+          137,
+          137,
+          "mechanically-enforceable",
+          "The cordis-surface anchor identifies the generated service."
+        ],
+        [
+          141,
+          141,
+          "mechanically-enforceable",
+          "Doc-sync regenerates authoritative signatures and paired paths."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "The workflow engine abstract-seam anchor addresses the engine."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "Invalid starting requests throw before publication and one contained end event fires when the holder-owned result settles."
+        ],
+        [
+          149,
+          157,
+          "code-restatement",
+          "The abstract start method consumes one WorkflowStartRequest and returns the live run."
+        ],
+        [
+          159,
+          159,
+          "mechanically-enforceable",
+          "The workflow engine source link resolves to workflow/src/index.ts."
+        ],
+        [
+          161,
+          161,
+          "mechanically-enforceable",
+          "The workflow-events anchor identifies lifecycle emits."
+        ],
+        [
+          165,
+          165,
+          "mechanically-enforceable",
+          "The workflowagent-end--emit anchor points to child settlement."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Every published agent start gets one matching seq end, including synthesized cancellation on engine termination."
+        ],
+        [
+          171,
+          183,
+          "code-restatement",
+          "Agent-end emits run metadata and final child outcome rather than a run handle."
+        ],
+        [
+          185,
+          185,
+          "mechanically-enforceable",
+          "The child-end source link resolves to workflow/src/index.ts."
+        ],
+        [
+          187,
+          187,
+          "mechanically-enforceable",
+          "The workflowagent-start--emit anchor points to child publication."
+        ],
+        [
+          191,
+          191,
+          "mechanically-enforceable",
+          "A call that never publishes a child should emit neither half of the seq-paired event."
+        ],
+        [
+          193,
+          204,
+          "code-restatement",
+          "Agent-start emits run metadata and WorkflowAgentInfo for published children."
+        ],
+        [
+          206,
+          206,
+          "mechanically-enforceable",
+          "The child-start source link resolves to workflow/src/index.ts."
+        ],
+        [
+          208,
+          208,
+          "mechanically-enforceable",
+          "The workflowend--emit anchor addresses run settlement."
+        ],
+        [
+          212,
+          212,
+          "code-restatement",
+          "The end event fires on result resolution for all stop reasons and pairs with start."
+        ],
+        [
+          214,
+          225,
+          "code-restatement",
+          "End takes WorkflowResultInfo without the actual result value."
+        ],
+        [
+          227,
+          227,
+          "mechanically-enforceable",
+          "The workflow end source link resolves to workflow/src/index.ts."
+        ],
+        [
+          229,
+          229,
+          "mechanically-enforceable",
+          "The workflowlog--emit anchor addresses narration."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "A script log call contributes one narration line."
+        ],
+        [
+          235,
+          243,
+          "code-restatement",
+          "The log event carries run metadata and a plain message string."
+        ],
+        [
+          245,
+          245,
+          "mechanically-enforceable",
+          "The log source link resolves to workflow/src/index.ts."
+        ],
+        [
+          247,
+          247,
+          "mechanically-enforceable",
+          "The workflowphase--emit anchor addresses progress phase."
+        ],
+        [
+          251,
+          251,
+          "code-restatement",
+          "Entering a phase changes observer grouping, not execution semantics."
+        ],
+        [
+          253,
+          262,
+          "code-restatement",
+          "The generated phase emit contains run metadata and the exact phase title."
+        ],
+        [
+          264,
+          264,
+          "mechanically-enforceable",
+          "The phase source link resolves to workflow/src/index.ts."
+        ],
+        [
+          266,
+          266,
+          "mechanically-enforceable",
+          "The workflowstart--emit anchor addresses run admission."
+        ],
+        [
+          270,
+          270,
+          "code-restatement",
+          "Start fires after metadata validation and before executing the script body."
+        ],
+        [
+          272,
+          280,
+          "code-restatement",
+          "The generated start emit carries WorkflowRunInfo alone and pairs with end."
+        ],
+        [
+          282,
+          283,
+          "mechanically-enforceable",
+          "The workflow source link and end marker finish the generated catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/skills.md",
+      "blob": "82fdfa72db251311d5545bcdb0f13657327de106",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The locale switch targets skills.zh.md."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "The registry merges scoped catalogs; provider packages supply skill data and tool consumer owns model catalog and execution."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "The source list links registry, filesystem, badge, Office, ACL and tool implementation entry points."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Providers register synchronously but initialize/discover under list; candidates are borrowed and semantic fields validated."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Nearest scoped entry shadows outer layers regardless of rank; provider names are layer-local and cache keys include the scope chain."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Ranking, incomplete uncached observations and generation-limited retry keep catalog coherent; registration controls expire on disposal and mutations emit invalidation."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "An array means complete discovery; observation can expose candidates without claiming authority."
+        ],
+        [
+          19,
+          27,
+          "code-restatement",
+          "SkillProviderObservation pairs candidates with its explicit completeness bit."
+        ],
+        [
+          29,
+          52,
+          "code-restatement",
+          "SkillProvider owns name, async discovery and full-definition loading for an opaque candidate."
+        ],
+        [
+          54,
+          62,
+          "code-restatement",
+          "Lifecycle control pairs an AbortSignal with registration-specific invalidation."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "Filesystem roots are scanned in priority rank order."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "The discovery table declares rank, source and root."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "The discovery table delimiter has three cells."
+        ],
+        [
+          70,
+          70,
+          "code-restatement",
+          "Rank 100 uses project-local .dsh skills."
+        ],
+        [
+          71,
+          71,
+          "code-restatement",
+          "Rank 200 uses the project's .agents skills."
+        ],
+        [
+          72,
+          72,
+          "code-restatement",
+          "Rank 300 is configured custom skill roots."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Rank 400 uses the user DSH skills directory."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Rank 500 uses the user Agents skills directory."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Rank 600 is the optional bundled skills root."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "Git-root discovery follows the scoped filesystem when present; missing Git falls back to cwd, .system is skipped and failed roots can yield lower-ranked duplicates."
+        ],
+        [
+          79,
+          79,
+          "code-restatement",
+          "The badge plugin contributes one bundled candidate and resource base, with shipped activation disabled until opted in."
+        ],
+        [
+          81,
+          81,
+          "code-restatement",
+          "Watchers track direct catalog-relevant entries, climb toward missing roots, bound project monitoring and mark failures incomplete without hiding readable candidates."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Filesystem discovery tests can enforce kebab-case and only direct bundles or flat Markdown assets."
+        ],
+        [
+          87,
+          90,
+          "code-restatement",
+          "SkillSource labels the origin bucket, including extension strings, without independently setting precedence."
+        ],
+        [
+          94,
+          94,
+          "code-restatement",
+          "Registry summaries are neutral while the model sees invocable name/description only, not body or path."
+        ],
+        [
+          96,
+          104,
+          "code-restatement",
+          "SkillInvocationPolicy exposes independent positive model/user booleans."
+        ],
+        [
+          106,
+          126,
+          "code-restatement",
+          "SkillSummary contains identifying/display metadata and normalized invocation without loaded instructions."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Verify all four invocation combinations survive neutral list and that exact supported frontmatter keys default to true."
+        ],
+        [
+          130,
+          130,
+          "code-restatement",
+          "A snapshot carries sorted summaries and completeness; partial results never populate discovery cache."
+        ],
+        [
+          132,
+          140,
+          "code-restatement",
+          "SkillCatalogSnapshot pairs summaries with its complete flag."
+        ],
+        [
+          142,
+          142,
+          "code-restatement",
+          "The registry merely round-trips the provider's opaque locator to the winning provider."
+        ],
+        [
+          144,
+          154,
+          "code-restatement",
+          "SkillCandidate extends summary with rank, opaque locator and optional metadata."
+        ],
+        [
+          156,
+          156,
+          "code-restatement",
+          "Full get returns a definition with resource-base guidance for later relative references."
+        ],
+        [
+          158,
+          164,
+          "code-restatement",
+          "Resource base is either directory, URL or opaque provider description."
+        ],
+        [
+          166,
+          174,
+          "code-restatement",
+          "Definition adds content and metadata to its summary, with optional provider-owned resource guidance."
+        ],
+        [
+          176,
+          176,
+          "code-restatement",
+          "Runtime registration resolves invocation and provider defaults once and invalidates discovery when withdrawn."
+        ],
+        [
+          178,
+          186,
+          "code-restatement",
+          "SkillRegistration makes provider and invocation optional while preserving remaining definition fields."
+        ],
+        [
+          190,
+          190,
+          "code-restatement",
+          "Scope affects layer selection while cwd and signal affect providers; cancellation is checked around cache and full loads."
+        ],
+        [
+          192,
+          192,
+          "mechanically-enforceable",
+          "A full body must be reread from the selected provider and a name mismatch must reject and invalidate that registration."
+        ],
+        [
+          194,
+          202,
+          "code-restatement",
+          "Provider lookup options contain optional cwd and abort signal."
+        ],
+        [
+          204,
+          215,
+          "code-restatement",
+          "Registry view adds scope without changing which provider fields are borrowed."
+        ],
+        [
+          217,
+          217,
+          "judgment",
+          "Keep cache sizing, filesystem/watcher behavior and model description limits in registry, provider and consumer respectively."
+        ],
+        [
+          219,
+          225,
+          "code-restatement",
+          "The registry config type exposes only collectCacheMaxEntries."
+        ],
+        [
+          229,
+          229,
+          "mechanically-enforceable",
+          "Initial model catalog must bound and XML-escape descriptions and never include bodies, paths, source providers or routing hints."
+        ],
+        [
+          231,
+          231,
+          "code-restatement",
+          "Later pre-step catalogs persist only changed completeness or visible entries, represent explicit empty replacement and reestablish after compaction."
+        ],
+        [
+          233,
+          233,
+          "mechanically-enforceable",
+          "The tool must validate name, enforce model-invocation policy before and after load, and avoid eager enumeration of resource files."
+        ],
+        [
+          237,
+          237,
+          "code-restatement",
+          "SessionSkillCatalog reads cwd/preset for scoped user-invocable summaries without activating a cold Agent."
+        ],
+        [
+          239,
+          239,
+          "mechanically-enforceable",
+          "The begin marker delimits generated skill declarations."
+        ],
+        [
+          241,
+          241,
+          "mechanically-enforceable",
+          "The cordis-surface anchor identifies generated skill APIs."
+        ],
+        [
+          245,
+          245,
+          "mechanically-enforceable",
+          "Generated doc synchronization checks source signatures, JSDoc and paired links."
+        ],
+        [
+          247,
+          247,
+          "mechanically-enforceable",
+          "The session skill catalog anchor identifies the Host Remote roster."
+        ],
+        [
+          251,
+          251,
+          "code-restatement",
+          "The Host backs remote.skills without activating cold Agents."
+        ],
+        [
+          253,
+          262,
+          "code-restatement",
+          "The generated list method returns Session-scoped user-invocable metadata without loading bodies and refuses uninspectable Sessions."
+        ],
+        [
+          264,
+          264,
+          "mechanically-enforceable",
+          "The Session skill catalog source points to api/session-controller/src/skill-catalog.ts."
+        ],
+        [
+          266,
+          266,
+          "mechanically-enforceable",
+          "The ctxskills--skillregistry anchor identifies the registry."
+        ],
+        [
+          270,
+          270,
+          "code-restatement",
+          "SkillRegistry merges host and viewing scope layers, ranking only within a layer and loading bodies on demand."
+        ],
+        [
+          272,
+          326,
+          "code-restatement",
+          "The generated registry includes synchronous scope registration, runtime contributions, detached summaries/catalog observations and provider body loading."
+        ],
+        [
+          328,
+          328,
+          "mechanically-enforceable",
+          "The skill registry source link resolves to skill/src/index.ts."
+        ],
+        [
+          330,
+          330,
+          "mechanically-enforceable",
+          "The ctxupstreamskills--upstreamskills anchor identifies CLI plugin skill downloads."
+        ],
+        [
+          334,
+          334,
+          "code-restatement",
+          "UpstreamSkills owns one plugin entry skill and its indexed upstream asset download."
+        ],
+        [
+          336,
+          350,
+          "code-restatement",
+          "Registration starts preparation at load, retains versioned profile assets and supports explicit retry after a failed download."
+        ],
+        [
+          352,
+          352,
+          "mechanically-enforceable",
+          "The upstream skills catalog source resolves to connector/upstream-skills/src/index.ts."
+        ],
+        [
+          354,
+          354,
+          "mechanically-enforceable",
+          "The skills-events anchor locates registry notifications."
+        ],
+        [
+          358,
+          358,
+          "mechanically-enforceable",
+          "The skillschange--emit anchor identifies cache invalidation."
+        ],
+        [
+          362,
+          362,
+          "code-restatement",
+          "Unfiltered skill change tells consumers to refetch for their own scope; observer failures cannot veto registry updates."
+        ],
+        [
+          364,
+          373,
+          "code-restatement",
+          "The generated skills/change event is payload-free and preserves listener isolation."
+        ],
+        [
+          375,
+          376,
+          "mechanically-enforceable",
+          "The final skill source link and end marker close the generated catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/web-client.md",
+      "blob": "f78a5c3e60881fd032d84c0db0d355eb4104c92f",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The locale switch points to web-client.zh.md."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "The browser composition combines Client Modules, Gateway, Slots and Conversation as four independently owned layers."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Command owners choose platform defaults and share handlers across input methods; modal ownership resolves topmost Escape and focus restoration."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "The architecture table separates layer, owners and responsibility."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "The layer table delimiter has three cells."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Host services own authority, durability, mutation order and access policy."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "Connection/Gateway/Remotes own the physical Client generation, generated methods, streams and cancellation."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Controller Client faces own React-free identities and reconcile streaming with unary replies."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "UI adapters project model state into root or Session-bound Slots and navigation."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Conversation plus independent target builders fold regular events and compact Assistant history into target views."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Slots/Renderer/Layout define seats, derive props and bind React trees."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Pass actions back through injected callbacks; do not let feature UI own transport, Cordis ctx or another plugin's implementation."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Host publishes boot graph and loading facade, while lazy CommonJS bundle registration and synchronous materialization are separate."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Kernel prefetches marked modules and waits for composition audit; required inactive rows fail startup, others warn, and renderer alone mounts root."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Script isolates activate dedicated Realms only when requested; styles are renderer-owned module resources, not slot effects."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Host annotations generate codecs and contributions; Client Remotes assemble generated namespace faces at global or Session scope."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Keep URL, trust and transport in Connection, logical dispatch in Gateway and domain downloads on exact Fetch routes."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "The $events ready frame establishes the generation before baseline reads, and ordinary versus scoped waterfall delivery uses different contexts."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Controllers pair authoritative Host mutations with Client mirrors; avoid duplicating business transport state in individual component stores."
+        ],
+        [
+          44,
+          44,
+          "code-restatement",
+          "Session Controller exposes Host operations and ClientSessions → SessionManager → Session ownership."
+        ],
+        [
+          46,
+          46,
+          "code-restatement",
+          "ClientSessions owns scope/reference lifetimes and stable bindings without choosing a global current Session."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "SessionManager reconciles list baselines, delayed pulls, controls and projection stores while lazily creating Session objects."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "A Session owns a contiguous logical event window, follow and paging plus prompt/control observations."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Validate event/chunk range alignment and use atomic generation replacement, with paging only for older events or gaps."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Workspace generations replace then apply increments; Client owns local ordering and archive presentation while Host unarchive returns authoritative updates."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Preserve useful Client identities but leave durable policy and outcomes exclusively with the Host controller."
+        ],
+        [
+          60,
+          60,
+          "code-restatement",
+          "Coding Tools preference changes UI/preset availability and HTML preview policy without mutating Session records."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "ui-session supplies scoped hooks through a bound SessionReference; Session status and remote access are dedicated adapter sources."
+        ],
+        [
+          64,
+          64,
+          "code-restatement",
+          "Conversation folds durable and live Assistant facts via one binding, with Chat and Trajectory maintaining distinct final models."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "Only renderer owns bare observable React bindings and contexts; feature props derive from Slots declarations."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "The path table identifies each data path and sequence."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "The path table divider contains two cells."
+        ],
+        [
+          72,
+          72,
+          "code-restatement",
+          "Durable history flows through packed follow/page, Client journal, Conversation target builders and React."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Transient control flows from complete Host baseline to SessionManager projection stores and standard hooks."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Background job views consume the ClientJobs roster fed by job list/follow."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Workspace increments update the Client model, then useWorkspaces drives navigation views."
+        ],
+        [
+          76,
+          76,
+          "code-restatement",
+          "Scoped waterfalls travel via $events to Session-context listeners that return a result or call next."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "User action flows from injected callback through controller, then authoritative result returns through projection."
+        ],
+        [
+          81,
+          81,
+          "code-restatement",
+          "Physical reconnect and logical reopening are distinct; protocol/business violations stop the relevant stream instead of retrying as transport loss."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Choose recovery by the data semantics rather than forcing all consumers onto one resync mechanism."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Verify each durable journal generation replaces from validated opening ranges and later range gaps use page repair."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "Control/Workspace freeze the last view during disconnection and replace from new complete baseline."
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "Notifications are not replayed; stateful services recover with explicit query or baseline and scoped waterfalls end with their request."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Connection, Gateway and models own separate recovery responsibilities; there is no universal runtime resync."
+        ],
+        [
+          93,
+          93,
+          "code-restatement",
+          "Session read acknowledgments live outside model history in a Host memory table projected by baseline and committed events."
+        ],
+        [
+          97,
+          97,
+          "code-restatement",
+          "Unread means manualUnread or completed turn beyond readTurn, with latest failure tracked separately."
+        ],
+        [
+          99,
+          99,
+          "code-restatement",
+          "Host serializes mark operations and observes turn/end itself; only the ordered stream changes Client records."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Verify read clears manualUnread, acknowledge preserves it, and throughTurn is monotone and bounded."
+        ],
+        [
+          107,
+          107,
+          "code-restatement",
+          "Read status generations open with all accessible records then committed replacements and reconnect resets the set."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Feature dependency rules can reject runtime imports/reexports while allowing type declarations and Slots/injected extensions."
+        ],
+        [
+          113,
+          113,
+          "judgment",
+          "Choose a narrow static owner for shared values; the listed historical dynamic exports and generated API assembly are not blanket feature coupling permission."
+        ],
+        [
+          115,
+          115,
+          "judgment",
+          "Pick the subsystem reference by whether the change concerns loading, Remote, composition or target data."
+        ],
+        [
+          117,
+          117,
+          "mechanically-enforceable",
+          "Client Modules links to the discovery and boot-order reference."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "API Gateway links to generated Remote and event transport documentation."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "Slots links to component composition, injection and store documentation."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Conversation links to durable event correlation and target contributions."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "The begin marker delimits generated Client service signatures."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "The cordis-surface anchor identifies generated material."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Doc-sync checks source-derived signatures and localized links."
+        ],
+        [
+          130,
+          130,
+          "mechanically-enforceable",
+          "The session-status service anchor identifies reading controls."
+        ],
+        [
+          134,
+          134,
+          "code-restatement",
+          "Reading records are shared owner state and never modify model history."
+        ],
+        [
+          136,
+          152,
+          "code-restatement",
+          "Remote mark advances read state and follow starts with a full accessible baseline."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "The reading status SessionId cross-link resolves to core.md."
+        ],
+        [
+          156,
+          157,
+          "mechanically-enforceable",
+          "The service source link and end marker close the generated catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/web-server.md",
+      "blob": "d54e8342778eaf710e31ce0fead406817c36214f",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The locale switch targets web-server.zh.md."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "WebServer owns transport and route mechanics, Connection owns admission decisions, and handlers receive the admitted Peer directly."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "The carrier source link resolves to host/webserver/src/index.ts."
+        ],
+        [
+          11,
+          14,
+          "code-restatement",
+          "Route matching distinguishes exact pathname from segment-bounded prefix."
+        ],
+        [
+          16,
+          27,
+          "code-restatement",
+          "WebRoute declares kind/path, asynchronous HTTP handler and optional authentication policy."
+        ],
+        [
+          29,
+          36,
+          "code-restatement",
+          "A Fetch resource responds to GET/HEAD with the admitted optional Peer."
+        ],
+        [
+          38,
+          49,
+          "code-restatement",
+          "WebResourceRoute pairs match fields and auth policy with the Fetch resource."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Event tests can verify isolation by WebServer dispatch subject, explicit global opt-out and no listener selection based on Peer payload alone."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Admission tests can check exact/longest-prefix precedence and fail closed when the required route gets no decision, with source checks also on anonymous routes."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Handlers/resources consume the admitted identity; trusted in-process resource reads remain resource-only and respect deny, with frontend selecting its index/static policies."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "Request waterfall precedes routing and admission; Token owns exchange and admitted page resources do not repeat authentication."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Verify denied upgrades never reach the hook, asynchronous handler failures close sockets, and Token policy applies only to its own Peer map."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "Entry URL emit collects complete labeled choices; WebApp owns post-audit output and opens only the first eligible choice."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "The config anchor addresses listener configuration."
+        ],
+        [
+          67,
+          98,
+          "code-restatement",
+          "Config defines explicit listen address, port, optional TLS and compression policy rather than an implicit wildcard listener."
+        ],
+        [
+          100,
+          112,
+          "code-restatement",
+          "TLS config specifies certificate-chain and private-key PEM files resolved relative to cwd."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Listener tests should reject unspecified binds, retain IPv6 zones for listening and verify TLS, source trust and advertised URL remain separate concerns."
+        ],
+        [
+          118,
+          118,
+          "code-restatement",
+          "Credential providers select Peers; Connection checks source, while Token and Desktop use distinct authentication contributions."
+        ],
+        [
+          120,
+          120,
+          "code-restatement",
+          "Activation fails on busy port or invalid TLS, route patterns must be collision-free and index rows are Peer-specific before raw transforms."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Teardown should close outstanding responses and raw/upgraded TLS sockets, and request exceptions should never exit the process."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "The begin marker delimits generated carrier services."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "The cordis-surface anchor identifies generated APIs."
+        ],
+        [
+          130,
+          130,
+          "mechanically-enforceable",
+          "Doc-sync compares generated signatures and paired localized paths."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "The host Connection handle anchor identifies transport adapter calls."
+        ],
+        [
+          136,
+          136,
+          "code-restatement",
+          "Host Connection provides operations for transport-independent adapters."
+        ],
+        [
+          138,
+          159,
+          "code-restatement",
+          "Connection composes trusted Fetch handling, applies source/credential admission and can create an independent Context-owned in-process Peer."
+        ],
+        [
+          161,
+          161,
+          "mechanically-enforceable",
+          "The Principal type link targets typert.md."
+        ],
+        [
+          163,
+          163,
+          "mechanically-enforceable",
+          "The Host Connection source link targets client/connection/src/rpc.ts."
+        ],
+        [
+          165,
+          165,
+          "mechanically-enforceable",
+          "The authentication registry anchor identifies credential providers."
+        ],
+        [
+          169,
+          169,
+          "code-restatement",
+          "AuthenticationProvider registrations belong to the contributing plugin scope."
+        ],
+        [
+          171,
+          185,
+          "code-restatement",
+          "Registry registers and withdraws credential verifiers and checks credentials without sending HTTP decisions."
+        ],
+        [
+          187,
+          187,
+          "mechanically-enforceable",
+          "The AuthenticationProvider cross-link points to browser authentication and request trust."
+        ],
+        [
+          189,
+          189,
+          "mechanically-enforceable",
+          "The credential registry source link targets connection/src/authentication.ts."
+        ],
+        [
+          191,
+          191,
+          "mechanically-enforceable",
+          "The ctxremoteconnection--remoteconnection anchor identifies owner-login pairing."
+        ],
+        [
+          195,
+          195,
+          "code-restatement",
+          "Browser login paths are owner-authorized invitations or pairing requests."
+        ],
+        [
+          197,
+          239,
+          "code-restatement",
+          "The generated invitation lifecycle reports safe status, supports one-use owner authorization and exposes pairing operations without disclosing invite credentials in status."
+        ],
+        [
+          241,
+          241,
+          "mechanically-enforceable",
+          "Remote connection's source link resolves to client/remote-connection/src/index.ts."
+        ],
+        [
+          243,
+          243,
+          "mechanically-enforceable",
+          "The ctxwebapp--webapp anchor identifies the GUI service."
+        ],
+        [
+          247,
+          247,
+          "code-restatement",
+          "The web-runtime row provides the process's Web GUI."
+        ],
+        [
+          249,
+          255,
+          "code-restatement",
+          "getAdvertisedUrl gives publicUrl or the actual listener origin."
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "The WebApp source link resolves to bundle/web-app/src/index.ts."
+        ],
+        [
+          259,
+          259,
+          "mechanically-enforceable",
+          "The ctxwebserver--webserver anchor identifies the HTTP carrier service."
+        ],
+        [
+          263,
+          263,
+          "mechanically-enforceable",
+          "Startup tests can require material/listen errors to fail closed; denial responses must use no-store and unmatched routes 404 before fallback."
+        ],
+        [
+          265,
+          354,
+          "code-restatement",
+          "The carrier API exposes bound origin, route/fallback ownership, index injection, trusted resource reads and HTTP/TLS delivery lifecycle."
+        ],
+        [
+          356,
+          356,
+          "mechanically-enforceable",
+          "The carrier service catalog links to host/webserver/src/index.ts."
+        ],
+        [
+          358,
+          358,
+          "mechanically-enforceable",
+          "The connection-events anchor identifies Connection hook declarations."
+        ],
+        [
+          362,
+          362,
+          "mechanically-enforceable",
+          "The connectionrequest--waterfall anchor addresses shared API interception."
+        ],
+        [
+          366,
+          366,
+          "code-restatement",
+          "Shared API interception wraps admitted requests and later refusal does not interrupt existing work."
+        ],
+        [
+          368,
+          378,
+          "code-restatement",
+          "The Connection request waterfall accepts HTTP request, response and asynchronous continuation."
+        ],
+        [
+          380,
+          380,
+          "mechanically-enforceable",
+          "Connection request source resolves to client/connection/src/index.ts."
+        ],
+        [
+          382,
+          382,
+          "mechanically-enforceable",
+          "The webserver-events anchor identifies event declarations."
+        ],
+        [
+          386,
+          386,
+          "mechanically-enforceable",
+          "The webserverauthorize--bail anchor encodes synchronous bail dispatch."
+        ],
+        [
+          390,
+          390,
+          "code-restatement",
+          "Authorization chooses the first decision for a matched request."
+        ],
+        [
+          392,
+          400,
+          "code-restatement",
+          "The bail signature returns WebAdmission or no decision from request and policy."
+        ],
+        [
+          402,
+          402,
+          "mechanically-enforceable",
+          "Authorization source links to WebServer index.ts."
+        ],
+        [
+          404,
+          404,
+          "mechanically-enforceable",
+          "The webserverentry-url--emit anchor identifies startup URL collection."
+        ],
+        [
+          408,
+          408,
+          "code-restatement",
+          "Entry URL collection takes a supplied advertised server address and assembles complete choices."
+        ],
+        [
+          410,
+          418,
+          "code-restatement",
+          "The generated entry-url emit supplies baseURL and mutable WebEntryUrl accumulator."
+        ],
+        [
+          420,
+          420,
+          "mechanically-enforceable",
+          "Entry URL collection source links to WebServer index.ts."
+        ],
+        [
+          422,
+          422,
+          "mechanically-enforceable",
+          "The webserverindex-inject--emit anchor identifies the structured startup rows."
+        ],
+        [
+          426,
+          426,
+          "code-restatement",
+          "Index and worker payload renders collect fresh rows for the admitted Peer."
+        ],
+        [
+          428,
+          439,
+          "code-restatement",
+          "The generated index-inject emit takes a mutable rows accumulator and the Peer the rendered page speaks for."
+        ],
+        [
+          441,
+          441,
+          "mechanically-enforceable",
+          "Index injection source links to WebServer index.ts."
+        ],
+        [
+          443,
+          443,
+          "mechanically-enforceable",
+          "The webserverrequest--waterfall anchor identifies pre-routing HTTP interception."
+        ],
+        [
+          447,
+          447,
+          "code-restatement",
+          "The HTTP request hook runs before named route/fallback dispatch."
+        ],
+        [
+          449,
+          458,
+          "code-restatement",
+          "The request waterfall provides IncomingMessage, ServerResponse and continuation."
+        ],
+        [
+          460,
+          460,
+          "mechanically-enforceable",
+          "Request waterfall source links to WebServer index.ts."
+        ],
+        [
+          462,
+          462,
+          "mechanically-enforceable",
+          "The webserverupgrade--waterfall anchor identifies post-admission protocol handoff."
+        ],
+        [
+          466,
+          466,
+          "code-restatement",
+          "The upgrade hook runs only after admission and before the matched protocol handler."
+        ],
+        [
+          468,
+          479,
+          "code-restatement",
+          "The generated upgrade signature carries socket, buffered head, admitted Peer and asynchronous next."
+        ],
+        [
+          481,
+          482,
+          "mechanically-enforceable",
+          "The last WebServer source link and end marker close the event catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/README.md",
+      "blob": "08a05807f267cd81fca380d471d9073ffce8f4de",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The index's locale switch points to README.zh.md."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Subsystem pages own local vocabulary and generated API, whereas architecture.md owns cross-subsystem lifecycle and behavior."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "The subsystem index uses page and ownership columns."
+        ],
+        [
+          8,
+          8,
+          "mechanically-enforceable",
+          "The ownership index delimiter has two cells."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "The alaira-drivers reference identifies optional versioned registrations and Host audit inputs."
+        ],
+        [
+          10,
+          10,
+          "mechanically-enforceable",
+          "The boot page is indexed for profile plugin management and launcher reload."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "The core reference is indexed for AgentHandle, the loop and shared union/brand conventions."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "The streaming page owns message/chunk types, assembler and provider adapter request vocabulary."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "The token-meter link identifies positional and scalar replay accounting with log revisions."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "The scope link identifies registration layering and dispatch carriers."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "The Typert reference is the navigation target for Remote descriptors and Gateway boundaries."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "The goal link identifies persisted identity, lifecycle snapshots and round attribution."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "The IM link identifies fixed-Session source ownership and send outcomes."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "The schedule link identifies Host reminder storage and conversation delivery contracts."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "The todo link identifies whole-list state, durable events and projection ownership."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Deliverables indexes PresentedFile and Host workspace-change summaries."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Commands indexes definitions, discovery, direct invocation and parse views."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Session indexes durable vocabulary, turn ends, derivation and execution enclosure."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "The working-directory link owns Session cwd changes and recovery."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Worktrees indexes branch/checkout creation under existing permissions."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Environment indexes remote daemon tools with Host handler calls."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Forge directs readers to change request providers, shared polling and Session bindings."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Persistence indexes the durability handle, JSONL, flush, recovery and metadata header."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Settings indexes namespace ownership and defaults/base/user layering."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Credentials indexes reference-only config, per-operation resolution and UI-safe information."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Account indexes sign-in, grants, Host credential use and Platform projections."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Session-query indexes bounded event reads, relationships and search result views."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Feedback indexes versioned message records, sidecar durability and Remote interface."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Session-title indexes title snapshots, cited message sequences and provider calls."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Session-reference indexes structured cross-session context and stable errors."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "System-prompt indexes assembly values, sections and tool provider results."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Tools indexes definitions/schema, execution/results and the guarded pipeline."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "MCP indexes scoped external connections, resources, instructions and projection."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "User questions indexes human-answer request, answer, provider and failure vocabulary."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Approval indexes one-shot requests, answerer and per-Session audit policy."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Office Kit indexes authorized document operations, runtime engines and bounded reuse."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Attachment indexes durable image identity, validation, reads and storage seam."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Shell indexes executor requests/results and background handles."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Subprocess indexes explicit spawn specs, offset readers and process outcomes."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "SSH indexes POSIX connection and remote filesystem/process/sandbox boundaries."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Terminal indexes persistent identity, backend lifecycle and bounded observations."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Sandbox indexes confinement policy, provider enforcement and fail-closed errors."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "PTC runtime indexes execution, bindings, logs and failure vocabulary."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Computer use indexes sole provider registration and desktop integration choices."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Browser use indexes sole provider registration and per-Session browser ownership."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Extensions indexes dynamic plugin/package activation, approval and teardown."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Filesystem indexes targets, read/write/edit results and observed state."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "LSP indexes provider/query/result and navigation error vocabulary."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Skills indexes discovery priority, summaries/definitions and model catalog/tool loading."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Compaction indexes event/result contracts and the shared engine interface."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Subagent indexes named providers, run contracts and start-time versus live capabilities."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Voice input indexes transient audio and revision-guarded insertion."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Read aloud indexes named synthesis and segment-paced playback."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Translation indexes explicit text provider requests."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Agent Team indexes shared DAG and ownership across a subagent tree."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "LiveShare indexes opt-in share modes, fork ceilings/durability and enforcement."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Claude Code mods indexes experimental bridge events, members and presentation differences."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Web indexes search/fetch schemas, availability and errors."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Spill indexes bounded text storage ownership and references."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Workflow indexes metadata, live/result handles, events and fatal errors."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Jobs indexes background job identifiers, producer/consumer and runtime APIs."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Permission presets indexes options, derived custom state and log-only event."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Plan indexes mode events, pending selection and review flow."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "Web Server indexes carrier route matching, fallback and index taps."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Webhook indexes authenticated input, programmatic rules and fire-and-forget Workspace creation."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Storage indexes backend, forms, domain and change notification."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Workspace indexes registration, resolution and Session cwd relationship."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "Web Client indexes boot, paired controllers, Conversation/Slots and reconnect."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Client Modules indexes dsh.client manifests, wire graph and bundle/index routes."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "Slots indexes typed ownership, cardinality, scope and injected prop derivation."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Client Resources indexes resource addressing, global hook states and holder lifetime."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Right Sidebar indexes address routing, tab types, pane slots and workspace-file observations."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Conversation indexes target-neutral event assembly and target-owned rendering."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Session Projection indexes pure definitions, consistent snapshots and change feed."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Session Telemetry indexes outbound records, sink contract and redaction waterfall."
+        ],
+        [
+          80,
+          80,
+          "mechanically-enforceable",
+          "OTel indexes ordinary-event and Session-log OTLP channels."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "Product Telemetry indexes explicit analytics submission and OTLP/HTTP carrier."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Shared Texture indexes Host service, bridge plugin and renderer types."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "verify-type-equiv checks exact declarations and JSDoc; public-api strips bodies while Cordis service/event sections are generated."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/typert.md",
+      "blob": "1fe31a9918c6376fa85f814e7786372c33fd9d9b",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The locale switch targets typert.zh.md."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "This reference surfaces public contracts reused by generation, Host Gateway and consumer assembly while architecture lives in the Typert Gateway decision."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Declaration-merged lookup and Context keys map wire identities to object/scope domains resolved by live providers."
+        ],
+        [
+          11,
+          14,
+          "code-restatement",
+          "TypertLookupMap is intentionally empty and extension-merged by packages."
+        ],
+        [
+          16,
+          19,
+          "code-restatement",
+          "TypertContextMap is the declaration extension point for scoped contexts."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Resolver-unload regression should preserve lookup classification and fail unavailable rather than interpreting wire ids as business values."
+        ],
+        [
+          23,
+          37,
+          "code-restatement",
+          "TypertLookupDefinition retains stable lookup key, source parameter, wire field and canonical Host/wire type symbols."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Invocation reflection stays local; carrier sends named arguments, codecs distinguish generated structural validation from conservative JSON and cancellation stays out of band."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Generated direct methods alias descriptors and add named input/invoke; base registry metadata does not restore endpoint-specific generics."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Schema metadata must remain lazy/offline and absent optional documentation or JSON Schema projection must not invalidate callability."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Method specs carry ordered strict and normal codec factories, while selecting strict input view does not alter dispatch or output codec."
+        ],
+        [
+          49,
+          72,
+          "code-restatement",
+          "The codec union distinguishes strict generated schema/type metadata from SRC parsing without recovered structural types."
+        ],
+        [
+          74,
+          92,
+          "code-restatement",
+          "InvocationParameterDescriptor maps the source parameter to its wire field, JSON/lookup source, codec and explicit undefined support."
+        ],
+        [
+          94,
+          149,
+          "code-restatement",
+          "InvocationDescriptor stores endpoint identity, direct or Context receiver, scope projection, ordered codecs, uplink marker and cancellation metadata."
+        ],
+        [
+          151,
+          151,
+          "code-restatement",
+          "Host stream names outbound/inbound types and gets call context from the receiver rather than another wire argument."
+        ],
+        [
+          153,
+          166,
+          "code-restatement",
+          "Host RemoteStream is an AsyncIterable with a type-only client uplink marker."
+        ],
+        [
+          168,
+          199,
+          "code-restatement",
+          "Client RemoteStream exposes downlink iteration and the lifetime, uplink and cancellation operations for an opened stream."
+        ],
+        [
+          201,
+          211,
+          "mechanically-enforceable",
+          "Principal entries must be safe JSON tagged with a unique kind and contain no credentials."
+        ],
+        [
+          213,
+          216,
+          "code-restatement",
+          "Principal is the union derived from the identity map."
+        ],
+        [
+          218,
+          240,
+          "code-restatement",
+          "Peer owns a connection-lifetime Cordis context and an identity fixed at creation."
+        ],
+        [
+          242,
+          250,
+          "code-restatement",
+          "RemoteUplinkWindow advertises a maximum byte budget and frame overhead."
+        ],
+        [
+          252,
+          285,
+          "code-restatement",
+          "RemoteInvocation injects ephemeral call context at this.ctx.invocation, including carrier lifetime and uplink, rather than altering wire arguments."
+        ],
+        [
+          289,
+          289,
+          "mechanically-enforceable",
+          "Access regression should verify every resource is checked against a principal role before lookup, with identity-free calls classified under global."
+        ],
+        [
+          291,
+          299,
+          "code-restatement",
+          "Resource owners merge kind→identity declarations; global is reserved outside that map."
+        ],
+        [
+          301,
+          304,
+          "code-restatement",
+          "RemoteAccessResourceKind unions declared kinds with builtin global."
+        ],
+        [
+          306,
+          317,
+          "code-restatement",
+          "The resource value is global or a declared kind plus wire identity obtained before resolving business objects."
+        ],
+        [
+          319,
+          348,
+          "code-restatement",
+          "Scoped decorator choices specify endpoint and resource readers over the actual positional wire arguments."
+        ],
+        [
+          350,
+          360,
+          "code-restatement",
+          "Direct method choices specify endpoint, stream mode and optional resource readers."
+        ],
+        [
+          364,
+          364,
+          "code-restatement",
+          "Typert partitions reflection, contributions, lookups, contexts and resources; effect-scoped overrides restore default policy on unload."
+        ],
+        [
+          366,
+          375,
+          "code-restatement",
+          "The registry contract exposes separate local, remote, lookup, Context and resource registries."
+        ],
+        [
+          377,
+          377,
+          "code-restatement",
+          "Generated consumers extend the namespace map inherited by TypertClientRemote."
+        ],
+        [
+          379,
+          382,
+          "code-restatement",
+          "TypertRemoteNamespaceMap is the empty augmentation root for direct namespaces."
+        ],
+        [
+          386,
+          386,
+          "mechanically-enforceable",
+          "Gateway authorization must reject disposed peers and run after validation but before lookups, preserving recognized RemoteError diagnostics only."
+        ],
+        [
+          388,
+          409,
+          "code-restatement",
+          "InvokeRemoteRequest separates namespace/method, named wire args, cancellation and caller Peer."
+        ],
+        [
+          411,
+          435,
+          "code-restatement",
+          "Gateway error vocabulary distinguishes endpoint, validation, binding, access and infrastructure rejection."
+        ],
+        [
+          437,
+          473,
+          "code-restatement",
+          "TypertGateway owns invocation and wire streams and limits forwarded waterfall responders to a live owner Client."
+        ],
+        [
+          477,
+          477,
+          "code-restatement",
+          "Only explicitly imported generated contributions mount concrete namespace methods in fiber-owned child services, not Host service types or proxies."
+        ],
+        [
+          479,
+          479,
+          "judgment",
+          "Keep generated metadata ownership separate from live Connection and mount lifetimes."
+        ],
+        [
+          481,
+          501,
+          "code-restatement",
+          "TypertClientRemote adds generated mounting capability to namespace declarations."
+        ],
+        [
+          503,
+          503,
+          "mechanically-enforceable",
+          "The begin marker delimits generated Typert service signatures."
+        ],
+        [
+          505,
+          505,
+          "mechanically-enforceable",
+          "The cordis-surface anchor identifies generated APIs."
+        ],
+        [
+          509,
+          509,
+          "mechanically-enforceable",
+          "Doc-sync regenerates source declarations and locale-specific links."
+        ],
+        [
+          511,
+          511,
+          "mechanically-enforceable",
+          "The remote access service anchor identifies the policy registry."
+        ],
+        [
+          515,
+          515,
+          "code-restatement",
+          "Gateway compositions mount request access decisions, list filtering and per-Peer snapshots together."
+        ],
+        [
+          517,
+          588,
+          "code-restatement",
+          "RemoteAccessService owns scoped policy registration and recomputation, per-resource access checks and Client-facing filtered snapshots."
+        ],
+        [
+          590,
+          590,
+          "mechanically-enforceable",
+          "The RemoteAccess source link resolves to api/remote-access/src/index.ts."
+        ],
+        [
+          592,
+          592,
+          "mechanically-enforceable",
+          "The cxtypert--typertregistry anchor identifies the metadata registry."
+        ],
+        [
+          596,
+          596,
+          "code-restatement",
+          "TypertRegistry owns schemas, reflection, invocations and dependency providers."
+        ],
+        [
+          598,
+          652,
+          "code-restatement",
+          "Generated contribution registration is atomic and rejects duplicate identities/endpoints; other methods resolve current registry behavior."
+        ],
+        [
+          654,
+          654,
+          "mechanically-enforceable",
+          "The Typert registry source link resolves to typert/registry/src/service.ts."
+        ],
+        [
+          656,
+          656,
+          "mechanically-enforceable",
+          "The Gateway service anchor identifies runtime resolution."
+        ],
+        [
+          660,
+          660,
+          "code-restatement",
+          "Gateway resolves strict definitions or conservative SRC markers against live Cordis and Typert state."
+        ],
+        [
+          662,
+          697,
+          "code-restatement",
+          "The generated Gateway API addresses live owner Clients, guarded request invocation and stream forwarding."
+        ],
+        [
+          699,
+          700,
+          "mechanically-enforceable",
+          "The Gateway source link and closing marker end the generated service catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/subagent.md",
+      "blob": "74753a537ec6e591ebc60031b9654475ced90170",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The locale switch targets subagent.zh.md."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Activation unifies local and external work while tree lineage and exact-caller controls govern identity and messaging."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Provider capabilities choose local preparation versus external start; caller delivery can await results without parent notice, and unknown historical children remain noncontinuable."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Host cwd defaults to the parent's current directory at admission, while local lineage and resumed logged directory stay intact."
+        ],
+        [
+          13,
+          21,
+          "code-restatement",
+          "SubagentCapacity exposes current running count and limit."
+        ],
+        [
+          23,
+          37,
+          "code-restatement",
+          "Provider flags describe which request options and depth enforcement the manager may admit."
+        ],
+        [
+          39,
+          59,
+          "code-restatement",
+          "ActivationSpec adds resolved provider, explicit label and constrained child name to task options."
+        ],
+        [
+          61,
+          81,
+          "code-restatement",
+          "Activation exposes child identity, model-facing name and owned lifetime/result behavior."
+        ],
+        [
+          83,
+          136,
+          "code-restatement",
+          "SubagentStartRequest defines parent, prompt, initial directory, preset, signal and supported model options, structured capture and depth cap."
+        ],
+        [
+          138,
+          144,
+          "code-restatement",
+          "ResolvedSubagentStartRequest adds a required resolved cwd."
+        ],
+        [
+          148,
+          148,
+          "code-restatement",
+          "Only spawn accepts an independent preset; fork and omission inherit the parent's composition."
+        ],
+        [
+          150,
+          150,
+          "code-restatement",
+          "A local child's initial model selection is durable and ordered after inherited history; later updates do not rewrite the identity descriptor."
+        ],
+        [
+          152,
+          152,
+          "code-restatement",
+          "Manager owns a single live activation, capacity, input and teardown; capture seals that activation input and later resume does not inherit the schema."
+        ],
+        [
+          154,
+          175,
+          "code-restatement",
+          "Continuable preparation receives the reserved identity and initial creation facts, not ongoing handle ownership."
+        ],
+        [
+          177,
+          193,
+          "code-restatement",
+          "Provider returns detached creation data only; manager retains Agent, delivery, result and disposal capability."
+        ],
+        [
+          197,
+          197,
+          "mechanically-enforceable",
+          "Name resolution should return ids without authority, reject unknown slash paths and preserve reachable tree naming separately from Session identities."
+        ],
+        [
+          199,
+          207,
+          "code-restatement",
+          "SubagentMemberNames reports self and optional direct creator names."
+        ],
+        [
+          211,
+          211,
+          "mechanically-enforceable",
+          "Message admission must recheck the exact live sender and common root; external runs cannot accept follow-up and handle disposal must not drain unrelated activations."
+        ],
+        [
+          213,
+          213,
+          "mechanically-enforceable",
+          "Model-change admission checks user or exact live ancestor authority and shares image admission lock; maintenance restore must not run a task or emit completion."
+        ],
+        [
+          215,
+          224,
+          "code-restatement",
+          "AgentMessageSource gives a relay-form durable attribution to actual sender Session."
+        ],
+        [
+          226,
+          245,
+          "code-restatement",
+          "Completion-source metadata distinguishes the manager's observed settlement from content chosen by an agent relay sender."
+        ],
+        [
+          247,
+          253,
+          "code-restatement",
+          "SubagentSendMessageOptions requires a cancellation signal."
+        ],
+        [
+          255,
+          264,
+          "code-restatement",
+          "Control authority distinguishes trusted user host operation from an exact live ancestor handle."
+        ],
+        [
+          266,
+          275,
+          "code-restatement",
+          "The model selection request identifies child, provider/model and requested selection details."
+        ],
+        [
+          277,
+          282,
+          "code-restatement",
+          "Selection receipt reports the effective ModelSelection."
+        ],
+        [
+          286,
+          286,
+          "code-restatement",
+          "Parent catalog records membership without execution status; caller-delivery external runs are caller-owned and only continuable children support agent controls."
+        ],
+        [
+          290,
+          290,
+          "code-restatement",
+          "External backend handle remains owned until disposal; cleanup failure rejects disposal without overwriting captured results."
+        ],
+        [
+          292,
+          323,
+          "code-restatement",
+          "SubagentResult reports final assistant content and structured output, stop reason and bounded diagnostics."
+        ],
+        [
+          325,
+          344,
+          "code-restatement",
+          "The merge-extensible stop-reason map requires consumers to tolerate unknown provider variants."
+        ],
+        [
+          346,
+          371,
+          "code-restatement",
+          "SubagentRun is the backend lifetime/result handle, separating result availability from manager-awaited cleanup."
+        ],
+        [
+          375,
+          375,
+          "code-restatement",
+          "Manager owns startup and admission for both prepared local Agent handles and single external run handles; only local runs expose inbox admission."
+        ],
+        [
+          377,
+          430,
+          "code-restatement",
+          "SubagentProvider is a trusted concurrent backend contract with isolated operation state, flags and either local preparation or external execution."
+        ],
+        [
+          434,
+          434,
+          "code-restatement",
+          "list_agents running/inactive is a momentary observation, not task completion or future messaging assurance."
+        ],
+        [
+          436,
+          436,
+          "code-restatement",
+          "Discovery reads parent-owned projection without child-log or corpus scans and releases scoped observations; missing projections are unavailable rather than empty."
+        ],
+        [
+          438,
+          438,
+          "code-restatement",
+          "Stable preorder traversal visits each reachable catalog once, skips cycles and external leaves, diagnoses per-branch failures and rejects root failure."
+        ],
+        [
+          440,
+          450,
+          "code-restatement",
+          "Descendant rows extend catalog entries with the owning parent, root-relative edge distance and optional fully named path."
+        ],
+        [
+          454,
+          454,
+          "mechanically-enforceable",
+          "The begin marker delimits generated subagent service material."
+        ],
+        [
+          456,
+          456,
+          "mechanically-enforceable",
+          "The cordis-surface anchor identifies the generated API section."
+        ],
+        [
+          460,
+          460,
+          "mechanically-enforceable",
+          "Doc-sync verifies source-derived signatures/JSDoc and localized cross-links."
+        ],
+        [
+          462,
+          462,
+          "mechanically-enforceable",
+          "The child model-selection config anchor identifies settings."
+        ],
+        [
+          466,
+          466,
+          "code-restatement",
+          "One Host setting owns authorized explicit child routes and the default child route across Sessions."
+        ],
+        [
+          468,
+          484,
+          "code-restatement",
+          "The generated model config samples live routes and reports invalid enabled settings instead of using stale defaults."
+        ],
+        [
+          486,
+          486,
+          "mechanically-enforceable",
+          "Model selection source points to tool-subagent/src/model-selection-settings.ts."
+        ],
+        [
+          488,
+          488,
+          "mechanically-enforceable",
+          "The ctxsubagents--subagentruntime anchor identifies the service."
+        ],
+        [
+          492,
+          492,
+          "code-restatement",
+          "SubagentRuntime combines provider registration, managed activations, durable discovery and local messaging."
+        ],
+        [
+          494,
+          702,
+          "code-restatement",
+          "Generated operations cover limits, provider registration/resolution, activation lifetime, tree discovery, exact-sender messaging and authorized child model control."
+        ],
+        [
+          704,
+          704,
+          "mechanically-enforceable",
+          "Runtime type links point to core Agent/ModelSelection/SessionId and streaming ContentBlock/MessageId."
+        ],
+        [
+          706,
+          706,
+          "mechanically-enforceable",
+          "The runtime source link resolves to subagent/src/index.ts."
+        ],
+        [
+          708,
+          708,
+          "mechanically-enforceable",
+          "The subagent-events anchor identifies lifecycle and provider events."
+        ],
+        [
+          712,
+          712,
+          "mechanically-enforceable",
+          "The subagentend--emit anchor identifies child settlement."
+        ],
+        [
+          716,
+          716,
+          "code-restatement",
+          "Child completion uses the same tree-root scoped carrier as publication."
+        ],
+        [
+          718,
+          727,
+          "code-restatement",
+          "The generated end signature exposes scoped logical lifecycle facts, not a child control handle."
+        ],
+        [
+          729,
+          729,
+          "mechanically-enforceable",
+          "The end event's Scoped type points to scope.md."
+        ],
+        [
+          731,
+          731,
+          "mechanically-enforceable",
+          "The end event source link resolves to subagent/src/index.ts."
+        ],
+        [
+          733,
+          733,
+          "mechanically-enforceable",
+          "The subagentprovider-added--emit anchor addresses registration."
+        ],
+        [
+          737,
+          737,
+          "code-restatement",
+          "Provider-added follows a registry provider becoming resolvable."
+        ],
+        [
+          739,
+          746,
+          "code-restatement",
+          "The provider-added emit carries the SubagentProvider descriptor."
+        ],
+        [
+          748,
+          748,
+          "mechanically-enforceable",
+          "Provider-added source link points to subagent/src/index.ts."
+        ],
+        [
+          750,
+          750,
+          "mechanically-enforceable",
+          "The subagentprovider-removed--emit anchor identifies withdrawal."
+        ],
+        [
+          754,
+          754,
+          "code-restatement",
+          "Provider removal does not withdraw accepted run ownership from holders."
+        ],
+        [
+          756,
+          763,
+          "code-restatement",
+          "The provider-removed emit carries only the provider name."
+        ],
+        [
+          765,
+          765,
+          "mechanically-enforceable",
+          "Provider-removed source link points to subagent/src/index.ts."
+        ],
+        [
+          767,
+          767,
+          "mechanically-enforceable",
+          "The subagentstart--emit anchor identifies child publication."
+        ],
+        [
+          771,
+          771,
+          "code-restatement",
+          "Live in-process children resolve during the start event; root-scoped observers see paired activations."
+        ],
+        [
+          773,
+          784,
+          "code-restatement",
+          "The generated start signature uses a Scoped tree-root carrier and publishes child info after backend establishment."
+        ],
+        [
+          786,
+          786,
+          "mechanically-enforceable",
+          "The start event's Scoped type links to scope.md."
+        ],
+        [
+          788,
+          789,
+          "mechanically-enforceable",
+          "The final subagent source link and generator end marker close the catalog."
+        ]
+      ]
+    }
+  ]
+}

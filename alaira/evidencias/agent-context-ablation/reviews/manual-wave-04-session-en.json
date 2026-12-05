@@ -1,0 +1,994 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/session.md",
+      "blob": "4491afefc09cfa5d7ee958cf8feec9c12159d95b",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Validate the Chinese counterpart's relative link; translation consistency is independent."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The ownership boundary between in-memory model and durability is useful onboarding; replay purity and append-only behavior are independently testable."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Check that the core Session types source path resolves at the audited commit."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Derive the event list and surface badges from merged declarations; compile fixture plugin additions and verify the persistence catalog is fresh."
+        ],
+        [
+          13,
+          18,
+          "code-restatement",
+          "The UserMessage role specialization is a mirrored type-equiv declaration; check it from source."
+        ],
+        [
+          20,
+          174,
+          "code-restatement",
+          "The SessionEventMap payload inventory and JSDoc are source mirrors; only runtime lifecycle semantics such as settlement and canonical seq need behavioral probes."
+        ],
+        [
+          176,
+          176,
+          "mechanically-enforceable",
+          "Verify prompt/injection/steering share frozen identity across admission and inbox delivery without leaking routing state into the durable event."
+        ],
+        [
+          178,
+          178,
+          "mechanically-enforceable",
+          "Preserve the explicit request/header anchor or repair inbound fragment references."
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "Test request reconstruction for every header reason and startsSeries combination; system node updates and unchanged retries must not incorrectly replace the snapshot."
+        ],
+        [
+          184,
+          203,
+          "code-restatement",
+          "EpochHeader call config, defaults, tools and reserved system key restate the source type."
+        ],
+        [
+          205,
+          205,
+          "mechanically-enforceable",
+          "canonical-envelopes.spec.ts is the relevant contract test; include noncanonical empty fields at append, seed and current read separately from supported migrations."
+        ],
+        [
+          209,
+          209,
+          "mechanically-enforceable",
+          "Probe requestContext incremental folding, reroute records and clearing omitted optional values independently of request-header decisions."
+        ],
+        [
+          211,
+          223,
+          "code-restatement",
+          "The route context identity and optional capacity/update shape mirror the RequestContext interface."
+        ],
+        [
+          227,
+          227,
+          "mechanically-enforceable",
+          "Verify type discrimination with a compile test, and runtime seq contiguity and time semantics separately."
+        ],
+        [
+          229,
+          232,
+          "code-restatement",
+          "SessionSeq is the existing-event branded type, not an additional constraint in prose."
+        ],
+        [
+          234,
+          237,
+          "code-restatement",
+          "SessionLogOffset mirrors the gap/boundary brand rather than the occupied-event brand."
+        ],
+        [
+          239,
+          242,
+          "code-restatement",
+          "SessionSeqCursor mirrors the branded-inclusive-watermark union with -1."
+        ],
+        [
+          244,
+          247,
+          "code-restatement",
+          "OptionalSessionSeq mirrors explicit nullability in the type system."
+        ],
+        [
+          249,
+          249,
+          "mechanically-enforceable",
+          "sequence-types.spec.ts is the seam for invalid numeric admissions including -0; a compile test should prevent unbranded arithmetic reuse."
+        ],
+        [
+          251,
+          289,
+          "code-restatement",
+          "SessionEvent's discriminated mapped union and surface metadata conditionals mirror source; runtime unknown/ignorable handling needs separate fixtures."
+        ],
+        [
+          291,
+          291,
+          "mechanically-enforceable",
+          "Compile a consumer against an augmented SessionEventMap and reject exhaustive assertNever handling of events that plugins may add."
+        ],
+        [
+          293,
+          293,
+          "mechanically-enforceable",
+          "Probe runtime eligibility and opacity of unknown envelopes, earlier unique complete citations, and error metadata allowed only with isError."
+        ],
+        [
+          295,
+          295,
+          "mechanically-enforceable",
+          "Preserve the surface-types cross-page fragment while simplifying prose."
+        ],
+        [
+          299,
+          299,
+          "mechanically-enforceable",
+          "Test the special head system node replacement constraint separately from the declared list of surface-producing events."
+        ],
+        [
+          303,
+          316,
+          "code-restatement",
+          "The SurfaceEventType variant list is a mirrored source union, suitable for derivation during docs build."
+        ],
+        [
+          320,
+          337,
+          "code-restatement",
+          "SurfaceOp's discriminated append/replace shape is a source mirror; replacement semantics need behavior tests."
+        ],
+        [
+          339,
+          339,
+          "mechanically-enforceable",
+          "surface.spec.ts is the right contract suite; exercise replacement in surface order when its seqs are not numerically ordered, and equal endpoints."
+        ],
+        [
+          343,
+          357,
+          "code-restatement",
+          "SurfaceIntent's assistant citation exclusion and optional earlier seq list repeat the source generic."
+        ],
+        [
+          359,
+          359,
+          "mechanically-enforceable",
+          "Compile append surfaces and verify transcript versus model history with a replacement; humans should retain append-origin entries shadowed from the model."
+        ],
+        [
+          361,
+          361,
+          "mechanically-enforceable",
+          "Compile reject assistant sourceEventSeqs and runtime-check empty source arrays for permitted event families."
+        ],
+        [
+          363,
+          363,
+          "mechanically-enforceable",
+          "Preserve or update inbound links to plugin-owned-message-projections."
+        ],
+        [
+          366,
+          366,
+          "mechanically-enforceable",
+          "message-projections.spec.ts is a behavioral seam for interpreter registration/unload, restore and detached folding, immutable updates and generation; validate annotation/catalog coverage independently."
+        ],
+        [
+          368,
+          380,
+          "code-restatement",
+          "SessionMessageProjectionContext is the source-owned read-only history window and projection map, mirrored as type-equiv."
+        ],
+        [
+          382,
+          397,
+          "code-restatement",
+          "SessionMessageProjection's event/decision interface repeats the source contract; immutability and retained message identity need probes."
+        ],
+        [
+          401,
+          401,
+          "mechanically-enforceable",
+          "Exercise stable read-only live surface identity and atomic rejection of invalid appends through the same manager."
+        ],
+        [
+          403,
+          403,
+          "mechanically-enforceable",
+          "Fold an absolute nonzero contiguous window and reject any replacement crossing its absent head."
+        ],
+        [
+          405,
+          412,
+          "code-restatement",
+          "SystemSurfaceNode repeats the type with its isEmpty meaning; runtime empty block distinction belongs in a fixture."
+        ],
+        [
+          414,
+          426,
+          "code-restatement",
+          "SessionSurface node, system node and generation properties mirror the source interface."
+        ],
+        [
+          430,
+          430,
+          "mechanically-enforceable",
+          "Compare fold output shadowed sequences against live membership and ensure only committed replacements bump replaceGeneration."
+        ],
+        [
+          432,
+          444,
+          "code-restatement",
+          "SurfaceFoldReplacement copies the exact source shape for declared versus actual shadowed positions."
+        ],
+        [
+          446,
+          456,
+          "code-restatement",
+          "SurfaceFoldResult copies the detached fold schema for current nodes, replacements and projected messages."
+        ],
+        [
+          462,
+          467,
+          "code-restatement",
+          "SessionEventInput is the source-derived conditional tuple type for typed batched appends."
+        ],
+        [
+          469,
+          469,
+          "code-restatement",
+          "The per-member payload pairing and surface-intent conditional are already expressed by SessionEventInput."
+        ],
+        [
+          471,
+          471,
+          "code-restatement",
+          "The public-api block and Cordis generator already separate detached class declaration from store service."
+        ],
+        [
+          473,
+          704,
+          "code-restatement",
+          "This public-api mirror enumerates Session access, restore, append and projection methods; doc-typecheck drift and direct behavioral tests should be authoritative."
+        ],
+        [
+          708,
+          708,
+          "mechanically-enforceable",
+          "derived-cache.spec.ts can probe fresh arrays/deep-frozen shared nodes and cache rebuilding; compare detached deriveEventMessage folding to the cached output."
+        ],
+        [
+          710,
+          710,
+          "mechanically-enforceable",
+          "Verify user content projects byte-for-byte and optional display-only envelopes do not enter a model payload."
+        ],
+        [
+          711,
+          711,
+          "mechanically-enforceable",
+          "Test empty assistant content omits history but preserves timed stream and usage evidence; nonempty content must retain model/provider and applicable adapter state."
+        ],
+        [
+          712,
+          712,
+          "mechanically-enforceable",
+          "Assert tool results project as first-class tool messages with matching tool call identity and unchanged model-facing payload."
+        ],
+        [
+          713,
+          713,
+          "mechanically-enforceable",
+          "Verify injected content projects in chronological order and typed producer metadata remains separate from message content."
+        ],
+        [
+          715,
+          715,
+          "mechanically-enforceable",
+          "Probe log-only events don't project, failed-attempt tokens remain available, committed top-level usage is authoritative when present, and current envelope validation rejects missing route identity."
+        ],
+        [
+          719,
+          719,
+          "code-restatement",
+          "The create/seed primitive and named fork API are discoverable in SessionStore declarations."
+        ],
+        [
+          721,
+          721,
+          "mechanically-enforceable",
+          "fork.spec.ts is the relevant suite; check open-tail closure, clone independence, cwd/seeded metadata and absence of ordinary parentSession."
+        ],
+        [
+          723,
+          723,
+          "mechanically-enforceable",
+          "Distinguish explicit between-turn fork cuts from clipping in subagent tooling; reject explicit open-turn prefixes and retain standalone log-only records at a stable boundary."
+        ],
+        [
+          725,
+          725,
+          "mechanically-enforceable",
+          "Check inbound references to the TurnEndReasonMap anchor before dropping any heading wrapper."
+        ],
+        [
+          729,
+          729,
+          "mechanically-enforceable",
+          "Assert turn trigger omission, admitted input and retries recorded in their own events, idle injection remaining pending, and live versus imported cancellation discrimination."
+        ],
+        [
+          731,
+          734,
+          "code-restatement",
+          "TurnEndCancelCause mirrors the live AgentCancelCause plus coarse imported legacy variant."
+        ],
+        [
+          736,
+          770,
+          "code-restatement",
+          "TurnEndReasonMap variants and structured failure shape mirror the merge-extensible source definition."
+        ],
+        [
+          772,
+          772,
+          "mechanically-enforceable",
+          "Probe later successful continuation does not erase an earlier max-tokens outcome, and that interrupted/forked are produced only by their recovery/seed paths."
+        ],
+        [
+          776,
+          776,
+          "mechanically-enforceable",
+          "Test standalone plugin log events between turns, append seq and durable batching, crash repair of only an actual open tail, and explicit flush when required."
+        ],
+        [
+          778,
+          778,
+          "judgment",
+          "Deciding plugin-owned relations is an ownership choice; regression-test that core admits legitimate between-turn extension events."
+        ],
+        [
+          782,
+          782,
+          "mechanically-enforceable",
+          "Verify tagged fork boundaries precede synthetic tail events, restore marker idempotence, no surface projection, and restrict marker writers if a suitable source check exists."
+        ],
+        [
+          784,
+          784,
+          "mechanically-enforceable",
+          "Probe nested inheritance where the last tagged marker differs from the last marker and validate seeded header consistency at decode."
+        ],
+        [
+          786,
+          786,
+          "judgment",
+          "The marker is evidence of lifecycle ownership, not concurrent-writer liveness. Explaining when a plugin may treat a bracket as ended is distinct from probing individual repair paths."
+        ],
+        [
+          788,
+          788,
+          "mechanically-enforceable",
+          "Assert opening/rehydrating a Session without a user message never changes human-activity ordering."
+        ],
+        [
+          792,
+          792,
+          "code-restatement",
+          "Merge-extensible log-only variants and their exact catalog membership are already represented by SessionEventMap/SurfaceEventType and the generated persistence catalog."
+        ],
+        [
+          794,
+          794,
+          "mechanically-enforceable",
+          "Test correlated node families under shuffled or partial delivery and use stable id types; don't force correlation on unrelated events."
+        ],
+        [
+          796,
+          796,
+          "mechanically-enforceable",
+          "Assert handlerId correlation and separate SessionStart from turn-owned hook events; probe pending context through next normal delivery."
+        ],
+        [
+          800,
+          800,
+          "mechanically-enforceable",
+          "plugin-records type and runtime suites can assert named writes, ignorable plugin namespace and unknown-data reads independently of catalogs."
+        ],
+        [
+          802,
+          810,
+          "code-restatement",
+          "PluginRecordType shows the template literal source constraint; segment grammar is a stronger runtime test."
+        ],
+        [
+          812,
+          820,
+          "code-restatement",
+          "PluginRecordMap mirrors the declaration-merging extension point without turning experimental records into released schemas."
+        ],
+        [
+          822,
+          839,
+          "code-restatement",
+          "PluginRecord mirrors the stored envelope with unknown payload; the producer still owns actual validation before using it."
+        ],
+        [
+          843,
+          843,
+          "mechanically-enforceable",
+          "Round-trip contiguous logs, exact assistant settlements and accepted JSON through a persistence handle; reject lossy payload at append without assuming a backend's framing."
+        ],
+        [
+          845,
+          845,
+          "mechanically-enforceable",
+          "Verify the backend documentation cross-link; it does not independently establish persistence conformance."
+        ],
+        [
+          849,
+          849,
+          "mechanically-enforceable",
+          "Use session-models.host.spec.ts to verify Host-generation directory/default and isolated provider failures independent of any single Session state."
+        ],
+        [
+          851,
+          851,
+          "mechanically-enforceable",
+          "Probe client-relative cwd resolution, unchanged verified handoff to opener, reveal option and distinct invalid/cancel/failure responses in workspace-path contracts."
+        ],
+        [
+          853,
+          853,
+          "mechanically-enforceable",
+          "Verify registered application selection leaves system default untouched and handler discovery occurs only after path verification."
+        ],
+        [
+          857,
+          857,
+          "mechanically-enforceable",
+          "Verify any exclusion short-circuits log reads and acceptance callback; no-match behavior, predicate disposal and throws should each be tested."
+        ],
+        [
+          859,
+          867,
+          "code-restatement",
+          "The upload request identity and optional purpose are mirrored source types."
+        ],
+        [
+          869,
+          876,
+          "code-restatement",
+          "The predicate callback signature/JSDoc duplicate source; sync versus async shape is typable, mutation/purity require stronger checks."
+        ],
+        [
+          878,
+          878,
+          "mechanically-enforceable",
+          "Generated-region boundaries are generator inputs; verify begin and end markers stay balanced rather than deleting only this marker."
+        ],
+        [
+          880,
+          880,
+          "mechanically-enforceable",
+          "Preserve stable cordis-surface anchor when changing generated catalog wrapping."
+        ],
+        [
+          884,
+          884,
+          "code-restatement",
+          "gen-cordis-catalog, verify-cordis-catalog and doc-sync are executable source for generation/freshness workflow and locale path differences."
+        ],
+        [
+          886,
+          886,
+          "mechanically-enforceable",
+          "Generated service anchor must continue to resolve for consumers of the SessionController section."
+        ],
+        [
+          890,
+          890,
+          "code-restatement",
+          "The generated Host description repeats SessionController's source/service registration."
+        ],
+        [
+          892,
+          1091,
+          "code-restatement",
+          "This catalog of SessionController remote methods copies source signatures/JSDoc; regenerate, don't hand-maintain separate resolution, query, mutation and streaming lists."
+        ],
+        [
+          1093,
+          1093,
+          "mechanically-enforceable",
+          "Verify type links for SessionId and SessionSearchRequest resolve to their owners."
+        ],
+        [
+          1095,
+          1095,
+          "mechanically-enforceable",
+          "Check generated SessionController source reference rather than keeping an unmanaged link."
+        ],
+        [
+          1097,
+          1097,
+          "mechanically-enforceable",
+          "Check the generated upload contributor service anchor and fragment consumers."
+        ],
+        [
+          1101,
+          1101,
+          "code-restatement",
+          "Incremental contributor and exclusions are the owning SessionLogDeepSeek registration description."
+        ],
+        [
+          1103,
+          1113,
+          "code-restatement",
+          "registerExclusion signature and JSDoc are generated source; short-circuit and disposer semantics need actual tests."
+        ],
+        [
+          1115,
+          1115,
+          "mechanically-enforceable",
+          "Validate the generated session-log-deepseek implementation path."
+        ],
+        [
+          1117,
+          1117,
+          "mechanically-enforceable",
+          "Preserve or update ctxsessions--sessionstore fragment consumers when removing wrappers."
+        ],
+        [
+          1121,
+          1121,
+          "code-restatement",
+          "The in-memory store key restates ctx.sessions registration."
+        ],
+        [
+          1123,
+          1123,
+          "mechanically-enforceable",
+          "Test store-only appends perform no persistence and that lifecycle-owned sessions get a writer before durable work."
+        ],
+        [
+          1125,
+          1260,
+          "code-restatement",
+          "The SessionStore registration, lifecycle, flush, lookup and fork declarations are generated source; lifecycle order is tested through owning behavior rather than duplicated signatures."
+        ],
+        [
+          1262,
+          1262,
+          "mechanically-enforceable",
+          "Resolve all three generated options/identity links from this catalog entry."
+        ],
+        [
+          1264,
+          1264,
+          "mechanically-enforceable",
+          "Check that this generated store entry's implementation reference resolves."
+        ],
+        [
+          1266,
+          1266,
+          "mechanically-enforceable",
+          "Maintain the API Session events group fragment explicitly if the wrapper changes."
+        ],
+        [
+          1270,
+          1270,
+          "mechanically-enforceable",
+          "Verify inbound fragment resolution for the generated activity-event anchor."
+        ],
+        [
+          1274,
+          1274,
+          "code-restatement",
+          "The user-authored durable activity description matches source event JSDoc."
+        ],
+        [
+          1276,
+          1284,
+          "code-restatement",
+          "The activity event's SessionId/time signature and emit mode are generated source."
+        ],
+        [
+          1286,
+          1286,
+          "mechanically-enforceable",
+          "Resolve the SessionId type reference from the activity event."
+        ],
+        [
+          1288,
+          1288,
+          "mechanically-enforceable",
+          "Check activity source link to session-controller types."
+        ],
+        [
+          1290,
+          1290,
+          "mechanically-enforceable",
+          "Preserve the generated added-event fragment while changing layout."
+        ],
+        [
+          1294,
+          1294,
+          "code-restatement",
+          "Visibility, Agent create/dispose and consumer upsert describe source event behavior already exposed in the generated catalog."
+        ],
+        [
+          1296,
+          1304,
+          "code-restatement",
+          "The added event's summary payload and emit mode are a generated declaration mirror."
+        ],
+        [
+          1306,
+          1306,
+          "mechanically-enforceable",
+          "Validate the added event source link to controller event declarations."
+        ],
+        [
+          1308,
+          1308,
+          "mechanically-enforceable",
+          "Preserve or verify the prompt-admission waterfall fragment."
+        ],
+        [
+          1312,
+          1312,
+          "mechanically-enforceable",
+          "Verify Host-derived identity cannot be supplied through prompt data, and a rejected waterfall listener prevents an inbox enqueue."
+        ],
+        [
+          1314,
+          1324,
+          "code-restatement",
+          "The admission waterfall signature including validated identity, invocation and next is generated; tests prove its contract."
+        ],
+        [
+          1326,
+          1326,
+          "mechanically-enforceable",
+          "Check both RemoteInvocation and SessionId links used by the admission entry."
+        ],
+        [
+          1328,
+          1328,
+          "mechanically-enforceable",
+          "Validate the admission hook's owning implementation reference."
+        ],
+        [
+          1330,
+          1330,
+          "mechanically-enforceable",
+          "Preserve the generated error event anchor or reroute incoming links."
+        ],
+        [
+          1334,
+          1334,
+          "code-restatement",
+          "Out-of-turn Agent failure is the source catalog's description of api-session/error."
+        ],
+        [
+          1336,
+          1344,
+          "code-restatement",
+          "The emitted error event signature and safe message parameter duplicate the generated source type."
+        ],
+        [
+          1346,
+          1346,
+          "mechanically-enforceable",
+          "Resolve SessionId type link for the error entry independently of source path."
+        ],
+        [
+          1348,
+          1348,
+          "mechanically-enforceable",
+          "Verify the source path for the error event."
+        ],
+        [
+          1350,
+          1350,
+          "mechanically-enforceable",
+          "Check fragment stability for the generated live-registry removal event."
+        ],
+        [
+          1354,
+          1354,
+          "code-restatement",
+          "A Session leaving the live registry is the event declaration's source description."
+        ],
+        [
+          1356,
+          1363,
+          "code-restatement",
+          "The removal event's SessionId and emit mode mirror the generated declaration."
+        ],
+        [
+          1365,
+          1365,
+          "mechanically-enforceable",
+          "Verify the removal payload's SessionId reference resolves."
+        ],
+        [
+          1367,
+          1367,
+          "mechanically-enforceable",
+          "Verify the removal event declaration source link."
+        ],
+        [
+          1369,
+          1369,
+          "mechanically-enforceable",
+          "Preserve the generated running-status anchor."
+        ],
+        [
+          1373,
+          1373,
+          "code-restatement",
+          "A running-state change is already described by status event JSDoc."
+        ],
+        [
+          1375,
+          1383,
+          "code-restatement",
+          "The status event SessionId and boolean running payload duplicate the source declaration."
+        ],
+        [
+          1385,
+          1385,
+          "mechanically-enforceable",
+          "Check the status entry's SessionId type reference."
+        ],
+        [
+          1387,
+          1387,
+          "mechanically-enforceable",
+          "Resolve the status declaration source path."
+        ],
+        [
+          1389,
+          1389,
+          "mechanically-enforceable",
+          "Verify generated view-opened parallel anchor and its inbound references."
+        ],
+        [
+          1393,
+          1393,
+          "mechanically-enforceable",
+          "view-opened.host.spec.ts is the seam for ordinary/subagent authorization, already-live follow and detached observer failures that must not block the baseline."
+        ],
+        [
+          1395,
+          1405,
+          "code-restatement",
+          "The view-opened parallel callback's SessionAddress and baseline are source-generated; follow timing belongs in tests."
+        ],
+        [
+          1407,
+          1407,
+          "mechanically-enforceable",
+          "Validate both linked address and projection baseline types for view-opened."
+        ],
+        [
+          1409,
+          1409,
+          "mechanically-enforceable",
+          "Verify the generated view-opened event types source reference."
+        ],
+        [
+          1411,
+          1411,
+          "mechanically-enforceable",
+          "Preserve the core Session events group fragment distinct from API-Sessions."
+        ],
+        [
+          1415,
+          1415,
+          "mechanically-enforceable",
+          "Validate the session/created event anchor after catalog regeneration."
+        ],
+        [
+          1419,
+          1419,
+          "mechanically-enforceable",
+          "Test read-only synchronous creation, rollback and deferred detach, promise rejection not vetoing later, and scoped dispatch; use preparation/scoped suites as seams."
+        ],
+        [
+          1421,
+          1435,
+          "code-restatement",
+          "The scoped created event and emit mode JSDoc/signature are generated source."
+        ],
+        [
+          1437,
+          1437,
+          "mechanically-enforceable",
+          "Resolve Scoped type cross-link for creation."
+        ],
+        [
+          1439,
+          1439,
+          "mechanically-enforceable",
+          "Verify creation event source reference to core/session."
+        ],
+        [
+          1441,
+          1441,
+          "mechanically-enforceable",
+          "Maintain stable session/disposed emit fragment for links."
+        ],
+        [
+          1445,
+          1445,
+          "mechanically-enforceable",
+          "Verify one disposal after announced removal/rollback, none after unannounced entry, and exception containment and scope in tests."
+        ],
+        [
+          1447,
+          1457,
+          "code-restatement",
+          "Source-owned scoped disposal event and emit mode already populate the generated catalog."
+        ],
+        [
+          1459,
+          1459,
+          "mechanically-enforceable",
+          "Check Scoped type cross-link for disposal."
+        ],
+        [
+          1461,
+          1461,
+          "mechanically-enforceable",
+          "Validate disposal event owning source link."
+        ],
+        [
+          1463,
+          1463,
+          "mechanically-enforceable",
+          "Verify the session/event emit anchor on regenerated pages."
+        ],
+        [
+          1467,
+          1467,
+          "mechanically-enforceable",
+          "Test listener snapshot timing, atomic append visibility, batch member reporting, exception containment and sibling-scope isolation."
+        ],
+        [
+          1469,
+          1484,
+          "code-restatement",
+          "The emitted post-commit event callback and comments reproduce the generated source declaration."
+        ],
+        [
+          1486,
+          1486,
+          "mechanically-enforceable",
+          "Resolve Scoped type destination in append-event entry."
+        ],
+        [
+          1488,
+          1488,
+          "mechanically-enforceable",
+          "Verify append event source link."
+        ],
+        [
+          1490,
+          1490,
+          "mechanically-enforceable",
+          "Maintain the parallel flush anchor and any inbound fragments."
+        ],
+        [
+          1494,
+          1494,
+          "mechanically-enforceable",
+          "Test awaiting all flush listeners in owner scope even when one rejects; no next/waterfall contract applies."
+        ],
+        [
+          1496,
+          1505,
+          "code-restatement",
+          "The flush event callback and parallel mode are a generated source mirror."
+        ],
+        [
+          1507,
+          1507,
+          "mechanically-enforceable",
+          "Check Scoped type link specifically in flush entry."
+        ],
+        [
+          1509,
+          1509,
+          "mechanically-enforceable",
+          "Validate flush event source path."
+        ],
+        [
+          1511,
+          1511,
+          "mechanically-enforceable",
+          "Preserve the generated timeline-events group fragment."
+        ],
+        [
+          1515,
+          1515,
+          "mechanically-enforceable",
+          "Verify timeline installation event fragment after generation."
+        ],
+        [
+          1519,
+          1519,
+          "mechanically-enforceable",
+          "Probe nearest-scope Timeline ownership and collection of each eligible installation without sibling discovery."
+        ],
+        [
+          1521,
+          1531,
+          "code-restatement",
+          "The Timeline installation event's Scoped Agent carrier and accumulator are source-generated."
+        ],
+        [
+          1533,
+          1533,
+          "mechanically-enforceable",
+          "Verify Agent and Scoped links for Timeline installation resolve independently."
+        ],
+        [
+          1535,
+          1535,
+          "mechanically-enforceable",
+          "Check the Timeline delegation implementation reference."
+        ],
+        [
+          1537,
+          1537,
+          "mechanically-enforceable",
+          "Preserve or rewire inbound references to Timeline priority event anchor."
+        ],
+        [
+          1541,
+          1541,
+          "mechanically-enforceable",
+          "Test saved user edits crossing P0 emit, and equivalent model patches do not emit."
+        ],
+        [
+          1543,
+          1550,
+          "code-restatement",
+          "The Timeline priority callback signature and event mode are source-generated."
+        ],
+        [
+          1552,
+          1553,
+          "mechanically-enforceable",
+          "Verify the Timeline storage source link and closing marker as part of the generated region contract."
+        ]
+      ]
+    }
+  ]
+}

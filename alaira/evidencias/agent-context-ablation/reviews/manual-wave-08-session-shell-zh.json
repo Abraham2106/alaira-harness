@@ -1,0 +1,3238 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/ptc-runtime.zh.md",
+      "blob": "b9e53849779d2e15f017e6ba73fd9f0c37c73fa8",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Bilingual link is reader navigation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "PTC provider execution is optional and separate from loop ownership; useful domain categorization."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "PTC type source pointer provides source evidence."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Test resolve normalizes defaults and capped/unbounded deadline, rejects unsupported options before run and hands off explicit spec."
+        ],
+        [
+          13,
+          55,
+          "code-restatement",
+          "PtcRunRequest declaration owns program, binding and optional execution fields."
+        ],
+        [
+          57,
+          65,
+          "code-restatement",
+          "PtcRunSpec type requires resolved cwd and deadline selection."
+        ],
+        [
+          67,
+          77,
+          "code-restatement",
+          "PtcRunSandbox records mode, denial and enforcement completeness separately in source."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Result success cannot establish isolation; threat-model caution differs from failure field schema."
+        ],
+        [
+          81,
+          109,
+          "code-restatement",
+          "PtcRunResult source owns declared result fields and program-error reporting."
+        ],
+        [
+          111,
+          114,
+          "code-restatement",
+          "ProgramFormat union defines function-body, REPL, script and scoped REPL."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Use harmless syntax/state fixtures to compare top-level evaluation and retained binding scope across formats."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Verify namespace async bindings, lossless JSON, host descriptors and provider-local size limits in mock runtime."
+        ],
+        [
+          122,
+          139,
+          "code-restatement",
+          "Binding rejection class type specifies name and memberNameProperty in source."
+        ],
+        [
+          141,
+          162,
+          "code-restatement",
+          "BindingNamespace source defines string-named functions and safe handling contracts."
+        ],
+        [
+          164,
+          167,
+          "code-restatement",
+          "PtcJsonValue recursive union already defines allowed JSON forms."
+        ],
+        [
+          169,
+          182,
+          "code-restatement",
+          "PtcBindingFunction source declaration defines host-call shape and supported returned descriptors."
+        ],
+        [
+          184,
+          184,
+          "mechanically-enforceable",
+          "Check unchanged object displays host-provided inspection text, mutated value doesn't, and no descriptor leaks to program properties."
+        ],
+        [
+          186,
+          186,
+          "mechanically-enforceable",
+          "Test original container presentation and image attachment field separately with dummy stored image descriptor."
+        ],
+        [
+          188,
+          203,
+          "code-restatement",
+          "PtcInspectableValue public declaration mirrors class fields and constructor contract."
+        ],
+        [
+          207,
+          207,
+          "mechanically-enforceable",
+          "Assert emissions maintain per-source order and exact text boundaries, without a cross-channel order assumption."
+        ],
+        [
+          209,
+          224,
+          "code-restatement",
+          "PtcImage class signature owns absolute execution path and attachment metadata."
+        ],
+        [
+          226,
+          229,
+          "code-restatement",
+          "PtcOutput union owns text fragments and image refs."
+        ],
+        [
+          231,
+          231,
+          "mechanically-enforceable",
+          "Taxonomy fixture should distinguish exception, deadline, abort and substrate failures without collapsing outcomes."
+        ],
+        [
+          233,
+          254,
+          "code-restatement",
+          "Ptc error type and dedicated outcome kinds come from source declaration."
+        ],
+        [
+          258,
+          258,
+          "code-restatement",
+          "Runtime source owns resolve/run, declared syntax instructions and timeout characteristics."
+        ],
+        [
+          260,
+          260,
+          "code-restatement",
+          "Generated catalog marker only delimits API text."
+        ],
+        [
+          262,
+          262,
+          "code-restatement",
+          "Cordis anchor supports surface navigation."
+        ],
+        [
+          266,
+          266,
+          "code-restatement",
+          "Catalog generation and freshness verification determine source evidence."
+        ],
+        [
+          268,
+          268,
+          "code-restatement",
+          "PtcRuntime abstract-service anchor labels subsection."
+        ],
+        [
+          272,
+          272,
+          "code-restatement",
+          "Source-generated summary repeats contract rejection, state isolation and binding bridge responsibilities."
+        ],
+        [
+          274,
+          313,
+          "code-restatement",
+          "Generated runtime signatures mirror owner release, resolve and run APIs."
+        ],
+        [
+          315,
+          316,
+          "code-restatement",
+          "Final source pointer and end marker delimit abstract seam."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/scope.zh.md",
+      "blob": "c48858d6ba11a8fb3008ee989f74820b04fbde3b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Locale switch routes readers to paired docs."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Shared visibility vs lifetime ownership, and library rather than service, are architecture boundaries."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Index and store links identify authoritative modules."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Identity/carrier anchor is navigational."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use distinct same-shape objects to verify reference comparison and opaque scope identity."
+        ],
+        [
+          15,
+          18,
+          "code-restatement",
+          "ScopeKey source alias defines object identity type."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Scoped brand and route-only receiver are expressed by source API and explicit event subject arguments."
+        ],
+        [
+          22,
+          29,
+          "code-restatement",
+          "Scoped<T> definition already denies dependence on the subject's fields."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Test that raw disposer identity preserves ordered composite teardown and public dispose waits for quiescence under races."
+        ],
+        [
+          35,
+          45,
+          "code-restatement",
+          "Scope interface provides ctx/rawDispose/dispose fields in source."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Fixture multiple sibling tables to prove scoped layer is collected only when all are empty."
+        ],
+        [
+          51,
+          57,
+          "code-restatement",
+          "ScopeLayer isEmpty signature already defines aggregate criterion interface."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Verify absent reads don't allocate and scoped shadowing plus insertion order drive merged output."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Iterator fixture can test equal anonymous values unique, live changes visible until clearing, and old iterator isolated thereafter."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/session-projection.zh.md",
+      "blob": "675d49b5751788db3fae264bda26561bdf005223",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Locale link provides reader choice."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Keep the distinction between domain-owned Host folds, registry drive and client carrier; rendering is not a registry responsibility."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Projection index link is canonical source navigation."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Probe retained reader after unregistering with new durable events, without restoring publication, and enforce readiness before reading."
+        ],
+        [
+          11,
+          36,
+          "code-restatement",
+          "ProjectionHandle declaration owns borrowed synchronous state and release API."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Compatibility link helps migration readers distinguish deprecated operations from new usage."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Exercise exact-session bound reader, unregister/live updates and synchronous failure without leaking domain state publicly."
+        ],
+        [
+          44,
+          44,
+          "code-restatement",
+          "ProjectionDefinition source types define schema-inferred Host state and optional typed wire projection."
+        ],
+        [
+          46,
+          106,
+          "code-restatement",
+          "Generated-equivalence source declaration includes deterministic apply, validation and view schema."
+        ],
+        [
+          108,
+          108,
+          "mechanically-enforceable",
+          "Differential replay from checkpoint plus tail must equal full deterministic fold with complete read models."
+        ],
+        [
+          112,
+          124,
+          "code-restatement",
+          "ProjectionSnapshot type owns single watermark and nullable initial cut."
+        ],
+        [
+          126,
+          138,
+          "code-restatement",
+          "ProjectionChangeListener declaration gives per-unit key/value and event seq."
+        ],
+        [
+          140,
+          153,
+          "code-restatement",
+          "Event-level listener type owns grouped registration-ordered changes per committed event."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "Read snapshot in the same causal cut as associated history page and verify no unrelated view computations from stateOf."
+        ],
+        [
+          159,
+          159,
+          "mechanically-enforceable",
+          "Compile-test excluded-key marks against wire summary false and nullable value typing; runtime excludes only configured keys."
+        ],
+        [
+          161,
+          161,
+          "mechanically-enforceable",
+          "Probe stable summary-key Set across unchanged registrations and assert both readers consume the same selection without cloning."
+        ],
+        [
+          163,
+          163,
+          "mechanically-enforceable",
+          "Test summary/open snapshot/checkpoint return exact wire subsets and never evaluate excluded or Host-only views unnecessarily."
+        ],
+        [
+          167,
+          167,
+          "code-restatement",
+          "Pure-type versus service declaration locations follow source-module boundaries."
+        ],
+        [
+          169,
+          181,
+          "code-restatement",
+          "Summary exclusion wrapper is source-level type marker."
+        ],
+        [
+          183,
+          191,
+          "code-restatement",
+          "Conditional stripping and retained null definition are owned by SessionProjectionViewValue."
+        ],
+        [
+          193,
+          198,
+          "code-restatement",
+          "Mapped SessionProjectionViewValues already supplies keyed wire values."
+        ],
+        [
+          200,
+          210,
+          "code-restatement",
+          "NonNullable-based excluded key extraction is direct type restatement."
+        ],
+        [
+          212,
+          220,
+          "code-restatement",
+          "SummaryValues Omit type defines excluded keys mechanically."
+        ],
+        [
+          222,
+          231,
+          "code-restatement",
+          "ProjectionKeySelection source union owns readonly array/Set distinction."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "Exercise single registry subscription, late unit/session initialization and cached watermarks by counting fold invocations on committed events."
+        ],
+        [
+          237,
+          237,
+          "code-restatement",
+          "Generated opening marker delimits catalog."
+        ],
+        [
+          239,
+          239,
+          "code-restatement",
+          "Cordis surface anchor provides section navigation."
+        ],
+        [
+          243,
+          243,
+          "code-restatement",
+          "Generator/freshness commands are script-owned metadata."
+        ],
+        [
+          245,
+          245,
+          "code-restatement",
+          "Projection cache anchor identifies generated service."
+        ],
+        [
+          249,
+          249,
+          "code-restatement",
+          "Cache intro repeats source JSDoc of write-behind trigger points and cold transition."
+        ],
+        [
+          251,
+          326,
+          "code-restatement",
+          "Cache source API owns lifecycle identity, stored rows and zero-I/O listing declarations."
+        ],
+        [
+          328,
+          328,
+          "code-restatement",
+          "Cache type links are generated supporting references."
+        ],
+        [
+          330,
+          330,
+          "code-restatement",
+          "Projection-cache implementation link gives source evidence."
+        ],
+        [
+          332,
+          332,
+          "code-restatement",
+          "Registry anchor names separate generated service."
+        ],
+        [
+          336,
+          336,
+          "code-restatement",
+          "Registry drive summary is generated from source service docs."
+        ],
+        [
+          338,
+          493,
+          "code-restatement",
+          "Registry API signatures mirror registration, snapshots, listeners and read surfaces."
+        ],
+        [
+          495,
+          495,
+          "code-restatement",
+          "Registry event/header type references add no runtime rule."
+        ],
+        [
+          497,
+          498,
+          "code-restatement",
+          "Source pointer and closing marker delimit generated registry surface."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/session-query.zh.md",
+      "blob": "e8740f0062acda79c6ce0b25c2151c20a002d116",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language selector changes reading locale."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Explain Service Definition versus search backend ownership beyond the data shapes."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Source types pointer is source evidence only."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Compare listing and event classification for both live and inactive fixture sources against the actual foldSurface."
+        ],
+        [
+          13,
+          16,
+          "code-restatement",
+          "SessionEventSurface type directly supplies classification vocabulary."
+        ],
+        [
+          18,
+          30,
+          "code-restatement",
+          "SessionRecord source definition exposes cloned header and source availability."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Complete preflight snapshot versus one exact surface read is a caller usage distinction not a continuing subscription."
+        ],
+        [
+          34,
+          44,
+          "code-restatement",
+          "SessionLogSnapshot declaration owns detached log and inherited count."
+        ],
+        [
+          46,
+          58,
+          "code-restatement",
+          "Surface snapshot declaration provides atomic header/surface shape."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Test batch title order, duplicate-id handling, per-id errors and all-operation cancellation while binding header to title."
+        ],
+        [
+          62,
+          70,
+          "code-restatement",
+          "SessionTitleObservation type defines atomic session and optional title."
+        ],
+        [
+          72,
+          91,
+          "code-restatement",
+          "Title observation discriminated result defines fulfilled/rejected per id."
+        ],
+        [
+          93,
+          107,
+          "code-restatement",
+          "Lightweight SessionEventRecord source defines seq/type/time and projection metadata."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Test conjunction/disjunction, inclusive ranges and literal case-insensitive flexible-whitespace matching with synthetic inputs."
+        ],
+        [
+          113,
+          124,
+          "code-restatement",
+          "SessionResultFilter union owns session predicate kinds and structure."
+        ],
+        [
+          126,
+          137,
+          "code-restatement",
+          "Event filter declaration owns event predicate union."
+        ],
+        [
+          139,
+          145,
+          "code-restatement",
+          "Search document interface extends event metadata with semantic text."
+        ],
+        [
+          147,
+          147,
+          "mechanically-enforceable",
+          "Verify searchable semantic extraction covers intended message/tool/status data and omits reasoning/opaque data, preserving seq ordering."
+        ],
+        [
+          151,
+          151,
+          "mechanically-enforceable",
+          "Bind opaque cursor to normalized query, filters and page budget and assert grouped rank derives from strongest event."
+        ],
+        [
+          153,
+          156,
+          "code-restatement",
+          "SessionSearchCursor brand is defined at source."
+        ],
+        [
+          158,
+          172,
+          "code-restatement",
+          "Cross-session search request source owns literal query and permitted filter fields."
+        ],
+        [
+          174,
+          188,
+          "code-restatement",
+          "Within-session search request provides session identity and rank-time event filters."
+        ],
+        [
+          190,
+          198,
+          "code-restatement",
+          "SearchPage source defines items and optional continuation."
+        ],
+        [
+          200,
+          200,
+          "mechanically-enforceable",
+          "Query an empty result and validate header still comes from exact observed generation."
+        ],
+        [
+          202,
+          208,
+          "code-restatement",
+          "Event search page extension mechanically requires session header."
+        ],
+        [
+          210,
+          216,
+          "code-restatement",
+          "Event search hit declaration owns bounded plain text snippet field."
+        ],
+        [
+          218,
+          224,
+          "code-restatement",
+          "Grouped search hit type includes strongest event."
+        ],
+        [
+          228,
+          228,
+          "mechanically-enforceable",
+          "Build lineage fixture with missing parent and known root exclusivity plus ancestor order and nested direct descendants."
+        ],
+        [
+          230,
+          238,
+          "code-restatement",
+          "Recursive lineage-node shape is realized in source interface."
+        ],
+        [
+          240,
+          263,
+          "code-restatement",
+          "SessionLineageTrace discriminated structure already encodes completeness shape."
+        ],
+        [
+          267,
+          267,
+          "code-restatement",
+          "Query boundary types define target sequence/read window and returned header rather than source availability flags."
+        ],
+        [
+          269,
+          281,
+          "code-restatement",
+          "SessionEventReadRequest declaration provides before/after options."
+        ],
+        [
+          283,
+          299,
+          "code-restatement",
+          "SessionEventWindow type owns raw target and bounded neighboring logs."
+        ],
+        [
+          303,
+          303,
+          "mechanically-enforceable",
+          "Trace a replacement chain and citations in fixture, asserting only the designated relation is transitive."
+        ],
+        [
+          305,
+          313,
+          "code-restatement",
+          "Event trace input type specifies session and sequence."
+        ],
+        [
+          315,
+          331,
+          "code-restatement",
+          "Trace result source defines immediate replacer, chain and citation fields."
+        ],
+        [
+          333,
+          339,
+          "code-restatement",
+          "Observation extension mechanically requires exact header."
+        ],
+        [
+          343,
+          343,
+          "code-restatement",
+          "Error taxonomy's named classes derive from closed union immediately below."
+        ],
+        [
+          345,
+          365,
+          "code-restatement",
+          "SessionQueryErrorCode source enumeration owns stable routeable failures."
+        ],
+        [
+          367,
+          367,
+          "code-restatement",
+          "Generated opening delimiter adds no query semantics."
+        ],
+        [
+          369,
+          369,
+          "code-restatement",
+          "Cordis surface anchor is navigation."
+        ],
+        [
+          373,
+          373,
+          "code-restatement",
+          "Catalog text source evidence/freshness is owned by scripts."
+        ],
+        [
+          375,
+          375,
+          "code-restatement",
+          "Query-engine anchor identifies abstract service."
+        ],
+        [
+          379,
+          379,
+          "code-restatement",
+          "Live-preferred query title is generated from service docs."
+        ],
+        [
+          381,
+          381,
+          "judgment",
+          "Backend ranking/cursor responsibilities versus fixed exact-read behaviors are boundary rationale."
+        ],
+        [
+          383,
+          513,
+          "code-restatement",
+          "Generated query method block maps backend-independent and abstract search signatures to source."
+        ],
+        [
+          515,
+          515,
+          "code-restatement",
+          "Session/title/id type pointers offer navigation only."
+        ],
+        [
+          517,
+          518,
+          "code-restatement",
+          "Source backlink and end marker delimit generated query catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/session-reference.zh.md",
+      "blob": "3f544d040afca907abcdef24d558e9ac89976081",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language link navigates the paired documentation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Clarifies file discovery and prepared cross-session snapshot ownership as two different contracts."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Both context type sources are linked for source evidence."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Use fake scoped filesystem to assert ranked path-only candidates without content reads."
+        ],
+        [
+          13,
+          21,
+          "code-restatement",
+          "FileReferenceCandidate type owns path/kind fields and directory continuation."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Distinguish authoritative identity from display label when an adapter composes a reference."
+        ],
+        [
+          27,
+          35,
+          "code-restatement",
+          "SessionReferenceInput source defines sessionId and optional label."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Probe title/creation-label ranking and filter metadata only, with transcript sentinel that should not match."
+        ],
+        [
+          39,
+          59,
+          "code-restatement",
+          "Candidate source provides fallback label and optional displayTitle fields."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Verify browser Remote candidates return same selection plus canonical mention computed by shared serializer."
+        ],
+        [
+          63,
+          69,
+          "code-restatement",
+          "MentionCandidate subtype declares mention string in types.ts."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Assert prepared context aggregation and captured source format/seq remain source coordinates, including v0 fallback."
+        ],
+        [
+          75,
+          97,
+          "code-restatement",
+          "SessionReferenceSource durable type owns recall form/version and source snapshot fields."
+        ],
+        [
+          99,
+          107,
+          "code-restatement",
+          "PreparedReferencedMessage source owns readable content and optional additional context."
+        ],
+        [
+          111,
+          111,
+          "code-restatement",
+          "Host-facing failure category names and dispatch mappings belong to code, not extracting text."
+        ],
+        [
+          113,
+          123,
+          "code-restatement",
+          "SessionReferenceErrorCode union directly supplies stable names."
+        ],
+        [
+          125,
+          125,
+          "code-restatement",
+          "Generated block marker separates API surface."
+        ],
+        [
+          127,
+          127,
+          "code-restatement",
+          "Cordis anchor is catalog navigation."
+        ],
+        [
+          131,
+          131,
+          "code-restatement",
+          "Generator/freshness command names are inherited tooling metadata."
+        ],
+        [
+          133,
+          133,
+          "code-restatement",
+          "File reference abstract-service anchor identifies generated section."
+        ],
+        [
+          137,
+          137,
+          "code-restatement",
+          "Host discovery summary is generated from service docs."
+        ],
+        [
+          139,
+          148,
+          "code-restatement",
+          "Abstract list signature specifies Agent cwd and cancellation."
+        ],
+        [
+          150,
+          150,
+          "code-restatement",
+          "Agent type pointer is navigational."
+        ],
+        [
+          152,
+          152,
+          "code-restatement",
+          "File reference source backlink supplies source evidence."
+        ],
+        [
+          154,
+          154,
+          "code-restatement",
+          "Remote file-reference adapter anchor is section link."
+        ],
+        [
+          158,
+          158,
+          "code-restatement",
+          "Generated Remote summary repeats provider-wrapper description."
+        ],
+        [
+          160,
+          169,
+          "code-restatement",
+          "Remote list signature mirrors exact-Agent adapter."
+        ],
+        [
+          171,
+          171,
+          "code-restatement",
+          "Agent link navigates the adapter parameter type."
+        ],
+        [
+          173,
+          173,
+          "code-restatement",
+          "File-reference adapter source pointer provides owner."
+        ],
+        [
+          175,
+          175,
+          "code-restatement",
+          "SessionReferenceResolver anchor identifies generated subsection."
+        ],
+        [
+          179,
+          179,
+          "code-restatement",
+          "Generated resolver summary restates exact-read immutable preparation."
+        ],
+        [
+          181,
+          229,
+          "code-restatement",
+          "Resolver discovery and message preparation signatures are generated from source."
+        ],
+        [
+          231,
+          231,
+          "code-restatement",
+          "Resolver supporting type links give navigation."
+        ],
+        [
+          233,
+          234,
+          "code-restatement",
+          "Source pointer and generated end marker delimit resolver catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/session-telemetry.zh.md",
+      "blob": "00480938d9bd2d104cdc325b047bb4e626780558",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language selector is navigation."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify backend queue/cursor separation, configured size boundary and no telemetry fields in model request using synthetic records."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Session-telemetry service source backlink."
+        ],
+        [
+          11,
+          21,
+          "code-restatement",
+          "Severity vocabulary and outcome mapping descriptions are copied from types."
+        ],
+        [
+          23,
+          58,
+          "code-restatement",
+          "SessionTelemetryRecord source discriminates ledger and operational shapes."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Use fake event feed with assistant settlements and plugin events, and verify fork suffix/history handoff without process-local live frames."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Deployment sharing disclosure differs from per-session authorization and delivery evidence, a policy distinction users need."
+        ],
+        [
+          66,
+          71,
+          "code-restatement",
+          "SharingStatus exact string union is source-owned."
+        ],
+        [
+          75,
+          78,
+          "code-restatement",
+          "Capture type mechanically lists live vs on-demand."
+        ],
+        [
+          80,
+          88,
+          "code-restatement",
+          "CaptureOptions source defines mode and includeHistory."
+        ],
+        [
+          90,
+          90,
+          "mechanically-enforceable",
+          "Assert includeHistory alone never authorizes and per-feedback capture only releases the selected canonical prefix."
+        ],
+        [
+          94,
+          138,
+          "code-restatement",
+          "Sink interface owns enqueue/flush behavior and capture hooks in declaration."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "Backend service registration and coordinator composition already exist in code."
+        ],
+        [
+          144,
+          144,
+          "judgment",
+          "Deployment-installed rules determine privacy coverage; retain warning that mount-free capture isn't redaction."
+        ],
+        [
+          146,
+          146,
+          "code-restatement",
+          "Generated surface opening delimiter is structural."
+        ],
+        [
+          148,
+          148,
+          "code-restatement",
+          "Cordis anchor is section link."
+        ],
+        [
+          152,
+          152,
+          "code-restatement",
+          "Generator and freshness scripts own API projection."
+        ],
+        [
+          154,
+          154,
+          "code-restatement",
+          "Telemetry abstract-service anchor marks generated section."
+        ],
+        [
+          158,
+          158,
+          "code-restatement",
+          "Source-generated summary repeats duplicate service rejection and coordinator composition."
+        ],
+        [
+          160,
+          175,
+          "code-restatement",
+          "Abstract telemetry methods delegate contract details to Sink source."
+        ],
+        [
+          177,
+          177,
+          "code-restatement",
+          "Service source link provides source evidence."
+        ],
+        [
+          179,
+          179,
+          "code-restatement",
+          "Telemetry event anchor groups generated entries."
+        ],
+        [
+          183,
+          183,
+          "code-restatement",
+          "Record waterfall anchor identifies extension section."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "Source-generated summary repeats same redaction extension and unchanged fallback."
+        ],
+        [
+          189,
+          209,
+          "code-restatement",
+          "Waterfall signature and redaction JSDoc come from service code."
+        ],
+        [
+          211,
+          212,
+          "code-restatement",
+          "Source backlink and closing marker delimit generated seam."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/session-title.zh.md",
+      "blob": "9b8b0b81f15f2406f7c4cf127523f33d9c6f62c1",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language selector is paired-doc navigation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Clarifies service, async provider and catalog ownership of durable behavior vs type vocabulary."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Title service and LLM-provider links point to source."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Test title projection only exposes string/null while durable history retains input attribution and event metadata."
+        ],
+        [
+          13,
+          16,
+          "code-restatement",
+          "ProviderId source brand names provider registration identity."
+        ],
+        [
+          18,
+          26,
+          "code-restatement",
+          "ModelIdentity type provides provider and model strings."
+        ],
+        [
+          28,
+          41,
+          "code-restatement",
+          "SessionTitleSource union owns fallback/provider/user cases and pin semantics in JSDoc."
+        ],
+        [
+          43,
+          53,
+          "code-restatement",
+          "EventData declaration owns normalized title and attributed message sequence list."
+        ],
+        [
+          55,
+          63,
+          "code-restatement",
+          "Snapshot extends durable data with event sequence and timestamp."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Test auxiliary request log occurs before dispatch including failures and preserves exact synthetic input, routing and limits."
+        ],
+        [
+          69,
+          87,
+          "code-restatement",
+          "Auxiliary event payload source owns provider, message sequences and request fields."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Validate eligible-message snapshots and reject provider sequences out of request or order, over-limit titles and stale acceptance."
+        ],
+        [
+          93,
+          101,
+          "code-restatement",
+          "User message view source type owns seq and exact text."
+        ],
+        [
+          103,
+          106,
+          "code-restatement",
+          "AutomaticMode defines first-prompt and all-prompts variants."
+        ],
+        [
+          108,
+          126,
+          "code-restatement",
+          "ProviderRequest source owns immutable generation inputs."
+        ],
+        [
+          128,
+          138,
+          "code-restatement",
+          "ProviderResult declaration specifies proposed title, used seqs and auxiliary route."
+        ],
+        [
+          140,
+          154,
+          "code-restatement",
+          "SessionTitleProvider source interface holds async generator and scheduling mode."
+        ],
+        [
+          156,
+          156,
+          "code-restatement",
+          "Generated opening marker delimits catalog."
+        ],
+        [
+          158,
+          158,
+          "code-restatement",
+          "Cordis anchor supplies reference navigation."
+        ],
+        [
+          162,
+          162,
+          "code-restatement",
+          "Generator and sync verifier own source extraction metadata."
+        ],
+        [
+          164,
+          164,
+          "code-restatement",
+          "Title service anchor identifies generated surface."
+        ],
+        [
+          168,
+          168,
+          "code-restatement",
+          "Generated synopsis repeats fold and asynchronous fallback."
+        ],
+        [
+          170,
+          208,
+          "code-restatement",
+          "get/rename and provider signatures are generated directly from service."
+        ],
+        [
+          210,
+          210,
+          "code-restatement",
+          "Session type link supplies API navigation."
+        ],
+        [
+          212,
+          213,
+          "code-restatement",
+          "Service backlink and closing delimiter give source evidence."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/settings.zh.md",
+      "blob": "cb2fbeb69444036875954001f464f5fdcd6646bb",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language selector routes reader to English if desired."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Keep separation of volatile config projection, durable patch owner and business consumers."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Test profile-id namespace collision handling and per-instance forms including inherited/effective/explicit value distinction."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Probe merge vs reset-replace vs path mutation with dummy secrets, stale revisions and full-config validation before persistence."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test UI form invalidation vs independent Loader registration refresh notifications."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Generated block marker is catalog metadata."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Cordis surface anchor is navigation only."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Generator and verifier decide API freshness."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Settings forms anchor labels generated namespace."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Source-derived service summary describes instance presentation policy."
+        ],
+        [
+          31,
+          71,
+          "code-restatement",
+          "Generated settings forms methods mirror schema projection and profile update operations."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Forms service source link provides source evidence."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Settings controller anchor identifies separate Remote adapter."
+        ],
+        [
+          79,
+          79,
+          "code-restatement",
+          "Controller synopsis mirrors source docs on redaction, operation mapping and stable refusal taxonomy."
+        ],
+        [
+          81,
+          129,
+          "code-restatement",
+          "Generated controller signature fence mirrors Remote reads and mutation interfaces."
+        ],
+        [
+          131,
+          131,
+          "code-restatement",
+          "Settings controller implementation link provides source."
+        ],
+        [
+          133,
+          133,
+          "code-restatement",
+          "Settings events anchor groups generated notifications."
+        ],
+        [
+          137,
+          137,
+          "code-restatement",
+          "Document-updated anchor is section navigation."
+        ],
+        [
+          141,
+          141,
+          "code-restatement",
+          "Generated summary restates when client forms need refresh."
+        ],
+        [
+          143,
+          152,
+          "code-restatement",
+          "Document-updated signature declares namespace and revision in source."
+        ],
+        [
+          154,
+          155,
+          "code-restatement",
+          "Settings event source link and ending marker delineate generated block."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/shell.zh.md",
+      "blob": "7c6d41fc8c621bd0c644808195c79fd04eaec1cb",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language toggle provides paired reading."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Shell definition/provider and generic jobs owners differ; keep that ownership map."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Shell types source link supplies source evidence."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Fake environment fixture verifies ambient DSH values never survive snapshot injection."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test conversion from partial request to capped resolved spec through public resolve path."
+        ],
+        [
+          17,
+          68,
+          "code-restatement",
+          "ShellExecRequest source type owns optional caller inputs."
+        ],
+        [
+          70,
+          103,
+          "code-restatement",
+          "ShellExecSpec declaration owns fully resolved fields and expiry options."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "Assert synthetic credential values scrubbed while trusted explicit overrides stay separate from model tools."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Verify trusted stdout bound doesn't lift stderr/background/general model bounds."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Drive timeout/abort/signal/exit independently, including a fake zero exit after cancellation."
+        ],
+        [
+          113,
+          141,
+          "code-restatement",
+          "ShellRunResult defines distinct fields for exit code and signal."
+        ],
+        [
+          143,
+          143,
+          "code-restatement",
+          "CollectedOutput source defines tail and optional spill recovery; shell reexport adds no fields."
+        ],
+        [
+          147,
+          147,
+          "mechanically-enforceable",
+          "Use mock policy plus persisted mode and immutable cwd to check effective sandbox option forwarding."
+        ],
+        [
+          149,
+          149,
+          "mechanically-enforceable",
+          "Fixture runner failure before command and compare failure presentation across foreground and background."
+        ],
+        [
+          151,
+          167,
+          "code-restatement",
+          "ShellSandboxInfo source fields own independent enforcement/classification metadata."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Probe configured restricted mode with unavailable mock backend and verify fail-closed classification in each consumer."
+        ],
+        [
+          173,
+          173,
+          "mechanically-enforceable",
+          "Assert prepared handle not published on failed start and jobs identity stays with jobs runtime."
+        ],
+        [
+          175,
+          215,
+          "code-restatement",
+          "ShellProcess type owns handle/done/output boundaries in declaration."
+        ],
+        [
+          217,
+          217,
+          "code-restatement",
+          "Incremental output intro is realized by following response type."
+        ],
+        [
+          219,
+          231,
+          "code-restatement",
+          "ShellProcessRead type defines delta, lossy flag and spill metadata."
+        ],
+        [
+          235,
+          235,
+          "judgment",
+          "Service/provider responsibilities differ from process resource ownership, useful for design routing."
+        ],
+        [
+          237,
+          237,
+          "code-restatement",
+          "Generated catalog marker is structural."
+        ],
+        [
+          239,
+          239,
+          "code-restatement",
+          "Cordis anchor only labels surface."
+        ],
+        [
+          243,
+          243,
+          "code-restatement",
+          "Generator/freshness documentation reflects scripts."
+        ],
+        [
+          245,
+          245,
+          "code-restatement",
+          "Shell executor anchor identifies abstract service."
+        ],
+        [
+          249,
+          249,
+          "code-restatement",
+          "Abstract registration summary repeats source service declaration."
+        ],
+        [
+          251,
+          251,
+          "judgment",
+          "Foreground is chosen by caller wait behavior; distinction is conceptual and relevant to consumers."
+        ],
+        [
+          253,
+          253,
+          "code-restatement",
+          "Intro to generated contract bullets adds no standalone claim."
+        ],
+        [
+          255,
+          255,
+          "mechanically-enforceable",
+          "Probe result rejection only for infrastructure and first-cause descriptive process outcomes otherwise."
+        ],
+        [
+          256,
+          256,
+          "mechanically-enforceable",
+          "Test bounded fake handle lifecycle across preparation and spawn failure with distinct read/result behavior."
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "Parameterize no deadline, running expiry and expiry-during-preparation using fake time."
+        ],
+        [
+          258,
+          258,
+          "mechanically-enforceable",
+          "Check successive reads only return new output and report truncation."
+        ],
+        [
+          259,
+          259,
+          "mechanically-enforceable",
+          "Dispose owner service and assert teardown waits; simulate reloading only executor without prematurely stopping managed operation."
+        ],
+        [
+          261,
+          278,
+          "code-restatement",
+          "Resolve and execute generated signatures mirror source API."
+        ],
+        [
+          280,
+          280,
+          "code-restatement",
+          "ShellExecutor source pointer identifies source evidence."
+        ],
+        [
+          282,
+          282,
+          "code-restatement",
+          "ShellEnv anchor labels registry subsection."
+        ],
+        [
+          286,
+          286,
+          "code-restatement",
+          "Generated registry description repeats environment namespace reconstruction."
+        ],
+        [
+          288,
+          309,
+          "code-restatement",
+          "Register and resolution signatures in source govern contributor ownership, uniqueness and disposal."
+        ],
+        [
+          311,
+          311,
+          "code-restatement",
+          "DshEnvironment/ToolExecution links are type navigation."
+        ],
+        [
+          313,
+          314,
+          "code-restatement",
+          "Registry source link and end marker delimit generated API."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/spill.zh.md",
+      "blob": "0eebf93d041a2689e17c70053d34b93b34b51c2f",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Locale switch changes doc language only."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Distinguishes model locator/guidance from storage location and capability ownership."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Spill type source backlink is source evidence."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Assert verbatim stored text, byte length and opaque locator; producer metadata must not become authorization."
+        ],
+        [
+          13,
+          26,
+          "code-restatement",
+          "SaveTextSpill source defines owner, source and name hint."
+        ],
+        [
+          28,
+          39,
+          "code-restatement",
+          "SpillOwner type owns storage namespace and inherited locator comments."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Retention policies may invalidate inherited references; caller shouldn't assume service promises indefinite retrieval."
+        ],
+        [
+          43,
+          64,
+          "code-restatement",
+          "SpillSource declaration distinguishes tool and context source evidence."
+        ],
+        [
+          68,
+          75,
+          "code-restatement",
+          "SpillRef source interface owns locator, bytes and retrieval hint."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Use fake nonpath locator and test rendering uses provider guidance, not local path parsing."
+        ],
+        [
+          79,
+          86,
+          "code-restatement",
+          "SpillLocator source brand is opaque model handle."
+        ],
+        [
+          90,
+          90,
+          "mechanically-enforceable",
+          "Inject actual fake write failures and assert service rejects rather than choosing caller fallback."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Verify local spill privacy, exclusive noncolliding names and safe path handling in an owned temp fixture."
+        ],
+        [
+          94,
+          94,
+          "code-restatement",
+          "Generated catalog delimiter contains no retention policy."
+        ],
+        [
+          96,
+          96,
+          "code-restatement",
+          "Cordis anchor is metadata."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "Generator and freshness checker define guide source."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "SpillStore anchor identifies abstract seam."
+        ],
+        [
+          106,
+          106,
+          "code-restatement",
+          "Abstract registration intro mirrors source Service behavior."
+        ],
+        [
+          108,
+          108,
+          "code-restatement",
+          "Heading introduces tests but itself imposes none."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Roundtrip full Unicode string and compare exact encoded byte count."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Verify session namespacing, private storage and collision-safe allocation independently from label hint."
+        ],
+        [
+          112,
+          112,
+          "mechanically-enforceable",
+          "Fault-inject write failure and assert optional caller policy preserves inline content."
+        ],
+        [
+          114,
+          121,
+          "code-restatement",
+          "saveText abstract signature is generated from service."
+        ],
+        [
+          123,
+          124,
+          "code-restatement",
+          "Last source backlink and closing marker delimit spill surface."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/storage.zh.md",
+      "blob": "7c44b1cc98e4032c6930b33050829e1fa86eb64c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Locale link is paired-document navigation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Storage excludes conversation log persistence and stays an optional service, important architecture routing."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Backend and domain source backlinks identify authority."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Consumer-specific routing rather than a global backend choice is a design ownership rule."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Intro to form-key map has no extra policy."
+        ],
+        [
+          15,
+          22,
+          "code-restatement",
+          "StorageForms source augmentation interface declares extension surface."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Verify scoped mount disposal, duplicate refusal and explicit unmounted-form failure."
+        ],
+        [
+          28,
+          45,
+          "code-restatement",
+          "StorageBackend source describes one medium and optional facets."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Probe backend unit descriptor version/compatibility and missing KV facet failure."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Owner decides domain spec and schema, avoiding separately maintained consumer types."
+        ],
+        [
+          53,
+          93,
+          "code-restatement",
+          "DomainSpec source defines domain name, schema and version fields."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "Test invalid names, version and nullable global schema fail before storage access."
+        ],
+        [
+          97,
+          97,
+          "code-restatement",
+          "Versioning anchor is section metadata."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "Verify current/exact/compatible versions, schema validation and bad explicit compatibility-list entries."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Test compatible reads are nonmutating and durable version+value changes commit atomically across supported fixtures."
+        ],
+        [
+          104,
+          104,
+          "judgment",
+          "Operational recovery for uncertain state requires stopping and checking reopened storage, not assuming successful rollback."
+        ],
+        [
+          106,
+          106,
+          "mechanically-enforceable",
+          "Probe per-record format reads and preserving old accepted values in initial copy, including existing directory precedence."
+        ],
+        [
+          108,
+          108,
+          "mechanically-enforceable",
+          "Version matrix can test mixed old/new values, defaulting and no write on compatible read."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Test upgrade skipping versions and older record payload under newer envelope; require validated rewrite before disabling compatibility."
+        ],
+        [
+          112,
+          112,
+          "judgment",
+          "Consistent backup before downgrade and separation of record version from backend physical migration require operator judgment."
+        ],
+        [
+          116,
+          141,
+          "code-restatement",
+          "Domain type defines global handle conditional and table interfaces."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "Test stable sync iterators during queued writes, initial global before write and visibility only after commit."
+        ],
+        [
+          147,
+          147,
+          "mechanically-enforceable",
+          "Verify domain-specific routing fallback, one-open rule and ordered failures against fake backends."
+        ],
+        [
+          151,
+          151,
+          "mechanically-enforceable",
+          "Record write events and durability acknowledgements; assert emitted exactly once afterward in serial domain order."
+        ],
+        [
+          153,
+          163,
+          "code-restatement",
+          "DomainChangedBase source owns location fields and global sentinel."
+        ],
+        [
+          165,
+          168,
+          "code-restatement",
+          "DomainChanged union declares put/deleted shape."
+        ],
+        [
+          170,
+          170,
+          "mechanically-enforceable",
+          "Ensure event snapshots omit old values, deletions have no value and throwing observers cannot change committed state."
+        ],
+        [
+          172,
+          172,
+          "code-restatement",
+          "Opening generator delimiter labels structural region."
+        ],
+        [
+          174,
+          174,
+          "code-restatement",
+          "Catalog anchor aids linking."
+        ],
+        [
+          178,
+          178,
+          "code-restatement",
+          "Generator and verification command describe data source evidence."
+        ],
+        [
+          180,
+          180,
+          "code-restatement",
+          "Storage hub anchor identifies generated service."
+        ],
+        [
+          184,
+          184,
+          "code-restatement",
+          "Hub summary repeats backend registration and form mounting."
+        ],
+        [
+          186,
+          202,
+          "code-restatement",
+          "Hub mount and form signatures mirror implementation."
+        ],
+        [
+          204,
+          204,
+          "code-restatement",
+          "Hub source link is source evidence."
+        ],
+        [
+          206,
+          206,
+          "code-restatement",
+          "DomainFacility anchor identifies separate mounted service."
+        ],
+        [
+          210,
+          210,
+          "code-restatement",
+          "Opening-domain summary repeats service's routed facility ownership."
+        ],
+        [
+          212,
+          249,
+          "code-restatement",
+          "Generated domain-facility signatures reflect open/close and ordered stage documentation."
+        ],
+        [
+          251,
+          251,
+          "code-restatement",
+          "Domain facility source pointer names effective owner."
+        ],
+        [
+          253,
+          253,
+          "code-restatement",
+          "Domain events anchor groups generated notifications."
+        ],
+        [
+          257,
+          257,
+          "code-restatement",
+          "Changed event anchor provides subsection link."
+        ],
+        [
+          261,
+          261,
+          "code-restatement",
+          "Generated notification summary restates postdurability ordering."
+        ],
+        [
+          263,
+          273,
+          "code-restatement",
+          "Changed event signature in source describes domain snapshot/tombstone payload."
+        ],
+        [
+          275,
+          276,
+          "code-restatement",
+          "Event source pointer and catalog ending marker are source evidence."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/subprocess.zh.md",
+      "blob": "c9903dcdbdbac4a34f6c7b4e6caca65132a403aa",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Locale toggle routes reading only."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Establishes subprocess provider vs shell and other seam consumers; resource lifecycle belongs to provider."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Linked type and runtime modules are source authorities."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Use safe fixture paths to test executable and mounted filesystem share world, with sanitized provider resolution defaults."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Pass dummy managed and ordinary environment keys and assert explicit removal, trusted overrides and per-spawn isolation."
+        ],
+        [
+          17,
+          20,
+          "code-restatement",
+          "DshEnvironmentKey source template type defines managed prefix."
+        ],
+        [
+          22,
+          25,
+          "code-restatement",
+          "DshEnvironment source type maps managed keys to readonly strings."
+        ],
+        [
+          27,
+          37,
+          "code-restatement",
+          "CollectedOutput declaration defines bounded tail/truncation/recovery fields."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Caller chooses piping, inherited diagnostics or bounded collection depending on protocol; no universal disposition."
+        ],
+        [
+          43,
+          50,
+          "code-restatement",
+          "SubprocessStdinMode union owns ignore, streaming pipe and one-shot data."
+        ],
+        [
+          52,
+          68,
+          "code-restatement",
+          "SubprocessCollect source defines bounded buffer and optional spill."
+        ],
+        [
+          70,
+          78,
+          "code-restatement",
+          "SubprocessOutputMode type owns pipe, inherit and collector cases."
+        ],
+        [
+          80,
+          89,
+          "code-restatement",
+          "Explicit SubprocessStdio source fields are mechanically required."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "Inspect test child receives exact argv and explicit spec without hidden runtime defaults."
+        ],
+        [
+          95,
+          139,
+          "code-restatement",
+          "Spawn spec source declaration owns resolved paths and input options."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "Test independent offset readers and awaitable completion of provider-owned process lifetime using fake children."
+        ],
+        [
+          145,
+          182,
+          "code-restatement",
+          "SubprocessHandle type owns live process interaction and managed range descriptions."
+        ],
+        [
+          184,
+          202,
+          "code-restatement",
+          "Reader source API defines non-consuming whole-stream offsets."
+        ],
+        [
+          204,
+          216,
+          "code-restatement",
+          "SubprocessOutputRead source defines text, nextOffset and loss metadata."
+        ],
+        [
+          218,
+          226,
+          "code-restatement",
+          "CollectedOutputs interface restricts readers to configured collector streams."
+        ],
+        [
+          231,
+          231,
+          "judgment",
+          "Keep separation of process exit facts and caller-owned timing/cancellation cause classification."
+        ],
+        [
+          233,
+          247,
+          "code-restatement",
+          "Exit result type mirrors close-event facts, not timeout or output fields."
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "Test fake terminal transport lifetime, ordered drain and provider-visible quiescence without approximating it from top-level process exit."
+        ],
+        [
+          253,
+          253,
+          "code-restatement",
+          "Terminal spec/handle shapes are directly available from typed source."
+        ],
+        [
+          255,
+          255,
+          "mechanically-enforceable",
+          "Validate observed activity revision changes and conservative unknown for unsupported fake shell signals."
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "Test provider environment selection, optional shell availability and executable not-found mapping independently from browser host."
+        ],
+        [
+          261,
+          261,
+          "judgment",
+          "Abstract execution coordinates and provider-specific platform lifecycle are boundary guidance."
+        ],
+        [
+          263,
+          263,
+          "code-restatement",
+          "Generated opening marker adds no execution rule."
+        ],
+        [
+          265,
+          265,
+          "code-restatement",
+          "Cordis anchor supplies navigation."
+        ],
+        [
+          269,
+          269,
+          "code-restatement",
+          "Generator and verifier own signature reproduction."
+        ],
+        [
+          271,
+          271,
+          "code-restatement",
+          "SubprocessRuntime anchor names abstract service."
+        ],
+        [
+          275,
+          275,
+          "code-restatement",
+          "Generated intro mirrors standard service registration and duplicate semantics."
+        ],
+        [
+          277,
+          277,
+          "code-restatement",
+          "Header introducing semantics is structural."
+        ],
+        [
+          279,
+          279,
+          "mechanically-enforceable",
+          "Verify fake filesystem and subprocess executable resolution reference same execution-world path identities."
+        ],
+        [
+          280,
+          280,
+          "mechanically-enforceable",
+          "Probe synchronous live handle publication with distinct provider errors versus resolved exit facts."
+        ],
+        [
+          281,
+          281,
+          "mechanically-enforceable",
+          "Compare two readers on shared collector and ensure raw pipes never enter capture buffers."
+        ],
+        [
+          282,
+          282,
+          "mechanically-enforceable",
+          "Test termination initiation versus separately awaited managed range using synthetic process groups and documented lifecycle contract."
+        ],
+        [
+          283,
+          283,
+          "mechanically-enforceable",
+          "Teardown fixture must show all owned active components settled before dispose returns."
+        ],
+        [
+          284,
+          284,
+          "mechanically-enforceable",
+          "Terminal fixture can assert output drains in order and readiness policy stays outside platform primitive."
+        ],
+        [
+          286,
+          324,
+          "code-restatement",
+          "Generated resolve/spawn/terminal API mirrors runtime source."
+        ],
+        [
+          326,
+          327,
+          "code-restatement",
+          "Source backlink and ending delimiter add no subprocess behavior."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/terminal.zh.md",
+      "blob": "a9d2b36d2700d77a628a94eb5b9f52607f92ede5",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Reader locale switch is navigation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Persistent PTY rationale and source type ownership are useful architecture routing."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Use two synthetic owners with same display name and assert no cross-owner access to terminal handles."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Test timeout/idle return differs from top-level exit even after a child action finishes."
+        ],
+        [
+          13,
+          16,
+          "code-restatement",
+          "TerminalWaitReason union defines return reasons."
+        ],
+        [
+          18,
+          23,
+          "code-restatement",
+          "TerminalSessionStatus source distinguishes running and exited facts."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Inject failed preparation and cleanup failures to verify session isn't published and structured reservation/failure stays visible."
+        ],
+        [
+          29,
+          37,
+          "code-restatement",
+          "TerminalBackend interface owns type selector and unpublished creation contract."
+        ],
+        [
+          39,
+          57,
+          "code-restatement",
+          "TerminalBackendSession type defines backend-owned object and output/operation fields."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Probe single in-flight send, consuming send output cursor and independent scrollback pagination."
+        ],
+        [
+          63,
+          73,
+          "code-restatement",
+          "TerminalSendOperation source owns done and incremental output."
+        ],
+        [
+          75,
+          87,
+          "code-restatement",
+          "TerminalSendResult type specifies bounded viewport, reason and process metadata."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Test exact scope cleanup, passthrough reload longevity and no raw terminal byte log leakage."
+        ],
+        [
+          93,
+          93,
+          "code-restatement",
+          "Generated catalog marker delimits services."
+        ],
+        [
+          95,
+          95,
+          "code-restatement",
+          "Cordis anchor labels API catalog section."
+        ],
+        [
+          99,
+          99,
+          "code-restatement",
+          "Generator and freshness checker own source projection."
+        ],
+        [
+          101,
+          101,
+          "code-restatement",
+          "Terminal service anchor names generated subsection."
+        ],
+        [
+          105,
+          105,
+          "code-restatement",
+          "Registry intro restates backend replacement and exact-Agent ownership."
+        ],
+        [
+          107,
+          179,
+          "code-restatement",
+          "Generated terminal service signatures mirror registration/session/send lifecycle methods."
+        ],
+        [
+          181,
+          181,
+          "code-restatement",
+          "Agent type reference supports navigation."
+        ],
+        [
+          183,
+          184,
+          "code-restatement",
+          "Terminal source backlink and end marker delimit generated surface."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/working-directory.zh.md",
+      "blob": "6c6ea10551398060ed4f94c045129a7ee13af928",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language selector is navigation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Immutable project identity versus mutable current directory is architecture guidance across consumers."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Test host-only mutators, fallback for absent header and restoration of original when current directory disappears."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Replay legacy directory event and prove it doesn't move directory; use centralized current-directory getter in consumer fixtures."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Observe scoped directory effect on relative tools, newly launched actions and workspace views while existing persistent terminals remain stable."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Drop queued notification by cancellation in fixture and assert latest committed directory still reaches next request independently of optional context."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Generated opening delimiter is structural."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Cordis surface anchor provides subsection navigation."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Generator and sync verification own catalog freshness."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Directory-service anchor labels generated API."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Generated summary copies source single-owner description."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Generated behavior snippet mirrors owner's current directory and legacy-event rules."
+        ],
+        [
+          35,
+          70,
+          "code-restatement",
+          "Generated get/ensure/set signatures mirror source."
+        ],
+        [
+          72,
+          72,
+          "code-restatement",
+          "Directory service related Agent/Session links provide type navigation."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Service source pointer names authority."
+        ],
+        [
+          76,
+          76,
+          "code-restatement",
+          "Directory event group anchor supports links."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "Access waterfall anchor identifies generated event."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "Generated summary repeats serialized access/wait and rejection behavior from source."
+        ],
+        [
+          86,
+          98,
+          "code-restatement",
+          "Access event signature mirrors continuation and typed action contract."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "Agent backlink is type navigation."
+        ],
+        [
+          102,
+          103,
+          "code-restatement",
+          "Source pointer and catalog ending marker delimit Directory events."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/workspace.zh.md",
+      "blob": "bea63df03d589c04dd6a829eb0a5f80b5ad1b6f1",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Locale switch gives reader navigation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Defines persistent Workspace as optional Host owner distinct from Agent loop, useful architecture frame."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Workspace source type backlink provides source evidence."
+        ],
+        [
+          11,
+          17,
+          "code-restatement",
+          "Brand and source docs define id separately from normalizable path."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Use owned temp dirs and aliases to prove canonical identity uniqueness while durable id remains generated."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Public Workspace interface already hides private implementation."
+        ],
+        [
+          25,
+          124,
+          "code-restatement",
+          "Workspace source type mirrors record title, path and ordered account operations."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "Probe existing membership preservation for missing canonical target, but reject adding a new missing member."
+        ],
+        [
+          130,
+          130,
+          "mechanically-enforceable",
+          "Test canonical path idempotence, no title overwrite and stable missing/non-directory errors."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "Use gateway fixture to assert immutable initial cwd exists before attachSession validates ownership."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Test default initialization idempotence, no request-dependent path, and title derived from requested directory name."
+        ],
+        [
+          140,
+          140,
+          "mechanically-enforceable",
+          "Assert pin ordering and eligibility with synthetic known/archived sessions."
+        ],
+        [
+          144,
+          144,
+          "mechanically-enforceable",
+          "Test nonempty provider activity prevents archive without write and stop capability stays owner-scoped."
+        ],
+        [
+          146,
+          157,
+          "code-restatement",
+          "SessionActivityKindMap source declaration owns augmentation mechanism and generic fallback."
+        ],
+        [
+          159,
+          159,
+          "code-restatement",
+          "Current activity families come from provider type augmentations, not static docs list."
+        ],
+        [
+          161,
+          171,
+          "code-restatement",
+          "SessionActivity interface defines kind and optional id collection."
+        ],
+        [
+          173,
+          173,
+          "mechanically-enforceable",
+          "Verify existence/admission order and structured active-session refusal without mutating state."
+        ],
+        [
+          177,
+          177,
+          "judgment",
+          "Workspace controller responsibilities remain separate from session creation and instruction discovery; route ownership explicitly."
+        ],
+        [
+          179,
+          179,
+          "code-restatement",
+          "Generated opening marker delimits catalog."
+        ],
+        [
+          181,
+          181,
+          "code-restatement",
+          "Cordis anchor names surface section."
+        ],
+        [
+          185,
+          185,
+          "code-restatement",
+          "Generator and checker own freshness metadata."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "Directory picker seam anchor identifies capability subsection."
+        ],
+        [
+          191,
+          191,
+          "code-restatement",
+          "Source-generated synopsis copies stable capability and registration behavior."
+        ],
+        [
+          193,
+          199,
+          "code-restatement",
+          "Abstract capability signature reflects DirectoryPicker declaration."
+        ],
+        [
+          201,
+          201,
+          "code-restatement",
+          "Host picker source link gives source evidence."
+        ],
+        [
+          203,
+          203,
+          "code-restatement",
+          "Picker Remote controller anchor names adapter subsection."
+        ],
+        [
+          207,
+          207,
+          "code-restatement",
+          "Generated adapter summary mirrors refused unsupported verbs behavior."
+        ],
+        [
+          209,
+          233,
+          "code-restatement",
+          "Picker controller signatures mirror chooser/browse source declarations."
+        ],
+        [
+          235,
+          235,
+          "code-restatement",
+          "Directory picker adapter backlink provides source ownership."
+        ],
+        [
+          237,
+          237,
+          "code-restatement",
+          "TerminalController anchor names a distinct integrated Remote surface."
+        ],
+        [
+          241,
+          241,
+          "code-restatement",
+          "Generated description repeats controlled transient session-owned terminals."
+        ],
+        [
+          243,
+          347,
+          "code-restatement",
+          "Terminal Remote signatures mirror source, including directory status and stream operations."
+        ],
+        [
+          349,
+          349,
+          "code-restatement",
+          "Terminal supporting type links are generated navigation."
+        ],
+        [
+          351,
+          351,
+          "code-restatement",
+          "Terminal implementation link identifies authoritative adapter."
+        ],
+        [
+          353,
+          353,
+          "code-restatement",
+          "Workspace controller anchor labels namespace service."
+        ],
+        [
+          357,
+          357,
+          "code-restatement",
+          "Generated workspace coordinator summary repeats Remote registration role."
+        ],
+        [
+          359,
+          445,
+          "code-restatement",
+          "Generated CRUD and archive/pin method signatures mirror controller source."
+        ],
+        [
+          447,
+          447,
+          "code-restatement",
+          "Controller source pointer supplies source evidence."
+        ],
+        [
+          449,
+          449,
+          "code-restatement",
+          "WorkspaceFiles anchor identifies Host file observation service."
+        ],
+        [
+          453,
+          453,
+          "code-restatement",
+          "Generated Host observation summary repeats composed filesystem use."
+        ],
+        [
+          455,
+          533,
+          "code-restatement",
+          "WorkspaceFiles signatures mirror address resolution and Remote read operations from code."
+        ],
+        [
+          535,
+          535,
+          "code-restatement",
+          "SessionId type backlink gives navigation."
+        ],
+        [
+          537,
+          537,
+          "code-restatement",
+          "WorkspaceFiles implementation source link is source evidence."
+        ],
+        [
+          539,
+          539,
+          "code-restatement",
+          "Registry anchor labels durable workspace subsection."
+        ],
+        [
+          543,
+          543,
+          "code-restatement",
+          "Source-generated bootstrap synopsis notes mandatory persistence and live-ready marker timing."
+        ],
+        [
+          545,
+          665,
+          "code-restatement",
+          "Generated registry signatures mirror canonical-create, membership and archival interfaces."
+        ],
+        [
+          667,
+          667,
+          "code-restatement",
+          "Registry's SessionId cross-reference adds no runtime rule."
+        ],
+        [
+          669,
+          669,
+          "code-restatement",
+          "Registry implementation link names authority."
+        ],
+        [
+          671,
+          671,
+          "code-restatement",
+          "Workspace events anchor groups generated catalog subsections."
+        ],
+        [
+          675,
+          675,
+          "code-restatement",
+          "Session-activity waterfall anchor identifies admission event."
+        ],
+        [
+          679,
+          679,
+          "code-restatement",
+          "Generated description repeats provider aggregation and refusal on nonempty activity."
+        ],
+        [
+          681,
+          693,
+          "code-restatement",
+          "Session-activity event source declares typed request/continuation."
+        ],
+        [
+          695,
+          695,
+          "code-restatement",
+          "Activity event source link supplies source evidence."
+        ],
+        [
+          697,
+          697,
+          "code-restatement",
+          "Session-archived anchor labels postwrite notification."
+        ],
+        [
+          701,
+          701,
+          "code-restatement",
+          "Archived follow-up generated summary copies queue and nonrollback contract."
+        ],
+        [
+          703,
+          713,
+          "code-restatement",
+          "Archived event signature mirrors source dispatch/data."
+        ],
+        [
+          715,
+          715,
+          "code-restatement",
+          "Archived-event source path names authority."
+        ],
+        [
+          717,
+          717,
+          "code-restatement",
+          "Session-stop anchor identifies scoped stop dispatch."
+        ],
+        [
+          721,
+          721,
+          "code-restatement",
+          "Generated stop summary repeats durable archive-before-stop and reuse of owner cancellation paths."
+        ],
+        [
+          723,
+          739,
+          "code-restatement",
+          "Stop event source signature defines parallel dispatch and request."
+        ],
+        [
+          741,
+          741,
+          "code-restatement",
+          "Stop event source link gives source evidence."
+        ],
+        [
+          743,
+          743,
+          "code-restatement",
+          "Unarchiving anchor identifies return-to-active event."
+        ],
+        [
+          747,
+          747,
+          "code-restatement",
+          "Generated unarchiving summary mirrors failed follow-up preserving archive."
+        ],
+        [
+          749,
+          757,
+          "code-restatement",
+          "Unarchiving source event signature defines parallel completion."
+        ],
+        [
+          759,
+          760,
+          "code-restatement",
+          "Last source backlink and end marker delimit workspace catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/worktrees.zh.md",
+      "blob": "49ec44969e0c80970b8397641dba234c1f66ad6b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Bilingual navigation chooses paired reading."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Experimental provider and directory-changing consumer are distinct deployment roles."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Local disposable Git fixtures can verify exact commit pinning, collision rejection and source checkout selection without external fetch."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Test linked checkout pool location and ignore-file creation only when allocator creates configured parent."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test already registered worktree entry and named not-found-only fallback while rejecting paths outside the intended pool."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Exercise nested enter/exit and retained checkouts; test structured recovery details for synthetic partial failure."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Verify exact baseline result, unchanged project/write authority and progress callback ordering."
+        ],
+        [
+          21,
+          34,
+          "code-restatement",
+          "CreateWorktreeRequest source defines optional name/revision and remote selectors."
+        ],
+        [
+          36,
+          48,
+          "code-restatement",
+          "CreatedWorktree declaration owns canonical checkout root/branch/commit fields."
+        ],
+        [
+          50,
+          56,
+          "code-restatement",
+          "EnterWorktreeRequest type provides pool-relative name."
+        ],
+        [
+          58,
+          68,
+          "code-restatement",
+          "EnteredWorktree type owns canonical entered path and optional branch."
+        ],
+        [
+          70,
+          79,
+          "code-restatement",
+          "Worktree stage vocabulary comes from source enum, with transition descriptions in JSDoc."
+        ],
+        [
+          81,
+          93,
+          "code-restatement",
+          "RestoreWorktreeRequest source captures original checkout, branch and baseline."
+        ],
+        [
+          95,
+          103,
+          "code-restatement",
+          "RestoredWorktree type owns actual path and branch-recreated fact."
+        ],
+        [
+          105,
+          112,
+          "code-restatement",
+          "WorktreeCreation declaration distinguishes own from inherited record."
+        ],
+        [
+          114,
+          126,
+          "code-restatement",
+          "WorktreeCleanup source type owns attempt revision and status taxonomy."
+        ],
+        [
+          128,
+          128,
+          "code-restatement",
+          "Generated opening marker is catalog layout."
+        ],
+        [
+          130,
+          130,
+          "code-restatement",
+          "Cordis anchor labels API group."
+        ],
+        [
+          134,
+          134,
+          "code-restatement",
+          "Generator and verifier own signature freshness."
+        ],
+        [
+          136,
+          136,
+          "code-restatement",
+          "Worktree service anchor supplies navigation."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "Source-generated synopsis mirrors retained checkout lifecycle and archive-owned reclaim policy."
+        ],
+        [
+          142,
+          218,
+          "code-restatement",
+          "Worktree service method signatures and lifecycle JSDoc are generated from source."
+        ],
+        [
+          220,
+          220,
+          "code-restatement",
+          "Agent/SessionId links locate supporting types."
+        ],
+        [
+          222,
+          222,
+          "code-restatement",
+          "Service implementation backlink names author."
+        ],
+        [
+          224,
+          224,
+          "code-restatement",
+          "Worktree events anchor groups generated entries."
+        ],
+        [
+          228,
+          228,
+          "code-restatement",
+          "Cleanup event anchor is structural metadata."
+        ],
+        [
+          232,
+          232,
+          "code-restatement",
+          "Generated summary repeats scheduled/settled notifications."
+        ],
+        [
+          234,
+          242,
+          "code-restatement",
+          "Cleanup event signature mirrors session, path and attempt fields."
+        ],
+        [
+          244,
+          244,
+          "code-restatement",
+          "Cleanup SessionId type reference is navigation."
+        ],
+        [
+          246,
+          247,
+          "code-restatement",
+          "Archive source backlink and catalog close marker provide source evidence."
+        ]
+      ]
+    }
+  ]
+}

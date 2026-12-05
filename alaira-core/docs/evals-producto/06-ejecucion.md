@@ -94,19 +94,7 @@ Todas las variantes de una corrida comparten patches de host, perfil y casos. `h
 
 ## 6. CLI
 
-`main.ts` acepta primero la palabra `eval` y delega; `validate`, `plan` y `run` no cambian.
-
-| Comando | Efecto | Modelo |
-|---|---|---|
-| `alaira eval validate <config>` | Carga suite, política y muestras; imprime tamaños | no |
-| `alaira eval run <config> --split dev\|test [--smoke] [--phase execute\|judge\|all]` | Ejecuta/reanuda | sí |
-| `alaira eval report <config> --split dev\|test` | Recalcula desde el registro y escribe informes | no |
-| `alaira eval diagnose <config>` | Diagnóstico de `dev` | no |
-| `alaira eval calibrate <config> --labels <archivo>` | Compara juez y etiquetas | sí |
-| `alaira eval receipt <config>` / `verify-receipt <archivo>` | 07 | no |
-| `alaira eval drift <config> --date AAAA-MM-DD` | 08 | sí |
-
-Salida: 0 correcto; 1 error o configuración inválida; 2 uso; 3 evaluación válida que no alcanza (`rejected`, `incomplete`, smoke fallido). `provisional` devuelve 0 en `report` y 3 en `verify-receipt`. Un `eval run` interrumpido devuelve 130. `--smoke` solo con `--split dev`.
+Las opciones, restricciones de modo y códigos de salida están en [el dispatcher](../../src/launcher/eval-main.ts). Para ejemplos ejecutables, consultar [las pruebas del CLI](../../test/launcher/eval.test.ts). Usar el registro de una corrida para recomputar reportes; no invocar una ejecución o calibración con proveedor externo sin autorización.
 
 ## 7. Informe
 

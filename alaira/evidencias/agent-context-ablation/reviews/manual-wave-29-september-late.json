@@ -1,0 +1,4060 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-21-conversation-build-groups.md",
+      "blob": "7a41965408648b5e17435444e0bf39c3dc4cc3a6",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status label records implementation state, not grouping behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Validate reciprocal links across the localized pair."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Disclosure and density changes must not disrupt existing reply, input, or Turn ownership and component state."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Generic caching cannot cure business segmentation being placed inside the Builder."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Process membership crosses Step boundaries and requires already projected parts rather than intervals of raw events."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Notification locality, React identity, geometry cost, and memory require distinct evidence."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "The foundation owns registration and publication mechanisms, while Chat owns product segmentation and presentation."
+        ],
+        [
+          23,
+          23,
+          "needs-review",
+          "These headings introduce design requirements and consequences without adding one."
+        ],
+        [
+          24,
+          24,
+          "needs-review",
+          "This line separates the requirement headings from their rows."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Keep segmentation, retries, summaries and cache invalidation coherent in the registered business rule."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Assembler and Builder orchestrate shared mechanics, not a concrete Chat grouping projection."
+        ],
+        [
+          27,
+          27,
+          "needs-review",
+          "The product reference points to a historical change; current semantics require reading the business-rule reference."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "The React root should accept only Node and Group references without a third layout type."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Test that mode is absent from Definition input and does not change keys or parents."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Leave target factory and layout responsibilities separate rather than extending View with a grouping callback."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Chat-specific notices and footer decisions do not belong in generic assembly."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "These labels introduce links and their architectural roles."
+        ],
+        [
+          36,
+          36,
+          "needs-review",
+          "The table separator does not describe a referenced decision."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Reuse event-to-Node assembly unchanged and add grouping as a different input category."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Scroll clipping and nested following are independent of grouping membership."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Navigation and tool focus must remain with their existing owners instead of entering group references."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Interface checks can enforce a separate group registration surface without changing Node or View Definition methods."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Duplicate registrations for one target must fail rather than stack or silently replace."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Validate existing target on registration, defer Builder checks to activation, and allocate nothing for ungrouped targets."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Two sessions sharing one definition should receive distinct initialized State rather than a shared mutable context."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Repeated builds should be read-only; exhaustive replacement removes stale references and null apply preserves existing output."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Test synchronous index readers and the extra current/previous values and Turn deltas available to apply."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Content-only projection updates preserve order identity and capture previous values even for derived changes."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "A Turn ending without node writes must still report the same changed-Turn batch to affected targets."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Moving a Node must report both owners and changes to adjacent unscoped interruptions so segmentation can make its own decision."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Type checks can enforce target-specific group data and prevent consumers from reconstructing unknown payloads."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "The type split names existing Nodes, distinct group identity, ordered references and immutable group records."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Renderers own interpretation of parts; a group stores summaries and references, not rendering, navigation or copied content."
+        ],
+        [
+          62,
+          62,
+          "needs-review",
+          "These labels introduce update cases and their meanings."
+        ],
+        [
+          63,
+          63,
+          "needs-review",
+          "This line is the update table's formatting delimiter."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Omitting root entries during apply should retain order; replacement must provide it."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "An explicit empty root sequence must clear it, not retain existing entries."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "A complete replacement must remove group records absent from its new snapshots."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Partial application should touch only the submitted complete snapshots and named removals."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "A data-only update should retain member and root identity."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Member changes should replace only the affected complete member array."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Root order can be updated without group changes in the same atomic batch."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Dissolution should restore root member references and remove the group without deleting the referenced Nodes."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Verify roots and groups install together, source Nodes survive removal, and view mode never dissolves a group."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Exercise absent refs, duplicate updates, duplicate parts and whole-versus-part conflicts before any mutation, while accepting valid atomic moves."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Trace equivalent array reuse and data-only updates that do not scan unchanged roots or member records."
+        ],
+        [
+          81,
+          81,
+          "code-restatement",
+          "Grouping consumes the existing append, prepend, replacement and settlement feed rather than introducing its own."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "The assembler first applies the existing event matching, updates and necessary Context replay."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Check grouping uses the existing cadence and does not register an independent timer."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Flush order should materialize Step locations before Turn locations and target Nodes."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Projected nodes and index readers should be available before independent Builder sources notify."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "The registered context receives the target Builder's input and owns the resulting adopted State."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Only validated grouping output should install together with the target snapshot."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Per-target and Location notifications should occur only after installing all affected targets."
+        ],
+        [
+          89,
+          89,
+          "code-restatement",
+          "BoundConversation retains the final root notification after subordinate publications."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Verify first and later updates share dispatch, inactive targets allocate nothing, and replacements rebind without remount."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "Removing a View clears grouping output while retaining registration; restoring it rebuilds from the loaded timeline."
+        ],
+        [
+          95,
+          95,
+          "judgment",
+          "Grouping respects projected order and handles prepend boundary repair without independently replaying raw events."
+        ],
+        [
+          99,
+          99,
+          "needs-review",
+          "The headings organize code locations and responsibilities."
+        ],
+        [
+          100,
+          100,
+          "needs-review",
+          "The Markdown separator has no standalone implementation claim."
+        ],
+        [
+          101,
+          101,
+          "code-restatement",
+          "The groups contract file owns group inputs, reference and data typing, and reader declarations."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "The conversation contract adds optional Builder hooks and the grouped reader without changing existing Definition interfaces."
+        ],
+        [
+          103,
+          103,
+          "code-restatement",
+          "The group registry owns typed registration, target uniqueness and effect disposal."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Assembly exposes group registration and links it to existing rebuild notifications."
+        ],
+        [
+          105,
+          105,
+          "code-restatement",
+          "The assembler owns context lifecycle and the common installation and publication dispatch."
+        ],
+        [
+          106,
+          106,
+          "code-restatement",
+          "The location index exposes Turn changes even when there are only lifecycle or Location updates."
+        ],
+        [
+          107,
+          107,
+          "code-restatement",
+          "The group store centralizes reference validation, keyed subscriptions, array reuse and targeted publication."
+        ],
+        [
+          108,
+          108,
+          "code-restatement",
+          "The Chat builder supplies output deltas and position readers without embedding a process grouping class."
+        ],
+        [
+          109,
+          109,
+          "code-restatement",
+          "The Chat view has two root paths and retains the old order for ungrouped data."
+        ],
+        [
+          110,
+          110,
+          "code-restatement",
+          "A group seat owns the stable parent and subscriptions to its own children."
+        ],
+        [
+          111,
+          111,
+          "code-restatement",
+          "The Node seat retains existing rendering ownership while forwarding part anchors and rebinding replaced stores."
+        ],
+        [
+          112,
+          112,
+          "code-restatement",
+          "The Group source is injected through an existing keyed hook instead of a Slot engine extension."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "A keyed selector should tolerate a removed group before root teardown without changing React hook order."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Assert unambiguous keys and stable parents across all modes with no grouping recomputation."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "DOM tests can check capped group scrolling, part-specific anchors and Turn navigation without injecting geometry into business State."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Mode policy should change presentation only, while explicit whole-Turn collapse resets participating disclosures without changing keys."
+        ],
+        [
+          126,
+          126,
+          "judgment",
+          "A Builder-owned projector would keep business behavior at the wrong boundary even if caches moved."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Adding a callback to an event Definition does not provide cross-Node context or reconstruction semantics."
+        ],
+        [
+          130,
+          130,
+          "judgment",
+          "Independent raw event replay would duplicate semantic work and could disagree with final projected order."
+        ],
+        [
+          132,
+          132,
+          "judgment",
+          "Turning View into a business layout callback conflates target construction and grouping."
+        ],
+        [
+          134,
+          134,
+          "judgment",
+          "Group boundaries need preceding visible context, including Nodes outside Turns, not one start event."
+        ],
+        [
+          136,
+          136,
+          "judgment",
+          "One non-nested grouping output is enough for this phase; generic graphs or stacked strategies would add unused complexity."
+        ],
+        [
+          138,
+          138,
+          "judgment",
+          "Existing snapshot upsert with shared membership already handles local summary changes."
+        ],
+        [
+          140,
+          140,
+          "judgment",
+          "Group references do not justify introducing a second owner for Node creation and deletion."
+        ],
+        [
+          142,
+          142,
+          "judgment",
+          "Stable keys cannot preserve mounted state if Expanded removes the parent wrapper."
+        ],
+        [
+          144,
+          144,
+          "judgment",
+          "First-member headers tie identity to an arbitrary row and Step-level headers cannot express multiple groups in a Step."
+        ],
+        [
+          146,
+          146,
+          "judgment",
+          "Multiple outputs or child contexts would add ownership and replay complexity without solving the stated cross-Node use."
+        ],
+        [
+          148,
+          148,
+          "judgment",
+          "Keeping lightweight seats does not justify retaining every Markdown body or folding unrelated visual changes into the test."
+        ],
+        [
+          152,
+          152,
+          "mechanically-enforceable",
+          "The cited store tests can evidence atomic validation and preservation of identities and source Nodes."
+        ],
+        [
+          153,
+          153,
+          "mechanically-enforceable",
+          "Dispatch and assembler fixtures cover lifecycle-only changes, registry rebuilds, recovery and replacement completeness."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "Node-source fixtures verify projected deltas, indexed readers and correct empty batches."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "Rendering and viewport fixtures exercise mode identity, Store replacement, parts, and grouped navigation."
+        ],
+        [
+          157,
+          157,
+          "mechanically-enforceable",
+          "The verification plan pairs keyed regression tests with recorded product replay."
+        ],
+        [
+          159,
+          159,
+          "needs-review",
+          "These headings label evidence types and their required observations."
+        ],
+        [
+          160,
+          160,
+          "needs-review",
+          "This is the evidence table's Markdown divider."
+        ],
+        [
+          161,
+          161,
+          "mechanically-enforceable",
+          "Instrument one growing Node and its Group to verify unrelated rows and Turns are not notified unnecessarily."
+        ],
+        [
+          162,
+          162,
+          "mechanically-enforceable",
+          "Compare accessibility, disclosure, Context rows, notice and footer output against committed replay expectations."
+        ],
+        [
+          164,
+          164,
+          "needs-review",
+          "Recorded shipped-profile behavior is evidence of presentation and reconnect behavior, not measured performance gains."
+        ],
+        [
+          168,
+          168,
+          "judgment",
+          "Treat the additional protocol and publication phase as a deliberate framework extension, not a trivial callback."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Instrumentation should distinguish content-only identity retention from structural position-index and root-reference rebuilding."
+        ],
+        [
+          170,
+          170,
+          "judgment",
+          "Only Builder owns Node position and visibility; grouping may not reconstruct either from raw events."
+        ],
+        [
+          171,
+          171,
+          "needs-review",
+          "No layout, paint, retention, or latency improvement follows from stable mounting without measurement."
+        ],
+        [
+          172,
+          172,
+          "judgment",
+          "The fixed-parent promise covers display modes, not legitimate structural regrouping or pagination repair."
+        ],
+        [
+          173,
+          173,
+          "judgment",
+          "Presentation-specific interaction needs separate Chat evidence in addition to general reference correctness."
+        ],
+        [
+          174,
+          174,
+          "mechanically-enforceable",
+          "Product tests should verify accessible Turn status and duration, independent notices, empty-process display and actual-end footer location."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-21-conversation-build-groups.zh.md",
+      "blob": "288b8b523472bc18fd94fef3c1940e4593fead33",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status label records implementation state, not grouping behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Validate reciprocal links across the localized pair."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Disclosure and density changes must not disrupt existing reply, input, or Turn ownership and component state."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Generic caching cannot cure business segmentation being placed inside the Builder."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Process membership crosses Step boundaries and requires already projected parts rather than intervals of raw events."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Notification locality, React identity, geometry cost, and memory require distinct evidence."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "The foundation owns registration and publication mechanisms, while Chat owns product segmentation and presentation."
+        ],
+        [
+          23,
+          23,
+          "needs-review",
+          "These headings introduce design requirements and consequences without adding one."
+        ],
+        [
+          24,
+          24,
+          "needs-review",
+          "This line separates the requirement headings from their rows."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Keep segmentation, retries, summaries and cache invalidation coherent in the registered business rule."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Assembler and Builder orchestrate shared mechanics, not a concrete Chat grouping projection."
+        ],
+        [
+          27,
+          27,
+          "needs-review",
+          "The product reference points to a historical change; current semantics require reading the business-rule reference."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "The React root should accept only Node and Group references without a third layout type."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Test that mode is absent from Definition input and does not change keys or parents."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Leave target factory and layout responsibilities separate rather than extending View with a grouping callback."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Chat-specific notices and footer decisions do not belong in generic assembly."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "These labels introduce links and their architectural roles."
+        ],
+        [
+          36,
+          36,
+          "needs-review",
+          "The table separator does not describe a referenced decision."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Reuse event-to-Node assembly unchanged and add grouping as a different input category."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Scroll clipping and nested following are independent of grouping membership."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Navigation and tool focus must remain with their existing owners instead of entering group references."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Interface checks can enforce a separate group registration surface without changing Node or View Definition methods."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Duplicate registrations for one target must fail rather than stack or silently replace."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Validate existing target on registration, defer Builder checks to activation, and allocate nothing for ungrouped targets."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Two sessions sharing one definition should receive distinct initialized State rather than a shared mutable context."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Repeated builds should be read-only; exhaustive replacement removes stale references and null apply preserves existing output."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Test synchronous index readers and the extra current/previous values and Turn deltas available to apply."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Content-only projection updates preserve order identity and capture previous values even for derived changes."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "A Turn ending without node writes must still report the same changed-Turn batch to affected targets."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Moving a Node must report both owners and changes to adjacent unscoped interruptions so segmentation can make its own decision."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Type checks can enforce target-specific group data and prevent consumers from reconstructing unknown payloads."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "The type split names existing Nodes, distinct group identity, ordered references and immutable group records."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Renderers own interpretation of parts; a group stores summaries and references, not rendering, navigation or copied content."
+        ],
+        [
+          62,
+          62,
+          "needs-review",
+          "These labels introduce update cases and their meanings."
+        ],
+        [
+          63,
+          63,
+          "needs-review",
+          "This line is the update table's formatting delimiter."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Omitting root entries during apply should retain order; replacement must provide it."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "An explicit empty root sequence must clear it, not retain existing entries."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "A complete replacement must remove group records absent from its new snapshots."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Partial application should touch only the submitted complete snapshots and named removals."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "A data-only update should retain member and root identity."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Member changes should replace only the affected complete member array."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Root order can be updated without group changes in the same atomic batch."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Dissolution should restore root member references and remove the group without deleting the referenced Nodes."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Verify roots and groups install together, source Nodes survive removal, and view mode never dissolves a group."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Exercise absent refs, duplicate updates, duplicate parts and whole-versus-part conflicts before any mutation, while accepting valid atomic moves."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Trace equivalent array reuse and data-only updates that do not scan unchanged roots or member records."
+        ],
+        [
+          81,
+          81,
+          "code-restatement",
+          "Grouping consumes the existing append, prepend, replacement and settlement feed rather than introducing its own."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "The assembler first applies the existing event matching, updates and necessary Context replay."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Check grouping uses the existing cadence and does not register an independent timer."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Flush order should materialize Step locations before Turn locations and target Nodes."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Projected nodes and index readers should be available before independent Builder sources notify."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "The registered context receives the target Builder's input and owns the resulting adopted State."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Only validated grouping output should install together with the target snapshot."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Per-target and Location notifications should occur only after installing all affected targets."
+        ],
+        [
+          89,
+          89,
+          "code-restatement",
+          "BoundConversation retains the final root notification after subordinate publications."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Verify first and later updates share dispatch, inactive targets allocate nothing, and replacements rebind without remount."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "Removing a View clears grouping output while retaining registration; restoring it rebuilds from the loaded timeline."
+        ],
+        [
+          95,
+          95,
+          "judgment",
+          "Grouping respects projected order and handles prepend boundary repair without independently replaying raw events."
+        ],
+        [
+          99,
+          99,
+          "needs-review",
+          "The headings organize code locations and responsibilities."
+        ],
+        [
+          100,
+          100,
+          "needs-review",
+          "The Markdown separator has no standalone implementation claim."
+        ],
+        [
+          101,
+          101,
+          "code-restatement",
+          "The groups contract file owns group inputs, reference and data typing, and reader declarations."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "The conversation contract adds optional Builder hooks and the grouped reader without changing existing Definition interfaces."
+        ],
+        [
+          103,
+          103,
+          "code-restatement",
+          "The group registry owns typed registration, target uniqueness and effect disposal."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Assembly exposes group registration and links it to existing rebuild notifications."
+        ],
+        [
+          105,
+          105,
+          "code-restatement",
+          "The assembler owns context lifecycle and the common installation and publication dispatch."
+        ],
+        [
+          106,
+          106,
+          "code-restatement",
+          "The location index exposes Turn changes even when there are only lifecycle or Location updates."
+        ],
+        [
+          107,
+          107,
+          "code-restatement",
+          "The group store centralizes reference validation, keyed subscriptions, array reuse and targeted publication."
+        ],
+        [
+          108,
+          108,
+          "code-restatement",
+          "The Chat builder supplies output deltas and position readers without embedding a process grouping class."
+        ],
+        [
+          109,
+          109,
+          "code-restatement",
+          "The Chat view has two root paths and retains the old order for ungrouped data."
+        ],
+        [
+          110,
+          110,
+          "code-restatement",
+          "A group seat owns the stable parent and subscriptions to its own children."
+        ],
+        [
+          111,
+          111,
+          "code-restatement",
+          "The Node seat retains existing rendering ownership while forwarding part anchors and rebinding replaced stores."
+        ],
+        [
+          112,
+          112,
+          "code-restatement",
+          "The Group source is injected through an existing keyed hook instead of a Slot engine extension."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "A keyed selector should tolerate a removed group before root teardown without changing React hook order."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Assert unambiguous keys and stable parents across all modes with no grouping recomputation."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "DOM tests can check capped group scrolling, part-specific anchors and Turn navigation without injecting geometry into business State."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Mode policy should change presentation only, while explicit whole-Turn collapse resets participating disclosures without changing keys."
+        ],
+        [
+          126,
+          126,
+          "judgment",
+          "A Builder-owned projector would keep business behavior at the wrong boundary even if caches moved."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Adding a callback to an event Definition does not provide cross-Node context or reconstruction semantics."
+        ],
+        [
+          130,
+          130,
+          "judgment",
+          "Independent raw event replay would duplicate semantic work and could disagree with final projected order."
+        ],
+        [
+          132,
+          132,
+          "judgment",
+          "Turning View into a business layout callback conflates target construction and grouping."
+        ],
+        [
+          134,
+          134,
+          "judgment",
+          "Group boundaries need preceding visible context, including Nodes outside Turns, not one start event."
+        ],
+        [
+          136,
+          136,
+          "judgment",
+          "One non-nested grouping output is enough for this phase; generic graphs or stacked strategies would add unused complexity."
+        ],
+        [
+          138,
+          138,
+          "judgment",
+          "Existing snapshot upsert with shared membership already handles local summary changes."
+        ],
+        [
+          140,
+          140,
+          "judgment",
+          "Group references do not justify introducing a second owner for Node creation and deletion."
+        ],
+        [
+          142,
+          142,
+          "judgment",
+          "Stable keys cannot preserve mounted state if Expanded removes the parent wrapper."
+        ],
+        [
+          144,
+          144,
+          "judgment",
+          "First-member headers tie identity to an arbitrary row and Step-level headers cannot express multiple groups in a Step."
+        ],
+        [
+          146,
+          146,
+          "judgment",
+          "Multiple outputs or child contexts would add ownership and replay complexity without solving the stated cross-Node use."
+        ],
+        [
+          148,
+          148,
+          "judgment",
+          "Keeping lightweight seats does not justify retaining every Markdown body or folding unrelated visual changes into the test."
+        ],
+        [
+          152,
+          152,
+          "mechanically-enforceable",
+          "The cited store tests can evidence atomic validation and preservation of identities and source Nodes."
+        ],
+        [
+          153,
+          153,
+          "mechanically-enforceable",
+          "Dispatch and assembler fixtures cover lifecycle-only changes, registry rebuilds, recovery and replacement completeness."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "Node-source fixtures verify projected deltas, indexed readers and correct empty batches."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "Rendering and viewport fixtures exercise mode identity, Store replacement, parts, and grouped navigation."
+        ],
+        [
+          157,
+          157,
+          "mechanically-enforceable",
+          "The verification plan pairs keyed regression tests with recorded product replay."
+        ],
+        [
+          159,
+          159,
+          "needs-review",
+          "These headings label evidence types and their required observations."
+        ],
+        [
+          160,
+          160,
+          "needs-review",
+          "This is the evidence table's Markdown divider."
+        ],
+        [
+          161,
+          161,
+          "mechanically-enforceable",
+          "Instrument one growing Node and its Group to verify unrelated rows and Turns are not notified unnecessarily."
+        ],
+        [
+          162,
+          162,
+          "mechanically-enforceable",
+          "Compare accessibility, disclosure, Context rows, notice and footer output against committed replay expectations."
+        ],
+        [
+          164,
+          164,
+          "needs-review",
+          "Recorded shipped-profile behavior is evidence of presentation and reconnect behavior, not measured performance gains."
+        ],
+        [
+          168,
+          168,
+          "judgment",
+          "Treat the additional protocol and publication phase as a deliberate framework extension, not a trivial callback."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Instrumentation should distinguish content-only identity retention from structural position-index and root-reference rebuilding."
+        ],
+        [
+          170,
+          170,
+          "judgment",
+          "Only Builder owns Node position and visibility; grouping may not reconstruct either from raw events."
+        ],
+        [
+          171,
+          171,
+          "needs-review",
+          "No layout, paint, retention, or latency improvement follows from stable mounting without measurement."
+        ],
+        [
+          172,
+          172,
+          "judgment",
+          "The fixed-parent promise covers display modes, not legitimate structural regrouping or pagination repair."
+        ],
+        [
+          173,
+          173,
+          "judgment",
+          "Presentation-specific interaction needs separate Chat evidence in addition to general reference correctness."
+        ],
+        [
+          174,
+          174,
+          "mechanically-enforceable",
+          "Product tests should verify accessible Turn status and duration, independent notices, empty-process display and actual-end footer location."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-21-desktop-page-close-shortcuts.md",
+      "blob": "ef53a03de70d834537dcba2d26834c4da77313bd",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "Status is metadata, not evidence of shortcut behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Both localized links can be validated against the pinned pair."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "The focused page must resolve cleanup before a shortcut is allowed to fall back to an application lifecycle action."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test captured Session, pane, occurrence and revision, including stale targets and a Web window-fallback negative."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify the menu routes through the same owner and native close requires fresh configuration, focus and inactive recording."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Accepted binding persistence and hide behavior remain owned by their separate settings and native-window contracts."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "A native close role would bypass page cleanup and custom binding dispatch."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Windows fallback preserves the selected platform behavior while minimize avoids quitting an instance."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Platform, focus and stale-page fixtures can verify consistent dispatch and platform-specific fallback consequences."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-21-desktop-page-close-shortcuts.zh.md",
+      "blob": "298c493bb73c84556b1d6ecb9b2e1700cd222ca1",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "Status is metadata, not evidence of shortcut behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Both localized links can be validated against the pinned pair."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "The focused page must resolve cleanup before a shortcut is allowed to fall back to an application lifecycle action."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test captured Session, pane, occurrence and revision, including stale targets and a Web window-fallback negative."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify the menu routes through the same owner and native close requires fresh configuration, focus and inactive recording."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Accepted binding persistence and hide behavior remain owned by their separate settings and native-window contracts."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "A native close role would bypass page cleanup and custom binding dispatch."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Windows fallback preserves the selected platform behavior while minimize avoids quitting an instance."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Platform, focus and stale-page fixtures can verify consistent dispatch and platform-specific fallback consequences."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-21-experimental-capabilities-as-optional-bundles.md",
+      "blob": "c66e606e4e1b5fca11115b57d215c656b80c4daa",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status marker does not describe bundle admission."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check both translation links and filenames."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Already composable experimental packages were unnecessarily difficult to discover or activate."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Validate default-off metadata, explicit hidden activation and experimental dependency isolation independently."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Admission weighs install footprint and immediate usability, leaving heavyweight or credential-dependent providers explicit."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Composition and live reload tests should cover all presets, user override precedence, and ignored late results from retired providers."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "On-demand native installations are a separate catalog with their own cost and availability trade-offs."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Check that explicit stable package names retain existing profile references and the provider needs no external driver runtime."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Bundling every provider would impose unused runtime deps on all installations."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Optional provider bundles should own registration service rows instead of activating unused base rows."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Ordinary profile patches preserve one source for composition, validation, inspection, and reload."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Preset-specific patch syntax would duplicate profile machinery only to narrow availability of global tools."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Test independent and combined ordinary rows, live activation, retained files when disabled, and default saved-selection behavior."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Verify Host permission ownership, Agent-scoped selection and lifecycle coverage, and that toggling is not consent to change execution settings."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-21-experimental-capabilities-as-optional-bundles.zh.md",
+      "blob": "97fc998cc21041aadd5a75b70eae483380e74196",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status marker does not describe bundle admission."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check both translation links and filenames."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Already composable experimental packages were unnecessarily difficult to discover or activate."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Validate default-off metadata, explicit hidden activation and experimental dependency isolation independently."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Admission weighs install footprint and immediate usability, leaving heavyweight or credential-dependent providers explicit."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Composition and live reload tests should cover all presets, user override precedence, and ignored late results from retired providers."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "On-demand native installations are a separate catalog with their own cost and availability trade-offs."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Check that explicit stable package names retain existing profile references and the provider needs no external driver runtime."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Bundling every provider would impose unused runtime deps on all installations."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Optional provider bundles should own registration service rows instead of activating unused base rows."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Ordinary profile patches preserve one source for composition, validation, inspection, and reload."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Preset-specific patch syntax would duplicate profile machinery only to narrow availability of global tools."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Test independent and combined ordinary rows, live activation, retained files when disabled, and default saved-selection behavior."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Verify Host permission ownership, Agent-scoped selection and lifecycle coverage, and that toggling is not consent to change execution settings."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-22-fatal-diagnostics-and-crash-reports.md",
+      "blob": "541d22b228290ac783275725c59a6334e892d284",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status marks implementation without establishing any diagnostic behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify the counterpart links in both pinned locales."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Packaged users need durable diagnostics rather than an inaccessible developer console or a short dialog excerpt."
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "The observed missing spill directory explains the failing open, but its removal cause remains unobserved."
+        ],
+        [
+          13,
+          13,
+          "needs-review",
+          "A batch failure explains the correlated entries; the screenshot does not identify which transport condition caused it."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Separate design gaps include persisted evidence, process fatal policy and isolation of fallible steps."
+        ],
+        [
+          19,
+          19,
+          "needs-review",
+          "This is a lead-in to four decisions, not an additional claim."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Test labelled complete error diagnostics, one release latch, bounded cleanup, non-resumption and exit status."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Inject filesystem failures and verify one log, untouched in-memory tail and no reuse of a removed private spill location."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Verify one bounded local report write with source, diagnostics, owner protections, path rendering, rotation and shutdown behavior."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Test one shared pre-execution retry, no replay after partial registration, missing-row fallback and named dependency errors."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "The record location changes without changing button ownership, and synchronous failures now use existing cleanup policy."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Limit ordinary management logs to allowlisted facts while persisting local diagnosis evidence independently; recent operations do not establish causation."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Verify error details, single exit coordination and uninstallation of both process handlers."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Opening and append failures should preserve the byte-exact tail, remove spill metadata and report only once."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Instrument transport, registration, fallback and factory/dependency failures plus clearing on success or invalidation."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "The client boot audit should include the module system's recorded error instead of a generic console reference."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Test protected file writing, selective pruning, bounded wait and report-path dialog localization with one write per fatal."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Release latency, truncated spill visibility, bounded diagnostic retention and extra fallback requests are explicit trade-offs."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Continuing a failed listener can conceal incomplete state and repeated faults."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Reusing a known private-directory name weakens its security property; fresh-directory recovery is a separate design."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "A bounded async report allows recovery UI even when local storage cannot respond."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Classified errors alone would discard the concrete evidence that distinguished these failures."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Retries after an executed batch can collide with existing registrations without resolving missing ones."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Retaining extra batch generations is deferred because its production need and buffer-memory policy are not established."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-22-fatal-diagnostics-and-crash-reports.zh.md",
+      "blob": "045134bb2e0122f38337764d3c664c76d72e71f5",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status marks implementation without establishing any diagnostic behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify the counterpart links in both pinned locales."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Packaged users need durable diagnostics rather than an inaccessible developer console or a short dialog excerpt."
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "The observed missing spill directory explains the failing open, but its removal cause remains unobserved."
+        ],
+        [
+          13,
+          13,
+          "needs-review",
+          "A batch failure explains the correlated entries; the screenshot does not identify which transport condition caused it."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Separate design gaps include persisted evidence, process fatal policy and isolation of fallible steps."
+        ],
+        [
+          19,
+          19,
+          "needs-review",
+          "This is a lead-in to four decisions, not an additional claim."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Test labelled complete error diagnostics, one release latch, bounded cleanup, non-resumption and exit status."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Inject filesystem failures and verify one log, untouched in-memory tail and no reuse of a removed private spill location."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Verify one bounded local report write with source, diagnostics, owner protections, path rendering, rotation and shutdown behavior."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Test one shared pre-execution retry, no replay after partial registration, missing-row fallback and named dependency errors."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "The record location changes without changing button ownership, and synchronous failures now use existing cleanup policy."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Limit ordinary management logs to allowlisted facts while persisting local diagnosis evidence independently; recent operations do not establish causation."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Verify error details, single exit coordination and uninstallation of both process handlers."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Opening and append failures should preserve the byte-exact tail, remove spill metadata and report only once."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Instrument transport, registration, fallback and factory/dependency failures plus clearing on success or invalidation."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "The client boot audit should include the module system's recorded error instead of a generic console reference."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Test protected file writing, selective pruning, bounded wait and report-path dialog localization with one write per fatal."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Release latency, truncated spill visibility, bounded diagnostic retention and extra fallback requests are explicit trade-offs."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Continuing a failed listener can conceal incomplete state and repeated faults."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Reusing a known private-directory name weakens its security property; fresh-directory recovery is a separate design."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "A bounded async report allows recovery UI even when local storage cannot respond."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Classified errors alone would discard the concrete evidence that distinguished these failures."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Retries after an executed batch can collide with existing registrations without resolving missing ones."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Retaining extra batch generations is deferred because its production need and buffer-memory policy are not established."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-22-platform-browser-storage.md",
+      "blob": "31fd984af93cbb9948ba4e95aaf56ea3b594f0d3",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "This implementation marker is independent of partition behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify both language-link targets."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Per-view disposable storage loses a preference the site can otherwise own locally."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test persistent partition isolation by stable account and origin, no raw IDs or tokens in names, and delayed ID without remount."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Exercise cleanup of authentication and non-preference state, failure blocking only the affected account, and orderly shutdown and update coordination."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Shared or token-derived partition identities and close-only cleanup each violate account isolation or preference continuity."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Local preference persistence is scoped to one device and not a credential vault; the Electron cases define evidence for that distinction."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-22-platform-browser-storage.zh.md",
+      "blob": "ebaea7b642fa4d60aefdba4c589f801273939ffe",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "This implementation marker is independent of partition behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify both language-link targets."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Per-view disposable storage loses a preference the site can otherwise own locally."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test persistent partition isolation by stable account and origin, no raw IDs or tokens in names, and delayed ID without remount."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Exercise cleanup of authentication and non-preference state, failure blocking only the affected account, and orderly shutdown and update coordination."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Shared or token-derived partition identities and close-only cleanup each violate account isolation or preference continuity."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Local preference persistence is scoped to one device and not a credential vault; the Electron cases define evidence for that distinction."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-22-schedule-hard-delete-and-bounded-history.md",
+      "blob": "691e9e6318edeffbf81ff83a6c26d0684584c68a",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status line identifies a decision state, not a retention promise."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check reciprocal links in the localized pair."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Whole-row rewrites make unbounded receipts increasingly expensive and a soft-delete state burdens every reader."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Verify hard deletion stops scheduling and removes history, while bulk deletion preserves active and paused tasks."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Apply age and count limits together, retain the new receipt, distinguish legacy absence from actual pruning, and show notice only after final nonempty page."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Retention and deletion change independently of the existing timer, delivery, decoding and task-status owners."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Removing an otherwise unused deleted row avoids retaining prompt snapshots and special reader filters."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Time and count bounds solve different storage and stale-history problems."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "The appended receipt, not task creation, provides the useful relative retention boundary."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Retention limits are an architectural requirement of whole-document writes, not optional operator housekeeping."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Users cannot recover hard-deleted receipts, and the pruning marker must not claim completeness."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "A bounded-write fixture can assert document receipt count depends on configured limits rather than cumulative deliveries."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-22-schedule-hard-delete-and-bounded-history.zh.md",
+      "blob": "67552c5a41ca25e017329144e0363ef4930d82fc",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status line identifies a decision state, not a retention promise."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check reciprocal links in the localized pair."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Whole-row rewrites make unbounded receipts increasingly expensive and a soft-delete state burdens every reader."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Verify hard deletion stops scheduling and removes history, while bulk deletion preserves active and paused tasks."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Apply age and count limits together, retain the new receipt, distinguish legacy absence from actual pruning, and show notice only after final nonempty page."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Retention and deletion change independently of the existing timer, delivery, decoding and task-status owners."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Removing an otherwise unused deleted row avoids retaining prompt snapshots and special reader filters."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Time and count bounds solve different storage and stale-history problems."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "The appended receipt, not task creation, provides the useful relative retention boundary."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Retention limits are an architectural requirement of whole-document writes, not optional operator housekeeping."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Users cannot recover hard-deleted receipts, and the pruning marker must not claim completeness."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "A bounded-write fixture can assert document receipt count depends on configured limits rather than cumulative deliveries."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-22-tool-call-three-phases.md",
+      "blob": "a99545b58be420d8d8c4a3028f47ead37e501efe",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status is document metadata."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Validate both reciprocal language links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Known call identity can be shown while a shared stream still generates arguments for this or later calls."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "One lifecycle owner avoids changing references between an Assistant part and a separate dispatched tool."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "The Tool Definition aggregates events by call ID and gives presenters an explicit stage."
+        ],
+        [
+          19,
+          19,
+          "needs-review",
+          "The table headings label lifecycle stages, evidence and fields."
+        ],
+        [
+          20,
+          20,
+          "needs-review",
+          "This is the stage table separator only."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "A named live delta should produce an identified, non-expandable preparatory row with a lazy argument view."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Only the durable dispatch event enables full-argument call presentation."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "A result should pair available complete arguments only when the loaded window contains them."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Closing an argument block must not imply dispatch or alter durable events or model requests."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "The earliest live or durable start initializes State and subsequent same-ID matches update it."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Admission tests can verify a current-event-only matcher and a historical call initializing the dispatched stage."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Exercise delayed retirement for success, immediate withdrawal otherwise, preserved ordering and no synthetic result."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Historical and live pathways should converge durably while never reconstructing settled transient chunks."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Group owns aggregation and counts, not a tool's lifecycle, and Builder does not absorb preparation semantics."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Test shared presentation at each stage and withheld expansion or call affordances during preparation."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Assert declared shared renderers and explicit custom branches without another classification table."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "The new repeatable transient start rule supersedes only the older initiation constraint, not the rest of Node ownership."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Dispatch-only rows leave tool identity invisible during a potentially prolonged generation phase."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Assistant-part handoff would duplicate the presentation source and distribute one lifecycle identity."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Preparation is process evidence; reconstruct the final state from durable calls and results rather than persisting UI progression."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "A separate registration mechanism duplicates the row and argument presentation already defined for tools."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Assertions should confirm a preparation affordance cannot run an action that requires unavailable dispatched fields."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Multiple starts update one ID, while distinct call IDs retain separate nodes."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Verify write/edit and shell rows retain identity across stage changes, with custom internals allowed to vary."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Use the existing lazy read policy rather than adding a second prefix subscription."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Targeted assembly, component, and browser replay tests observe withdrawal, convergence, argument-free presentation and reload."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-22-tool-call-three-phases.zh.md",
+      "blob": "9bea117dd36d4713934c080dfebeee2992e367f5",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status is document metadata."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Validate both reciprocal language links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Known call identity can be shown while a shared stream still generates arguments for this or later calls."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "One lifecycle owner avoids changing references between an Assistant part and a separate dispatched tool."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "The Tool Definition aggregates events by call ID and gives presenters an explicit stage."
+        ],
+        [
+          19,
+          19,
+          "needs-review",
+          "The table headings label lifecycle stages, evidence and fields."
+        ],
+        [
+          20,
+          20,
+          "needs-review",
+          "This is the stage table separator only."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "A named live delta should produce an identified, non-expandable preparatory row with a lazy argument view."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Only the durable dispatch event enables full-argument call presentation."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "A result should pair available complete arguments only when the loaded window contains them."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Closing an argument block must not imply dispatch or alter durable events or model requests."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "The earliest live or durable start initializes State and subsequent same-ID matches update it."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Admission tests can verify a current-event-only matcher and a historical call initializing the dispatched stage."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Exercise delayed retirement for success, immediate withdrawal otherwise, preserved ordering and no synthetic result."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Historical and live pathways should converge durably while never reconstructing settled transient chunks."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Group owns aggregation and counts, not a tool's lifecycle, and Builder does not absorb preparation semantics."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Test shared presentation at each stage and withheld expansion or call affordances during preparation."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Assert declared shared renderers and explicit custom branches without another classification table."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "The new repeatable transient start rule supersedes only the older initiation constraint, not the rest of Node ownership."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Dispatch-only rows leave tool identity invisible during a potentially prolonged generation phase."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Assistant-part handoff would duplicate the presentation source and distribute one lifecycle identity."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Preparation is process evidence; reconstruct the final state from durable calls and results rather than persisting UI progression."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "A separate registration mechanism duplicates the row and argument presentation already defined for tools."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Assertions should confirm a preparation affordance cannot run an action that requires unavailable dispatched fields."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Multiple starts update one ID, while distinct call IDs retain separate nodes."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Verify write/edit and shell rows retain identity across stage changes, with custom internals allowed to vary."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Use the existing lazy read policy rather than adding a second prefix subscription."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Targeted assembly, component, and browser replay tests observe withdrawal, convergence, argument-free presentation and reload."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-23-best-effort-persistent-ptc.md",
+      "blob": "790617b41416b67c76ed8d54240292752e938773",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The header marks implementation state, not a durability guarantee."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify reciprocal language note links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Retained references support multiple observations and actions without rebuilding objects each time."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test fresh versus owner-bound processes, identical service shape, and release on disposal or configuration change."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Temporary persistence remains distinct from durable recovery and confinement; the undefined durable mode must not be advertised."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Verify independent syntax and retention settings, unchanged plugin entry, and workflow refusal when required restriction cannot be enforced."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Keep a durable record of requests and outputs without replaying code that might duplicate external side effects."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Discard state on terminal failures and prevent older asynchronous work from receiving a later evaluation's authorization or output sink."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "One configurable entry is sufficient until distributions or dependencies actually need separation."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Internal sharing avoids adding a Cordis dependency or tying fresh-process cleanup to retained lifetime semantics."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Arbitrary closures and external resources are not restorable, and rerunning prior work would falsely promise safe recovery."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "A managed child gives separate termination ownership but is not itself a sandbox or tenancy boundary."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Verify normal authorization, logging, and absence of automatic retry even if a previously retained resource disappears."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Test explicit release, temporary ownerless calls, non-overlap for one owner, and guidance consistent with the configured evaluation mode."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-23-best-effort-persistent-ptc.zh.md",
+      "blob": "f56c7e8d281facc137a8ccb54b885843a2ff102e",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The header marks implementation state, not a durability guarantee."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify reciprocal language note links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Retained references support multiple observations and actions without rebuilding objects each time."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test fresh versus owner-bound processes, identical service shape, and release on disposal or configuration change."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Temporary persistence remains distinct from durable recovery and confinement; the undefined durable mode must not be advertised."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Verify independent syntax and retention settings, unchanged plugin entry, and workflow refusal when required restriction cannot be enforced."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Keep a durable record of requests and outputs without replaying code that might duplicate external side effects."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Discard state on terminal failures and prevent older asynchronous work from receiving a later evaluation's authorization or output sink."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "One configurable entry is sufficient until distributions or dependencies actually need separation."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Internal sharing avoids adding a Cordis dependency or tying fresh-process cleanup to retained lifetime semantics."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Arbitrary closures and external resources are not restorable, and rerunning prior work would falsely promise safe recovery."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "A managed child gives separate termination ownership but is not itself a sandbox or tenancy boundary."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Verify normal authorization, logging, and absence of automatic retry even if a previously retained resource disappears."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Test explicit release, temporary ownerless calls, non-overlap for one owner, and guidance consistent with the configured evaluation mode."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-23-desktop-close-to-background-and-quit-confirmation.md",
+      "blob": "937cff4f322ef99b41c426c04186df01acf199f7",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The header states implementation status only."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify both locale targets and reciprocal links."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Test that the native close shortcut preserves the window and Dock activation reopens a hidden instance."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Destroying windows lost page state or interrupted work without offering a separate quit decision."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Exercise close-to-hide, document continuity, platform revisit controls, first-close acknowledgment and welcome-window exceptions."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Simulate task/reminder combinations, deadline or failure, repeated requests, and special quit routes using the native confirmation."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Artifact and UI checks should verify all tray icon sizes and platform-appropriate task-dialog and installer copy."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Prompting on close still conflates hiding a window with stopping background work."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "A native dialog remains usable when the corresponding page is hidden or unresponsive."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "New quit inspection can share correlation without changing the admission semantics of update checks."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Rasterize the vector per size to preserve tray clarity at different display scales."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Verify retained page and work, deferred update confirmation, and that warnings exclude reminders in unloaded Sessions."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "The listed automated matrix should be paired with real Windows tray and dialog checks at multiple display scales."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-23-desktop-close-to-background-and-quit-confirmation.zh.md",
+      "blob": "02633e6e04e1f6064c6ea76a6c9b5031d044b488",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The header states implementation status only."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify both locale targets and reciprocal links."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Test that the native close shortcut preserves the window and Dock activation reopens a hidden instance."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Destroying windows lost page state or interrupted work without offering a separate quit decision."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Exercise close-to-hide, document continuity, platform revisit controls, first-close acknowledgment and welcome-window exceptions."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Simulate task/reminder combinations, deadline or failure, repeated requests, and special quit routes using the native confirmation."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Artifact and UI checks should verify all tray icon sizes and platform-appropriate task-dialog and installer copy."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Prompting on close still conflates hiding a window with stopping background work."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "A native dialog remains usable when the corresponding page is hidden or unresponsive."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "New quit inspection can share correlation without changing the admission semantics of update checks."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Rasterize the vector per size to preserve tray clarity at different display scales."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Verify retained page and work, deferred update confirmation, and that warnings exclude reminders in unloaded Sessions."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "The listed automated matrix should be paired with real Windows tray and dialog checks at multiple display scales."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-23-native-https-web-listener.md",
+      "blob": "123f76255933855b4aa3edec270ebe5b238ed9cc",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "Implementation status is separate from the listener's security guarantees."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check the localized pair's reciprocal links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "A secure advertised URL is not evidence of encrypted transport or a trusted certificate."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test paired TLS material, failure without plaintext fallback, shared routing, and cleanup of incomplete handshakes."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify actual listener state owns warnings and secure cookies while origin and exact authority checks retain separate policies."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Independently test matching authority, cross-site rejection and retained authentication requirements under proxy-compatible schemes."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Preserve existing HTTP audiences while preventing credential acceptance across protocols, including default-port normalization."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Operators own certificate trust and rotation; the listener reads material once rather than promising automatic renewal."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "A mandatory proxy increases deployment complexity for directly reached listeners but remains a supported alternative."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "An advertised URL or untrusted header cannot replace socket state or establish proxy trust."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Automatic issuance would add trust-distribution responsibilities without conveying trust by itself."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Invalid explicit TLS configuration must abort activation rather than expose credentials on a plaintext fallback."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Public front ends must preserve HTTPS and proxy-owned cookie policy instead of relying on browser-specific local exceptions."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "The update supersedes HTTP-only assumptions while preserving distinct authentication and bind-admission decisions."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "The stated suite includes verified TLS, malformed config, protocol-scoped credentials, listener disposal and compatibility cases."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-23-native-https-web-listener.zh.md",
+      "blob": "c34ad19b313329e8e3735070e4611ee7627191c8",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "Implementation status is separate from the listener's security guarantees."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check the localized pair's reciprocal links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "A secure advertised URL is not evidence of encrypted transport or a trusted certificate."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test paired TLS material, failure without plaintext fallback, shared routing, and cleanup of incomplete handshakes."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify actual listener state owns warnings and secure cookies while origin and exact authority checks retain separate policies."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Independently test matching authority, cross-site rejection and retained authentication requirements under proxy-compatible schemes."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Preserve existing HTTP audiences while preventing credential acceptance across protocols, including default-port normalization."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Operators own certificate trust and rotation; the listener reads material once rather than promising automatic renewal."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "A mandatory proxy increases deployment complexity for directly reached listeners but remains a supported alternative."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "An advertised URL or untrusted header cannot replace socket state or establish proxy trust."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Automatic issuance would add trust-distribution responsibilities without conveying trust by itself."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Invalid explicit TLS configuration must abort activation rather than expose credentials on a plaintext fallback."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Public front ends must preserve HTTPS and proxy-owned cookie policy instead of relying on browser-specific local exceptions."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "The update supersedes HTTP-only assumptions while preserving distinct authentication and bind-admission decisions."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "The stated suite includes verified TLS, malformed config, protocol-scoped credentials, listener disposal and compatibility cases."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-24-bounded-session-log-upload.md",
+      "blob": "27ae7e411731f0e7ac684f90b58ea64eb65c8ae4",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "Status records that the design landed, not the configured upload budget."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Validate both localized targets and reciprocal links."
+        ],
+        [
+          8,
+          8,
+          "judgment",
+          "Unbounded first upload can block a model request repeatedly without ever advancing acceptance; the cited timing is one environment."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "Test byte-exact serialized limits, contiguous accepted progress, and oversize-first omission without moving the watermark."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Force an extension serialization failure and verify a base-only request, no joint commit, and an independent base serialization failure."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "The change supersedes full-suffix and serialization decisions while retaining field ownership and cancellation policy."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Bounding incrementally avoids excessive backlog work and a runtime string failure incurred before a fallback can run."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "A single oversized event must not defeat the limit or make otherwise valid inference unusable."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Omitting all extensions preserves the single joint acceptance contract instead of committing a misleading subset."
+        ],
+        [
+          28,
+          28,
+          "needs-review",
+          "Drain estimates and event sizes are scenario-specific; they do not promise a general bandwidth or completion latency."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "The declared fixtures cover UTF-8 boundaries, large-event blocking, configured defaults and base-body fallback."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-24-bounded-session-log-upload.zh.md",
+      "blob": "8e2d6d4785861d55c95d14c8eee26156bc16baae",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "Status records that the design landed, not the configured upload budget."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Validate both localized targets and reciprocal links."
+        ],
+        [
+          8,
+          8,
+          "judgment",
+          "Unbounded first upload can block a model request repeatedly without ever advancing acceptance; the cited timing is one environment."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "Test byte-exact serialized limits, contiguous accepted progress, and oversize-first omission without moving the watermark."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Force an extension serialization failure and verify a base-only request, no joint commit, and an independent base serialization failure."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "The change supersedes full-suffix and serialization decisions while retaining field ownership and cancellation policy."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Bounding incrementally avoids excessive backlog work and a runtime string failure incurred before a fallback can run."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "A single oversized event must not defeat the limit or make otherwise valid inference unusable."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Omitting all extensions preserves the single joint acceptance contract instead of committing a misleading subset."
+        ],
+        [
+          28,
+          28,
+          "needs-review",
+          "Drain estimates and event sizes are scenario-specific; they do not promise a general bandwidth or completion latency."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "The declared fixtures cover UTF-8 boundaries, large-event blocking, configured defaults and base-body fallback."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-24-deepseek-account-remote-model-catalog.md",
+      "blob": "867198fba2160b3381ede4e2323232e420d5839d",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status line is metadata rather than an availability statement."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check the localized pair's reciprocal links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Per-account discovery needs client compatibility gates so provider rollout is not constrained by static release contents."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test endpoint- and credential-scoped caches, first-load deadlines, background refresh, last-good retention and bundled fallback."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Check semantic-version admission, unknown ID denial, and typed refusal before any provider request."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Assert fieldwise precedence and override validation while treating the listed token maximum as a bound, not a default."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "The shared transport adds only the named hooks and owns listing, gating and merge for both routes."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Client-visible version declarations support upgrade explanations and safe handling of missing server metadata."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Generic defaults cannot ensure correct protocol behavior for unknown model identifiers."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "A malformed row should not invalidate an otherwise usable account catalog."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Bundled offline capabilities avoid a new durable catalog migration obligation."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Use a separate override field rather than assigning incompatible merge semantics to the same setting name."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "New transport features are deferred until an actual catalog capability requires them."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Verify a service-declared compatible minimum allows new names, while absent or too-new declarations do not."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Client admission is a compatibility guard, not enforcement against modified clients; a provider must enforce its own restrictions."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Test an offline startup and later refresh with a controlled first-access deadline and picker update."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-24-deepseek-account-remote-model-catalog.zh.md",
+      "blob": "37487fbc88249bc9bf17fc6bdeaf8091622554b6",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status line is metadata rather than an availability statement."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check the localized pair's reciprocal links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Per-account discovery needs client compatibility gates so provider rollout is not constrained by static release contents."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test endpoint- and credential-scoped caches, first-load deadlines, background refresh, last-good retention and bundled fallback."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Check semantic-version admission, unknown ID denial, and typed refusal before any provider request."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Assert fieldwise precedence and override validation while treating the listed token maximum as a bound, not a default."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "The shared transport adds only the named hooks and owns listing, gating and merge for both routes."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Client-visible version declarations support upgrade explanations and safe handling of missing server metadata."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Generic defaults cannot ensure correct protocol behavior for unknown model identifiers."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "A malformed row should not invalidate an otherwise usable account catalog."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Bundled offline capabilities avoid a new durable catalog migration obligation."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Use a separate override field rather than assigning incompatible merge semantics to the same setting name."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "New transport features are deferred until an actual catalog capability requires them."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Verify a service-declared compatible minimum allows new names, while absent or too-new declarations do not."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Client admission is a compatibility guard, not enforcement against modified clients; a provider must enforce its own restrictions."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Test an offline startup and later refresh with a controlled first-access deadline and picker update."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-24-preset-scoped-schedule-tools.md",
+      "blob": "8aaf85fb31586f4bdd287ade43f43cb7edb6c086",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status marker does not itself assert preset composition."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify both local language links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Root-agent detection is not preset selection; placing registration in storage exposed costly schemas to minimal agents."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Check that the four definitions mount only in selected preset scopes, wait for the service, and disappear with their effect owner."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify model-to-service mapping, versioned storage separation and generic undeclared error responses without leaking backend details."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "A storage setting cannot express an individual preset's model-visible tool selection."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Mounting a global Schedule service must not implicitly expose all model-facing reminders."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Snapshot minimal's tool listing and request header with no reminder schemas."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Assert all selected presets mount the same four schemas through composition rather than service discovery."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "A storage-only composition should deliver reminders without registering management tools."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Dependency and registration tests can establish that the storage service does not inject or populate the tool registry."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Visibility of a delegated child's schemas must not authorize any of the four operations."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "At the service boundary, reject targeting a delegated child on creation, target edit, or arming, including cold restoration."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "The referenced unit, integration, snapshot and preset checks separately test schema visibility and delegated execution denial."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-24-preset-scoped-schedule-tools.zh.md",
+      "blob": "91f4af05c328d17435bfcea39f8ab72c24c0661c",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status marker does not itself assert preset composition."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify both local language links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Root-agent detection is not preset selection; placing registration in storage exposed costly schemas to minimal agents."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Check that the four definitions mount only in selected preset scopes, wait for the service, and disappear with their effect owner."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify model-to-service mapping, versioned storage separation and generic undeclared error responses without leaking backend details."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "A storage setting cannot express an individual preset's model-visible tool selection."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Mounting a global Schedule service must not implicitly expose all model-facing reminders."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Snapshot minimal's tool listing and request header with no reminder schemas."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Assert all selected presets mount the same four schemas through composition rather than service discovery."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "A storage-only composition should deliver reminders without registering management tools."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Dependency and registration tests can establish that the storage service does not inject or populate the tool registry."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Visibility of a delegated child's schemas must not authorize any of the four operations."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "At the service boundary, reject targeting a delegated child on creation, target edit, or arming, including cold restoration."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "The referenced unit, integration, snapshot and preset checks separately test schema visibility and delegated execution denial."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-24-preparing-tool-arguments.md",
+      "blob": "76c9b7cb947579b0be96ea6dfbf16e83a2695d42",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The implementation status is metadata rather than parser behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check reciprocal document links across locales."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Visible identity alone cannot provide precise text descriptions, complete paths, or decoded lengths while arguments stream."
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "The batch is a dated controlled provider experiment, not an unconditional generation property."
+        ],
+        [
+          13,
+          13,
+          "needs-review",
+          "These headings define the variants and observed first-key outcome."
+        ],
+        [
+          14,
+          14,
+          "needs-review",
+          "This Markdown line only separates the measurement headings from data."
+        ],
+        [
+          15,
+          15,
+          "needs-review",
+          "The baseline counts qualify the comparison and do not characterize untested deployments."
+        ],
+        [
+          16,
+          16,
+          "needs-review",
+          "The observed property-only reorder had no effect in the reported samples."
+        ],
+        [
+          17,
+          17,
+          "needs-review",
+          "The combined ordering result differs by forced versus free calling and model variant."
+        ],
+        [
+          18,
+          18,
+          "needs-review",
+          "The added instruction improved the reported sample without proving a provider guarantee."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "The DSL can reorder both schema facets, but the experiment used a minimal prompt and should not be overgeneralized."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Instrument lazy indexing and confirm a request materializes only its field, whether from fragments or an already parsed object."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Test escaped and nested boundaries, distinguish closing delimiter from validated content, and retain subsequent indexability after errors."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Exercise unescaped offset lengths, bounded escaped cursors and late full reads after fragmentation."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Verify append is non-observing, refresh alone changes comparison baselines, and requested granularity governs notifications."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Test named and unnamed initial deltas, frame-scheduled observed refresh and invalid-prefix title fallback without identity replacement."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Reconcile authoritative text exactly, reuse a matched sealed reader, and verify conflicting or unpaired paths."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Parameter-only events must leave Assistant State unchanged; complete text can still come from durable or terminal input."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Verify one immutable Match allocation per role with independently owned State and no replay work for empty dependencies."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Test finalized path access, bucketed decoded length, partial descriptions and tool-name fallback only after closing."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Exercise bounded Unicode truncation, whitespace uncertainty, subsequent field priority and no needless short-text segmentation."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Ensure third-party readers need no extra subscription and private mutable caches do not affect structural equality."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Schema snapshots can pin declared ordering and field guidance independently of unpredictable model output order."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Definition-owned readers share parsed fields with row and group consumers without duplicate subscriptions."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "On-demand reading avoids defining a runtime registration for every tool and injecting it into a pure Definition."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "A parser that reparses cumulative prefixes and conflates completion with decoding misses the specific presentation contract."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Decoding only observed fields saves work and avoids unrelated notifications from unused arguments."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "A bounded copy avoids retaining a potentially larger underlying normalized string."
+        ],
+        [
+          66,
+          66,
+          "needs-review",
+          "The property-only statistics are a negative control for this sample, not proof about every provider or prompt."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Boundary fixtures cover lazy reads, invalid and split values, sealing and equality independent of reads."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "UI tests can verify streaming presentation, stable identity, terminal fallback and bounded Unicode truncation."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "The stated negative controls are attributable to dedicated assertions for notification acknowledgement, Match allocation and unnecessary segmentation."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Reject eager unread parsing, same-length non-equivalent text and unnecessary Assistant rebuild in independent controls."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "The benchmark protocol fixes fragment size and flush cadence and checks decoded output and retained memory on real assembly."
+        ],
+        [
+          77,
+          77,
+          "needs-review",
+          "The results are build- and host-specific Chat computation figures and do not establish whole-page, CI, network or rendering performance."
+        ],
+        [
+          79,
+          79,
+          "needs-review",
+          "Call counts reflect additional Tool updates and a baseline with different progress semantics."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "The committed guardrails define time/heap headroom and should fail the known slow controls independently of one host timing."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Test unchanged block identity when unread, subscriptions of independently observed fields, and lazy sealed reads without publishing."
+        ],
+        [
+          86,
+          86,
+          "judgment",
+          "Schema and prompt phrasing are hints; defer display until necessary fields become usable."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Check that the preparation reader publishes no new canonical events and changes no persisted format."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "A late name after argument fragments should produce a title-only preparing row rather than fabricated fields."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-24-preparing-tool-arguments.zh.md",
+      "blob": "145d20c550a52ada68aae85bd648bd87a546ed37",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The implementation status is metadata rather than parser behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check reciprocal document links across locales."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Visible identity alone cannot provide precise text descriptions, complete paths, or decoded lengths while arguments stream."
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "The batch is a dated controlled provider experiment, not an unconditional generation property."
+        ],
+        [
+          13,
+          13,
+          "needs-review",
+          "These headings define the variants and observed first-key outcome."
+        ],
+        [
+          14,
+          14,
+          "needs-review",
+          "This Markdown line only separates the measurement headings from data."
+        ],
+        [
+          15,
+          15,
+          "needs-review",
+          "The baseline counts qualify the comparison and do not characterize untested deployments."
+        ],
+        [
+          16,
+          16,
+          "needs-review",
+          "The observed property-only reorder had no effect in the reported samples."
+        ],
+        [
+          17,
+          17,
+          "needs-review",
+          "The combined ordering result differs by forced versus free calling and model variant."
+        ],
+        [
+          18,
+          18,
+          "needs-review",
+          "The added instruction improved the reported sample without proving a provider guarantee."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "The DSL can reorder both schema facets, but the experiment used a minimal prompt and should not be overgeneralized."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Instrument lazy indexing and confirm a request materializes only its field, whether from fragments or an already parsed object."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Test escaped and nested boundaries, distinguish closing delimiter from validated content, and retain subsequent indexability after errors."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Exercise unescaped offset lengths, bounded escaped cursors and late full reads after fragmentation."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Verify append is non-observing, refresh alone changes comparison baselines, and requested granularity governs notifications."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Test named and unnamed initial deltas, frame-scheduled observed refresh and invalid-prefix title fallback without identity replacement."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Reconcile authoritative text exactly, reuse a matched sealed reader, and verify conflicting or unpaired paths."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Parameter-only events must leave Assistant State unchanged; complete text can still come from durable or terminal input."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Verify one immutable Match allocation per role with independently owned State and no replay work for empty dependencies."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Test finalized path access, bucketed decoded length, partial descriptions and tool-name fallback only after closing."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Exercise bounded Unicode truncation, whitespace uncertainty, subsequent field priority and no needless short-text segmentation."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Ensure third-party readers need no extra subscription and private mutable caches do not affect structural equality."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Schema snapshots can pin declared ordering and field guidance independently of unpredictable model output order."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Definition-owned readers share parsed fields with row and group consumers without duplicate subscriptions."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "On-demand reading avoids defining a runtime registration for every tool and injecting it into a pure Definition."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "A parser that reparses cumulative prefixes and conflates completion with decoding misses the specific presentation contract."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Decoding only observed fields saves work and avoids unrelated notifications from unused arguments."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "A bounded copy avoids retaining a potentially larger underlying normalized string."
+        ],
+        [
+          66,
+          66,
+          "needs-review",
+          "The property-only statistics are a negative control for this sample, not proof about every provider or prompt."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Boundary fixtures cover lazy reads, invalid and split values, sealing and equality independent of reads."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "UI tests can verify streaming presentation, stable identity, terminal fallback and bounded Unicode truncation."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "The stated negative controls are attributable to dedicated assertions for notification acknowledgement, Match allocation and unnecessary segmentation."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Reject eager unread parsing, same-length non-equivalent text and unnecessary Assistant rebuild in independent controls."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "The benchmark protocol fixes fragment size and flush cadence and checks decoded output and retained memory on real assembly."
+        ],
+        [
+          77,
+          77,
+          "needs-review",
+          "The results are build- and host-specific Chat computation figures and do not establish whole-page, CI, network or rendering performance."
+        ],
+        [
+          79,
+          79,
+          "needs-review",
+          "Call counts reflect additional Tool updates and a baseline with different progress semantics."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "The committed guardrails define time/heap headroom and should fail the known slow controls independently of one host timing."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Test unchanged block identity when unread, subscriptions of independently observed fields, and lazy sealed reads without publishing."
+        ],
+        [
+          86,
+          86,
+          "judgment",
+          "Schema and prompt phrasing are hints; defer display until necessary fields become usable."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Check that the preparation reader publishes no new canonical events and changes no persisted format."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "A late name after argument fragments should produce a title-only preparing row rather than fabricated fields."
+        ]
+      ]
+    }
+  ]
+}

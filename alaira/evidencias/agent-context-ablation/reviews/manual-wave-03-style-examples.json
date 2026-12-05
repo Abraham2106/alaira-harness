@@ -1,0 +1,298 @@
+{
+  "files": [
+    {
+      "path": ".agents/skills/dsh-ci-test-reliability/references/ci-flake-diagnosis.md",
+      "blob": "9cdfb619728906d9dbe58f02f047811aeb1c2a5a",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "User authorization and the distinction between diagnosis, rerun and fix cannot derive from the observed test failure."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Require identity, source evidence and first-signature fields in a structured CI investigation artifact; preserve separate infrastructure and test channels."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Choosing comparable runs when the SHA differs requires evidence that changes are irrelevant; pass/fail pairs alone cannot establish causation."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Capture run URLs, timestamps, pool/namespace labels and overlap from Actions metadata when available rather than pasting logs."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "A repair alone does not identify the original cause; investigators must assess evidence independently."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Trace allocation keys with process identities and assert exclusivity using synthetic concurrent fixtures."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "A teardown fixture can hold owned work open and prove teardown does not return before it settles."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Shuffle order and assert restoration of process-global test mutations using scoped fixtures."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Inject a readiness barrier into regression tests and deliberately hold it unsatisfied to detect timing assumptions."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Choosing equivalent platform/build lanes requires knowing where timestamp, case, handle and permission semantics diverge."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Use deterministic overlap barriers in isolated product-concurrency probes."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Recognizing transience versus a persistent service error requires comparing evidence to the integration's actual retry contract."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Sparse host metadata requires qualified inference from repeated signatures; cross-branch clustering is not direct host inspection."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Represent timeout, exit status, signal and assertion as independent report properties with tests for coexistence."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "The shortest adequate reproducer depends on the ownership topology, not just number of processes."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Add one-test execution as a supported harness topology for isolating a baseline."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Parameterize tests or files as the in-process concurrency rung."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Add a harness mode for concurrent independent Vitest workers rather than assuming parallel files model that boundary."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Derive owning gate worker parameters from actual gate configuration so the reproduction manifest can match them."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Demonstrating distinct jobs share the particular suspected resource depends on available runner evidence and permissions."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Assess fidelity of reproduction environment; arbitrary timing changes may create a different failure."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "An unavailable platform requires explicitly qualified CI evidence, and selecting a single suspected owner per authorized experiment needs judgment."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Barrier synchronization and atomic allocation are testable alternatives to probabilistic retries in the two named classes."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Identifying the rightful allocator or lifecycle owner and rejecting unrelated workarounds requires understanding the cause."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Verify stable fixture aliases map onto distinct OS-assigned resources without changing caller-visible expected values."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "Generic introduction to acceptance bullets adds no substantive evidence criterion."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Classification must be supported by what reproduced, not just a nonempty field."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "An explicitly bounded reproduction has to be judged sufficient on external evidence when topology cannot run locally."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Automated pre/post or negative-control runner can pin environment, topology and observed failure signature."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Owner-specific regression suite can verify concurrent allocation, restored process state and teardown quiescence."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Query current Actions state and preserve status distinctions in a typed report."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Stop when causal evidence is adequate, not merely on a pass; selecting that stopping point requires review."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-find-simplifications/references/historical-patterns.md",
+      "blob": "a9199a9c8286465ab58a89727a6d5e7502d9f37b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Archived decisions are calibration, not live removal prompts; checking current authority and released-data obligations is scope judgment."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Tracing whether values have genuine producers and consumers is evidence-based architecture review; historical removals don't prove today's branch is inert."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Static callers cannot settle whether plugin registration is an intentional third-party contract; inspect the generic invocation surface."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Equivalence of public consumer actions and choice of narrower projection are domain decisions even if exact runtime schema is machine-queryable."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "A renderer's indifference doesn't establish that persisted states may be unified; crash recovery and inspection have different requirements."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Whether to relinquish recurrence/replay or automatic rollback depends on the outcome product owners still require, not deletion size."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Preserving unfinished-turn work and obtaining authority for a tradeoff require human review rather than a smaller schema target."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Choosing the originating request versus global state as owner depends on whose assumptions need persist across lifecycles."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Exercise a malformed request at the real Host boundary and prove rejection precedes lookup/invocation; probe local arity/binding separately without relying on accidental client redaction."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "On-demand derivation is only simpler when the authoritative source and consumer timing make continuous copies dispensable."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Timing of redaction, independence of manual ordering and baseline presence determine which residual states remain necessary."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Names like example do not prove deployment reachability; correct overlay and ownership decisions require inspecting the launched composition."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Number of packages doesn't determine whether caller intents/definitions/lifecycles can share an owner; tests provide evidence but not the verdict."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Library substitution trades deletion against exact termination, fake-clock and deployment/lifecycle semantics; recorded examples are context-specific."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Reconsider historical rejections only after judging whether new evidence addresses their failing assumptions and total maintenance burden."
+        ]
+      ]
+    }
+  ]
+}

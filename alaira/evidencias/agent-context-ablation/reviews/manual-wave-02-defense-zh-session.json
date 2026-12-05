@@ -1,0 +1,778 @@
+{
+  "files": [
+    {
+      "path": "docs/defensive-patterns/conversation-and-session.zh.md",
+      "blob": "4a774eb57e6eecee2e780278215f4f58e1f4a59e",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Check the reciprocal English link and Chinese selector against the pairing gate."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Keep the rule-checklist's purpose distinct from the owning Projection and Conversation type semantics."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Compare one published projection view with replay through the real client path; assert that rendering does not cause a second acquisition."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Test both required pieces: render-time projected snapshot consumption and the owned computation's registration/publication."
+        ],
+        [
+          12,
+          12,
+          "code-restatement",
+          "ProjectionDefinition and its registry already distinguish persistent host State from client-visible View."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Pin the validated version floor and duplicate-key rejection; test old checkpoint plus suffix versus full replay before allowing optional-field compatibility."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Choosing whether a particular registered computation can be narrowed requires domain expertise; a performance test alone cannot grant the exception."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify cached placeholder rendering can occur while connecting but cannot decide any observable official result before a standard view."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Establish a positive client case that uses a render-position subscription and an owned registration together."
+        ],
+        [
+          19,
+          34,
+          "mechanically-enforceable",
+          "Move the typed PlanChip and registered plan behavior into integration examples proving publication after state updates."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Add a negative contract case for independent reads on a projection-owned display path."
+        ],
+        [
+          38,
+          46,
+          "mechanically-enforceable",
+          "Observe the real UI/hook effect and assert an identical derived value is not fetched through a separate route."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Stage a source update and verify only the projection owns the displayed answer; version tags alone cannot reconcile two owners."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Model stored view first, unsupported data eligible for an explicit cold flow, and known-cache miss/staleness as distinct results."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "A frontend read test can assert no complete history acquisition on a stored-row miss."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Decide what a cache miss means at the caller; a size-dependent implicit exception is not a legitimate design decision."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Classify frontend listing versus legitimate host ownership before applying the read rule; avoid forbidding host cold reads by filename alone."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Verify an owned stored-row reader returns an explicit unknown state and leaves presentation to its consumer."
+        ],
+        [
+          60,
+          71,
+          "mechanically-enforceable",
+          "Express the cached/unknown cases in a typed result and verify full-log operations are named separately."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Fail a behavioral probe when a normal listing cache miss pays full history I/O."
+        ],
+        [
+          75,
+          81,
+          "mechanically-enforceable",
+          "Pin cache-miss independence from complete-log loading with a stub counting actual invocations."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Measure repeated listing misses against growing histories, not just one warm cache hit."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "A reference lifecycle test can exercise acquisition, zero-count reclamation and nonzero in-flight retention without enumerating product states."
+        ],
+        [
+          89,
+          89,
+          "mechanically-enforceable",
+          "Test all reference/in-flight combinations and scope any module-level mutable selector lint to specific client APIs."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "Which caller's teardown owns release stays subject to human lifecycle review; the universal reclaim predicate is the mechanical subset."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "Session Controller's client references and the separate source mention type already own the referenced interfaces."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "A view lifecycle fixture should acquire and deterministically release a reference at the owning boundary."
+        ],
+        [
+          95,
+          108,
+          "mechanically-enforceable",
+          "Exercise retain, observed ready failure and release through the real view teardown path without needing source snippets in default context."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Use an isolation/regression probe to reject retention hidden from the reference count."
+        ],
+        [
+          112,
+          124,
+          "mechanically-enforceable",
+          "Test an unseen business state under the same zero-reference rule and verify caller lifetime does not rely on module selection."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "A regression can show the same eligibility for newly represented business states and for known states."
+        ],
+        [
+          130,
+          130,
+          "mechanically-enforceable",
+          "Measure retained heap after dropping an independently allocated large source; pin representative dependencies rather than assuming a universal V8 character threshold."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "Add an owning retained-memory regression that checks the released source does not scale with excerpt size."
+        ],
+        [
+          133,
+          133,
+          "judgment",
+          "Rule applicability requires identifying true operation lifetime and storage ownership; runtime behavior of apparent copies can vary."
+        ],
+        [
+          134,
+          134,
+          "code-restatement",
+          "Read the exact Session append implementation for which object/string storage is copied; slice producer remains responsible."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Cover a retained/read-result case where output derives from lines of temporary data."
+        ],
+        [
+          138,
+          140,
+          "mechanically-enforceable",
+          "A dedicated ownership helper plus memory test can enforce an independent excerpt representation where required."
+        ],
+        [
+          142,
+          142,
+          "mechanically-enforceable",
+          "Verify that representative string derivation does not retain the original allocation in an owned memory test."
+        ],
+        [
+          144,
+          146,
+          "mechanically-enforceable",
+          "The negative memory control should distinguish preserving a slice from retaining independently allocated text."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "Use a change-local complexity benchmark to count affected-context work and publication; subsystem already owns allowed cadence enum."
+        ],
+        [
+          152,
+          152,
+          "mechanically-enforceable",
+          "Count updates and publications independently while varying event history size with fixed delta work."
+        ],
+        [
+          153,
+          153,
+          "judgment",
+          "Assess the stated cadence against the actual user-visible path; choice alone is not a reason to reject."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "Add a high-frequency case that guards incremental work and coalesced rather than immediate updates."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "Include structural and terminal changes as positive controls for allowed immediacy."
+        ],
+        [
+          157,
+          157,
+          "mechanically-enforceable",
+          "Verify one-context incremental work can coexist with a coalesced publication request."
+        ],
+        [
+          159,
+          169,
+          "mechanically-enforceable",
+          "Move illustrative callback/cadence choices into an executable registered-node integration case."
+        ],
+        [
+          171,
+          171,
+          "mechanically-enforceable",
+          "The over-work control should count both whole-window rebuilds and uncoalesced publications."
+        ],
+        [
+          173,
+          178,
+          "mechanically-enforceable",
+          "A synthetic long-window stream can catch whether a delta path repeatedly recomputes/repaints an entire view."
+        ],
+        [
+          180,
+          180,
+          "mechanically-enforceable",
+          "End-to-end latency or repaint bounds can show the claimed impact instead of treating it as guaranteed for all environments."
+        ],
+        [
+          184,
+          184,
+          "judgment",
+          "Keep business placement in callers; deciding what counts as infrastructure versus a feature requires domain review."
+        ],
+        [
+          186,
+          186,
+          "mechanically-enforceable",
+          "Assert known generic group-model schema and approved dependency edges; semantic business exceptions still need review."
+        ],
+        [
+          187,
+          187,
+          "judgment",
+          "Preserve rationale about cross-feature compatibility and architectural cost rather than deriving permission from lint."
+        ],
+        [
+          188,
+          188,
+          "code-restatement",
+          "The public placement vocabulary and owner definition already express the supported extension mechanism."
+        ],
+        [
+          189,
+          189,
+          "judgment",
+          "Infrastructure redesign needs domain authority; a new enum member is not a blanket exemption."
+        ],
+        [
+          191,
+          191,
+          "mechanically-enforceable",
+          "Exercise business-to-generic placement as an explicit typed input in a core engine parity test."
+        ],
+        [
+          193,
+          203,
+          "mechanically-enforceable",
+          "Verify the generic consumer handles placement values from different independent caller policies."
+        ],
+        [
+          205,
+          205,
+          "judgment",
+          "A branch is not wrong because it exists; classify by whether it encodes feature meaning in the shared foundation."
+        ],
+        [
+          207,
+          213,
+          "mechanically-enforceable",
+          "Test that adding feature placement via a caller's typed enum does not require a core grouping branch."
+        ],
+        [
+          215,
+          215,
+          "judgment",
+          "The coupling rationale informs ownership decisions beyond what static checks can flag."
+        ],
+        [
+          219,
+          219,
+          "judgment",
+          "Shared seat/list foundation versus feature renderer is a design distinction; preserve its concise ownership rule."
+        ],
+        [
+          221,
+          221,
+          "mechanically-enforceable",
+          "Lint protected foundation imports and schema additions with cross-feature rendering tests; props can still require semantic review."
+        ],
+        [
+          222,
+          222,
+          "code-restatement",
+          "ChatNodeDataMap merging and slot/kind registration are already represented in the client API and registry."
+        ],
+        [
+          223,
+          223,
+          "judgment",
+          "Universal sorting, virtualizing or accessibility behavior needs review across all consumers, not automatically rejected as a branching change."
+        ],
+        [
+          224,
+          224,
+          "judgment",
+          "Domain expert approval for moving feature-specific rendering into foundation is not inferable from tests."
+        ],
+        [
+          226,
+          226,
+          "mechanically-enforceable",
+          "Demonstrate a newly registered renderer reaches the rendered list with unchanged routing code."
+        ],
+        [
+          228,
+          240,
+          "mechanically-enforceable",
+          "A renderer fixture can prove owner registration, locale linkage and kind-based rendering without quoting example source."
+        ],
+        [
+          242,
+          242,
+          "mechanically-enforceable",
+          "Add a protected-seat schema or dependency probe for newly coupled feature fields."
+        ],
+        [
+          244,
+          249,
+          "mechanically-enforceable",
+          "Run two independent registered renderers through the same seat to catch a shared feature-specific routing dependency."
+        ],
+        [
+          251,
+          251,
+          "judgment",
+          "This explains maintenance pressure; design ownership remains a review decision."
+        ],
+        [
+          255,
+          255,
+          "judgment",
+          "Determine whether renderer input is generic Markdown semantics or one feature's special behavior; this boundary is not a syntax rule."
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "Scope import/branch-invariance tests to a protected generic renderer rather than matching every conditional."
+        ],
+        [
+          258,
+          258,
+          "code-restatement",
+          "The published Factory and renderer registration already define the supported extension entry."
+        ],
+        [
+          259,
+          259,
+          "mechanically-enforceable",
+          "Test wrappers invoke the published factory through exactly one seat and reject known private cross-package imports."
+        ],
+        [
+          260,
+          260,
+          "judgment",
+          "Positioning versus behavior/cleanup ownership must be judged from the actual host/contribution relationship."
+        ],
+        [
+          261,
+          261,
+          "mechanically-enforceable",
+          "A public prop type plus tests can enforce whole-label replacement, default on omission and the fixed compact variant."
+        ],
+        [
+          262,
+          262,
+          "judgment",
+          "Syntax and performance improvements can be genuinely cross-feature, so do not reject them from generic Markdown paths automatically."
+        ],
+        [
+          263,
+          263,
+          "judgment",
+          "Any true exception requires named domain approval rather than an author-created alternative check."
+        ],
+        [
+          265,
+          265,
+          "mechanically-enforceable",
+          "A composition probe can prove the contribution keeps standard rendering and owns only one existing seat."
+        ],
+        [
+          267,
+          283,
+          "mechanically-enforceable",
+          "The integration example belongs in a fixture checking single-seat contribution and continued Factory fallback."
+        ],
+        [
+          285,
+          285,
+          "mechanically-enforceable",
+          "Use a limited rendering contract to detect when enabling one feature changes the behavior of unrelated Markdown."
+        ],
+        [
+          287,
+          295,
+          "mechanically-enforceable",
+          "Encapsulate the negative case as a branch-free generic renderer test reacting through registered data, not a fallback."
+        ],
+        [
+          297,
+          297,
+          "judgment",
+          "Independent optimization/feature ownership is durable rationale, not a numeric claim about any possible diff."
+        ],
+        [
+          301,
+          301,
+          "judgment",
+          "Preserve the line between generic message semantics and one feature's payload; avoid judging by field name alone."
+        ],
+        [
+          303,
+          303,
+          "mechanically-enforceable",
+          "A type regression can block widening the shared message schema for a known feature and ensure renderer uses the extension path."
+        ],
+        [
+          304,
+          304,
+          "code-restatement",
+          "MessageSourceMap declaration merging and the message payload types are the code-owned mechanism."
+        ],
+        [
+          305,
+          305,
+          "judgment",
+          "Attachments, quotes and edit state are plausible generic additions; decide scope by shared consumers."
+        ],
+        [
+          306,
+          306,
+          "judgment",
+          "Exception approval is a domain owner decision, never delegated to a lint allowlist."
+        ],
+        [
+          308,
+          308,
+          "mechanically-enforceable",
+          "Producer-level typed fixture should create the standard role with a registered source variant."
+        ],
+        [
+          310,
+          322,
+          "mechanically-enforceable",
+          "Exercise payload creation and source decoding in real type/serialization tests without copying examples into injected text."
+        ],
+        [
+          324,
+          324,
+          "mechanically-enforceable",
+          "A structural check plus stranger-kind rendering probe can detect leakage of feature-only fields into the common surface."
+        ],
+        [
+          326,
+          334,
+          "mechanically-enforceable",
+          "A typed negative sample can prevent shared model widening and ensure generic rendering requires no conditional on that field."
+        ],
+        [
+          336,
+          336,
+          "judgment",
+          "Design rationale about coupling all message consumers should remain optional rather than counted as a universal mechanical rule."
+        ]
+      ]
+    },
+    {
+      "path": "docs/defensive-patterns/remote-and-api.zh.md",
+      "blob": "5ff8385c969f6451003d23a9758879c0b749f208",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Existing pairing and link checks can verify the reciprocal English page selector."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "This is an orientation to the API-owner contract and scope of review, not another distinct enforcement rule."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Service decomposition follows capability ownership even with one caller; fixed counts of methods/callers cannot determine service boundaries."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Placement of real methods requires reasoning about which line of business the concrete capability belongs to."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Same-domain helpers and independently registered protocols are valid distinct scopes; judge the semantic boundary."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "No one-consumer exception; disputed ownership should be resolved by the domain expert."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "A typed client namespace/registration integration test can assert a capability attaches to its named service."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "A positive fixture can check that concrete methods of a standalone capability are discovered and typed correctly."
+        ],
+        [
+          18,
+          32,
+          "mechanically-enforceable",
+          "Use a typed protocol test for separately registered service methods and matching generated client entry."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "A service with unrelated functions is an ownership failure, not an automatically accepted/rejected shape by method count."
+        ],
+        [
+          36,
+          41,
+          "mechanically-enforceable",
+          "Once allowed capability ownership is declared, architecture checks can guard concrete service placement without reproducing examples."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "The throughput and migration coupling reasoning belongs to domain ownership review, not unconditional prompt text."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Split the five checks among discovery, generated typing, wire compatibility and defensive policy probes; complete ownership cannot be summarized as one checker."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "A narrow AST check could flag pass-through method bodies for review, but admissible abstraction still needs human interpretation."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "The generated Typert client map is the owning type source; choose aliases instead of hand-maintained duplicate schemas."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Use a public wire contract test for supported JSON/stream result forms and Gateway-owned codecs, with fixtures for expressly supported host arguments."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Snapshot the published method and field vocabulary and detect removals/renames on migration with explicit compatibility policy."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Prove defensive invocation identity and resource coverage through scoped authorized tests; full semantic resource ownership still needs review."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "The annotation/registry, not mere service method presence, makes a method part of the remote API."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "A genuinely needed compatibility or codec exception requires approved impact review, not an author's discretion."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "The positive test can require concrete discovered methods and an inferred generated client mapping in a normal round trip."
+        ],
+        [
+          59,
+          71,
+          "mechanically-enforceable",
+          "A compile-time consumer plus runtime codec fixture can cover generated typing and annotated method without a repeated code example."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Maintain separate negative controls for duplicate client type, migration compatibility loss, and wrong output owner."
+        ],
+        [
+          75,
+          79,
+          "mechanically-enforceable",
+          "Encode the distinct structural/compatibility failure modes in narrow tests that identify which contract has failed."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Failure mechanisms explain why the controls matter, but generated agreement alone is not proof of all consumer behavior."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Decide what is genuinely orchestration and what belongs to a feature; directory boundary alone is insufficient."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Feature-vs-platform state is contextual; immutable manifest inventory can separately replace stale package/file counts."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Keep generic shared readers, routing and lifecycle infrastructure distinct from one feature's rules."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Any exception needs separate review of why the owning feature package cannot contain the logic."
+        ],
+        [
+          90,
+          90,
+          "mechanically-enforceable",
+          "A registration test can verify generic orchestration reads published data from the proper owner instead of branching on feature state."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Demonstrate owned decision plus controller-side projection read in a positive cross-package composition test."
+        ],
+        [
+          94,
+          108,
+          "mechanically-enforceable",
+          "Cover generated registration and state consumption in a fixture; assertions should verify one effective decision owner."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "A dependency invariant can pin a previously extracted boundary against reintroducing a second feature decision owner."
+        ],
+        [
+          112,
+          115,
+          "mechanically-enforceable",
+          "Use a structural negative control for an inappropriate concrete feature dependency in the generic controller, not a repeated example."
+        ],
+        [
+          117,
+          117,
+          "judgment",
+          "Duplicated authority and shared-layer semantic coupling explain ownership policy and need reviewer judgment."
+        ]
+      ]
+    }
+  ]
+}

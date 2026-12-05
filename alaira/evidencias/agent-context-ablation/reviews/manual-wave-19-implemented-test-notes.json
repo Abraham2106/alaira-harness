@@ -1,0 +1,2668 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/testing/2026-08-03-opt-in-reasoning-chunk-browser-stress.md",
+      "blob": "5b679ce2682743531bd3ff48621cbde462a335aa",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels the historical decision."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the parallel edition."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Ingestion and replay must retain every ordered item, while React need not observe every intermediate accumulation."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Identify scheduling cost independently of transport backlog; stated workload motivates measurement rather than a universal hardware result."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Synthetic chunk fixtures can check exact folding, visible publication class and immediate final settlement without private reasoning data."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Verify one frame per Session, structural preemption, no-rAF fallback and stale callback invalidation."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Test localized scroll scheduling separately from body scroll and keyboard/pointer interactions using synthetic text."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Offline stress harness can assert bounded producer batches, heartbeat and final marker; its threshold is not a default CI guarantee."
+        ],
+        [
+          23,
+          23,
+          "needs-review",
+          "Locate current deterministic and browser fixtures before relying on the coverage inventory."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Component deferral occurs too late to reduce source notifications; local layout optimization serves a different purpose."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Sampling raw chunks would break live/replay parity rather than only limiting UI frequency."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Async yields can defeat microtask coalescing; frame publication addresses a different scheduling boundary."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Coupling load generation to animation frames would mask the starvation being measured."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Unbounded carrier backlog obscures per-batch scheduling cost; independent timer confirmation keeps the scenario interpretable."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Synthetic adapter controls workload while exercising real transport; external models or recorded content are unnecessary for this assertion."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Count snapshot materializations separately from number of accepted raw events and verify final accumulated content."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "GUI fixture can verify per-three-frame tail-following and top reset at settlement without delaying other user actions."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Treat cross-hardware stress observations as diagnostic, and guard scheduling invariants with deterministic cases."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/testing/2026-08-03-opt-in-reasoning-chunk-browser-stress.zh.md",
+      "blob": "3d730a4505351be968c71092c65a9b9c6b69818c",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels the historical decision."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the parallel edition."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Ingestion and replay must retain every ordered item, while React need not observe every intermediate accumulation."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Identify scheduling cost independently of transport backlog; stated workload motivates measurement rather than a universal hardware result."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Synthetic chunk fixtures can check exact folding, visible publication class and immediate final settlement without private reasoning data."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Verify one frame per Session, structural preemption, no-rAF fallback and stale callback invalidation."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Test localized scroll scheduling separately from body scroll and keyboard/pointer interactions using synthetic text."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Offline stress harness can assert bounded producer batches, heartbeat and final marker; its threshold is not a default CI guarantee."
+        ],
+        [
+          23,
+          23,
+          "needs-review",
+          "Locate current deterministic and browser fixtures before relying on the coverage inventory."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Component deferral occurs too late to reduce source notifications; local layout optimization serves a different purpose."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Sampling raw chunks would break live/replay parity rather than only limiting UI frequency."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Async yields can defeat microtask coalescing; frame publication addresses a different scheduling boundary."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Coupling load generation to animation frames would mask the starvation being measured."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Unbounded carrier backlog obscures per-batch scheduling cost; independent timer confirmation keeps the scenario interpretable."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Synthetic adapter controls workload while exercising real transport; external models or recorded content are unnecessary for this assertion."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Count snapshot materializations separately from number of accepted raw events and verify final accumulated content."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "GUI fixture can verify per-three-frame tail-following and top reset at settlement without delaying other user actions."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Treat cross-hardware stress observations as diagnostic, and guard scheduling invariants with deterministic cases."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/testing/2026-08-23-installed-python-wheel-black-box-ci.md",
+      "blob": "5ef6fc6e91b7873a4e8ec66bb4d71328624a253a",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker records the historical note status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the matching edition."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Source-based tests, fake peers and one native target cannot prove installed distribution correctness."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify workflows build and install matching local wheels into an isolated working environment before behavior runs."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "source evidence checks can reject non-venv/source import, version mismatch and unrecorded executable before creating an Agent."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Installed-artifact fixtures can test public entry, local deterministic transport and process restart while keeping source imports excluded."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Platform-specific packaging smokes can enforce additional ABI/helper constraints without replacing shared behavioral assertions."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Credentialed checks require authorized trusted refs; deterministic persistence should be verified separately with synthetic provider fixtures."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Workflow inspection can assert untrusted forks never receive the secret and use keyless evidence without privileged event fallback."
+        ],
+        [
+          33,
+          33,
+          "needs-review",
+          "Verify current target matrix and aggregate required verdict through pinned workflow before interpreting historic merge policy."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Supersession changes carriers but retains the requirement to join executable, wheels and clean installation at each selected target."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Multiple native targets have distinct build closure and tags, so one target cannot substantiate all release artifacts."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Testing installed behavior with full scenarios is stronger evidence than testing mostly against source imports."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Keyless deterministic testing does not establish authorization or live protocol compatibility; separate trusted job is required for live evidence."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Untrusted code must not run with repository credentials; explicitly missing live evidence is safer than a fake green."
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "Per-PR cost and selected-carrier guarantees are historical workflow assertions; verify current configuration and run state."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/testing/2026-08-23-installed-python-wheel-black-box-ci.zh.md",
+      "blob": "03b015e0a43ab71445a6f4419465fb01ed63405d",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker records the historical note status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the matching edition."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Source-based tests, fake peers and one native target cannot prove installed distribution correctness."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify workflows build and install matching local wheels into an isolated working environment before behavior runs."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "source evidence checks can reject non-venv/source import, version mismatch and unrecorded executable before creating an Agent."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Installed-artifact fixtures can test public entry, local deterministic transport and process restart while keeping source imports excluded."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Platform-specific packaging smokes can enforce additional ABI/helper constraints without replacing shared behavioral assertions."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Credentialed checks require authorized trusted refs; deterministic persistence should be verified separately with synthetic provider fixtures."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Workflow inspection can assert untrusted forks never receive the secret and use keyless evidence without privileged event fallback."
+        ],
+        [
+          33,
+          33,
+          "needs-review",
+          "Verify current target matrix and aggregate required verdict through pinned workflow before interpreting historic merge policy."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Supersession changes carriers but retains the requirement to join executable, wheels and clean installation at each selected target."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Multiple native targets have distinct build closure and tags, so one target cannot substantiate all release artifacts."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Testing installed behavior with full scenarios is stronger evidence than testing mostly against source imports."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Keyless deterministic testing does not establish authorization or live protocol compatibility; separate trusted job is required for live evidence."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Untrusted code must not run with repository credentials; explicitly missing live evidence is safer than a fake green."
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "Per-PR cost and selected-carrier guarantees are historical workflow assertions; verify current configuration and run state."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/testing/2026-06-19-real-api-e2e-ci.md",
+      "blob": "4fa1e905054293e8b603eded1b761a5b9dc6b8af",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker is historical decision metadata."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the matching edition."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Verify the historical postmortem and live suite inventory before quoting coverage numbers; the distinction between keyless and live evidence is valid rationale."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Workflow/static tests can verify default CI needs no credential and missing trusted credential cannot yield false coverage."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Check workflow separation, trusted admission and mandatory presence guard without reading any real secret."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Keyless and credentialed work have different protection and trigger owners; keep them independent."
+        ],
+        [
+          23,
+          23,
+          "needs-review",
+          "Cost and present trusted-event coverage are not established by this historic note; inspect current workflow."
+        ],
+        [
+          27,
+          27,
+          "needs-review",
+          "Trigger and schedule inventory can drift; verify pinned workflow separately from reasons to retain several kinds of signal."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Untrusted and automated repository changes require restricted secret exposure; approval to run is not the same as a grant."
+        ],
+        [
+          33,
+          36,
+          "code-restatement",
+          "Conditional expression illustrates author/head-based job qualification and was not executed."
+        ],
+        [
+          38,
+          38,
+          "needs-review",
+          "Platform skipped-check semantics and author/actor events should be validated before relying on required-check behavior."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Job eligibility is defense in depth and request clarity, not a substitute for platform secret separation."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Check missing trusted credential fails visibly without echoing any credential or running live requests."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "Distinguishes infrastructure credential reference from adapter environment name without exposing a secret value."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Static workflow inspection can enforce credential exposure only in the authorized test steps, never install steps."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Verify least-privilege CI token declaration and detect permissions drift."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Fixture can pin explicit approved test destination and reject configuration fallback without network access."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Inspect reporting paths to ensure neither secret value nor length is logged."
+        ],
+        [
+          57,
+          57,
+          "needs-review",
+          "Node version, cancellation and timeout settings must be checked in current workflow; trigger alone is not completion evidence."
+        ],
+        [
+          59,
+          59,
+          "needs-review",
+          "Verify current probe status and provider compatibility before claiming live source parsing is covered."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Threat model must distinguish trusted code, untrusted refs and repository visibility changes."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Protect fork workflows with platform secret withholding and explicit eligibility; avoid relying on a single condition."
+        ],
+        [
+          68,
+          68,
+          "needs-review",
+          "Broad claim about write access overlooks environment and repository controls; validate threat model without operational misuse."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Opening a pull request does not by itself grant access; don't infer exact insider scope without configuration evidence."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "Trusted premerge credential exposure is a deliberate policy tradeoff, not permission to run arbitrary branches."
+        ],
+        [
+          78,
+          78,
+          "needs-review",
+          "Public repository defaults and maintainer approvals can vary by configuration; confirm before asserting guarantees."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Review operational controls with visibility change instead of assuming schedule/trigger safeguards suffice."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Public logs increase impact of accidental disclosure; minimize diagnostics and never echo data."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Keep untrusted code separate from privileged credential-bearing triggers; note records a defensive prohibition."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "Rotation on visibility transition is prudent but requires authorized credential owner."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Explicitly verify fork secret settings and use appropriate environment review gates before loosening visibility."
+        ],
+        [
+          87,
+          87,
+          "needs-review",
+          "Do not assume no workflow changes are needed for publication without verifying actual repository controls."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Rejected combining secrets and universal CI preserves separate lifecycles and security scope."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Narrower trigger has lower exposure; documented trusted premerge signal is a deliberate tradeoff."
+        ],
+        [
+          96,
+          96,
+          "needs-review",
+          "Actual required checks, costs and nightly execution need verification; this note is not acceptance evidence."
+        ],
+        [
+          98,
+          98,
+          "judgment",
+          "Reassess author trust, trigger and visibility before changing admission; defensive constraint outlives the historical decision."
+        ],
+        [
+          100,
+          100,
+          "needs-review",
+          "Inactivity and runner egress behavior are externally controlled; confirm before promising scheduled coverage."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/testing/2026-06-19-real-api-e2e-ci.zh.md",
+      "blob": "20721f88fe24ea7429a662305ab501fb0a41595c",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker is historical decision metadata."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the matching edition."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Verify the historical postmortem and live suite inventory before quoting coverage numbers; the distinction between keyless and live evidence is valid rationale."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Workflow/static tests can verify default CI needs no credential and missing trusted credential cannot yield false coverage."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Check workflow separation, trusted admission and mandatory presence guard without reading any real secret."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Keyless and credentialed work have different protection and trigger owners; keep them independent."
+        ],
+        [
+          23,
+          23,
+          "needs-review",
+          "Cost and present trusted-event coverage are not established by this historic note; inspect current workflow."
+        ],
+        [
+          27,
+          27,
+          "needs-review",
+          "Trigger and schedule inventory can drift; verify pinned workflow separately from reasons to retain several kinds of signal."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Untrusted and automated repository changes require restricted secret exposure; approval to run is not the same as a grant."
+        ],
+        [
+          33,
+          36,
+          "code-restatement",
+          "Conditional expression illustrates author/head-based job qualification and was not executed."
+        ],
+        [
+          38,
+          38,
+          "needs-review",
+          "Platform skipped-check semantics and author/actor events should be validated before relying on required-check behavior."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Job eligibility is defense in depth and request clarity, not a substitute for platform secret separation."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Check missing trusted credential fails visibly without echoing any credential or running live requests."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "Distinguishes infrastructure credential reference from adapter environment name without exposing a secret value."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Static workflow inspection can enforce credential exposure only in the authorized test steps, never install steps."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Verify least-privilege CI token declaration and detect permissions drift."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Fixture can pin explicit approved test destination and reject configuration fallback without network access."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Inspect reporting paths to ensure neither secret value nor length is logged."
+        ],
+        [
+          57,
+          57,
+          "needs-review",
+          "Node version, cancellation and timeout settings must be checked in current workflow; trigger alone is not completion evidence."
+        ],
+        [
+          59,
+          59,
+          "needs-review",
+          "Verify current probe status and provider compatibility before claiming live source parsing is covered."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Threat model must distinguish trusted code, untrusted refs and repository visibility changes."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Protect fork workflows with platform secret withholding and explicit eligibility; avoid relying on a single condition."
+        ],
+        [
+          68,
+          68,
+          "needs-review",
+          "Broad claim about write access overlooks environment and repository controls; validate threat model without operational misuse."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Opening a pull request does not by itself grant access; don't infer exact insider scope without configuration evidence."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "Trusted premerge credential exposure is a deliberate policy tradeoff, not permission to run arbitrary branches."
+        ],
+        [
+          78,
+          78,
+          "needs-review",
+          "Public repository defaults and maintainer approvals can vary by configuration; confirm before asserting guarantees."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Review operational controls with visibility change instead of assuming schedule/trigger safeguards suffice."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Public logs increase impact of accidental disclosure; minimize diagnostics and never echo data."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Keep untrusted code separate from privileged credential-bearing triggers; note records a defensive prohibition."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "Rotation on visibility transition is prudent but requires authorized credential owner."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Explicitly verify fork secret settings and use appropriate environment review gates before loosening visibility."
+        ],
+        [
+          87,
+          87,
+          "needs-review",
+          "Do not assume no workflow changes are needed for publication without verifying actual repository controls."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Rejected combining secrets and universal CI preserves separate lifecycles and security scope."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Narrower trigger has lower exposure; documented trusted premerge signal is a deliberate tradeoff."
+        ],
+        [
+          96,
+          96,
+          "needs-review",
+          "Actual required checks, costs and nightly execution need verification; this note is not acceptance evidence."
+        ],
+        [
+          98,
+          98,
+          "judgment",
+          "Reassess author trust, trigger and visibility before changing admission; defensive constraint outlives the historical decision."
+        ],
+        [
+          100,
+          100,
+          "needs-review",
+          "Inactivity and runner egress behavior are externally controlled; confirm before promising scheduled coverage."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/testing/2026-07-24-web-gui-browser-e2e-lane.md",
+      "blob": "101b2239a584ea4bc05a3ef5447c0b4140d62f20",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels historic design status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector points to paired edition."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Initial carrier and historical coverage-gap counts may be superseded; the distinction between client-only and assembled Host tests remains useful."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Replay fixtures can verify actual browser/Host assembly, stable accessible states and independent authoritative effects on supported engines."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Keep scenario glue local while making reusable deterministic primitives testable in their owners."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Verify composition and fail-loud patch matching, isolated temporary roots, ambient input suppression and independent cleanup without reading actual user data."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Test keyless graph, exact replay catalog and consumption checks; absent expected adapter must fail instead of silently using a live service."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Seed synthetic cold history through public storage methods, validating closed-turn fixtures before new Host runs."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Use observable turn, persistence and DOM boundaries; avoid hidden race, open-carrier idle and transcript-file polling assumptions."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Wait for observed layout conditions and focus restoration before asserting geometry or mutating another view."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Assert incremental order on owned stream and durable final state separately from transient DOM; pace is not correctness."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Pagination fixture can capture pre-request count before UI operation and distinguish immediate commits from missed action."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Check strict browser errors and complete replay consumption, isolated contexts and explicit locale without live credentials."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Separate semantic expectation writer from replay reader and assert external effects via independent Host/workspace oracle."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Typecheck scopes can catch a Host-inspecting spec inadvertently joining client Context merges."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Enforce mode separation and closed redaction-fixed fixture shape without running credentialed recording."
+        ],
+        [
+          49,
+          49,
+          "needs-review",
+          "Broad scenario/geometry inventory is historical; observe actual fixtures to confirm every claimed contract and distinguish behavior from benchmark thresholds."
+        ],
+        [
+          53,
+          53,
+          "needs-review",
+          "Verify status obligation, client artifact dependencies, engine matrix and compare-only CI from pinned workflow."
+        ],
+        [
+          55,
+          55,
+          "needs-review",
+          "Numeric high-cardinality workload and test exclusion claims are fixture-specific and need pinned verification; do not infer timing performance."
+        ],
+        [
+          59,
+          59,
+          "needs-review",
+          "The industry survey is time-sensitive and does not establish current competitor practices or novelty."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Browser-layer substitution would omit real carrier behavior; this rejected route is testing rationale, not a current universal tool limitation."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Separate HTTP byte scripts would duplicate the Session fixture format and test a different boundary."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Client-only mock serves isolated cases but should not become a production test-routing switch."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "Explicitly disabling live adapter is clearer and safer than providing fake credentials to satisfy initialization."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "A shared package needs a proven reusable browser-independent contract rather than an unowned coverage exception."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "Duplicating the same recorded data does not create an independent oracle; use authoritative effects separately."
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "Keep replay scaffolding out of public CLI dispatch while regular smokes own its argument/profile glue."
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "Test the actual shipped carrier rather than introducing a special protocol solely for observability."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Live-model variability is inappropriate for deterministic keyless coverage; separate authorized live signal can complement it."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Required correctness gate should not inherit hardware-sensitive diagnostics or high setup overhead."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Prefer existing observable Host/DOM boundaries unless evidence demonstrates a missing settled signal."
+        ],
+        [
+          87,
+          87,
+          "needs-review",
+          "Verify script and fixture claims before reporting coverage, especially redaction and model isolation; do not run record credentials here."
+        ],
+        [
+          91,
+          91,
+          "needs-review",
+          "Deferred resume-then-follow-up scenario may be covered now; verify current suite."
+        ],
+        [
+          92,
+          92,
+          "needs-review",
+          "Historical composer locking and lack of direct steering gesture need current UI verification."
+        ],
+        [
+          93,
+          93,
+          "needs-review",
+          "Check present reorder/modal scenarios instead of assuming static gap list still applies."
+        ],
+        [
+          94,
+          94,
+          "judgment",
+          "Stable semantic selection is needed before a long-history cross-view handoff can be reliably asserted."
+        ],
+        [
+          98,
+          98,
+          "needs-review",
+          "Historical runtimes, tooling versions and precise workload assumptions may drift; compare-only and benchmark distinctions remain useful."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/testing/2026-07-24-web-gui-browser-e2e-lane.zh.md",
+      "blob": "2bfa6e7e139c8cf4d6707ba24785645acf7146c9",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels historic design status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector points to paired edition."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Initial carrier and historical coverage-gap counts may be superseded; the distinction between client-only and assembled Host tests remains useful."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Replay fixtures can verify actual browser/Host assembly, stable accessible states and independent authoritative effects on supported engines."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Keep scenario glue local while making reusable deterministic primitives testable in their owners."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Verify composition and fail-loud patch matching, isolated temporary roots, ambient input suppression and independent cleanup without reading actual user data."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Test keyless graph, exact replay catalog and consumption checks; absent expected adapter must fail instead of silently using a live service."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Seed synthetic cold history through public storage methods, validating closed-turn fixtures before new Host runs."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Use observable turn, persistence and DOM boundaries; avoid hidden race, open-carrier idle and transcript-file polling assumptions."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Wait for observed layout conditions and focus restoration before asserting geometry or mutating another view."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Assert incremental order on owned stream and durable final state separately from transient DOM; pace is not correctness."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Pagination fixture can capture pre-request count before UI operation and distinguish immediate commits from missed action."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Check strict browser errors and complete replay consumption, isolated contexts and explicit locale without live credentials."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Separate semantic expectation writer from replay reader and assert external effects via independent Host/workspace oracle."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Typecheck scopes can catch a Host-inspecting spec inadvertently joining client Context merges."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Enforce mode separation and closed redaction-fixed fixture shape without running credentialed recording."
+        ],
+        [
+          49,
+          49,
+          "needs-review",
+          "Broad scenario/geometry inventory is historical; observe actual fixtures to confirm every claimed contract and distinguish behavior from benchmark thresholds."
+        ],
+        [
+          53,
+          53,
+          "needs-review",
+          "Verify status obligation, client artifact dependencies, engine matrix and compare-only CI from pinned workflow."
+        ],
+        [
+          55,
+          55,
+          "needs-review",
+          "Numeric high-cardinality workload and test exclusion claims are fixture-specific and need pinned verification; do not infer timing performance."
+        ],
+        [
+          59,
+          59,
+          "needs-review",
+          "The industry survey is time-sensitive and does not establish current competitor practices or novelty."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Browser-layer substitution would omit real carrier behavior; this rejected route is testing rationale, not a current universal tool limitation."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Separate HTTP byte scripts would duplicate the Session fixture format and test a different boundary."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Client-only mock serves isolated cases but should not become a production test-routing switch."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "Explicitly disabling live adapter is clearer and safer than providing fake credentials to satisfy initialization."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "A shared package needs a proven reusable browser-independent contract rather than an unowned coverage exception."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "Duplicating the same recorded data does not create an independent oracle; use authoritative effects separately."
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "Keep replay scaffolding out of public CLI dispatch while regular smokes own its argument/profile glue."
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "Test the actual shipped carrier rather than introducing a special protocol solely for observability."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Live-model variability is inappropriate for deterministic keyless coverage; separate authorized live signal can complement it."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Required correctness gate should not inherit hardware-sensitive diagnostics or high setup overhead."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Prefer existing observable Host/DOM boundaries unless evidence demonstrates a missing settled signal."
+        ],
+        [
+          87,
+          87,
+          "needs-review",
+          "Verify script and fixture claims before reporting coverage, especially redaction and model isolation; do not run record credentials here."
+        ],
+        [
+          91,
+          91,
+          "needs-review",
+          "Deferred resume-then-follow-up scenario may be covered now; verify current suite."
+        ],
+        [
+          92,
+          92,
+          "needs-review",
+          "Historical composer locking and lack of direct steering gesture need current UI verification."
+        ],
+        [
+          93,
+          93,
+          "needs-review",
+          "Check present reorder/modal scenarios instead of assuming static gap list still applies."
+        ],
+        [
+          94,
+          94,
+          "judgment",
+          "Stable semantic selection is needed before a long-history cross-view handoff can be reliably asserted."
+        ],
+        [
+          98,
+          98,
+          "needs-review",
+          "Historical runtimes, tooling versions and precise workload assumptions may drift; compare-only and benchmark distinctions remain useful."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/testing/2026-08-24-session-log-snapshot-corpus.md",
+      "blob": "47d2f8aae422ac264681badeb1fc3c671b33c4fe",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented status labels historical decision metadata."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the corresponding note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Backend behavioral ownership should not be confused with its incidental ACP controller or a test-only launcher."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Distinguish recorded Session replay from other expected-output formats so refresh responsibility is legible."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Inventory checks can enforce centralized Session-bearing paths and process-level use of shipped launcher, with minimal manifest shape."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Placement/driver ownership is superseded while existing normalization and replay contracts remain delegated to the kit."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Verify deterministic replay, normalized log equality and typed shared redaction preserving parent/child relationships using synthetic fixtures."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Decoder fixtures can verify content-driven parsing and shared validation across fixture operations."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Synthetic completed/failed attempt records can verify stdout/stderr projection without exposing actual reasoning data."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Check selected generation, filename/header consistency, retained historical protection and independent sidecar refresh in a temporary corpus."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Fixture can verify atomic loopback binding, targeted override and restoration before teardown without contacting external networks."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Choose controller by tested behavior; keep ARIA and geometry secondary and owner-local fixtures outside the Session corpus."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Verify mutating cases compare independent complete workspace and owner references are acyclic explicit links."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Protect byte-frozen historical inputs and check separate current-writer outputs without normalizing away structural differences."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "ACP-as-universal-driver would preserve irrelevant transport coupling and leave other supported launch paths untested."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "A private headless driver would duplicate public lifecycle control already owned by SDK."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Centralizing unrelated file types would preserve semantic ambiguity and obscure local owners."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Shared fixture core should not become a second scripting framework for browser/terminal interaction."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Allow reviewed semantic references rather than automatic fixture/workspace merging that hides ownership."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Fixed listener ports impose collisions on concurrent runs; model-visible identity is distinct from transport address."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Probe-and-release cannot guarantee later port ownership; allocate atomically in the owner."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Current-only fixtures would lose evidence for historical migration."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Oldest-only selection would let ordinary current-writer regressions escape corpus coverage."
+        ],
+        [
+          57,
+          57,
+          "needs-review",
+          "Verify actual one-for-one passing replacements before declaring old scenario retirement complete."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Inventory rule can reject retired app entrypoints and validate launch uses shipped dsh."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Validate every top-level scenario has an explicit Session fixture source and non-Session outputs stay with owners."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Check fixed-point redaction and unique header pins without reading actual credentials or private source sessions."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Static generation/coverage checks can enforce exact file-version headers and bounds on retained selected historical roles."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Mutating scenarios can compare external final workspace instead of relying on prose or tool self-report."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Separate test discovery can enforce built-owner process expectations stay out of Session replay inventory."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Compare source/built request headers under isolated profile fallback geometry without install credentials."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Local fixture can preserve recorded authority while resolving to an OS-owned isolated listener."
+        ],
+        [
+          66,
+          66,
+          "needs-review",
+          "Historical pass statement requires independent test execution evidence, not presumed from this audit."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Controller ownership, relation-preserving redaction and transport mapping must remain reviewable when extending corpus."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Retained migrations carry maintenance cost; current-majority selection protects common writer path."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "Large fixture refresh needs scenario-level review separating name churn, normalization and real behavior."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Input/output equality can faithfully reproduce wrong behavior; independent effects and focused semantic tests remain necessary."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/testing/2026-08-24-session-log-snapshot-corpus.zh.md",
+      "blob": "d344988f61066c4490d1c448acdfbae84ffcbe85",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented status labels historical decision metadata."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the corresponding note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Backend behavioral ownership should not be confused with its incidental ACP controller or a test-only launcher."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Distinguish recorded Session replay from other expected-output formats so refresh responsibility is legible."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Inventory checks can enforce centralized Session-bearing paths and process-level use of shipped launcher, with minimal manifest shape."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Placement/driver ownership is superseded while existing normalization and replay contracts remain delegated to the kit."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Verify deterministic replay, normalized log equality and typed shared redaction preserving parent/child relationships using synthetic fixtures."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Decoder fixtures can verify content-driven parsing and shared validation across fixture operations."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Synthetic completed/failed attempt records can verify stdout/stderr projection without exposing actual reasoning data."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Check selected generation, filename/header consistency, retained historical protection and independent sidecar refresh in a temporary corpus."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Fixture can verify atomic loopback binding, targeted override and restoration before teardown without contacting external networks."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Choose controller by tested behavior; keep ARIA and geometry secondary and owner-local fixtures outside the Session corpus."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Verify mutating cases compare independent complete workspace and owner references are acyclic explicit links."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Protect byte-frozen historical inputs and check separate current-writer outputs without normalizing away structural differences."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "ACP-as-universal-driver would preserve irrelevant transport coupling and leave other supported launch paths untested."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "A private headless driver would duplicate public lifecycle control already owned by SDK."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Centralizing unrelated file types would preserve semantic ambiguity and obscure local owners."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Shared fixture core should not become a second scripting framework for browser/terminal interaction."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Allow reviewed semantic references rather than automatic fixture/workspace merging that hides ownership."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Fixed listener ports impose collisions on concurrent runs; model-visible identity is distinct from transport address."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Probe-and-release cannot guarantee later port ownership; allocate atomically in the owner."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Current-only fixtures would lose evidence for historical migration."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Oldest-only selection would let ordinary current-writer regressions escape corpus coverage."
+        ],
+        [
+          57,
+          57,
+          "needs-review",
+          "Verify actual one-for-one passing replacements before declaring old scenario retirement complete."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Inventory rule can reject retired app entrypoints and validate launch uses shipped dsh."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Validate every top-level scenario has an explicit Session fixture source and non-Session outputs stay with owners."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Check fixed-point redaction and unique header pins without reading actual credentials or private source sessions."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Static generation/coverage checks can enforce exact file-version headers and bounds on retained selected historical roles."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Mutating scenarios can compare external final workspace instead of relying on prose or tool self-report."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Separate test discovery can enforce built-owner process expectations stay out of Session replay inventory."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Compare source/built request headers under isolated profile fallback geometry without install credentials."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Local fixture can preserve recorded authority while resolving to an OS-owned isolated listener."
+        ],
+        [
+          66,
+          66,
+          "needs-review",
+          "Historical pass statement requires independent test execution evidence, not presumed from this audit."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Controller ownership, relation-preserving redaction and transport mapping must remain reviewable when extending corpus."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Retained migrations carry maintenance cost; current-majority selection protects common writer path."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "Large fixture refresh needs scenario-level review separating name churn, normalization and real behavior."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Input/output equality can faithfully reproduce wrong behavior; independent effects and focused semantic tests remain necessary."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/testing/2026-09-04-session-open-performance-gate.md",
+      "blob": "664ecba413afaec0e9670489a4da8d93321ed292",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker records historical decision."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links parallel edition."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Historical magnitude and real-log measurements need source evidence and authorization; synthetic fixtures are the appropriate audit basis."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "User-observable endpoint spans layers; a single uncollected heap sample does not measure resident data."
+        ],
+        [
+          15,
+          15,
+          "needs-review",
+          "Verify exact CI jobs and prebuilt artifact flow in pinned workflows; the note is not current execution evidence."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test discovery can enforce integrated-gate naming and keep diagnostics/workers out of the required inventory."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Synthetic fixture can verify closed history/event topology and unique temp inputs without opening recorded Sessions."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Compare migration-bearing first-open and fresh-process reopen separately, respecting read-only versus writable publication."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Worker config can enforce independent samples, compiled input and a separately interpreted constrained-heap result."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Benchmark overview distinguishes three opening endpoints and client folding."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Table headings identify benchmark, measured path and metric."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Markdown divider supplies formatting only."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Phase harness can time real functions and place migration/write verification at their respective boundaries."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "First-history outer timing can be checked through initial Host snapshot while excluding network and render."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Resume measurement reaches completed activation and must not inherit earlier benchmark process/cache."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Client fold benchmark can evaluate both absolute large case and relative scaling using injected data."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Component timing is diagnostic, not a substitute for independent end-to-end measurement."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Verify timing excludes deliberate GC and retains intended objects for endpoint heap measurement; constrained run catches a distinct risk."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Untimed fixture prerequisite checks migration validity, while timed runner classifies setup versus budget failure with bounded diagnostics."
+        ],
+        [
+          40,
+          40,
+          "needs-review",
+          "Historical runner calibration and known-regression claims require source/run validation; budgets should remain immutable reviewed constants."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Comparing lifecycle-equivalent reopen states intentionally allows different model formats; document this when interpreting speedups."
+        ],
+        [
+          46,
+          46,
+          "needs-review",
+          "Five-sample reference controls require linked artifact identity and source before quoting performance."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "Result table headings separate first history, resume, retained heap and constraint outcome."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Markdown alignment row has no measurement."
+        ],
+        [
+          50,
+          50,
+          "needs-review",
+          "Historical control measurements are machine-specific, not current baseline guarantees."
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "Regression/OOM row records a historical negative control rather than current failure reproduction."
+        ],
+        [
+          52,
+          52,
+          "needs-review",
+          "Reopen reference figures are historical and have different on-disk format from newer implementation."
+        ],
+        [
+          53,
+          53,
+          "needs-review",
+          "Faster reopen row does not cancel the first-open regression; verify context before quoting."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Same native representation explains reused pre-upgrade rows; do not infer equal behavior across migration paths."
+        ],
+        [
+          57,
+          57,
+          "needs-review",
+          "Actual CI figures and sampled controls need source evidence; machine and runtime factors are not isolated by this run."
+        ],
+        [
+          59,
+          59,
+          "needs-review",
+          "Local packaging speedup and test-pass claims do not establish Linux budget behavior; confirm owned artifacts before quoting."
+        ],
+        [
+          61,
+          61,
+          "needs-review",
+          "Observed run variance and reviewed ceiling are endpoint-specific; measurement did not isolate underlying cause."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Introductory line labels the budget table."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "Table headings distinguish reference expectation from enforced CI limit."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "Markdown delimiter contributes no threshold."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Check first-open open budget constant independently of later-stage read/restore limits."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "Check current-generation open uses its direct calibrated limit rather than rescaling historical data twice."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Complete-read limit is a separate phase budget."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Restore phase must have its own ceiling rather than sharing the combined endpoint limit."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Projection phase has independently enforceable timing."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "First-open history includes migration and has its own end-to-end ceiling."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Reopen first-history limit differs from migration-bearing path."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "First writable resume uses directly reviewed hosted limit rather than extrapolating historical expectation."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Reopen resume budget guards cold activation without migration."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Retained heap ceiling is post-GC and not wall-clock scaled."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Client absolute fold-time limit protects large fixture endpoint."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Client relative fold ratio protects growth even when absolute timing passes."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Constrained heap mode verifies completion under independent old-space setting, not normal timing."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Immutability tests can verify nested arrays and own opaque keys survive freeze without moving validation after measured endpoint."
+        ],
+        [
+          85,
+          85,
+          "needs-review",
+          "Local CPU-profile attribution and negative control are historical evidence; validate recorded artifacts separately."
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "Table heading distinguishes original, indexed and restored-control traversal."
+        ],
+        [
+          88,
+          88,
+          "code-restatement",
+          "Markdown alignment row adds no evidence."
+        ],
+        [
+          89,
+          89,
+          "needs-review",
+          "Raw timings require machine/run source evidence; they do not establish distribution elsewhere."
+        ],
+        [
+          90,
+          90,
+          "needs-review",
+          "Local open medians support only the compared experiment, not current hosted outcome."
+        ],
+        [
+          91,
+          91,
+          "needs-review",
+          "History median is local endpoint observation with no separate universal promise."
+        ],
+        [
+          92,
+          92,
+          "needs-review",
+          "Resume medians are scoped to the listed controlled runs."
+        ],
+        [
+          93,
+          93,
+          "needs-review",
+          "Equal retained heap in recorded samples does not guarantee memory parity beyond workload."
+        ],
+        [
+          95,
+          95,
+          "needs-review",
+          "Compare local optimization evidence with actual required hosted result before reporting success; source health remains separate."
+        ],
+        [
+          99,
+          99,
+          "judgment",
+          "Static budgets and fixed workload avoid drift from repeated old-commit installation and differing API phase definitions."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Upgrade and subsequent open protect different user journeys and need distinct budgets."
+        ],
+        [
+          103,
+          103,
+          "judgment",
+          "Component phases omit orchestration and should complement real first-history timing."
+        ],
+        [
+          105,
+          105,
+          "judgment",
+          "End-to-end enforcement protects user path; component phase measurements give actionable attribution."
+        ],
+        [
+          107,
+          107,
+          "judgment",
+          "Production APIs should not expand solely to allow benchmark probes inside implementation."
+        ],
+        [
+          109,
+          109,
+          "judgment",
+          "Compiled runtime avoids measuring loader effects and source worker selection rather than shipped behavior."
+        ],
+        [
+          111,
+          111,
+          "judgment",
+          "Time, retained heap and transient allocation constraints protect different regressions."
+        ],
+        [
+          113,
+          113,
+          "judgment",
+          "Synthetic fixed workload avoids private or changing recordings and keeps comparisons reproducible."
+        ],
+        [
+          115,
+          115,
+          "judgment",
+          "Parallel neighboring jobs would confound wall-clock measurements; dedicated resource isolation is part of methodology."
+        ],
+        [
+          117,
+          117,
+          "judgment",
+          "Repository-level harness owns cross-package path without introducing benchmark-only production dependencies."
+        ],
+        [
+          119,
+          119,
+          "judgment",
+          "Keep worker/fixture/budget ownership in benchmark tree; scripts can orchestrate without becoming scenario owners."
+        ],
+        [
+          123,
+          123,
+          "needs-review",
+          "Exact job count conflicts with earlier two-phase description; verify workflow, retaining endpoint rationale."
+        ],
+        [
+          125,
+          125,
+          "judgment",
+          "Browser performance and trend analysis need their own evidence; budget changes require positive and negative controls rather than convenience."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/testing/2026-09-04-session-open-performance-gate.zh.md",
+      "blob": "881fbd6aac1d365305f7d90c72f53b93d7044506",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker records historical decision."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links parallel edition."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Historical magnitude and real-log measurements need source evidence and authorization; synthetic fixtures are the appropriate audit basis."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "User-observable endpoint spans layers; a single uncollected heap sample does not measure resident data."
+        ],
+        [
+          15,
+          15,
+          "needs-review",
+          "Verify exact CI jobs and prebuilt artifact flow in pinned workflows; the note is not current execution evidence."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test discovery can enforce integrated-gate naming and keep diagnostics/workers out of the required inventory."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Synthetic fixture can verify closed history/event topology and unique temp inputs without opening recorded Sessions."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Compare migration-bearing first-open and fresh-process reopen separately, respecting read-only versus writable publication."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Worker config can enforce independent samples, compiled input and a separately interpreted constrained-heap result."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Benchmark overview distinguishes three opening endpoints and client folding."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Table headings identify benchmark, measured path and metric."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Markdown divider supplies formatting only."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Phase harness can time real functions and place migration/write verification at their respective boundaries."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "First-history outer timing can be checked through initial Host snapshot while excluding network and render."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Resume measurement reaches completed activation and must not inherit earlier benchmark process/cache."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Client fold benchmark can evaluate both absolute large case and relative scaling using injected data."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Component timing is diagnostic, not a substitute for independent end-to-end measurement."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Verify timing excludes deliberate GC and retains intended objects for endpoint heap measurement; constrained run catches a distinct risk."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Untimed fixture prerequisite checks migration validity, while timed runner classifies setup versus budget failure with bounded diagnostics."
+        ],
+        [
+          40,
+          40,
+          "needs-review",
+          "Historical runner calibration and known-regression claims require source/run validation; budgets should remain immutable reviewed constants."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Comparing lifecycle-equivalent reopen states intentionally allows different model formats; document this when interpreting speedups."
+        ],
+        [
+          46,
+          46,
+          "needs-review",
+          "Five-sample reference controls require linked artifact identity and source before quoting performance."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "Result table headings separate first history, resume, retained heap and constraint outcome."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Markdown alignment row has no measurement."
+        ],
+        [
+          50,
+          50,
+          "needs-review",
+          "Historical control measurements are machine-specific, not current baseline guarantees."
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "Regression/OOM row records a historical negative control rather than current failure reproduction."
+        ],
+        [
+          52,
+          52,
+          "needs-review",
+          "Reopen reference figures are historical and have different on-disk format from newer implementation."
+        ],
+        [
+          53,
+          53,
+          "needs-review",
+          "Faster reopen row does not cancel the first-open regression; verify context before quoting."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Same native representation explains reused pre-upgrade rows; do not infer equal behavior across migration paths."
+        ],
+        [
+          57,
+          57,
+          "needs-review",
+          "Actual CI figures and sampled controls need source evidence; machine and runtime factors are not isolated by this run."
+        ],
+        [
+          59,
+          59,
+          "needs-review",
+          "Local packaging speedup and test-pass claims do not establish Linux budget behavior; confirm owned artifacts before quoting."
+        ],
+        [
+          61,
+          61,
+          "needs-review",
+          "Observed run variance and reviewed ceiling are endpoint-specific; measurement did not isolate underlying cause."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Introductory line labels the budget table."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "Table headings distinguish reference expectation from enforced CI limit."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "Markdown delimiter contributes no threshold."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Check first-open open budget constant independently of later-stage read/restore limits."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "Check current-generation open uses its direct calibrated limit rather than rescaling historical data twice."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Complete-read limit is a separate phase budget."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Restore phase must have its own ceiling rather than sharing the combined endpoint limit."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Projection phase has independently enforceable timing."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "First-open history includes migration and has its own end-to-end ceiling."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Reopen first-history limit differs from migration-bearing path."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "First writable resume uses directly reviewed hosted limit rather than extrapolating historical expectation."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Reopen resume budget guards cold activation without migration."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Retained heap ceiling is post-GC and not wall-clock scaled."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Client absolute fold-time limit protects large fixture endpoint."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Client relative fold ratio protects growth even when absolute timing passes."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Constrained heap mode verifies completion under independent old-space setting, not normal timing."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Immutability tests can verify nested arrays and own opaque keys survive freeze without moving validation after measured endpoint."
+        ],
+        [
+          85,
+          85,
+          "needs-review",
+          "Local CPU-profile attribution and negative control are historical evidence; validate recorded artifacts separately."
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "Table heading distinguishes original, indexed and restored-control traversal."
+        ],
+        [
+          88,
+          88,
+          "code-restatement",
+          "Markdown alignment row adds no evidence."
+        ],
+        [
+          89,
+          89,
+          "needs-review",
+          "Raw timings require machine/run source evidence; they do not establish distribution elsewhere."
+        ],
+        [
+          90,
+          90,
+          "needs-review",
+          "Local open medians support only the compared experiment, not current hosted outcome."
+        ],
+        [
+          91,
+          91,
+          "needs-review",
+          "History median is local endpoint observation with no separate universal promise."
+        ],
+        [
+          92,
+          92,
+          "needs-review",
+          "Resume medians are scoped to the listed controlled runs."
+        ],
+        [
+          93,
+          93,
+          "needs-review",
+          "Equal retained heap in recorded samples does not guarantee memory parity beyond workload."
+        ],
+        [
+          95,
+          95,
+          "needs-review",
+          "Compare local optimization evidence with actual required hosted result before reporting success; source health remains separate."
+        ],
+        [
+          99,
+          99,
+          "judgment",
+          "Static budgets and fixed workload avoid drift from repeated old-commit installation and differing API phase definitions."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Upgrade and subsequent open protect different user journeys and need distinct budgets."
+        ],
+        [
+          103,
+          103,
+          "judgment",
+          "Component phases omit orchestration and should complement real first-history timing."
+        ],
+        [
+          105,
+          105,
+          "judgment",
+          "End-to-end enforcement protects user path; component phase measurements give actionable attribution."
+        ],
+        [
+          107,
+          107,
+          "judgment",
+          "Production APIs should not expand solely to allow benchmark probes inside implementation."
+        ],
+        [
+          109,
+          109,
+          "judgment",
+          "Compiled runtime avoids measuring loader effects and source worker selection rather than shipped behavior."
+        ],
+        [
+          111,
+          111,
+          "judgment",
+          "Time, retained heap and transient allocation constraints protect different regressions."
+        ],
+        [
+          113,
+          113,
+          "judgment",
+          "Synthetic fixed workload avoids private or changing recordings and keeps comparisons reproducible."
+        ],
+        [
+          115,
+          115,
+          "judgment",
+          "Parallel neighboring jobs would confound wall-clock measurements; dedicated resource isolation is part of methodology."
+        ],
+        [
+          117,
+          117,
+          "judgment",
+          "Repository-level harness owns cross-package path without introducing benchmark-only production dependencies."
+        ],
+        [
+          119,
+          119,
+          "judgment",
+          "Keep worker/fixture/budget ownership in benchmark tree; scripts can orchestrate without becoming scenario owners."
+        ],
+        [
+          123,
+          123,
+          "needs-review",
+          "Exact job count conflicts with earlier two-phase description; verify workflow, retaining endpoint rationale."
+        ],
+        [
+          125,
+          125,
+          "judgment",
+          "Browser performance and trend analysis need their own evidence; budget changes require positive and negative controls rather than convenience."
+        ]
+      ]
+    }
+  ]
+}

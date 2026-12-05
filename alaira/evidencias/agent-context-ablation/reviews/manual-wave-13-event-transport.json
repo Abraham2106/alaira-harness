@@ -1,0 +1,1888 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-18-session-history-and-event-transport.md",
+      "blob": "c9447a8b1a00ae820b17219d1e6eb30fff58fbe5",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The transport note explicitly declares implemented status."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The English locale switch targets the paired Chinese transport decision."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Choose between durable paged logs, reconnectable process-local state and non-replayed notifications based on actual data lifetime."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Stable journal seq can repair gaps, while state mirrors need baselines and ordinary notification guarantees end with the connection generation."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Observation regression should prove pages, tabs and reconnect never resume cold Agents implicitly from lookup annotations."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Each command owns deliberate activation policy; transport or shared decoding cannot decide execution ownership."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "The handwritten all-domain mux tied business frame additions to transport/reconnect machinery and blocked isolated migration."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Scoped waterfalls need identity, result/next/reject and cancellation across clients, beyond ordinary broadcast notifications."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Unify physical lifecycle but keep Session, Workspace, Approval and Question semantics out of Gateway."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Gateway owns transport/stream coordination and domain Controllers own wire APIs/adapters; composition should not create another carrier."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "The diagram that follows describes transport and domain package ownership."
+        ],
+        [
+          29,
+          57,
+          "needs-review",
+          "The historical diagram retains a client/runtime aggregate row, but the pinned Client ownership note explicitly says that package and replacement facade do not exist."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Composition tests can ensure retired API Proxy HostFrame/legacy event carriers never participate in current Session or Workspace delivery."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Client Remote activation starts one resident mux even without business subscriptions, leaving retry timing outside it."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Heartbeat regression should check protocol Ping/Pong stays outside business frames and only missed replies cause timed socket termination."
+        ],
+        [
+          67,
+          67,
+          "code-restatement",
+          "Carrier loss ends physical generations; ConnectionController owns capped backoff and replaces a socket candidate once per attempt before reopening events."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Offline suspends retries and withdraws generation; online restarts backoff but cannot publish connected before new readiness."
+        ],
+        [
+          72,
+          72,
+          "code-restatement",
+          "In-process rpc.open keeps logical semantics while bypassing WebSocket."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "Require $events to establish Connection generation even with no business event observers."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Readiness should carry Host home only after incremental listeners are installed."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Session and Workspace baseline reads must wait for readiness before observing a connected generation."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "Any unexpected generation termination withdraws availability and retries through Connection backoff unless offline or manually bypassed."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Track stream replacement, availability handshake and Session open epochs independently so stale open results cannot overwrite current state."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Dispose tests should prove timers/retry delays stop and sockets, iterators, consumers and background work quiesce."
+        ],
+        [
+          88,
+          88,
+          "code-restatement",
+          "The three Gateway lifecycle abstractions are React-free and single-consumer."
+        ],
+        [
+          90,
+          94,
+          "code-restatement",
+          "The diagram groups snapshot and journal helpers around RemoteStream semantics."
+        ],
+        [
+          96,
+          96,
+          "judgment",
+          "Domain Controllers compose lifecycles through thin adapters rather than inheriting a business-frame-aware superclass."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "RemoteStream owns logical reopening, cancellation and disposal across physical generations."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "A consumer must validate the opening cursor/baseline before accepting the generation and use that item's signal."
+        ],
+        [
+          104,
+          104,
+          "mechanically-enforceable",
+          "Retry only carrier-lost failures, allowing one independent reopen under live Host; protocol, business and invalid opening failures are terminal."
+        ],
+        [
+          106,
+          106,
+          "code-restatement",
+          "Restart replaces the physical generation; disposal permanently stops logical work and drains retry/iterator."
+        ],
+        [
+          108,
+          108,
+          "judgment",
+          "Keep sequence, baseline, cursor and business frame parsing outside base RemoteStream."
+        ],
+        [
+          112,
+          112,
+          "mechanically-enforceable",
+          "Snapshot stream accepts exactly one complete opening snapshot per generation, then deltas."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Protocol fixtures can reject first-item deltas and duplicate baselines as terminal."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Do not accept before successful snapshot application; preserve readable old mirror through reconnect and atomically replace it."
+        ],
+        [
+          118,
+          118,
+          "judgment",
+          "Supply domain-specific discrimination, replacement and reducers via adapter, not generic Session or Workspace parsing."
+        ],
+        [
+          120,
+          120,
+          "code-restatement",
+          "Session control and Workspace each compose their own snapshot stream."
+        ],
+        [
+          124,
+          124,
+          "code-restatement",
+          "RemoteJournalStream couples live follow and pagination for a stable ordered append-only journal."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "Follow and opening cursor must precede initial page lookup so intervening live events are queued."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Boundary tests can confirm cursor deduplication, continuity and complete first window publication only after covering opening cursor."
+        ],
+        [
+          130,
+          130,
+          "code-restatement",
+          "Continuous live entries append, history pages prepend, and uncertain continuity or reconnect triggers repair."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "Repair must preserve prior readable window until page plus queued live events provide one complete replacement."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "A generation-cancelled page read should retry at the next opening cursor without surfacing terminal domain failure."
+        ],
+        [
+          136,
+          136,
+          "judgment",
+          "Pagination, overlap and repair are journal mechanics that Session objects should not duplicate."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "The API package owns Host sessionController and generated remote.session."
+        ],
+        [
+          142,
+          142,
+          "code-restatement",
+          "Controller owns Session commands/observers; the Host-generation model catalog is independent of any Session id."
+        ],
+        [
+          144,
+          144,
+          "judgment",
+          "Internal controller split must keep identity, activation, subagent ownership and error projection under one public API owner."
+        ],
+        [
+          146,
+          146,
+          "judgment",
+          "Other Host namespaces should call central resolveAgent for resume authority rather than invent a second resolver."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "SessionId and SessionAddress are wire parameters, not implicit activation lookup triggers."
+        ],
+        [
+          152,
+          152,
+          "judgment",
+          "Each method must deliberately choose cold, live-only or resume-capable semantics."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "The activation table names operation, cold source and activation policy."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "The activation table delimiter has three cells."
+        ],
+        [
+          156,
+          156,
+          "mechanically-enforceable",
+          "List/search use metadata or bounded blankness inspection and must not resume."
+        ],
+        [
+          157,
+          157,
+          "mechanically-enforceable",
+          "Page reads attached or persisted history without starting an Agent."
+        ],
+        [
+          158,
+          158,
+          "code-restatement",
+          "Follow publishes a complete observation first, then an ordinary cold Session may promote once in background."
+        ],
+        [
+          159,
+          159,
+          "mechanically-enforceable",
+          "Control baseline and reconnect must not start cold Agents."
+        ],
+        [
+          160,
+          160,
+          "mechanically-enforceable",
+          "Reading a fork source uses an authorized durable prefix without activating it."
+        ],
+        [
+          161,
+          161,
+          "mechanically-enforceable",
+          "Attachment reads must enforce store-scoped image access without needing resume."
+        ],
+        [
+          162,
+          162,
+          "code-restatement",
+          "Queue mutation can explicitly resume an ordinary cold Session before changing its Inbox."
+        ],
+        [
+          163,
+          163,
+          "mechanically-enforceable",
+          "Cancel only addresses current live execution and must not resurrect absent state."
+        ],
+        [
+          164,
+          164,
+          "judgment",
+          "Model, rename and prompt methods must individually define their allowed activation, rather than share an implicit lookup."
+        ],
+        [
+          165,
+          165,
+          "code-restatement",
+          "New Session and fork target creation are authorized by the user command."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "Titles, lists and projections must remain inspectable without inheriting another endpoint's resume authority."
+        ],
+        [
+          169,
+          169,
+          "code-restatement",
+          "ObserveSession chooses attached or cached cold state, reference-pins observations and computes all registered projections or none."
+        ],
+        [
+          171,
+          171,
+          "mechanically-enforceable",
+          "List may inspect only bounded small-log artifacts for blankness; unreadable metadata cannot hide an otherwise listed row."
+        ],
+        [
+          173,
+          173,
+          "code-restatement",
+          "Durable model selection affects the next request and stays pending until matching header confirms the choice."
+        ],
+        [
+          177,
+          177,
+          "code-restatement",
+          "Events pages clip message-aligned contiguous ranges using inclusive cut, independent older-page beforeSeq and message-count bound."
+        ],
+        [
+          179,
+          179,
+          "code-restatement",
+          "Pages contain events/cursor/hasMore; projection data arrives separately and merges by higher log watermark."
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "Verify direct-subagent addresses authorize parent and child descriptor durably rather than accepting a bare child id."
+        ],
+        [
+          183,
+          183,
+          "mechanically-enforceable",
+          "Register listeners before observing active or prepared Session state to avoid subscription gap."
+        ],
+        [
+          185,
+          185,
+          "mechanically-enforceable",
+          "Every generation publishes one complete opening follow snapshot and buffered events afterward in seq order, with no afterSeq cursor on reconnect."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "Retained cold observation can transfer to background promotion only after first frame; direct subagent follows are exempt."
+        ],
+        [
+          189,
+          189,
+          "code-restatement",
+          "SessionEventStream supplies domain open/page/seq rules while journal publishes initial snapshot and pages only for older history or repair."
+        ],
+        [
+          191,
+          197,
+          "code-restatement",
+          "The diagram connects follow snapshot/events and page cuts to one replace/prepend/append assembler-facing stream."
+        ],
+        [
+          199,
+          199,
+          "mechanically-enforceable",
+          "One current event stream per Session feeds the separate readonly event source."
+        ],
+        [
+          201,
+          201,
+          "judgment",
+          "Use openGeneration for stale domain writes, not for carrier retry state."
+        ],
+        [
+          203,
+          203,
+          "mechanically-enforceable",
+          "Initial, repair and follow terminal errors affect only the current stream/epoch."
+        ],
+        [
+          207,
+          207,
+          "code-restatement",
+          "One Host-wide control snapshot stream covers all current Sessions without per-transcript journals."
+        ],
+        [
+          209,
+          209,
+          "mechanically-enforceable",
+          "Control must emit full process-local baseline before deltas without cold activation."
+        ],
+        [
+          211,
+          211,
+          "code-restatement",
+          "Jobs replace last-wins, projections advance by revision and fresh baseline/disposal replace or clear mirrors."
+        ],
+        [
+          213,
+          213,
+          "code-restatement",
+          "Approval and Question are forwarded waterfalls; all delivered clients delegating next resumes Host chain rather than storing requests in control."
+        ],
+        [
+          215,
+          215,
+          "mechanically-enforceable",
+          "Projection watermark tests can resolve independent tail/baseline ordering while proving subscriptions do not activate an Agent."
+        ],
+        [
+          217,
+          217,
+          "code-restatement",
+          "Lifecycle notifications outside stable control snapshots use ordinary $on, with separate list recovery when needed."
+        ],
+        [
+          219,
+          219,
+          "mechanically-enforceable",
+          "List ordering uses max(createdAt,lastPromptAt) and only durable user-origin prompt updates its recoverable activity timestamp."
+        ],
+        [
+          223,
+          223,
+          "code-restatement",
+          "Workspace Controller owns Host workspaceController and generated remote.workspace namespaces."
+        ],
+        [
+          225,
+          225,
+          "code-restatement",
+          "Registry remains durable authority while Controller owns Remote ordering/archive commands and projections."
+        ],
+        [
+          227,
+          227,
+          "mechanically-enforceable",
+          "Workspace follow must install storage observation synchronously and deliver full baseline before deltas."
+        ],
+        [
+          229,
+          229,
+          "mechanically-enforceable",
+          "Workspace order arrives as authoritative full sequence, never inferred from arrival order of upserts."
+        ],
+        [
+          231,
+          231,
+          "needs-review",
+          "The stream abstraction is clear, but the separate Client ownership note removes the literal Client Runtime package named here."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "ClientWorkspaceModel owns baseline/delta parsing, visible rows and race handling for command echoes and streams."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "Delayed unary responses must not resurrect deleted Workspace ids; committed stream order can correct local echoes."
+        ],
+        [
+          237,
+          243,
+          "code-restatement",
+          "The diagram maps Workspace follow into snapshot replacement plus row/order/archive update reductions."
+        ],
+        [
+          245,
+          245,
+          "mechanically-enforceable",
+          "Workspace state paths should have neither API Proxy dependency nor legacy host/workspace event subscriptions."
+        ],
+        [
+          249,
+          249,
+          "code-restatement",
+          "One owner Cordis Events declaration determines Remote listener args, waterfall result and next type."
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "The application allowlist explicitly sets emit/waterfall and drives legal listener/event transport mode together."
+        ],
+        [
+          253,
+          253,
+          "mechanically-enforceable",
+          "There is no duplicate Client invocation declaration or heuristic last-argument function inference."
+        ],
+        [
+          255,
+          255,
+          "code-restatement",
+          "Downlink wire uses an explicit exhaustive discriminated union."
+        ],
+        [
+          257,
+          262,
+          "needs-review",
+          "This historical union omits the ready host.home member stated earlier in the same note; reconcile the shorthand with the actual wire type."
+        ],
+        [
+          264,
+          264,
+          "mechanically-enforceable",
+          "Runtime wire decoders must start from unknown for both carriers and reject extra/unrecognized fields before typed dispatch."
+        ],
+        [
+          266,
+          266,
+          "code-restatement",
+          "Ordinary lossless JSON emits dispatch on a Remote-instance-private Cordis key, preserving registration/ownership and listener containment."
+        ],
+        [
+          268,
+          268,
+          "mechanically-enforceable",
+          "Remote event and same-named local Cordis event must not trigger each other; no duplicate listener registry is needed."
+        ],
+        [
+          270,
+          270,
+          "mechanically-enforceable",
+          "Only an Agent-scoped one-request plus async next signature qualifies as a returning waterfall."
+        ],
+        [
+          272,
+          272,
+          "mechanically-enforceable",
+          "Waterfall projection extracts only direct agent/signal and validates the remaining fields together as lossless JSON."
+        ],
+        [
+          274,
+          274,
+          "code-restatement",
+          "Client binds event to Agent Context, restores current delivery signal and switches scope ownership to the Session list after its first baseline."
+        ],
+        [
+          276,
+          276,
+          "judgment",
+          "Avoid recursive projection of contexts/signals or waiting for some future scope; direct fields define the supported contract."
+        ],
+        [
+          278,
+          278,
+          "mechanically-enforceable",
+          "No/missing/throwing Context resolution delegates immediately without creating waiters or one-off Fibers."
+        ],
+        [
+          280,
+          280,
+          "code-restatement",
+          "Gateway Host retains pending event identity and original continuation and replays it on a new Client generation."
+        ],
+        [
+          282,
+          282,
+          "mechanically-enforceable",
+          "Expect one queue delivery per generation and reject results from stale clientId/eventId pairs."
+        ],
+        [
+          284,
+          284,
+          "mechanically-enforceable",
+          "First answer/rejection wins and cancels other Clients; only all-next delivery delegates Host continuation."
+        ],
+        [
+          286,
+          286,
+          "mechanically-enforceable",
+          "Caller abort, Agent disposal, generation end and loser cancellation each release their specific waits."
+        ],
+        [
+          288,
+          288,
+          "code-restatement",
+          "Clients respond via unary events result while downlink remains on shared logical WebSocket mux."
+        ],
+        [
+          290,
+          290,
+          "judgment",
+          "Gateway checks lossless JSON representation rather than deciding whether a Question answer is semantically valid."
+        ],
+        [
+          292,
+          292,
+          "mechanically-enforceable",
+          "Question abort normalization must retain cause for ordinary errors while leaving existing domain errors unchanged."
+        ],
+        [
+          294,
+          294,
+          "mechanically-enforceable",
+          "A failed result send ends the generation and replays pending work later instead of using a duplicate Client resend queue."
+        ],
+        [
+          296,
+          296,
+          "judgment",
+          "Do not build recoverable state on ordinary notification replay; add a query, cursor or baseline."
+        ],
+        [
+          298,
+          298,
+          "mechanically-enforceable",
+          "Late listener registration and HMR must not cause an old ordinary notification to redeliver."
+        ],
+        [
+          302,
+          302,
+          "code-restatement",
+          "Session/Workspace generated namespaces and Gateway/Remotes event forwarding are separate direct paths."
+        ],
+        [
+          304,
+          304,
+          "mechanically-enforceable",
+          "Connection retains only generic RPC, Host description and generation and must not decode domain frames."
+        ],
+        [
+          306,
+          306,
+          "needs-review",
+          "The removal of all legacy frame readers is clear; the designation Client Runtime is historical against the pinned ownership note."
+        ],
+        [
+          308,
+          308,
+          "judgment",
+          "Keep API Proxy limited to independent command surfaces it actually owns."
+        ],
+        [
+          312,
+          312,
+          "judgment",
+          "Implicit resume on observation introduces real side effects and may duplicate execution across browsers."
+        ],
+        [
+          314,
+          314,
+          "judgment",
+          "Live-only follow would force activation or reintroduce initial snapshot/subscription race."
+        ],
+        [
+          316,
+          316,
+          "judgment",
+          "Split public transport and commands would duplicate identity, activation and error ownership; internal composition can remain modular."
+        ],
+        [
+          318,
+          318,
+          "judgment",
+          "Ordinary notifications cannot replace recoverable journal or baseline state; missed delivery would leave mirrors stale."
+        ],
+        [
+          320,
+          320,
+          "judgment",
+          "Compositional stream helpers share carrier lifecycle without forcing unrelated domain recovery into an inheritance hierarchy."
+        ],
+        [
+          322,
+          322,
+          "judgment",
+          "Reusing original Cordis signatures avoids drift from a second Client invocation declaration."
+        ],
+        [
+          324,
+          324,
+          "judgment",
+          "Direct agent/signal projection covers current scope without baking arbitrary deep request shapes into a wire promise."
+        ],
+        [
+          326,
+          326,
+          "judgment",
+          "Immediate resolution or next preserves waterfall behavior and avoids leaking temporary scope waiters."
+        ],
+        [
+          328,
+          328,
+          "judgment",
+          "Shared downlink and unary response reuse authenticated mux lifecycle instead of another physical connection."
+        ],
+        [
+          330,
+          330,
+          "judgment",
+          "Protocol Ping/Pong avoids expanding the application JSON union just to detect idle carrier loss."
+        ],
+        [
+          332,
+          332,
+          "judgment",
+          "Keeping API Proxy Host mux would preserve duplicated schemas/lifecycle and prevent domain protocol ownership."
+        ],
+        [
+          334,
+          334,
+          "judgment",
+          "Use durable lastPromptAt instead of arbitrary followed events to reflect true user prompt recency."
+        ],
+        [
+          338,
+          338,
+          "mechanically-enforceable",
+          "Mux coverage includes no-stream residency, bounded physical attempts, protocol heartbeat, loss/cancellation and no post-dispose reconnect."
+        ],
+        [
+          340,
+          340,
+          "mechanically-enforceable",
+          "Connection coverage should include missing/duplicate sources, readiness timeout and withdrawal/rebuild."
+        ],
+        [
+          342,
+          342,
+          "mechanically-enforceable",
+          "Base RemoteStream tests pin single consumption, accept-reset retry, generation-only restart and terminal/dispose behavior."
+        ],
+        [
+          344,
+          344,
+          "mechanically-enforceable",
+          "Snapshot tests enforce exactly one baseline before deltas and full reconnect replacement."
+        ],
+        [
+          346,
+          346,
+          "mechanically-enforceable",
+          "Journal tests cover initial snapshot, contiguous append, prepend, gap repair and atomic replacement."
+        ],
+        [
+          348,
+          348,
+          "needs-review",
+          "Cold page/follow fixture wording should be checked against the same note's post-opening ordinary background promotion."
+        ],
+        [
+          350,
+          350,
+          "mechanically-enforceable",
+          "Control tests cover baseline ordering, no cold activation, jobs replacement and projection watermark convergence."
+        ],
+        [
+          352,
+          352,
+          "mechanically-enforceable",
+          "Session Client tests should pin one journal, independent control cancellation, stale epoch isolation and visible old state during retry."
+        ],
+        [
+          354,
+          354,
+          "mechanically-enforceable",
+          "Workspace Host stream tests cover baseline first, row/order/archive updates and follower disposal."
+        ],
+        [
+          356,
+          356,
+          "mechanically-enforceable",
+          "Workspace Client tests cover replacement, unary/delta race resolution and prevention of deleted-row resurrection."
+        ],
+        [
+          358,
+          358,
+          "mechanically-enforceable",
+          "Type tests reject nonselected events and mismatched Agent/waterfall invocation signatures."
+        ],
+        [
+          360,
+          360,
+          "mechanically-enforceable",
+          "Host event tests exercise ready ordering, payload checks, replay, first claim, all-next and every cancellation path."
+        ],
+        [
+          362,
+          362,
+          "mechanically-enforceable",
+          "Client event tests exercise private dispatch, Agent lookup, stale reply refusal and result-send failure; question abort keeps cause."
+        ],
+        [
+          364,
+          364,
+          "mechanically-enforceable",
+          "Malformed frames and generation-source problems must be caught at their own boundaries."
+        ],
+        [
+          366,
+          366,
+          "mechanically-enforceable",
+          "Static checks can forbid legacy Session/Workspace frame exports and corresponding Client bridge code."
+        ],
+        [
+          370,
+          370,
+          "code-restatement",
+          "Cold reading is durable; ordinary follow can promote only after prepared snapshot, while observation-only commands do not activate it."
+        ],
+        [
+          372,
+          372,
+          "judgment",
+          "Recovery varies by data: seq repair for journal, replacement baselines for state snapshots and no replay for ordinary events."
+        ],
+        [
+          374,
+          374,
+          "judgment",
+          "Keep validation/generation/pending delivery in Gateway and frame reducers, cursors and error presentation in domain controllers."
+        ],
+        [
+          376,
+          376,
+          "code-restatement",
+          "Each resident browser contributes periodic control-frame traffic without browser or app protocol changes."
+        ],
+        [
+          378,
+          378,
+          "code-restatement",
+          "Explicit Host/Client controller faces replace API Proxy mediation."
+        ],
+        [
+          380,
+          380,
+          "judgment",
+          "Additional explicit stream layers remove duplicated retry, cancellation, baseline and repair machinery."
+        ],
+        [
+          382,
+          382,
+          "code-restatement",
+          "Waterfall semantics preserve first claim, all-next, pending replay and cancellation within top-level Agent and lossless JSON constraints."
+        ],
+        [
+          384,
+          384,
+          "code-restatement",
+          "Explicit allowlist mode extends the same Cordis event surface without parallel invocation metadata."
+        ],
+        [
+          386,
+          386,
+          "judgment",
+          "The migration moves domain carriers out of legacy Proxy while preserving complete jobs snapshot, process-local lifetime and nonactivating reads."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-18-session-history-and-event-transport.zh.md",
+      "blob": "4347de301c74998b2dbf588c3aa807e276b762d4",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The transport note explicitly declares implemented status."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The Chinese language switch links to the matching English transport decision."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Choose between durable paged logs, reconnectable process-local state and non-replayed notifications based on actual data lifetime."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Stable journal seq can repair gaps, while state mirrors need baselines and ordinary notification guarantees end with the connection generation."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Observation regression should prove pages, tabs and reconnect never resume cold Agents implicitly from lookup annotations."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Each command owns deliberate activation policy; transport or shared decoding cannot decide execution ownership."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "The handwritten all-domain mux tied business frame additions to transport/reconnect machinery and blocked isolated migration."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Scoped waterfalls need identity, result/next/reject and cancellation across clients, beyond ordinary broadcast notifications."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Unify physical lifecycle but keep Session, Workspace, Approval and Question semantics out of Gateway."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Gateway owns transport/stream coordination and domain Controllers own wire APIs/adapters; composition should not create another carrier."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "The diagram that follows describes transport and domain package ownership."
+        ],
+        [
+          29,
+          57,
+          "needs-review",
+          "The historical diagram retains a client/runtime aggregate row, but the pinned Client ownership note explicitly says that package and replacement facade do not exist."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Composition tests can ensure retired API Proxy HostFrame/legacy event carriers never participate in current Session or Workspace delivery."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Client Remote activation starts one resident mux even without business subscriptions, leaving retry timing outside it."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Heartbeat regression should check protocol Ping/Pong stays outside business frames and only missed replies cause timed socket termination."
+        ],
+        [
+          67,
+          67,
+          "code-restatement",
+          "Carrier loss ends physical generations; ConnectionController owns capped backoff and replaces a socket candidate once per attempt before reopening events."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Offline suspends retries and withdraws generation; online restarts backoff but cannot publish connected before new readiness."
+        ],
+        [
+          72,
+          72,
+          "code-restatement",
+          "In-process rpc.open keeps logical semantics while bypassing WebSocket."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "Require $events to establish Connection generation even with no business event observers."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Readiness should carry Host home only after incremental listeners are installed."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Session and Workspace baseline reads must wait for readiness before observing a connected generation."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "Any unexpected generation termination withdraws availability and retries through Connection backoff unless offline or manually bypassed."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Track stream replacement, availability handshake and Session open epochs independently so stale open results cannot overwrite current state."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Dispose tests should prove timers/retry delays stop and sockets, iterators, consumers and background work quiesce."
+        ],
+        [
+          88,
+          88,
+          "code-restatement",
+          "The three Gateway lifecycle abstractions are React-free and single-consumer."
+        ],
+        [
+          90,
+          94,
+          "code-restatement",
+          "The diagram groups snapshot and journal helpers around RemoteStream semantics."
+        ],
+        [
+          96,
+          96,
+          "judgment",
+          "Domain Controllers compose lifecycles through thin adapters rather than inheriting a business-frame-aware superclass."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "RemoteStream owns logical reopening, cancellation and disposal across physical generations."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "A consumer must validate the opening cursor/baseline before accepting the generation and use that item's signal."
+        ],
+        [
+          104,
+          104,
+          "mechanically-enforceable",
+          "Retry only carrier-lost failures, allowing one independent reopen under live Host; protocol, business and invalid opening failures are terminal."
+        ],
+        [
+          106,
+          106,
+          "code-restatement",
+          "Restart replaces the physical generation; disposal permanently stops logical work and drains retry/iterator."
+        ],
+        [
+          108,
+          108,
+          "judgment",
+          "Keep sequence, baseline, cursor and business frame parsing outside base RemoteStream."
+        ],
+        [
+          112,
+          112,
+          "mechanically-enforceable",
+          "Snapshot stream accepts exactly one complete opening snapshot per generation, then deltas."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Protocol fixtures can reject first-item deltas and duplicate baselines as terminal."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Do not accept before successful snapshot application; preserve readable old mirror through reconnect and atomically replace it."
+        ],
+        [
+          118,
+          118,
+          "judgment",
+          "Supply domain-specific discrimination, replacement and reducers via adapter, not generic Session or Workspace parsing."
+        ],
+        [
+          120,
+          120,
+          "code-restatement",
+          "Session control and Workspace each compose their own snapshot stream."
+        ],
+        [
+          124,
+          124,
+          "code-restatement",
+          "RemoteJournalStream couples live follow and pagination for a stable ordered append-only journal."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "Follow and opening cursor must precede initial page lookup so intervening live events are queued."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Boundary tests can confirm cursor deduplication, continuity and complete first window publication only after covering opening cursor."
+        ],
+        [
+          130,
+          130,
+          "code-restatement",
+          "Continuous live entries append, history pages prepend, and uncertain continuity or reconnect triggers repair."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "Repair must preserve prior readable window until page plus queued live events provide one complete replacement."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "A generation-cancelled page read should retry at the next opening cursor without surfacing terminal domain failure."
+        ],
+        [
+          136,
+          136,
+          "judgment",
+          "Pagination, overlap and repair are journal mechanics that Session objects should not duplicate."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "The API package owns Host sessionController and generated remote.session."
+        ],
+        [
+          142,
+          142,
+          "code-restatement",
+          "Controller owns Session commands/observers; the Host-generation model catalog is independent of any Session id."
+        ],
+        [
+          144,
+          144,
+          "judgment",
+          "Internal controller split must keep identity, activation, subagent ownership and error projection under one public API owner."
+        ],
+        [
+          146,
+          146,
+          "judgment",
+          "Other Host namespaces should call central resolveAgent for resume authority rather than invent a second resolver."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "SessionId and SessionAddress are wire parameters, not implicit activation lookup triggers."
+        ],
+        [
+          152,
+          152,
+          "judgment",
+          "Each method must deliberately choose cold, live-only or resume-capable semantics."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "The activation table names operation, cold source and activation policy."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "The activation table delimiter has three cells."
+        ],
+        [
+          156,
+          156,
+          "mechanically-enforceable",
+          "List/search use metadata or bounded blankness inspection and must not resume."
+        ],
+        [
+          157,
+          157,
+          "mechanically-enforceable",
+          "Page reads attached or persisted history without starting an Agent."
+        ],
+        [
+          158,
+          158,
+          "code-restatement",
+          "Follow publishes a complete observation first, then an ordinary cold Session may promote once in background."
+        ],
+        [
+          159,
+          159,
+          "mechanically-enforceable",
+          "Control baseline and reconnect must not start cold Agents."
+        ],
+        [
+          160,
+          160,
+          "mechanically-enforceable",
+          "Reading a fork source uses an authorized durable prefix without activating it."
+        ],
+        [
+          161,
+          161,
+          "mechanically-enforceable",
+          "The localized attachment-access reference still requires store-scoped authorization, with no resume just to read."
+        ],
+        [
+          162,
+          162,
+          "code-restatement",
+          "Queue mutation can explicitly resume an ordinary cold Session before changing its Inbox."
+        ],
+        [
+          163,
+          163,
+          "mechanically-enforceable",
+          "Cancel only addresses current live execution and must not resurrect absent state."
+        ],
+        [
+          164,
+          164,
+          "judgment",
+          "Model, rename and prompt methods must individually define their allowed activation, rather than share an implicit lookup."
+        ],
+        [
+          165,
+          165,
+          "code-restatement",
+          "New Session and fork target creation are authorized by the user command."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "Titles, lists and projections must remain inspectable without inheriting another endpoint's resume authority."
+        ],
+        [
+          169,
+          169,
+          "code-restatement",
+          "ObserveSession chooses attached or cached cold state, reference-pins observations and computes all registered projections or none."
+        ],
+        [
+          171,
+          171,
+          "mechanically-enforceable",
+          "List may inspect only bounded small-log artifacts for blankness; unreadable metadata cannot hide an otherwise listed row."
+        ],
+        [
+          173,
+          173,
+          "code-restatement",
+          "Durable model selection affects the next request and stays pending until matching header confirms the choice."
+        ],
+        [
+          177,
+          177,
+          "code-restatement",
+          "Events pages clip message-aligned contiguous ranges using inclusive cut, independent older-page beforeSeq and message-count bound."
+        ],
+        [
+          179,
+          179,
+          "code-restatement",
+          "Pages contain events/cursor/hasMore; projection data arrives separately and merges by higher log watermark."
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "Verify direct-subagent addresses authorize parent and child descriptor durably rather than accepting a bare child id."
+        ],
+        [
+          183,
+          183,
+          "mechanically-enforceable",
+          "Register listeners before observing active or prepared Session state to avoid subscription gap."
+        ],
+        [
+          185,
+          185,
+          "mechanically-enforceable",
+          "Every generation publishes one complete opening follow snapshot and buffered events afterward in seq order, with no afterSeq cursor on reconnect."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "Retained cold observation can transfer to background promotion only after first frame; direct subagent follows are exempt."
+        ],
+        [
+          189,
+          189,
+          "code-restatement",
+          "SessionEventStream supplies domain open/page/seq rules while journal publishes initial snapshot and pages only for older history or repair."
+        ],
+        [
+          191,
+          197,
+          "code-restatement",
+          "The diagram connects follow snapshot/events and page cuts to one replace/prepend/append assembler-facing stream."
+        ],
+        [
+          199,
+          199,
+          "mechanically-enforceable",
+          "One current event stream per Session feeds the separate readonly event source."
+        ],
+        [
+          201,
+          201,
+          "judgment",
+          "Use openGeneration for stale domain writes, not for carrier retry state."
+        ],
+        [
+          203,
+          203,
+          "mechanically-enforceable",
+          "Initial, repair and follow terminal errors affect only the current stream/epoch."
+        ],
+        [
+          207,
+          207,
+          "code-restatement",
+          "One Host-wide control snapshot stream covers all current Sessions without per-transcript journals."
+        ],
+        [
+          209,
+          209,
+          "mechanically-enforceable",
+          "Control must emit full process-local baseline before deltas without cold activation."
+        ],
+        [
+          211,
+          211,
+          "code-restatement",
+          "Jobs replace last-wins, projections advance by revision and fresh baseline/disposal replace or clear mirrors."
+        ],
+        [
+          213,
+          213,
+          "code-restatement",
+          "Approval and Question are forwarded waterfalls; all delivered clients delegating next resumes Host chain rather than storing requests in control."
+        ],
+        [
+          215,
+          215,
+          "mechanically-enforceable",
+          "Projection watermark tests can resolve independent tail/baseline ordering while proving subscriptions do not activate an Agent."
+        ],
+        [
+          217,
+          217,
+          "code-restatement",
+          "Lifecycle notifications outside stable control snapshots use ordinary $on, with separate list recovery when needed."
+        ],
+        [
+          219,
+          219,
+          "mechanically-enforceable",
+          "List ordering uses max(createdAt,lastPromptAt) and only durable user-origin prompt updates its recoverable activity timestamp."
+        ],
+        [
+          223,
+          223,
+          "code-restatement",
+          "Workspace Controller owns Host workspaceController and generated remote.workspace namespaces."
+        ],
+        [
+          225,
+          225,
+          "code-restatement",
+          "Registry remains durable authority while Controller owns Remote ordering/archive commands and projections."
+        ],
+        [
+          227,
+          227,
+          "mechanically-enforceable",
+          "Workspace follow must install storage observation synchronously and deliver full baseline before deltas."
+        ],
+        [
+          229,
+          229,
+          "mechanically-enforceable",
+          "Workspace order arrives as authoritative full sequence, never inferred from arrival order of upserts."
+        ],
+        [
+          231,
+          231,
+          "needs-review",
+          "The stream abstraction is clear, but the separate Client ownership note removes the literal Client Runtime package named here."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "ClientWorkspaceModel owns baseline/delta parsing, visible rows and race handling for command echoes and streams."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "Delayed unary responses must not resurrect deleted Workspace ids; committed stream order can correct local echoes."
+        ],
+        [
+          237,
+          243,
+          "code-restatement",
+          "The diagram maps Workspace follow into snapshot replacement plus row/order/archive update reductions."
+        ],
+        [
+          245,
+          245,
+          "mechanically-enforceable",
+          "Workspace state paths should have neither API Proxy dependency nor legacy host/workspace event subscriptions."
+        ],
+        [
+          249,
+          249,
+          "code-restatement",
+          "One owner Cordis Events declaration determines Remote listener args, waterfall result and next type."
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "The application allowlist explicitly sets emit/waterfall and drives legal listener/event transport mode together."
+        ],
+        [
+          253,
+          253,
+          "mechanically-enforceable",
+          "There is no duplicate Client invocation declaration or heuristic last-argument function inference."
+        ],
+        [
+          255,
+          255,
+          "code-restatement",
+          "Downlink wire uses an explicit exhaustive discriminated union."
+        ],
+        [
+          257,
+          262,
+          "needs-review",
+          "This historical union omits the ready host.home member stated earlier in the same note; reconcile the shorthand with the actual wire type."
+        ],
+        [
+          264,
+          264,
+          "mechanically-enforceable",
+          "Runtime wire decoders must start from unknown for both carriers and reject extra/unrecognized fields before typed dispatch."
+        ],
+        [
+          266,
+          266,
+          "code-restatement",
+          "Ordinary lossless JSON emits dispatch on a Remote-instance-private Cordis key, preserving registration/ownership and listener containment."
+        ],
+        [
+          268,
+          268,
+          "mechanically-enforceable",
+          "Remote event and same-named local Cordis event must not trigger each other; no duplicate listener registry is needed."
+        ],
+        [
+          270,
+          270,
+          "mechanically-enforceable",
+          "Only an Agent-scoped one-request plus async next signature qualifies as a returning waterfall."
+        ],
+        [
+          272,
+          272,
+          "mechanically-enforceable",
+          "Waterfall projection extracts only direct agent/signal and validates the remaining fields together as lossless JSON."
+        ],
+        [
+          274,
+          274,
+          "code-restatement",
+          "Client binds event to Agent Context, restores current delivery signal and switches scope ownership to the Session list after its first baseline."
+        ],
+        [
+          276,
+          276,
+          "judgment",
+          "Avoid recursive projection of contexts/signals or waiting for some future scope; direct fields define the supported contract."
+        ],
+        [
+          278,
+          278,
+          "mechanically-enforceable",
+          "No/missing/throwing Context resolution delegates immediately without creating waiters or one-off Fibers."
+        ],
+        [
+          280,
+          280,
+          "code-restatement",
+          "Gateway Host retains pending event identity and original continuation and replays it on a new Client generation."
+        ],
+        [
+          282,
+          282,
+          "mechanically-enforceable",
+          "Expect one queue delivery per generation and reject results from stale clientId/eventId pairs."
+        ],
+        [
+          284,
+          284,
+          "mechanically-enforceable",
+          "First answer/rejection wins and cancels other Clients; only all-next delivery delegates Host continuation."
+        ],
+        [
+          286,
+          286,
+          "mechanically-enforceable",
+          "Caller abort, Agent disposal, generation end and loser cancellation each release their specific waits."
+        ],
+        [
+          288,
+          288,
+          "code-restatement",
+          "Clients respond via unary events result while downlink remains on shared logical WebSocket mux."
+        ],
+        [
+          290,
+          290,
+          "judgment",
+          "Gateway checks lossless JSON representation rather than deciding whether a Question answer is semantically valid."
+        ],
+        [
+          292,
+          292,
+          "mechanically-enforceable",
+          "Question abort normalization must retain cause for ordinary errors while leaving existing domain errors unchanged."
+        ],
+        [
+          294,
+          294,
+          "mechanically-enforceable",
+          "A failed result send ends the generation and replays pending work later instead of using a duplicate Client resend queue."
+        ],
+        [
+          296,
+          296,
+          "judgment",
+          "Do not build recoverable state on ordinary notification replay; add a query, cursor or baseline."
+        ],
+        [
+          298,
+          298,
+          "mechanically-enforceable",
+          "Late listener registration and HMR must not cause an old ordinary notification to redeliver."
+        ],
+        [
+          302,
+          302,
+          "code-restatement",
+          "Session/Workspace generated namespaces and Gateway/Remotes event forwarding are separate direct paths."
+        ],
+        [
+          304,
+          304,
+          "mechanically-enforceable",
+          "Connection retains only generic RPC, Host description and generation and must not decode domain frames."
+        ],
+        [
+          306,
+          306,
+          "needs-review",
+          "The removal of all legacy frame readers is clear; the designation Client Runtime is historical against the pinned ownership note."
+        ],
+        [
+          308,
+          308,
+          "judgment",
+          "Keep API Proxy limited to independent command surfaces it actually owns."
+        ],
+        [
+          312,
+          312,
+          "judgment",
+          "Implicit resume on observation introduces real side effects and may duplicate execution across browsers."
+        ],
+        [
+          314,
+          314,
+          "judgment",
+          "Live-only follow would force activation or reintroduce initial snapshot/subscription race."
+        ],
+        [
+          316,
+          316,
+          "judgment",
+          "Split public transport and commands would duplicate identity, activation and error ownership; internal composition can remain modular."
+        ],
+        [
+          318,
+          318,
+          "judgment",
+          "Ordinary notifications cannot replace recoverable journal or baseline state; missed delivery would leave mirrors stale."
+        ],
+        [
+          320,
+          320,
+          "judgment",
+          "Compositional stream helpers share carrier lifecycle without forcing unrelated domain recovery into an inheritance hierarchy."
+        ],
+        [
+          322,
+          322,
+          "judgment",
+          "Reusing original Cordis signatures avoids drift from a second Client invocation declaration."
+        ],
+        [
+          324,
+          324,
+          "judgment",
+          "Direct agent/signal projection covers current scope without baking arbitrary deep request shapes into a wire promise."
+        ],
+        [
+          326,
+          326,
+          "judgment",
+          "Immediate resolution or next preserves waterfall behavior and avoids leaking temporary scope waiters."
+        ],
+        [
+          328,
+          328,
+          "judgment",
+          "Shared downlink and unary response reuse authenticated mux lifecycle instead of another physical connection."
+        ],
+        [
+          330,
+          330,
+          "judgment",
+          "Protocol Ping/Pong avoids expanding the application JSON union just to detect idle carrier loss."
+        ],
+        [
+          332,
+          332,
+          "judgment",
+          "Keeping API Proxy Host mux would preserve duplicated schemas/lifecycle and prevent domain protocol ownership."
+        ],
+        [
+          334,
+          334,
+          "judgment",
+          "Use durable lastPromptAt instead of arbitrary followed events to reflect true user prompt recency."
+        ],
+        [
+          338,
+          338,
+          "mechanically-enforceable",
+          "Mux coverage includes no-stream residency, bounded physical attempts, protocol heartbeat, loss/cancellation and no post-dispose reconnect."
+        ],
+        [
+          340,
+          340,
+          "mechanically-enforceable",
+          "Connection coverage should include missing/duplicate sources, readiness timeout and withdrawal/rebuild."
+        ],
+        [
+          342,
+          342,
+          "mechanically-enforceable",
+          "Base RemoteStream tests pin single consumption, accept-reset retry, generation-only restart and terminal/dispose behavior."
+        ],
+        [
+          344,
+          344,
+          "mechanically-enforceable",
+          "Snapshot tests enforce exactly one baseline before deltas and full reconnect replacement."
+        ],
+        [
+          346,
+          346,
+          "mechanically-enforceable",
+          "Journal tests cover initial snapshot, contiguous append, prepend, gap repair and atomic replacement."
+        ],
+        [
+          348,
+          348,
+          "needs-review",
+          "Cold page/follow fixture wording should be checked against the same note's post-opening ordinary background promotion."
+        ],
+        [
+          350,
+          350,
+          "mechanically-enforceable",
+          "Control tests cover baseline ordering, no cold activation, jobs replacement and projection watermark convergence."
+        ],
+        [
+          352,
+          352,
+          "mechanically-enforceable",
+          "Session Client tests should pin one journal, independent control cancellation, stale epoch isolation and visible old state during retry."
+        ],
+        [
+          354,
+          354,
+          "mechanically-enforceable",
+          "Workspace Host stream tests cover baseline first, row/order/archive updates and follower disposal."
+        ],
+        [
+          356,
+          356,
+          "mechanically-enforceable",
+          "Workspace Client tests cover replacement, unary/delta race resolution and prevention of deleted-row resurrection."
+        ],
+        [
+          358,
+          358,
+          "mechanically-enforceable",
+          "Type tests reject nonselected events and mismatched Agent/waterfall invocation signatures."
+        ],
+        [
+          360,
+          360,
+          "mechanically-enforceable",
+          "Host event tests exercise ready ordering, payload checks, replay, first claim, all-next and every cancellation path."
+        ],
+        [
+          362,
+          362,
+          "mechanically-enforceable",
+          "Client event tests exercise private dispatch, Agent lookup, stale reply refusal and result-send failure; question abort keeps cause."
+        ],
+        [
+          364,
+          364,
+          "mechanically-enforceable",
+          "Malformed frames and generation-source problems must be caught at their own boundaries."
+        ],
+        [
+          366,
+          366,
+          "mechanically-enforceable",
+          "Static checks can forbid legacy Session/Workspace frame exports and corresponding Client bridge code."
+        ],
+        [
+          370,
+          370,
+          "code-restatement",
+          "Cold reading is durable; ordinary follow can promote only after prepared snapshot, while observation-only commands do not activate it."
+        ],
+        [
+          372,
+          372,
+          "judgment",
+          "Recovery varies by data: seq repair for journal, replacement baselines for state snapshots and no replay for ordinary events."
+        ],
+        [
+          374,
+          374,
+          "judgment",
+          "Keep validation/generation/pending delivery in Gateway and frame reducers, cursors and error presentation in domain controllers."
+        ],
+        [
+          376,
+          376,
+          "code-restatement",
+          "Each resident browser contributes periodic control-frame traffic without browser or app protocol changes."
+        ],
+        [
+          378,
+          378,
+          "code-restatement",
+          "Explicit Host/Client controller faces replace API Proxy mediation."
+        ],
+        [
+          380,
+          380,
+          "judgment",
+          "Additional explicit stream layers remove duplicated retry, cancellation, baseline and repair machinery."
+        ],
+        [
+          382,
+          382,
+          "code-restatement",
+          "Waterfall semantics preserve first claim, all-next, pending replay and cancellation within top-level Agent and lossless JSON constraints."
+        ],
+        [
+          384,
+          384,
+          "code-restatement",
+          "The Chinese Remotes reference supplies the same allowlist and Cordis signatures for emit notifications and scoped waterfalls."
+        ],
+        [
+          386,
+          386,
+          "judgment",
+          "The Chinese background-job reference preserves complete snapshots, process-local lifetime and nonactivating observation through the transport migration."
+        ]
+      ]
+    }
+  ]
+}

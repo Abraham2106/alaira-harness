@@ -1,0 +1,910 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/llm-streaming.md",
+      "blob": "8b7f6d496d76be54a4a28e8f7c4a31f002b6ae19",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Pair the English and Chinese selectors with an executable relative-link check rather than feeding the language switch into context."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The overview prioritizes durable messages, request-only data and adapter interfaces; keep a concise retrieval map rather than duplicate the whole subsystem."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Direct source pointer to packages/llm/llm/src/types.ts; useful navigation, not an instruction."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Derive or check the content-blocks/messages section anchor against the actual heading."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "The message and merge-extensible content-map definitions already encode the relationship in llm/src/types.ts and message.ts."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Pointer to types.ts owns lookup of typed block and request declarations."
+        ],
+        [
+          17,
+          32,
+          "code-restatement",
+          "Type-equiv copy of ContentBlockMap from llm/src/types.ts; capability path coverage requires tests but the listed keys are not agent guidance."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Require representative adapter, UI, compaction and durable replay support when a new modality appears; list-vs-map and tool-result distinctions are source-owned."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Verify image access is scoped to a serialization request/map and does not affect deterministic durable variant identity."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Link to llm/src/content.ts identifies the image-access owner."
+        ],
+        [
+          40,
+          46,
+          "code-restatement",
+          "Type-equiv mirror of ImageAttachmentAccess in content.ts; inspect the source for its read-only path contract."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "Link to llm/src/message.ts identifies the owner of assistant and context message types."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "Message identity and model-origin metadata are declared in message.ts; a locator is sufficient for retrieval."
+        ],
+        [
+          52,
+          66,
+          "code-restatement",
+          "Type-equiv mirror of AssistantProviderMetadata in message.ts; heap metadata/replay fields are not a separate rule."
+        ],
+        [
+          68,
+          71,
+          "code-restatement",
+          "Type-equiv mirror of the MessageRoleMap-derived Message union, from message.ts."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Test historical tool header binding, rejection outside developer role, independent defer flag and route-specific projection while unchanged logged tool order persists."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Verify system-prompt section indexing separates canonical content from source notices, including retired sections with no canonical index."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "MessageSourceMap authors already define the merge-extensible source vocabulary in message.ts."
+        ],
+        [
+          79,
+          93,
+          "code-restatement",
+          "Type-equiv mirror of MessageSourceMap in message.ts; source declarations and unknown-kind handling remain available on demand."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "Use type contracts and rendering cases proving source identity and presentation form are independent and unknown form remains opaque."
+        ],
+        [
+          97,
+          127,
+          "code-restatement",
+          "Type-equiv copy of ContextForm in message.ts; keep the semantic vocabulary in source instead of repeating available forms in default instructions."
+        ],
+        [
+          129,
+          137,
+          "code-restatement",
+          "Type-equiv mirror of ContextSnapshotSection in message.ts with ordered name/text contributions."
+        ],
+        [
+          139,
+          165,
+          "code-restatement",
+          "Type-equiv copy of ContextFormed in message.ts; the union already requires snapshot sections and notice summaries while allowing omission."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "Check the raw-stream protocol anchor resolves independently of the heading display."
+        ],
+        [
+          171,
+          171,
+          "mechanically-enforceable",
+          "Make interleaving, finalized block delivery and exhaustive closed-union consumers executable properties rather than relying on examples."
+        ],
+        [
+          173,
+          194,
+          "code-restatement",
+          "Type-equiv mirror of ReplayEnvelope in types.ts; response/block split and original comment are already code-owned."
+        ],
+        [
+          196,
+          218,
+          "code-restatement",
+          "The StreamChunk discriminants and exact payloads derive from types.ts; published reference can be projected/verified instead of preloaded."
+        ],
+        [
+          220,
+          220,
+          "mechanically-enforceable",
+          "Validate the compact assistant streams anchor for consumers linking to this representation."
+        ],
+        [
+          224,
+          224,
+          "mechanically-enforceable",
+          "Test exact round trip for timed deltas across interleaving, non-delta chunks and safe-integer timestamps."
+        ],
+        [
+          226,
+          226,
+          "mechanically-enforceable",
+          "Verify detached snapshots and strict schema/identity rejection before durable expansion in both assistant settlement variants."
+        ],
+        [
+          228,
+          228,
+          "mechanically-enforceable",
+          "Benchmark record-level readers against full member expansion while asserting equivalent observations; maintain strict expansion at persisted input boundary."
+        ],
+        [
+          230,
+          230,
+          "mechanically-enforceable",
+          "Validate the LlmFailure anchor against public error references."
+        ],
+        [
+          234,
+          234,
+          "mechanically-enforceable",
+          "Drive thrown and in-band final failures through one serializable result and validate retry hints/opaque request id without treating hints as decisions."
+        ],
+        [
+          236,
+          257,
+          "code-restatement",
+          "Type-equiv mirror of LlmFailure in llm/src/types.ts; fields and optional diagnostics belong to the declaration."
+        ],
+        [
+          261,
+          261,
+          "mechanically-enforceable",
+          "Test pricing by exact routed model and every image occurrence, including placeholder paths; completed provider usage remains a distinct authority."
+        ],
+        [
+          263,
+          278,
+          "code-restatement",
+          "Type-equiv copy of LlmImageRequestPrice from types.ts; visual count versus caller-priced text is an existing API distinction."
+        ],
+        [
+          280,
+          296,
+          "code-restatement",
+          "Type-equiv copy of LlmImageRequestPricing from types.ts; occurrence index alignment and synchronous interface are source-owned."
+        ],
+        [
+          300,
+          300,
+          "judgment",
+          "The consumer can rely on the actual adapter contract; this lead-in marks the scope, not a new independent claim."
+        ],
+        [
+          302,
+          302,
+          "mechanically-enforceable",
+          "Assert usage-before-finish and no post-finish yield with a provider fixture where usage is delivered late."
+        ],
+        [
+          303,
+          303,
+          "mechanically-enforceable",
+          "Test raw tool-argument fragments and final serialization without lossy parsing/re-encoding during transport."
+        ],
+        [
+          304,
+          304,
+          "mechanically-enforceable",
+          "Exercise thrown vs in-band failure normalization, durable failed-attempt settlement, recovery listener semantics and absence of surface/tool effects on failure."
+        ],
+        [
+          305,
+          305,
+          "mechanically-enforceable",
+          "Count actual transport calls and durable attempt numbering across direct streaming and agent-managed recovery paths."
+        ],
+        [
+          306,
+          306,
+          "mechanically-enforceable",
+          "Use bounded fake-clock transport tests for watchdog activity only during pending reads, stable signal, and earlier caller abort."
+        ],
+        [
+          307,
+          307,
+          "mechanically-enforceable",
+          "Assert canonical context-window code for separately simulated thrown and in-band provider variants, without matching human-readable text."
+        ],
+        [
+          308,
+          308,
+          "mechanically-enforceable",
+          "Verify blank successful stop becomes canonical empty response and the supplied retry policy performs the expected handling."
+        ],
+        [
+          309,
+          309,
+          "mechanically-enforceable",
+          "Preserve a wire-level test that the app attribution header is actually emitted from each owned adapter path."
+        ],
+        [
+          310,
+          310,
+          "mechanically-enforceable",
+          "Validate replay-envelope pruning, adapter-instance isolation and per-message neutral fallback; prove durable public content still produces a request."
+        ],
+        [
+          314,
+          314,
+          "mechanically-enforceable",
+          "Test default, immutable captured registration, inactive fields under always mode and in-flight replacement to prevent changing a call's retry policy."
+        ],
+        [
+          318,
+          318,
+          "mechanically-enforceable",
+          "Build header wire tests for manifest-derived public identity, validation/encoding and auxiliary process scope; verify no private parameter is projected."
+        ],
+        [
+          320,
+          338,
+          "code-restatement",
+          "Type-equiv mirror of AppIdentity in llm/src/attribution.ts; public-only fields and optional suffix are available on demand."
+        ],
+        [
+          340,
+          340,
+          "mechanically-enforceable",
+          "Verify stable token-usage anchor for stream and request callers."
+        ],
+        [
+          344,
+          344,
+          "mechanically-enforceable",
+          "Assert uncached/cached counts do not overlap, reasoning isn't added twice, and inconsistent totals remain absent at provider adapters."
+        ],
+        [
+          346,
+          370,
+          "code-restatement",
+          "Type-equiv copy of TokenUsage from llm/src/types.ts; declared accounting fields and invariants are maintained at source."
+        ],
+        [
+          372,
+          372,
+          "mechanically-enforceable",
+          "Verify the block assembler anchor is generated or structurally linked to the owning public API."
+        ],
+        [
+          376,
+          376,
+          "code-restatement",
+          "The shared BlockAssembler implementation in llm/src/assembler.ts is the source of truth for the fold, and the agent loop is its consumer."
+        ],
+        [
+          378,
+          378,
+          "mechanically-enforceable",
+          "Run one truncation fixture asserting assembled tool calls and their associated replay entries are dropped together."
+        ],
+        [
+          380,
+          431,
+          "code-restatement",
+          "Public-API mirror of BlockAssembler in assembler.ts; keep the generated declaration and source docs for chunk tolerance, interrupted blocks, usage, finish and replay handling."
+        ],
+        [
+          433,
+          433,
+          "mechanically-enforceable",
+          "Verify the model request/result section anchor used by API diagrams."
+        ],
+        [
+          437,
+          437,
+          "code-restatement",
+          "GenerateOptions, StreamChunk and BlockAssembler together encode the typed request/stream/fold pipeline in types.ts and assembler.ts."
+        ],
+        [
+          439,
+          439,
+          "code-restatement",
+          "Source pointer returns readers to types.ts rather than maintaining copies of request/result fields."
+        ],
+        [
+          441,
+          441,
+          "judgment",
+          "Keep the advisory-catalog versus authoritative routing distinction as a short orientation when callers choose their interface."
+        ],
+        [
+          443,
+          443,
+          "code-restatement",
+          "AdapterRegistrationHandle in llm/src/index.ts already models both disposal and atomic replacement."
+        ],
+        [
+          445,
+          469,
+          "code-restatement",
+          "Type-equiv mirror of AdapterRegistrationHandle in index.ts; exact failure/empty/atomic swap contract belongs beside its runtime."
+        ],
+        [
+          471,
+          479,
+          "code-restatement",
+          "Type-equiv mirror of LlmProviderInfo in types.ts; provider route id and display name do not need prompt space."
+        ],
+        [
+          481,
+          481,
+          "code-restatement",
+          "Public registerConfigurableProviders and listing methods expose dormant declarations already; use source directory semantics."
+        ],
+        [
+          483,
+          524,
+          "code-restatement",
+          "Type-equiv mirror of LlmConfigurableProvider from types.ts; settings paths, declared flag and diagnostics are exact owner fields."
+        ],
+        [
+          526,
+          526,
+          "mechanically-enforceable",
+          "Test default metadata display when settings omit overrides and ensure only environment variable names, never contents, are projected."
+        ],
+        [
+          528,
+          536,
+          "code-restatement",
+          "Type-equiv mirror of LlmNativeAuth in types.ts; environment-name list/OAuth summary are machine-readable metadata."
+        ],
+        [
+          538,
+          538,
+          "mechanically-enforceable",
+          "Assert selector badges survive catalog display but are absent from exact route metadata, logged request and dispatched payload."
+        ],
+        [
+          540,
+          546,
+          "code-restatement",
+          "Type-equiv LlmModelBadgeTone controlled union from types.ts; enum meanings are available on demand."
+        ],
+        [
+          548,
+          556,
+          "code-restatement",
+          "Type-equiv LlmModelBadge in types.ts; locale text/tone contract should not be duplicated."
+        ],
+        [
+          558,
+          577,
+          "code-restatement",
+          "Type-equiv mirror of LlmModelInfo from types.ts, including advisory role and unknown-vs-omitted modalities."
+        ],
+        [
+          579,
+          579,
+          "mechanically-enforceable",
+          "Test exact-route metadata resolution separate from discovery, valid native update mode and unsupported-mode rejection, plus history admission independence."
+        ],
+        [
+          581,
+          587,
+          "code-restatement",
+          "Type-equiv LlmModelContext from types.ts; provider-owned context window capacity is a typed value."
+        ],
+        [
+          589,
+          589,
+          "judgment",
+          "Adapter ordering denotes user-selectable effort, not cost/latency guarantees; keep a concise semantic distinction."
+        ],
+        [
+          591,
+          594,
+          "code-restatement",
+          "Type-equiv ReasoningEffortId branded declaration; discover the opaque core type rather than preenumerate adapter values."
+        ],
+        [
+          596,
+          606,
+          "code-restatement",
+          "Type-equiv mirror of LlmReasoningEffortInfo in types.ts for id/name/description."
+        ],
+        [
+          608,
+          619,
+          "code-restatement",
+          "Type-equiv LlmModelReasoningInfo in types.ts preserves ordering and optional configured default."
+        ],
+        [
+          621,
+          635,
+          "code-restatement",
+          "Type-equiv mirror of LlmResolvedModelInfo in types.ts; exact route metadata is published on the authoritative interface."
+        ],
+        [
+          637,
+          637,
+          "mechanically-enforceable",
+          "Use compile/type and durable-write tests to ensure request-only user input works for auxiliary calls but cannot be persisted or delivered."
+        ],
+        [
+          639,
+          647,
+          "code-restatement",
+          "Type-equiv RequestUserInput in types.ts explicitly excludes durable id/source via never."
+        ],
+        [
+          649,
+          652,
+          "code-restatement",
+          "Type-equiv copy of RequestMessage union in types.ts, distinct from the narrower durable Message."
+        ],
+        [
+          654,
+          657,
+          "code-restatement",
+          "Type-equiv producer-extensible LlmRequestPurposeMap from types.ts; no hand-maintained catalog needed."
+        ],
+        [
+          659,
+          662,
+          "code-restatement",
+          "Type-equiv mirror of LlmRequestPurpose type computed directly from declared string keys."
+        ],
+        [
+          664,
+          714,
+          "code-restatement",
+          "GenerateOptions type-equiv fence comes from types.ts, owning request routing, history, controls, cancellation and optional purpose."
+        ],
+        [
+          716,
+          716,
+          "code-restatement",
+          "FinishReasonMap and LlmFailure already express the extensible terminal categories and structured errors."
+        ],
+        [
+          718,
+          730,
+          "code-restatement",
+          "Type-equiv mirror of FinishReasonMap from types.ts, not a second finish protocol."
+        ],
+        [
+          732,
+          732,
+          "code-restatement",
+          "Computed FinishReason and TokenUsage reference point back to the same owner types."
+        ],
+        [
+          734,
+          734,
+          "code-restatement",
+          "GenerateOptions.tools and ToolSchema live in llm/src/types.ts; cross-package ownership is clear from imports."
+        ],
+        [
+          736,
+          756,
+          "code-restatement",
+          "Type-equiv ToolSchema in types.ts; the on-wire schema and deferred loading flag are existing public contract data."
+        ],
+        [
+          758,
+          758,
+          "judgment",
+          "Distinguish request wire schema from registered executable tool definition so a reader selects the right owner."
+        ],
+        [
+          760,
+          760,
+          "judgment",
+          "Discovery is an optional editor workflow, not a registered route; the distinction prevents conflating candidate adoption with catalog authority."
+        ],
+        [
+          762,
+          787,
+          "code-restatement",
+          "Type-equiv LlmModelDiscoveryRequest in types.ts documents draft ownership, ephemeral credential contract and possible in-process lookup."
+        ],
+        [
+          789,
+          807,
+          "code-restatement",
+          "Type-equiv LlmDiscoveredModel from types.ts with required id and optional advertised capacities/modalities."
+        ],
+        [
+          811,
+          811,
+          "mechanically-enforceable",
+          "Verify exact request reconstructability from header snapshots, acknowledged defaults, canonical tool order and derived system history."
+        ],
+        [
+          813,
+          813,
+          "mechanically-enforceable",
+          "Test frozen config, preserved route/effort, absent defaults materialization, no admission on cancellation, captured registration and marked immutable downstream request."
+        ],
+        [
+          815,
+          815,
+          "mechanically-enforceable",
+          "Probe history-based requests versus one-shot system fields, empty initial system behavior and explicit retirement across reconstructable history."
+        ],
+        [
+          817,
+          817,
+          "mechanically-enforceable",
+          "Diff provider serializers through the shipped conversion boundaries for trim, leading system composition and later native/reminder forms."
+        ],
+        [
+          819,
+          819,
+          "needs-review",
+          "This FIXME is undecided design rationale about epoch-scoped sampling; resolve with the architecture owner or move to tracked issue, not automatically enact it."
+        ],
+        [
+          821,
+          829,
+          "code-restatement",
+          "Type-equiv mirror of LlmCallControls in llm/src/call-config.ts; defaults and optional generation controls are code-owned."
+        ],
+        [
+          831,
+          842,
+          "code-restatement",
+          "Type-equiv LlmCallConfig from call-config.ts maps provider/model and concrete controls to GenerateOptions."
+        ],
+        [
+          844,
+          858,
+          "code-restatement",
+          "Type-equiv ConfigureCall from call-config.ts expresses pure typed control resolution and detached inputs."
+        ],
+        [
+          860,
+          869,
+          "code-restatement",
+          "Type-equiv LlmCallConfigAdapterDefaults in call-config.ts names adapter-default source evidence fields."
+        ],
+        [
+          873,
+          873,
+          "mechanically-enforceable",
+          "Test registry field ownership, base-field collision, declined contribution, serialization fallback and acceptance transaction behavior through a local adapter fixture."
+        ],
+        [
+          875,
+          875,
+          "code-restatement",
+          "Header registration API and exact shipped contribution are owned by the DeepSeek extension registry and session-log-deepseek composition docs."
+        ],
+        [
+          877,
+          877,
+          "code-restatement",
+          "The wire reference and both contributing package contracts own exact extension payloads; retain as on-demand linkage, not agent instructions."
+        ],
+        [
+          881,
+          881,
+          "mechanically-enforceable",
+          "Verify pi-ai extension hook gets only immutable routing metadata and fresh request-scoped headers, lacks prompt/credential fields, and applies attribution last."
+        ],
+        [
+          885,
+          885,
+          "mechanically-enforceable",
+          "Test precedence across declarative provider rows and dict entries with in-place replaced registrations and teardown withdrawal."
+        ],
+        [
+          889,
+          889,
+          "mechanically-enforceable",
+          "Make exact-route resolution, advisory catalog, captured generation, early cancellation and waterfall boundary conditions executable; request-attempt observation must not imply provider dispatch."
+        ],
+        [
+          891,
+          917,
+          "code-restatement",
+          "Type-equiv PreparedLlmCall in llm/src/index.ts gives detached defaults and immutable policy, bound metadata and one-shot dispatch interface."
+        ],
+        [
+          919,
+          998,
+          "code-restatement",
+          "Public-API mirror of LlmAdapter from llm/src/index.ts, including provider/route metadata, image pricing/targets, model discovery, preparation and required stream method."
+        ],
+        [
+          1000,
+          1000,
+          "code-restatement",
+          "ContentBlockType is already derived from the merge-extensible map in types.ts; reference rather than duplicate keys."
+        ],
+        [
+          1002,
+          1002,
+          "code-restatement",
+          "Generated region boundary belongs to gen-cordis-catalog, not hand-maintained agent prose."
+        ],
+        [
+          1004,
+          1004,
+          "code-restatement",
+          "Cordis surface anchor is generated navigation for the scoped service/event region."
+        ],
+        [
+          1008,
+          1008,
+          "code-restatement",
+          "gen-cordis-catalog and its verification gate own the generation language/join rules; original sources remain authoritative."
+        ],
+        [
+          1010,
+          1010,
+          "code-restatement",
+          "Generated DeepSeek extension-registry anchor identifies the exact retrieval target."
+        ],
+        [
+          1014,
+          1014,
+          "code-restatement",
+          "DeepSeek extension ownership overview is generated from deepseek-llm-api-extensions/src/index.ts."
+        ],
+        [
+          1016,
+          1053,
+          "code-restatement",
+          "Generated registry signatures and original JSDoc express independently owned fields/header registration, preparation and acceptance without separate standing prose."
+        ],
+        [
+          1055,
+          1055,
+          "code-restatement",
+          "Generated DeepSeek extension source link identifies the precise executable owner."
+        ],
+        [
+          1057,
+          1057,
+          "code-restatement",
+          "LlmRuntime generated anchor is a stable targeted reader link."
+        ],
+        [
+          1061,
+          1061,
+          "code-restatement",
+          "LlmRuntime adapter registry and interceptable streaming overview is derived from the service source."
+        ],
+        [
+          1063,
+          1233,
+          "code-restatement",
+          "Generated source catalog from llm/src/index.ts covers registration/discovery, normalized model metadata, pricing, prepared calls and provider-failure boundaries; no separate instructions needed."
+        ],
+        [
+          1235,
+          1235,
+          "code-restatement",
+          "Generated attachment type links expose the durable file/image owner interfaces for retrieval."
+        ],
+        [
+          1237,
+          1237,
+          "code-restatement",
+          "Generated LlmRuntime source path directs readers to exact lifecycle and stream behavior."
+        ],
+        [
+          1239,
+          1239,
+          "code-restatement",
+          "PiAiProviders generated service anchor is navigation, not configuration guidance."
+        ],
+        [
+          1243,
+          1243,
+          "code-restatement",
+          "Provider row registration overview comes from llm-pi-ai/src/registry.ts."
+        ],
+        [
+          1245,
+          1254,
+          "code-restatement",
+          "Generated PiAiProviders register signature mirrors lifecycle withdrawal and the diagnostic-versus-invalid profile split from registry.ts."
+        ],
+        [
+          1256,
+          1256,
+          "code-restatement",
+          "Generated source link locates PiAi config registration owner."
+        ],
+        [
+          1258,
+          1258,
+          "code-restatement",
+          "Event group anchor is generated from the LLM event set."
+        ],
+        [
+          1262,
+          1262,
+          "code-restatement",
+          "Adapter-updated emit anchor derives from mode and event name."
+        ],
+        [
+          1266,
+          1266,
+          "code-restatement",
+          "Payload-free topology commit and re-read semantics are already in the LLM source event JSDoc."
+        ],
+        [
+          1268,
+          1279,
+          "code-restatement",
+          "Generated llm/adapters-updated declaration from llm/src/types.ts documents notification/disposal and contained observers."
+        ],
+        [
+          1281,
+          1281,
+          "code-restatement",
+          "Exact generated source link identifies adapter topology event's contract."
+        ],
+        [
+          1283,
+          1283,
+          "code-restatement",
+          "Generated models-updated emit anchor provides a target for selector docs."
+        ],
+        [
+          1287,
+          1287,
+          "code-restatement",
+          "Advertised-model/display changes and listModels reread behavior are original event metadata."
+        ],
+        [
+          1289,
+          1296,
+          "code-restatement",
+          "Generated llm/models-updated signature from types.ts exposes provider route key, not a full catalog payload."
+        ],
+        [
+          1298,
+          1298,
+          "code-restatement",
+          "Generated models-updated source pointer resolves the owning LLM type."
+        ],
+        [
+          1300,
+          1300,
+          "code-restatement",
+          "Request-dispatch emit anchor is generated event navigation."
+        ],
+        [
+          1304,
+          1304,
+          "code-restatement",
+          "The dispatch redaction and synchronous pre-provider rejection boundary mirror source event JSDoc, not independently maintained policy."
+        ],
+        [
+          1306,
+          1313,
+          "code-restatement",
+          "Generated llm/request-dispatch declaration from index.ts exposes typed prepared dispatch metadata, not prompt or credential data."
+        ],
+        [
+          1315,
+          1315,
+          "code-restatement",
+          "Generated request-dispatch source pointer returns to the actual emitter and type owner."
+        ],
+        [
+          1317,
+          1317,
+          "code-restatement",
+          "llm/stream waterfall anchor is generated from event name and dispatch mode."
+        ],
+        [
+          1321,
+          1321,
+          "code-restatement",
+          "The stream waterfall's continuation and custom-chunk short circuit are defined on the original LlmRuntime event."
+        ],
+        [
+          1323,
+          1337,
+          "code-restatement",
+          "Generated event signature from llm/src/index.ts includes continuation type and frozen reconstructed loop request identity."
+        ],
+        [
+          1339,
+          1339,
+          "code-restatement",
+          "Generated stream source link identifies the exact waterfall contract owner."
+        ],
+        [
+          1341,
+          1341,
+          "code-restatement",
+          "Pi-ai event group anchor is generated from adapter event declaration ownership."
+        ],
+        [
+          1345,
+          1345,
+          "code-restatement",
+          "Pi-ai request-headers waterfall anchor is an on-demand target, not a direction to alter requests."
+        ],
+        [
+          1349,
+          1349,
+          "code-restatement",
+          "Pi-ai source JSDoc owns inference-only synchronous header mutation, safe failures and final attribution priority."
+        ],
+        [
+          1351,
+          1366,
+          "code-restatement",
+          "Generated request-headers signature reflects request-owned Headers, immutable metadata and the source-owned continuation."
+        ],
+        [
+          1368,
+          1369,
+          "code-restatement",
+          "Generated llm-pi-ai/src/index.ts source link and region terminator belong to the catalog generator; do not edit them as agent-facing rules."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/process/2026-07-27-worktree-local-lefthook.md",
+      "blob": "66ae7a136e064cbb5c23b26d0d58200ae28a75e7",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Translation navigation pointer."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Temp worktree fixture proves install affects only the isolated hooks path."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Fake executable identities can demonstrate stable isolation independent of neighboring worktree lifecycle."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test early CI no-op, version refusal and worktree-local config using temporary Git repo."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Negative migration and concurrent locking tests enforce exact ownership/refusal without touching a real repository state."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Fixture verifies relocation only of reserved owned paths; rejects alias and unknown scope while respecting existing customization."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Local fixture simulates generator failure and preserves common hooks; verify reporting when restoration fails."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Shared fallback does not solve pinned version selection and ownership design."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Stable checked-in directory would still couple old worktrees whose snapshots differ."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Hook chaining adds independent maintenance responsibilities beyond isolation."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "A no-op on platforms not consuming hooks is preferable to widening trust rules for providers."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Automatic setup balances convenience with ensuring contributor checks are not accidentally optional."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Idempotence/concurrency fixtures compare effective paths and output bytes across two isolated worktrees."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Compatibility fixtures can check exact Git version support; custom manager cooperation remains an explicit human decision."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Keeping old common hooks protects worktrees not migrated to this installer."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-07-27-worktree-local-lefthook.zh.md",
+      "blob": "641bc6d2c80ae5b3b73347ced2ef9e188a9fb4d8",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Translation navigation pointer."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Temp worktree fixture proves install affects only the isolated hooks path."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Fake executable identities can demonstrate stable isolation independent of neighboring worktree lifecycle."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test early CI no-op, version refusal and worktree-local config using temporary Git repo."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Negative migration and concurrent locking tests enforce exact ownership/refusal without touching a real repository state."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Fixture verifies relocation only of reserved owned paths; rejects alias and unknown scope while respecting existing customization."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Local fixture simulates generator failure and preserves common hooks; verify reporting when restoration fails."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Shared fallback does not solve pinned version selection and ownership design."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Stable checked-in directory would still couple old worktrees whose snapshots differ."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Hook chaining adds independent maintenance responsibilities beyond isolation."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "A no-op on platforms not consuming hooks is preferable to widening trust rules for providers."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Automatic setup balances convenience with ensuring contributor checks are not accidentally optional."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Idempotence/concurrency fixtures compare effective paths and output bytes across two isolated worktrees."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Compatibility fixtures can check exact Git version support; custom manager cooperation remains an explicit human decision."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Keeping old common hooks protects worktrees not migrated to this installer."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-08-26-ban-ambiguous-origin-label.md",
+      "blob": "f0b547fbc6a3f78574e927c0fd7729f49c047095",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Translation navigation pointer."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "One label spanning unrelated event, model and artifact facts makes context hard to interpret."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Sentence clarity alone does not prevent overloaded naming in identifiers and generated files."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Existing lexical verifier detects prohibited spelling across maintained paths and text."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Validate scope and legacy reads without depending on literal retired key in current authored text."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Verifier source and test suite define NFKC normalization and exclusions."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Historical schema fixtures should accept only exact generated region and reject authored violations outside it."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "This is a narrow exception to general sentence-sensitive review, not justification for new blanket word bans."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "A lexical guard is justified for this recurring precise failure, unlike most vague language."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Exact replacement must name the actual local concept rather than globally substitute one umbrella."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Compatibility and read-only history differ from preserving misleading API, generated and active names."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Existing test exclusions can assure vendored and frozen history are not mutated by changed-file lint."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Build/regeneration and compatibility reader tests can assert current names and legacy acceptance."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Mechanical absence does not establish semantic precision of a replacement."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/process/2026-08-26-ban-ambiguous-origin-label.zh.md",
+      "blob": "1f1c754af6a14488851630d654287b0d8f149829",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Translation navigation pointer."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "One label spanning unrelated event, model and artifact facts makes context hard to interpret."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Sentence clarity alone does not prevent overloaded naming in identifiers and generated files."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Existing lexical verifier detects prohibited spelling across maintained paths and text."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Validate scope and legacy reads without depending on literal retired key in current authored text."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Verifier source and test suite define NFKC normalization and exclusions."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Historical schema fixtures should accept only exact generated region and reject authored violations outside it."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "This is a narrow exception to general sentence-sensitive review, not justification for new blanket word bans."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "A lexical guard is justified for this recurring precise failure, unlike most vague language."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Exact replacement must name the actual local concept rather than globally substitute one umbrella."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Compatibility and read-only history differ from preserving misleading API, generated and active names."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Existing test exclusions can assure vendored and frozen history are not mutated by changed-file lint."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Build/regeneration and compatibility reader tests can assert current names and legacy acceptance."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Mechanical absence does not establish semantic precision of a replacement."
+        ]
+      ]
+    }
+  ]
+}

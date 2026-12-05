@@ -1,0 +1,550 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/filesystem.md",
+      "blob": "4c3f32bccbb4fb1fae6c3b4aff92e1ff0950863a",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Verify locale switcher resolves to the pinned Chinese counterpart."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The seam ownership map helps decide where a new responsibility belongs. Package exports explain current composition, but substitutability should be tested separately."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Compare resolved bundle default to its config row; use tool integration fixtures to cover unconditional bare writes/edits and opt-in guard behavior without dependency on policy methods."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Resolve provider, policy and rendering source links through the Markdown gate."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Runtime fixture can use nonpath opaque keys to detect consumers parsing identity; compile checks should distinguish FsTarget from a user path."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test provider-owned coordinates using different execution-world paths and host mapping absent by default; only provider may determine containment and URI encoding."
+        ],
+        [
+          17,
+          31,
+          "code-restatement",
+          "FsTarget's key/display split and source JSDoc mirror the provider type."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Test freshness guards with nonstat opaque revisions and enforce consumer boundaries around inspecting data; brands alone don't prohibit parsing."
+        ],
+        [
+          35,
+          42,
+          "code-restatement",
+          "Opaque FsTargetKey brand is source-owned; the local key format must not become an extra consumer contract."
+        ],
+        [
+          44,
+          53,
+          "code-restatement",
+          "Opaque FsVersion brand mirrors source; stat freshness calculation is provider implementation detail."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Assert stat never reads data and absent stat is undefined; verify complete readBytes cap throws rather than truncating, independent of caller stream retention."
+        ],
+        [
+          57,
+          72,
+          "code-restatement",
+          "FsInfo metadata fields and variants are copied from the provider type."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "Test lstat final-component no-follow versus resolution and explicit caller refusal; do not infer stronger intermediate-component guarantees."
+        ],
+        [
+          76,
+          91,
+          "code-restatement",
+          "FsPathInfo adds the symlink variant in the type source; the mirror doesn't establish when provider returns it."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "Probe sorted direct listing, metadata-only I/O, absent/broken child handling, and whole-list failure when permission/backend errors occur."
+        ],
+        [
+          95,
+          112,
+          "code-restatement",
+          "FsDirEntry mirrors child name, type and resolved target plus optional metadata."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Preserve patch-syntax-records anchor or update all known inbound fragments."
+        ],
+        [
+          117,
+          117,
+          "mechanically-enforceable",
+          "fs-patch parse/apply suites are the behavioral contract for unresolved paths, LF input and structured failure without partial text."
+        ],
+        [
+          119,
+          134,
+          "code-restatement",
+          "PatchHunk's sequence, context and EOF fields are source-owned."
+        ],
+        [
+          136,
+          158,
+          "code-restatement",
+          "PatchOperation's tagged add/delete/update union and optional move destination mirror the parser API."
+        ],
+        [
+          160,
+          173,
+          "code-restatement",
+          "HunkApplyFailure's failed line, search stage, cursor and pattern are the typed parser output."
+        ],
+        [
+          175,
+          180,
+          "code-restatement",
+          "ApplyHunksResult reproduces the source success/failure discriminator rather than a separate rule."
+        ],
+        [
+          184,
+          184,
+          "mechanically-enforceable",
+          "Use provider versus consumer tests to ensure guard decisions and recording happen around completed effects, not from provider internals."
+        ],
+        [
+          186,
+          186,
+          "code-restatement",
+          "The mutation table header is navigation, not another contract."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "Table alignment separator adds no claim."
+        ],
+        [
+          188,
+          188,
+          "mechanically-enforceable",
+          "Assert patch dispatches edit intent and records resulting version only when target is published."
+        ],
+        [
+          189,
+          189,
+          "mechanically-enforceable",
+          "Assert deletion dispatches delete intent and records missing source after success."
+        ],
+        [
+          190,
+          190,
+          "mechanically-enforceable",
+          "Assert move source receives edit intent but absence observation is conditional on sourceDeleted."
+        ],
+        [
+          191,
+          191,
+          "mechanically-enforceable",
+          "Assert move destination dispatches write intent and records destination.version even if removal fails."
+        ],
+        [
+          193,
+          193,
+          "mechanically-enforceable",
+          "fs-local patch-mutations is the relevant suite for regular-file/staleness handling, LF matching, preservation and partial move/cancellation semantics; failure cases should distinguish mismatch stage from version rejection."
+        ],
+        [
+          195,
+          195,
+          "mechanically-enforceable",
+          "Verify a caller imposing no-follow rejects a final symlink before resolving; provider operations on an already resolved target cannot decide the original path policy."
+        ],
+        [
+          197,
+          203,
+          "code-restatement",
+          "FsDeleteOutcome mirrors bounded LF text versus null from source."
+        ],
+        [
+          205,
+          213,
+          "code-restatement",
+          "FsMoveSourceFailure reproduces source code/message structure for removal failure."
+        ],
+        [
+          215,
+          220,
+          "code-restatement",
+          "FsMoveOutcome's sourceDeleted discriminant expresses a published destination independently from removal; generated source is authoritative."
+        ],
+        [
+          222,
+          222,
+          "mechanically-enforceable",
+          "Test bare overwrite, create-if-absent no-replace publication under concurrent appearance, and replace-if-version staleness; compile type only distinguishes guarded variants."
+        ],
+        [
+          224,
+          234,
+          "code-restatement",
+          "FsWriteIntent's two variants and version payload are the source type, with unconditional mutation expressed by optionality."
+        ],
+        [
+          236,
+          255,
+          "code-restatement",
+          "FsWriteOutcome mirrors operation/version and contextual before/after fields; basis limits are separate test cases."
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "Exercise staleness before literal matching, missing unguarded and guarded edits, newline behavior, and atomic concurrent edit outcomes rather than recomposing read/write."
+        ],
+        [
+          259,
+          259,
+          "mechanically-enforceable",
+          "Verify round-trip arbitrary bytes and guard parity, and probe a minimal provider's base rejection when byte storage is unsupported."
+        ],
+        [
+          261,
+          273,
+          "code-restatement",
+          "FsWriteBytesOutcome is the source operation/version type, intentionally without a diff basis."
+        ],
+        [
+          275,
+          285,
+          "code-restatement",
+          "FsEditRequest mirrors literal replacement fields and replaceAll; match counts/empty search are runtime concerns."
+        ],
+        [
+          287,
+          301,
+          "code-restatement",
+          "FsEditOutcome restates version and normalized text source fields."
+        ],
+        [
+          305,
+          305,
+          "mechanically-enforceable",
+          "Validate the event type dependency boundary and assert tools dispatch guard before operation and observation after it; avoid introducing Agent/Session types into provider API."
+        ],
+        [
+          307,
+          307,
+          "mechanically-enforceable",
+          "Verify waterfall first response, delegation/default thunk, and fire-and-forget observer handling. Distinguish the unenforced choice of who may register a policy."
+        ],
+        [
+          309,
+          318,
+          "code-restatement",
+          "FsObservation mirrors present-with-version versus absent source union."
+        ],
+        [
+          322,
+          322,
+          "mechanically-enforceable",
+          "Use import boundary checks and policy owner isolation fixtures to ensure ToolExecution fits the structural actor without introducing tool/agent/session dependencies."
+        ],
+        [
+          324,
+          342,
+          "code-restatement",
+          "FsObservationActor's optional opaque session identity is copied from source; runtime isolation needs policy.spec.ts."
+        ],
+        [
+          346,
+          346,
+          "mechanically-enforceable",
+          "Use read rendering and policy integration fixtures to verify exact total lines after capped retention, window-independent freshness, and absent observations allowing create but not edit."
+        ],
+        [
+          348,
+          360,
+          "code-restatement",
+          "FileReadOutcome repeats source offset, lines, count and truncation marker."
+        ],
+        [
+          364,
+          364,
+          "mechanically-enforceable",
+          "fs-observation-policy policy.spec.ts is the seam for the complete unseen/absent/present matrix, owner identity, disposable state and absence of I/O."
+        ],
+        [
+          368,
+          368,
+          "mechanically-enforceable",
+          "Patch preflight/commit tests can assert simulated mutations don't emit observations and real commit refreshes guards; sandbox provider remains owner of containment."
+        ],
+        [
+          370,
+          370,
+          "code-restatement",
+          "The preflight/commit table labels describe columns, not separate requirements."
+        ],
+        [
+          371,
+          371,
+          "code-restatement",
+          "The Markdown divider is formatting."
+        ],
+        [
+          372,
+          372,
+          "mechanically-enforceable",
+          "Test add intent in preflight and commit and observe the resulting version only at commit."
+        ],
+        [
+          373,
+          373,
+          "mechanically-enforceable",
+          "Test update intent is reacquired at commit and updated target becomes present at provider version."
+        ],
+        [
+          374,
+          374,
+          "mechanically-enforceable",
+          "Test delete preflight does not record absence and delete commit records absence on success."
+        ],
+        [
+          375,
+          375,
+          "mechanically-enforceable",
+          "Test fresh source and destination guards and partial move observations from reported effects."
+        ],
+        [
+          377,
+          377,
+          "mechanically-enforceable",
+          "tool-fs patch and presentation suites can distinguish syntax/preflight errors from stopped commit metadata and cancellation, since only known published diffs should render."
+        ],
+        [
+          381,
+          381,
+          "mechanically-enforceable",
+          "Assert typed FsError name/code survives the registry boundary without classifying by message text."
+        ],
+        [
+          383,
+          383,
+          "mechanically-enforceable",
+          "Test mismatch line/stage, same-identity move rejection, deletion intent decisions and missing-source stale result without an explicit guard."
+        ],
+        [
+          385,
+          387,
+          "mechanically-enforceable",
+          "Compile the documented FS_ERROR_CODES import against public package exports; don't retain a standalone unchecked snippet."
+        ],
+        [
+          389,
+          392,
+          "code-restatement",
+          "FsErrorCode's type derives exactly from FS_ERROR_CODES source inventory."
+        ],
+        [
+          394,
+          394,
+          "mechanically-enforceable",
+          "errno.spec.ts supplies the mapping seam; distinguish policy denial from kernel errors and provider stale from unseen/absent tool outcomes in integration tests."
+        ],
+        [
+          398,
+          398,
+          "judgment",
+          "The choice not to promise a deadline for nonpreemptible syscalls is design judgment. Exact tool schema omission and best-effort cancellation are independently mechanically testable."
+        ],
+        [
+          402,
+          402,
+          "code-restatement",
+          "The provider method list is already available from FileSystem and the generated catalog; policy/consumer responsibilities are represented by separate registrations."
+        ],
+        [
+          404,
+          404,
+          "mechanically-enforceable",
+          "Verify generated catalog begin/end markers and regeneration rather than changing the interior by hand."
+        ],
+        [
+          406,
+          406,
+          "mechanically-enforceable",
+          "Preserve cordis-surface fragment resolution for inbound links."
+        ],
+        [
+          410,
+          410,
+          "code-restatement",
+          "Generator workflow and freshness gate are defined in executable scripts and package scripts; the catalog owns signature/dispatch metadata."
+        ],
+        [
+          412,
+          412,
+          "mechanically-enforceable",
+          "Preserve the explicit abstract filesystem service anchor or update inbound references."
+        ],
+        [
+          416,
+          416,
+          "mechanically-enforceable",
+          "Provider conformance tests can verify alias identity, stable metadata-only listing, atomic single-file publication and distinct partial move behavior; signature alone proves none of those."
+        ],
+        [
+          418,
+          649,
+          "code-restatement",
+          "The FileSystem watch, coordinate, read/list and guarded mutation API catalog is generated from source; verify freshness and test behavior separately."
+        ],
+        [
+          651,
+          651,
+          "mechanically-enforceable",
+          "Verify SandboxExecutionPolicy type link from catalog."
+        ],
+        [
+          653,
+          653,
+          "mechanically-enforceable",
+          "Verify generated abstract provider implementation reference."
+        ],
+        [
+          655,
+          655,
+          "mechanically-enforceable",
+          "Preserve the fs-events group fragment independently of individual event anchors."
+        ],
+        [
+          659,
+          659,
+          "mechanically-enforceable",
+          "Validate the generated delete waterfall anchor."
+        ],
+        [
+          663,
+          663,
+          "mechanically-enforceable",
+          "Test delete waterfall delegation against an unconditional base and an earlier deciding listener."
+        ],
+        [
+          665,
+          674,
+          "code-restatement",
+          "The delete event signature carries resolved target, opaque actor and version-shaped next result directly from source."
+        ],
+        [
+          676,
+          676,
+          "mechanically-enforceable",
+          "Resolve delete intent source reference to provider event declarations."
+        ],
+        [
+          678,
+          678,
+          "mechanically-enforceable",
+          "Preserve the edit waterfall fragment when regenerating."
+        ],
+        [
+          682,
+          682,
+          "mechanically-enforceable",
+          "Verify edit decision returns the first guard and the no-listener path is not guarded."
+        ],
+        [
+          684,
+          693,
+          "code-restatement",
+          "Generated edit waterfall callback and version guard repeat the source signature."
+        ],
+        [
+          695,
+          695,
+          "mechanically-enforceable",
+          "Resolve edit intent source link independently of its anchor."
+        ],
+        [
+          697,
+          697,
+          "mechanically-enforceable",
+          "Preserve observed emit fragment for inbound links."
+        ],
+        [
+          701,
+          701,
+          "mechanically-enforceable",
+          "Test positive/negative observations and document current synchronous-only recorder behavior with a throw/rejected-promise fixture; changing it requires deliberate compatibility judgment."
+        ],
+        [
+          703,
+          714,
+          "code-restatement",
+          "The observed emit signature and present/absent payload are generated from the provider source declaration."
+        ],
+        [
+          716,
+          716,
+          "mechanically-enforceable",
+          "Resolve generated observation source path."
+        ],
+        [
+          718,
+          718,
+          "mechanically-enforceable",
+          "Check explicit write intent waterfall fragment stability."
+        ],
+        [
+          722,
+          722,
+          "mechanically-enforceable",
+          "Test write waterfall default undefined and deciding listener precedence rather than assuming guard composition."
+        ],
+        [
+          724,
+          734,
+          "code-restatement",
+          "The write callback and FsWriteIntent-aware next type are generated from the source declaration."
+        ],
+        [
+          736,
+          737,
+          "mechanically-enforceable",
+          "Verify the write intent source path and generated closing marker in the same check."
+        ]
+      ]
+    }
+  ]
+}

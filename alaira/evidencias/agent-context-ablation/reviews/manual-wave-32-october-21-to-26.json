@@ -1,0 +1,2368 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-22-subagent-target-user-controls.md",
+      "blob": "064dbb1e178f984e99ba86d5306644e3b5d4f91e",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle label for browser subagent controls."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Locale link can be checked."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Parent address consistency is not caller authorization, and global grants cannot capture target-specific policy."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Gateway can assert child principal authorization before attachments, restoration, or cancellation."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Cold-target resume, exact root checks, and resident-only interruption have distinct verifiable behavior."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Same-tree message permission and ancestor stop permission deliberately differ from Human target controls."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Supersession is limited to human addressing and leaves durable continuation and formats intact."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Caller-supplied parent identity does not confer authority."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Additional root input would duplicate server-derived runtime ownership, not authorize the request."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Human target permission and Agent descendant-only interruption are intentionally separate."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Migration preserves historical address consistency and documents independent cold ancestry reads."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Gateway and composition tests can establish action scope, early denial, cold resume and parked input."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-22-subagent-target-user-controls.zh.md",
+      "blob": "455a511778e948689beefd91ccc3cab5853fc83d",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle label for browser subagent controls."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Locale link can be checked."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Parent address consistency is not caller authorization, and global grants cannot capture target-specific policy."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Gateway can assert child principal authorization before attachments, restoration, or cancellation."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Cold-target resume, exact root checks, and resident-only interruption have distinct verifiable behavior."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Same-tree message permission and ancestor stop permission deliberately differ from Human target controls."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Supersession is limited to human addressing and leaves durable continuation and formats intact."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Caller-supplied parent identity does not confer authority."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Additional root input would duplicate server-derived runtime ownership, not authorize the request."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Human target permission and Agent descendant-only interruption are intentionally separate."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Migration preserves historical address consistency and documents independent cold ancestry reads."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Gateway and composition tests can establish action scope, early denial, cold resume and parked input."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-22-subagent-tool-owned-communication.md",
+      "blob": "5aa5ddca3d9d732da5926add280eb231363978ac",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status records this prompt ownership change."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Translation link can be validated."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Manager reliance on a tool-specific marker conflated orchestration and communication guidance."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Current scope and admitted tool identity can gate runtime context to delegated children only."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Automatic result delivery can be asserted independently of messaging visibility and caller-owned mode."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Only the old marker and initial-task guidance are retired; message attribution and Steer remain."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "A new cross-package protocol is unnecessary where registration already supplies exact identity."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Moving automatic notification into the messaging tool would make promises depend on capability rather than delivery mode."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Tests can distinguish hidden/replaced tools, disposal, inherited context, and result recipients."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-22-subagent-tool-owned-communication.zh.md",
+      "blob": "67f1146819ba8ee31583db95e7a753acd1fb9c99",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status records this prompt ownership change."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Translation link can be validated."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Manager reliance on a tool-specific marker conflated orchestration and communication guidance."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Current scope and admitted tool identity can gate runtime context to delegated children only."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Automatic result delivery can be asserted independently of messaging visibility and caller-owned mode."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Only the old marker and initial-task guidance are retired; message attribution and Steer remain."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "A new cross-package protocol is unnecessary where registration already supplies exact identity."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Moving automatic notification into the messaging tool would make promises depend on capability rather than delivery mode."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Tests can distinguish hidden/replaced tools, disposal, inherited context, and result recipients."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-23-independent-session-forks.md",
+      "blob": "8bfa1b77e9d31c9b01f359a35f1ab9f2abd229e8",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "The status marks the ordinary-fork ownership revision."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Paired locale destination is checkable."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "A copied prefix does not establish delegated parenthood and should not cause child-only treatment."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Fork fixtures can verify absence of ordinary source ID while preserving subagent and side-thread classification."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "A reader can reject foreign own-range acknowledgments and out-of-order coordinates while accepting verified inherited records."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Inventory and replay fixtures can check both seed forms with no schema transition or historical rewrite."
+        ],
+        [
+          21,
+          21,
+          "needs-review",
+          "Historical release refusal and byte preservation need the cited compatibility evidence; no probes were performed."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "A replacement field would restore a relationship this design intentionally removes."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Immutable historical data should not be erased merely to classify new forks."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Existing safe refusal suffices for this change despite less useful upgrade diagnostics."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "New ordinary forks trade durable source tracing for independence without changing other runtime identity rules."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Real persistence roundtrips and consumer cases can verify lineage, notice classification and unaffected subagents."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-23-independent-session-forks.zh.md",
+      "blob": "9188f7180ea8919fab52ce82d3e08cd684193a03",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "The status marks the ordinary-fork ownership revision."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Paired locale destination is checkable."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "A copied prefix does not establish delegated parenthood and should not cause child-only treatment."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Fork fixtures can verify absence of ordinary source ID while preserving subagent and side-thread classification."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "A reader can reject foreign own-range acknowledgments and out-of-order coordinates while accepting verified inherited records."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Inventory and replay fixtures can check both seed forms with no schema transition or historical rewrite."
+        ],
+        [
+          21,
+          21,
+          "needs-review",
+          "Historical release refusal and byte preservation need the cited compatibility evidence; no probes were performed."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "A replacement field would restore a relationship this design intentionally removes."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Immutable historical data should not be erased merely to classify new forks."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Existing safe refusal suffices for this change despite less useful upgrade diagnostics."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "New ordinary forks trade durable source tracing for independence without changing other runtime identity rules."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Real persistence roundtrips and consumer cases can verify lineage, notice classification and unaffected subagents."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-26-session-writable-directory-effects.md",
+      "blob": "2e6129df31b254984e3e9b36070e45b828c27451",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle label identifies the scoped grant design."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Paired translation link can be validated."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "A deployment-wide root would expose unrelated Sessions when only one plugin needs access."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Registration and resolution tests can verify live Session scope and no replay of authority from history."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Revocation intentionally changes future operations, not already launched process grants or unrelated escalations."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Missing, non-directory and symlink paths must fail enforcement rather than be silently skipped."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Mutable global extra roots are rejected for cross-Session authorization leakage."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Immediate revocation would restart stateful processes and is outside future-operation scope."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Durable replay must not restore grants once the providing plugin is absent."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Separate ownership, overlaps, unload and platform differences can be verified without enlarging grants."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-26-session-writable-directory-effects.zh.md",
+      "blob": "2e4c0a140d87b48ec54c078ceada2004261ff928",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle label identifies the scoped grant design."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Paired translation link can be validated."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "A deployment-wide root would expose unrelated Sessions when only one plugin needs access."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Registration and resolution tests can verify live Session scope and no replay of authority from history."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Revocation intentionally changes future operations, not already launched process grants or unrelated escalations."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Missing, non-directory and symlink paths must fail enforcement rather than be silently skipped."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Mutable global extra roots are rejected for cross-Session authorization leakage."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Immediate revocation would restart stateful processes and is outside future-operation scope."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Durable replay must not restore grants once the providing plugin is absent."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Separate ownership, overlaps, unload and platform differences can be verified without enlarging grants."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-22-deepseek-official-model-listing.md",
+      "blob": "341cc4377664da5a01b83fe4225774e16835ec70",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status marks the implemented catalog change."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Alternate-language target can be checked."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Built-in release cadence must coexist with a user-editable official catalog and gateway overrides."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Listing eligibility can verify exact official origin and default catalog without sending a key elsewhere."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Cache can exercise first-access deadline, stale refresh, key partition, fallback, and client gating."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Customized catalogs replace the listing entirely and stop requests."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Restoring defaults can invalidate fresh cache, with fetching deferred until access."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Shared transport owns the catalog machinery while existing hooks remain."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Universal listing would disclose credentials to an unrequested endpoint and assume unsupported schema."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Merging would resurrect deliberately removed models."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Removing the schema default would lose inherited page rows and their hidden metadata when copied."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Access-driven refresh avoids both indefinitely stale startup results and idle polling."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Restore should not silently reuse stale pre-customization results; it keeps credential errors on the request path."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Model visibility and minimum-client gates can be tested independently of release cadence."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Default equality compares to the currently running build, so prior defaults can become custom."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "UI fixture can distinguish listed-only selector items from built-in editable rows."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Offline route tests need a synthetic listing response; first access obeys a configured deadline."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-22-deepseek-official-model-listing.zh.md",
+      "blob": "ea6073171aa4aa50019fc6b32b602d7641617987",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status marks the implemented catalog change."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Alternate-language target can be checked."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Built-in release cadence must coexist with a user-editable official catalog and gateway overrides."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Listing eligibility can verify exact official origin and default catalog without sending a key elsewhere."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Cache can exercise first-access deadline, stale refresh, key partition, fallback, and client gating."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Customized catalogs replace the listing entirely and stop requests."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Restoring defaults can invalidate fresh cache, with fetching deferred until access."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Shared transport owns the catalog machinery while existing hooks remain."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Universal listing would disclose credentials to an unrequested endpoint and assume unsupported schema."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Merging would resurrect deliberately removed models."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Removing the schema default would lose inherited page rows and their hidden metadata when copied."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Access-driven refresh avoids both indefinitely stale startup results and idle polling."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Restore should not silently reuse stale pre-customization results; it keeps credential errors on the request path."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Model visibility and minimum-client gates can be tested independently of release cadence."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Default equality compares to the currently running build, so prior defaults can become custom."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "UI fixture can distinguish listed-only selector items from built-in editable rows."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Offline route tests need a synthetic listing response; first access obeys a configured deadline."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-23-store-scoped-image-reads.md",
+      "blob": "8805102882639496dd5d6b09a591e4d0ea1b104d",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle label for the read path."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Paired locale link is checkable."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "History traversal proved reference membership rather than locating bytes and explained only part of the delay."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Tests should distinguish Gateway authorization from store-wide object scope and from Session existence checks."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Store must reject invalid identity, path, digest or intrinsic metadata without reading history."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Caller-provided display metadata is retained while caching remains client-owned."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "The decision narrows history readers without changing independent workspace authorization."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "The selected model does not require a maintained per-Session membership index."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Issuing tickets would recreate the rejected ownership restriction and lifecycle complexity."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Owner-only optimization would retain unequal paths for otherwise admitted callers."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "The documented predictability risk means object references are not credentials or tenant isolation."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Host attachment stores and admission controls define the defensive isolation boundary."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Removal of history coupling is not proof of upload or inference improvement."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Tests can assert zero history traversal plus admission denial, invalid objects, and inherited-reference behavior."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Baseline and candidate diagnostics compare equivalent fixtures and storage verification through different controller contracts."
+        ],
+        [
+          43,
+          46,
+          "judgment",
+          "Shell block is an example invocation of the comparison diagnostic, not an outcome or policy."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Negative control checks the old history traversal, while fresh workers and synthetic fixtures describe the workload."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Metric boundaries explain why combined scan/dispatch and local transfer do not establish full user latency."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Heap endpoints retain fixture and response objects, so they do not isolate allocation from image processing."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-23-store-scoped-image-reads.zh.md",
+      "blob": "0fe69e71a0506b298c6e505cf27f672cbfbb99dc",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle label for the read path."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Paired locale link is checkable."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "History traversal proved reference membership rather than locating bytes and explained only part of the delay."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Tests should distinguish Gateway authorization from store-wide object scope and from Session existence checks."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Store must reject invalid identity, path, digest or intrinsic metadata without reading history."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Caller-provided display metadata is retained while caching remains client-owned."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "The decision narrows history readers without changing independent workspace authorization."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "The selected model does not require a maintained per-Session membership index."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Issuing tickets would recreate the rejected ownership restriction and lifecycle complexity."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Owner-only optimization would retain unequal paths for otherwise admitted callers."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "The documented predictability risk means object references are not credentials or tenant isolation."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Host attachment stores and admission controls define the defensive isolation boundary."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Removal of history coupling is not proof of upload or inference improvement."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Tests can assert zero history traversal plus admission denial, invalid objects, and inherited-reference behavior."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Baseline and candidate diagnostics compare equivalent fixtures and storage verification through different controller contracts."
+        ],
+        [
+          43,
+          46,
+          "judgment",
+          "Shell block is an example invocation of the comparison diagnostic, not an outcome or policy."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Negative control checks the old history traversal, while fresh workers and synthetic fixtures describe the workload."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Metric boundaries explain why combined scan/dispatch and local transfer do not establish full user latency."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Heap endpoints retain fixture and response objects, so they do not isolate allocation from image processing."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-25-cua-bundle-id-consent.md",
+      "blob": "67424cb578b069e07b32879d7bb9472788b286cf",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status identifies implemented consent policy."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Translation link is checkable."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Multiple installed versions should share user intent without requiring signed development builds."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Identity selection and scope/revocation can be tested under native bundle identity versus path fallback."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Helper must verify the selected live process and fail closed with no valid identity; authoritative runtime evidence outranks stale catalog data."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "New identity namespace must not silently widen prior grants."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Apple selector examples are design context, not a claim of equivalent publisher verification."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Combining identifier and path would reintroduce a decision per installation."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Path fallback preserves saved access for applications without bundle identifiers."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Signing assurance was considered separately from user-facing consent policy."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "This consent boundary is not a publisher-attestation mechanism; the documented ambiguity warrants clear user expectations."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Native fixtures can test identity variants, revocation and refusal to widen older consent."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-25-cua-bundle-id-consent.zh.md",
+      "blob": "264a49f705303a5f970f51e3cf3bd6a45399cc4d",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status identifies implemented consent policy."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Translation link is checkable."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Multiple installed versions should share user intent without requiring signed development builds."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Identity selection and scope/revocation can be tested under native bundle identity versus path fallback."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Helper must verify the selected live process and fail closed with no valid identity; authoritative runtime evidence outranks stale catalog data."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "New identity namespace must not silently widen prior grants."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Apple selector examples are design context, not a claim of equivalent publisher verification."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Combining identifier and path would reintroduce a decision per installation."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Path fallback preserves saved access for applications without bundle identifiers."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Signing assurance was considered separately from user-facing consent policy."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "This consent boundary is not a publisher-attestation mechanism; the documented ambiguity warrants clear user expectations."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Native fixtures can test identity variants, revocation and refusal to widen older consent."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-26-cross-deployment-office-kit.md",
+      "blob": "4edadf8728c4e0b6798868fdf5568b58a96483ca",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status marks a deployed architecture decision, not presence of Kit on every installation."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The alternate-language target can be validated."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Absent native sidecar is a deployment capability limitation rather than broken composition."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Bundle composition can verify Office skills mounted across Desktop, Web and SDK independently of later tool design."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Tests can validate packaged assets, assetRoot override and same-name filesystem replacement."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Bundles select runtime by deployment; older whole-config overrides can verify compatible default."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Provider-owned resolution and ASAR mappings can be checked without ambient executable configuration."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Missing Kit should keep tools registered, return unavailable, deduplicate warnings and retry after recovery."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Manifest lint can require one exact engine release across consumers."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Ordinary Web still benefits from Python-only authoring even without native tooling."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "User-Python default would silently change older SDK row overrides."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Ambient locator settings are rejected in favor of explicit deployment composition."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Failing activation would remove capabilities unrelated to the optional native engine."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "A separate locator package adds boundary maintenance without outside callers."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Profile tests can distinguish visible skills and recoverable unavailable conversions without startup failure."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Terminal passes primary runtime but not a shared external Kit location."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Named tests cover independent engine anchors, missing dependency behavior and real bundle composition."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-26-cross-deployment-office-kit.zh.md",
+      "blob": "fdcf1f57a6942e422175c4841901b845808ea6ff",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status marks a deployed architecture decision, not presence of Kit on every installation."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The alternate-language target can be validated."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Absent native sidecar is a deployment capability limitation rather than broken composition."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Bundle composition can verify Office skills mounted across Desktop, Web and SDK independently of later tool design."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Tests can validate packaged assets, assetRoot override and same-name filesystem replacement."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Bundles select runtime by deployment; older whole-config overrides can verify compatible default."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Provider-owned resolution and ASAR mappings can be checked without ambient executable configuration."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Missing Kit should keep tools registered, return unavailable, deduplicate warnings and retry after recovery."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Manifest lint can require one exact engine release across consumers."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Ordinary Web still benefits from Python-only authoring even without native tooling."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "User-Python default would silently change older SDK row overrides."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Ambient locator settings are rejected in favor of explicit deployment composition."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Failing activation would remove capabilities unrelated to the optional native engine."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "A separate locator package adds boundary maintenance without outside callers."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Profile tests can distinguish visible skills and recoverable unavailable conversions without startup failure."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Terminal passes primary runtime but not a shared external Kit location."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Named tests cover independent engine anchors, missing dependency behavior and real bundle composition."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-21-when-access.md",
+      "blob": "5936accdf5f1d299c2c9aa0f9d3e097e67808d45",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle label for reactive access registration."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Locale counterpart can be resolved."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "UI control visibility alone cannot manage plugin registration and stream lifecycle."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Header separates existing access surfaces from shortcomings."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Markdown divider does not describe behavior."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Render hooks subscribe automatically but only from components in render scope."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "In-process access source supplies observation while callers otherwise own lifecycle."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "One-time identity checks do not update registration on changed grants."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Each resource hook has a matching JS lifecycle entry point."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "This table header indexes provider and matching hook."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Divider only structures the API table."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Global entry point has no Session or Workspace ID."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Session access method takes its target ID from the caller."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Workspace access method uses the same scoped pattern with workspace target."
+        ],
+        [
+          30,
+          43,
+          "mechanically-enforceable",
+          "Interface contract can be exercised for regrant, reverse cleanup and manual disposer behavior."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "An access effect returns one disposer or an iterable."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Heading introduces lifecycle rules."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Divider formats lifecycle table."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Transactional install and reverse cleanup can be verified on revocation and plugin unload."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Already-allowed registration should execute synchronously and preserve owner order."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Failed access stream must dispose a non-owner's effects."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Setup failure behavior differs for initial call and later grant, and is testable."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Resource ownership can be checked at boundaries while implementations share a controller."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Header organizes the migration by plugin and action."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Separator carries no authorization behavior."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Scheduler surfaces can assert catalog gating separately from Session-specific reminders and static type registration."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Subscription disposal and optional navigation are testable when plugin visibility changes."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Settings shortcut and sidebar mount only with describe permission."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Revocation can test synchronous invalidation, cleared account state, and rejection of late frames."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Both picker routes can be tested to disappear when permission is absent."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Component visibility does not replace Gateway checks; dialog failure can verify denied Session feedback."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "Owner-only HTTP consumers retain their existing fallback path."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "One-time owner check is insufficient for changing rights."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Per-connection plugin lists do not support immediate grant changes."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "Package manifests are not the intended access policy layer."
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "Global service should not encode unrelated resource kinds for all consumers."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Consequence headings distinguish contract and limitation."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Formatting separator has no lifecycle implication."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "Grant and revoke can mechanically assert the presence or absence of corresponding registrations."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Not yielding a disposer is a checkable lifetime mismatch: only plugin unload will clean it up."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Loaded code is not an authorization boundary; each remote call still requires Gateway admission."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Fixed-answer test doubles can exercise denied plugin paths."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Extends the client side of prior identity/access architecture, without replacing it."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-21-when-access.zh.md",
+      "blob": "242be55f653495206b976decefe51325f8e63c5f",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle label for reactive access registration."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Locale counterpart can be resolved."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "UI control visibility alone cannot manage plugin registration and stream lifecycle."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Header separates existing access surfaces from shortcomings."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Markdown divider does not describe behavior."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Render hooks subscribe automatically but only from components in render scope."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "In-process access source supplies observation while callers otherwise own lifecycle."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "One-time identity checks do not update registration on changed grants."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Each resource hook has a matching JS lifecycle entry point."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "This table header indexes provider and matching hook."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Divider only structures the API table."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Global entry point has no Session or Workspace ID."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Session access method takes its target ID from the caller."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Workspace access method uses the same scoped pattern with workspace target."
+        ],
+        [
+          30,
+          43,
+          "mechanically-enforceable",
+          "Interface contract can be exercised for regrant, reverse cleanup and manual disposer behavior."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "An access effect returns one disposer or an iterable."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Heading introduces lifecycle rules."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Divider formats lifecycle table."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Transactional install and reverse cleanup can be verified on revocation and plugin unload."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Already-allowed registration should execute synchronously and preserve owner order."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Failed access stream must dispose a non-owner's effects."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Setup failure behavior differs for initial call and later grant, and is testable."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Resource ownership can be checked at boundaries while implementations share a controller."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Header organizes the migration by plugin and action."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Separator carries no authorization behavior."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Scheduler surfaces can assert catalog gating separately from Session-specific reminders and static type registration."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Subscription disposal and optional navigation are testable when plugin visibility changes."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Settings shortcut and sidebar mount only with describe permission."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Revocation can test synchronous invalidation, cleared account state, and rejection of late frames."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Both picker routes can be tested to disappear when permission is absent."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Component visibility does not replace Gateway checks; dialog failure can verify denied Session feedback."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "Owner-only HTTP consumers retain their existing fallback path."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "One-time owner check is insufficient for changing rights."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Per-connection plugin lists do not support immediate grant changes."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "Package manifests are not the intended access policy layer."
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "Global service should not encode unrelated resource kinds for all consumers."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Consequence headings distinguish contract and limitation."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Formatting separator has no lifecycle implication."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "Grant and revoke can mechanically assert the presence or absence of corresponding registrations."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Not yielding a disposer is a checkable lifetime mismatch: only plugin unload will clean it up."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Loaded code is not an authorization boundary; each remote call still requires Gateway admission."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Fixed-answer test doubles can exercise denied plugin paths."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Extends the client side of prior identity/access architecture, without replacing it."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-25-im-architecture-v4.md",
+      "blob": "75bf6a50f95a3e4d58e927043a7f9a35df1923dc",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Implemented status denotes the host split's lifecycle."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Translation pair can be checked."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Intake, routing, and output rendering are independent deployment choices."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Core host owns persistence and grants while extension plugins own routing and presentation."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Intake can assert durability before ack, deduplication, source restriction, ordered per-chat dispatch, and settled-only retention."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Session delivery and output can be checked for durable intent, deduplication, reset generation, and receipt outcome."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Listener precedence, ignored fallback and pending retry behavior can be tested without sending external messages."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Plugins own route keys and session choice while bundle has only named default listeners."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Default renderer absence can assert no automatic publication without explicit actions."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Satori packages supply protocol and adapter layers below the neutral Host."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Waterfall supports several owners in order rather than overloading one mandatory strategy service."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Platform payloads belong in optional renderers rather than global Host policy."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Default silence preserves explicit choice of chat and published text."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Keep tools with their chat grants and receipt owner rather than duplicate an internal permission protocol."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Unmatched admitted messages can be checked to persist and settle ignored."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Deterministic operation and delivery IDs are testable retry controls against duplicate effects."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Named tests cover host admission, delivery, rendering and command modules."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-25-im-architecture-v4.zh.md",
+      "blob": "9542f77935f60d9efe43526a4dcc07baf81f0df3",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Implemented status denotes the host split's lifecycle."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Translation pair can be checked."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Intake, routing, and output rendering are independent deployment choices."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Core host owns persistence and grants while extension plugins own routing and presentation."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Intake can assert durability before ack, deduplication, source restriction, ordered per-chat dispatch, and settled-only retention."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Session delivery and output can be checked for durable intent, deduplication, reset generation, and receipt outcome."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Listener precedence, ignored fallback and pending retry behavior can be tested without sending external messages."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Plugins own route keys and session choice while bundle has only named default listeners."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Default renderer absence can assert no automatic publication without explicit actions."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Satori packages supply protocol and adapter layers below the neutral Host."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Waterfall supports several owners in order rather than overloading one mandatory strategy service."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Platform payloads belong in optional renderers rather than global Host policy."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Default silence preserves explicit choice of chat and published text."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Keep tools with their chat grants and receipt owner rather than duplicate an internal permission protocol."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Unmatched admitted messages can be checked to persist and settle ignored."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Deterministic operation and delivery IDs are testable retry controls against duplicate effects."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Named tests cover host admission, delivery, rendering and command modules."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-25-im-storage-unit-identity.md",
+      "blob": "e67feac145c2f0edf41cb7f9f11493341b2a0b20",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status records implemented v4 layout separation."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The paired locale link is checkable."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Version mismatch can be reproduced by incompatible unit reuse in a synthetic storage fixture."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Storage contract lacks in-place transform/delete hooks, and v4 expects different record structures."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "The three domains use distinct new names to avoid opening obsolete units."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Header identifies storage ownership dimensions."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Table alignment carries no persistence behavior."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Message domain owns events, messages and chats."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Session domain owns hosted sessions and pending delivery state."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Send domain owns durable publication receipts."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Upgrade test can assert new v1 units while old units remain unread and unchanged."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Bypassing backend abstractions for ad hoc reset would require new storage semantics."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Exact-version backend rejects bumping the same physical single-document unit."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Accepting old schemas would misread obsolete routing and receipt data."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Automatic deletion of earlier storage is outside IM authority."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "First v4 boot can verify fresh domains without modifying legacy files."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Compatibility markers are appropriate only if old records are valid under the new schema."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Fixture tests distinguish new-unit success, old-byte preservation and intentional mismatch refusal."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-25-im-storage-unit-identity.zh.md",
+      "blob": "c9efeb03450230b8d0ab001ac91d5881980cbf62",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status records implemented v4 layout separation."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The paired locale link is checkable."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Version mismatch can be reproduced by incompatible unit reuse in a synthetic storage fixture."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Storage contract lacks in-place transform/delete hooks, and v4 expects different record structures."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "The three domains use distinct new names to avoid opening obsolete units."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Header identifies storage ownership dimensions."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Table alignment carries no persistence behavior."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Message domain owns events, messages and chats."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Session domain owns hosted sessions and pending delivery state."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Send domain owns durable publication receipts."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Upgrade test can assert new v1 units while old units remain unread and unchanged."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Bypassing backend abstractions for ad hoc reset would require new storage semantics."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Exact-version backend rejects bumping the same physical single-document unit."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Accepting old schemas would misread obsolete routing and receipt data."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Automatic deletion of earlier storage is outside IM authority."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "First v4 boot can verify fresh domains without modifying legacy files."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Compatibility markers are appropriate only if old records are valid under the new schema."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Fixture tests distinguish new-unit success, old-byte preservation and intentional mismatch refusal."
+        ]
+      ]
+    }
+  ]
+}

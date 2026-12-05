@@ -1,0 +1,4648 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-23-client-derived-tool-presentation.md",
+      "blob": "8c32436c6a593f892c88ffe337c95a67c55645e3",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Implementation-status label is historical metadata, not proof all acceptance checks currently pass."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale switch is navigation only."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Design rationale: journal read responsibilities should remain independent from transient card presentation and optional Agent composition."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Instrument tool-dense page serving to assert journal carriers do not index/scan calls or derive cards as event count grows."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Compare raw wire byte count and verify bounded durable facts remain only in meta rather than duplicate DTO."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "ui-chat assembly and ui-tool keyed slot source currently define call pairing, card tree and generic fallback responsibilities."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Keep one Web rendering extension point to avoid competing interpretations; independent Host consumers are separate."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Retaining Host presenter API is an explicit scope decision even without production Web usage."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Compare exact supported card/interaction and PTC topology outputs before/after transport removes view DTO."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Visual exemptions are scoped decisions from separately approved changes, not blanket redesign permission."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Remote page/follow fixture assert validated raw event envelope and zero presenter calls, argument parsing or Tool scope reads."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Assembly contract fixture should pair top-level and nested calls without producing tool-specific card props."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "ui-tool model helpers own direct raw block/metadata to component props derivation."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Import and service graph can disallow a second presenter registry and extra wire DTO."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Dependency guard can forbid Session Controller and Client importing presenter APIs while Host type exports stay intact."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Specialized card fixtures should consume validated durable meta and preserve facts unavailable from model-facing text."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Decision table header is navigation structure only."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Table separator carries no independent rule."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Type/schema tests can forbid deleted view fields and legacy Session tool-view types."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Static journal package check can prohibit obsolete presenter and argument backscan dependencies."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Follow fixture should make no separate open-call tracker or display backscan."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Client compile fixture disallows parallel live views and store companion properties."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Client card model helpers already implement raw and durable metadata projections."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Deliverables fixture checks only successful file mutations feed output, using actual names and args."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Host tool definition source retains presenter API signatures and direct implementation."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "Tools contracts and Session result types retain optional durable presentation metadata."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Replay/journal probes should compare durable schema, lifecycle and keyed identity with existing fixtures."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Rendered snapshots should preserve slot ownership, Generic fallback and Chat/Details/Trajectory layouts."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Owner-boundary lint can forbid parallel presenter registries and renderer identifiers in journal schema."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "No redesign except listed scoped exceptions; judge any difference on identical fixture."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Negative compatibility test rejects legacy view duplication and alternate negotiated shape."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "SessionEvent branch definitions already list raw call/result fields and metadata."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "ToolOutputDefinition declaration owns persisted JSON presentationMeta projector."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Host presenter methods define views; Remote schema excludes these types."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "ui-tool client model helper and renderer props source define model location and consumers."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Deciding specialized vs generic rendering is ownership semantics; fixture should pin corresponding bodies."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "Behavioral equivalence criterion intentionally allows changing internals; test user-visible results against approved evidence."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Narrow migration scope protects previously generic cases from unrequested enhancements."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "Tool output contract declares schema/render/optional metadata projector."
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "Success result type contains canonical lossless JSON value."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Pipeline test freezes detached value and rejects schema mismatches before projection."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "Render signature produces ContentBlock[] from args and value."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "Top-level projector fixture should materialize only declared JSON-safe presentation facts."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Loop fixture relates persisted result content and metadata to one successful tool execution."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Persistence contract test should reject accidental Host view serialization."
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "Page implementation selects attached or persisted raw source in Session Controller."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Page fixture verifies message boundary pagination even when workspace tool events are dense."
+        ],
+        [
+          89,
+          89,
+          "mechanically-enforceable",
+          "Tail fixture verifies registered projections joined at same observation cut."
+        ],
+        [
+          90,
+          90,
+          "mechanically-enforceable",
+          "Exact page entry shape should serialize event only."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Race fixture establish follow listener before catchup and reject gaps from captured cursor."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Instrument both carrier paths to count zero tool lookup, call indexing, argument parsing or presenter work."
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Client store test enforces contiguous single raw event window."
+        ],
+        [
+          97,
+          97,
+          "code-restatement",
+          "Event source type carries event entries without view companion."
+        ],
+        [
+          98,
+          98,
+          "mechanically-enforceable",
+          "Conversation fold fixture accepts raw event feed without presentation companion."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Mixed call/result/PTC fixture should preserve call identity and subtree across Chat/Trajectory."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "Running and settled ToolNode type ownership retains durable raw payload and existing parent identity."
+        ],
+        [
+          101,
+          101,
+          "code-restatement",
+          "ToolCallTree source dispatches existing slot by wire tool name."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "Render-site helper composition already computes card props from tool block."
+        ],
+        [
+          106,
+          106,
+          "judgment",
+          "Ownership matrix header is structural table labeling."
+        ],
+        [
+          107,
+          107,
+          "judgment",
+          "Markdown table separator only."
+        ],
+        [
+          108,
+          108,
+          "code-restatement",
+          "Host presentCall and presentResult source remain without Remote dependency."
+        ],
+        [
+          109,
+          109,
+          "mechanically-enforceable",
+          "Assert legacy view field missing on raw wire serializations."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Type test forbids callView/resultView companion fields in Client block model."
+        ],
+        [
+          111,
+          111,
+          "code-restatement",
+          "Presentation metadata is typed source fact shared by durable output and specialized host/client readers."
+        ],
+        [
+          112,
+          112,
+          "mechanically-enforceable",
+          "Fixture builder can enforce raw metadata-only events, not mirror presenter."
+        ],
+        [
+          114,
+          114,
+          "needs-review",
+          "ACP UI omission is asserted, but repository-wide claim of no production TUI requires composition inventory proof."
+        ],
+        [
+          118,
+          140,
+          "mechanically-enforceable",
+          "Executable integration fixture should replace sequence diagram: invoke fake tool, observe persisted raw event, pair Client block and render from durable meta."
+        ],
+        [
+          142,
+          142,
+          "judgment",
+          "Canonical value is only available during execution, so retaining one durable projection while removing read-time intermediates explains the architecture."
+        ],
+        [
+          146,
+          146,
+          "judgment",
+          "Layer ownership matrix heading is structural."
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "Separator only."
+        ],
+        [
+          148,
+          148,
+          "mechanically-enforceable",
+          "Tools runtime integration test should emit canonical facts and not depend on React card types."
+        ],
+        [
+          149,
+          149,
+          "code-restatement",
+          "Journal/SessionEvent source defines durable facts without transient DTO."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "Session Controller dependency check can exclude tool lookup/renderer while preserving session access and stream responsibilities."
+        ],
+        [
+          151,
+          151,
+          "mechanically-enforceable",
+          "Client journal should maintain contiguous window without interpreting tool types."
+        ],
+        [
+          152,
+          152,
+          "code-restatement",
+          "Tool Definition source pairs events and nested topology before card dispatch."
+        ],
+        [
+          153,
+          153,
+          "code-restatement",
+          "ui-tool source owns fallback, models, Chat/details rendering."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "Plugin fixture registers renderer only under own keyed slot/ownership; reject secondary global registry."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "Deliverables consumes produced paths from raw mutations rather than renderer output."
+        ],
+        [
+          161,
+          161,
+          "code-restatement",
+          "SessionEventEntry remains a single event envelope; ownership contract in wire type."
+        ],
+        [
+          163,
+          163,
+          "code-restatement",
+          "Page wire declaration retains array of journal entries."
+        ],
+        [
+          165,
+          165,
+          "code-restatement",
+          "Follow type discriminates opening from raw event frame."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "Consumer compile test rejects removed alternate Session view exports."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Export surface test can reject presenter type re-exports from Client connection."
+        ],
+        [
+          171,
+          171,
+          "mechanically-enforceable",
+          "Regenerate catalogs and verify dependency graph/schema snapshots against source."
+        ],
+        [
+          175,
+          175,
+          "code-restatement",
+          "Tool call's raw name comes from SessionEvent type."
+        ],
+        [
+          176,
+          176,
+          "code-restatement",
+          "Call arguments remain raw model JSON string under event."
+        ],
+        [
+          177,
+          177,
+          "code-restatement",
+          "Result event keeps model-visible message.content."
+        ],
+        [
+          178,
+          178,
+          "code-restatement",
+          "Result event source retains structured execution error."
+        ],
+        [
+          179,
+          179,
+          "code-restatement",
+          "Result meta type is opaque tool-owned JSON."
+        ],
+        [
+          180,
+          180,
+          "mechanically-enforceable",
+          "Render fixture should produce no durable events or Session mutation."
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "Persistence negative test rejects renderer and implementation identities in event body."
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "Read existing fixture under unchanged Session format and compare no migration/write."
+        ],
+        [
+          186,
+          186,
+          "judgment",
+          "Why execution-time durable meta is valuable unlike a render DTO should survive concise design rationale."
+        ],
+        [
+          188,
+          188,
+          "mechanically-enforceable",
+          "Read fixture asserts path/offset/line/text/total/language preserved independent of content flattening."
+        ],
+        [
+          189,
+          189,
+          "mechanically-enforceable",
+          "Diff fixture records applied contextual hunks, not just counts."
+        ],
+        [
+          190,
+          190,
+          "mechanically-enforceable",
+          "Search fixture captures group shape, truncation and full total alongside bounded display."
+        ],
+        [
+          191,
+          191,
+          "mechanically-enforceable",
+          "Web search fixture preserves selected source fields and provider answer."
+        ],
+        [
+          192,
+          192,
+          "mechanically-enforceable",
+          "Fetch fixture preserves resolved URL, status and actual truncation."
+        ],
+        [
+          194,
+          194,
+          "mechanically-enforceable",
+          "Define runtime per-tool meta validators and require old field name compatibility until deliberate migration."
+        ],
+        [
+          198,
+          198,
+          "mechanically-enforceable",
+          "History tests compare attached snapshot vs detached restore and ensure no preset mount at read time."
+        ],
+        [
+          200,
+          200,
+          "mechanically-enforceable",
+          "Follow replay fixture captures listener-first buffering, cancellation/disposal and no special tool state."
+        ],
+        [
+          202,
+          202,
+          "mechanically-enforceable",
+          "Static and runtime guard ensure removed view helpers and raw-only envelope while sequence/projection/auth unchanged."
+        ],
+        [
+          204,
+          204,
+          "judgment",
+          "Helper inlining/name is deliberately unconstrained; judge behavior, not structure when equivalent."
+        ],
+        [
+          206,
+          206,
+          "mechanically-enforceable",
+          "Dependency manifest lint can detect packages retained only for presentation path."
+        ],
+        [
+          210,
+          210,
+          "mechanically-enforceable",
+          "Instrument page probe for zero tool-specific side work."
+        ],
+        [
+          211,
+          211,
+          "mechanically-enforceable",
+          "Scale tool-result count and count page event visits to catch repeated backward scans."
+        ],
+        [
+          212,
+          212,
+          "mechanically-enforceable",
+          "Follow state test should show no display-only call index."
+        ],
+        [
+          213,
+          213,
+          "mechanically-enforceable",
+          "Trap Tools service accessor during history test and require no access."
+        ],
+        [
+          214,
+          214,
+          "mechanically-enforceable",
+          "History should resolve without pending presenter scope readiness."
+        ],
+        [
+          215,
+          215,
+          "mechanically-enforceable",
+          "Arg parsing tripwire during history can assert zero parses of tool JSON."
+        ],
+        [
+          216,
+          216,
+          "mechanically-enforceable",
+          "Serialization probe counts zero render-view clone operations."
+        ],
+        [
+          217,
+          217,
+          "mechanically-enforceable",
+          "Wire size and exact keys test detect duplicate structured metadata companion."
+        ],
+        [
+          218,
+          218,
+          "mechanically-enforceable",
+          "Render a single card with large event window and assert no full-window scan."
+        ],
+        [
+          219,
+          219,
+          "mechanically-enforceable",
+          "Immutable block identity should bound recomputation when unrelated blocks change."
+        ],
+        [
+          223,
+          223,
+          "mechanically-enforceable",
+          "Client state test preserves only event/window/projection queues without duplicated views."
+        ],
+        [
+          225,
+          225,
+          "mechanically-enforceable",
+          "Type/fixture verifies raw event-only input and stable reducer keys/cadence under replace/prepend/append."
+        ],
+        [
+          227,
+          227,
+          "mechanically-enforceable",
+          "Raw-event assembly should furnish tool facts without reading presentation views."
+        ],
+        [
+          229,
+          229,
+          "code-restatement",
+          "Tool block identity derives from callId in existing definitions."
+        ],
+        [
+          230,
+          230,
+          "code-restatement",
+          "Tool definition copies source tool name."
+        ],
+        [
+          231,
+          231,
+          "code-restatement",
+          "Raw arguments stay raw in Conversation payload."
+        ],
+        [
+          232,
+          232,
+          "code-restatement",
+          "Turn/step/seq/time are sourced location fields, not card data."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "Result content travels unchanged into the block."
+        ],
+        [
+          234,
+          234,
+          "code-restatement",
+          "Tool result preserves error flag and structured error record."
+        ],
+        [
+          235,
+          235,
+          "code-restatement",
+          "Durable result metadata is forwarded as raw JSON."
+        ],
+        [
+          236,
+          236,
+          "mechanically-enforceable",
+          "Nested assembly fixture maintains root/subcall parent-child edges and order."
+        ],
+        [
+          237,
+          237,
+          "mechanically-enforceable",
+          "Interrupted call fixture derives synthetic settled result without fabricating durable source."
+        ],
+        [
+          239,
+          239,
+          "mechanically-enforceable",
+          "RunningToolCall compile fixture rejects obsolete callView."
+        ],
+        [
+          241,
+          241,
+          "mechanically-enforceable",
+          "ToolResultNode compile fixture rejects both obsolete view companions."
+        ],
+        [
+          243,
+          243,
+          "mechanically-enforceable",
+          "Type/export lint should reject replacement generic presentation keys on raw ToolCallBlock."
+        ],
+        [
+          247,
+          247,
+          "mechanically-enforceable",
+          "Nested PTC fixtures should pin Generic nonterminal cases and equivalent terminal eligibility."
+        ],
+        [
+          249,
+          249,
+          "mechanically-enforceable",
+          "Test parentCallId present only for descendants in raw blocks and type guards for terminal vs four nonterminal models."
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "Render same raw block in supported hosts; verify terminal eligibility independent of position and no added placement metadata."
+        ],
+        [
+          253,
+          253,
+          "mechanically-enforceable",
+          "Nested keyed slot should still dispatch real tool name; validate unchanged non-governed Skill/Cordis renderers."
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "Missing call fixture asserts null pairing, no RPC or event scan, and no name guessed from content."
+        ],
+        [
+          259,
+          259,
+          "mechanically-enforceable",
+          "Settled orphan despite plausible metadata should render Generic."
+        ],
+        [
+          261,
+          261,
+          "mechanically-enforceable",
+          "Prepending older head should rebuild same keyed Context into existing specialized model."
+        ],
+        [
+          265,
+          265,
+          "mechanically-enforceable",
+          "Malformed args fixture must render Generic without throwing."
+        ],
+        [
+          267,
+          267,
+          "mechanically-enforceable",
+          "Test parser reuse keyed by immutable block, and collision between distinct Sessions sharing call ID."
+        ],
+        [
+          269,
+          269,
+          "mechanically-enforceable",
+          "Validate only per-card required fields, reject importing Host declaration validator into Client bundle."
+        ],
+        [
+          271,
+          271,
+          "mechanically-enforceable",
+          "Golden supported events require exact behavioral parity; malformed legacy inputs should test crash-free Generic fallback."
+        ],
+        [
+          275,
+          275,
+          "mechanically-enforceable",
+          "Import/type guard can require existing helper boundary and reject new Host-view/isomorphic DTO union."
+        ],
+        [
+          277,
+          277,
+          "mechanically-enforceable",
+          "Static guard rejects tool-name branches outside owning ui-tool model/classification and keyed business renderer packages."
+        ],
+        [
+          279,
+          279,
+          "mechanically-enforceable",
+          "Unknown tool fixture should preserve raw args/result/error via GenericToolCard."
+        ],
+        [
+          283,
+          283,
+          "code-restatement",
+          "toolRowModel source owns name, args, result, cwd/home and error derivation."
+        ],
+        [
+          285,
+          285,
+          "mechanically-enforceable",
+          "Table-driven generic row classification should cover all seven categories."
+        ],
+        [
+          286,
+          286,
+          "mechanically-enforceable",
+          "Golden test title and tool-specific title precedence."
+        ],
+        [
+          287,
+          287,
+          "mechanically-enforceable",
+          "Test summary-field ordering and single-line truncation."
+        ],
+        [
+          288,
+          288,
+          "mechanically-enforceable",
+          "Multiple search queries fixture asserts comma joining."
+        ],
+        [
+          289,
+          289,
+          "mechanically-enforceable",
+          "Test cwd relatives and home abbreviation on same paths."
+        ],
+        [
+          290,
+          290,
+          "mechanically-enforceable",
+          "Browser fixture path click handler gets correct path instead of display alias."
+        ],
+        [
+          291,
+          291,
+          "mechanically-enforceable",
+          "Test valid pretty JSON and malformed raw text preserved."
+        ],
+        [
+          292,
+          292,
+          "mechanically-enforceable",
+          "Fixture flattened output and structured error when no useful content exists."
+        ],
+        [
+          293,
+          293,
+          "mechanically-enforceable",
+          "Exercise generic running/ok/error/stopped lifecycle states."
+        ],
+        [
+          295,
+          295,
+          "mechanically-enforceable",
+          "Golden render should prove ordinary Web row is unchanged by removed unconsumed Host generic fields."
+        ],
+        [
+          297,
+          297,
+          "mechanically-enforceable",
+          "Terminal card anchor is checkable link structure."
+        ],
+        [
+          300,
+          300,
+          "mechanically-enforceable",
+          "Terminal model fixture translates raw args/result and cwd regardless of parentCallId; include explicit background case."
+        ],
+        [
+          302,
+          302,
+          "judgment",
+          "Terminal acceptance table labels only."
+        ],
+        [
+          303,
+          303,
+          "judgment",
+          "Markdown table delimiter contains no claim."
+        ],
+        [
+          304,
+          304,
+          "mechanically-enforceable",
+          "Foreground running bash/pwsh fixture checks prompt/description/cwd/running."
+        ],
+        [
+          305,
+          305,
+          "mechanically-enforceable",
+          "Foreground success fixture checks output, exit indicator and settled presentation."
+        ],
+        [
+          306,
+          306,
+          "mechanically-enforceable",
+          "Background launch fixture preserves command-only after acknowledgement without interpreting launch as job end."
+        ],
+        [
+          307,
+          307,
+          "mechanically-enforceable",
+          "Execution error should render Generic input/output and error summary."
+        ],
+        [
+          308,
+          308,
+          "mechanically-enforceable",
+          "Running persistent shell should retain prompt."
+        ],
+        [
+          309,
+          309,
+          "mechanically-enforceable",
+          "Settled persistent result should be flat and no new exit pill."
+        ],
+        [
+          310,
+          310,
+          "mechanically-enforceable",
+          "Foreground terminal_send fixture retains prompt and output."
+        ],
+        [
+          311,
+          311,
+          "mechanically-enforceable",
+          "Background/error terminal_send fixture remains Generic."
+        ],
+        [
+          312,
+          312,
+          "mechanically-enforceable",
+          "Run same terminal eligibility matrix on nested as on root."
+        ],
+        [
+          314,
+          314,
+          "mechanically-enforceable",
+          "Test recognized ending markers, generic spill, retained non-pill warnings and no parse on background acknowledgement."
+        ],
+        [
+          316,
+          316,
+          "mechanically-enforceable",
+          "Mixed path-platform fixture covers cwd, dot parents, drive/UNC and description priority."
+        ],
+        [
+          318,
+          318,
+          "mechanically-enforceable",
+          "terminal_send display checks preserve literal input/id and localize only fallback/label."
+        ],
+        [
+          320,
+          320,
+          "mechanically-enforceable",
+          "Same-name provider ambiguity fixture falls back to Generic settled result."
+        ],
+        [
+          322,
+          322,
+          "mechanically-enforceable",
+          "Terminal browser fixture preserves escape rendering, wide chars, expansion, copy and assistive text."
+        ],
+        [
+          326,
+          326,
+          "judgment",
+          "Specialized card input/output test matrix heading only."
+        ],
+        [
+          327,
+          327,
+          "judgment",
+          "Table separator contains no standalone rule."
+        ],
+        [
+          328,
+          328,
+          "mechanically-enforceable",
+          "Running write fixture derives added-only intended hunks from original path/content."
+        ],
+        [
+          329,
+          329,
+          "mechanically-enforceable",
+          "Running edit fixture asserts old/new argument string replacement preview."
+        ],
+        [
+          330,
+          330,
+          "mechanically-enforceable",
+          "Editor create fixture maps path and file_text to add-only diff."
+        ],
+        [
+          331,
+          331,
+          "mechanically-enforceable",
+          "Editor replace fixture maps old_str/new_str to replacement preview."
+        ],
+        [
+          332,
+          332,
+          "mechanically-enforceable",
+          "Successful write/edit must use applied contextual metadata hunks, not stale intent."
+        ],
+        [
+          333,
+          333,
+          "mechanically-enforceable",
+          "Settled str_replace_editor fixture remains Generic without new result support."
+        ],
+        [
+          334,
+          334,
+          "mechanically-enforceable",
+          "Write fixture exercises argument fallback when applied metadata missing/bad/empty."
+        ],
+        [
+          335,
+          335,
+          "mechanically-enforceable",
+          "Error, invalid args, malformed edit meta and nested dispatch must use Generic."
+        ],
+        [
+          337,
+          337,
+          "mechanically-enforceable",
+          "Assert resolved path, null oldText, result precedence, eight-line Chat cap and full Details/file opener."
+        ],
+        [
+          341,
+          341,
+          "mechanically-enforceable",
+          "Read fixture switches running-summary to validated settled meta only when raw content matches envelope."
+        ],
+        [
+          343,
+          343,
+          "mechanically-enforceable",
+          "Negative read fixture covers malformed/missing fields, orphan/nested/error and preserves path/language/count/hits."
+        ],
+        [
+          345,
+          345,
+          "mechanically-enforceable",
+          "Generic read fallback must get raw content without constructing Host-shaped view."
+        ],
+        [
+          349,
+          349,
+          "mechanically-enforceable",
+          "Search fixture distinguishes running argument summary, grep matches and glob paths."
+        ],
+        [
+          351,
+          351,
+          "mechanically-enforceable",
+          "Validate search line records, total/truncation, accept empty result, reject unknown/malformed/error/orphan/nested cases."
+        ],
+        [
+          353,
+          353,
+          "mechanically-enforceable",
+          "Truncation recovery locator only for truncated output, with stable Chat cap and Details expansion."
+        ],
+        [
+          357,
+          357,
+          "mechanically-enforceable",
+          "Web fixture derives search and fetch specialized cards from distinct bounded metadata shapes."
+        ],
+        [
+          359,
+          359,
+          "mechanically-enforceable",
+          "Test per-source field validation and allow only HTTP(S) links; guard orphan/nested/error/malformed."
+        ],
+        [
+          361,
+          361,
+          "mechanically-enforceable",
+          "Compare web answer source order and accessibility labels, status/truncation and raw body in Details."
+        ],
+        [
+          365,
+          365,
+          "mechanically-enforceable",
+          "Todo fixture preserves completed and active summaries from raw args."
+        ],
+        [
+          366,
+          366,
+          "mechanically-enforceable",
+          "Question fixture covers waiting/answered/cancelled/interrupted transitions."
+        ],
+        [
+          367,
+          367,
+          "mechanically-enforceable",
+          "Skill row derives name/status from raw call and result, no second view."
+        ],
+        [
+          368,
+          368,
+          "mechanically-enforceable",
+          "Cordis keyed rows preserve own service lookup with raw define/run/action data."
+        ],
+        [
+          369,
+          369,
+          "mechanically-enforceable",
+          "Snapshot keys, registration order and effects for unaffected specialized renderers."
+        ],
+        [
+          373,
+          373,
+          "judgment",
+          "Deliverables business facts are separate from transient rendering; keep only architectural distinction."
+        ],
+        [
+          375,
+          375,
+          "mechanically-enforceable",
+          "Track root callId pending mutation without full-window scan or renderer dependency."
+        ],
+        [
+          377,
+          377,
+          "judgment",
+          "Mutation matrix column headers only."
+        ],
+        [
+          378,
+          378,
+          "judgment",
+          "Table separator carries no rule."
+        ],
+        [
+          379,
+          379,
+          "mechanically-enforceable",
+          "Any successful write records file_path once."
+        ],
+        [
+          380,
+          380,
+          "mechanically-enforceable",
+          "Any successful edit records file_path once."
+        ],
+        [
+          381,
+          381,
+          "mechanically-enforceable",
+          "Editor mutation fixture includes create, replace and insert via path."
+        ],
+        [
+          382,
+          382,
+          "mechanically-enforceable",
+          "Editor view read must not produce mutation path."
+        ],
+        [
+          383,
+          383,
+          "mechanically-enforceable",
+          "Unrecognized tools should not be assigned mutation meaning."
+        ],
+        [
+          385,
+          385,
+          "mechanically-enforceable",
+          "Fixture failures/interruption/orphan/malformed and after-closing assistant excluded; preserve first-seen dedupe."
+        ],
+        [
+          387,
+          387,
+          "judgment",
+          "Future third-party mutation participation needs deliberate Client business extension, not a hidden Host presenter contract."
+        ],
+        [
+          391,
+          391,
+          "mechanically-enforceable",
+          "Raw RemoteMock fixture should not mirror presenter methods or import tool view types."
+        ],
+        [
+          393,
+          393,
+          "judgment",
+          "Fixture matrix headings describe raw evidence."
+        ],
+        [
+          394,
+          394,
+          "judgment",
+          "Markdown separator only."
+        ],
+        [
+          395,
+          395,
+          "mechanically-enforceable",
+          "Terminal raw fixture must retain arguments and status markers to test derivation."
+        ],
+        [
+          396,
+          396,
+          "mechanically-enforceable",
+          "Diff raw fixture includes intended args and applied meta.diffs."
+        ],
+        [
+          397,
+          397,
+          "mechanically-enforceable",
+          "Read raw fixture retains path/offset/window/total/language."
+        ],
+        [
+          398,
+          398,
+          "mechanically-enforceable",
+          "Grep/glob raw fixture retains exact grouping shape and completeness metadata."
+        ],
+        [
+          399,
+          399,
+          "mechanically-enforceable",
+          "Web raw fixture covers search/fetch-specific structured facts."
+        ],
+        [
+          400,
+          400,
+          "mechanically-enforceable",
+          "Generic raw fixture preserves name/arguments/content/structured error."
+        ],
+        [
+          402,
+          402,
+          "mechanically-enforceable",
+          "Build dependency guard around mock fixtures and run both jsdom and actual Host tests on appropriate scope."
+        ],
+        [
+          406,
+          406,
+          "judgment",
+          "Do not rebaseline away change; approve user-visible behavior deviations separately."
+        ],
+        [
+          408,
+          408,
+          "judgment",
+          "Presentation acceptance matrix header is navigational."
+        ],
+        [
+          409,
+          409,
+          "judgment",
+          "Markdown separator only."
+        ],
+        [
+          410,
+          410,
+          "mechanically-enforceable",
+          "Unknown running call has Generic name and arg summary."
+        ],
+        [
+          411,
+          411,
+          "mechanically-enforceable",
+          "Unknown settled call retains raw output."
+        ],
+        [
+          412,
+          412,
+          "mechanically-enforceable",
+          "Malformed args cannot crash and uses Generic."
+        ],
+        [
+          413,
+          413,
+          "mechanically-enforceable",
+          "Orphan result shows call ID rather than guessed tool name."
+        ],
+        [
+          414,
+          414,
+          "mechanically-enforceable",
+          "Interrupted call renders stopped/warning state."
+        ],
+        [
+          415,
+          415,
+          "mechanically-enforceable",
+          "Foreground shell golden preserves prompt/body/cwd/status."
+        ],
+        [
+          416,
+          416,
+          "mechanically-enforceable",
+          "Background shell golden preserves initial Start, command-only ack and generic launch error."
+        ],
+        [
+          417,
+          417,
+          "mechanically-enforceable",
+          "Persistent shell golden checks running specialized vs settled Generic."
+        ],
+        [
+          418,
+          418,
+          "mechanically-enforceable",
+          "terminal_send golden separates foreground from background/error."
+        ],
+        [
+          419,
+          419,
+          "mechanically-enforceable",
+          "Diff golden covers intended/applied and fallback."
+        ],
+        [
+          420,
+          420,
+          "mechanically-enforceable",
+          "Read golden distinguishes summary, settled and error."
+        ],
+        [
+          421,
+          421,
+          "mechanically-enforceable",
+          "Search golden exercises grouped/path alternatives and recovery notice."
+        ],
+        [
+          422,
+          422,
+          "mechanically-enforceable",
+          "Web golden preserves cards plus raw detail body."
+        ],
+        [
+          423,
+          423,
+          "mechanically-enforceable",
+          "Regression snapshots preserve independent Todo/Question/Skill/Cordis rows."
+        ],
+        [
+          424,
+          424,
+          "mechanically-enforceable",
+          "Nested fixture permits eligible terminal, leaves four nonterminal model families Generic."
+        ],
+        [
+          425,
+          425,
+          "mechanically-enforceable",
+          "Same call should produce matching card fields in Chat and Details."
+        ],
+        [
+          426,
+          426,
+          "mechanically-enforceable",
+          "Trajectory fixture checks unchanged identity/tree/selection/details."
+        ],
+        [
+          427,
+          427,
+          "mechanically-enforceable",
+          "Deliverables UI test requires only successful mutation chips and working links."
+        ],
+        [
+          431,
+          431,
+          "mechanically-enforceable",
+          "Registry/slot contract tests require one keyed mechanism by actual wire tool name."
+        ],
+        [
+          433,
+          433,
+          "mechanically-enforceable",
+          "Renderer import guard and fixture verify local validation of raw block with Host actions and no presenter dependencies."
+        ],
+        [
+          435,
+          435,
+          "mechanically-enforceable",
+          "Unknown renderer degrades to Generic and duplicate keys reject."
+        ],
+        [
+          437,
+          437,
+          "judgment",
+          "Session slot can vary per Session but cannot infer preset presenter identity; choosing Client extension remains design boundary."
+        ],
+        [
+          441,
+          441,
+          "mechanically-enforceable",
+          "Runtime parser test narrows untrusted args/metadata at card consumer."
+        ],
+        [
+          442,
+          442,
+          "mechanically-enforceable",
+          "Malformed JSON becomes Generic without exception."
+        ],
+        [
+          443,
+          443,
+          "mechanically-enforceable",
+          "Schema fixture missing one required known-tool field falls back."
+        ],
+        [
+          444,
+          444,
+          "mechanically-enforceable",
+          "Malformed metadata falls back except explicit successful write intended diff."
+        ],
+        [
+          445,
+          445,
+          "mechanically-enforceable",
+          "Failed tool with valid-looking metadata must not show success card."
+        ],
+        [
+          446,
+          446,
+          "mechanically-enforceable",
+          "Missing call head fixture does not infer name or arguments."
+        ],
+        [
+          447,
+          447,
+          "mechanically-enforceable",
+          "Add extra unknown meta fields and assert identical render."
+        ],
+        [
+          448,
+          448,
+          "mechanically-enforceable",
+          "New unsupported metadata variant renders older Client Generic."
+        ],
+        [
+          449,
+          449,
+          "mechanically-enforceable",
+          "Expected parse failures should not hit renderer boundary fallback."
+        ],
+        [
+          450,
+          450,
+          "mechanically-enforceable",
+          "Forced unexpected keyed renderer throw must isolate only that slot entry."
+        ],
+        [
+          454,
+          454,
+          "judgment",
+          "Host replacement/preset identity is invisible in raw event contract; future Client variations require explicit identity design."
+        ],
+        [
+          456,
+          456,
+          "mechanically-enforceable",
+          "Same-name standard/persistent shell fixture uses args/result evidence and Generic when ambiguous."
+        ],
+        [
+          458,
+          458,
+          "judgment",
+          "Third-party Host-only presenter divergence is deliberately not guaranteed; if needed design stable nonpresentational identity."
+        ],
+        [
+          464,
+          464,
+          "mechanically-enforceable",
+          "Compile/wire test exact raw event-only entry."
+        ],
+        [
+          465,
+          465,
+          "mechanically-enforceable",
+          "Export surface negative test both historical Session types."
+        ],
+        [
+          466,
+          466,
+          "mechanically-enforceable",
+          "Static scan and integration probe must not leave presenter imports/state/helpers in history."
+        ],
+        [
+          467,
+          467,
+          "mechanically-enforceable",
+          "Contract test preserves journal address/pagination/follow/project behavior."
+        ],
+        [
+          468,
+          468,
+          "mechanically-enforceable",
+          "Assert Host tests exercise raw contract not only Client mocks."
+        ],
+        [
+          472,
+          472,
+          "mechanically-enforceable",
+          "Type and state snapshot verify removed Session companion view array."
+        ],
+        [
+          473,
+          473,
+          "mechanically-enforceable",
+          "EventSource delta assertions preserve replace/prepend/append notifications."
+        ],
+        [
+          474,
+          474,
+          "mechanically-enforceable",
+          "Compile fixture verifies transport/mocks/support use raw entries."
+        ],
+        [
+          475,
+          475,
+          "mechanically-enforceable",
+          "Unaffected events retain exact reference identity across updates."
+        ],
+        [
+          479,
+          479,
+          "mechanically-enforceable",
+          "Type negative fixture rejects view fields on inputs/blocks."
+        ],
+        [
+          480,
+          480,
+          "mechanically-enforceable",
+          "Chat/Trajectory synthetic replay consumes only raw source."
+        ],
+        [
+          481,
+          481,
+          "mechanically-enforceable",
+          "Compare stable pairing, context paths, nested tree and target snapshots."
+        ],
+        [
+          482,
+          482,
+          "mechanically-enforceable",
+          "Verify child parentCallId remains exact and slot props no placement workaround."
+        ],
+        [
+          486,
+          486,
+          "mechanically-enforceable",
+          "Card derivation fixture constructs raw-only block with durable metadata."
+        ],
+        [
+          487,
+          487,
+          "mechanically-enforceable",
+          "Render Chat/Details from same helper and compare shared fields."
+        ],
+        [
+          488,
+          488,
+          "mechanically-enforceable",
+          "Test keyed dispatch unchanged with unregistered Generic fallback."
+        ],
+        [
+          489,
+          489,
+          "mechanically-enforceable",
+          "Producer fixture parses supported first-party mutation fields only."
+        ],
+        [
+          493,
+          493,
+          "mechanically-enforceable",
+          "Fixture schema should reject any transient view alongside raw event/meta."
+        ],
+        [
+          494,
+          494,
+          "mechanically-enforceable",
+          "Doc-sync can derive raw controller/client ownership from type and dependency sources."
+        ],
+        [
+          495,
+          495,
+          "mechanically-enforceable",
+          "Cookbook example should compile against actual Web slot API, not duplicate signatures."
+        ],
+        [
+          496,
+          496,
+          "judgment",
+          "Decision ownership pointers are useful historical navigation, not runtime checks."
+        ],
+        [
+          497,
+          497,
+          "mechanically-enforceable",
+          "Generate wire catalog and dependency references, verify against authored type changes."
+        ],
+        [
+          503,
+          503,
+          "mechanically-enforceable",
+          "History probe enforces contiguous page raw entries and boundary seq."
+        ],
+        [
+          504,
+          504,
+          "mechanically-enforceable",
+          "Follow probe asserts opening cursor and contiguous event frames."
+        ],
+        [
+          505,
+          505,
+          "mechanically-enforceable",
+          "Remove Tools service from composition and compare page/follow results."
+        ],
+        [
+          506,
+          506,
+          "mechanically-enforceable",
+          "Cold page should not load/resolve an Agent preset merely to read history."
+        ],
+        [
+          507,
+          507,
+          "mechanically-enforceable",
+          "Tail baseline fixture should react to registered projection composition, not history-side mounting."
+        ],
+        [
+          508,
+          508,
+          "mechanically-enforceable",
+          "Addressing/authority/page range and tail projection preserved in integration test."
+        ],
+        [
+          509,
+          509,
+          "mechanically-enforceable",
+          "Race disconnect/catch-up and repair gaps with listener-first ordering."
+        ],
+        [
+          510,
+          510,
+          "mechanically-enforceable",
+          "Instrument scan count across many results to reject per-result backscan."
+        ],
+        [
+          511,
+          511,
+          "mechanically-enforceable",
+          "Exact serialization test omits view field."
+        ],
+        [
+          513,
+          513,
+          "mechanically-enforceable",
+          "Confirm actual named Host spec owns page, continuity/error behaviors; test selection can be generated."
+        ],
+        [
+          517,
+          517,
+          "mechanically-enforceable",
+          "Raw replace/prepend/append entries fixture independent of views."
+        ],
+        [
+          518,
+          518,
+          "mechanically-enforceable",
+          "Chat and Trajectory raw root call pairing matches snapshots."
+        ],
+        [
+          519,
+          519,
+          "mechanically-enforceable",
+          "Nested tree preserves exact dispatch topology through replay."
+        ],
+        [
+          520,
+          520,
+          "mechanically-enforceable",
+          "Result-only fixture retains generic fallback."
+        ],
+        [
+          521,
+          521,
+          "mechanically-enforceable",
+          "Synthetic interruption must not acquire view companion."
+        ],
+        [
+          522,
+          522,
+          "mechanically-enforceable",
+          "Identity regression checks rebuild, prepend and append."
+        ],
+        [
+          526,
+          526,
+          "mechanically-enforceable",
+          "Unit fixture terminal derives exact props from raw args/content."
+        ],
+        [
+          527,
+          527,
+          "mechanically-enforceable",
+          "Diff fixture intended/applied results use raw metadata."
+        ],
+        [
+          528,
+          528,
+          "mechanically-enforceable",
+          "Read line fixture validates matching structured meta and envelope."
+        ],
+        [
+          529,
+          529,
+          "mechanically-enforceable",
+          "Search fixture derives grouping/recovery from raw Meta/Content."
+        ],
+        [
+          530,
+          530,
+          "mechanically-enforceable",
+          "Web fixture derives source list/fetch summary from raw fields."
+        ],
+        [
+          531,
+          531,
+          "mechanically-enforceable",
+          "Parameterized unknown/malformed/error/orphan/missing-meta cases remain Generic."
+        ],
+        [
+          532,
+          532,
+          "mechanically-enforceable",
+          "Parent/no parent fixtures preserve terminal equivalence versus nonterminal restrictions."
+        ],
+        [
+          533,
+          533,
+          "mechanically-enforceable",
+          "Compare all supported same-block card fields across Chat/Details."
+        ],
+        [
+          537,
+          537,
+          "mechanically-enforceable",
+          "Successful write/edit regression checks exact file_path."
+        ],
+        [
+          538,
+          538,
+          "mechanically-enforceable",
+          "Editor mutation regression checks create/replace/insert each maps path."
+        ],
+        [
+          539,
+          539,
+          "mechanically-enforceable",
+          "Read-only editor view produces no path."
+        ],
+        [
+          540,
+          540,
+          "mechanically-enforceable",
+          "Bad args/failure/interruption/orphan all keep deliverables empty."
+        ],
+        [
+          541,
+          541,
+          "mechanically-enforceable",
+          "Duplicate and post-closing settlement fixtures preserve ordering/cutoff."
+        ],
+        [
+          545,
+          545,
+          "mechanically-enforceable",
+          "Replay existing five card browser goldens without updates."
+        ],
+        [
+          546,
+          546,
+          "mechanically-enforceable",
+          "Check tree/Details/Trajectory/Deliverables visible semantics in same deterministic fixture."
+        ],
+        [
+          547,
+          547,
+          "mechanically-enforceable",
+          "Actual Host transport must drive same built Client views, not only RemoteMock snapshots."
+        ],
+        [
+          548,
+          548,
+          "mechanically-enforceable",
+          "Compare mock and live Host using identical Client paths."
+        ],
+        [
+          549,
+          549,
+          "mechanically-enforceable",
+          "Minimal preset fixture independently asserts persistent shell handling."
+        ],
+        [
+          553,
+          553,
+          "mechanically-enforceable",
+          "Production source search or type gate can reject obsolete view names."
+        ],
+        [
+          554,
+          554,
+          "mechanically-enforceable",
+          "History import/call check detects obsolete presenter lookup and backscan references."
+        ],
+        [
+          555,
+          555,
+          "mechanically-enforceable",
+          "Client Conversation boundary rejects Host presenter types."
+        ],
+        [
+          556,
+          556,
+          "mechanically-enforceable",
+          "Client derivative static test rejects legacy callView/resultView property reads."
+        ],
+        [
+          557,
+          557,
+          "mechanically-enforceable",
+          "Fixture import and shape validation forbids handwritten presenter mirrors."
+        ],
+        [
+          558,
+          558,
+          "code-restatement",
+          "Host APIs/types own retained presentCall/presentResult and presentationMeta."
+        ],
+        [
+          559,
+          559,
+          "mechanically-enforceable",
+          "Registry and wire schema checks guard against secondary presentation carriers."
+        ],
+        [
+          560,
+          560,
+          "mechanically-enforceable",
+          "Run generated protocol/dependency freshness rather than maintain copies."
+        ],
+        [
+          564,
+          564,
+          "mechanically-enforceable",
+          "Checks selector can map touched features to required evidence without repeated checklist."
+        ],
+        [
+          566,
+          566,
+          "mechanically-enforceable",
+          "Select focused Host journal and transport suite by changed modules."
+        ],
+        [
+          567,
+          567,
+          "mechanically-enforceable",
+          "Run Chat and Trajectory Definition unit suites when shared pairing contract changes."
+        ],
+        [
+          568,
+          568,
+          "mechanically-enforceable",
+          "Select Client model, tree/details and row fixture suites by affected card kinds."
+        ],
+        [
+          569,
+          569,
+          "mechanically-enforceable",
+          "Run produced-file tests separately from visual card fixtures."
+        ],
+        [
+          570,
+          570,
+          "mechanically-enforceable",
+          "Compose raw Remote mock into built Client runtime test."
+        ],
+        [
+          571,
+          571,
+          "mechanically-enforceable",
+          "Compiler checks required Host and Client typefaces."
+        ],
+        [
+          572,
+          572,
+          "mechanically-enforceable",
+          "Lint and duplication command belong in CI selection."
+        ],
+        [
+          573,
+          573,
+          "mechanically-enforceable",
+          "Coverage thresholds can be checked per touched source; no claim of current pass."
+        ],
+        [
+          574,
+          574,
+          "mechanically-enforceable",
+          "Replay Web goldens in deterministic CI, disallow refreshing during equivalent migration."
+        ],
+        [
+          575,
+          575,
+          "mechanically-enforceable",
+          "Generated Remote schema/type compile checks can be mandatory."
+        ],
+        [
+          576,
+          576,
+          "mechanically-enforceable",
+          "Documentation sync freshness baked into CI."
+        ],
+        [
+          577,
+          577,
+          "mechanically-enforceable",
+          "Whitespace diff check is mechanical."
+        ],
+        [
+          581,
+          581,
+          "mechanically-enforceable",
+          "Host journal probe verifies no Tools or presenter scope access."
+        ],
+        [
+          582,
+          582,
+          "mechanically-enforceable",
+          "Performance regression can detect callId backscan, extra cache or clone request."
+        ],
+        [
+          583,
+          583,
+          "mechanically-enforceable",
+          "Wire shape test raw no view."
+        ],
+        [
+          584,
+          584,
+          "mechanically-enforceable",
+          "Regression fixture verifies unchanged format and durable parser contract."
+        ],
+        [
+          585,
+          585,
+          "mechanically-enforceable",
+          "Transport equality fixture should compare lossless value and encoding where byte identity promised."
+        ],
+        [
+          586,
+          586,
+          "mechanically-enforceable",
+          "Conversation build fixture uses raw-only inputs."
+        ],
+        [
+          587,
+          587,
+          "mechanically-enforceable",
+          "Type negative checks forbid Host renderer fields in ToolCallBlock."
+        ],
+        [
+          588,
+          588,
+          "mechanically-enforceable",
+          "Model fixture checks raw block/path inputs and exact child restriction matrix."
+        ],
+        [
+          589,
+          589,
+          "mechanically-enforceable",
+          "Generic and business renderer goldens compare preserved behavior."
+        ],
+        [
+          590,
+          590,
+          "mechanically-enforceable",
+          "Deliverables unit test must not import render intent and should preserve paths."
+        ],
+        [
+          591,
+          591,
+          "mechanically-enforceable",
+          "Behavioral snapshot with first-party fixtures compares links/order/visibility/expanded states."
+        ],
+        [
+          592,
+          592,
+          "mechanically-enforceable",
+          "Failure matrix assures malformed/missing/error/orphan/unknown use safe fallback."
+        ],
+        [
+          593,
+          593,
+          "mechanically-enforceable",
+          "Nested eligibility matrix checks terminal exception and flattened nonterminals."
+        ],
+        [
+          594,
+          594,
+          "mechanically-enforceable",
+          "Integration compares panel/Chat/Trajectory outcomes on same raw case."
+        ],
+        [
+          595,
+          595,
+          "mechanically-enforceable",
+          "Retain existing expected outputs for clean equivalence replay."
+        ],
+        [
+          596,
+          596,
+          "mechanically-enforceable",
+          "API compatibility check must keep Host presenter exports and tests."
+        ],
+        [
+          597,
+          597,
+          "mechanically-enforceable",
+          "ACP fixture compares original automation output after raw journal changes."
+        ],
+        [
+          598,
+          598,
+          "mechanically-enforceable",
+          "Graph/type checks no downstream view field or registry."
+        ],
+        [
+          599,
+          599,
+          "mechanically-enforceable",
+          "Scale test event visits independent of historical tool-result count multiplicative effect."
+        ],
+        [
+          600,
+          600,
+          "mechanically-enforceable",
+          "Transport size guard can compare payload metadata not duplicated."
+        ],
+        [
+          606,
+          606,
+          "judgment",
+          "A lookup map might improve asymptotics without solving split ownership; record why rejected."
+        ],
+        [
+          610,
+          610,
+          "judgment",
+          "A second presenter API would duplicate keyed slot lifecycle and require extra conversion; explicit design trade-off."
+        ],
+        [
+          614,
+          614,
+          "judgment",
+          "Conversation neutrality is reason to reject card DTO factory in assembler."
+        ],
+        [
+          618,
+          618,
+          "judgment",
+          "Lossless structured facts cannot be inferred from mutable display wording; maintain a narrow metadata contract."
+        ],
+        [
+          622,
+          622,
+          "judgment",
+          "Persisting canonical values increases durable exposure and size, not justified for rendering."
+        ],
+        [
+          626,
+          626,
+          "judgment",
+          "Retaining Host presenters is deliberate scope; deletion requires a separate consumer audit."
+        ],
+        [
+          630,
+          630,
+          "mechanically-enforceable",
+          "Browser dependency test blocks Node/FS/subprocess/provider modules in Client artifact."
+        ],
+        [
+          634,
+          634,
+          "judgment",
+          "On-demand presenter RPC adds network fanout and still requires original authority/context resolution."
+        ],
+        [
+          638,
+          638,
+          "judgment",
+          "Separate migration parity from feature enhancement; nested terminal exception is narrow."
+        ],
+        [
+          642,
+          642,
+          "mechanically-enforceable",
+          "Release integration must fail if Transport removes view before Client supports equivalent card/Deliverables paths."
+        ],
+        [
+          646,
+          646,
+          "judgment",
+          "Recognize retained parallel Host and Client derivations as compatibility cost, with owner-specific evidence."
+        ],
+        [
+          650,
+          650,
+          "judgment",
+          "Host presenter and Web card intentionally serve different audiences, so respective tests are not substitutes."
+        ],
+        [
+          654,
+          654,
+          "mechanically-enforceable",
+          "Raw name visibility only; fixture ambiguous provider/args must safely degrade without adding extra wire metadata."
+        ],
+        [
+          658,
+          658,
+          "mechanically-enforceable",
+          "Runtime validators should reject unknown old/malformed arrays/objects before invoking UI components."
+        ],
+        [
+          662,
+          662,
+          "judgment",
+          "Correct fix for absent cold projection is composition ownership, not resurrecting history preset mounting."
+        ],
+        [
+          666,
+          666,
+          "mechanically-enforceable",
+          "Import guard keeps derivation out of both Chat/Trajectory pairing Definitions."
+        ],
+        [
+          670,
+          670,
+          "mechanically-enforceable",
+          "Pin mutation parser compatibility against first-party args and independent chip/link tests."
+        ],
+        [
+          674,
+          674,
+          "mechanically-enforceable",
+          "Require real Host integration alongside raw mock snapshot, which cannot prove transport path."
+        ],
+        [
+          678,
+          678,
+          "judgment",
+          "Owner-approved visual differences only; don't rebaseline unexpected regressions."
+        ],
+        [
+          682,
+          682,
+          "mechanically-enforceable",
+          "Synchronize generated dependency/protocol docs; preserve explicit split by owner."
+        ],
+        [
+          686,
+          686,
+          "mechanically-enforceable",
+          "Wire fixture tests one raw envelope and rejects dual-writing/negotiation paths."
+        ],
+        [
+          690,
+          690,
+          "judgment",
+          "Supersession note clarifies terminal-child exception without expanding nonterminal scope."
+        ],
+        [
+          692,
+          692,
+          "judgment",
+          "Historical ownership survives earlier assumption about receipt of Host views."
+        ],
+        [
+          694,
+          694,
+          "judgment",
+          "Single Slot architecture decision remains in effect after earlier registry removal."
+        ],
+        [
+          696,
+          696,
+          "judgment",
+          "Document narrow consumer scope of retained Host render-intent API."
+        ],
+        [
+          698,
+          698,
+          "judgment",
+          "Transport decision reference distinguishes independent projection baseline from transient view."
+        ],
+        [
+          700,
+          700,
+          "judgment",
+          "Coordination note preserves Conversation assembly vs presentation ownership."
+        ],
+        [
+          702,
+          702,
+          "code-restatement",
+          "Canonical tool output contract already persists presentationMeta as replayable fact."
+        ],
+        [
+          706,
+          706,
+          "judgment",
+          "Host presenter removal needs distinct scope and consumer evidence."
+        ],
+        [
+          707,
+          707,
+          "judgment",
+          "If product wants nonterminal PTC rich cards, require separate visual design and acceptance."
+        ],
+        [
+          708,
+          708,
+          "judgment",
+          "Third-party mutation demand needs real consumer before creating extension registry."
+        ],
+        [
+          709,
+          709,
+          "judgment",
+          "Distinct same-name renderer requires stable semantics-bearing identity without Host view transport."
+        ],
+        [
+          710,
+          710,
+          "mechanically-enforceable",
+          "Use immutable-block microbenchmark and no-window-scan count if performance needs objective check."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-23-client-derived-tool-presentation.zh.md",
+      "blob": "6ba3e040bd77899d9a52df28189d8a49995978bb",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Literal implemented status is shared across locales and is timeline metadata, not validation evidence."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Chinese page's reverse English locale link is navigation only."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "说明把历史读路径与临时卡片解耦的理由；不是某条可执行操作。"
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "用工具密集页增加事件计数，验证读取不会按 callId 反复寻找已存在调用。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "对包含 read/diff/search/web 元数据的原始日志比较传输大小，不准附送重复结构。"
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Client 现有 ui-chat 和 ui-tool 分别拥有组装事实及按工具键呈现。"
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "拒绝两套 Web 展示解释属于所有权架构取舍。"
+        ],
+        [
+          19,
+          19,
+          "needs-review",
+          "未独立查证所有发布组合均无生产 TUI；保留 Host API 与传输变更确实应分开。"
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "同一原始输入断言原卡片、交互与 PTC 树输出不变，wire 不再含 view。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "中文链接把三个例外限定为已批准的改动；例外不应放宽其他卡片验收。"
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "监控 page/follow 不触碰 registry、scope、presenter 或工具参数解析，且仅返回验证过的事件。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "通过嵌套调用组装测试，将配对和稳定 Chat Node 与具体卡片 props 分离。"
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "ui-tool 的 model 来源包含原始工具事实、cwd 和 home；这些不需要 Host card DTO。"
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "检查只有现有 keyed slot；禁止发布第二 service/registry 或 wire renderer 结构。"
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "保留 Host API 的同时，以依赖图验证 Controller/Client 不调用或导入这些方法。"
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "对卡片直接缩窄 meta 的逻辑写 fixture，覆盖纯模型文字表达不了的事实。"
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "类别与决定只是表格栏目。"
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "字面分隔行没有独立的行为要求。"
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "类型检查确定已删字段和两个旧类型均无法由消费者引用。"
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "history.ts 导入/调用检查排除旧 presenter 查找、解析和回扫 helper。"
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "follow 测试不需要展示专用 openCalls 或后备扫描。"
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "分别对 Session 存储、Conversation 输入和 Tool block 断言无平行视图。"
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "五类 card model 源码已取用 raw block 和元数据。"
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Deliverables 测试只接受成功变更的名称和原始参数。"
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "保留的 Host 方法、类型及测试均属于独立 Host 契约。"
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "产出方的 metadata 合约与持久事件字段已经表达持久化边界。"
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "端到端 fixture 验证日志格式、订阅生命周期和节点身份未改。"
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "对现有 slot、回退、Chat/Details/Trajectory 结构保留快照。"
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "禁止第二 presenter service、registry 和 wire renderer ID 可以用类型与注册图查验。"
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "新增卡片或交互是独立产品变更，已列的本地化例外仅限对应三项。"
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "传输负向 fixture 验证不存在旧 view、版本协商和双写。"
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "SessionEvent 声明已列出调用名称、原始参数、结果及结构化错误。"
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "ToolOutputDefinition 项已声明持久 JSON 投影，不是 React 数据。"
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Host presenter 定义两类 view，Remote schema 不需要它们。"
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "Client card model 路径和消费组件可从 ui-tool 源码验证。"
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "区分专用卡片主体与通用行，细节归呈现所有者。"
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "对等以支持输入的可见结果与交互为准，不要求保留 TypeScript 中间调用。"
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "旧 Generic 输入不自动升格到新卡片是刻意限制迁移范围。"
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "工具 output 类型规定 schema、render 与可选 meta。"
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "成功结果类型包含工具规范 JSON value。"
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "运行时 fixture 断言先快照、验证并冻结，而非 presenter 再解释值。"
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "render 的输入与 ContentBlock[] 输出已有声明。"
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "顶层工具只在声明时生成有效 JSON 元数据。"
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "事件 fixture 检查模型内容和元数据同时进入结果日志。"
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "持久化负向测试排除两个 Host 视图对象。"
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "读取页的 Controller 实现选择 attached 或 persisted 事件。"
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "用混合工具/消息事件验证按追加来源的人类/助手消息切页。"
+        ],
+        [
+          89,
+          89,
+          "mechanically-enforceable",
+          "尾页基准走注册 projection，冷读使用 restore，热读取 snapshot。"
+        ],
+        [
+          90,
+          90,
+          "mechanically-enforceable",
+          "为单事件 envelope 做精确键检查。"
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "以竞态测试验证 listener 先于 catch-up，opening cursor 和连续事件帧顺序。"
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "page 与 follow 都用探针检查没有展示用 lookup、parse 或 call index。"
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Client 唯一连续事件窗口可由 prepend/append fixture 断言。"
+        ],
+        [
+          97,
+          97,
+          "code-restatement",
+          "SessionEventSource 输入输出已经是只有事件的 entry。"
+        ],
+        [
+          98,
+          98,
+          "mechanically-enforceable",
+          "Conversation reducer 可用 raw-only event fixture 驱动，不提供 companion。"
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Chat/Trajectory 共享 callId 语义且需要检查 PTC 子树顺序。"
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "RunningToolCall/ToolResultNode 类型维持原始事实与父节点信息。"
+        ],
+        [
+          101,
+          101,
+          "code-restatement",
+          "源码 ToolCallTree 使用 wire 名称在 keyed slot 分发。"
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "ui-tool 在 render site 计算组件 props，非 wire DTO。"
+        ],
+        [
+          106,
+          106,
+          "judgment",
+          "本地化的对象/生产者/消费者/决定表头仅用于导航。"
+        ],
+        [
+          107,
+          107,
+          "judgment",
+          "字面表格分隔行无声明。"
+        ],
+        [
+          108,
+          108,
+          "code-restatement",
+          "Host presenter 仍为可能存在的非 Client 调用者提供能力。"
+        ],
+        [
+          109,
+          109,
+          "mechanically-enforceable",
+          "真实 Remote 序列化测试应该证实 wire 不会产生 view。"
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Client model 类型负向用例排除 callView/resultView。"
+        ],
+        [
+          111,
+          111,
+          "code-restatement",
+          "工具执行侧生产持久 metadata，渲染方和结果事件使用。"
+        ],
+        [
+          112,
+          112,
+          "mechanically-enforceable",
+          "Mock 初始化只能提供 raw metadata，不能复制 presenter。"
+        ],
+        [
+          114,
+          114,
+          "needs-review",
+          "确认 ACP 不消费该视图不等同于证明仓库零生产 TUI；后者仍需独立组合审计。"
+        ],
+        [
+          118,
+          140,
+          "mechanically-enforceable",
+          "相同字面流程图可用执行假工具、观察 durable 事件并建立 Client 卡片的跨层 fixture 替代。"
+        ],
+        [
+          142,
+          142,
+          "judgment",
+          "canonical result 在内存时保留唯一持久投影是重要取舍；历史不再重复造视图。"
+        ],
+        [
+          146,
+          146,
+          "judgment",
+          "层/负责/不负责的栏目本身无运行规则。"
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "字面表格分隔行。"
+        ],
+        [
+          148,
+          148,
+          "mechanically-enforceable",
+          "工具 pipeline fixture 保证生成可回放字段，不选 Web 卡片。"
+        ],
+        [
+          149,
+          149,
+          "code-restatement",
+          "Session log 类型持久化事实而非临时呈现 DTO。"
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "Controller 对地址、权限、分页负责，测试禁止呈现 scope 或工具访问。"
+        ],
+        [
+          151,
+          151,
+          "mechanically-enforceable",
+          "Client Session 保持传输连续性，不需要知道卡片语义。"
+        ],
+        [
+          152,
+          152,
+          "code-restatement",
+          "Conversation tool 定义已经承载配对、lifecycle 和拓扑数据。"
+        ],
+        [
+          153,
+          153,
+          "code-restatement",
+          "ui-tool 包独占 card model 和 Generic fallback。"
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "检验业务插件只对自己的真实工具名提供 keyed renderer。"
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "Deliverables fixture 解析第一方 mutation 路径，不读取 Host render intent。"
+        ],
+        [
+          161,
+          161,
+          "code-restatement",
+          "Entry 的 SessionWireEvent 包装来自 wire 类型；非裸事件数组。"
+        ],
+        [
+          163,
+          163,
+          "code-restatement",
+          "SessionPage 的 events 数组类型已定义。"
+        ],
+        [
+          165,
+          165,
+          "code-restatement",
+          "Follow 类型保留 opening/event 二分。"
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "编译负例确认不保留两个旧 Session 视图类型或 view 字段。"
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "检查 Client connection barrel exports 不包含 Host presenter types。"
+        ],
+        [
+          171,
+          171,
+          "mechanically-enforceable",
+          "以自动生成 catalog 和 graph 代替手工维护收窄后类型。"
+        ],
+        [
+          175,
+          175,
+          "code-restatement",
+          "name 是持久工具调用事件的字段。"
+        ],
+        [
+          176,
+          176,
+          "code-restatement",
+          "args 仍保存模型的原始 JSON 字符串，不在传输前重写。"
+        ],
+        [
+          177,
+          177,
+          "code-restatement",
+          "结果的模型可见内容是 message.content。"
+        ],
+        [
+          178,
+          178,
+          "code-restatement",
+          "结构化失败信息保留在 error。"
+        ],
+        [
+          179,
+          179,
+          "code-restatement",
+          "工具私有 meta 是持久结果字段，不是 view。"
+        ],
+        [
+          180,
+          180,
+          "mechanically-enforceable",
+          "验证卡片渲染前后日志相同。"
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "持久 schema 排除 renderer 与实现 ID。"
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "用旧持久 fixture 验证无需迁移。"
+        ],
+        [
+          186,
+          186,
+          "judgment",
+          "保留 meta 的理由是 canonical value 不持久化，不能之后从文本重建。"
+        ],
+        [
+          188,
+          188,
+          "mechanically-enforceable",
+          "Read 测试保留位置、行数及语言。"
+        ],
+        [
+          189,
+          189,
+          "mechanically-enforceable",
+          "Diff 测试保留应用后的上下文 hunks。"
+        ],
+        [
+          190,
+          190,
+          "mechanically-enforceable",
+          "Search 测试保留分组、总数及截断。"
+        ],
+        [
+          191,
+          191,
+          "mechanically-enforceable",
+          "Web Search 测试保留来源及 answer。"
+        ],
+        [
+          192,
+          192,
+          "mechanically-enforceable",
+          "Fetch 测试保留最终地址、状态及截断。"
+        ],
+        [
+          194,
+          194,
+          "mechanically-enforceable",
+          "元数据缩窄需本地执行，不更名字段。"
+        ],
+        [
+          198,
+          198,
+          "mechanically-enforceable",
+          "验证冷/热历史用 restore/snapshot，不额外挂载 preset。"
+        ],
+        [
+          200,
+          200,
+          "mechanically-enforceable",
+          "跟随流竞态检查 listener-first 与完整清理。"
+        ],
+        [
+          202,
+          202,
+          "mechanically-enforceable",
+          "静态排除旧 helper/展示 state，协议测试保留授权与游标。"
+        ],
+        [
+          204,
+          204,
+          "judgment",
+          "内联或 helper 命名不改变历史契约。"
+        ],
+        [
+          206,
+          206,
+          "mechanically-enforceable",
+          "检查清单及 project refs 排除呈现依赖。"
+        ],
+        [
+          210,
+          210,
+          "mechanically-enforceable",
+          "page 探针统计工具相关工作为零。"
+        ],
+        [
+          211,
+          211,
+          "mechanically-enforceable",
+          "增加结果数时不增加既有页面重复访问。"
+        ],
+        [
+          212,
+          212,
+          "mechanically-enforceable",
+          "follow 无展示索引可做 state fixture。"
+        ],
+        [
+          213,
+          213,
+          "mechanically-enforceable",
+          "工具服务 proxy 探针应从不触发。"
+        ],
+        [
+          214,
+          214,
+          "mechanically-enforceable",
+          "未就绪 presenter scope 不应阻塞历史。"
+        ],
+        [
+          215,
+          215,
+          "mechanically-enforceable",
+          "参数 JSON parse 探针历史调用数为零。"
+        ],
+        [
+          216,
+          216,
+          "mechanically-enforceable",
+          "检查无 tool view JSON clone。"
+        ],
+        [
+          217,
+          217,
+          "mechanically-enforceable",
+          "wire 序列化断言无 meta 副本。"
+        ],
+        [
+          218,
+          218,
+          "mechanically-enforceable",
+          "单卡 event-window 扫描计数为零。"
+        ],
+        [
+          219,
+          219,
+          "mechanically-enforceable",
+          "只有对应不可变块变化才重复派生。"
+        ],
+        [
+          223,
+          223,
+          "mechanically-enforceable",
+          "安装/前插/追加包含原始事件与游标，无 views。"
+        ],
+        [
+          225,
+          225,
+          "mechanically-enforceable",
+          "验证输入只有 event，身份及 publication cadence 保持。"
+        ],
+        [
+          227,
+          227,
+          "mechanically-enforceable",
+          "两种 Definition 用原始数据 fixture，不读 view。"
+        ],
+        [
+          229,
+          229,
+          "code-restatement",
+          "配对身份为 callId。"
+        ],
+        [
+          230,
+          230,
+          "code-restatement",
+          "Tool name 来自 raw event。"
+        ],
+        [
+          231,
+          231,
+          "code-restatement",
+          "Raw arguments 不在 Conversation 中先呈现。"
+        ],
+        [
+          232,
+          232,
+          "code-restatement",
+          "位置时间字段由日志携带。"
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "原始结果正文进入 block。"
+        ],
+        [
+          234,
+          234,
+          "code-restatement",
+          "错误标志和结构化错误已由类型定义。"
+        ],
+        [
+          235,
+          235,
+          "code-restatement",
+          "持久 metadata 保持原样。"
+        ],
+        [
+          236,
+          236,
+          "mechanically-enforceable",
+          "父子拓扑做混合 dispatch replay 测试。"
+        ],
+        [
+          237,
+          237,
+          "mechanically-enforceable",
+          "合成中断结果固定可见状态。"
+        ],
+        [
+          239,
+          239,
+          "mechanically-enforceable",
+          "RunningToolCall 类型排除 callView。"
+        ],
+        [
+          241,
+          241,
+          "mechanically-enforceable",
+          "ToolResultNode 排除双 view 字段。"
+        ],
+        [
+          243,
+          243,
+          "mechanically-enforceable",
+          "Type 门禁不准用通用展示字段填补删除项。"
+        ],
+        [
+          247,
+          247,
+          "mechanically-enforceable",
+          "嵌套终端保持 root 资格，非终端回退。"
+        ],
+        [
+          249,
+          249,
+          "mechanically-enforceable",
+          "父 ID 保留于 child 且 root 不新增，模型门禁按四类。"
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "相同 block 跨渲染一致，不再加入 placement。"
+        ],
+        [
+          253,
+          253,
+          "mechanically-enforceable",
+          "子调用验证实际工具名 keyed 分发，不误伤业务 renderer。"
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "无配对 call 保持 null，不额外 RPC 或猜名字。"
+        ],
+        [
+          259,
+          259,
+          "mechanically-enforceable",
+          "仅有元数据的孤儿也不能自动升格。"
+        ],
+        [
+          261,
+          261,
+          "mechanically-enforceable",
+          "更早页补回 call 头后重放已有卡片。"
+        ],
+        [
+          265,
+          265,
+          "mechanically-enforceable",
+          "JSON 解析故障必须在组件边界前回退。"
+        ],
+        [
+          267,
+          267,
+          "mechanically-enforceable",
+          "相同 callId 跨 Session 无共享缓存，块内可复用。"
+        ],
+        [
+          269,
+          269,
+          "mechanically-enforceable",
+          "检查本地薄 parser 无 Host validator 依赖。"
+        ],
+        [
+          271,
+          271,
+          "mechanically-enforceable",
+          "合法结果等价，坏旧输入只保证安全回退。"
+        ],
+        [
+          275,
+          275,
+          "mechanically-enforceable",
+          "共享 helper 直接返回 props，禁止再造中间 union。"
+        ],
+        [
+          277,
+          277,
+          "mechanically-enforceable",
+          "静态限制 tool-name 分支所在层。"
+        ],
+        [
+          279,
+          279,
+          "mechanically-enforceable",
+          "未知工具 Generic 显示原始事实和错误。"
+        ],
+        [
+          283,
+          283,
+          "code-restatement",
+          "toolRowModel 源码以原始参数/结果和路径事实为输入。"
+        ],
+        [
+          285,
+          285,
+          "mechanically-enforceable",
+          "断言七类通用分类。"
+        ],
+        [
+          286,
+          286,
+          "mechanically-enforceable",
+          "标题 fixture 覆盖默认及专用。"
+        ],
+        [
+          287,
+          287,
+          "mechanically-enforceable",
+          "验证摘要优先级及单行裁切。"
+        ],
+        [
+          288,
+          288,
+          "mechanically-enforceable",
+          "多个 query 用逗号连接。"
+        ],
+        [
+          289,
+          289,
+          "mechanically-enforceable",
+          "验证 cwd 路径相对和 home 简写。"
+        ],
+        [
+          290,
+          290,
+          "mechanically-enforceable",
+          "点击传递原始文件路径。"
+        ],
+        [
+          291,
+          291,
+          "mechanically-enforceable",
+          "可解析 JSON 美化，余者原样回退。"
+        ],
+        [
+          292,
+          292,
+          "mechanically-enforceable",
+          "结果展平和错误 fallback 都做 fixture。"
+        ],
+        [
+          293,
+          293,
+          "mechanically-enforceable",
+          "四类通用行状态分别断言。"
+        ],
+        [
+          295,
+          295,
+          "mechanically-enforceable",
+          "无 Host generic 属性仍有相同 Web 行。"
+        ],
+        [
+          297,
+          297,
+          "mechanically-enforceable",
+          "固定 terminal-card anchor 是导航数据。"
+        ],
+        [
+          300,
+          300,
+          "mechanically-enforceable",
+          "原始终端 props 不以 parentCallId 区分；后台独立例外。"
+        ],
+        [
+          302,
+          302,
+          "judgment",
+          "终端表格栏标题不承载策略。"
+        ],
+        [
+          303,
+          303,
+          "judgment",
+          "格式分隔无独立要求。"
+        ],
+        [
+          304,
+          304,
+          "mechanically-enforceable",
+          "前台 running 显示 prompt、描述、cwd 和状态。"
+        ],
+        [
+          305,
+          305,
+          "mechanically-enforceable",
+          "前台成功显示输出及退出信息。"
+        ],
+        [
+          306,
+          306,
+          "mechanically-enforceable",
+          "后台 Start/ack 保持命令而不显示任务状态。"
+        ],
+        [
+          307,
+          307,
+          "mechanically-enforceable",
+          "执行错误保留 Generic IN/OUT。"
+        ],
+        [
+          308,
+          308,
+          "mechanically-enforceable",
+          "持久 shell running 有 prompt。"
+        ],
+        [
+          309,
+          309,
+          "mechanically-enforceable",
+          "持久 shell 完成保持展开通用输出。"
+        ],
+        [
+          310,
+          310,
+          "mechanically-enforceable",
+          "前台终端发送保留 prompt 和输出。"
+        ],
+        [
+          311,
+          311,
+          "mechanically-enforceable",
+          "后台/错误终端发送为 Generic。"
+        ],
+        [
+          312,
+          312,
+          "mechanically-enforceable",
+          "用相同 eligibility 矩阵检查 PTC child。"
+        ],
+        [
+          314,
+          314,
+          "mechanically-enforceable",
+          "前台标记解析、后台 ack 跳过、spill 回退和正文保留均可验收。"
+        ],
+        [
+          316,
+          316,
+          "mechanically-enforceable",
+          "描述优先级与多平台 cwd 路径解析需测试。"
+        ],
+        [
+          318,
+          318,
+          "mechanically-enforceable",
+          "工具输入/id 原文，fallback/label 跟随 locale。"
+        ],
+        [
+          320,
+          320,
+          "mechanically-enforceable",
+          "遇同名未知 provider 泛化回退，不能猜。"
+        ],
+        [
+          322,
+          322,
+          "mechanically-enforceable",
+          "保留 ANSI、光标、宽字、限制、复制和辅助语义。"
+        ],
+        [
+          326,
+          326,
+          "judgment",
+          "Diff 矩阵表头只做导航。"
+        ],
+        [
+          327,
+          327,
+          "judgment",
+          "分隔符无行为主张。"
+        ],
+        [
+          328,
+          328,
+          "mechanically-enforceable",
+          "运行 write 由路径/content 构造新增预览。"
+        ],
+        [
+          329,
+          329,
+          "mechanically-enforceable",
+          "运行 edit 用 old/new 字符串构造替换。"
+        ],
+        [
+          330,
+          330,
+          "mechanically-enforceable",
+          "Editor create 以 path/file_text 构造新增。"
+        ],
+        [
+          331,
+          331,
+          "mechanically-enforceable",
+          "Editor replace 用 old_str/new_str 对比。"
+        ],
+        [
+          332,
+          332,
+          "mechanically-enforceable",
+          "成功用实际 metadata hunks。"
+        ],
+        [
+          333,
+          333,
+          "mechanically-enforceable",
+          "Editor 完成测试 Generic，不新增支持。"
+        ],
+        [
+          334,
+          334,
+          "mechanically-enforceable",
+          "Write create 或空坏 meta 时走原参数 fallback。"
+        ],
+        [
+          335,
+          335,
+          "mechanically-enforceable",
+          "坏 args/meta、错误或 child 返回 Generic。"
+        ],
+        [
+          337,
+          337,
+          "mechanically-enforceable",
+          "结果优先、null oldText、链接与八行/全高差别均做 fixture。"
+        ],
+        [
+          341,
+          341,
+          "mechanically-enforceable",
+          "Read 先摘要，结算须单一匹配 envelope 和合法 meta。"
+        ],
+        [
+          343,
+          343,
+          "mechanically-enforceable",
+          "Read 缺失、坏值、orphan、error、child 等回退，路径/行数不变。"
+        ],
+        [
+          345,
+          345,
+          "mechanically-enforceable",
+          "Generic 读取原文而不是 Host ReadResultView。"
+        ],
+        [
+          349,
+          349,
+          "mechanically-enforceable",
+          "Search running 摘要，成功分别消费 matches/paths。"
+        ],
+        [
+          351,
+          351,
+          "mechanically-enforceable",
+          "检查行结构、计数及空值有效，其他负例使用 Generic。"
+        ],
+        [
+          353,
+          353,
+          "mechanically-enforceable",
+          "只在截断展示恢复 locator，并保留原展开/行数规则。"
+        ],
+        [
+          357,
+          357,
+          "mechanically-enforceable",
+          "Web 两种卡片以各自 meta 形状测试。"
+        ],
+        [
+          359,
+          359,
+          "mechanically-enforceable",
+          "逐来源验证并只连接 HTTP(S)，坏/孤儿/嵌套等回退。"
+        ],
+        [
+          361,
+          361,
+          "mechanically-enforceable",
+          "对比 Web 来源顺序、标签、状态、截断及详情正文。"
+        ],
+        [
+          365,
+          365,
+          "mechanically-enforceable",
+          "Todo completed/active 由原始参数计算，回放验证。"
+        ],
+        [
+          366,
+          366,
+          "mechanically-enforceable",
+          "Question fixture 验证等待、回答、取消和中止状态。"
+        ],
+        [
+          367,
+          367,
+          "mechanically-enforceable",
+          "Skill 名称/状态用原始调用结果回放固定。"
+        ],
+        [
+          368,
+          368,
+          "mechanically-enforceable",
+          "Cordis fixture 从原始事件与自有 Client service 派生，不需 Host presenter。"
+        ],
+        [
+          369,
+          369,
+          "mechanically-enforceable",
+          "渲染注册次序、slot key 与已有 props 都可比对。"
+        ],
+        [
+          373,
+          373,
+          "judgment",
+          "Produced files 属业务事实，不应依赖卡片视觉定义。"
+        ],
+        [
+          375,
+          375,
+          "mechanically-enforceable",
+          "只用 root callId 和成功结果建 mutation candidate，探针不扫描完整窗口。"
+        ],
+        [
+          377,
+          377,
+          "judgment",
+          "Mutation 判定表列名仅做索引。"
+        ],
+        [
+          378,
+          378,
+          "judgment",
+          "表格分隔无可执行规则。"
+        ],
+        [
+          379,
+          379,
+          "mechanically-enforceable",
+          "确认成功 write 使用 file_path。"
+        ],
+        [
+          380,
+          380,
+          "mechanically-enforceable",
+          "确认成功 edit 使用 file_path。"
+        ],
+        [
+          381,
+          381,
+          "mechanically-enforceable",
+          "三个编辑器 mutation 动作都从 path 产出。"
+        ],
+        [
+          382,
+          382,
+          "mechanically-enforceable",
+          "编辑器 view 不产路径。"
+        ],
+        [
+          383,
+          383,
+          "mechanically-enforceable",
+          "没有既定 mutation 语义的工具不产路径。"
+        ],
+        [
+          385,
+          385,
+          "mechanically-enforceable",
+          "失败/坏输入/孤儿/迟到结果不产路径，第一次见到的顺序去重。"
+        ],
+        [
+          387,
+          387,
+          "judgment",
+          "明确拒绝隐性 Host presenter 业务能力；真实第三方需求需另外设计。"
+        ],
+        [
+          391,
+          391,
+          "mechanically-enforceable",
+          "RemoteMock schema 和依赖检查，不准手写 presenter 镜像。"
+        ],
+        [
+          393,
+          393,
+          "judgment",
+          "Fixture 表标题不是额外验收。"
+        ],
+        [
+          394,
+          394,
+          "judgment",
+          "静态 Markdown 分隔行。"
+        ],
+        [
+          395,
+          395,
+          "mechanically-enforceable",
+          "终端测试素材须保留 raw args 和真实状态 marker。"
+        ],
+        [
+          396,
+          396,
+          "mechanically-enforceable",
+          "Diff 素材保存参数和 meta.diffs。"
+        ],
+        [
+          397,
+          397,
+          "mechanically-enforceable",
+          "Read 素材含 path、offset、lines、total、lang。"
+        ],
+        [
+          398,
+          398,
+          "mechanically-enforceable",
+          "Search 素材覆盖两种 shape 与截断项。"
+        ],
+        [
+          399,
+          399,
+          "mechanically-enforceable",
+          "Web 素材覆盖搜索和抓取各自事实。"
+        ],
+        [
+          400,
+          400,
+          "mechanically-enforceable",
+          "Generic fixture 的四类原始字段可按 schema 校验。"
+        ],
+        [
+          402,
+          402,
+          "mechanically-enforceable",
+          "Mock 浏览器与真实 Host 网络各做测试，生产导入不能被 mock 替代。"
+        ],
+        [
+          406,
+          406,
+          "judgment",
+          "重构不能单方面刷新视觉金样；产品变化应有独立证据。"
+        ],
+        [
+          408,
+          408,
+          "judgment",
+          "场景/应保留结果表头只导航。"
+        ],
+        [
+          409,
+          409,
+          "judgment",
+          "表格分隔符。"
+        ],
+        [
+          410,
+          410,
+          "mechanically-enforceable",
+          "未知 running 用 Generic 名称及摘要。"
+        ],
+        [
+          411,
+          411,
+          "mechanically-enforceable",
+          "未知 settled 有原始输出。"
+        ],
+        [
+          412,
+          412,
+          "mechanically-enforceable",
+          "坏参数不炸组件且显示 Generic。"
+        ],
+        [
+          413,
+          413,
+          "mechanically-enforceable",
+          "孤儿标题为 callId，不猜名称。"
+        ],
+        [
+          414,
+          414,
+          "mechanically-enforceable",
+          "中断行警告/停止状态可快照。"
+        ],
+        [
+          415,
+          415,
+          "mechanically-enforceable",
+          "前台终端四个显示项需比对。"
+        ],
+        [
+          416,
+          416,
+          "mechanically-enforceable",
+          "后台 Start/ack 和启动错误三个稳定样例。"
+        ],
+        [
+          417,
+          417,
+          "mechanically-enforceable",
+          "持久 shell 验证 running terminal/settled Generic。"
+        ],
+        [
+          418,
+          418,
+          "mechanically-enforceable",
+          "Terminal send 前台有效、后台和错误回退。"
+        ],
+        [
+          419,
+          419,
+          "mechanically-enforceable",
+          "Write/edit 对比 intended/applied/error。"
+        ],
+        [
+          420,
+          420,
+          "mechanically-enforceable",
+          "Read 对比摘要、成功卡片及 error。"
+        ],
+        [
+          421,
+          421,
+          "mechanically-enforceable",
+          "Search 对比分组、路径、截断恢复。"
+        ],
+        [
+          422,
+          422,
+          "mechanically-enforceable",
+          "Web 卡片与原始正文保持。"
+        ],
+        [
+          423,
+          423,
+          "mechanically-enforceable",
+          "四类单独业务 renderer 金样不改。"
+        ],
+        [
+          424,
+          424,
+          "mechanically-enforceable",
+          "PTC 子调用允许合格终端，不新增四类卡片。"
+        ],
+        [
+          425,
+          425,
+          "mechanically-enforceable",
+          "比较相同块的 Chat/Details 字段。"
+        ],
+        [
+          426,
+          426,
+          "mechanically-enforceable",
+          "Trajectory 维持选择、树、身份与详情。"
+        ],
+        [
+          427,
+          427,
+          "mechanically-enforceable",
+          "Deliverable chip/link 只来自成功 mutation。"
+        ],
+        [
+          431,
+          431,
+          "mechanically-enforceable",
+          "静态/运行时确认只有真实 wire tool name keyed slot。"
+        ],
+        [
+          433,
+          433,
+          "mechanically-enforceable",
+          "Renderer fixture 本地验证 raw args/meta，禁止查询 Host registry。"
+        ],
+        [
+          435,
+          435,
+          "mechanically-enforceable",
+          "重复注册抛错，缺 renderer 回退 Generic。"
+        ],
+        [
+          437,
+          437,
+          "judgment",
+          "会话局部 slot 差异不等同按 Host preset 选择 renderer。"
+        ],
+        [
+          441,
+          441,
+          "mechanically-enforceable",
+          "在消费点验证 wire JSON 用量。"
+        ],
+        [
+          442,
+          442,
+          "mechanically-enforceable",
+          "非法 JSON 要 Generic。"
+        ],
+        [
+          443,
+          443,
+          "mechanically-enforceable",
+          "已知工具缺字段也 Generic。"
+        ],
+        [
+          444,
+          444,
+          "mechanically-enforceable",
+          "唯成功 write 由参数保留整文件 diff；其余坏 meta 回退。"
+        ],
+        [
+          445,
+          445,
+          "mechanically-enforceable",
+          "有效 meta 不能把 error 节点变成成功卡片。"
+        ],
+        [
+          446,
+          446,
+          "mechanically-enforceable",
+          "无 call 头不根据内容推导 args/name。"
+        ],
+        [
+          447,
+          447,
+          "mechanically-enforceable",
+          "追加不识别 metadata 字段不影响呈现。"
+        ],
+        [
+          448,
+          448,
+          "mechanically-enforceable",
+          "未知 variant 对旧 Client 安全降级。"
+        ],
+        [
+          449,
+          449,
+          "mechanically-enforceable",
+          "解析失败在 helper 内处理，不触发 React 边界。"
+        ],
+        [
+          450,
+          450,
+          "mechanically-enforceable",
+          "人为抛错的 keyed renderer 保持 slot 级隔离。"
+        ],
+        [
+          454,
+          454,
+          "judgment",
+          "选择不保留 Host definition identity 的设计代价，不能用名字推断。"
+        ],
+        [
+          456,
+          456,
+          "mechanically-enforceable",
+          "同名两种 Shell 用不同原始事实识别，坏或自定义模糊输入回退。"
+        ],
+        [
+          458,
+          458,
+          "judgment",
+          "第三方呈现身份是未来设计，不恢复每页计算。"
+        ],
+        [
+          464,
+          464,
+          "mechanically-enforceable",
+          "精确类型测试确认 entry 只有 raw event。"
+        ],
+        [
+          465,
+          465,
+          "mechanically-enforceable",
+          "静态导出排除两个旧类型。"
+        ],
+        [
+          466,
+          466,
+          "mechanically-enforceable",
+          "历史层检查没有展示函数、依赖或额外状态。"
+        ],
+        [
+          467,
+          467,
+          "mechanically-enforceable",
+          "地址、分页流和投影仍经 Session owner 测试。"
+        ],
+        [
+          468,
+          468,
+          "mechanically-enforceable",
+          "Host 侧直接校验 raw journal，不仅依赖 Web。"
+        ],
+        [
+          472,
+          472,
+          "mechanically-enforceable",
+          "Session 型别/状态无 views 数组。"
+        ],
+        [
+          473,
+          473,
+          "mechanically-enforceable",
+          "事件 source 的三类 delta 保持一致。"
+        ],
+        [
+          474,
+          474,
+          "mechanically-enforceable",
+          "运输与测试支持均采用原始 entry 类型。"
+        ],
+        [
+          475,
+          475,
+          "mechanically-enforceable",
+          "事件引用未更新时保持稳定。"
+        ],
+        [
+          479,
+          479,
+          "mechanically-enforceable",
+          "输入/块型别不含 view。"
+        ],
+        [
+          480,
+          480,
+          "mechanically-enforceable",
+          "两套 Definition 直接回放 raw events。"
+        ],
+        [
+          481,
+          481,
+          "mechanically-enforceable",
+          "对比配对、Context 重放和 target 快照。"
+        ],
+        [
+          482,
+          482,
+          "mechanically-enforceable",
+          "子节点保留实际 parent ID，不为呈现加 placement。"
+        ],
+        [
+          486,
+          486,
+          "mechanically-enforceable",
+          "卡片测试仅提供 raw block/meta。"
+        ],
+        [
+          487,
+          487,
+          "mechanically-enforceable",
+          "两个 render site 用同 helper 并比对 props。"
+        ],
+        [
+          488,
+          488,
+          "mechanically-enforceable",
+          "Fallback 与 keyed dispatch 现有行为可回归。"
+        ],
+        [
+          489,
+          489,
+          "mechanically-enforceable",
+          "第一方路径提取按 mutation args fixture。"
+        ],
+        [
+          493,
+          493,
+          "mechanically-enforceable",
+          "Fixture 按 schema 只发原始事件及 meta。"
+        ],
+        [
+          494,
+          494,
+          "mechanically-enforceable",
+          "README/JSDoc 与实际传输类型可用 doc-sync 排查漂移。"
+        ],
+        [
+          495,
+          495,
+          "mechanically-enforceable",
+          "Web cookbook 示例可移入编译 fixture。"
+        ],
+        [
+          496,
+          496,
+          "judgment",
+          "决策 owner 和旧 Host note 的关系属于历史索引。"
+        ],
+        [
+          497,
+          497,
+          "mechanically-enforceable",
+          "类型、配对文档和生成引用应纳入 freshness。"
+        ],
+        [
+          503,
+          503,
+          "mechanically-enforceable",
+          "page 返回连续原始 entry 的直接验收。"
+        ],
+        [
+          504,
+          504,
+          "mechanically-enforceable",
+          "follow 按 opening cursor/连续事件检查。"
+        ],
+        [
+          505,
+          505,
+          "mechanically-enforceable",
+          "移除 Tools 服务后比较两条读路径。"
+        ],
+        [
+          506,
+          506,
+          "mechanically-enforceable",
+          "冷读 probe 禁止调用 preset 挂载。"
+        ],
+        [
+          507,
+          507,
+          "mechanically-enforceable",
+          "尾页投影由注册组合决定，与历史 setup 无关。"
+        ],
+        [
+          508,
+          508,
+          "mechanically-enforceable",
+          "会话地址、权限和消息分页边界受 Host fixture 保护。"
+        ],
+        [
+          509,
+          509,
+          "mechanically-enforceable",
+          "模拟重连竞态与 gap repair，必须先装 listener。"
+        ],
+        [
+          510,
+          510,
+          "mechanically-enforceable",
+          "对密集工具结果测量事件访问次数。"
+        ],
+        [
+          511,
+          511,
+          "mechanically-enforceable",
+          "wire 输出明确缺 view 键。"
+        ],
+        [
+          513,
+          513,
+          "mechanically-enforceable",
+          "测试库存可验证指定 spec 覆盖分页/连续性/错误。"
+        ],
+        [
+          517,
+          517,
+          "mechanically-enforceable",
+          "三种窗口操作只需原始事件。"
+        ],
+        [
+          518,
+          518,
+          "mechanically-enforceable",
+          "Chat/Trajectory 顶层配对回归。"
+        ],
+        [
+          519,
+          519,
+          "mechanically-enforceable",
+          "PTC dispatch 树结构不可变验收。"
+        ],
+        [
+          520,
+          520,
+          "mechanically-enforceable",
+          "只有结果时旧 fallback 保持。"
+        ],
+        [
+          521,
+          521,
+          "mechanically-enforceable",
+          "中断合成数据无 view companion。"
+        ],
+        [
+          522,
+          522,
+          "mechanically-enforceable",
+          "跨 rebuild/prepend/append 检查 node identity。"
+        ],
+        [
+          526,
+          526,
+          "mechanically-enforceable",
+          "Terminal props 由原始参数/正文得到，金样验证。"
+        ],
+        [
+          527,
+          527,
+          "mechanically-enforceable",
+          "Diff fixture 仅从 args/meta 得到固定比对。"
+        ],
+        [
+          528,
+          528,
+          "mechanically-enforceable",
+          "Read fixture 从合法 meta/content 生成固定行窗口。"
+        ],
+        [
+          529,
+          529,
+          "mechanically-enforceable",
+          "Search 两类卡片与恢复路径基于原始事实。"
+        ],
+        [
+          530,
+          530,
+          "mechanically-enforceable",
+          "Web fixture 对比来源和 fetch 摘要。"
+        ],
+        [
+          531,
+          531,
+          "mechanically-enforceable",
+          "参数化未知/坏/错/孤儿/缺 metadata 安全 Generic。"
+        ],
+        [
+          532,
+          532,
+          "mechanically-enforceable",
+          "有/无 parent ID 验证终端等价及非终端回退。"
+        ],
+        [
+          533,
+          533,
+          "mechanically-enforceable",
+          "相同块在 Chat/Details 各字段一致。"
+        ],
+        [
+          537,
+          537,
+          "mechanically-enforceable",
+          "成功 write/edit 的路径来源都验证。"
+        ],
+        [
+          538,
+          538,
+          "mechanically-enforceable",
+          "三个编辑动作保留 path。"
+        ],
+        [
+          539,
+          539,
+          "mechanically-enforceable",
+          "Editor view 不记录变更。"
+        ],
+        [
+          540,
+          540,
+          "mechanically-enforceable",
+          "失败、中断、畸形、孤儿均不产路径。"
+        ],
+        [
+          541,
+          541,
+          "mechanically-enforceable",
+          "第一次见到的顺序与截止 seq 固定。"
+        ],
+        [
+          545,
+          545,
+          "mechanically-enforceable",
+          "重放五类浏览器金样不 refresh；并非声明已通过。"
+        ],
+        [
+          546,
+          546,
+          "mechanically-enforceable",
+          "树、详情、Trajectory 与交付物对比旧可见断言。"
+        ],
+        [
+          547,
+          547,
+          "mechanically-enforceable",
+          "用真实 page/follow 数据驱动已构建 Client 看效果。"
+        ],
+        [
+          548,
+          548,
+          "mechanically-enforceable",
+          "Mock 与真实 Host 复用同一 dérivation，避免复制逻辑。"
+        ],
+        [
+          549,
+          549,
+          "mechanically-enforceable",
+          "minimal preset fixture 单独测 persistent。"
+        ],
+        [
+          553,
+          553,
+          "mechanically-enforceable",
+          "生产代码静态禁用两个历史类型。"
+        ],
+        [
+          554,
+          554,
+          "mechanically-enforceable",
+          "历史模块依赖及旧 helper 可用 lint 排除。"
+        ],
+        [
+          555,
+          555,
+          "mechanically-enforceable",
+          "Conversation 层不 import Host view 类型。"
+        ],
+        [
+          556,
+          556,
+          "mechanically-enforceable",
+          "Client 模型不读两个旧字段。"
+        ],
+        [
+          557,
+          557,
+          "mechanically-enforceable",
+          "Fixture 不能自定义 presenter mirror。"
+        ],
+        [
+          558,
+          558,
+          "code-restatement",
+          "Host 源码依然定义两种 presenter 和 meta。"
+        ],
+        [
+          559,
+          559,
+          "mechanically-enforceable",
+          "Wire schema/注册图不允许额外呈现 hint。"
+        ],
+        [
+          560,
+          560,
+          "mechanically-enforceable",
+          "生成同步检查可减少重复文本合同。"
+        ],
+        [
+          564,
+          564,
+          "mechanically-enforceable",
+          "根据最终改动选择测试可以写成 CI 路由。"
+        ],
+        [
+          566,
+          566,
+          "mechanically-enforceable",
+          "Host Controller 传输/历史相关的聚焦套件。"
+        ],
+        [
+          567,
+          567,
+          "mechanically-enforceable",
+          "Chat 与 Trajectory 共享组装行为各自回归。"
+        ],
+        [
+          568,
+          568,
+          "mechanically-enforceable",
+          "涉及各工具卡时运行对应渲染、树和详情测试。"
+        ],
+        [
+          569,
+          569,
+          "mechanically-enforceable",
+          "独立运行 delivered files 业务测试。"
+        ],
+        [
+          570,
+          570,
+          "mechanically-enforceable",
+          "组装 raw mock 并运行 Client 运行时 fixture。"
+        ],
+        [
+          571,
+          571,
+          "mechanically-enforceable",
+          "Host/Client 两侧编译门禁。"
+        ],
+        [
+          572,
+          572,
+          "mechanically-enforceable",
+          "语法/重复检查自动化，不靠记忆。"
+        ],
+        [
+          573,
+          573,
+          "mechanically-enforceable",
+          "逐文件 coverage 门禁可明确配置。"
+        ],
+        [
+          574,
+          574,
+          "mechanically-enforceable",
+          "确定性 Web replay 禁止在等价变更中 refresh。"
+        ],
+        [
+          575,
+          575,
+          "mechanically-enforceable",
+          "远程类型生成与 TS 验证可以进 CI。"
+        ],
+        [
+          576,
+          576,
+          "mechanically-enforceable",
+          "文档同步自动执行和验证。"
+        ],
+        [
+          577,
+          577,
+          "mechanically-enforceable",
+          "Diff 空白错误可机械检查。"
+        ],
+        [
+          581,
+          581,
+          "mechanically-enforceable",
+          "历史入口的工具 registry 和 presenter lookup 指标均为零。"
+        ],
+        [
+          582,
+          582,
+          "mechanically-enforceable",
+          "历史探针无按 callId 回扫、缓存或视图克隆。"
+        ],
+        [
+          583,
+          583,
+          "mechanically-enforceable",
+          "序列化结果 raw-only。"
+        ],
+        [
+          584,
+          584,
+          "mechanically-enforceable",
+          "记录格式版号仍与已存 fixture 匹配。"
+        ],
+        [
+          585,
+          585,
+          "mechanically-enforceable",
+          "按字节主张需实际编码比较，不可仅凭结构相同。"
+        ],
+        [
+          586,
+          586,
+          "mechanically-enforceable",
+          "组装输入完全由 event fixture 提供。"
+        ],
+        [
+          587,
+          587,
+          "mechanically-enforceable",
+          "ToolCallBlock 类型拒绝 Host render-intent 字段。"
+        ],
+        [
+          588,
+          588,
+          "mechanically-enforceable",
+          "五类 model 输入相同 raw/path；只检查四类 reject-child。"
+        ],
+        [
+          589,
+          589,
+          "mechanically-enforceable",
+          "Generic 和四类业务 renderer 金样一致。"
+        ],
+        [
+          590,
+          590,
+          "mechanically-enforceable",
+          "Deliverables 不导入 render intent，路径仍准确。"
+        ],
+        [
+          591,
+          591,
+          "mechanically-enforceable",
+          "比对顶层调用的文本、交互、状态、链接和顺序。"
+        ],
+        [
+          592,
+          592,
+          "mechanically-enforceable",
+          "多类畸形/缺失数据安全 fallback。"
+        ],
+        [
+          593,
+          593,
+          "mechanically-enforceable",
+          "子调用四类扁平、终端同 root 的矩阵。"
+        ],
+        [
+          594,
+          594,
+          "mechanically-enforceable",
+          "跨 Chat/Details/Trajectory 比较行为不变。"
+        ],
+        [
+          595,
+          595,
+          "mechanically-enforceable",
+          "既有金样无需刷新之前不能报告成功。"
+        ],
+        [
+          596,
+          596,
+          "mechanically-enforceable",
+          "Host API、实现直接测试应独立保留。"
+        ],
+        [
+          597,
+          597,
+          "mechanically-enforceable",
+          "ACP 自动化 fixture 验证输出兼容。"
+        ],
+        [
+          598,
+          598,
+          "mechanically-enforceable",
+          "负向检查杜绝新增传输 field 或平行 Client registry。"
+        ],
+        [
+          599,
+          599,
+          "mechanically-enforceable",
+          "增量探针区别线性事件遍历和多次扫描成本。"
+        ],
+        [
+          600,
+          600,
+          "mechanically-enforceable",
+          "下行 schema 不重复表达 result meta。"
+        ],
+        [
+          606,
+          606,
+          "judgment",
+          "前置 map 虽改善回扫却不能消除 Host / Client 双重所有权。"
+        ],
+        [
+          610,
+          610,
+          "judgment",
+          "复制 presenter 接口会重复 slot 生命周期，非必要架构复杂度。"
+        ],
+        [
+          614,
+          614,
+          "judgment",
+          "Conversation 中立表示不应增加同构卡片 DTO。"
+        ],
+        [
+          618,
+          618,
+          "judgment",
+          "持久结构事实不应绑定自由文本 wording。"
+        ],
+        [
+          622,
+          622,
+          "judgment",
+          "避免扩大日志/泄露内部 canonical result，结构化 meta 已足够。"
+        ],
+        [
+          626,
+          626,
+          "judgment",
+          "保留 Host presenter 是本次边界，不预做另项删除。"
+        ],
+        [
+          630,
+          630,
+          "mechanically-enforceable",
+          "浏览器产物依赖图禁止 Node/FS/subprocess/provider 实现。"
+        ],
+        [
+          634,
+          634,
+          "judgment",
+          "按需 RPC 的 N+1 以及重建 scope 成本解释否决设计。"
+        ],
+        [
+          638,
+          638,
+          "judgment",
+          "增强应独立验收，终端例外不放宽其他模型。"
+        ],
+        [
+          642,
+          642,
+          "mechanically-enforceable",
+          "发布 fixture 应同时有 raw-only 与 Client 视觉对等，不允许中间退化。"
+        ],
+        [
+          646,
+          646,
+          "judgment",
+          "Host、Client 两套保留能力可能各自进化，需要独立证据。"
+        ],
+        [
+          650,
+          650,
+          "judgment",
+          "两种 presenter 的不同受众使两侧验收不能互代。"
+        ],
+        [
+          654,
+          654,
+          "mechanically-enforceable",
+          "无定义 ID 时使用有效原始字段，模糊自定义输入 Generic。"
+        ],
+        [
+          658,
+          658,
+          "mechanically-enforceable",
+          "每个模型在 UI primitive 前检查未知数组/对象。"
+        ],
+        [
+          662,
+          662,
+          "judgment",
+          "修复冷读缺投影应在组合所有权，而不是恢复历史侧 preset setup。"
+        ],
+        [
+          666,
+          666,
+          "mechanically-enforceable",
+          "依赖门禁不许 Chat/Trajectory Definition 复制 ui-tool 派生。"
+        ],
+        [
+          670,
+          670,
+          "mechanically-enforceable",
+          "同一写工具参数 fixture 固定 chips/Markdown 链接而不用截图推断 mutation。"
+        ],
+        [
+          674,
+          674,
+          "mechanically-enforceable",
+          "同时需要 raw mock 和真实 Host；前者不能证明实际运输。"
+        ],
+        [
+          678,
+          678,
+          "judgment",
+          "视觉改动须独立批准，非预期 diff 要修源。"
+        ],
+        [
+          682,
+          682,
+          "mechanically-enforceable",
+          "生成源码关联/文档漂移检查；Host API 文档仍独立。"
+        ],
+        [
+          686,
+          686,
+          "mechanically-enforceable",
+          "旧版 view/shim/dual write 用传输负例排除。"
+        ],
+        [
+          690,
+          690,
+          "judgment",
+          "中文链接说明终端子调用例外，限制仍适用于四类其它模型。"
+        ],
+        [
+          692,
+          692,
+          "judgment",
+          "保留历史展示所有权，只替换接收 Host view 的旧假设。"
+        ],
+        [
+          694,
+          694,
+          "judgment",
+          "Slot 单一模型继承既有设计，不恢复 registry。"
+        ],
+        [
+          696,
+          696,
+          "judgment",
+          "Host 保留 render intent，Session/Client 消费边界变化是历史决策。"
+        ],
+        [
+          698,
+          698,
+          "judgment",
+          "Session 协议更新针对原始事件与独立 baseline。"
+        ],
+        [
+          700,
+          700,
+          "judgment",
+          "跨决策说明组装与 ui-tool 卡片的边界。"
+        ],
+        [
+          702,
+          702,
+          "code-restatement",
+          "规范工具输出本已保存可重放的 result metadata。"
+        ],
+        [
+          706,
+          706,
+          "judgment",
+          "删除 Host presenter 需要独立的生产消费者调研。"
+        ],
+        [
+          707,
+          707,
+          "judgment",
+          "新增 PTC 非终端卡需要独立 UX 设计与金样审批。"
+        ],
+        [
+          708,
+          708,
+          "judgment",
+          "第三方交付物扩展要有具体需求，不预造注册表。"
+        ],
+        [
+          709,
+          709,
+          "judgment",
+          "同名 renderer 差异要求稳定非呈现 identity。"
+        ],
+        [
+          710,
+          710,
+          "mechanically-enforceable",
+          "不可变块微基准可测模型更新成本，不能扫描窗口。"
+        ]
+      ]
+    }
+  ]
+}

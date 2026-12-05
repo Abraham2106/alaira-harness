@@ -1,0 +1,220 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/proposed/bug-fix/2026-08-20-attachment-read-quarantine.md",
+      "blob": "28e0f26cee2ec1e257fd4d43b4edc4300e2c6f23",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Proposed status is indexed metadata, not shipped behavior."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Translation pointer."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "In a local fixture with a synthetic absent object, reproduce repeated request failure without touching real attachments."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Proposed classification/retry matrix can test cancellation and unknown failures leave state unchanged."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Proposed deterministic projection test proves persistence and stable model representation without real filenames or identifiers."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Recovery fixture rejects digest or metadata mismatch without modifying original serialized history."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Architecture check can prohibit separate adapters from adding quarantine state outside the shared consumer."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Whether to degrade a request gracefully rather than preserve strict failure is the product decision."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Avoiding historical rewrites preserves evidence and legitimate recovery paths."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Shared logged behavior trades implementation simplicity for deterministic replay and adapter consistency."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "An immutable identity should not acquire replacement bytes; the rationale is integrity, not simple error handling."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Proposed smoke test checks one durable transition, stable placeholder and absence of repeated reads."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Use controlled fake read errors to verify at most one cancel-aware retry."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Compare modeled requests after replay and fork for the chosen durable transition."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Only a valid digest-and-metadata load should restore original visible reference."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "These are future acceptance probes, not tests asserted already present or passed."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Concurrent request consistency is testable, but the policy for auxiliary consumers without live authority remains undecided."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/bug-fix/2026-08-20-attachment-read-quarantine.zh.md",
+      "blob": "7f4ceae4e1fe9e656ed762de9828e14145976dc3",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Proposed status is indexed metadata, not shipped behavior."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Translation pointer."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "In a local fixture with a synthetic absent object, reproduce repeated request failure without touching real attachments."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Proposed classification/retry matrix can test cancellation and unknown failures leave state unchanged."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Proposed deterministic projection test proves persistence and stable model representation without real filenames or identifiers."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Recovery fixture rejects digest or metadata mismatch without modifying original serialized history."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Architecture check can prohibit separate adapters from adding quarantine state outside the shared consumer."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Whether to degrade a request gracefully rather than preserve strict failure is the product decision."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Avoiding historical rewrites preserves evidence and legitimate recovery paths."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Shared logged behavior trades implementation simplicity for deterministic replay and adapter consistency."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "An immutable identity should not acquire replacement bytes; the rationale is integrity, not simple error handling."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Proposed smoke test checks one durable transition, stable placeholder and absence of repeated reads."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Use controlled fake read errors to verify at most one cancel-aware retry."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Compare modeled requests after replay and fork for the chosen durable transition."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Only a valid digest-and-metadata load should restore original visible reference."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "These are future acceptance probes, not tests asserted already present or passed."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Concurrent request consistency is testable, but the policy for auxiliary consumers without live authority remains undecided."
+        ]
+      ]
+    }
+  ]
+}

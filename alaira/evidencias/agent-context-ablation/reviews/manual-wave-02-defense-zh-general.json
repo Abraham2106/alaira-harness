@@ -1,0 +1,1030 @@
+{
+  "files": [
+    {
+      "path": "docs/defensive-patterns/README.zh.md",
+      "blob": "3758005fa4860724a0bfb0c94a184c5a1e2e4fde",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Bilingual navigation provides a reader choice rather than a product invariant."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Read-before-change routing and review ownership are human workflow; not every linked rule has a gate."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Explicit anchor is structural markup with no standalone claim; preserve if linked."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Five-habit framing organizes the catalog rather than specifying executable behavior."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Whether a call point and state design make correctness explicit requires reviewing intent."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Identifying the canonical source and owner for a particular fact requires domain knowledge."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Choosing an existing extension point versus expanding a carrier needs architectural judgment."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "Behavior-declared diff size and move-versus-rewrite intent require reviewers even with benchmark checks."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Whether measurements are reproducible and falsify the actual claim depends on the chosen scenario."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Table heading is navigation scaffolding, not an additional directive."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Markdown table separator has no independent claim."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Choice of package-surface guide is scoped routing, not the export rule itself."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Choice of remote API guide depends on whether a change touches dispatch or ownership."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Component/store/hook/style routing is a reader aid where responsibility overlaps."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Session and renderer routing expresses a domain grouping, not a runtime constraint."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "General rule routing groups crosscutting maintenance concerns without promising one gate."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Semantics versus review-rule ownership and PR workflow links document human navigation across authorities."
+        ]
+      ]
+    },
+    {
+      "path": "docs/defensive-patterns/general.zh.md",
+      "blob": "fa8794815dac03ecd6b54ce846e1baad7201a7ca",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "English sibling link is bilingual navigation, not a rule."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Reading order and relevant testing/type authorities are editorial guidance; historical source and date is not an executable contract."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Report-outcomes anchor is markup; retain any inbound link target when pruning."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Add consumer matrix proving timeout, final signal and exit zero are reported independently."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Assert independent report fields without locking in the mechanism or timeout duration."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Public-contract anchor labels the section without adding another claim."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Test each adapter failure representation through LlmRuntime and assert middleware and consumer errors stay exceptions."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Contract test should distinguish origin at runtime boundary and not constrain internal helpers."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Async-state anchor contains no guarantee of completion."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Exercise queued, disposed, canceled and already-idle paths; assert interval outputs cannot be passed off as per-message results."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Reviewer must decide whether a caller truly owns an interval and whether the output attribution is legitimate."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Timing anchor is only a stable cross-reference."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Identify whether scheduling is incidental pacing or an actual dependency; banning all timers would be incorrect."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Timeout/pacing exceptions and escalation require context even if unsafe patterns are flagged."
+        ],
+        [
+          39,
+          47,
+          "mechanically-enforceable",
+          "Turn old-store disposal ordering into a test asserting disposal before replacement creates consumers."
+        ],
+        [
+          49,
+          52,
+          "mechanically-enforceable",
+          "Structure a deterministic scheduler test for delayed callback ordering rather than treating microtask syntax itself as a violation."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Stress the refresh fixture under forced late callback to detect missed refresh and stale state."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "Optional-input anchor has no independent contract."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Explicit optional input overloads or tagged returns plus two-case caller tests can make advertised behavior visible."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Optional chaining may legitimately encode optional access; reviewers must distinguish missing domain semantics from deliberate branching."
+        ],
+        [
+          64,
+          73,
+          "mechanically-enforceable",
+          "Test omission produces unknown but supplied empty array produces a value; typed fixture can enforce exhaustive consumer branches."
+        ],
+        [
+          75,
+          77,
+          "mechanically-enforceable",
+          "Chain-depth lint can flag this exact fallback shape; deciding each field's obligation still needs review."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Silent masking risk is rationale for reviewing the contract, not a universal detector of errors."
+        ],
+        [
+          81,
+          81,
+          "code-restatement",
+          "Distinct-value anchor is navigation metadata."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Model unknown, empty and absent separately in domain types and test decoding/roundtrip."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Add exhaustive discrimination checks for unqueried, queried-empty and indeterminate representations where they coexist."
+        ],
+        [
+          89,
+          91,
+          "mechanically-enforceable",
+          "Compile fixture proving branches exhaustive; snippet does not establish production ValueState usage."
+        ],
+        [
+          93,
+          95,
+          "mechanically-enforceable",
+          "Regression fixture should reject serialization that collapses multiple distinct source states."
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "Which UI, cache and retry outputs should differ is consumer-specific product judgment."
+        ],
+        [
+          99,
+          99,
+          "code-restatement",
+          "Global-current heading anchor adds no policy."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Baseline existing mutable module selections and reject new ones; parallel-view tests can enforce isolation."
+        ],
+        [
+          105,
+          105,
+          "judgment",
+          "Determining whether a concept is truly one-per-service and identifying the proper injected instance cannot rely on names alone."
+        ],
+        [
+          107,
+          110,
+          "mechanically-enforceable",
+          "Render two ConversationView instances with distinct keys in an isolation fixture."
+        ],
+        [
+          112,
+          114,
+          "mechanically-enforceable",
+          "Static test can catch the exemplar of mutable module-scope selection instead of banning every active field."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Focus and state independence are observable by exercising two simultaneous views."
+        ],
+        [
+          118,
+          118,
+          "code-restatement",
+          "Shared-owner anchor carries no state-model claim."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Reject defined forms of ambient mutable cache in first-party code, with a baseline and explicit ownership exceptions."
+        ],
+        [
+          124,
+          124,
+          "judgment",
+          "Finding the lifetime owner and approving cross-domain global keys with disposal review is architectural judgment."
+        ],
+        [
+          126,
+          132,
+          "mechanically-enforceable",
+          "Fixture can prove consumers share one injected service and that its value follows service teardown."
+        ],
+        [
+          134,
+          136,
+          "mechanically-enforceable",
+          "AST scan can catch demonstrated ambient cache writes without restricting normal instance properties."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Regression tests can construct multiple scopes and check no cached state survives teardown into another test."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "Cordis-root anchor labels the section without another restriction."
+        ],
+        [
+          144,
+          144,
+          "mechanically-enforceable",
+          "Existing root-reading gate covers prohibited read shape; separate lifecycle tests can assert injection/scope/disposal consequences."
+        ],
+        [
+          146,
+          146,
+          "code-restatement",
+          "scripts/verify-cordis-root.ts, its baseline and scripts/run-gates.ts are executable sources for aliases, exemptions and gate wiring."
+        ],
+        [
+          148,
+          162,
+          "mechanically-enforceable",
+          "Integration fixture should load a plugin with declared dependency and verify intentional cross-scope listener registration."
+        ],
+        [
+          164,
+          167,
+          "code-restatement",
+          "These negative fixture shapes duplicate the covered root-read policy of verify-cordis-root.ts."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Lifecycle regression fixture can assert no premature start, stray-scope observation or listener surviving unload."
+        ],
+        [
+          171,
+          171,
+          "code-restatement",
+          "Business-ownership anchor contains no domain boundary claim."
+        ],
+        [
+          175,
+          175,
+          "judgment",
+          "Deciding what qualifies as business behavior versus generic orchestration depends on the subsystem."
+        ],
+        [
+          177,
+          177,
+          "judgment",
+          "Necessity of new distinctions, proximity to producers and genuinely common obligations are design tradeoffs."
+        ],
+        [
+          179,
+          179,
+          "judgment",
+          "Infrastructure exceptions and justification for central branching require a human to define legitimate boundaries."
+        ],
+        [
+          181,
+          192,
+          "mechanically-enforceable",
+          "Registration fixture can exercise package-owned slot registration and teardown without hardcoding it into the manager."
+        ],
+        [
+          194,
+          196,
+          "mechanically-enforceable",
+          "A dependency/AST check can detect a manager branching on a registered package identity at this demonstrated seam."
+        ],
+        [
+          198,
+          198,
+          "judgment",
+          "Merge conflicts and ownership bottlenecks are design rationale, not a predictable failure of every central edit."
+        ],
+        [
+          200,
+          200,
+          "code-restatement",
+          "Performance anchor is section navigation only."
+        ],
+        [
+          204,
+          204,
+          "mechanically-enforceable",
+          "Benchmark format and runner can require paired same-input/environment observations for duration, peak and steady memory."
+        ],
+        [
+          206,
+          206,
+          "judgment",
+          "Defining a material drop requires variance, scale and workload interpretation, not an unqualified threshold."
+        ],
+        [
+          208,
+          208,
+          "judgment",
+          "Picking the counterfactual that isolates added measurement overhead needs understanding of the changed path."
+        ],
+        [
+          210,
+          210,
+          "code-restatement",
+          "Benchmark scenario discovery is represented by benchmarks directories and run-bench-suite.ts."
+        ],
+        [
+          212,
+          215,
+          "code-restatement",
+          "Bench package command is executable in package.json; PR output policy is separate."
+        ],
+        [
+          217,
+          217,
+          "judgment",
+          "Job wiring, suffix conventions and memory runner are checkable; deciding how to react to a scaled signal still needs a maintainer."
+        ],
+        [
+          219,
+          219,
+          "judgment",
+          "Runtime impact exceptions and architecture/performance tradeoffs require human review, even if source evidence fields are schema-checked."
+        ],
+        [
+          221,
+          223,
+          "judgment",
+          "Green CI alone does not settle the suitability of its sampled workload; this is a decision example."
+        ],
+        [
+          225,
+          225,
+          "judgment",
+          "Adequacy of benchmark path coverage depends on what actual user behavior changed."
+        ],
+        [
+          227,
+          227,
+          "code-restatement",
+          "Migration anchor is a deep-link target, not an extra compliance rule."
+        ],
+        [
+          231,
+          231,
+          "mechanically-enforceable",
+          "Differential tests can compare promised error codes, diagnostics, order and user-visible timing before and after moving."
+        ],
+        [
+          233,
+          233,
+          "judgment",
+          "Unavoidable semantic changes, expert sign-off and whether to split discovered defects are review decisions."
+        ],
+        [
+          235,
+          238,
+          "mechanically-enforceable",
+          "Compare pre/post endpoint fixtures after moving files; git mv alone cannot prove preserved behavior."
+        ],
+        [
+          240,
+          243,
+          "mechanically-enforceable",
+          "Assert this endpoint's structured not_found result instead of accepting a throw after migration."
+        ],
+        [
+          245,
+          245,
+          "judgment",
+          "Buried scope makes regressions harder to attribute; diff intent cannot be inferred merely from rename similarity."
+        ],
+        [
+          247,
+          247,
+          "code-restatement",
+          "Disposal anchor has no independent shutdown requirement."
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "Delayed-exit fixture can assert required resources and listeners remain usable until final flush."
+        ],
+        [
+          253,
+          253,
+          "mechanically-enforceable",
+          "Assert owned observable work has settled before cleanup returns; fixture shouldn't invent ownership of unrelated detached work."
+        ],
+        [
+          255,
+          255,
+          "code-restatement",
+          "Dispatcher anchor is structural metadata."
+        ],
+        [
+          259,
+          259,
+          "mechanically-enforceable",
+          "Throw-then-success ordering test should check report delivery and subsequent listener progress; recovery policy for owner state is separate."
+        ],
+        [
+          261,
+          261,
+          "mechanically-enforceable",
+          "Distinguish intentional operation rejection from listener failure in two dispatch contract cases."
+        ],
+        [
+          263,
+          269,
+          "mechanically-enforceable",
+          "Reuse sequential failing/good listener fixture and assert the warning path and nonrejected dispatch."
+        ],
+        [
+          271,
+          271,
+          "code-restatement",
+          "Subprocess-isolation anchor is not itself a safety guarantee."
+        ],
+        [
+          275,
+          275,
+          "mechanically-enforceable",
+          "Use dummy secret names and temporary-directory permission tests to check spawn and spill safeguards through the real interfaces."
+        ],
+        [
+          277,
+          277,
+          "mechanically-enforceable",
+          "Test the untrusted subprocess boundary separately; a per-function ban across trusted in-process code would overreach."
+        ],
+        [
+          279,
+          279,
+          "code-restatement",
+          "Link-safe cleanup anchor is navigation scaffolding."
+        ],
+        [
+          283,
+          283,
+          "mechanically-enforceable",
+          "Platform-specific owned-temp-directory fixture can prove cleanup preserves a link target and handles actual directories."
+        ],
+        [
+          285,
+          285,
+          "judgment",
+          "Claim of exclusive directory ownership is a lifecycle assertion requiring reviewer verification rather than inferring from path shape."
+        ]
+      ]
+    },
+    {
+      "path": "docs/defensive-patterns/package-surface.zh.md",
+      "blob": "8add0a9421446f61554df27a4e8d2efe642f42f2",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language toggle is reader navigation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Points readers to layout and package standing terms, distinct from executable package rules."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Plugin-entry scanner can assert exclusive Loader shapes and sanctioned exports; internal/fixture boundaries need distinct test coverage."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Primer pointer routes readers to the exact Loader contract rather than defining a second one."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "AST and graph fixtures can assert unexpected plugin exports, mixed entry forms, forbidden client import edges and cross-package fixture paths."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Determining which Host types form genuine public seams is domain review even when cross-package source paths are barred mechanically."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Expert authority for exceptions is a human approval requirement."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Positive shape illustrates existing entry-export verifier; example adds no public export requirement."
+        ],
+        [
+          18,
+          30,
+          "mechanically-enforceable",
+          "Compile/load function-plugin fixture to verify the four bindings and that internal test access requires no fifth export."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Negative AST fixtures can assert each added binding or invalid fixture import fails with its own diagnostic."
+        ],
+        [
+          34,
+          43,
+          "mechanically-enforceable",
+          "Separate negative entry and test-graph fixtures can test unwanted helper export, mixed Loader form and cross-package fixture path."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Historic/static exception intent and choosing genuinely split compilation surfaces are architecture decisions beyond workspace scanning."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Scan config variants and reject new manual build inventories or static-link package forms with a pinned exception list."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Generate current package/compiler/client counts from tracked manifests instead of maintaining prose numerals."
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "Clarify which build include/exclude surfaces this boundary means before encoding a check."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "No normal waiver and proposed policy changes requiring expert confirmation are governance rules."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Explains ownership among layout, package index and cookbook rather than expanding a build contract."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Package metadata validator can verify expected manifest shape and absence of a locally handwritten external inventory."
+        ],
+        [
+          57,
+          67,
+          "mechanically-enforceable",
+          "Build fixture can assert ESM main and emitted declarations resolve to published files."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Flag unexpected tsconfig variants and manual external metadata as two distinct manifest checks."
+        ],
+        [
+          71,
+          73,
+          "mechanically-enforceable",
+          "Use this one-field bad manifest as a validator fixture for a per-package external list."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Baseline approved exports and require changes to a single source of key meanings, not per-package local names."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "A typed export-key registry can capture key-purpose mappings and derive counts; src passthrough status still needs a decision."
+        ],
+        [
+          80,
+          80,
+          "needs-review",
+          "Recount purported historical nonstandard key instances and agree grandfather list before enforcing."
+        ],
+        [
+          81,
+          81,
+          "code-restatement",
+          "dsh-tools build config and export map supply the pipeline target and shared chunks; validator is authority for files."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "Provider entry and locale keys belong to dsh-llm-pi-ai manifest; source owns registration and checks own publish targets."
+        ],
+        [
+          83,
+          83,
+          "code-restatement",
+          "Server entry and locale keys belong to dsh-mcp-manager manifest; registration and published target validation should derive from sources."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Comparing staged export keys against a canonical whitelist is deterministic."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Domain approval for formally widening public keys cannot be inferred from a changed checker or doc."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "Distribution heading is scaffolding for the computation, not a separate claim."
+        ],
+        [
+          88,
+          90,
+          "mechanically-enforceable",
+          "Turn one-off export histogram into workspace audit output rather than storing live stats as prose."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Fixture can validate that client mapping and client declaration are paired and that standard keys point to expected surfaces."
+        ],
+        [
+          94,
+          104,
+          "mechanically-enforceable",
+          "Validate each target condition in this example through emitted package resolution instead of treating sample paths as runtime facts."
+        ],
+        [
+          106,
+          106,
+          "needs-review",
+          "Historically observed brand/worker keys need ownership and migration decisions before a blanket denial."
+        ],
+        [
+          108,
+          116,
+          "mechanically-enforceable",
+          "A manifest lint can flag these outside-key examples against an approved registry with a grandfather baseline."
+        ],
+        [
+          120,
+          120,
+          "judgment",
+          "Which cases justify relaxing the policy is human review, while dependency validity itself has a scanner."
+        ],
+        [
+          122,
+          122,
+          "code-restatement",
+          "package.json, scripts/run-gates.ts and release.yml are executable sources for scanner wiring."
+        ],
+        [
+          123,
+          123,
+          "code-restatement",
+          "scripts/package-dependency-policy.ts owns dependency sections, ranges and exemptions."
+        ],
+        [
+          124,
+          124,
+          "code-restatement",
+          "Editorial boundary merely says the scan, not this page, is the rule's owner."
+        ],
+        [
+          125,
+          125,
+          "code-restatement",
+          "The grep instruction derives gate wiring from actual tracked files; no independent rule."
+        ],
+        [
+          126,
+          126,
+          "judgment",
+          "Approval and recording why policy changes are warranted require specialist sign-off."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Fixing a failing use rather than weakening the rule is review/process guidance, not a manifest dependency requirement."
+        ],
+        [
+          130,
+          142,
+          "mechanically-enforceable",
+          "Existing package-dependency fixture suite can assert the exact diagnostic names manifest, dependency and expected range; workflow advice isn't a CI assertion."
+        ],
+        [
+          144,
+          144,
+          "judgment",
+          "Distinguishing legitimate policy changes from weakening gates to avoid a fix is review intent."
+        ],
+        [
+          146,
+          149,
+          "judgment",
+          "These two anti-drift examples help reviewers recognize bad rationale, not every diff to the named file."
+        ],
+        [
+          153,
+          153,
+          "code-restatement",
+          "scripts/verify-package-dependencies.ts workspaceRange and range comparisons encode the actual workspace family rule."
+        ],
+        [
+          155,
+          155,
+          "code-restatement",
+          "workspaceRange and the manifest iteration are named executable authorities for exact string comparison."
+        ],
+        [
+          156,
+          156,
+          "code-restatement",
+          "Workspace membership resolution and referenced manifest versions are code/data; the quoted current pin needn't be maintained twice."
+        ],
+        [
+          157,
+          157,
+          "code-restatement",
+          "Dynamic distribution is read from manifests; no historical count asserted."
+        ],
+        [
+          158,
+          158,
+          "judgment",
+          "Scanner can enforce recorded exemptions, but authorizing and explaining their introduction remains human policy."
+        ],
+        [
+          159,
+          159,
+          "code-restatement",
+          "Recompute label only introduces a command."
+        ],
+        [
+          161,
+          163,
+          "mechanically-enforceable",
+          "A scanner report can emit these range counts from its own manifest/section traversal to avoid parallel globs."
+        ],
+        [
+          165,
+          165,
+          "code-restatement",
+          "Existing scanner tests and workspace membership predicate govern the three family cases."
+        ],
+        [
+          167,
+          178,
+          "mechanically-enforceable",
+          "Convert valid dependency sample into paired workspace/non-workspace scanner regression inputs."
+        ],
+        [
+          180,
+          180,
+          "code-restatement",
+          "Invalid family/member ranges are covered by executable scan behavior rather than reviewers memorizing retired conventions."
+        ],
+        [
+          182,
+          189,
+          "mechanically-enforceable",
+          "Assert distinct failures for wrong internal range family and external-style pin on a member."
+        ],
+        [
+          193,
+          193,
+          "judgment",
+          "Resolver architecture-wide reconsideration and domain approval are intentional governance beyond detecting a new hook."
+        ],
+        [
+          195,
+          195,
+          "mechanically-enforceable",
+          "AST detection can flag new hook declarations and known registration/wrapping forms for review; arbitrary equivalent behavior isn't decidable."
+        ],
+        [
+          196,
+          196,
+          "judgment",
+          "Separation of reload, plugin manager and resolution responsibilities is architecture review."
+        ],
+        [
+          197,
+          197,
+          "needs-review",
+          "Verify the claimed uniqueness against actual launcher and Loader registration before replacing the prose with an invariant."
+        ],
+        [
+          198,
+          198,
+          "judgment",
+          "Recorded whole-strategy review and approval are human prerequisites."
+        ],
+        [
+          200,
+          200,
+          "judgment",
+          "Sequence introduces a governance example rather than a callable build procedure."
+        ],
+        [
+          202,
+          212,
+          "judgment",
+          "Expert confirmation must precede implementation; checking for a link cannot substitute for reviewing it."
+        ],
+        [
+          214,
+          214,
+          "judgment",
+          "Diagnosing whether otherwise artful resolver logic is another semantic branch needs maintainer analysis."
+        ],
+        [
+          216,
+          227,
+          "mechanically-enforceable",
+          "Use harmless stub resolver fixture to ensure hook registrations cannot be added unnoticed, independent of what they resolve."
+        ],
+        [
+          231,
+          231,
+          "judgment",
+          "The AST gate covers specified tokens in its scope; async startup and rejection ownership are additional design choices."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "scripts/verify-no-top-level-await.ts and scripts/run-gates.ts own file glob/entry exceptions and CI invocation."
+        ],
+        [
+          234,
+          234,
+          "needs-review",
+          "Read literally no waiver conflicts with documented executable-entry exclusions; clarify policy versus scan scope before removing."
+        ]
+      ]
+    }
+  ]
+}

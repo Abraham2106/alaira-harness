@@ -1,0 +1,2704 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/proposed/feature/2026-08-04-task-surface.md",
+      "blob": "bc8b0e9ae71223e3786c24d1522bb7b9a125af8d",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The note explicitly marks Task Surface as proposed rather than shipped."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The locale switch links to the Chinese Task Surface note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Comparison, ordering and grouped input motivate a structured turn interaction without one-off product components or executable client code."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Permanent UI and generated code are heavier ownership models than a temporary form and make the wrong artifact durable."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Product should own validation and interaction mechanics while the agent chooses supported components and supplies task data."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "The proposed tool stops the turn; a later explicit submission becomes a normal visible user message."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "The recommendation is conditional on the requirements below, not a universal substitute for chat."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Use this flow only for the current Session and task scope."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Choose Task Surface only when supported declarative components suffice."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "The declarative capability must not introduce background execution or new authority."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Persist the user's conclusion as the durable artifact, not the disposable working form."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Only an explicit tool trigger opens the surface; topic-based triggers and automatic promotion to plugins are outside the design."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Blocking short answers stay with questions and cross-Session/runtime customization belongs to a different managed workflow."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Model schema must be JSON-only with no executable code/style or remote startup assets, distinct from core message-reduction surface types."
+        ],
+        [
+          34,
+          70,
+          "code-restatement",
+          "The proposed v1 type defines section layouts, five presentational block kinds, bounded-choice fields and a submit label."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "Renderer should supply default stack, responsive grid and full readable fallback for unknown versions or tags."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "Browser tests should check model Markdown renders images as alt text, excludes HTML/media and does not fetch URLs before user activation."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "Extend the schema only with coherent parse, render, accessibility, fallback and replay coverage; v1 intentionally stays small."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Validate normalized size, counts, unique IDs and exact submitted value shape before showing an actionable form."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "The tool resolves one active surface, normalizes once, persists that exact model and concludes the turn after readable fallback guidance."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Composition can check native-only exposure plus exclusive ordering barrier and presence only with both Host and renderer."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "The browser-safe domain owns branded IDs and persists replay metadata because canonical outputs are execution-local."
+        ],
+        [
+          88,
+          101,
+          "code-restatement",
+          "The metadata type tags version, unique surface id and the normalized model patched into tool-result metadata."
+        ],
+        [
+          103,
+          103,
+          "code-restatement",
+          "Existing generic render intent and keyed metadata let unsupported clients keep ordinary tool output."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "The static Dock is the sole editor, with a read-only keyed transcript summary and active retrieval independent of history pagination."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Composer takeover should hide without unmounting the same draft owner; takeover cannot create a second editor."
+        ],
+        [
+          109,
+          109,
+          "judgment",
+          "Renderer owns placement; one editable surface prevents conflicting drafts and submission authority."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Of getActive, submit and dismiss, only submit can admit a user message."
+        ],
+        [
+          115,
+          161,
+          "code-restatement",
+          "The proposed service types define branded inputs, active model/claim response, queued accepted identity and explicit denial outcomes."
+        ],
+        [
+          163,
+          163,
+          "mechanically-enforceable",
+          "Host must fetch exact logged occurrence, revalidate values and use ordinary queue admission."
+        ],
+        [
+          165,
+          179,
+          "code-restatement",
+          "The user source retains kind user plus transport ID and a branded correlation with field values."
+        ],
+        [
+          181,
+          181,
+          "code-restatement",
+          "Existing inbox projection already preserves message id, source and content without needing a new queued shape."
+        ],
+        [
+          183,
+          183,
+          "needs-review",
+          "The authority split and visible formatted content are clear; the proposed ApiProxy augmentation needs rechecking against current generated Remote boundaries."
+        ],
+        [
+          185,
+          185,
+          "mechanically-enforceable",
+          "Dismiss is one idempotent event and no new turn; local collapse sends nothing and pending submissions block dismissal."
+        ],
+        [
+          187,
+          187,
+          "mechanically-enforceable",
+          "Accepted submission freezes editing through queued/claiming, clears only on matching durable message and deduplicates by submission id."
+        ],
+        [
+          189,
+          189,
+          "code-restatement",
+          "Synchronous claim phase must bridge queue removal and later prompt durability so reconnect can see ongoing coordination."
+        ],
+        [
+          191,
+          191,
+          "mechanically-enforceable",
+          "Commit closes, discard reopens and queue disappearance proves neither; after restart uncommitted process-local claim vanishes."
+        ],
+        [
+          193,
+          193,
+          "mechanically-enforceable",
+          "Reject edit/steer on correlated queue rows; remove can discard only before claim, and claimed rows are no longer mutable via generic queue."
+        ],
+        [
+          197,
+          197,
+          "code-restatement",
+          "A small log-derived projection folds surface-open metadata and user-message correlation instead of keeping separate authority."
+        ],
+        [
+          199,
+          203,
+          "code-restatement",
+          "The active projection stores only tool call and surface identifiers or null."
+        ],
+        [
+          205,
+          205,
+          "mechanically-enforceable",
+          "At most one surface is open; close on matching submit/dismiss or user bypass, and reconstruct after fork/rewind from log only."
+        ],
+        [
+          207,
+          207,
+          "code-restatement",
+          "Full model remains in tool metadata; getActive revalidates exact occurrence and joins ephemeral claim for off-window recovery."
+        ],
+        [
+          209,
+          209,
+          "judgment",
+          "Unsubmitted values are browser-local bounded drafts, while accepted conclusions must remain in durable messages."
+        ],
+        [
+          213,
+          213,
+          "judgment",
+          "Split each capability at the actual ownership boundary."
+        ],
+        [
+          215,
+          215,
+          "mechanically-enforceable",
+          "The implementation table separates package and responsibility."
+        ],
+        [
+          216,
+          216,
+          "mechanically-enforceable",
+          "The package table delimiter matches its two columns."
+        ],
+        [
+          217,
+          217,
+          "judgment",
+          "Keep the claimed-inbox terminal outcome generic in Agent/Loop rather than importing product-specific types."
+        ],
+        [
+          218,
+          218,
+          "code-restatement",
+          "The proposed domain package owns browser-safe model, types, parser, validator, formatter and projection/service contract."
+        ],
+        [
+          219,
+          219,
+          "code-restatement",
+          "The tool package owns model-facing tool, metadata, generic intent and turn conclusion."
+        ],
+        [
+          220,
+          220,
+          "needs-review",
+          "The proposed client/runtime package row needs alignment with the current Client ownership decision that removes that aggregate runtime."
+        ],
+        [
+          221,
+          221,
+          "judgment",
+          "Keep Markdown alt-only policy generic in primitives instead of coupling renderer utility to Task Surface."
+        ],
+        [
+          222,
+          222,
+          "code-restatement",
+          "The UI package owns one action Dock, read-only row, declarative rendering, drafts and submit client."
+        ],
+        [
+          223,
+          223,
+          "needs-review",
+          "The ApiProxy row names a proposed transport integration; validate the current owner before implementing it."
+        ],
+        [
+          225,
+          225,
+          "needs-review",
+          "The dependency intent keeps core independent, but references to client/runtime and ApiProxy require updating to current layering."
+        ],
+        [
+          227,
+          227,
+          "judgment",
+          "Use existing log/metadata/projection/Slots without making generated plugins an implicit dependency or activation route."
+        ],
+        [
+          231,
+          231,
+          "judgment",
+          "Stage the read-only renderer/projection and fail-safe metadata flow before adding form mutation."
+        ],
+        [
+          232,
+          232,
+          "judgment",
+          "Add submit/dismiss together with durability, exact correlation, reject/retry and claim lifecycle rather than a partial editable UI."
+        ],
+        [
+          233,
+          233,
+          "judgment",
+          "Add component kinds only from evidence; explicit promotion workflow produces a candidate, not automatically active generated code."
+        ],
+        [
+          237,
+          237,
+          "judgment",
+          "One admitted component vocabulary is preferable to bespoke triggers and release dependence per task."
+        ],
+        [
+          239,
+          239,
+          "judgment",
+          "Arbitrary markup and scripts require a governed software lifecycle, which a temporary form must not grant implicitly."
+        ],
+        [
+          241,
+          241,
+          "judgment",
+          "A blocking short answer differs from a persistent optional panel that concludes the turn."
+        ],
+        [
+          243,
+          243,
+          "judgment",
+          "Static per-Scope entries avoid per-call global registry churn and mixing tool occurrence identity with activation identity."
+        ],
+        [
+          245,
+          245,
+          "judgment",
+          "Execution-local canonical value cannot serve replay; normalized persisted presentation metadata can."
+        ],
+        [
+          247,
+          247,
+          "judgment",
+          "Store the reusable conclusion under memory policy, not transient layout or draft."
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "End-to-end coverage should verify native tool schema, turn conclusion, live/replay equivalence and no PTC-only exposure."
+        ],
+        [
+          252,
+          252,
+          "mechanically-enforceable",
+          "Test exactly one editable Dock, off-history recovery, readonly transcript and takeover preserving the existing draft."
+        ],
+        [
+          253,
+          253,
+          "mechanically-enforceable",
+          "Submission idempotency yields one visible correlated normal user message; dismissal yields one event without a turn."
+        ],
+        [
+          254,
+          254,
+          "mechanically-enforceable",
+          "Queue/source and reconnect fixtures should trace queued-to-claiming, commit/discard outcomes and allowed mutation boundaries."
+        ],
+        [
+          255,
+          255,
+          "mechanically-enforceable",
+          "Refresh/reconnect and Session switch/fork/rewind tests should isolate drafts and derive active state from the correct log."
+        ],
+        [
+          256,
+          256,
+          "mechanically-enforceable",
+          "Unsupported versions and unavailable clients use readable bypass; nested or already-active attempts must not open new surfaces."
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "Verify branded transport ids, layout/value/count validation and non-fetching Markdown behavior before activation."
+        ],
+        [
+          258,
+          258,
+          "mechanically-enforceable",
+          "Component checks cover keyboard, focus, accessible labels, compact view, themes and bilingual UI."
+        ],
+        [
+          259,
+          259,
+          "mechanically-enforceable",
+          "Keyless browser integration should cover full claim lifecycle, rejection/retry, readonly ownership and duplicate submits."
+        ],
+        [
+          260,
+          260,
+          "mechanically-enforceable",
+          "Prompt-prefix fixtures should keep one stable model-facing tool definition as task arguments change."
+        ],
+        [
+          261,
+          261,
+          "mechanically-enforceable",
+          "Plugin unload withdraws both entries and drafts while leaving durable transcript unchanged."
+        ],
+        [
+          265,
+          265,
+          "judgment",
+          "Use task evidence to decide additions and keep initial schema from becoming a general application runtime."
+        ],
+        [
+          267,
+          267,
+          "judgment",
+          "Model media restrictions sacrifice inline previews to retain user control of outbound requests."
+        ],
+        [
+          269,
+          269,
+          "judgment",
+          "Byte bounds do not guarantee cheap DOM; renderer may virtualize/truncate with visible counts and fallback."
+        ],
+        [
+          271,
+          271,
+          "judgment",
+          "Submission formatter must compact output without losing submitted values or echoing the entire display model."
+        ],
+        [
+          273,
+          273,
+          "mechanically-enforceable",
+          "Every admitted claim must result in a matching durable message or explicit discard so editing cannot remain locked indefinitely."
+        ],
+        [
+          275,
+          275,
+          "judgment",
+          "Draft persistence can hold sensitive unsent text; scope/bound/delete it like other conversation drafts."
+        ],
+        [
+          277,
+          277,
+          "judgment",
+          "The duplicate representations serve different roles; one editor avoids competing mutable ownership."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/feature/2026-09-08-desktop-mandatory-update-api.md",
+      "blob": "1e86503c43734e6dfc54d6e6fd183270329926a3",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The document is a proposed backend contract rather than proof of live deployment."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The language switch points to the localized mandatory update protocol."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Guest/local Desktop needs an independent mandatory decision; mobile ordinary updates cannot define Desktop installation behavior."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Separate endpoint wire ownership from Desktop polling/UI/install sequencing, and treat deployment origins as pending configuration."
+        ],
+        [
+          17,
+          17,
+          "needs-review",
+          "The client docs own shipped behavior, but backend deployment and live integration remain unverified by local fixtures."
+        ],
+        [
+          19,
+          21,
+          "code-restatement",
+          "The specified operation is a GET of the client update policy endpoint."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "The endpoint should return a complete Desktop mandatory decision directly and preserve legacy mobile requests without adding identity or updater metadata."
+        ],
+        [
+          27,
+          37,
+          "code-restatement",
+          "The example shows launch scenario and package-derived platform, release, language, offset, architecture and channel headers."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Require presence of each Desktop header, allowing a blank bundle ID, and use release metadata rather than user-edited version facts."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "The header table labels wire name and permitted semantics."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "The header table has two delimiter cells."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Platform tag accepts desktop-win or desktop-mac."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Desktop version is a full package-embedded SemVer, initially equal to bundled Host version."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Bundle ID must be sent but remain empty when not applicable to Harness."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Locale selects localized strings from supported UI language, not country."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Timezone header is signed whole seconds from UTC and sampled per request."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Allowed combinations are Windows x64 and macOS x64/arm64."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Initial channel remains nightly regardless of version suffix."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Bundled version comes from release metadata as full SemVer."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "The query table identifies field, Client behavior and backend behavior."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "The query table divider matches three columns."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Scenario can label a launch request but is ignored by initial backend selection."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Region is optional only when known independently of display locale; initial policy ignores it."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Equivalent client conditions must yield the same decision regardless of scenario or region changes."
+        ],
+        [
+          61,
+          71,
+          "code-restatement",
+          "The no-force example is a success envelope with zero transport/business codes and null policy data."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "A fresh matching valid no-force response can clear the block, but must not be interpreted as latest-version discovery."
+        ],
+        [
+          77,
+          89,
+          "code-restatement",
+          "The forced example uses top-level 40005 and flattening of localized text and download-page fields."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "A placeholder destination is not approved; Desktop parser accepts flattened shape only and mobile wrappers stay unchanged."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "The forced-response table uses field and requirement columns."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "The field table divider has two cells."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "40005 is a body discriminator and must not be mistaken for HTTP status."
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Diagnostic msg must not become dialog text."
+        ],
+        [
+          97,
+          97,
+          "mechanically-enforceable",
+          "Require a localized plain-text title."
+        ],
+        [
+          98,
+          98,
+          "mechanically-enforceable",
+          "Require a localized plain-text detail body."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Require allowlisted HTTPS destination matching product, platform, arch and channel."
+        ],
+        [
+          101,
+          101,
+          "needs-review",
+          "Mandatory code is separate from updater artifact selection and requires user-driven downloads; the actual HTTP/gateway mapping remains explicitly unconfirmed."
+        ],
+        [
+          105,
+          105,
+          "needs-review",
+          "Missing or invalid fields must fail explicitly and never unblock a client by fake success; exact backend error allocation remains pending."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Validate complete SemVer precedence against server-owned policy dimensions without downgrades or one-time suppression."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Policy activation should require deterministic matching, localized copy and valid destination independent of artifact revocation."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Gate activation on verified availability of a higher resolving release, package and page."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "For in-app updating, resolving artifact must reach the applicable feed before policy goes live."
+        ],
+        [
+          115,
+          115,
+          "mechanically-enforceable",
+          "Reject activation with missing content or inappropriate/nonallowlisted destination."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Repeat mandatory policy while applicable; valid no-force applies only once client no longer matches."
+        ],
+        [
+          118,
+          118,
+          "judgment",
+          "Repair defective releases with a higher build and independent artifact verification; don't repurpose decision API into revocation."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Prefer no-store or strict policy-keyed freshness, preventing guest polls from sharing wrong platform/version responses."
+        ],
+        [
+          126,
+          126,
+          "judgment",
+          "An independent guest query is necessary because local business requests may never traverse the remote gateway."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Preserve existing mobile shape without retaining an unshipped nested Desktop variant."
+        ],
+        [
+          130,
+          130,
+          "judgment",
+          "Don't introduce installation identity or a second ordinary updater feed for policy-only launch."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "The acceptance table names each case and expected result."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "The acceptance table divider contains two cells."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Verify unauthenticated Desktop policy works without business login."
+        ],
+        [
+          137,
+          137,
+          "mechanically-enforceable",
+          "Verify supported platform and architecture select the correct decision and page."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Nonmatching policy returns the precise no-force envelope."
+        ],
+        [
+          139,
+          139,
+          "mechanically-enforceable",
+          "Matching policy uses 40005 and flattened mandatory copy/page."
+        ],
+        [
+          140,
+          140,
+          "mechanically-enforceable",
+          "Changing or dropping ignored queries cannot affect an otherwise identical decision."
+        ],
+        [
+          141,
+          141,
+          "mechanically-enforceable",
+          "Compare full prerelease SemVer with fixed Nightly and do not require downgrade or channel switch."
+        ],
+        [
+          142,
+          142,
+          "mechanically-enforceable",
+          "A nonmatching current version clears gating without invalidating updater packages."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "Reject activation if the resolving artifact, page or applicable feed is unavailable."
+        ],
+        [
+          144,
+          144,
+          "mechanically-enforceable",
+          "Invalid inputs or service failure must never masquerade as a no-force success."
+        ],
+        [
+          145,
+          145,
+          "mechanically-enforceable",
+          "Sequential client variants should not receive others' cached policy."
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "Regression should preserve old mobile request requirements and response structure."
+        ],
+        [
+          150,
+          150,
+          "needs-review",
+          "Test/prod origins, gateway admission, status/error codes, operational limits, real destinations and ownership are explicitly pending; do not fill them with guesses or credentials."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/feature/2026-09-08-desktop-update-extensions.md",
+      "blob": "a5fad6dbd570a99df63ce97431e0401134b94646",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The note marks these updater extensions proposed."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The language switch targets the Chinese extensions note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Separate speculative Desktop revisions, channel/caching and auto-install behavior from the small first-release scope."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Each extension requires product approval and platform qualification, not an implied dependency change or added policy API fields."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Consider Desktop-specific prerelease revisions only if needed and preserve standard SemVer comparison."
+        ],
+        [
+          19,
+          24,
+          "mechanically-enforceable",
+          "The ordering fixture must place numbered Desktop revisions after the base RC and before the next RC."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Split Desktop/Host version and channel only when build, reconciliation, publisher and backend validate the separate fields."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "SemVer forbids stable fixes via lower prerelease suffix; choose a higher stable shared patch instead."
+        ],
+        [
+          32,
+          32,
+          "needs-review",
+          "The channel subsection is explicitly superseded by implemented settings and publisher policy."
+        ],
+        [
+          36,
+          36,
+          "needs-review",
+          "Automatic next-launch installation and default-on behavior remain unapproved candidates and need platform evidence or a download-only fallback."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "The candidate settings table describes choice, discovery and later launch."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "The settings table delimiter has three cells."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Enabled candidate auto-downloads and stages, then installs only when a later complete launch meets conditions."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Disabled candidate retains prompting and explicit download/install."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Keep approvals and no proactive exit; future setting changes must not claim staged cancellation without verified native support."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Next launch means a complete process start; actual preparation, resource shutdown approval and truthful progress remain required."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Use the prepared target rather than blocking launch on a fresh download, and only replace/cancel when native staging actually permits it."
+        ],
+        [
+          53,
+          53,
+          "needs-review",
+          "The updater/tool migration is only a candidate and selected library APIs plus platform qualification are not verified."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "The migration table separates candidate and required qualification."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "The migration divider matches two columns."
+        ],
+        [
+          57,
+          57,
+          "needs-review",
+          "Verify candidate lifecycle event values and retain manual install through any dependency migration."
+        ],
+        [
+          58,
+          58,
+          "needs-review",
+          "Confirm object-form install arguments and platform differences against selected release."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "A next-launch cached candidate must be revalidated against fresh metadata, hash and native signature."
+        ],
+        [
+          60,
+          60,
+          "needs-review",
+          "Windows per-user behavior needs real UAC qualification instead of extrapolating silent per-machine installs."
+        ],
+        [
+          61,
+          61,
+          "needs-review",
+          "Test shutdown/restart/logoff signaling under Windows; native installer atomicity is not assumed."
+        ],
+        [
+          62,
+          62,
+          "needs-review",
+          "Validate staging, relaunch replacement and signing on both macOS architectures."
+        ],
+        [
+          63,
+          63,
+          "needs-review",
+          "Metadata reader compatibility and security defaults need release-specific inspection."
+        ],
+        [
+          64,
+          64,
+          "needs-review",
+          "Build requirements, native module support and signing/publishing hooks are version-dependent qualification items."
+        ],
+        [
+          65,
+          65,
+          "needs-review",
+          "Distributed clients must be exercised against real feed artifacts; dependency numbers are not compatibility evidence."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "Expose one latest eligible target, not a browsable fallback package collection."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "The replacement matrix separates situation and candidate behavior."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "The replacement table divider has two cells."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "An in-flight download should finish its own attempt while newer candidates wait for a subsequent check."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Under automatic mode, a newly found candidate may replace the finished target only through safe preparation."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "With automatic setting off, show a new version but never start download without user action."
+        ],
+        [
+          76,
+          76,
+          "code-restatement",
+          "An intervening newer version does not repeatedly interrupt current download."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "After shutdown and installation approval, background discovery must not replace the chosen target."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Failed replacement leaves installed app usable and must not promise older target availability."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Replacement is an app-level coordination problem requiring cache identity, verified native abandonment and specific race/handoff tests."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "Do not equate metadata changes with revocation or rollback; verify reusable complete cache and repair by publishing a higher version."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Reject shipping unqualified extensions just because they're described; manual fixed-channel flow reduces initial risk."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "Do not treat turning off a preference as undoing native installation handoff."
+        ],
+        [
+          94,
+          94,
+          "judgment",
+          "Obtain independent approval and keep existing behavior until each candidate qualifies."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "Test complete version ordering and all consumers before releasing independent revisions."
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Channel tests cover publication, persistence, stale responses, cache validation and no downgrade."
+        ],
+        [
+          97,
+          97,
+          "needs-review",
+          "Real device measurements must cover native preparation through replacement, profile reconciliation and Host startup."
+        ],
+        [
+          98,
+          98,
+          "needs-review",
+          "Validate active and staged outcomes before promising immediate effect from disabling automation."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Test replacement, failure, intervening versions, channel races and locking of approved targets."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "Keep explicit task approval, truthful progress, silent automatic-check errors and usable startup under network failure."
+        ],
+        [
+          104,
+          104,
+          "needs-review",
+          "Native APIs and staging constrain cancellation/rollback; platform and old-client support remain unqualified until verified."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/feature/2026-09-08-desktop-update-policy-and-installation.md",
+      "blob": "97db1cebef1023d273a425061f78e659db54a9ec",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The initial update note labels unresolved deployment work as proposed."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The locale switch targets the Chinese installation policy proposal."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Local Host operation requires separate mandatory discovery, with user-triggered transfers and restart approval tied to running-task effects."
+        ],
+        [
+          13,
+          13,
+          "needs-review",
+          "Pending release/backend decisions live here; the Desktop README is the intended source for already implemented client behavior."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "The ownership table labels document and responsibility columns."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "The document ownership table has a two-cell separator."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "The current proposal owns unresolved release, backend, CDN and product decisions."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "The mandatory API cross-link targets endpoint fields, server policy and integration checks."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "The extensions link identifies the deferred independent version, channels and install/replacement proposals."
+        ],
+        [
+          23,
+          23,
+          "needs-review",
+          "Real signed installed upgrades and deployed policy are not qualified here; availability of verified immutable assets and an actual resolving release must precede feed and mandatory activation."
+        ],
+        [
+          27,
+          27,
+          "needs-review",
+          "Offline block persistence and replacing an approved target remain undecided; OS notification settings also constrain installed behavior."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "The cdn-and-capacity-qualification anchor identifies operational readiness."
+        ],
+        [
+          33,
+          33,
+          "needs-review",
+          "The checklist describes pending deployment choices, not configured CDN settings or completed stress tests."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "Mutable feeds need separately validated revalidation/propagation bounds; candidate TTL and purge do not prove global freshness."
+        ],
+        [
+          36,
+          36,
+          "needs-review",
+          "Immutable package/blockmap retention and cache lifetime require operational validation, with verified/prewarmed binaries before feed mutation."
+        ],
+        [
+          37,
+          37,
+          "needs-review",
+          "Real updater qualification must distinguish edge versus client caching, query-key behavior, ranges, whole-artifact hashes and feed freshness."
+        ],
+        [
+          38,
+          38,
+          "needs-review",
+          "Existing periodic jitter/backoff does not address synchronized startup/resume; adding delay still needs product approval and separate policy polling ownership."
+        ],
+        [
+          39,
+          39,
+          "needs-review",
+          "Average polling arithmetic is a sizing estimate only; burst and download participation are required for meaningful request/cost budgets."
+        ],
+        [
+          40,
+          40,
+          "needs-review",
+          "Operations must agree alerts, owners and incident procedure, then validate abuse controls without unfairly blocking shared-network clients."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Automatic checks are acceptable, but initial downloads and retries need explicit user actions instead of unsolicited prefetch."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Automatic restart or ordinary-quit installation would bypass task impact; only separately authorized, qualified automation could change that."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Keep mandatory policy distinct from artifact discovery; installation coordination can be shared only after qualification."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Signed platform upgrade matrix must include new Host startup and retained data on Windows x64 and both Mac architectures."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Deployed backend acceptance must exercise guest, forced, no-force, errors and platform routing beyond fixture tests."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Release evidence should include freshness/ranges/hashes, capacity and bandwidth budgets, alert thresholds and an incident owner."
+        ],
+        [
+          55,
+          55,
+          "needs-review",
+          "Product decision is required before promising offline persistence or pending-target replacement."
+        ],
+        [
+          59,
+          59,
+          "needs-review",
+          "Local UI checks cannot establish release or CDN readiness; mandatory controls can lock out users if verified resolving packages are unavailable."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/feature/2026-08-04-task-surface.zh.md",
+      "blob": "3bb982f03257269e63a4282a69d75a13e8fb4da3",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The note explicitly marks Task Surface as proposed rather than shipped."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The Chinese language switch points to the English task surface proposal."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Comparison, ordering and grouped input motivate a structured turn interaction without one-off product components or executable client code."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Permanent UI and generated code are heavier ownership models than a temporary form and make the wrong artifact durable."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Product should own validation and interaction mechanics while the agent chooses supported components and supplies task data."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "The proposed tool stops the turn; a later explicit submission becomes a normal visible user message."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "The recommendation is conditional on the requirements below, not a universal substitute for chat."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Use this flow only for the current Session and task scope."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Choose Task Surface only when supported declarative components suffice."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "The declarative capability must not introduce background execution or new authority."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Persist the user's conclusion as the durable artifact, not the disposable working form."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Only an explicit tool trigger opens the surface; topic-based triggers and automatic promotion to plugins are outside the design."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Blocking short answers stay with questions and cross-Session/runtime customization belongs to a different managed workflow."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Model schema must be JSON-only with no executable code/style or remote startup assets, distinct from core message-reduction surface types."
+        ],
+        [
+          34,
+          70,
+          "code-restatement",
+          "The proposed v1 type defines section layouts, five presentational block kinds, bounded-choice fields and a submit label."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "Renderer should supply default stack, responsive grid and full readable fallback for unknown versions or tags."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "Browser tests should check model Markdown renders images as alt text, excludes HTML/media and does not fetch URLs before user activation."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "Extend the schema only with coherent parse, render, accessibility, fallback and replay coverage; v1 intentionally stays small."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Validate normalized size, counts, unique IDs and exact submitted value shape before showing an actionable form."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "The tool resolves one active surface, normalizes once, persists that exact model and concludes the turn after readable fallback guidance."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Composition can check native-only exposure plus exclusive ordering barrier and presence only with both Host and renderer."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "The browser-safe domain owns branded IDs and persists replay metadata because canonical outputs are execution-local."
+        ],
+        [
+          88,
+          101,
+          "code-restatement",
+          "The metadata type tags version, unique surface id and the normalized model patched into tool-result metadata."
+        ],
+        [
+          103,
+          103,
+          "code-restatement",
+          "Existing generic render intent and keyed metadata let unsupported clients keep ordinary tool output."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "The static Dock is the sole editor, with a read-only keyed transcript summary and active retrieval independent of history pagination."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Composer takeover should hide without unmounting the same draft owner; takeover cannot create a second editor."
+        ],
+        [
+          109,
+          109,
+          "judgment",
+          "Renderer owns placement; one editable surface prevents conflicting drafts and submission authority."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Of getActive, submit and dismiss, only submit can admit a user message."
+        ],
+        [
+          115,
+          161,
+          "code-restatement",
+          "The proposed service types define branded inputs, active model/claim response, queued accepted identity and explicit denial outcomes."
+        ],
+        [
+          163,
+          163,
+          "mechanically-enforceable",
+          "Host must fetch exact logged occurrence, revalidate values and use ordinary queue admission."
+        ],
+        [
+          165,
+          179,
+          "code-restatement",
+          "The user source retains kind user plus transport ID and a branded correlation with field values."
+        ],
+        [
+          181,
+          181,
+          "code-restatement",
+          "Existing inbox projection already preserves message id, source and content without needing a new queued shape."
+        ],
+        [
+          183,
+          183,
+          "needs-review",
+          "The authority split and visible formatted content are clear; the proposed ApiProxy augmentation needs rechecking against current generated Remote boundaries."
+        ],
+        [
+          185,
+          185,
+          "mechanically-enforceable",
+          "Dismiss is one idempotent event and no new turn; local collapse sends nothing and pending submissions block dismissal."
+        ],
+        [
+          187,
+          187,
+          "mechanically-enforceable",
+          "Accepted submission freezes editing through queued/claiming, clears only on matching durable message and deduplicates by submission id."
+        ],
+        [
+          189,
+          189,
+          "code-restatement",
+          "Synchronous claim phase must bridge queue removal and later prompt durability so reconnect can see ongoing coordination."
+        ],
+        [
+          191,
+          191,
+          "mechanically-enforceable",
+          "Commit closes, discard reopens and queue disappearance proves neither; after restart uncommitted process-local claim vanishes."
+        ],
+        [
+          193,
+          193,
+          "mechanically-enforceable",
+          "Reject edit/steer on correlated queue rows; remove can discard only before claim, and claimed rows are no longer mutable via generic queue."
+        ],
+        [
+          197,
+          197,
+          "code-restatement",
+          "The localized projection decision is the source for a log-derived active occurrence, not a second durable database."
+        ],
+        [
+          199,
+          203,
+          "code-restatement",
+          "The active projection stores only tool call and surface identifiers or null."
+        ],
+        [
+          205,
+          205,
+          "mechanically-enforceable",
+          "At most one surface is open; close on matching submit/dismiss or user bypass, and reconstruct after fork/rewind from log only."
+        ],
+        [
+          207,
+          207,
+          "code-restatement",
+          "Full model remains in tool metadata; getActive revalidates exact occurrence and joins ephemeral claim for off-window recovery."
+        ],
+        [
+          209,
+          209,
+          "judgment",
+          "Unsubmitted values are browser-local bounded drafts, while accepted conclusions must remain in durable messages."
+        ],
+        [
+          213,
+          213,
+          "judgment",
+          "Split each capability at the actual ownership boundary."
+        ],
+        [
+          215,
+          215,
+          "mechanically-enforceable",
+          "The implementation table separates package and responsibility."
+        ],
+        [
+          216,
+          216,
+          "mechanically-enforceable",
+          "The package table delimiter matches its two columns."
+        ],
+        [
+          217,
+          217,
+          "judgment",
+          "Keep the claimed-inbox terminal outcome generic in Agent/Loop rather than importing product-specific types."
+        ],
+        [
+          218,
+          218,
+          "code-restatement",
+          "The proposed domain package owns browser-safe model, types, parser, validator, formatter and projection/service contract."
+        ],
+        [
+          219,
+          219,
+          "code-restatement",
+          "The tool package owns model-facing tool, metadata, generic intent and turn conclusion."
+        ],
+        [
+          220,
+          220,
+          "needs-review",
+          "The proposed client/runtime package row needs alignment with the current Client ownership decision that removes that aggregate runtime."
+        ],
+        [
+          221,
+          221,
+          "judgment",
+          "Keep Markdown alt-only policy generic in primitives instead of coupling renderer utility to Task Surface."
+        ],
+        [
+          222,
+          222,
+          "code-restatement",
+          "The UI package owns one action Dock, read-only row, declarative rendering, drafts and submit client."
+        ],
+        [
+          223,
+          223,
+          "needs-review",
+          "The ApiProxy row names a proposed transport integration; validate the current owner before implementing it."
+        ],
+        [
+          225,
+          225,
+          "needs-review",
+          "The dependency intent keeps core independent, but references to client/runtime and ApiProxy require updating to current layering."
+        ],
+        [
+          227,
+          227,
+          "judgment",
+          "Use existing log/metadata/projection/Slots without making generated plugins an implicit dependency or activation route."
+        ],
+        [
+          231,
+          231,
+          "judgment",
+          "Stage the read-only renderer/projection and fail-safe metadata flow before adding form mutation."
+        ],
+        [
+          232,
+          232,
+          "judgment",
+          "Add submit/dismiss together with durability, exact correlation, reject/retry and claim lifecycle rather than a partial editable UI."
+        ],
+        [
+          233,
+          233,
+          "judgment",
+          "Add component kinds only from evidence; explicit promotion workflow produces a candidate, not automatically active generated code."
+        ],
+        [
+          237,
+          237,
+          "judgment",
+          "One admitted component vocabulary is preferable to bespoke triggers and release dependence per task."
+        ],
+        [
+          239,
+          239,
+          "judgment",
+          "Arbitrary markup and scripts require a governed software lifecycle, which a temporary form must not grant implicitly."
+        ],
+        [
+          241,
+          241,
+          "judgment",
+          "A blocking short answer differs from a persistent optional panel that concludes the turn."
+        ],
+        [
+          243,
+          243,
+          "judgment",
+          "Static per-Scope entries avoid per-call global registry churn and mixing tool occurrence identity with activation identity."
+        ],
+        [
+          245,
+          245,
+          "judgment",
+          "Execution-local canonical value cannot serve replay; normalized persisted presentation metadata can."
+        ],
+        [
+          247,
+          247,
+          "judgment",
+          "Store the reusable conclusion under memory policy, not transient layout or draft."
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "End-to-end coverage should verify native tool schema, turn conclusion, live/replay equivalence and no PTC-only exposure."
+        ],
+        [
+          252,
+          252,
+          "mechanically-enforceable",
+          "Test exactly one editable Dock, off-history recovery, readonly transcript and takeover preserving the existing draft."
+        ],
+        [
+          253,
+          253,
+          "mechanically-enforceable",
+          "Submission idempotency yields one visible correlated normal user message; dismissal yields one event without a turn."
+        ],
+        [
+          254,
+          254,
+          "mechanically-enforceable",
+          "Queue/source and reconnect fixtures should trace queued-to-claiming, commit/discard outcomes and allowed mutation boundaries."
+        ],
+        [
+          255,
+          255,
+          "mechanically-enforceable",
+          "Refresh/reconnect and Session switch/fork/rewind tests should isolate drafts and derive active state from the correct log."
+        ],
+        [
+          256,
+          256,
+          "mechanically-enforceable",
+          "Unsupported versions and unavailable clients use readable bypass; nested or already-active attempts must not open new surfaces."
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "Verify branded transport ids, layout/value/count validation and non-fetching Markdown behavior before activation."
+        ],
+        [
+          258,
+          258,
+          "mechanically-enforceable",
+          "Component checks cover keyboard, focus, accessible labels, compact view, themes and bilingual UI."
+        ],
+        [
+          259,
+          259,
+          "mechanically-enforceable",
+          "Keyless browser integration should cover full claim lifecycle, rejection/retry, readonly ownership and duplicate submits."
+        ],
+        [
+          260,
+          260,
+          "mechanically-enforceable",
+          "Prompt-prefix fixtures should keep one stable model-facing tool definition as task arguments change."
+        ],
+        [
+          261,
+          261,
+          "mechanically-enforceable",
+          "Plugin unload withdraws both entries and drafts while leaving durable transcript unchanged."
+        ],
+        [
+          265,
+          265,
+          "judgment",
+          "Use task evidence to decide additions and keep initial schema from becoming a general application runtime."
+        ],
+        [
+          267,
+          267,
+          "judgment",
+          "Model media restrictions sacrifice inline previews to retain user control of outbound requests."
+        ],
+        [
+          269,
+          269,
+          "judgment",
+          "Byte bounds do not guarantee cheap DOM; renderer may virtualize/truncate with visible counts and fallback."
+        ],
+        [
+          271,
+          271,
+          "judgment",
+          "Submission formatter must compact output without losing submitted values or echoing the entire display model."
+        ],
+        [
+          273,
+          273,
+          "mechanically-enforceable",
+          "Every admitted claim must result in a matching durable message or explicit discard so editing cannot remain locked indefinitely."
+        ],
+        [
+          275,
+          275,
+          "judgment",
+          "Draft persistence can hold sensitive unsent text; scope/bound/delete it like other conversation drafts."
+        ],
+        [
+          277,
+          277,
+          "judgment",
+          "The duplicate representations serve different roles; one editor avoids competing mutable ownership."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/feature/2026-09-08-desktop-mandatory-update-api.zh.md",
+      "blob": "ef2fa52f65d08b51e5fa6cdf133c4456e03dd50a",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The document is a proposed backend contract rather than proof of live deployment."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The Chinese language switch points to the English desktop mandatory update api proposal."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Guest/local Desktop needs an independent mandatory decision; mobile ordinary updates cannot define Desktop installation behavior."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Separate endpoint wire ownership from Desktop polling/UI/install sequencing, and treat deployment origins as pending configuration."
+        ],
+        [
+          17,
+          17,
+          "needs-review",
+          "The Chinese Desktop reference owns existing client polling and gating; local fixtures cannot certify deployed policy service."
+        ],
+        [
+          19,
+          21,
+          "code-restatement",
+          "The specified operation is a GET of the client update policy endpoint."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "The endpoint should return a complete Desktop mandatory decision directly and preserve legacy mobile requests without adding identity or updater metadata."
+        ],
+        [
+          27,
+          37,
+          "code-restatement",
+          "The example shows launch scenario and package-derived platform, release, language, offset, architecture and channel headers."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Require presence of each Desktop header, allowing a blank bundle ID, and use release metadata rather than user-edited version facts."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "The header table labels wire name and permitted semantics."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "The header table has two delimiter cells."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Platform tag accepts desktop-win or desktop-mac."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Desktop version is a full package-embedded SemVer, initially equal to bundled Host version."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Bundle ID must be sent but remain empty when not applicable to Harness."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Locale selects localized strings from supported UI language, not country."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Timezone header is signed whole seconds from UTC and sampled per request."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Allowed combinations are Windows x64 and macOS x64/arm64."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Initial channel remains nightly regardless of version suffix."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Bundled version comes from release metadata as full SemVer."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "The query table identifies field, Client behavior and backend behavior."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "The query table divider matches three columns."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Scenario can label a launch request but is ignored by initial backend selection."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Region is optional only when known independently of display locale; initial policy ignores it."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Equivalent client conditions must yield the same decision regardless of scenario or region changes."
+        ],
+        [
+          61,
+          71,
+          "code-restatement",
+          "The no-force example is a success envelope with zero transport/business codes and null policy data."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "A fresh matching valid no-force response can clear the block, but must not be interpreted as latest-version discovery."
+        ],
+        [
+          77,
+          89,
+          "code-restatement",
+          "The forced example uses top-level 40005 and flattening of localized text and download-page fields."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "A placeholder destination is not approved; Desktop parser accepts flattened shape only and mobile wrappers stay unchanged."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "The forced-response table uses field and requirement columns."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "The field table divider has two cells."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "40005 is a body discriminator and must not be mistaken for HTTP status."
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Diagnostic msg must not become dialog text."
+        ],
+        [
+          97,
+          97,
+          "mechanically-enforceable",
+          "Require a localized plain-text title."
+        ],
+        [
+          98,
+          98,
+          "mechanically-enforceable",
+          "Require a localized plain-text detail body."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Require allowlisted HTTPS destination matching product, platform, arch and channel."
+        ],
+        [
+          101,
+          101,
+          "needs-review",
+          "Mandatory code is separate from updater artifact selection and requires user-driven downloads; the actual HTTP/gateway mapping remains explicitly unconfirmed."
+        ],
+        [
+          105,
+          105,
+          "needs-review",
+          "Missing or invalid fields must fail explicitly and never unblock a client by fake success; exact backend error allocation remains pending."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Validate complete SemVer precedence against server-owned policy dimensions without downgrades or one-time suppression."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Policy activation should require deterministic matching, localized copy and valid destination independent of artifact revocation."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Gate activation on verified availability of a higher resolving release, package and page."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "For in-app updating, resolving artifact must reach the applicable feed before policy goes live."
+        ],
+        [
+          115,
+          115,
+          "mechanically-enforceable",
+          "Reject activation with missing content or inappropriate/nonallowlisted destination."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Repeat mandatory policy while applicable; valid no-force applies only once client no longer matches."
+        ],
+        [
+          118,
+          118,
+          "judgment",
+          "Repair defective releases with a higher build and independent artifact verification; don't repurpose decision API into revocation."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Prefer no-store or strict policy-keyed freshness, preventing guest polls from sharing wrong platform/version responses."
+        ],
+        [
+          126,
+          126,
+          "judgment",
+          "An independent guest query is necessary because local business requests may never traverse the remote gateway."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Preserve existing mobile shape without retaining an unshipped nested Desktop variant."
+        ],
+        [
+          130,
+          130,
+          "judgment",
+          "Don't introduce installation identity or a second ordinary updater feed for policy-only launch."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "The acceptance table names each case and expected result."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "The acceptance table divider contains two cells."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Verify unauthenticated Desktop policy works without business login."
+        ],
+        [
+          137,
+          137,
+          "mechanically-enforceable",
+          "Verify supported platform and architecture select the correct decision and page."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Nonmatching policy returns the precise no-force envelope."
+        ],
+        [
+          139,
+          139,
+          "mechanically-enforceable",
+          "Matching policy uses 40005 and flattened mandatory copy/page."
+        ],
+        [
+          140,
+          140,
+          "mechanically-enforceable",
+          "Changing or dropping ignored queries cannot affect an otherwise identical decision."
+        ],
+        [
+          141,
+          141,
+          "mechanically-enforceable",
+          "Compare full prerelease SemVer with fixed Nightly and do not require downgrade or channel switch."
+        ],
+        [
+          142,
+          142,
+          "mechanically-enforceable",
+          "A nonmatching current version clears gating without invalidating updater packages."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "Reject activation if the resolving artifact, page or applicable feed is unavailable."
+        ],
+        [
+          144,
+          144,
+          "mechanically-enforceable",
+          "Invalid inputs or service failure must never masquerade as a no-force success."
+        ],
+        [
+          145,
+          145,
+          "mechanically-enforceable",
+          "Sequential client variants should not receive others' cached policy."
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "Regression should preserve old mobile request requirements and response structure."
+        ],
+        [
+          150,
+          150,
+          "needs-review",
+          "Test/prod origins, gateway admission, status/error codes, operational limits, real destinations and ownership are explicitly pending; do not fill them with guesses or credentials."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/feature/2026-09-08-desktop-update-extensions.zh.md",
+      "blob": "2b7ca7ea52917b839c4b78a4f9fe5dbfd5484107",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The note marks these updater extensions proposed."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The Chinese language switch points to the English desktop update extensions proposal."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Separate speculative Desktop revisions, channel/caching and auto-install behavior from the small first-release scope."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Each extension requires product approval and platform qualification, not an implied dependency change or added policy API fields."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Consider Desktop-specific prerelease revisions only if needed and preserve standard SemVer comparison."
+        ],
+        [
+          19,
+          24,
+          "mechanically-enforceable",
+          "The ordering fixture must place numbered Desktop revisions after the base RC and before the next RC."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Split Desktop/Host version and channel only when build, reconciliation, publisher and backend validate the separate fields."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "SemVer forbids stable fixes via lower prerelease suffix; choose a higher stable shared patch instead."
+        ],
+        [
+          32,
+          32,
+          "needs-review",
+          "This Chinese channel section explicitly defers current behavior to localized Desktop settings/packaging policy."
+        ],
+        [
+          36,
+          36,
+          "needs-review",
+          "Automatic next-launch installation and default-on behavior remain unapproved candidates and need platform evidence or a download-only fallback."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "The candidate settings table describes choice, discovery and later launch."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "The settings table delimiter has three cells."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Enabled candidate auto-downloads and stages, then installs only when a later complete launch meets conditions."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Disabled candidate retains prompting and explicit download/install."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Keep approvals and no proactive exit; future setting changes must not claim staged cancellation without verified native support."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Next launch means a complete process start; actual preparation, resource shutdown approval and truthful progress remain required."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Use the prepared target rather than blocking launch on a fresh download, and only replace/cancel when native staging actually permits it."
+        ],
+        [
+          53,
+          53,
+          "needs-review",
+          "The updater/tool migration is only a candidate and selected library APIs plus platform qualification are not verified."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "The migration table separates candidate and required qualification."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "The migration divider matches two columns."
+        ],
+        [
+          57,
+          57,
+          "needs-review",
+          "Verify candidate lifecycle event values and retain manual install through any dependency migration."
+        ],
+        [
+          58,
+          58,
+          "needs-review",
+          "Confirm object-form install arguments and platform differences against selected release."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "A next-launch cached candidate must be revalidated against fresh metadata, hash and native signature."
+        ],
+        [
+          60,
+          60,
+          "needs-review",
+          "Windows per-user behavior needs real UAC qualification instead of extrapolating silent per-machine installs."
+        ],
+        [
+          61,
+          61,
+          "needs-review",
+          "Test shutdown/restart/logoff signaling under Windows; native installer atomicity is not assumed."
+        ],
+        [
+          62,
+          62,
+          "needs-review",
+          "Validate staging, relaunch replacement and signing on both macOS architectures."
+        ],
+        [
+          63,
+          63,
+          "needs-review",
+          "Metadata reader compatibility and security defaults need release-specific inspection."
+        ],
+        [
+          64,
+          64,
+          "needs-review",
+          "Build requirements, native module support and signing/publishing hooks are version-dependent qualification items."
+        ],
+        [
+          65,
+          65,
+          "needs-review",
+          "Distributed clients must be exercised against real feed artifacts; dependency numbers are not compatibility evidence."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "Expose one latest eligible target, not a browsable fallback package collection."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "The replacement matrix separates situation and candidate behavior."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "The replacement table divider has two cells."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "An in-flight download should finish its own attempt while newer candidates wait for a subsequent check."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Under automatic mode, a newly found candidate may replace the finished target only through safe preparation."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "With automatic setting off, show a new version but never start download without user action."
+        ],
+        [
+          76,
+          76,
+          "code-restatement",
+          "An intervening newer version does not repeatedly interrupt current download."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "After shutdown and installation approval, background discovery must not replace the chosen target."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Failed replacement leaves installed app usable and must not promise older target availability."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Replacement is an app-level coordination problem requiring cache identity, verified native abandonment and specific race/handoff tests."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "Do not equate metadata changes with revocation or rollback; verify reusable complete cache and repair by publishing a higher version."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Reject shipping unqualified extensions just because they're described; manual fixed-channel flow reduces initial risk."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "Do not treat turning off a preference as undoing native installation handoff."
+        ],
+        [
+          94,
+          94,
+          "judgment",
+          "Obtain independent approval and keep existing behavior until each candidate qualifies."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "Test complete version ordering and all consumers before releasing independent revisions."
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Channel tests cover publication, persistence, stale responses, cache validation and no downgrade."
+        ],
+        [
+          97,
+          97,
+          "needs-review",
+          "Real device measurements must cover native preparation through replacement, profile reconciliation and Host startup."
+        ],
+        [
+          98,
+          98,
+          "needs-review",
+          "Validate active and staged outcomes before promising immediate effect from disabling automation."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Test replacement, failure, intervening versions, channel races and locking of approved targets."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "Keep explicit task approval, truthful progress, silent automatic-check errors and usable startup under network failure."
+        ],
+        [
+          104,
+          104,
+          "needs-review",
+          "Native APIs and staging constrain cancellation/rollback; platform and old-client support remain unqualified until verified."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/feature/2026-09-08-desktop-update-policy-and-installation.zh.md",
+      "blob": "0c7195dd638e7ab6037a7968ca0494f83fbd4d65",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The initial update note labels unresolved deployment work as proposed."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The Chinese language switch points to the English desktop update policy and installation proposal."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Local Host operation requires separate mandatory discovery, with user-triggered transfers and restart approval tied to running-task effects."
+        ],
+        [
+          13,
+          13,
+          "needs-review",
+          "The localized Desktop README owns shipped client behavior; this proposal owns unresolved deployment decisions."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "The ownership table labels document and responsibility columns."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "The document ownership table has a two-cell separator."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "The current proposal owns unresolved release, backend, CDN and product decisions."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "The mandatory API cross-link targets endpoint fields, server policy and integration checks."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "The extensions link identifies the deferred independent version, channels and install/replacement proposals."
+        ],
+        [
+          23,
+          23,
+          "needs-review",
+          "Real signed installed upgrades and deployed policy are not qualified here; availability of verified immutable assets and an actual resolving release must precede feed and mandatory activation."
+        ],
+        [
+          27,
+          27,
+          "needs-review",
+          "Offline block persistence and replacing an approved target remain undecided; OS notification settings also constrain installed behavior."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "The cdn-and-capacity-qualification anchor identifies operational readiness."
+        ],
+        [
+          33,
+          33,
+          "needs-review",
+          "The checklist describes pending deployment choices, not configured CDN settings or completed stress tests."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "Mutable feeds need separately validated revalidation/propagation bounds; candidate TTL and purge do not prove global freshness."
+        ],
+        [
+          36,
+          36,
+          "needs-review",
+          "Immutable package/blockmap retention and cache lifetime require operational validation, with verified/prewarmed binaries before feed mutation."
+        ],
+        [
+          37,
+          37,
+          "needs-review",
+          "Real updater qualification must distinguish edge versus client caching, query-key behavior, ranges, whole-artifact hashes and feed freshness."
+        ],
+        [
+          38,
+          38,
+          "needs-review",
+          "Existing periodic jitter/backoff does not address synchronized startup/resume; adding delay still needs product approval and separate policy polling ownership."
+        ],
+        [
+          39,
+          39,
+          "needs-review",
+          "Average polling arithmetic is a sizing estimate only; burst and download participation are required for meaningful request/cost budgets."
+        ],
+        [
+          40,
+          40,
+          "needs-review",
+          "Operations must agree alerts, owners and incident procedure, then validate abuse controls without unfairly blocking shared-network clients."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Automatic checks are acceptable, but initial downloads and retries need explicit user actions instead of unsolicited prefetch."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Automatic restart or ordinary-quit installation would bypass task impact; only separately authorized, qualified automation could change that."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Keep mandatory policy distinct from artifact discovery; installation coordination can be shared only after qualification."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Signed platform upgrade matrix must include new Host startup and retained data on Windows x64 and both Mac architectures."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Deployed backend acceptance must exercise guest, forced, no-force, errors and platform routing beyond fixture tests."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Release evidence should include freshness/ranges/hashes, capacity and bandwidth budgets, alert thresholds and an incident owner."
+        ],
+        [
+          55,
+          55,
+          "needs-review",
+          "Product decision is required before promising offline persistence or pending-target replacement."
+        ],
+        [
+          59,
+          59,
+          "needs-review",
+          "Local UI checks cannot establish release or CDN readiness; mandatory controls can lock out users if verified resolving packages are unavailable."
+        ]
+      ]
+    }
+  ]
+}

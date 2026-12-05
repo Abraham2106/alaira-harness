@@ -1,0 +1,1684 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/feature/2026-07-12-subagent-persona-tool-filter-and-depth.md",
+      "blob": "2b72a585c96d40e1872c72bd14aba58c1b958716",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Status marker names the historical decision state, not live implementation verification."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector moves to the paired note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Transport choice and desired child behavior are distinct design concerns; do not multiply backends to encode product roles."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "First-request ordering and provider capability declarations matter, but registry visibility is not process confinement."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical overrides remain needed for restore; new children use preset-owned composition rather than legacy input fields."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Introduces comparison of distinct controls rather than one combined mechanism."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Matrix headings separate control, purpose and outcome."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Markdown delimiter defines no behavior."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Persona row identifies a scoped replacement of the standard deployment prefix."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Tool-filter row describes global visibility restriction before child-level contributions."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Verify one-too-deep start rejects against an absolute cap."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Fixture can distinguish supported cap from historical-only persona and tool override fields at cold resume."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Ensure restoration installs scoped prefix before publication and leaves unrelated deployment prompting unchanged."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Strict template fixtures can distinguish omitted override from explicit empty scoped text."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Compare first/later assemblies and inspection against the same registered contribution rather than a separate channel."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Fragment labels the live registry filtering section."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Resolver consistency can be checked across schema, lookup, execution and SDK presentation; prompt text does not get rewritten."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Introduces precedence rules without asserting another filter."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Verify allow first followed by deny at the global registry resolver."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Multiple predicates must all admit a global tool."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Assert child registrations merge after global restriction and can shadow stable same-name global candidates according to scope."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Test reserved presentation and local protocol contributions separately from global filtering."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Reject empty configuration or invalid global names but allow an explicitly empty allow-list as intentional."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Verify registry additions/removals change live views and distinguish closed allow-list from deny-list behavior."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Test derived parent plus one, cap boundaries and rejection before resources become owned."
+        ],
+        [
+          56,
+          56,
+          "needs-review",
+          "Historical note names a runtime depth field; verify current precedence and storage before using it as live API documentation."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Table-driven domain and provider-capability tests can verify malformed values, explicit overrides and unsupported enforcement paths."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Verify capped tools can remain visible but execution rejects; optional advisory context suppression must not disable enforcement."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Assert requested-depth support is validated before backend invocation."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Unsupported option should return structured rejection without starting a run or emitting lifecycle events."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Verify preset and restore contributions are installed before public child and driver become visible."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "Fault-injected setup should roll back, preserving no window for a first request under incomplete configuration."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "Visibility tools are not an authority lattice, plugin confinement or permission propagation system."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Dynamic view behavior deliberately does not guarantee non-escalation from a parent to a child."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Separate grant model and enforcement must be designed before claiming confinement; the historical note excludes those alternatives."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "Rejected separate-provider design duplicated transports, while presets handle composition and descriptors preserve compatibility."
+        ],
+        [
+          86,
+          86,
+          "judgment",
+          "Rejected copying would freeze live tools and confuse lifetime ownership with inherited authorization."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Rejected snapshot would change hot registration and require a separate access model."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "Rejected presentation-only design leaves enforcement out of sync; one resolver should cover both operations."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Rejected auto-filter would decide too early and miss other callers; depth admission belongs at the common start boundary."
+        ],
+        [
+          96,
+          96,
+          "judgment",
+          "Design consequence ties restore compatibility, prepublication setup and consistent resolver; verify each invariant rather than treating the note as a test."
+        ],
+        [
+          98,
+          98,
+          "judgment",
+          "Deployment must understand live composition versus authorization and accurate capability declarations; no confinement guarantee."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-07-12-subagent-persona-tool-filter-and-depth.zh.md",
+      "blob": "5bbab28c3f5c13bf094df7349f919096a4bc86fa",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Status marker names the historical decision state, not live implementation verification."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector moves to the paired note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Transport choice and desired child behavior are distinct design concerns; do not multiply backends to encode product roles."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "First-request ordering and provider capability declarations matter, but registry visibility is not process confinement."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical overrides remain needed for restore; new children use preset-owned composition rather than legacy input fields."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Introduces comparison of distinct controls rather than one combined mechanism."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Matrix headings separate control, purpose and outcome."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Markdown delimiter defines no behavior."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Persona row identifies a scoped replacement of the standard deployment prefix."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Tool-filter row describes global visibility restriction before child-level contributions."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Verify one-too-deep start rejects against an absolute cap."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Fixture can distinguish supported cap from historical-only persona and tool override fields at cold resume."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Ensure restoration installs scoped prefix before publication and leaves unrelated deployment prompting unchanged."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Strict template fixtures can distinguish omitted override from explicit empty scoped text."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Compare first/later assemblies and inspection against the same registered contribution rather than a separate channel."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Fragment labels the live registry filtering section."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Resolver consistency can be checked across schema, lookup, execution and SDK presentation; prompt text does not get rewritten."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Introduces precedence rules without asserting another filter."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Verify allow first followed by deny at the global registry resolver."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Multiple predicates must all admit a global tool."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Assert child registrations merge after global restriction and can shadow stable same-name global candidates according to scope."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Test reserved presentation and local protocol contributions separately from global filtering."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Reject empty configuration or invalid global names but allow an explicitly empty allow-list as intentional."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Verify registry additions/removals change live views and distinguish closed allow-list from deny-list behavior."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Test derived parent plus one, cap boundaries and rejection before resources become owned."
+        ],
+        [
+          56,
+          56,
+          "needs-review",
+          "Historical note names a runtime depth field; verify current precedence and storage before using it as live API documentation."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Table-driven domain and provider-capability tests can verify malformed values, explicit overrides and unsupported enforcement paths."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Verify capped tools can remain visible but execution rejects; optional advisory context suppression must not disable enforcement."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Assert requested-depth support is validated before backend invocation."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Unsupported option should return structured rejection without starting a run or emitting lifecycle events."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Verify preset and restore contributions are installed before public child and driver become visible."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "Fault-injected setup should roll back, preserving no window for a first request under incomplete configuration."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "Visibility tools are not an authority lattice, plugin confinement or permission propagation system."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Dynamic view behavior deliberately does not guarantee non-escalation from a parent to a child."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Separate grant model and enforcement must be designed before claiming confinement; the historical note excludes those alternatives."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "Rejected separate-provider design duplicated transports, while presets handle composition and descriptors preserve compatibility."
+        ],
+        [
+          86,
+          86,
+          "judgment",
+          "Rejected copying would freeze live tools and confuse lifetime ownership with inherited authorization."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Rejected snapshot would change hot registration and require a separate access model."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "Rejected presentation-only design leaves enforcement out of sync; one resolver should cover both operations."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Rejected auto-filter would decide too early and miss other callers; depth admission belongs at the common start boundary."
+        ],
+        [
+          96,
+          96,
+          "judgment",
+          "Design consequence ties restore compatibility, prepublication setup and consistent resolver; verify each invariant rather than treating the note as a test."
+        ],
+        [
+          98,
+          98,
+          "judgment",
+          "Deployment must understand live composition versus authorization and accurate capability declarations; no confinement guarantee."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-07-28-continuable-subagent-conversations.md",
+      "blob": "f5d178fec708612ddb291990b71089d9d0dad09c",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented status is the historical decision marker."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale navigation selects the paired English/Chinese record."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Supersession retires the Task-backed manager while preserving the single service; do not revive archived ownership design."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical coupling made generic task settlement control conversation lifetime; rationale explains why these owners are now separate."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Two queues compete for ordering and agent-level quiescence/cancellation cannot represent exact per-message settlement."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Runtime lifetime must cover outstanding descendants but not retain all historical Agents."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Follow-up ordering is a historical rationale; current messaging schedule is governed by later decisions."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Explicit supersession directs present authorization questions to newer target and tree decisions."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Later unified activation note owns external result delivery; this older record is not authoritative for that seam."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Check at most one process-local activation per durable identity."
+        ],
+        [
+          27,
+          33,
+          "code-restatement",
+          "Diagram depicts persistent identity and optional live ownership with a single inbox."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Receipt addresses one residency epoch, not each accepted request; callers must not infer per-turn completion from residency."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Manager and loop split activation ownership from turn sequencing; new work should not add a duplicate execution queue."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Test provider data-only preparation, manager handle transfer and return boundary at initial inbox acceptance."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Fault injection can verify rollback before/after handle transfer, empty failed receipts and paired publication events."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Backend fixtures can select local or external path by available methods and vary notification recipient independently."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Verify cold resume works after original provider withdrawal and external execution does not offer resume."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Local and external handles have separate owners' types under one manager's lifecycle policy."
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "Direct-neighbor permission is explicitly superseded; retain acceptance receipt and reauthorization rationale but verify current graph checks."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Cancel before versus after inbox acceptance and verify accepted activation is not withdrawn by the original caller signal."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Durable parent lineage and depth do not prove present liveness or permission."
+        ],
+        [
+          59,
+          59,
+          "needs-review",
+          "Reconstruction rationale remains useful, but exact parent authority/ownership is marked historical and needs the current tree contract."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "Summarizes local handle ownership, external provider runtime and lack of retained handles in settled history."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "Introduces residency states distinct from queued inbox items."
+        ],
+        [
+          67,
+          82,
+          "code-restatement",
+          "Diagram links waiting and running to wakeup and disposal, without an independent manager queue."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Verify each derived state using quiescence, inbox pendingness and outstanding owned children."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Check waking live members and cold resume after completed disposal, derived from existing state."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Race test can verify single admission cutoff and revalidation of activity, sequence, pending work and ownership after flush."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Verify one inbox and residency retained by any parked item, including injected context, while human Queue/Steer remain distinct."
+        ],
+        [
+          94,
+          94,
+          "code-restatement",
+          "Introduces residency routing matrix, not a new authorization rule."
+        ],
+        [
+          96,
+          96,
+          "code-restatement",
+          "Table headings separate residency and waking message action."
+        ],
+        [
+          97,
+          97,
+          "code-restatement",
+          "Markdown divider has no execution behavior."
+        ],
+        [
+          98,
+          98,
+          "mechanically-enforceable",
+          "Running case should enqueue via the current activation, not start a second handle."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Waiting case should wake the existing activation rather than reconstructing it."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "No-activation case may resume one new activation only after independent authorization."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Test accepted message correlation through existing inbox events and absence of separate route flags."
+        ],
+        [
+          106,
+          106,
+          "judgment",
+          "Historical ownership set models live relationships independently of durable lineage; check later tree design before reusing direct ownership assumptions."
+        ],
+        [
+          108,
+          108,
+          "needs-review",
+          "Direct-parent waiting graph is documented historically; verify actual current enrollment and release rules instead of assuming unchanged authority."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Check best-effort flush, cutoff revalidation and child-first handle disposal separately; participation is not durable-write proof."
+        ],
+        [
+          112,
+          112,
+          "judgment",
+          "Earlier release would need precise request-completion tracking that this design intentionally excludes."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Synthetic tree races can check selected-root shutdown isolation, closing admission and materialization settling before releasing Host-owned roots."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Teardown regression can verify owner effect order, tracked ancestry, once-only close, child-first release and aggregate failure after siblings drain."
+        ],
+        [
+          120,
+          120,
+          "needs-review",
+          "Explicit adjacent messaging restriction has been superseded above; preserve the fact that it uses the single Agent inbox."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Verify fixed model Steer scheduling versus explicit human Queue/Steer and source attribution."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "source evidence fields should be recorded after permission checked from exact live identity, not accepted as authority."
+        ],
+        [
+          130,
+          130,
+          "needs-review",
+          "The note marks direct-parent-only authorization historical; current authority belongs to target access and tree communication owners."
+        ],
+        [
+          132,
+          132,
+          "needs-review",
+          "Current root ownership may differ from historical parent retention; verify in later tree decision before applying."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Verify receipt disposal stops the exact activation and descendants, while current-turn interrupt preserves inbox and residency."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Compare scoped Host drain and whole-manager unload; durable identities remain after runtime teardown."
+        ],
+        [
+          140,
+          140,
+          "mechanically-enforceable",
+          "Inject flush rejection and concurrent work to verify retry or cleanup without falsely acknowledging durability."
+        ],
+        [
+          142,
+          142,
+          "needs-review",
+          "Historical acceptance-versus-log boundary needs reconciliation with current durable inbox splice facts before claiming loss semantics."
+        ],
+        [
+          144,
+          144,
+          "needs-review",
+          "The crash-loss claim predates a durable inbox protocol discussed elsewhere; verify current persistence and replay before relying on it."
+        ],
+        [
+          148,
+          148,
+          "code-restatement",
+          "Retains local/external lifecycle distinction while restricting continuation to local children."
+        ],
+        [
+          150,
+          150,
+          "judgment",
+          "Keep excluded durability, cross-process and public runtime capabilities separate from shipped human input/interrupt controls."
+        ],
+        [
+          154,
+          154,
+          "judgment",
+          "Rejected generic task manager duplicates conversation ordering despite useful reporting and cancellation."
+        ],
+        [
+          156,
+          156,
+          "judgment",
+          "Rejected per-message activation would force an additional queue and split a retained handle's natural lifetime."
+        ],
+        [
+          158,
+          158,
+          "judgment",
+          "Rejected disposal while waiting would need durable ownership to preserve unfinished descendants."
+        ],
+        [
+          160,
+          160,
+          "judgment",
+          "Rejected provider-owned later lifecycle would violate structural owner scope and overextend a data-only preparation seam."
+        ],
+        [
+          162,
+          162,
+          "judgment",
+          "Rejected child-authored reporting confuses runtime settlement authority with independently scheduled member messages."
+        ],
+        [
+          164,
+          164,
+          "judgment",
+          "Durable lineage is not evidence of a live ownership relationship."
+        ],
+        [
+          166,
+          166,
+          "judgment",
+          "Rejected redundant parent reference was tied to historical ownership design; exact current ancestry still needs verification."
+        ],
+        [
+          168,
+          168,
+          "judgment",
+          "A separate continuation queue creates competing ordering authorities, so use the existing inbox."
+        ],
+        [
+          170,
+          170,
+          "judgment",
+          "This alternative records first-version scope and does not override later support for model Steer."
+        ],
+        [
+          172,
+          172,
+          "judgment",
+          "Historical rejection of public user authority is not current authorization guidance; later target Session controls own the decision."
+        ],
+        [
+          174,
+          174,
+          "judgment",
+          "Route labels duplicate transient state; accepted message identity is the stable correlation contract."
+        ],
+        [
+          176,
+          176,
+          "judgment",
+          "Identity-set ownership prevents anonymous accounting and allows tracking exact teardown parties."
+        ],
+        [
+          180,
+          180,
+          "code-restatement",
+          "Introduces implementation summary rather than another policy."
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "Assert a single live activation and inbox per child, with no alternate queued activation."
+        ],
+        [
+          183,
+          183,
+          "mechanically-enforceable",
+          "Contract tests can distinguish preparation data from an external provider-owned handle."
+        ],
+        [
+          184,
+          184,
+          "mechanically-enforceable",
+          "Return receipt fixture can separate acceptance, actual turn start and later history publication."
+        ],
+        [
+          185,
+          185,
+          "mechanically-enforceable",
+          "Before-acceptance failures should roll back full ownership and avoid unmatched terminal notification."
+        ],
+        [
+          186,
+          186,
+          "mechanically-enforceable",
+          "Provider removal must leave valid local restore possible with preserved source evidence."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "Local and external activation handle distinction is restated in implementation summary."
+        ],
+        [
+          188,
+          188,
+          "needs-review",
+          "Adjacent-only policy in this historical bullet is superseded; verify exact final admission separately from attribution."
+        ],
+        [
+          189,
+          189,
+          "mechanically-enforceable",
+          "Verify model Steer and human Queue preserve respective step and later-turn scheduling."
+        ],
+        [
+          190,
+          190,
+          "mechanically-enforceable",
+          "Check acceptance identity returned without exposing materialization routing."
+        ],
+        [
+          191,
+          191,
+          "mechanically-enforceable",
+          "Test cancellation/teardown capability ownership versus lighter current-turn interruption."
+        ],
+        [
+          192,
+          192,
+          "mechanically-enforceable",
+          "Exercise separate authorization boundaries for prompt and interrupt, not a shared inference from UI access."
+        ],
+        [
+          193,
+          193,
+          "mechanically-enforceable",
+          "Retain waiting activation with outstanding observed owned children even if Agent idle."
+        ],
+        [
+          194,
+          194,
+          "mechanically-enforceable",
+          "Same handle wakes while waiting; new residency only after completed disposal."
+        ],
+        [
+          195,
+          195,
+          "mechanically-enforceable",
+          "Fault and ordering fixtures can verify child-first teardown; current enrollment semantics may require newer tree fixtures."
+        ],
+        [
+          196,
+          196,
+          "mechanically-enforceable",
+          "Assert final flush proceeds while admission open and cleanup can converge after an unconfirmed write."
+        ],
+        [
+          197,
+          197,
+          "mechanically-enforceable",
+          "Concurrent scoped/global shutdown fixture can verify isolation, once-only release and aggregate completion."
+        ],
+        [
+          198,
+          198,
+          "mechanically-enforceable",
+          "Verify runtime parent notice is distinct from child-composed message."
+        ],
+        [
+          199,
+          199,
+          "needs-review",
+          "Exact restart claim is historical and should be checked against current persisted inbox and replay semantics."
+        ],
+        [
+          200,
+          200,
+          "mechanically-enforceable",
+          "Import/fixture checks can prove no generic Task wrapper is needed on the continuable path."
+        ],
+        [
+          201,
+          201,
+          "needs-review",
+          "Coverage inventory describes many historical tests; verify actual cases and superseded expectations before relying on its completeness."
+        ],
+        [
+          202,
+          202,
+          "needs-review",
+          "Exact test matrix and paths should be verified; narrative alone does not substantiate current race and visibility coverage."
+        ],
+        [
+          203,
+          203,
+          "needs-review",
+          "Historical adjacency tests do not establish current authorization coverage."
+        ],
+        [
+          204,
+          204,
+          "needs-review",
+          "Locate and run the named assembled-app snapshots before treating these behaviors as presently pinned."
+        ],
+        [
+          208,
+          208,
+          "judgment",
+          "Losing generic Task features is an explicit tradeoff; future request capability must preserve single execution order."
+        ],
+        [
+          210,
+          210,
+          "judgment",
+          "Resource usage scales with unfinished ownership; depth/capacity bounds residency, not total historical records."
+        ],
+        [
+          212,
+          212,
+          "judgment",
+          "Process-local coordination does not establish a cross-process protection guarantee; use explicit durable ownership/replay policy."
+        ],
+        [
+          214,
+          214,
+          "judgment",
+          "Keep authored messages distinct from manager notices and preserve owner boundaries for detailed transcripts."
+        ],
+        [
+          216,
+          216,
+          "mechanically-enforceable",
+          "Step-level Steer does not preempt already executing tools; Queue can be tested as later-turn delivery."
+        ],
+        [
+          218,
+          218,
+          "judgment",
+          "Best-effort teardown cannot stand in for recovery/repair design after persistence failure."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-07-28-continuable-subagent-conversations.zh.md",
+      "blob": "44f51e1d9ed3ea62931ad03cadb5f8a92a18ff5b",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented status is the historical decision marker."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale navigation selects the paired English/Chinese record."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Supersession retires the Task-backed manager while preserving the single service; do not revive archived ownership design."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical coupling made generic task settlement control conversation lifetime; rationale explains why these owners are now separate."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Two queues compete for ordering and agent-level quiescence/cancellation cannot represent exact per-message settlement."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Runtime lifetime must cover outstanding descendants but not retain all historical Agents."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Follow-up ordering is a historical rationale; current messaging schedule is governed by later decisions."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Explicit supersession directs present authorization questions to newer target and tree decisions."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Later unified activation note owns external result delivery; this older record is not authoritative for that seam."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Check at most one process-local activation per durable identity."
+        ],
+        [
+          27,
+          33,
+          "code-restatement",
+          "Diagram depicts persistent identity and optional live ownership with a single inbox."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Receipt addresses one residency epoch, not each accepted request; callers must not infer per-turn completion from residency."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Manager and loop split activation ownership from turn sequencing; new work should not add a duplicate execution queue."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Test provider data-only preparation, manager handle transfer and return boundary at initial inbox acceptance."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Fault injection can verify rollback before/after handle transfer, empty failed receipts and paired publication events."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Backend fixtures can select local or external path by available methods and vary notification recipient independently."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Verify cold resume works after original provider withdrawal and external execution does not offer resume."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Local and external handles have separate owners' types under one manager's lifecycle policy."
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "Direct-neighbor permission is explicitly superseded; retain acceptance receipt and reauthorization rationale but verify current graph checks."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Cancel before versus after inbox acceptance and verify accepted activation is not withdrawn by the original caller signal."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Durable parent lineage and depth do not prove present liveness or permission."
+        ],
+        [
+          59,
+          59,
+          "needs-review",
+          "Reconstruction rationale remains useful, but exact parent authority/ownership is marked historical and needs the current tree contract."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "Summarizes local handle ownership, external provider runtime and lack of retained handles in settled history."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "Introduces residency states distinct from queued inbox items."
+        ],
+        [
+          67,
+          82,
+          "code-restatement",
+          "Diagram links waiting and running to wakeup and disposal, without an independent manager queue."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Verify each derived state using quiescence, inbox pendingness and outstanding owned children."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Check waking live members and cold resume after completed disposal, derived from existing state."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Race test can verify single admission cutoff and revalidation of activity, sequence, pending work and ownership after flush."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Verify one inbox and residency retained by any parked item, including injected context, while human Queue/Steer remain distinct."
+        ],
+        [
+          94,
+          94,
+          "code-restatement",
+          "Introduces residency routing matrix, not a new authorization rule."
+        ],
+        [
+          96,
+          96,
+          "code-restatement",
+          "Table headings separate residency and waking message action."
+        ],
+        [
+          97,
+          97,
+          "code-restatement",
+          "Markdown divider has no execution behavior."
+        ],
+        [
+          98,
+          98,
+          "mechanically-enforceable",
+          "Running case should enqueue via the current activation, not start a second handle."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Waiting case should wake the existing activation rather than reconstructing it."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "No-activation case may resume one new activation only after independent authorization."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Test accepted message correlation through existing inbox events and absence of separate route flags."
+        ],
+        [
+          106,
+          106,
+          "judgment",
+          "Historical ownership set models live relationships independently of durable lineage; check later tree design before reusing direct ownership assumptions."
+        ],
+        [
+          108,
+          108,
+          "needs-review",
+          "Direct-parent waiting graph is documented historically; verify actual current enrollment and release rules instead of assuming unchanged authority."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Check best-effort flush, cutoff revalidation and child-first handle disposal separately; participation is not durable-write proof."
+        ],
+        [
+          112,
+          112,
+          "judgment",
+          "Earlier release would need precise request-completion tracking that this design intentionally excludes."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Synthetic tree races can check selected-root shutdown isolation, closing admission and materialization settling before releasing Host-owned roots."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Teardown regression can verify owner effect order, tracked ancestry, once-only close, child-first release and aggregate failure after siblings drain."
+        ],
+        [
+          120,
+          120,
+          "needs-review",
+          "Explicit adjacent messaging restriction has been superseded above; preserve the fact that it uses the single Agent inbox."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Verify fixed model Steer scheduling versus explicit human Queue/Steer and source attribution."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "source evidence fields should be recorded after permission checked from exact live identity, not accepted as authority."
+        ],
+        [
+          130,
+          130,
+          "needs-review",
+          "The note marks direct-parent-only authorization historical; current authority belongs to target access and tree communication owners."
+        ],
+        [
+          132,
+          132,
+          "needs-review",
+          "Current root ownership may differ from historical parent retention; verify in later tree decision before applying."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Verify receipt disposal stops the exact activation and descendants, while current-turn interrupt preserves inbox and residency."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Compare scoped Host drain and whole-manager unload; durable identities remain after runtime teardown."
+        ],
+        [
+          140,
+          140,
+          "mechanically-enforceable",
+          "Inject flush rejection and concurrent work to verify retry or cleanup without falsely acknowledging durability."
+        ],
+        [
+          142,
+          142,
+          "needs-review",
+          "Historical acceptance-versus-log boundary needs reconciliation with current durable inbox splice facts before claiming loss semantics."
+        ],
+        [
+          144,
+          144,
+          "needs-review",
+          "The crash-loss claim predates a durable inbox protocol discussed elsewhere; verify current persistence and replay before relying on it."
+        ],
+        [
+          148,
+          148,
+          "code-restatement",
+          "Retains local/external lifecycle distinction while restricting continuation to local children."
+        ],
+        [
+          150,
+          150,
+          "judgment",
+          "Keep excluded durability, cross-process and public runtime capabilities separate from shipped human input/interrupt controls."
+        ],
+        [
+          154,
+          154,
+          "judgment",
+          "Rejected generic task manager duplicates conversation ordering despite useful reporting and cancellation."
+        ],
+        [
+          156,
+          156,
+          "judgment",
+          "Rejected per-message activation would force an additional queue and split a retained handle's natural lifetime."
+        ],
+        [
+          158,
+          158,
+          "judgment",
+          "Rejected disposal while waiting would need durable ownership to preserve unfinished descendants."
+        ],
+        [
+          160,
+          160,
+          "judgment",
+          "Rejected provider-owned later lifecycle would violate structural owner scope and overextend a data-only preparation seam."
+        ],
+        [
+          162,
+          162,
+          "judgment",
+          "Rejected child-authored reporting confuses runtime settlement authority with independently scheduled member messages."
+        ],
+        [
+          164,
+          164,
+          "judgment",
+          "Durable lineage is not evidence of a live ownership relationship."
+        ],
+        [
+          166,
+          166,
+          "judgment",
+          "Rejected redundant parent reference was tied to historical ownership design; exact current ancestry still needs verification."
+        ],
+        [
+          168,
+          168,
+          "judgment",
+          "A separate continuation queue creates competing ordering authorities, so use the existing inbox."
+        ],
+        [
+          170,
+          170,
+          "judgment",
+          "This alternative records first-version scope and does not override later support for model Steer."
+        ],
+        [
+          172,
+          172,
+          "judgment",
+          "Historical rejection of public user authority is not current authorization guidance; later target Session controls own the decision."
+        ],
+        [
+          174,
+          174,
+          "judgment",
+          "Route labels duplicate transient state; accepted message identity is the stable correlation contract."
+        ],
+        [
+          176,
+          176,
+          "judgment",
+          "Identity-set ownership prevents anonymous accounting and allows tracking exact teardown parties."
+        ],
+        [
+          180,
+          180,
+          "code-restatement",
+          "Introduces implementation summary rather than another policy."
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "Assert a single live activation and inbox per child, with no alternate queued activation."
+        ],
+        [
+          183,
+          183,
+          "mechanically-enforceable",
+          "Contract tests can distinguish preparation data from an external provider-owned handle."
+        ],
+        [
+          184,
+          184,
+          "mechanically-enforceable",
+          "Return receipt fixture can separate acceptance, actual turn start and later history publication."
+        ],
+        [
+          185,
+          185,
+          "mechanically-enforceable",
+          "Before-acceptance failures should roll back full ownership and avoid unmatched terminal notification."
+        ],
+        [
+          186,
+          186,
+          "mechanically-enforceable",
+          "Provider removal must leave valid local restore possible with preserved source evidence."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "Local and external activation handle distinction is restated in implementation summary."
+        ],
+        [
+          188,
+          188,
+          "needs-review",
+          "Adjacent-only policy in this historical bullet is superseded; verify exact final admission separately from attribution."
+        ],
+        [
+          189,
+          189,
+          "mechanically-enforceable",
+          "Verify model Steer and human Queue preserve respective step and later-turn scheduling."
+        ],
+        [
+          190,
+          190,
+          "mechanically-enforceable",
+          "Check acceptance identity returned without exposing materialization routing."
+        ],
+        [
+          191,
+          191,
+          "mechanically-enforceable",
+          "Test cancellation/teardown capability ownership versus lighter current-turn interruption."
+        ],
+        [
+          192,
+          192,
+          "mechanically-enforceable",
+          "Exercise separate authorization boundaries for prompt and interrupt, not a shared inference from UI access."
+        ],
+        [
+          193,
+          193,
+          "mechanically-enforceable",
+          "Retain waiting activation with outstanding observed owned children even if Agent idle."
+        ],
+        [
+          194,
+          194,
+          "mechanically-enforceable",
+          "Same handle wakes while waiting; new residency only after completed disposal."
+        ],
+        [
+          195,
+          195,
+          "mechanically-enforceable",
+          "Fault and ordering fixtures can verify child-first teardown; current enrollment semantics may require newer tree fixtures."
+        ],
+        [
+          196,
+          196,
+          "mechanically-enforceable",
+          "Assert final flush proceeds while admission open and cleanup can converge after an unconfirmed write."
+        ],
+        [
+          197,
+          197,
+          "mechanically-enforceable",
+          "Concurrent scoped/global shutdown fixture can verify isolation, once-only release and aggregate completion."
+        ],
+        [
+          198,
+          198,
+          "mechanically-enforceable",
+          "Verify runtime parent notice is distinct from child-composed message."
+        ],
+        [
+          199,
+          199,
+          "needs-review",
+          "Exact restart claim is historical and should be checked against current persisted inbox and replay semantics."
+        ],
+        [
+          200,
+          200,
+          "mechanically-enforceable",
+          "Import/fixture checks can prove no generic Task wrapper is needed on the continuable path."
+        ],
+        [
+          201,
+          201,
+          "needs-review",
+          "Coverage inventory describes many historical tests; verify actual cases and superseded expectations before relying on its completeness."
+        ],
+        [
+          202,
+          202,
+          "needs-review",
+          "Exact test matrix and paths should be verified; narrative alone does not substantiate current race and visibility coverage."
+        ],
+        [
+          203,
+          203,
+          "needs-review",
+          "Historical adjacency tests do not establish current authorization coverage."
+        ],
+        [
+          204,
+          204,
+          "needs-review",
+          "Locate and run the named assembled-app snapshots before treating these behaviors as presently pinned."
+        ],
+        [
+          208,
+          208,
+          "judgment",
+          "Losing generic Task features is an explicit tradeoff; future request capability must preserve single execution order."
+        ],
+        [
+          210,
+          210,
+          "judgment",
+          "Resource usage scales with unfinished ownership; depth/capacity bounds residency, not total historical records."
+        ],
+        [
+          212,
+          212,
+          "judgment",
+          "Process-local coordination does not establish a cross-process protection guarantee; use explicit durable ownership/replay policy."
+        ],
+        [
+          214,
+          214,
+          "judgment",
+          "Keep authored messages distinct from manager notices and preserve owner boundaries for detailed transcripts."
+        ],
+        [
+          216,
+          216,
+          "mechanically-enforceable",
+          "Step-level Steer does not preempt already executing tools; Queue can be tested as later-turn delivery."
+        ],
+        [
+          218,
+          218,
+          "judgment",
+          "Best-effort teardown cannot stand in for recovery/repair design after persistence failure."
+        ]
+      ]
+    }
+  ]
+}

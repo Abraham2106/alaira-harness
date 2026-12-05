@@ -1,0 +1,904 @@
+{
+  "files": [
+    {
+      "path": "docs/defensive-patterns/client-components.md",
+      "blob": "cda12d62a0e367c1bde5d6cc88d9ab6a16c5bddf",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Translation switch is navigation metadata only; it adds no client architecture obligation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Separates component, Slot and styling authorities; deciding which owns a change requires interpreting its scope."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Injected owner data, actions and hook seats specify a dependency boundary; stable identity is not guaranteed just by using injection."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Naming real subscriptions and proving reference stability across renders requires following factories and execution paths."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Fold, hover and draft show why local UI state does not necessarily warrant a hook seat; ownership matters."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "A new hook seat needs subscription-impact review; reuse does not create the same approval obligation."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Replace a broad dependency with the reads and actions the view actually consumes; the Slot spec owns the exact API."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Narrates the registration and render-site separation shown by the following SidebarRight snippet."
+        ],
+        [
+          18,
+          38,
+          "code-restatement",
+          "SidebarRight demonstrates a hook-bound title plus owner id and rename callback; illustrative registration, not a complete implementation."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Introduces the example where Sidebar gives SidebarRight the entire view value rather than its title."
+        ],
+        [
+          42,
+          51,
+          "code-restatement",
+          "Negative sample passes ViewStore wholesale and resolves activePanel inside the child; no new interface contract."
+        ],
+        [
+          53,
+          53,
+          "needs-review",
+          "The hidden dependency is visible in the snippet, but all-field rerenders depend on actual store subscription and equality behavior."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "The Slot declaration owns cross-package composition; recognizing an indirect element-valued member requires tracing its type and ownership."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "A type-aware check can recognize node or element-returning members at known prop, injection and render boundaries; legacy exceptions are separate."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "The touched-legacy-field boundary depends on the change's scope; untouched uses are not grounds for blanket migration."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Deferral needs the owning expert's recorded confirmation; whether migration fits in the same change is a human decision."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "A child declaration and renderSlot call solve the structural problem, but package ownership must follow the Slot extension rules."
+        ],
+        [
+          64,
+          64,
+          "code-restatement",
+          "Names header as the declared location and explains the exact owner data flow in the next example."
+        ],
+        [
+          66,
+          79,
+          "code-restatement",
+          "ToolCard declares a child header and renders it with title data; an example of the API rather than a new convention."
+        ],
+        [
+          81,
+          81,
+          "code-restatement",
+          "Introduces the undeclared composition path illustrated by the header element passed directly to ToolCard."
+        ],
+        [
+          83,
+          91,
+          "code-restatement",
+          "ToolCardProps allows header and footer React nodes and the call site instantiates ArchiveBadge; negative sample."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "The badge reference illustrates which package owns the markup and dependency; assessing a real diff needs its import graph."
+        ],
+        [
+          97,
+          97,
+          "mechanically-enforceable",
+          "Module-scope function identity is statically checkable at known Slot sites; remount behavior can be tested, subject to intended-remount exception."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Resolve where the registered function originates to identify inline and nested cases; useCallback is not exemption under this rule."
+        ],
+        [
+          100,
+          100,
+          "judgment",
+          "Distinguishes stable component identity from internal complexity; do not reject a stable component merely for using injected hooks."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Intended remount is an author/reviewer decision; a contract-form change instead follows injection-face review."
+        ],
+        [
+          102,
+          102,
+          "judgment",
+          "Hoisting can be prescribed, but deciding which closed-over values to pass through which shares requires redesign judgment."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Narrative tracks the stable PanelTitle reference passed to the factory render below."
+        ],
+        [
+          106,
+          124,
+          "code-restatement",
+          "PanelTitle is module-scoped, with local seat supplied by reference at the factory render call; positive example."
+        ],
+        [
+          126,
+          126,
+          "code-restatement",
+          "Describes the inline component reference constructed by the negative factory render example."
+        ],
+        [
+          128,
+          131,
+          "code-restatement",
+          "Negative factory sample contains a newly constructed local-slot function at the render site."
+        ],
+        [
+          133,
+          133,
+          "mechanically-enforceable",
+          "A rerender test with a local state or focus sentinel can verify the remount consequence for changing component types."
+        ],
+        [
+          137,
+          137,
+          "judgment",
+          "The apply/render boundary combines service ownership, context isolation and subscription lifetime; wrapper semantics matter."
+        ],
+        [
+          139,
+          139,
+          "mechanically-enforceable",
+          "Known Context props, service imports and raw observable APIs are candidates for type-aware AST checks, not proof of arbitrary aliases."
+        ],
+        [
+          140,
+          140,
+          "judgment",
+          "Local behavioral hooks have no injected business dependency in the stated cases; judge the source actually observed."
+        ],
+        [
+          141,
+          141,
+          "judgment",
+          "TabSlot is explicitly a remediation case, not new-code approval; confirm its current status before treating it as open work."
+        ],
+        [
+          142,
+          142,
+          "judgment",
+          "Moving a value to a store versus an injected hook depends on whether it is shared state or an observed dependency."
+        ],
+        [
+          144,
+          144,
+          "code-restatement",
+          "Introduces the TabView example in which the renderer owns the subscription behind the derived hook."
+        ],
+        [
+          146,
+          157,
+          "code-restatement",
+          "Demonstrates wrapping tabStore.observable through injection and exposing openTab without handing the component the store."
+        ],
+        [
+          159,
+          159,
+          "code-restatement",
+          "Summarizes the negative TabView example's direct context and observable access."
+        ],
+        [
+          161,
+          166,
+          "code-restatement",
+          "Negative example obtains tabStore from Context and reads a raw value in render; it contains no explicit subscription call."
+        ],
+        [
+          168,
+          168,
+          "needs-review",
+          "The direct read clearly couples the component to the store, but the sample does not establish an unreleased subscription or scheduling outcome."
+        ],
+        [
+          172,
+          172,
+          "judgment",
+          "Scope ownership is invariant, but proving a newly introduced field is shared across instances requires tracing its lifetime."
+        ],
+        [
+          174,
+          174,
+          "mechanically-enforceable",
+          "An isolation fixture with two composers under one session can detect cross-talk; deciding which object is truly global still requires ownership review."
+        ],
+        [
+          176,
+          180,
+          "code-restatement",
+          "Small positive sketch takes session and panel from its supplied scope."
+        ],
+        [
+          182,
+          184,
+          "code-restatement",
+          "Negative sample takes active tab identity from one global field rather than the current instance."
+        ],
+        [
+          186,
+          186,
+          "mechanically-enforceable",
+          "A two-instance test with distinct selected tabs can detect shared selection; the separate auditability rationale is architectural."
+        ],
+        [
+          190,
+          190,
+          "judgment",
+          "A shared resource read path defines a cache and subscription boundary; identifying protocol ownership and wrapper semantics needs context."
+        ],
+        [
+          192,
+          192,
+          "mechanically-enforceable",
+          "A call-graph or integration check can verify known resource wrappers delegate to useResource; classify independent paths with protocol context."
+        ],
+        [
+          193,
+          193,
+          "judgment",
+          "A UI draft or hover has no resource address by this rule; recognize local state rather than mechanically promoting every value."
+        ],
+        [
+          194,
+          194,
+          "judgment",
+          "A wrapper may reshape freely, but conditional protocol semantics and the owner of a new protocol require explicit review."
+        ],
+        [
+          195,
+          195,
+          "judgment",
+          "Replacing a cache with shared useResource entails confirming address identity and equivalent consumer-facing snapshot behavior."
+        ],
+        [
+          197,
+          197,
+          "code-restatement",
+          "Describes the shown wrapper's argument-injected useResource call and result mapping."
+        ],
+        [
+          199,
+          212,
+          "code-restatement",
+          "Example maps a live chat snapshot to messages and otherwise returns loading; it illustrates rather than defines status semantics."
+        ],
+        [
+          214,
+          214,
+          "code-restatement",
+          "The prose describes the later useTabStream example's independent cache and subscription, not evidence of inconsistency in production."
+        ],
+        [
+          216,
+          225,
+          "code-restatement",
+          "Negative sample creates state and opens/closes its own tab subscription rather than using the provider path."
+        ],
+        [
+          227,
+          227,
+          "needs-review",
+          "Independent read paths permit divergence, but actual disagreement or inability to unify depends on concrete cache and invalidation implementations."
+        ],
+        [
+          231,
+          231,
+          "judgment",
+          "Separates interaction state, business objects and settings; deciding where a new field belongs and whether it persists requires ownership judgment."
+        ],
+        [
+          233,
+          233,
+          "judgment",
+          "Whether a face is narrow requires consumer context; the location of handle construction is the directly checkable part."
+        ],
+        [
+          234,
+          234,
+          "needs-review",
+          "Named engine methods and persistence behavior are specific implementation claims; verify the store engine before treating this text as exhaustive."
+        ],
+        [
+          235,
+          235,
+          "judgment",
+          "Distinguishes stored render state from actual settings and local component state; linked architecture owns the deeper contracts."
+        ],
+        [
+          236,
+          236,
+          "mechanically-enforceable",
+          "A rule can detect exported module-scope store construction at known factories; the narrow-injection approval distinction is separate."
+        ],
+        [
+          237,
+          237,
+          "judgment",
+          "Deciding which fields to expose requires reading the view; retaining the actual handle inside apply is the checkable boundary."
+        ],
+        [
+          239,
+          239,
+          "code-restatement",
+          "Introduces the sidebar-store example by naming handle ownership and narrow exposure."
+        ],
+        [
+          241,
+          255,
+          "code-restatement",
+          "SidebarHeader uses a bound store seat and onSelect callback instead of a raw store; implementation sketch."
+        ],
+        [
+          257,
+          257,
+          "code-restatement",
+          "Summarizes the two negative illustrations: full injection of viewStore and an exported module-level paneStore."
+        ],
+        [
+          259,
+          269,
+          "code-restatement",
+          "Negative snippet demonstrates two separate dependency-lifetime mistakes; it does not prove each production instance is shared."
+        ],
+        [
+          271,
+          271,
+          "needs-review",
+          "Sharing and teardown effects depend on instantiation, module reuse and cleanup implementation; the whole-store dependency remains evident."
+        ],
+        [
+          275,
+          275,
+          "mechanically-enforceable",
+          "A rerender test can compare DOM node identity, focus and initial draft readiness; deciding what to inject is a separate interface decision."
+        ],
+        [
+          277,
+          277,
+          "mechanically-enforceable",
+          "Test identity before and after a transition and inspect first commit state instead of only checking settled output."
+        ],
+        [
+          278,
+          278,
+          "judgment",
+          "Distinguish selector reads, mutation callbacks and service handles by their responsibilities, not member names."
+        ],
+        [
+          279,
+          279,
+          "judgment",
+          "Applies to stateful controls and factory-built views; determine from actual instance lifetime, not all mounted markup."
+        ],
+        [
+          280,
+          280,
+          "judgment",
+          "A deliberate remount needs reviewer acceptance and a migration plan; a check cannot determine whether state can migrate."
+        ],
+        [
+          281,
+          281,
+          "judgment",
+          "Initial-flow derivation and stable layout are remedies, but migrations need the real state ownership and service surface."
+        ],
+        [
+          283,
+          283,
+          "code-restatement",
+          "Narrates the shown composer example's pre-existing draft and prop-only update path."
+        ],
+        [
+          285,
+          296,
+          "code-restatement",
+          "Positive composer sketch reads draft during flow and updates data-ready on the same element shape."
+        ],
+        [
+          298,
+          298,
+          "code-restatement",
+          "Introduces the two negative example shapes: post-commit initialization and a changing session key."
+        ],
+        [
+          300,
+          306,
+          "code-restatement",
+          "Negative snippet sets initial draft in an effect and keys Composer by session, illustrating two distinct failure conditions."
+        ],
+        [
+          308,
+          308,
+          "needs-review",
+          "First-frame contents and draft loss depend on initial values and persistence; a changed key alone establishes remount, not all listed losses."
+        ],
+        [
+          312,
+          312,
+          "judgment",
+          "Justifying why CSS cannot express a measurement and why pixels matter requires design review and approval; a hook-name ban is insufficient."
+        ],
+        [
+          314,
+          314,
+          "judgment",
+          "Effect purpose and available injection seam must be established by dataflow and intent, not syntax alone."
+        ],
+        [
+          315,
+          315,
+          "needs-review",
+          "The React typing comment and exact version are not verified here; it supplies timing context, not a migration rule."
+        ],
+        [
+          316,
+          316,
+          "judgment",
+          "Requires confirmation from the owning expert for retained layout effects; detecting an effect cannot verify approval."
+        ],
+        [
+          317,
+          317,
+          "judgment",
+          "Whether grid, aspect ratio or a container query is equivalent depends on the layout; injected measurement is the reviewed fallback."
+        ],
+        [
+          319,
+          319,
+          "code-restatement",
+          "Introduces CSS and injected measurement as two alternatives illustrated by the following example."
+        ],
+        [
+          321,
+          331,
+          "code-restatement",
+          "Shows a CSS alternative and a narrow injected gutter-width reading; the sample does not supply actual sign-off."
+        ],
+        [
+          333,
+          333,
+          "code-restatement",
+          "Introduces the negative effect trio, distinguishing duplicate measurements from an unrelated logic binding."
+        ],
+        [
+          335,
+          344,
+          "code-restatement",
+          "The first two effect variants retain the same measurement body; the third binds a shortcut in an effect."
+        ],
+        [
+          346,
+          346,
+          "needs-review",
+          "Specific measured heights and late-binding timing depend on render and layout conditions; verify with the actual component if needed."
+        ],
+        [
+          350,
+          350,
+          "judgment",
+          "Whether a parent value is render-derivable versus legitimately external requires tracing its inputs and choosing the host contract."
+        ],
+        [
+          352,
+          352,
+          "mechanically-enforceable",
+          "Type-aware dataflow can flag direct prop-setter calls and cleanups in effects; distinguish subscriptions and aliases before enforcing broadly."
+        ],
+        [
+          353,
+          353,
+          "judgment",
+          "The questions guide review of lifecycle and dataflow consequences; not every detected effect exhibits every listed symptom."
+        ],
+        [
+          354,
+          354,
+          "judgment",
+          "An external event is a semantic distinction; do not classify solely because a setter occurs inside effect source text."
+        ],
+        [
+          355,
+          355,
+          "judgment",
+          "An exception requires actual confirmation from the owning expert, not inference from the apparent necessity."
+        ],
+        [
+          356,
+          356,
+          "judgment",
+          "The remedy priority depends on which entry owns display and whether the value must be shared across entries."
+        ],
+        [
+          358,
+          358,
+          "code-restatement",
+          "Describes the following alternatives: local ownership or a shared read with the write in a gesture handler."
+        ],
+        [
+          360,
+          369,
+          "code-restatement",
+          "The positive snippet separately illustrates a local toggle and a declared shared toggle; neither pushes props in an effect."
+        ],
+        [
+          371,
+          371,
+          "code-restatement",
+          "Introduces label and disabled as render-ready inputs to the negative header-setter example."
+        ],
+        [
+          373,
+          378,
+          "code-restatement",
+          "Negative snippet publishes render-derivable header inputs in an effect and clears them in cleanup."
+        ],
+        [
+          380,
+          380,
+          "needs-review",
+          "Extra commits and visible flash depend on parent state equality, scheduling and paint; verify them rather than assuming from syntax."
+        ],
+        [
+          384,
+          384,
+          "judgment",
+          "Concrete style rules can be linted in part; deciding what counts as a build branch, large text or computed layout still needs interpretation."
+        ],
+        [
+          386,
+          386,
+          "mechanically-enforceable",
+          "Imports, literals and encoded assets can be checked structurally; thresholds and variant intent need separate policy."
+        ],
+        [
+          387,
+          387,
+          "judgment",
+          "Runtime measurements and custom properties are scoped exceptions; determine what the value represents rather than banning every style object."
+        ],
+        [
+          388,
+          388,
+          "judgment",
+          "A build- or inline-form exception requires the owning package's review and cannot be inferred from file shape."
+        ],
+        [
+          389,
+          389,
+          "judgment",
+          "Moving variants and assets changes ownership; select the correct CSS/build destination for the concrete change."
+        ],
+        [
+          391,
+          391,
+          "code-restatement",
+          "Introduces the demonstrated division between component attributes/classes and CSS Module presentation."
+        ],
+        [
+          393,
+          404,
+          "code-restatement",
+          "Positive Card example binds class and data-tone without branching inside an inline style object."
+        ],
+        [
+          406,
+          406,
+          "code-restatement",
+          "Introduces the negative sample's inline payload and theme-insensitive presentation."
+        ],
+        [
+          408,
+          413,
+          "code-restatement",
+          "Negative sketch places a text constant in TSX and color/encoded asset references in the style object."
+        ],
+        [
+          415,
+          415,
+          "needs-review",
+          "Actual bundle contents and override behavior depend on bundler reachability and CSS cascade; the source anti-pattern alone does not prove all effects."
+        ],
+        [
+          417,
+          417,
+          "code-restatement",
+          "Static anchor preserves inbound links to the keyed-selector section; it adds no implementation policy."
+        ],
+        [
+          420,
+          420,
+          "judgment",
+          "Element and state naming is a design decision; avoid taking every browser performance rationale as a measured guarantee."
+        ],
+        [
+          422,
+          422,
+          "mechanically-enforceable",
+          "verify-css-selectors checks unkeyed costly subjects, global universal-style selectors and off-subject has; human review still covers equivalent idioms."
+        ],
+        [
+          423,
+          423,
+          "mechanically-enforceable",
+          "The selector gate defines keyed-subject allowances, subject-position handling and base stylesheet exemptions; stylistic constraints live elsewhere."
+        ],
+        [
+          424,
+          424,
+          "judgment",
+          "The gate checks exception placement and baseline drift, but whether the written exception reason deserves acceptance is human judgment."
+        ],
+        [
+          425,
+          425,
+          "judgment",
+          "Selecting a meaningful state marker or custom-property seam needs DOM and design context; not a purely syntactic rewrite."
+        ],
+        [
+          427,
+          427,
+          "code-restatement",
+          "Introduces the keyed examples in terms of named render state and selector subjects."
+        ],
+        [
+          429,
+          434,
+          "code-restatement",
+          "CSS examples key the text target and sibling rows; defining when to emit the row state is a separate component choice."
+        ],
+        [
+          436,
+          436,
+          "needs-review",
+          "Selector shape can be checked, but universal work and subtree effects vary with browser invalidation and concrete DOM changes."
+        ],
+        [
+          438,
+          442,
+          "code-restatement",
+          "Negative examples illustrate conditions derived from broad or ancestor selectors rather than named component state."
+        ],
+        [
+          444,
+          444,
+          "needs-review",
+          "Issue number and profile figures are historical evidence claims; confirm the original trace before treating them as verified or representative."
+        ],
+        [
+          448,
+          448,
+          "judgment",
+          "The correct key is domain identity; determine stability and uniqueness scope instead of adding keys to silence warnings."
+        ],
+        [
+          450,
+          450,
+          "judgment",
+          "Index-as-key detection is automatable locally, but mutable ordering and whether a business id is unique require context."
+        ],
+        [
+          451,
+          451,
+          "judgment",
+          "React requires a list key; the choice of existing business identity versus redundant identity depends on data ownership."
+        ],
+        [
+          452,
+          452,
+          "judgment",
+          "Shared-component key semantics belong in review even though an ordinary change has no sign-off requirement."
+        ],
+        [
+          453,
+          453,
+          "judgment",
+          "A collision is an identity-model problem; fixing the id source requires understanding what each row represents."
+        ],
+        [
+          455,
+          455,
+          "code-restatement",
+          "Introduces TurnList's concrete choice of a turn id unique within the session."
+        ],
+        [
+          457,
+          466,
+          "code-restatement",
+          "Positive list sample uses turnId as the element key, illustrating the declared session-scoped identity."
+        ],
+        [
+          468,
+          468,
+          "code-restatement",
+          "Describes the negative list snippet binding identity to index rather than the row."
+        ],
+        [
+          470,
+          475,
+          "code-restatement",
+          "Negative list sample uses the map position for the Row key."
+        ],
+        [
+          477,
+          477,
+          "mechanically-enforceable",
+          "Insert or delete before an expanded row in a regression test to detect state attaching to the wrong item."
+        ],
+        [
+          481,
+          481,
+          "judgment",
+          "Classifying a feature concept as genuinely reusable depends on shared-layer ownership and all of its consumers."
+        ],
+        [
+          483,
+          483,
+          "code-restatement",
+          "Shared-isolation table heading names the two columns; the requirements are in its actual rows."
+        ],
+        [
+          484,
+          484,
+          "code-restatement",
+          "Markdown column separator carries no architecture claim."
+        ],
+        [
+          485,
+          485,
+          "judgment",
+          "Promotion to ui-primitives depends on a real second consumer, not resemblance to an existing control."
+        ],
+        [
+          486,
+          486,
+          "judgment",
+          "Choose adaptation in the feature layer; whether a wrapper, style override or added layer preserves shell ownership requires review."
+        ],
+        [
+          487,
+          487,
+          "mechanically-enforceable",
+          "Resolved runtime imports from business code to renderer machinery are checkable; supported seams are separate API contracts."
+        ],
+        [
+          488,
+          488,
+          "judgment",
+          "Imports and re-exports can be checked, but deciding the right static owner and scope of historical exceptions requires dependency review."
+        ],
+        [
+          489,
+          489,
+          "judgment",
+          "Reading via the public object surface is traceable; determining which proposed field is feature-specific needs domain context."
+        ],
+        [
+          490,
+          490,
+          "judgment",
+          "Explicitly allows feature-owned row, ordering and presentation decisions but does not waive unrelated client rules."
+        ],
+        [
+          492,
+          492,
+          "judgment",
+          "A branch or field can be located mechanically, but whether it means a one-feature concept is a semantic judgment."
+        ],
+        [
+          493,
+          493,
+          "judgment",
+          "A general shared-layer change and feature-owned code are out of scope; generality cannot be inferred from its package location."
+        ],
+        [
+          494,
+          494,
+          "judgment",
+          "Expert confirmation and consumer-wide regression scope require governance; the linked client rules own the minimum GUI check."
+        ],
+        [
+          495,
+          495,
+          "judgment",
+          "Whether to retain locally or promote in a separate change depends on demonstrated generality and ownership approval."
+        ],
+        [
+          497,
+          497,
+          "code-restatement",
+          "Introduces the WorkspaceBrowser sketch as feature-owned ordering with no base change."
+        ],
+        [
+          499,
+          510,
+          "code-restatement",
+          "Positive example sorts archived rows inside the feature and renders its own row component."
+        ],
+        [
+          512,
+          512,
+          "code-restatement",
+          "Introduces the negative BrowserList sketch in which the base adopts the archive ordering concept."
+        ],
+        [
+          514,
+          520,
+          "code-restatement",
+          "Negative sample puts archive ordering inside a shared list rather than inside the consuming feature."
+        ],
+        [
+          522,
+          522,
+          "judgment",
+          "The shared dependency increases the scope of withdrawal; assessing the actual affected consumers requires checking their use of the base."
+        ]
+      ]
+    }
+  ]
+}
