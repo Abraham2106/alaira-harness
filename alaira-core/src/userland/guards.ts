@@ -34,7 +34,29 @@ export class UserlandGuardRejectedError extends Error {
   }
 }
 
-function parseGuardManifest(raw: unknown, manifestPath: string): UserlandGuardManifest {
+/**
+ * Require an explicit decision at the isolated evaluation process boundary.
+ * @param raw JSON decoded from exactly one complete result record.
+ * @returns A validated allow or deny decision, never abstention.
+ */
+export function parseEvaluationGuardDecision(raw: unknown): UserlandToolMutation {
+  if (raw !== null && typeof raw === 'object' && 'kind' in raw) {
+    if (raw.kind === 'allow' && Object.keys(raw).length === 1) return { kind: 'allow' }
+    if (raw.kind === 'deny' && Object.keys(raw).length === 2
+      && 'reason' in raw && typeof raw.reason === 'string' && raw.reason.trim().length > 0) {
+      return { kind: 'deny', reason: raw.reason }
+    }
+  }
+  throw new UserlandGuardRejectedError('isolated guard returned an invalid decision')
+}
+
+/**
+ * Validate a serialized version-one guard declaration.
+ * @param raw Untrusted manifest JSON.
+ * @param manifestPath Relative manifest path for diagnostics.
+ * @returns The validated guard manifest.
+ */
+export function parseGuardManifest(raw: unknown, manifestPath: string): UserlandGuardManifest {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error(`${manifestPath}: expected guard object`)
   const record = raw as Record<string, unknown>
   if (record.version !== 1) throw new Error(`${manifestPath}: unsupported guard version`)

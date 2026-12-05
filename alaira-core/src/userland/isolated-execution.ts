@@ -28,6 +28,7 @@ export type UserlandCodeInvocation = {
   readonly mode: 'script' | 'module'
   readonly input?: unknown
   readonly exportName?: string
+  readonly resultProtocol?: 'guard-strict-v1'
   readonly timeoutMs: number
   readonly signal?: AbortSignal
 }
@@ -164,8 +165,12 @@ export async function executeUserlandCode(
     }
     if (invocation.mode === 'script') return { ok: true, stdout: result.stdout }
 
-    const resultLine = result.stdout.split(/\r?\n/).reverse()
-      .find(line => line.startsWith(MODULE_RESULT_PREFIX))
+    const lines = result.stdout.split(/\r?\n/)
+    const records = lines.filter(line => line.startsWith(MODULE_RESULT_PREFIX))
+    if (invocation.resultProtocol === 'guard-strict-v1' && (records.length !== 1 || lines.at(-2) !== records[0] || lines.at(-1) !== '')) {
+      return { ok: false, detail: 'isolated guard returned no unique, complete decision record' }
+    }
+    const resultLine = records.at(-1)
     if (!resultLine) return { ok: false, detail: 'isolated module returned no structured result' }
     try {
       return { ok: true, stdout: result.stdout, value: JSON.parse(resultLine.slice(MODULE_RESULT_PREFIX.length)) as unknown }

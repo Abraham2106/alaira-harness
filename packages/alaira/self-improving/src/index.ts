@@ -140,6 +140,7 @@ export class SelfImprovingHarness extends Service {
       driverId: z.string(),
       campaignId: z.string(),
       catalogDirectory: z.string(),
+      strictLinuxGuards: z.boolean(),
       evaluationGitExecutable: z.transform(z.string(), absoluteExecutable),
       evaluationDocker: z.union([z.const(undefined), z.object({
         executable: z.transform(z.string(), absoluteExecutable).required(),

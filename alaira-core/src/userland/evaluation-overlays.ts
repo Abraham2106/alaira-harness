@@ -13,6 +13,8 @@ import {
 import {
   invokeUserlandGuard,
   UserlandGuardRejectedError,
+  parseEvaluationGuardDecision,
+  parseGuardManifest,
   type UserlandToolMutation,
   USERLAND_GUARD_TIMEOUT_MS,
 } from './guards.ts'
@@ -72,6 +74,8 @@ export type OpenIsolatedEvaluationOverlaysInput = {
   readonly toolPreflightTimeoutMs?: number
   /** Host-owned OS-confined execution capability for every candidate code surface. */
   readonly executor?: UserlandIsolatedExecutor
+  /** Require explicit framed guard decisions on Linux; omitted preserves existing guard semantics. */
+  readonly strictLinuxGuards?: boolean
   readonly signal?: AbortSignal
 }
 
@@ -107,6 +111,9 @@ function unique(names: readonly string[]): string[] {
 export async function openIsolatedEvaluationOverlays(
   input: OpenIsolatedEvaluationOverlaysInput,
 ): Promise<IsolatedEvaluationOverlay> {
+  if (input.strictLinuxGuards && process.platform !== 'linux') {
+    throw new Error('profile-evaluation: strict guard protocol requires Linux')
+  }
   const surfaces = new Set<EvaluationOverlaySurface>()
   const skillDirs = new Set<string>()
   const toolNames: string[] = []
@@ -200,24 +207,24 @@ export async function openIsolatedEvaluationOverlays(
         const files = await readProfileSurfaceFiles(input.workspaceRoot, input.profile, directory)
         const manifestText = files[manifestPath]
         if (manifestText === undefined) throw new Error(`${manifestPath}: not included in verified profile`)
-        const manifest = JSON.parse(manifestText) as {
-          readonly name?: string
-          readonly handler?: string
-          readonly hook?: string
-        }
+        const manifest = input.strictLinuxGuards
+          ? parseGuardManifest(JSON.parse(manifestText), manifestPath)
+          : JSON.parse(manifestText) as { readonly name?: string; readonly handler?: string; readonly hook?: string }
         if (manifest.name !== name || typeof manifest.handler !== 'string') {
           throw new Error(`${manifestPath}: invalid guard overlay`)
         }
         if (manifest.hook !== 'agent/pre-step') {
           throw new Error(`${manifestPath}: isolated evaluation only consumes agent/pre-step guards`)
         }
+        const entry = `${directory}/${manifest.handler}`
         const decision = await invokeUserlandGuard(async (signal) => {
           const result = await executeUserlandCode(input.executor, {
             kind: 'guard',
             files,
-            entry: `${directory}/${manifest.handler}`,
+            entry,
             mode: 'module',
             exportName: 'runGuard',
+            ...(input.strictLinuxGuards ? { resultProtocol: 'guard-strict-v1' as const } : {}),
             input: {
               profileDigest: input.profile.digest,
               surfaces: overlay.surfaces,
@@ -227,7 +234,9 @@ export async function openIsolatedEvaluationOverlays(
             signal,
           })
           if (!result.ok) throw new UserlandGuardRejectedError(result.detail)
-          return result.value as UserlandToolMutation | undefined
+          return input.strictLinuxGuards
+            ? parseEvaluationGuardDecision(result.value)
+            : result.value as UserlandToolMutation | undefined
         }, USERLAND_GUARD_TIMEOUT_MS, input.signal)
         if (decision?.kind === 'deny') {
           throw new UserlandGuardRejectedError(decision.reason)
