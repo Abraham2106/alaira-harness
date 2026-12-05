@@ -1,5 +1,6 @@
 /** Campaign model identity facts and the campaign suite error, shared by the evaluator and sealed receipts. Pure. */
 import type { DriverModelIdentity } from './ports.ts'
+import { isRecord } from './canonical.ts'
 
 export class CampaignSuiteError extends Error {
   readonly code: 'BACKEND_DRIFT' | 'INVALID_REPETITIONS' | 'CAMPAIGN_INCOMPLETE'
@@ -12,12 +13,26 @@ export class CampaignSuiteError extends Error {
 
 export type CampaignModelIdentity = DriverModelIdentity | Readonly<{ source: 'requested-only' }>
 
+const requestedOnly = Object.freeze({ source: 'requested-only' as const })
+
+/** Compare the exact normalized scalar fields, independent of property order. */
+export function matchesCampaignModelIdentity(pinned: CampaignModelIdentity, observed: CampaignModelIdentity): boolean {
+  if (pinned === observed) return true
+  if (!isRecord(pinned) || pinned.source !== observed.source) return false
+  // 'observed' is canonical, freshly validated by the adapter read. Require the same
+  // own key set, so omitting a device or adding an unrecognized field is not a match.
+  const keys = Object.keys(observed) as (keyof CampaignModelIdentity)[]
+  return Object.keys(pinned).length === keys.length
+    && keys.every(key => Object.hasOwn(pinned, key) && pinned[key] === observed[key])
+}
+
+
 /** Validate bounded identity facts; never infer a weight digest from a model alias. */
 export function normalizeCampaignModelIdentity(raw: unknown): CampaignModelIdentity {
-  if (raw === undefined) return Object.freeze({ source: 'requested-only' })
+  if (raw === undefined) return requestedOnly
   if (typeof raw === 'object' && raw !== null && !Array.isArray(raw)
     && Object.keys(raw).length === 1 && (raw as Record<string, unknown>).source === 'requested-only') {
-    return Object.freeze({ source: 'requested-only' })
+    return requestedOnly
   }
   if (typeof raw !== 'object' || raw === null
     || Object.keys(raw).some(key => !['source', 'engine', 'digest', 'version', 'device'].includes(key))) {

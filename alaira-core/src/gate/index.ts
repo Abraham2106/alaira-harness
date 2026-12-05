@@ -21,6 +21,7 @@ export {
   SEALED_PARTITION_CONSUMED,
   promoteAcceptedCandidate,
   prepareAcceptedCandidate,
+  prepareCampaignPromotion,
   parsePreparedPromotion,
   commitPreparedPromotion,
   type PreparedPromotion,

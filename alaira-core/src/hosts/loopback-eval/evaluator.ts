@@ -1,3 +1,4 @@
+import { evaluationFence } from '../../tasks/evaluation-authority.ts'
 import { hashValue, isRecord } from '../../tasks/canonical.ts'
 import type { EvaluationRequestPort, ModelDriverPort, ModelTokenCost, TaskEvaluationResultPort } from '../../tasks/ports.ts'
 import type { CandidateArtifact, TaskDefinition } from '../../tasks/types.ts'
@@ -25,7 +26,7 @@ export class LoopbackProductEvaluator implements ProductEvaluator {
   }
 
   fingerprint(): string {
-    return hashValue({ version: 'evaluation-loopback-v1', basePrompt: BASE_PROMPT, fileContract: FILE_CONTRACT, temperature: 0, timeoutMs: this.timeoutMs })
+    return hashValue({ version: 'evaluation-loopback-v2', basePrompt: BASE_PROMPT, fileContract: FILE_CONTRACT, temperature: 0, timeoutMs: this.timeoutMs })
   }
 
   async evaluate(
@@ -39,7 +40,7 @@ export class LoopbackProductEvaluator implements ProductEvaluator {
     }
     authority.signal.throwIfAborted()
     if (!authority.alive()) throw new Error('Product evaluation authority is unavailable')
-    const signal = AbortSignal.any([authority.signal, AbortSignal.timeout(this.timeoutMs)])
+    const { signal, assertLive } = evaluationFence(authority, this.timeoutMs)
     let cost: ModelTokenCost = { unit: 'tokens', total: 0, modelCalls: 0, complete: false }
     try {
       const reply = await completeLoopback(this.baseUrl, {
@@ -50,13 +51,15 @@ export class LoopbackProductEvaluator implements ProductEvaluator {
         ],
       }, signal)
       cost = reply.cost
-      authority.signal.throwIfAborted()
-      if (!authority.alive()) throw new Error('Product evaluation authority was revoked')
+      assertLive()
       if (reply.finishReason !== 'stop') throw new Error('dsh-sdk: turn did not complete: ' + reply.finishReason)
       const artifact = modality === 'text' ? { text: reply.content } : artifactFromFiles(reply.content)
       options?.onArtifact?.(structuredClone(artifact))
+      assertLive()
+      const verification = await evaluateTaskInVerifierChild(definition, artifact, { signal })
+      assertLive()
       return {
-        verification: await evaluateTaskInVerifierChild(definition, artifact), cost,
+        verification, cost,
         ...(reply.usage ? { usage: reply.usage } : {}),
       }
     } catch (cause) {

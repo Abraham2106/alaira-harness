@@ -1,0 +1,34 @@
+{
+  "classification": "finite abstract transition systems; guarded step assumed atomic",
+  "staleExclusiveLock": {
+    "currentModel": {
+      "counterexample": [
+        "A: observe stale identity",
+        "B: observe stale identity",
+        "A: unlink at previously observed path",
+        "A: exclusive create succeeds",
+        "B: unlink at previously observed path",
+        "B: exclusive create succeeds"
+      ],
+      "visited": 19
+    },
+    "guardedModel": {
+      "counterexample": null,
+      "visited": 18
+    }
+  },
+  "staleRecovery": {
+    "currentModel": {
+      "counterexample": [
+        "recovery captures latest mark",
+        "newer decision commits and activates",
+        "recovery tries to apply its captured mark"
+      ],
+      "visited": 8
+    },
+    "guardedModel": {
+      "counterexample": null,
+      "visited": 8
+    }
+  }
+}

@@ -1,4 +1,3 @@
-/** Independent host decisions over stored sealed observations; ordinary gates never receive these scores. */
 import type { LedgerStore } from '../stores/ledger-store.ts';
 import { type SealedCheckpointService } from '../tasks/sealed-checkpoint.ts';
 import type { ActiveHarnessPointer, ModelHarnessProfileStore } from '../userland/index.ts';
@@ -8,6 +7,8 @@ export interface SealedRegressionCheck {
     readonly baselineCheckpointId: string;
     readonly candidateCheckpointId: string;
 }
+/** Digest to register on the checkpoint runner before consuming either query. The pair is ordered. */
+export declare function sealedRegressionPolicyDigest(check: SealedRegressionCheck, suiteDigest: string): string;
 /** Independent operational outcome; no sealed score vector is returned to the ordinary optimizer. */
 export interface SealedRegressionDecision {
     readonly checkId: string;
@@ -16,7 +17,7 @@ export interface SealedRegressionDecision {
 }
 /**
  * Apply a registered comparison using settled observations, never caller-declared quality or consumption.
- * @param check Host-fixed pair, bound into the runner's policy before queries.
+ * @param unpinnedCheck Host-fixed pair, bound into the runner's policy before queries.
  * @param runner Independent checkpoint owner; reads do not dispatch model calls.
  * @param ledger Verified promotion/rollback history.
  * @param pointer Current model's durable pointer; both revisions must have existing verification marks.
@@ -24,4 +25,4 @@ export interface SealedRegressionDecision {
  * @param suiteDigest Catalog identity used by this host, required to match the promoted evaluation.
  * @returns A deterministic keep or recoverable rollback; incomplete or mismatched evidence refuses the decision.
  */
-export declare function applySealedRegression(check: SealedRegressionCheck, runner: SealedCheckpointService, ledger: LedgerStore, pointer: ActiveHarnessPointer, store: ModelHarnessProfileStore, suiteDigest: string): Promise<SealedRegressionDecision>;
+export declare function applySealedRegression(unpinnedCheck: SealedRegressionCheck, runner: SealedCheckpointService, ledger: LedgerStore, pointer: ActiveHarnessPointer, store: ModelHarnessProfileStore, suiteDigest: string): Promise<SealedRegressionDecision>;

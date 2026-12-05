@@ -1,5 +1,4 @@
 /** Deterministic held-in, held-out and sealed splits over a frozen task catalog. */
-import { deepFreeze } from '../util.ts'
 import { hashValue } from './canonical.ts'
 import type { TaskCatalog } from './catalog.ts'
 import type { TaskDefinition, TaskModality } from './types.ts'
@@ -142,13 +141,16 @@ function partitionHash(name: PartitionName, seedHash: string, tasks: readonly Ta
 }
 
 function buildSet(name: PartitionName, seedHash: string, tasks: readonly TaskPartitionRef[]): TaskPartitionSet {
-  const frozen = Object.freeze(tasks.map(task => Object.freeze({ ...task })))
-  return deepFreeze(Object.freeze({
+  const frozen = Object.freeze(tasks)
+  return Object.freeze({
     name,
     hash: partitionHash(name, seedHash, frozen),
     tasks: frozen,
-  }))
+  })
 }
+
+// A catalog instance and canonical split are immutable. Ownership cannot be copied onto a plan read from disk.
+const ownedSplits = new WeakMap<TaskPartitionSplit, TaskCatalog>()
 
 /**
  * Split a catalog into held-in, held-out and sealed sets with immutable digests.
@@ -157,8 +159,11 @@ function buildSet(name: PartitionName, seedHash: string, tasks: readonly TaskPar
  * @returns Stratified split with per-partition and combined hashes.
  */
 export function splitTaskCatalog(catalog: TaskCatalog, options: PartitionSplitOptions): TaskPartitionSplit {
-  const ratios = normalizeRatios(options.ratios ?? DEFAULT_PARTITION_RATIOS)
-  const seedHash = hashValue({ kind: 'partition-seed', seed: options.seed, catalogHash: catalog.hash })
+  return buildSplit(catalog, options.seed, normalizeRatios(options.ratios ?? DEFAULT_PARTITION_RATIOS))
+}
+
+function buildSplit(catalog: TaskCatalog, seed: string, ratios: TaskPartitionSplit['ratios']): TaskPartitionSplit {
+  const seedHash = hashValue({ kind: 'partition-seed', seed, catalogHash: catalog.hash })
   const byModality = new Map<TaskModality, TaskDefinition[]>()
   for (const definition of catalog.list()) {
     const bucket = byModality.get(definition.manifest.modality) ?? []
@@ -175,7 +180,7 @@ export function splitTaskCatalog(catalog: TaskCatalog, options: PartitionSplitOp
       const id = left.manifest.id.localeCompare(right.manifest.id)
       return id === 0 ? left.manifest.version.localeCompare(right.manifest.version) : id
     })
-    const shuffled = shuffleStable(ordered, rngForBucket(catalog.hash, options.seed, modality))
+    const shuffled = shuffleStable(ordered, rngForBucket(catalog.hash, seed, modality))
     const [inCount, hoCount, slCount] = allocateCounts(shuffled.length, ratios)
     for (const definition of shuffled.slice(0, inCount)) heldIn.push(refOf(definition))
     for (const definition of shuffled.slice(inCount, inCount + hoCount)) heldOut.push(refOf(definition))
@@ -199,16 +204,18 @@ export function splitTaskCatalog(catalog: TaskCatalog, options: PartitionSplitOp
     heldOut: heldOutSet.hash,
     sealed: sealedSet.hash,
   })
-  return deepFreeze(Object.freeze({
+  const split = Object.freeze({
     catalogHash: catalog.hash,
-    seed: options.seed,
+    seed,
     seedHash,
     ratios,
     heldIn: heldInSet,
     heldOut: heldOutSet,
     sealed: sealedSet,
     splitsHash,
-  }))
+  })
+  ownedSplits.set(split, catalog)
+  return split
 }
 
 /**
@@ -232,4 +239,35 @@ export function resolvePartitionTask(catalog: TaskCatalog, ref: TaskPartitionRef
 export function assertProposerPartitionBoundary(_split: TaskPartitionSplit, partition: PartitionName): void {
   if (partition === 'heldIn') return
   throw new PartitionSuiteError('VISIBILITY_DENIED', `Proposer cannot read ${partition} partition data`)
+}
+
+/**
+ * Return the canonical split for a catalog, seed and stored ratios; detached inputs must match every member.
+ * @param catalog Immutable producer; fast reuse requires this exact catalog instance.
+ * @param input Owned split or serialized copy whose claimed ordering and hashes are not trusted.
+ * @returns A frozen split with no caller-controlled aliases.
+ */
+export function verifiedTaskPartitionSplit(catalog: TaskCatalog, input: TaskPartitionSplit): TaskPartitionSplit {
+  if (ownedSplits.get(input) === catalog) return input
+  const reject = (): never => { throw new PartitionSuiteError('PARTITION_NOT_FOUND', 'Campaign split membership or digest does not match the catalog') }
+  const snapshot = structuredClone(input)
+  const { seed, ratios } = snapshot
+  if (typeof seed !== 'string' || snapshot.catalogHash !== catalog.hash) reject()
+  const { heldIn, heldOut, sealed } = ratios
+  // A saved split already carries normalized floating-point weights. Normalizing a second time can change its digest.
+  if (![heldIn, heldOut, sealed].every(value => Number.isFinite(value) && value >= 0 && value <= 1)
+    || Math.abs(heldIn + heldOut + sealed - 1) > 4 * Number.EPSILON) reject()
+  const canonical = buildSplit(catalog, seed, Object.freeze({ heldIn, heldOut, sealed }))
+  if (snapshot.seedHash !== canonical.seedHash || snapshot.splitsHash !== canonical.splitsHash) reject()
+  for (const name of ['heldIn', 'heldOut', 'sealed'] as const) {
+    const actual = snapshot[name], expected = canonical[name]
+    if (actual?.name !== name || actual.hash !== expected.hash || !Array.isArray(actual.tasks)
+      || actual.tasks.length !== expected.tasks.length) reject()
+    for (const [index, item] of expected.tasks.entries()) {
+      const ref = actual.tasks[index]
+      if (ref?.id !== item.id || ref.version !== item.version || ref.modality !== item.modality
+        || ref.manifestHash !== item.manifestHash) reject()
+    }
+  }
+  return canonical
 }

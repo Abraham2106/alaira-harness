@@ -5,6 +5,6 @@ export {
   type PartitionMetrics,type VerificationMarkBody,
 } from './ledger.ts'
 export {
-  createHostMarkCredential,issueVerificationMark,issueAcceptedCandidateMark,parseVerificationMarkInput,
+  createHostMarkCredential,issueVerificationMark,issueAcceptedCandidateMark,commitAcceptedCandidateMark,parseVerificationMarkInput,
   type HostMarkCredential,type VerificationMark,  type VerificationMarkInput,
 } from './marks.ts'

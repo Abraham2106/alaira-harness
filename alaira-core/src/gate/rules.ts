@@ -32,9 +32,12 @@ export const R1_NO_REGRESSION = defineRule({
   id: 'R1',
   statement: 'Held-in and held-out pass rates do not drop, at least one rises, and both runs share one plan',
   holds(baseline, candidate) {
-    const { heldIn, heldOut } = gateDeltas(baseline, candidate)
-    return heldIn >= 0 && heldOut >= 0 && Math.max(heldIn, heldOut) > 0
-      && baseline.context.samePlan && candidate.context.samePlan
+    const bIn = baseline.metrics.heldIn.passMean, bOut = baseline.metrics.heldOut.passMean
+    const cIn = candidate.metrics.heldIn.passMean, cOut = candidate.metrics.heldOut.passMean
+    return bIn >= 0 && bIn <= 1 && bOut >= 0 && bOut <= 1
+      && cIn >= bIn && cIn <= 1 && cOut >= bOut && cOut <= 1
+      && (cIn > bIn || cOut > bOut)
+      && baseline.context.samePlan === true && candidate.context.samePlan === true
   },
 })
 
@@ -58,7 +61,7 @@ export const R3_COST_CEILING = defineRule({
     const baselineCost = baseline.cost.total
     const candidateCost = candidate.cost.total
     const ceiling = (1 + config.rho) * baselineCost
-    return baseline.cost.complete && candidate.cost.complete
+    return baseline.cost.complete === true && candidate.cost.complete === true
       && Number.isSafeInteger(baselineCost) && baselineCost >= 0
       && Number.isSafeInteger(candidateCost) && candidateCost >= 0
       && Number.isFinite(ceiling) && candidateCost <= ceiling
@@ -70,7 +73,7 @@ export const R4_ADMISSIBLE = defineRule({
   id: 'R4',
   statement: 'The change touches only editable surfaces and its tool tests pass',
   holds(_baseline, candidate) {
-    return candidate.admissible && candidate.toolTestsGreen
+    return candidate.admissible === true && candidate.toolTestsGreen === true
   },
 })
 

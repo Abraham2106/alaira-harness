@@ -1,7 +1,7 @@
-import { readFile } from 'node:fs/promises'
-import { basename, join } from 'node:path'
+import { realpath } from 'node:fs/promises'
+import { basename } from 'node:path'
 import type { ModelHarnessProfile } from './types.ts'
-import { verifyUserlandArtifacts } from './profile-store.ts'
+import { readVerifiedUserlandArtifact } from './profile-store.ts'
 
 /** Tool classes approved by the host ToolPolicy; skills may not exceed this set. */
 export type ToolPolicyClasses = Readonly<Record<string, ToolEffect>>
@@ -10,11 +10,13 @@ export type ToolEffect = 'read-only' | 'workspace-write' | 'network' | 'process'
 
 /** Minimal system-prompt registry surface used to mount verified prompt overlays. */
 export interface SystemPromptOverlayRegistry {
+  /** A throwing registration leaves no effect; a successful one returns its disposer. */
   section(entry: { readonly name: string; readonly order: number; readonly text: string }): () => void
 }
 
 /** Minimal skill catalog surface; full Cordis wiring may adapt this at integration time. */
 export interface SkillOverlayRegistry {
+  /** A throwing registration leaves no effect; a successful one returns its disposer. */
   publish(entry: {
     readonly name: string
     readonly description: string
@@ -57,7 +59,7 @@ function parseSkillManifest(raw: unknown, path: string): {
   if (!Array.isArray(granted) || granted.some(tool => typeof tool !== 'string')) {
     throw new Error(`${path}: grantedTools must be a string list`)
   }
-  return { name: record.name, description: record.description, grantedTools: granted }
+  return { name: record.name, description: record.description, grantedTools: Object.freeze([...granted]) }
 }
 
 function assertToolsWithinPolicy(grantedTools: readonly string[], policy: ToolPolicyClasses, skillPath: string): void {
@@ -78,50 +80,51 @@ export async function loadUserlandOverlays(
   workspaceRoot: string,
   policyClasses: ToolPolicyClasses,
 ): Promise<LoadedUserlandOverlay> {
-  await verifyUserlandArtifacts(profile, workspaceRoot)
   type PromptSection = LoadedUserlandOverlay['sections'][number]
   type SkillRow = LoadedUserlandOverlay['skills'][number]
+  type Mount = { kind: 'prompt'; row: PromptSection; text: string | undefined } | { kind: 'skill'; row: SkillRow }
+  const root = profile.artifacts.length === 0 ? workspaceRoot : await realpath(workspaceRoot)
   const sections: PromptSection[] = []
   const skills: SkillRow[] = []
-  const disposers: Array<() => void> = []
-
+  const mounts: Mount[] = []
   for (const artifact of profile.artifacts) {
+    const bytes = await readVerifiedUserlandArtifact(root, artifact)
     if (artifact.path.startsWith(PROMPT_PREFIX)) {
-      const absolute = join(workspaceRoot, ...artifact.path.split('/'))
-      const text = await readFile(absolute, 'utf8')
-      const name = `userland:${basename(artifact.path, '.txt')}`
-      sections.push({ name, path: artifact.path, digest: artifact.digest })
-      if (ctx.systemPrompt) {
-        disposers.push(ctx.systemPrompt.section({ name, order: 9_000, text }))
-      }
-      continue
-    }
-
-    if (artifact.path.startsWith(SKILL_PREFIX) && artifact.path.endsWith('/skill.json')) {
-      const absolute = join(workspaceRoot, ...artifact.path.split('/'))
-      const manifest = parseSkillManifest(JSON.parse(await readFile(absolute, 'utf8')) as unknown, artifact.path)
-      assertToolsWithinPolicy(manifest.grantedTools, policyClasses, artifact.path)
-      skills.push({
-        name: manifest.name,
-        description: manifest.description,
-        path: artifact.path,
-        digest: artifact.digest,
-        grantedTools: manifest.grantedTools,
-      })
-      if (ctx.skills) {
-        disposers.push(ctx.skills.publish({
-          name: manifest.name,
-          description: manifest.description,
-          digest: artifact.digest,
-          grantedTools: manifest.grantedTools,
-        }))
-      }
+      const row = Object.freeze({ name: `userland:${basename(artifact.path, '.txt')}`, path: artifact.path, digest: artifact.digest })
+      sections.push(row)
+      mounts.push({ kind: 'prompt', row, text: ctx.systemPrompt === undefined ? undefined : bytes.toString('utf8') })
+    } else if (artifact.path.startsWith(SKILL_PREFIX) && artifact.path.endsWith('/skill.json')) {
+      const manifest = parseSkillManifest(JSON.parse(bytes.toString('utf8')) as unknown, artifact.path)
+      const row = Object.freeze({ ...manifest, path: artifact.path, digest: artifact.digest })
+      skills.push(row)
+      mounts.push({ kind: 'skill', row })
     }
   }
+  for (const skill of skills) assertToolsWithinPolicy(skill.grantedTools, policyClasses, skill.path)
 
-  return {
-    sections,
-    skills,
-    dispose: () => { for (const dispose of disposers) dispose() },
+  const disposers: Array<() => void> = []
+  const dispose = () => {
+    const failures: unknown[] = []
+    while (disposers.length > 0) {
+      const release = disposers.pop()!
+      try { release() } catch (error) { failures.push(error) }
+    }
+    if (failures.length > 0) throw new AggregateError(failures, 'Userland overlay disposal failed')
   }
+  try {
+    for (const mount of mounts) {
+      if (mount.kind === 'prompt') {
+        if (mount.text !== undefined && ctx.systemPrompt) {
+          disposers.push(ctx.systemPrompt.section({ name: mount.row.name, order: 9_000, text: mount.text }))
+        }
+      } else if (ctx.skills) {
+        const { name, description, digest, grantedTools } = mount.row
+        disposers.push(ctx.skills.publish({ name, description, digest, grantedTools }))
+      }
+    }
+  } catch (error) {
+    try { dispose() } catch (cleanup) { throw new AggregateError([error, cleanup], 'Userland overlay admission and cleanup failed') }
+    throw error
+  }
+  return { sections: Object.freeze(sections), skills: Object.freeze(skills), dispose }
 }

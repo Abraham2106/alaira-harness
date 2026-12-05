@@ -1,7 +1,8 @@
 /** Ephemeral candidate git worktrees under .runtime/candidates with Σ-only write confinement. */
 import { execFile } from 'node:child_process'
+import { randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { lstat, mkdir, open, readFile, realpath, rename, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { promisify } from 'node:util'
 import {
@@ -48,19 +49,78 @@ function candidateRelativeDir(roundId: string, index: number): string {
   return path.posix.join('.runtime', 'candidates', `${safeRound}-${index}`)
 }
 
+const nullFile = process.platform === 'win32' ? 'NUL' : '/dev/null'
+const hasCode = (error: unknown, code: string): boolean => error instanceof Error && 'code' in error && error.code === code
+
 async function git(cwd: string, args: readonly string[]): Promise<string> {
-  try {
-    const { stdout } = await execGit(gitExecutable(), args, { cwd, maxBuffer: 4 * 1024 * 1024 })
-    return stdout.trim()
+  const env: NodeJS.ProcessEnv = {
+    PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR,
+    TEMP: process.env.TEMP, TMP: process.env.TMP, TMPDIR: process.env.TMPDIR,
+    LC_ALL: 'C', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: nullFile, GIT_CONFIG_SYSTEM: nullFile,
+    GIT_ATTR_NOSYSTEM: '1', GIT_CONFIG_COUNT: '0', GIT_TERMINAL_PROMPT: '0',
   }
-  catch (error) {
-    const message = error instanceof Error ? error.message : String(error)
-    throw new CandidateWorktreeError('GIT_FAILED', message)
+  const defaults = ['--no-pager', '-c', 'core.fsmonitor=false', '-c', 'commit.gpgSign=false',
+    '-c', `core.hooksPath=${nullFile}`, '-c', `core.attributesFile=${nullFile}`, '-c', `core.excludesFile=${nullFile}`]
+  try {
+    const { stdout } = await execGit(gitExecutable(), [...defaults, ...args], { cwd, env, maxBuffer: 4 * 1024 * 1024, encoding: 'buffer' })
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(stdout)
+  } catch (error) {
+    throw new CandidateWorktreeError('GIT_FAILED', error instanceof Error ? error.message : String(error))
   }
 }
 
+async function ownedDirectory(parent: string, name: string): Promise<string> {
+  const directory = path.join(parent, name)
+  try { await mkdir(directory, { mode: 0o700 }) }
+  catch (error) { if (!hasCode(error,'EEXIST')) throw error }
+  const info = await lstat(directory)
+  if (!info.isDirectory() || info.isSymbolicLink()) {
+    throw new CandidateWorktreeError('WRITE_OUTSIDE_WORKTREE', 'Candidate path requires owned regular directories')
+  }
+  return directory
+}
+
+async function ownedGitRoot(requested: string): Promise<string> {
+  if (!path.isAbsolute(requested)) throw new CandidateWorktreeError('GIT_FAILED', 'Expected an absolute candidate repository')
+  const root = await realpath(requested)
+  const metadata = await lstat(path.join(root,'.git'))
+  if (!metadata.isDirectory() || metadata.isSymbolicLink()) {
+    throw new CandidateWorktreeError('GIT_FAILED', 'Expected owned Git metadata')
+  }
+  const top = (await git(root,['rev-parse','--show-toplevel'])).replace(/\r?\n$/, '')
+  if (path.relative(root,await realpath(top)) !== '') {
+    throw new CandidateWorktreeError('GIT_FAILED', 'Candidate repository resolved elsewhere')
+  }
+  return root
+}
+
+async function replaceOwnedFile(root: string, relative: string, body: string): Promise<void> {
+  const components = relative.split('/')
+  const leaf = components.pop()!
+  let parent = root
+  for (const name of components) parent = await ownedDirectory(parent,name)
+  const target = path.join(parent,leaf)
+  let mode = 0o600
+  try {
+    const info = await lstat(target)
+    if (!info.isFile() || info.isSymbolicLink()) {
+      throw new CandidateWorktreeError('WRITE_OUTSIDE_WORKTREE', 'Candidate may only replace regular files')
+    }
+    mode = info.mode & 0o777
+  } catch (error) { if (!hasCode(error,'ENOENT')) throw error }
+  const temporary = path.join(parent,`.alaira-write-${randomUUID()}.pending`)
+  const file = await open(temporary,'wx',mode)
+  try {
+    try {
+      await file.writeFile(body,'utf8')
+      if (process.platform !== 'win32') await file.chmod(mode)
+    } finally { await file.close() }
+    await rename(temporary,target)
+  } finally { await rm(temporary,{force:true}) }
+}
+
 function pathAdmitted(profile: HarnessProfile, relativePath: string): boolean {
-  if (isForbiddenHarnessTouch(relativePath)) return false
+  if (/[\u0000-\u001f\u007f]/.test(relativePath) || isForbiddenHarnessTouch(relativePath)) return false
   try {
     assertRelativePosixPrefix(relativePath, 'path')
   }
@@ -70,30 +130,23 @@ function pathAdmitted(profile: HarnessProfile, relativePath: string): boolean {
   return profile.surfaces.some(surface => pathWithinSurface(relativePath, surface))
 }
 
-function parsePorcelain(pathsOutput: string): string[] {
-  const relative: string[] = []
-  for (const line of pathsOutput.split('\n')) {
-    if (!line.trim()) continue
-    const status = line.slice(0, 2)
-    if (status === '??' || status.includes('M') || status.includes('A') || status.includes('D') || status.includes('R')) {
-      const filePath = line.slice(2).trim().replace(/\\/g, '/')
-      if (!filePath) continue
-      const renamed = filePath.includes(' -> ')
-      const start = renamed ? filePath.lastIndexOf(' -> ') + 4 : 0
-      const tab = filePath.indexOf('\t')
-      relative.push(filePath.slice(start, !renamed && tab >= 0 ? tab : undefined))
-    }
-  }
-  return relative
+function records(output: string): string[] {
+  if (output === '') return []
+  if (!output.endsWith('\0')) throw new CandidateWorktreeError('GIT_FAILED', 'Incomplete Git path record')
+  const rows = output.slice(0,-1).split('\0')
+  if (rows.includes('')) throw new CandidateWorktreeError('GIT_FAILED', 'Ambiguous Git path record')
+  return rows
 }
 
-/** List dirty paths in the worktree; fail when any touch lies outside declared Σ. */
-export async function assertWorktreeSigmaClean(
-  worktreePath: string,
-  profile: HarnessProfile,
-): Promise<readonly string[]> {
-  const output = await git(worktreePath, ['status', '--porcelain'])
-  const dirty = parsePorcelain(output)
+/** Inspect the exact unstaged/staged paths, not quoted line-oriented Git presentation. */
+export async function assertWorktreeSigmaClean(worktreePath: string, profile: HarnessProfile): Promise<readonly string[]> {
+  const output = await git(worktreePath,['status','--porcelain=v1','-z','--no-renames','--untracked-files=all'])
+  const dirty = records(output).map(row => {
+    if (row.length < 4 || row[2] !== ' ' || !/^[ MTADU?!]{2}$/.test(row.slice(0,2))) {
+      throw new CandidateWorktreeError('GIT_FAILED', 'Unsupported Git status record')
+    }
+    return row.slice(3)
+  })
   const outside: string[] = []
   for (const relative of dirty) {
     if (!pathAdmitted(profile, relative)) outside.push(relative)
@@ -118,13 +171,7 @@ export async function writeUserlandFile(
   if (!pathAdmitted(profile, normalized)) {
     throw new CandidateWorktreeError('INVALID_PATH', `Path outside editable surfaces: ${normalized}`)
   }
-  const target = path.resolve(worktreePath, ...normalized.split('/'))
-  const rootReal = path.resolve(worktreePath)
-  if (!target.startsWith(rootReal + path.sep) && target !== rootReal) {
-    throw new CandidateWorktreeError('WRITE_OUTSIDE_WORKTREE', `Resolved path escapes worktree: ${normalized}`)
-  }
-  await mkdir(path.dirname(target), { recursive: true })
-  await writeFile(target, body, 'utf8')
+  await replaceOwnedFile(await realpath(worktreePath),normalized,body)
 }
 
 export interface WorktreeChangedFile {
@@ -132,22 +179,26 @@ export interface WorktreeChangedFile {
   readonly diffBytes: number
 }
 
-/** Diff stat against HEAD for admission and gate R4. */
+/**
+ * Exact staged paths. The legacy diffBytes field still carries the textual line count here; the archive
+ * evaluation also checks actual UTF-8 patch bytes before dispatch.
+ */
 export async function extractWorktreeDelta(worktreePath: string): Promise<readonly WorktreeChangedFile[]> {
-  await git(worktreePath, ['add', '-A'])
-  const numstat = await git(worktreePath, ['diff', '--cached', '--numstat', 'HEAD'])
-  const changed: WorktreeChangedFile[] = []
-  for (const line of numstat.split('\n')) {
-    if (!line.trim()) continue
-    const [added, removed, filePath] = line.split('\t')
-    if (!filePath) continue
-    const relative = filePath.replaceAll('\\', '/')
-    const addN = Number(added)
-    const remN = Number(removed)
-    const diffBytes = (Number.isFinite(addN) ? addN : 0) + (Number.isFinite(remN) ? remN : 0)
-    changed.push({ relativePath: relative, diffBytes })
-  }
-  return changed
+  await git(worktreePath,['add','-A'])
+  const output = await git(worktreePath,['diff','--cached','--numstat','-z','--no-renames','--no-ext-diff','--no-textconv','HEAD'])
+  return records(output).map(row => {
+    const a = row.indexOf('\t'), b = row.indexOf('\t', a+1)
+    if (a < 1 || b <= a+1 || b >= row.length-1) throw new CandidateWorktreeError('GIT_FAILED', 'Malformed Git text diff record')
+    const added = row.slice(0,a), deleted = row.slice(a+1,b), relativePath = row.slice(b+1)
+    if (!/^\d+$/.test(added) || !/^\d+$/.test(deleted)) {
+      throw new CandidateWorktreeError('GIT_FAILED', 'Unmeasurable candidate text diff')
+    }
+    const diffBytes = Number(added)+Number(deleted)
+    if (!Number.isSafeInteger(diffBytes)) throw new CandidateWorktreeError('GIT_FAILED', 'Candidate diff too large')
+    if (/[\u0000-\u001f\u007f]/.test(relativePath)) throw new CandidateWorktreeError('INVALID_PATH', 'Candidate path has a control character')
+    assertRelativePosixPrefix(relativePath,'candidate diff path')
+    return {relativePath,diffBytes}
+  })
 }
 
 export interface CreateCandidateWorktreeOptions {
@@ -164,11 +215,14 @@ export interface CreateCandidateWorktreeOptions {
 export async function createCandidateWorktree(
   options: CreateCandidateWorktreeOptions,
 ): Promise<CandidateWorktreeHandle> {
-  const { gitRoot, roundId, candidateIndex, profile } = options
-  const relDir = candidateRelativeDir(roundId, candidateIndex)
-  const worktreePath = path.join(gitRoot, ...relDir.split('/'))
-  const branchName = candidateBranch(roundId, candidateIndex)
-  await mkdir(path.dirname(worktreePath), { recursive: true })
+  const { roundId, candidateIndex, profile } = options
+  const gitRoot = await ownedGitRoot(options.gitRoot)
+  const dirs = candidateRelativeDir(roundId,candidateIndex).split('/')
+  const leaf = dirs.pop()!
+  let parent = gitRoot
+  for(const dir of dirs) parent = await ownedDirectory(parent,dir)
+  const worktreePath = path.join(parent,leaf)
+  const branchName = candidateBranch(roundId,candidateIndex)
   await git(gitRoot, ['worktree', 'add', '-b', branchName, worktreePath, 'HEAD'])
   let removed = false
   const cleanup = async (): Promise<void> => {
@@ -203,14 +257,18 @@ export async function createCandidateWorktree(
 
 /** Bootstrap a disposable git repo with baseline userland for isolated proposer tests. */
 export async function initFixtureGitRepo(root: string, seedPaths: Readonly<Record<string, string>>): Promise<void> {
-  await git(root, ['init'])
-  await git(root, ['config', 'user.email', 'proposer@test.local'])
-  await git(root, ['config', 'user.name', 'Alaira Proposer Fixture'])
-  for (const [relative, body] of Object.entries(seedPaths)) {
-    const target = path.join(root, ...relative.split('/'))
-    await mkdir(path.dirname(target), { recursive: true })
-    await writeFile(target, body, 'utf8')
+  const seed = Object.entries(seedPaths)
+  for (const [relative] of seed) {
+    assertRelativePosixPrefix(relative,'seed path')
+    if (relative.split('/').some(part => /^\.git$/i.test(part))) {
+      throw new CandidateWorktreeError('INVALID_PATH','Seed may not contain Git metadata')
+    }
   }
+  const owned = await realpath(root)
+  await git(owned,['init','--template='])
+  await git(owned,['config','user.email','proposer@test.local'])
+  await git(owned,['config','user.name','Alaira Proposer Fixture'])
+  for (const [relative, body] of seed) await replaceOwnedFile(owned,relative,body)
   await git(root, ['add', '-A'])
   await git(root, ['commit', '-m', 'fixture baseline'])
   const head = await readFile(path.join(root, '.git', 'HEAD'), 'utf8')

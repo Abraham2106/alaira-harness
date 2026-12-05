@@ -1,7 +1,7 @@
 /** Algorithm 1 campaign logic (application, ADR-D5); concrete adapters are bound in `loop.ts`. */
 import type { Clock, IdSource } from '../stores/clock.ts';
 import type { ActiveProfilePointer, ProfileStore } from '../stores/profile-store.ts';
-import type { LedgerStore } from '../stores/ledger-store.ts';
+import { type LedgerStore } from '../stores/ledger-store.ts';
 import type { ExperimentAuditRecord, ExperimentEntry } from '../ledger/index.ts';
 import type { HostMarkCredential } from '../ledger/index.ts';
 import type { SurfaceManifest } from '../profile/index.ts';
@@ -78,6 +78,8 @@ export interface SelfImprovingCampaignHooks {
     readonly profileDigest: string;
     /** Optional hook to register a new immutable profile revision in ModelHarnessProfileStore before activating pointer. */
     readonly materializeProfileRevision?: (patches: readonly MergePatch[]) => Promise<string>;
+    /** Host archives the exact evaluated revision before dispatch; promotion uses that digest without replaying the patch. */
+    readonly evaluatedProfileIsArchived?: true;
     readonly driverVersion: string;
     readonly driverFingerprint: string;
     readonly simulateCrashAfterJournalStep?: string;
@@ -113,7 +115,7 @@ export interface SelfImprovingCampaignDeps {
 export interface CampaignAdapters {
     readonly toolPreflight: (worktreePath: string, patches: readonly MergePatch[]) => Promise<void>;
     readonly clock: Clock;
-    readonly mergeCandidates: (manifest: SurfaceManifest, gitRoot: string, roundId: string, accepted: readonly MergeCandidateContribution[]) => ReturnType<typeof mergeAcceptedCandidates>;
+    readonly mergeCandidates: (manifest: SurfaceManifest, gitRoot: string, roundId: string, accepted: readonly MergeCandidateContribution[], patches: readonly MergePatch[]) => ReturnType<typeof mergeAcceptedCandidates>;
 }
 export type BoundCampaignDeps = SelfImprovingCampaignDeps & {
     readonly adapters: CampaignAdapters;

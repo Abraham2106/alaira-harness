@@ -7,6 +7,10 @@ export interface MergeCandidateContribution {
     readonly candidateId: string;
     readonly patches: readonly MergePatch[];
 }
+/** Own the exact strings used at preflight, evaluation and commit boundaries. */
+export declare function freezeMergePatches(patches: readonly MergePatch[]): readonly MergePatch[];
+/** Apply accepted contributions in declaration order; later patches win on an identical path. */
+export declare function canonicalMergedPatches(contributions: readonly MergeCandidateContribution[]): readonly MergePatch[];
 /**
  * Select the best accepted subset when merged {@link h_prime} fails gate revalidation.
  * Picks the single candidate with the highest held-out pass mean (tie-break held-in).

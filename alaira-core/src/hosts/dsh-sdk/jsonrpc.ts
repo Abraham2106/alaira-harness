@@ -3,6 +3,7 @@
  * with a DeepSeek Harness runtime started as `dsh --profile sdk`; no DeepSeek Harness code is imported.
  */
 import { spawn, type ChildProcess } from 'node:child_process'
+import { performance } from 'node:perf_hooks'
 
 /** One server-to-client notification. */
 export interface RpcNotification {
@@ -35,12 +36,23 @@ export interface RpcProcessOptions {
   readonly env: NodeJS.ProcessEnv
   /** Largest accepted line, so a runaway runtime cannot exhaust host memory. */
   readonly maxLineBytes?: number
+  /** Monotonic time source; wall time must not determine a request deadline. */
+  readonly monotonicNow?: () => number
   /** Answers runtime-to-host requests; without it every such request is refused. */
   readonly onRequest?: (method: string, params: unknown) => Promise<unknown>
 }
 
+interface RuntimeShutdown {
+  readonly acknowledged: boolean
+  readonly forced: boolean
+  readonly exitCode: number | null
+  readonly signal: NodeJS.Signals | null
+}
+
 interface Pending {
   readonly method: string
+  readonly deadline: number
+  readonly timeout: () => void
   readonly resolve: (value: unknown) => void
   readonly reject: (error: Error) => void
 }
@@ -53,7 +65,8 @@ const MAX_QUEUED_BYTES = 16 * 1024 * 1024
 export class RpcProcess {
   private readonly child: ChildProcess
   private readonly pending = new Map<number, Pending>()
-  private readonly queue: { notification: RpcNotification; bytes: number }[] = []
+  private readonly queue: ({ notification: RpcNotification; bytes: number } | undefined)[] = []
+  private queueHead = 0
   private readonly waiters: ((value: RpcNotification | undefined) => void)[] = []
   private readonly onRequest: RpcProcessOptions['onRequest']
   private nextId = 1
@@ -62,10 +75,13 @@ export class RpcProcess {
   private stderrTail = ''
   private failure: RpcTransportError | undefined
   private readonly exited: Promise<void>
+  private closing: Promise<RuntimeShutdown> | undefined
+  private readonly monotonicNow: () => number
 
   constructor(options: RpcProcessOptions) {
     const maxLineBytes = options.maxLineBytes ?? 8 * 1024 * 1024
     this.onRequest = options.onRequest
+    this.monotonicNow = options.monotonicNow ?? (() => performance.now())
     this.child = spawn(options.command, [...options.args], {
       ...(options.cwd === undefined ? {} : { cwd: options.cwd }),
       env: options.env,
@@ -77,16 +93,18 @@ export class RpcProcess {
     this.child.stdout?.on('data', (chunk: string) => {
       if (this.failure) return
       this.buffer += chunk
-      let newline = this.buffer.indexOf('\n')
+      let start = 0
+      let newline = this.buffer.indexOf('\n', start)
       while (newline >= 0) {
-        const rawLine = this.buffer.slice(0, newline)
+        const rawLine = this.buffer.slice(start, newline)
         if (Buffer.byteLength(rawLine) > maxLineBytes) return this.fail('runtime sent an oversized protocol line')
         const line = rawLine.trim()
-        this.buffer = this.buffer.slice(newline + 1)
+        start = newline + 1
         if (line.length > 0) this.receive(line)
         if (this.failure) return
-        newline = this.buffer.indexOf('\n')
+        newline = this.buffer.indexOf('\n', start)
       }
+      if (start > 0) this.buffer = this.buffer.slice(start)
       if (Buffer.byteLength(this.buffer) > maxLineBytes) this.fail('runtime sent an oversized protocol line')
     })
     this.child.stderr?.setEncoding('utf8')
@@ -114,6 +132,7 @@ export class RpcProcess {
     if (typeof record.id !== 'number') return
     const pending = this.pending.get(record.id)
     if (!pending) return
+    if (this.monotonicNow() >= pending.deadline) return pending.timeout()
     this.pending.delete(record.id)
     const error = record.error
     if (typeof error === 'object' && error !== null) {
@@ -137,7 +156,7 @@ export class RpcProcess {
     const waiter = this.waiters.shift()
     if (waiter) waiter(notification)
     else {
-      if (this.queue.length >= MAX_QUEUED_NOTIFICATIONS || this.queuedBytes + bytes > MAX_QUEUED_BYTES) {
+      if (this.queue.length - this.queueHead >= MAX_QUEUED_NOTIFICATIONS || this.queuedBytes + bytes > MAX_QUEUED_BYTES) {
         return this.fail('runtime sent too many queued notifications')
       }
       this.queue.push({ notification, bytes })
@@ -150,6 +169,7 @@ export class RpcProcess {
     this.failure = new RpcTransportError(reason)
     this.buffer = ''
     this.queue.length = 0
+    this.queueHead = 0
     this.queuedBytes = 0
     for (const pending of this.pending.values()) pending.reject(this.failure)
     this.pending.clear()
@@ -165,6 +185,10 @@ export class RpcProcess {
   request(method: string, params: unknown, timeoutMs: number, signal?: AbortSignal): Promise<unknown> {
     if (this.failure) return Promise.reject(this.failure)
     if (signal?.aborted) return Promise.reject(new RpcTransportError(`${method} aborted`))
+    if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 0x7fffffff) {
+      return Promise.reject(new RpcTransportError(`${method} has an invalid timeout`))
+    }
+    const deadline = this.monotonicNow() + timeoutMs
     const id = this.nextId++
     return new Promise((resolve, reject) => {
       const cleanup = () => { clearTimeout(timer); signal?.removeEventListener('abort', onAbort) }
@@ -173,13 +197,14 @@ export class RpcProcess {
         cleanup()
         reject(new RpcTransportError(`${method} aborted`))
       }
-      const timer = setTimeout(() => {
+      const timeout = () => {
         this.pending.delete(id)
         cleanup()
         reject(new RpcTransportError(`${method} timed out after ${timeoutMs}ms`))
-      }, timeoutMs)
+      }
+      const timer = setTimeout(timeout, timeoutMs)
       this.pending.set(id, {
-        method,
+        method, deadline, timeout,
         resolve: (value) => { cleanup(); resolve(value) },
         reject: (error) => { cleanup(); reject(error) },
       })
@@ -193,9 +218,18 @@ export class RpcProcess {
   async next(signal: AbortSignal): Promise<RpcNotification> {
     signal.throwIfAborted()
     if (this.failure) throw this.failure
-    const queued = this.queue.shift()
+    const queued = this.queue[this.queueHead]
     if (queued) {
       this.queuedBytes -= queued.bytes
+      // Release the payload immediately; compact only when reclaimed slots dominate.
+      this.queue[this.queueHead++] = undefined
+      if (this.queueHead === this.queue.length) {
+        this.queue.length = 0
+        this.queueHead = 0
+      } else if (this.queueHead >= 256 && this.queueHead * 2 >= this.queue.length) {
+        this.queue.splice(0, this.queueHead)
+        this.queueHead = 0
+      }
       return queued.notification
     }
     const notification = await new Promise<RpcNotification | undefined>((resolve) => {
@@ -211,24 +245,41 @@ export class RpcProcess {
       signal.addEventListener('abort', onAbort, { once: true })
       this.waiters.push(settle)
     })
-    if (notification) return notification
     signal.throwIfAborted()
+    if (notification) return notification
     throw this.failure ?? new RpcTransportError('runtime closed')
   }
 
-  /** Ask for shutdown, then close stdin and escalate to a kill until the process has exited. */
-  async close(graceMs = 2000): Promise<void> {
+  /** Ask for shutdown and always reap the process. Trusted evaluations can also require an orderly exit. */
+  async close(graceMs = 2000, requireClean = false): Promise<void> {
+    this.closing ??= this.shutdown(graceMs)
+    const outcome = await this.closing
+    if (requireClean && (!outcome.acknowledged || outcome.forced || outcome.exitCode !== 0 || outcome.signal !== null)) {
+      throw new RpcTransportError('runtime did not acknowledge shutdown and exit cleanly')
+    }
+  }
+
+  private async shutdown(graceMs: number): Promise<RuntimeShutdown> {
+    let acknowledged = false, forced = false
     if (this.child.exitCode === null && this.child.signalCode === null) {
-      await this.request('shutdown', undefined, graceMs).catch(() => undefined)
+      await this.request('shutdown', undefined, graceMs).then(result => {
+        // The published shutdown contract returns an empty object, not just any non-error response.
+        acknowledged = typeof result === 'object' && result !== null && !Array.isArray(result) && Object.keys(result).length === 0
+      }, () => undefined)
       this.child.stdin?.end()
       const wait = (ms: number) => Promise.race([this.exited, new Promise<void>(resolve => setTimeout(resolve, ms).unref())])
       await wait(graceMs)
       if (this.child.exitCode === null && this.child.signalCode === null) {
+        forced = true
         this.child.kill()
         await wait(graceMs)
       }
-      if (this.child.exitCode === null && this.child.signalCode === null) this.child.kill('SIGKILL')
+      if (this.child.exitCode === null && this.child.signalCode === null) {
+        forced = true
+        this.child.kill('SIGKILL')
+      }
     }
     await this.exited
+    return { acknowledged, forced, exitCode: this.child.exitCode, signal: this.child.signalCode }
   }
 }

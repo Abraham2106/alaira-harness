@@ -1,0 +1,130 @@
+{
+  "beforeCommit": "f51f7c9ca8",
+  "after": "indexed catalog and canonical split reuse",
+  "before": {
+    "node": "24.22.3",
+    "units": "median milliseconds; one full local lookup/verification per sample; no inference",
+    "results": [
+      {
+        "size": 64,
+        "build": {
+          "medianMs": 1.8792349999999942,
+          "witness": "82a0037fb4c3e754ebd1c4f1c9d88a72d9d91f9e2ba0c831ff6a90cf5de847c2"
+        },
+        "lookup": {
+          "medianMs": 0.07662200000001462,
+          "witness": 3348
+        },
+        "warm": {
+          "medianMs": 0.5215979999999831,
+          "witness": "09066d59d389e43abc8aac4687ec1bf70912ef6be1cbe09a1247e92d93d4f4bf"
+        },
+        "detached": {
+          "medianMs": 0.48363200000000006,
+          "witness": "09066d59d389e43abc8aac4687ec1bf70912ef6be1cbe09a1247e92d93d4f4bf"
+        }
+      },
+      {
+        "size": 1024,
+        "build": {
+          "medianMs": 13.64573900000002,
+          "witness": "f4ccf478321ab423eb2c149be8f2fc3c5c697d1925b3c4c68adbfdce38fc5a71"
+        },
+        "lookup": {
+          "medianMs": 19.147969999999987,
+          "witness": 53748
+        },
+        "warm": {
+          "medianMs": 19.93723799999998,
+          "witness": "aea2f5179484ce4c9c0c79751ea9b6dbcd2f52979977fa130ad23b0dc1afe4e0"
+        },
+        "detached": {
+          "medianMs": 23.34725000000003,
+          "witness": "aea2f5179484ce4c9c0c79751ea9b6dbcd2f52979977fa130ad23b0dc1afe4e0"
+        }
+      },
+      {
+        "size": 8192,
+        "build": {
+          "medianMs": 153.65519999999992,
+          "witness": "9f134ae48ae01c7d5c3aea747f7ce3362a1b8ccf37e738c2b251695479ad4721"
+        },
+        "lookup": {
+          "medianMs": 1845.9685120000013,
+          "witness": 430072
+        },
+        "warm": {
+          "medianMs": 1289.2966560000023,
+          "witness": "279ba50c3d1ec4c535824e6a2f4fbf55f52f2deb5fdf182b7f778a4c67211390"
+        },
+        "detached": {
+          "medianMs": 1290.0101680000007,
+          "witness": "279ba50c3d1ec4c535824e6a2f4fbf55f52f2deb5fdf182b7f778a4c67211390"
+        }
+      }
+    ]
+  },
+  "afterResult": {
+    "node": "24.22.3",
+    "units": "median milliseconds; one full local lookup/verification per sample; no inference",
+    "results": [
+      {
+        "size": 64,
+        "build": {
+          "medianMs": 1.4640919999999937,
+          "witness": "82a0037fb4c3e754ebd1c4f1c9d88a72d9d91f9e2ba0c831ff6a90cf5de847c2"
+        },
+        "lookup": {
+          "medianMs": 0.013277000000016415,
+          "witness": 3348
+        },
+        "warm": {
+          "medianMs": 0.0003670000000113305,
+          "witness": "09066d59d389e43abc8aac4687ec1bf70912ef6be1cbe09a1247e92d93d4f4bf"
+        },
+        "detached": {
+          "medianMs": 1.5536820000000091,
+          "witness": "09066d59d389e43abc8aac4687ec1bf70912ef6be1cbe09a1247e92d93d4f4bf"
+        }
+      },
+      {
+        "size": 1024,
+        "build": {
+          "medianMs": 27.17194900000004,
+          "witness": "f4ccf478321ab423eb2c149be8f2fc3c5c697d1925b3c4c68adbfdce38fc5a71"
+        },
+        "lookup": {
+          "medianMs": 0.09491200000002209,
+          "witness": 53748
+        },
+        "warm": {
+          "medianMs": 0.0009200000000078035,
+          "witness": "aea2f5179484ce4c9c0c79751ea9b6dbcd2f52979977fa130ad23b0dc1afe4e0"
+        },
+        "detached": {
+          "medianMs": 10.939133000000027,
+          "witness": "aea2f5179484ce4c9c0c79751ea9b6dbcd2f52979977fa130ad23b0dc1afe4e0"
+        }
+      },
+      {
+        "size": 8192,
+        "build": {
+          "medianMs": 228.81211300000007,
+          "witness": "9f134ae48ae01c7d5c3aea747f7ce3362a1b8ccf37e738c2b251695479ad4721"
+        },
+        "lookup": {
+          "medianMs": 3.070165000000088,
+          "witness": 430072
+        },
+        "warm": {
+          "medianMs": 0.0002549999999246211,
+          "witness": "279ba50c3d1ec4c535824e6a2f4fbf55f52f2deb5fdf182b7f778a4c67211390"
+        },
+        "detached": {
+          "medianMs": 63.29958199999987,
+          "witness": "279ba50c3d1ec4c535824e6a2f4fbf55f52f2deb5fdf182b7f778a4c67211390"
+        }
+      }
+    ]
+  }
+}

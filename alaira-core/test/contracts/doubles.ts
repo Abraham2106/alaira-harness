@@ -11,7 +11,7 @@ import { JOURNAL_STEP_NAMES, type JournalResumeState, type JournalStepName, type
 import { SealedBudgetError, type SealedBudgetReceipt, type SealedBudgetStore } from '../../src/stores/sealed-budget-store.ts'
 import type { EvidenceSettlement, EvidenceStore } from '../../src/stores/evidence-store.ts'
 import type { CampaignEvidenceKey, CampaignEvidenceRow } from '../../src/tasks/campaign-evidence.ts'
-import type { ActiveProfilePointer, ProfileStore } from '../../src/stores/profile-store.ts'
+import type { ActiveProfilePointer, PointerPublication, ProfileStore } from '../../src/stores/profile-store.ts'
 import type { ActivePointerRecord, ModelHarnessProfile } from '../../src/userland/types.ts'
 import type { Clock } from '../../src/stores/clock.ts'
 
@@ -85,6 +85,7 @@ export class MemoryEvidence implements EvidenceStore {
     this.rows.set(evidenceId(key), {
       key, state: result.failed ? 'failed' : 'completed', status: result.status, cost: { unit, total, modelCalls, complete },
       usage: result.usage === undefined ? null : { inputTokens: result.usage.inputTokens, outputTokens: result.usage.outputTokens },
+      ...(result.policyAudit === undefined ? {} : { policyAudit: { ...result.policyAudit } }),
     })
   }
   read(evaluationId: string): readonly CampaignEvidenceRow[] {
@@ -105,21 +106,38 @@ export class MemoryProfiles implements ProfileStore {
 export class MemoryPointer implements ActiveProfilePointer {
   active: ActivePointerRecord | null = null
   constructor(private readonly store: ProfileStore) {}
-  async activate(profileDigest: string, markDigest?: string): Promise<ActivePointerRecord> {
+  readCurrent(): ActivePointerRecord | null { return this.active && { ...this.active } }
+  async activate(profileDigest: string, markDigest?: string, publication?: PointerPublication): Promise<ActivePointerRecord> {
     await this.store.resolveByDigest(profileDigest)
-    const previous = this.active
-    const revertDigest = previous?.profileDigest === profileDigest ? previous.revertDigest : previous?.profileDigest ?? previous?.revertDigest
-    this.active = {
-      version: 1, profileDigest,
-      ...(markDigest === undefined ? {} : { markDigest }),
-      ...(revertDigest === undefined ? {} : { revertDigest }),
-    }
-    return { ...this.active }
+    return this.publish(publication, previous => {
+      const same = previous?.profileDigest === profileDigest
+      const revertDigest = same ? previous.revertDigest : previous?.profileDigest
+      const revertMarkDigest = same ? previous.revertMarkDigest : previous?.markDigest
+      return {
+        version: 1, profileDigest,
+        ...(markDigest === undefined ? {} : { markDigest }),
+        ...(revertDigest === undefined ? {} : { revertDigest }),
+        ...(revertMarkDigest === undefined ? {} : { revertMarkDigest }),
+      }
+    })
   }
-  async restore(profileDigest: string, markDigest?: string): Promise<ActivePointerRecord> {
+  async restore(profileDigest: string, markDigest?: string, publication?: PointerPublication): Promise<ActivePointerRecord> {
     await this.store.resolveByDigest(profileDigest)
-    this.active = { version: 1, profileDigest, ...(markDigest === undefined ? {} : { markDigest }) }
-    return { ...this.active }
+    return this.publish(publication, () => ({ version: 1, profileDigest, ...(markDigest === undefined ? {} : { markDigest }) }))
+  }
+  private publish(
+    publication: PointerPublication | undefined, derive: (current: ActivePointerRecord | null) => ActivePointerRecord,
+  ): ActivePointerRecord {
+    const reservation = publication?.ledger.holdCurrentTip(publication.expectedTip)
+    try {
+      if (publication?.expectedActive !== undefined && JSON.stringify(this.active) !== JSON.stringify(publication.expectedActive)) {
+        throw new Error('pointer: active record changed before publication')
+      }
+      this.active = derive(this.active)
+      return { ...this.active }
+    } finally {
+      reservation?.[Symbol.dispose]()
+    }
   }
 }
 

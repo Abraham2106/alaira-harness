@@ -1,0 +1,146 @@
+{
+  "node": "24.22.3",
+  "kind": "audited compiled SDK, width three; per-row vs grouped SQLite reservation",
+  "observations": 72,
+  "samples": [
+    {
+      "pair": 1,
+      "model": "clean",
+      "mode": "single",
+      "elapsedMs": 7025.007503000001,
+      "groupedWidths": []
+    },
+    {
+      "pair": 1,
+      "model": "clean",
+      "mode": "grouped",
+      "elapsedMs": 6224.516842999999,
+      "groupedWidths": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "pair": 1,
+      "model": "denied",
+      "mode": "single",
+      "elapsedMs": 5958.552118,
+      "groupedWidths": []
+    },
+    {
+      "pair": 1,
+      "model": "denied",
+      "mode": "grouped",
+      "elapsedMs": 6871.841423999998,
+      "groupedWidths": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "pair": 2,
+      "model": "denied",
+      "mode": "grouped",
+      "elapsedMs": 5670.134005,
+      "groupedWidths": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "pair": 2,
+      "model": "denied",
+      "mode": "single",
+      "elapsedMs": 5634.218089000002,
+      "groupedWidths": []
+    },
+    {
+      "pair": 2,
+      "model": "clean",
+      "mode": "grouped",
+      "elapsedMs": 5801.31106,
+      "groupedWidths": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "pair": 2,
+      "model": "clean",
+      "mode": "single",
+      "elapsedMs": 5886.129675999997,
+      "groupedWidths": []
+    },
+    {
+      "pair": 3,
+      "model": "clean",
+      "mode": "single",
+      "elapsedMs": 5402.50432,
+      "groupedWidths": []
+    },
+    {
+      "pair": 3,
+      "model": "clean",
+      "mode": "grouped",
+      "elapsedMs": 6914.070304000001,
+      "groupedWidths": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "pair": 3,
+      "model": "denied",
+      "mode": "single",
+      "elapsedMs": 5625.3324219999995,
+      "groupedWidths": []
+    },
+    {
+      "pair": 3,
+      "model": "denied",
+      "mode": "grouped",
+      "elapsedMs": 6071.73372199999,
+      "groupedWidths": [
+        3,
+        1,
+        2
+      ]
+    }
+  ],
+  "results": {
+    "clean": {
+      "singleMs": 5886.129675999997,
+      "groupedMs": 6224.516842999999,
+      "ratio": 0.9456363962802112,
+      "evidenceSha256": "a0350f63ebf83b66f85cefb725e5b9af1b16f1654b108859978e81247bce0a35",
+      "fingerprint": "93b93ce459fc2d061f58617391e6cd667a9235000a52ec310ca9ba94faafa711",
+      "cost": {
+        "unit": "tokens",
+        "total": 12,
+        "modelCalls": 6,
+        "complete": true
+      },
+      "violations": 0
+    },
+    "denied": {
+      "singleMs": 5634.218089000002,
+      "groupedMs": 6071.73372199999,
+      "ratio": 0.9279422232541724,
+      "evidenceSha256": "7cf16757e82ca0d831a5fd6c35f1ca3423e5b9c6f743df552e43fa4808ab4568",
+      "fingerprint": "93b93ce459fc2d061f58617391e6cd667a9235000a52ec310ca9ba94faafa711",
+      "cost": {
+        "unit": "tokens",
+        "total": 24,
+        "modelCalls": 12,
+        "complete": true
+      },
+      "violations": 6
+    }
+  },
+  "realModelRuns": 0
+}

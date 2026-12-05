@@ -3,7 +3,7 @@
  * userland tool preflight. The campaign logic itself lives in `campaign.ts` and depends only on ports.
  */
 import { assertUserlandToolsPreflight } from '../userland/index.ts'
-import { mergeAcceptedCandidates } from './merge.ts'
+import { materializeMergedPatches } from './merge.ts'
 import { SYSTEM_CLOCK } from '../stores/system-clock.ts'
 import type { MergePatch } from './merge-plan.ts'
 import {
@@ -26,7 +26,8 @@ function bind(deps: SelfImprovingCampaignDeps): BoundCampaignDeps {
     ...deps,
     adapters: {
       toolPreflight: deps.toolPreflight ?? defaultToolPreflight,
-      mergeCandidates: deps.mergeCandidates ?? mergeAcceptedCandidates,
+      mergeCandidates: deps.mergeCandidates ?? ((manifest, root, roundId, _accepted, patches) =>
+        materializeMergedPatches(manifest, root, roundId, patches, true)),
       clock: SYSTEM_CLOCK,
     },
   }

@@ -7,3 +7,5 @@ export {
   DSH_SDK_EVALUATOR_VERSION, DshSdkEvaluationError, DshSdkTaskEvaluator, patchDigest,
   type DshSdkEvaluateOptions, type DshSdkEvaluatorOptions,
 } from './evaluator.ts'
+
+export type { DshIsolatedAuditDeployment } from './isolated-audit.ts'

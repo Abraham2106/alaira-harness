@@ -1,3 +1,4 @@
+import { evaluationFence } from '../../tasks/evaluation-authority.ts'
 /**
  * Task evaluator that runs each task through a real DeepSeek Harness agent started as `dsh --profile sdk`.
  * One evaluation owns one disposable workspace, one isolated Harness home and one runtime process, so
@@ -7,6 +8,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, isAbsolute, join, relative, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { hashValue } from '../../tasks/canonical.ts'
 import type { GitSnapshotter } from '../../tasks/git-snapshot.ts'
 import { normalizeTaskPath } from '../../tasks/path.ts'
@@ -15,10 +17,12 @@ import type {
 } from '../../tasks/ports.ts'
 import type { CandidateArtifact, TaskDefinition } from '../../tasks/types.ts'
 import { evaluateTaskInVerifierChild } from '../../tasks/verifier-child-runner.ts'
+import { IsolatedDshPolicyAudit, type DshIsolatedAuditDeployment } from './isolated-audit.ts'
+import { writeCanonicalProfilePatch } from './profile-patch.ts'
 import { DshSdkRuntime, type DshLaunch, type DshTimeouts } from './runtime.ts'
 
 /** Version of this evaluator's observable behaviour; bump it when prompts, capture or accounting change. */
-export const DSH_SDK_EVALUATOR_VERSION = 'dsh-sdk-evaluator-v6'
+export const DSH_SDK_EVALUATOR_VERSION = 'dsh-sdk-evaluator-v12'
 
 export interface DshSdkEvaluatorOptions {
   /** Runtime launch without a home; each evaluation gets its own empty home. */
@@ -32,10 +36,12 @@ export interface DshSdkEvaluatorOptions {
   readonly git?: GitSnapshotter
   /** Host-only: the caller has pinned a restricted SDK deployment. Never set by the candidate. */
   readonly readPolicyAudit?: true
+  /** Host-only audit composition, one private policy database per independent job. */
+  readonly isolatedAudit?: DshIsolatedAuditDeployment
   /**
    * Evaluation overlay that disables every delegation path (H2.4), applied last so no candidate patch can re-enable
    * it. Only with it can the root session's usage be the complete cost; without it cost stays marked incomplete.
-   * Its content digest enters the fingerprint. See `hosts-patches/evaluation-no-delegation.cordis.patch.yml`.
+   * It must be a self-contained host overlay. Its exact bytes are captured once and enter the fingerprint. See `hosts-patches/evaluation-no-delegation.cordis.patch.yml`.
    */
   readonly noDelegationPatch?: string
 }
@@ -43,6 +49,8 @@ export interface DshSdkEvaluatorOptions {
 /** Per-evaluation options: the candidate harness as patch files applied above the launch's own patches. */
 export interface DshSdkEvaluateOptions {
   readonly patches?: readonly string[]
+  /** Immutable prompt-only patch projected from verified profile bytes; mutually exclusive with paths. */
+  readonly canonicalProfilePatch?: string
   /** Host-only copy of the output, captured once before verification. */
   readonly onArtifact?: (artifact: CandidateArtifact) => void
 }
@@ -96,29 +104,57 @@ async function workspaceDelta(workspace: string, fixtures: Readonly<Record<strin
 }
 
 export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, DshSdkEvaluateOptions> {
-  private readonly noDelegationDigest: string | undefined
+  readonly #noDelegation: { readonly bytes: Buffer; readonly digest: string } | undefined
+  readonly #isolated: IsolatedDshPolicyAudit | undefined
+  readonly concurrentSessionIsolation?: true
+  private readonly options: DshSdkEvaluatorOptions
 
-  constructor(private readonly options: DshSdkEvaluatorOptions) {
+  constructor(options: DshSdkEvaluatorOptions) {
     if (!isAbsolute(options.workRoot)) throw new Error('dsh-sdk: workRoot must be absolute')
     if (options.noDelegationPatch !== undefined && !isAbsolute(options.noDelegationPatch)) throw new Error('dsh-sdk: noDelegationPatch must be absolute')
-    if (options.readPolicyAudit && options.noDelegationPatch === undefined) throw new Error('dsh-sdk: audited mode requires no delegation')
-    this.noDelegationDigest = options.noDelegationPatch === undefined ? undefined
-      : createHash('sha256').update(readFileSync(options.noDelegationPatch)).digest('hex')
+    if (options.isolatedAudit !== undefined && ((options.launch.profile ?? 'sdk') !== 'sdk' || options.noDelegationPatch !== undefined)) {
+      throw new Error('dsh-sdk: isolated audit requires SDK and its fixed no-delegation overlay')
+    }
+    this.#isolated = options.isolatedAudit === undefined ? undefined
+      : new IsolatedDshPolicyAudit(options.launch.dshBin, options.isolatedAudit, options.launch.patches)
+    if (this.#isolated !== undefined) this.concurrentSessionIsolation = true
+    else if (options.readPolicyAudit && options.noDelegationPatch === undefined) {
+      throw new Error('dsh-sdk: audited mode requires no delegation')
+    }
+    const pinnedOverlay = this.#isolated === undefined ? options.noDelegationPatch
+      : fileURLToPath(new URL('../../../hosts-patches/evaluation-no-delegation.cordis.patch.yml', import.meta.url))
+    const bytes = pinnedOverlay === undefined ? undefined : readFileSync(pinnedOverlay)
+    this.#noDelegation = bytes === undefined ? undefined : { bytes, digest: createHash('sha256').update(bytes).digest('hex') }
+    const { launch, timeouts } = options
+    const env = this.#isolated === undefined ? launch.env
+      : { ...launch.env, DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED' }
+    this.options = { ...options, ...(this.#isolated === undefined ? {} : { readPolicyAudit: true }), launch: {
+      ...launch,
+      ...(launch.nodeArgs === undefined ? {} : { nodeArgs: [...launch.nodeArgs] }),
+      ...(launch.patches === undefined ? {} : { patches: [...launch.patches] }),
+      ...(env === undefined ? {} : { env: { ...env } }),
+    }, ...(timeouts === undefined ? {} : { timeouts: { ...timeouts } }) }
   }
 
-  /** Digest of everything that defines how this evaluator behaves, excluding the candidate patches. */
+  /** Digest of launch parameters and pinned host overlay; not a transitive binary attestation.
+   * The runtime environment can contain secrets and is intentionally excluded from receipts.
+   */
   fingerprint(): string {
     const { launch, turnTimeoutMs, git } = this.options
     return hashValue({
       version: DSH_SDK_EVALUATOR_VERSION,
+      nodePath: launch.nodePath,
       dshBin: launch.dshBin,
       profile: launch.profile ?? 'sdk',
       nodeArgs: [...(launch.nodeArgs ?? [])],
       basePatches: [...(launch.patches ?? [])],
-      noDelegation: this.noDelegationDigest ?? null,
+      noDelegation: this.#noDelegation?.digest ?? null,
       turnTimeoutMs: turnTimeoutMs ?? null,
+      initializeMs: this.options.timeouts?.initializeMs ?? null,
+      requestMs: this.options.timeouts?.requestMs ?? null,
       git: git?.executionIdentity ?? null,
       ...(this.options.readPolicyAudit ? { readPolicyAudit: true } : {}),
+      ...(this.#isolated === undefined ? {} : { isolatedAudit: this.#isolated.fingerprint }),
     })
   }
 
@@ -134,6 +170,12 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       || request.reasoningEffort !== undefined || request.toolHistory !== undefined || request.messages !== undefined) {
       throw new Error('dsh-sdk: requested generation settings are not supported by this evaluator')
     }
+    const candidatePatches = [...(options?.patches ?? [])]
+    const canonical = options?.canonicalProfilePatch
+    if (canonical !== undefined && candidatePatches.length > 0) {
+      throw new Error('dsh-sdk: cannot mix a canonical profile with candidate patch paths')
+    }
+    const onArtifact = options?.onArtifact
     const { manifest } = definition
     const instructions = manifest.input.instructions
     if (definition.unsupportedReason !== null || instructions === undefined
@@ -143,9 +185,13 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
     if (this.options.readPolicyAudit && manifest.modality !== 'text') throw new Error('dsh-sdk: audited mode supports only text tasks')
     authority.signal.throwIfAborted()
     if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority is unavailable')
+    const { signal, assertLive } = evaluationFence(authority, this.options.turnTimeoutMs ?? 600_000)
     const git = manifest.modality === 'git-snapshot' ? this.options.git : undefined
-    if (manifest.modality === 'git-snapshot' && (!git || !await git.available(authority.signal))) {
-      return { cost: zero, verification: await evaluateTaskInVerifierChild({ ...definition, unsupportedReason: 'runtime:git-unavailable' }, {}) }
+    if (manifest.modality === 'git-snapshot' && (!git || !await git.available(signal))) {
+      assertLive()
+      const verification = await evaluateTaskInVerifierChild({ ...definition, unsupportedReason: 'runtime:git-unavailable' }, {}, { signal })
+      assertLive()
+      return { cost: zero, verification }
     }
 
     await mkdir(this.options.workRoot, { recursive: true })
@@ -154,9 +200,10 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
     let cost: ModelTokenCost = { unit: 'tokens', total: 0, modelCalls: 0, complete: false }
     let metering: ModelMeteringEvidence | undefined
     let runtime: DshSdkRuntime | undefined
-    const timeout = AbortSignal.timeout(this.options.turnTimeoutMs ?? 600_000)
-    const signal = AbortSignal.any([authority.signal, timeout])
+    let primary: { cause: unknown } | undefined
+    let result: TaskEvaluationResultPort
     try {
+      assertLive()
       await mkdir(workspace)
       await mkdir(home)
       for (const [path, text] of Object.entries(manifest.input.fixtures)) {
@@ -164,15 +211,23 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
         await mkdir(dirname(target), { recursive: true })
         await writeFile(target, text, 'utf8')
       }
+      const noDelegationPath = this.#noDelegation === undefined ? undefined : join(root, 'evaluation-no-delegation.cordis.patch.yml')
+      if (noDelegationPath !== undefined && this.#noDelegation !== undefined) {
+        await writeFile(noDelegationPath, this.#noDelegation.bytes, { flag: 'wx', mode: 0o400, signal })
+      }
+      const profilePatches = this.#isolated !== undefined ? await this.#isolated.prepare(root, candidatePatches, signal, canonical)
+        : canonical === undefined ? candidatePatches : [await writeCanonicalProfilePatch(root, canonical, signal)]
+      assertLive()
       runtime = await DshSdkRuntime.start(
         { ...this.options.launch, dshHome: home, patches: [
-          ...(this.options.launch.patches ?? []), ...(options?.patches ?? []),
-          ...(this.options.noDelegationPatch === undefined ? [] : [this.options.noDelegationPatch]),
+          ...(this.options.launch.patches ?? []), ...profilePatches,
+          ...(noDelegationPath === undefined ? [] : [noDelegationPath]),
         ] },
         workspace,
         { provider: request.provider, model: request.model, ...(request.maxTokens === undefined ? {} : { maxTokens: request.maxTokens }) },
-        this.options.timeouts,
+        this.options.timeouts, signal,
       )
+      assertLive()
       const turn = await runtime.prompt(instructions, signal, (total, modelCalls, observed) => {
         metering = observed
         cost = { unit: 'tokens', total, modelCalls, complete: false }
@@ -180,12 +235,13 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       const total = turn.inputTokens + turn.outputTokens
       // Root-session usage excludes delegated work, which the SDK does not fully report; it is the whole cost only
       // when delegation is disabled by the evaluation overlay and every model call reported usage.
-      cost = { unit: 'tokens', total, modelCalls: turn.modelCalls, complete: this.options.noDelegationPatch !== undefined && turn.usageComplete }
-      if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority was revoked')
+      cost = { unit: 'tokens', total, modelCalls: turn.modelCalls, complete: this.#noDelegation !== undefined && turn.usageComplete }
+      assertLive()
       const policyAudit = this.options.readPolicyAudit ? await runtime.readEvaluationAudit(turn.sessionId, signal) : undefined
-      if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority was revoked')
-      await runtime.close()
+      assertLive()
+      await runtime.close(this.options.readPolicyAudit === true)
       runtime = undefined
+      assertLive()
       let artifact: CandidateArtifact
       if (manifest.modality === 'text') artifact = { text: turn.finalResponse }
       else {
@@ -193,19 +249,34 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
         // The snapshotter overlays writes on the original fixtures; a deletion must
         // not be silently restored into a snapshot that can pass verification.
         if (git && deletedFiles.length) throw new Error('dsh-sdk: git-snapshot removed a fixture')
-        artifact = git ? { git: await git.capture(manifest.input.fixtures, files, manifest.limits, authority.signal) }
+        artifact = git ? { git: await git.capture(manifest.input.fixtures, files, manifest.limits, signal) }
           : { files, ...(deletedFiles.length ? { deletedFiles } : {}) }
       }
-      options?.onArtifact?.(structuredClone(artifact))
-      const verification = await evaluateTaskInVerifierChild(definition, artifact)
+      assertLive()
+      onArtifact?.(structuredClone(artifact))
+      assertLive()
+      const verification = await evaluateTaskInVerifierChild(definition, artifact, { signal })
+      assertLive()
       // Report a token split only when every model call reported it; otherwise the zeros would be invented.
-      return { cost, metering: turn.metering, verification, ...(policyAudit ? { policyAudit } : {}), ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
+      result = { cost, metering: turn.metering, verification, ...(policyAudit ? { policyAudit } : {}), ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
     } catch (error) {
+      primary = { cause: error }
       throw new DshSdkEvaluationError(error, cost, metering)
     } finally {
-      await runtime?.close().catch(() => undefined)
-      await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
+      const cleanup: unknown[] = []
+      if (runtime !== undefined) {
+        try { await runtime.close() } catch (error) { cleanup.push(error) }
+      }
+      try { await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }) }
+      catch (error) { cleanup.push(error) }
+      if (cleanup.length > 0) {
+        throw new DshSdkEvaluationError(new AggregateError(
+          primary === undefined ? cleanup : [primary.cause, ...cleanup], 'DSH SDK evaluation cleanup failed',
+        ), cost, metering)
+      }
     }
+    try { assertLive() } catch (error) { throw new DshSdkEvaluationError(error, cost, metering) }
+    return result
   }
 }
 

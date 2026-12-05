@@ -1,4 +1,4 @@
-import type { LedgerStore } from '../stores/ledger-store.ts'
+import { observeLedgerTip, type LedgerStore } from '../stores/ledger-store.ts'
 import { s, type Infer } from '../schema.ts'
 import {
   canonicalVerificationMarkDigest,type ExperimentEntry,type VerificationMarkBody,
@@ -56,10 +56,17 @@ export function parseVerificationMarkInput(value:unknown):VerificationMarkInput{
 export function issueAcceptedCandidateMark(
   credential:HostMarkCredential,ledger:LedgerStore,entry:ExperimentEntry,input:VerificationMarkInput,expectedTip:string,
 ):VerificationMark{
+  return commitAcceptedCandidateMark(credential,ledger,entry,input,expectedTip).mark
+}
+
+/** Return the exact committed tip so publication need not scan the ledger again on the normal path. */
+export function commitAcceptedCandidateMark(
+  credential:HostMarkCredential,ledger:LedgerStore,entry:ExperimentEntry,input:VerificationMarkInput,expectedTip:string,
+):{readonly mark:VerificationMark;readonly tip:string}{
   if(!credentialSchema.safeParse(credential).success)throw new Error('verification-mark-unauthorized')
   const parsed=markInputSchema.parse(input)
-  const body=ledger.appendAcceptanceWithMark(entry,parsed,expectedTip)
-  return { version:1,at:new Date().toISOString(),actor:credential.actor,digest:canonicalVerificationMarkDigest(body),body }
+  const {body,tip}=ledger.appendAcceptanceWithMark(entry,parsed,expectedTip)
+  return {mark:{version:1,at:new Date().toISOString(),actor:credential.actor,digest:canonicalVerificationMarkDigest(body),body},tip}
 }
 
 /**
@@ -72,8 +79,8 @@ export function issueVerificationMark(
 ):VerificationMark{
   if(!credentialSchema.safeParse(credential).success)throw new Error('verification-mark-unauthorized')
   const parsed=markInputSchema.parse(input)
-  const records=ledger.read()
-  const ledgerSequence=records.length
+  const tip=observeLedgerTip(ledger)
+  const ledgerSequence=tip.sequence
   if(parsed.artifactDigest.length!==64)throw new Error('verification-mark-unauthorized')
   const body:VerificationMarkBody={
     artifactDigest:parsed.artifactDigest,gateVersion:parsed.gateVersion,suiteDigest:parsed.suiteDigest,
@@ -83,6 +90,6 @@ export function issueVerificationMark(
   const mark:VerificationMark={
     version:1,at,actor:credential.actor,digest:canonicalVerificationMarkDigest(body),body,
   }
-  ledger.appendVerificationMarkPayload(body)
+  ledger.appendVerificationMarkPayload(body,tip.digest)
   return mark
 }

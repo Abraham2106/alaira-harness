@@ -35,6 +35,11 @@ export interface DshTurn {
     /** At least one call was observed; every call was metered and no interruption or retry was reported. */
     readonly usageComplete: boolean;
 }
+/** Content-free audit readback; only a caller that pins the deployment may use it as evidence. */
+export interface DshPolicyAudit {
+    readonly state: 'complete' | 'incomplete';
+    readonly violations: number;
+}
 export interface DshTimeouts {
     readonly initializeMs?: number;
     readonly requestMs?: number;
@@ -44,6 +49,7 @@ export declare class DshSdkRuntime {
     private readonly rpc;
     readonly serverVersion: string;
     private readonly requestMs;
+    private lastCompletedSession;
     private constructor();
     /**
      * Start the runtime and complete the `initialize` handshake.
@@ -51,7 +57,7 @@ export declare class DshSdkRuntime {
      * @param cwd Workspace directory recorded on every session this runtime creates.
      * @param route Provider and model every session runs on; the runtime validates it.
      */
-    static start(launch: DshLaunch, cwd: string, route: DshRoute, timeouts?: DshTimeouts): Promise<DshSdkRuntime>;
+    static start(launch: DshLaunch, cwd: string, route: DshRoute, timeouts?: DshTimeouts, signal?: AbortSignal): Promise<DshSdkRuntime>;
     /** Initialize a caller-owned stdio process and take ownership of it. */
     static connect(rpc: RpcProcess, cwd: string, route: DshRoute, timeouts?: DshTimeouts, signal?: AbortSignal): Promise<DshSdkRuntime>;
     /**
@@ -61,5 +67,11 @@ export declare class DshSdkRuntime {
      * @param onUsage Lower bound of tokens and model calls observed so far; may precede a turn failure.
      */
     prompt(text: string, signal: AbortSignal, onUsage?: (total: number, modelCalls: number, metering: ModelMeteringEvidence) => void): Promise<DshTurn>;
-    close(): Promise<void>;
+    /**
+     * Read only a content-free snapshot for the just-completed turn from an explicitly trusted deployment.
+     * Unsupported or malformed responses never produce an audited zero.
+     */
+    readEvaluationAudit(sessionId: string, signal: AbortSignal): Promise<DshPolicyAudit>;
+    /** Always reap the process; an audited success also requires its explicit orderly shutdown receipt. */
+    close(requireClean?: boolean): Promise<void>;
 }

@@ -4,15 +4,14 @@
  * core reads, so a host type with more fields is accepted as is.
  */
 import type { TaskDefinition, TaskResult } from './types.ts';
-/** Token cost of one evaluation or proposal; a lower bound when `complete` is false. */
-export interface ModelTokenCost {
-    readonly unit: 'tokens';
-    /** Sum of observed input and output tokens. */
-    readonly total: number;
-    readonly modelCalls: number;
-    /** Every consumed call ended successfully and supplied valid usage. Zero calls is complete. */
-    readonly complete: boolean;
-}
+import type { ModelTokenCost } from './model-token-cost.ts';
+export type { ModelTokenCost } from './model-token-cost.ts';
+/**
+ * Host width for task-scoped evaluation; deployments over this bound need a new resource policy.
+ * @param value Proposed count of in-flight tasks.
+ * @returns Whether the requested width is representable and bounded.
+ */
+export declare function isCampaignTaskConcurrency(value: unknown): value is number;
 /** Content-free identity of the weights a driver actually serves; absent means only the requested route is known. */
 export type DriverModelIdentity = Readonly<{
     source: 'artifact-sha256' | 'artifact-set-sha256' | 'manifest-sha256';
@@ -79,10 +78,16 @@ export interface ModelMeteringEvidence {
     readonly retriesStarted: number;
     readonly retryEvents: number;
 }
+/** Content-free observations from a policy on the trusted evaluator side. */
+export interface TaskPolicyAudit {
+    readonly state: 'complete' | 'incomplete';
+    readonly violations: number;
+}
 /** Outcome of one task evaluation. */
 export interface TaskEvaluationResultPort {
     readonly cost: ModelTokenCost;
     readonly verification: TaskResult;
+    readonly policyAudit?: TaskPolicyAudit;
     readonly metering?: ModelMeteringEvidence;
     readonly usage?: {
         readonly inputTokens: number;
@@ -91,6 +96,8 @@ export interface TaskEvaluationResultPort {
 }
 /** Runs one task against one driver; implemented by the host (for example through an agent runtime). */
 export interface TaskEvaluatorPort<D extends ModelDriverPort, R extends EvaluationRequestPort, O = unknown> {
+    /** Trusted adapter promise: concurrent invocations have independent runtime sessions, authority, and receipts. */
+    readonly concurrentSessionIsolation?: true;
     /** Stable digest of the evaluator's own behaviour; it enters every comparability check. */
     fingerprint(): string;
     evaluate(definition: TaskDefinition, driver: D, request: R, authority: EvaluationAuthorityPort, options?: O): Promise<TaskEvaluationResultPort>;

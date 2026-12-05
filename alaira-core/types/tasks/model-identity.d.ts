@@ -7,5 +7,7 @@ export declare class CampaignSuiteError extends Error {
 export type CampaignModelIdentity = DriverModelIdentity | Readonly<{
     source: 'requested-only';
 }>;
+/** Compare the exact normalized scalar fields, independent of property order. */
+export declare function matchesCampaignModelIdentity(pinned: CampaignModelIdentity, observed: CampaignModelIdentity): boolean;
 /** Validate bounded identity facts; never infer a weight digest from a model alias. */
 export declare function normalizeCampaignModelIdentity(raw: unknown): CampaignModelIdentity;

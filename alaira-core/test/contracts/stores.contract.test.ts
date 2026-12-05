@@ -146,6 +146,26 @@ for (const [name, make] of ledgers) {
   })
 }
 
+it('reserves the verified tip against another ledger connection until publication ends', async () => {
+  const path = join(await temp('alaira-c-ledger-fence-'), 'l.sqlite')
+  const ledger = closing(await ExperimentLedger.open(path, 100))
+  const peer = closing(await ExperimentLedger.open(path, 100))
+  const first = ledger.appendCandidate(entry('c1', 'keep'))
+  const reservation = ledger.holdCurrentTip(first.digest)
+  try {
+    expect(() => peer.appendCandidate(entry('c2', 'keep'), first.digest)).toThrow('locked')
+    expect(peer.read()).toEqual([first])
+  } finally {
+    reservation[Symbol.dispose]()
+  }
+  const second = peer.appendCandidate(entry('c2', 'keep'), first.digest)
+  expect(() => ledger.holdCurrentTip(first.digest)).toThrow('tip changed')
+  const resumed = ledger.holdCurrentTip(second.digest)
+  resumed[Symbol.dispose]()
+  resumed[Symbol.dispose]()
+  expect(peer.appendCandidate(entry('c3', 'keep'), second.digest).sequence).toBe(3)
+})
+
 // ----------------------------------------------------------------------------------- ProfileStore + ActiveProfilePointer
 interface ProfileFixture { readonly store: ProfileStore, readonly pointer: ActiveProfilePointer, readonly digests: readonly [string, string] }
 const profileFixtures: [string, () => Promise<ProfileFixture>][] = [

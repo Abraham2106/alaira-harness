@@ -1,5 +1,6 @@
 /** DSH SDK evaluator against a scripted runtime that speaks the SDK wire protocol. No model and no DeepSeek Harness. */
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
+import { chmod, mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
+import { chmodSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -95,6 +96,21 @@ it('passes a text task from the final assistant message and reports token cost',
   expect(result.verification.status).toBe('pass')
   expect(result.cost).toEqual({ unit: 'tokens', total: 18, modelCalls: 1, complete: false })
   expect(result.usage).toEqual({ inputTokens: 13, outputTokens: 5 })
+})
+
+it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)('retains SDK usage when removing the owned workspace fails', async () => {
+  const { evaluator: sut, workRoot } = await evaluator({ text: '{"status":"ok"}' })
+  try {
+    const error = await sut.evaluate(textTask, driver, request, authority(), {
+      onArtifact() { chmodSync(workRoot, 0o500) },
+    }).catch((failure: unknown) => failure)
+    expect(error).toBeInstanceOf(DshSdkEvaluationError)
+    if (!(error instanceof DshSdkEvaluationError)) throw new Error('Expected a metered cleanup failure')
+    expect(error.cost).toEqual({ unit: 'tokens', total: 18, modelCalls: 1, complete: false })
+    expect(error.cause).toBeInstanceOf(AggregateError)
+  } finally {
+    await chmod(workRoot, 0o700)
+  }
 })
 
 it('verifies files the agent wrote, ignores untouched fixtures and removes the workspace', async () => {
@@ -274,5 +290,65 @@ it('reads only a strict, content-free audit for the completed SDK session', asyn
     } finally {
       await rm(cwd, { recursive: true, force: true })
     }
+  }
+})
+
+it('does not return a passing classification after the artifact observer revokes authority', async () => {
+  const { evaluator: sut, workRoot } = await evaluator({ text: '{"status":"ok"}' })
+  let live = true
+  const signal = new AbortController().signal
+  const error = await sut.evaluate(textTask, driver, request, { signal, alive: () => live }, {
+    onArtifact: () => { live = false },
+  }).then(() => undefined, (value: unknown) => value)
+  expect(error).toBeInstanceOf(DshSdkEvaluationError)
+  expect((error as DshSdkEvaluationError).message).toMatch(/authority was revoked/)
+  expect((error as DshSdkEvaluationError).cost.total).toBe(18)
+  expect((await readdir(workRoot)).filter(name => name.startsWith('eval-'))).toEqual([])
+})
+
+it('discards a response at the exact RPC deadline even while the timer callback is not due', async () => {
+  // The host handler advances only the injected clock before the next line of the same batch is processed.
+  let tick = 10
+  let clockAdvanced = false
+  const childProgram = `
+    require('node:readline').createInterface({input: process.stdin}).on('line', line => {
+      const m = JSON.parse(line)
+      if (m.method === 'shutdown') { process.exit(0); return }
+      if (!m.method) return
+      process.stdout.write(JSON.stringify({id:'clock', method:'advance'})+'\\n'+
+        JSON.stringify({id:m.id, result:'late'})+'\\n')
+    })
+  `
+  const rpc = new RpcProcess({
+    command: process.execPath, args: ['-e', childProgram], env: {},
+    monotonicNow: () => tick,
+    onRequest: async () => { tick = 60010; clockAdvanced = true; return {} },
+  })
+  try {
+    const error = await rpc.request('probe', {}, 60_000).then(() => undefined, (value: unknown) => value)
+    expect(clockAdvanced).toBe(true)
+    expect(error).toBeInstanceOf(RpcTransportError)
+    expect((error as Error).message).toMatch(/timed out after 60000ms/)
+  } finally {
+    await rpc.close(100)
+  }
+})
+
+it('preserves every admitted notification in wire order across queue compaction', async () => {
+  const childProgram = `
+    require('node:readline').createInterface({input: process.stdin}).on('line', line => {
+      const m = JSON.parse(line)
+      if (m.method === 'shutdown') { process.exit(0); return }
+      const rows = Array.from({length: 4096}, (_,i) => JSON.stringify({method:'fixture/tick', params:i}))
+      process.stdout.write(rows.join('\\n')+'\\n'+JSON.stringify({id:m.id, result:'ready'})+'\\n')
+    })
+  `
+  const rpc = new RpcProcess({ command: process.execPath, args: ['-e', childProgram], env: {} })
+  try {
+    expect(await rpc.request('probe', {}, 10_000)).toBe('ready')
+    const signal = AbortSignal.timeout(10_000)
+    for (let i=0; i<4096; i++) expect((await rpc.next(signal)).params).toBe(i)
+  } finally {
+    await rpc.close(100)
   }
 })

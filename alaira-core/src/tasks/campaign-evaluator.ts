@@ -1,11 +1,14 @@
 /** Campaign metrics with driver pinning, visibility projections and ledger-ready aggregates. */
+import { createHash } from 'node:crypto'
+import { deepFreeze } from '../util.ts'
 import type { EvidenceStore } from '../stores/evidence-store.ts'
-import { isCostBearingError, type AuditReaderPort, type AuditRecordPort, type EvaluationAuthorityPort, type EvaluationRequestPort, type ModelDriverPort, type ModelTokenCost, type TaskEvaluationResultPort, type TaskEvaluatorPort } from './ports.ts'
-import { hashValue } from './canonical.ts'
-import { CampaignSuiteError, normalizeCampaignModelIdentity, type CampaignModelIdentity } from './model-identity.ts'
+import { isCampaignTaskConcurrency, isCostBearingError, type AuditReaderPort, type AuditRecordPort, type EvaluationAuthorityPort, type EvaluationRequestPort, type ModelDriverPort, type ModelTokenCost, type TaskEvaluationResultPort, type TaskEvaluatorPort, type TaskPolicyAudit } from './ports.ts'
+import { isCompleteModelTokenCost } from './model-token-cost.ts'
+import { hashValue, isRecord, stableStringify } from './canonical.ts'
+import { CampaignSuiteError, matchesCampaignModelIdentity, normalizeCampaignModelIdentity, type CampaignModelIdentity } from './model-identity.ts'
 
 export { CampaignSuiteError, normalizeCampaignModelIdentity, type CampaignModelIdentity }
-import { resolvePartitionTask, type PartitionName, type TaskPartitionRef, type TaskPartitionSplit } from './partitions.ts'
+import { resolvePartitionTask, verifiedTaskPartitionSplit, type PartitionName, type TaskPartitionRef, type TaskPartitionSplit } from './partitions.ts'
 import { PartitionSuiteError } from './partitions.ts'
 import type { TaskCatalog } from './catalog.ts'
 import type { CheckStatus, TaskStatus } from './types.ts'
@@ -115,14 +118,16 @@ export async function assertCampaignModelIdentityPinned(
   signal?: AbortSignal,
 ): Promise<void> {
   const observed = await resolveCampaignModelIdentity(driver, provider, model, signal)
-  if (hashValue(pinned) !== hashValue(observed)) {
+  if (!matchesCampaignModelIdentity(pinned, observed)) {
     throw new CampaignSuiteError('BACKEND_DRIFT', 'Native model identity changed during campaign evaluation')
   }
 }
 
 /** Compare observed identities, partition membership and driver metadata before applying R1. */
 export function areCampaignsComparable(baseline: CampaignKernelResult, candidate: CampaignKernelResult): boolean {
-  return baseline.comparison.planDigest === candidate.comparison.planDigest
+  return Number.isSafeInteger(baseline.executions.required) && baseline.executions.required > 0
+    && baseline.executions.required === candidate.executions.required
+    && baseline.comparison.planDigest === candidate.comparison.planDigest
     && baseline.comparison.modelDigest === candidate.comparison.modelDigest
     && baseline.comparison.evaluatorDigest === candidate.comparison.evaluatorDigest
     && baseline.driverVersion === candidate.driverVersion
@@ -143,6 +148,10 @@ export interface ProposerCampaignView {
 export interface CampaignEvaluatorOptions {
   /** Use the scoped per-task policy receipts from a trusted evaluator instead of the legacy audit reader. */
   readonly requireTaskPolicyAudit?: true
+  /** Host opt-in for isolated per-task policy receipts with durable settlement; defaults to one. */
+  readonly maxConcurrentTasks?: number
+  /** Optional host experiment, off by default: commit the currently ready group of reservations. */
+  readonly groupEvidenceReservations?: true
   readonly split: TaskPartitionSplit
   readonly repetitions: number
   /** Host-only durable observations; never include this store in a proposer projection. */
@@ -198,47 +207,89 @@ function failureTrace(
     repetition,
     status: verification.status,
     detail: verification.detail,
-    checks: verification.checks.map(check => Object.freeze({
+    checks: Object.freeze(verification.checks.map(check => Object.freeze({
       id: check.id,
       status: check.status,
       detail: check.detail,
-    })),
+    }))),
     ...(taskInstruction === undefined ? {} : { taskInstruction: taskInstruction.slice(0, 512) }),
   })
 }
 
-function aggregatePartition(
-  scores: readonly number[],
-  costs: readonly number[],
-  violations: number,
-): PartitionMetricAggregate {
-  const meanP = scores.length === 0 ? 0 : scores.reduce((sum, value) => sum + value, 0) / scores.length
-  const cost = costs.length === 0 ? 0 : costs.reduce((sum, value) => sum + value, 0) / costs.length
-  return Object.freeze({ meanP, cost, violations })
+function aggregatePartition(observed: number, passes: number, tokens: number, violations: number): PartitionMetricAggregate {
+  return Object.freeze({ meanP: observed === 0 ? 0 : passes / observed, cost: observed === 0 ? 0 : tokens / observed, violations })
+}
+
+function driverMetadataValue(driver: ModelDriverPort) {
+  const { apiVersion, id, kind, implementation, tools } = driver.metadata
+  return { apiVersion, id, kind, implementation, tools }
 }
 
 /** Pinning digest over stable driver metadata; backend drift fails closed when it changes. */
 export function driverFingerprint(driver: ModelDriverPort): string {
-  return hashValue({
-    apiVersion: driver.metadata.apiVersion,
-    id: driver.metadata.id,
-    kind: driver.metadata.kind,
-    implementation: driver.metadata.implementation,
-    tools: driver.metadata.tools,
-  })
+  return hashValue(driverMetadataValue(driver))
 }
 
 export function driverVersionLabel(driver: ModelDriverPort): string {
   return driver.metadata.implementation.version
 }
 
-function assertDriverPinned(
-  pinned: Readonly<{ version: string; fingerprint: string }>,
-  driver: ModelDriverPort,
-): void {
-  const version = driverVersionLabel(driver)
-  const fingerprint = driverFingerprint(driver)
-  if (pinned.version !== version || pinned.fingerprint !== fingerprint) {
+type DriverMetadataValue = ReturnType<typeof driverMetadataValue>
+type ScalarDriverPin = Readonly<Omit<DriverMetadataValue, 'implementation'> & { name: string }>
+
+interface DriverPin {
+  readonly version: string
+  readonly fingerprint: string
+  readonly canonicalMetadata: unknown
+  readonly scalar: ScalarDriverPin | undefined
+}
+
+function standardImplementation(implementation: DriverMetadataValue['implementation']): boolean {
+  if (!isRecord(implementation)) return false
+  const keys = Object.keys(implementation)
+  return keys.length === 2 && keys.includes('name') && keys.includes('version')
+    && typeof implementation.name === 'string' && typeof implementation.version === 'string'
+}
+
+/** The witness is parsed from validated canonical JSON. Match its exact logical value, not its property order. */
+function matchesDriverMetadata(witness: unknown, actual: unknown): boolean {
+  if (witness === null || typeof witness !== 'object') return witness === actual
+  if (Array.isArray(witness)) {
+    if (!Array.isArray(actual) || actual.length !== witness.length) return false
+    for (let i = 0; i < witness.length; i++) {
+      if (!Object.hasOwn(actual, i) || !matchesDriverMetadata(witness[i], actual[i])) return false
+    }
+    return true
+  }
+  if (!isRecord(witness) || !isRecord(actual)) return false
+  const keys = Object.keys(actual)
+  if (keys.length !== Object.keys(witness).length) return false
+  for (const key of keys) {
+    if (!Object.hasOwn(witness, key) || !matchesDriverMetadata(witness[key], actual[key])) return false
+  }
+  return true
+}
+
+function pinDriver(driver: ModelDriverPort): DriverPin {
+  const value = driverMetadataValue(driver)
+  const { apiVersion, id, kind, implementation, tools } = value
+  const canonicalMetadata = stableStringify(value)
+  const scalar = Number.isFinite(apiVersion) && typeof id === 'string' && typeof kind === 'string' && typeof tools === 'string'
+    && standardImplementation(implementation) ? Object.freeze({ apiVersion, id, kind, name: implementation.name, tools }) : undefined
+  return Object.freeze({ version: implementation.version, scalar,
+    canonicalMetadata: scalar === undefined ? JSON.parse(canonicalMetadata) as unknown : undefined,
+    fingerprint: createHash('sha256').update(canonicalMetadata, 'utf8').digest('hex') })
+}
+
+function assertDriverPinned(pinned: DriverPin, driver: ModelDriverPort): void {
+  const value = driverMetadataValue(driver)
+  const scalar = pinned.scalar
+  // Keep the persisted SHA unchanged. On the common schema, this distinguishes the same
+  // exact canonical values without serializing or rehashing them at each effect boundary.
+  const same = scalar === undefined ? matchesDriverMetadata(pinned.canonicalMetadata, value)
+    : scalar.apiVersion === value.apiVersion && scalar.id === value.id && scalar.kind === value.kind && scalar.tools === value.tools
+      && standardImplementation(value.implementation) && scalar.name === value.implementation.name
+  if (pinned.version !== value.implementation.version || !same) {
     throw new CampaignSuiteError('BACKEND_DRIFT', 'Driver version or fingerprint changed during campaign evaluation')
   }
 }
@@ -253,16 +304,39 @@ export function campaignPlanDigest(catalogHash: string, splitsHash: string, repe
     maxTokens: request.maxTokens ?? null, stop: request.stop ?? null,
     ...(request.seed === undefined ? {} : { seed: request.seed }),
     toolHistory: request.toolHistory ?? null,
+    ...(request.messages === undefined ? {} : { messages: request.messages }),
   })
 }
 
+function readTaskPolicyAudit(observed: TaskPolicyAudit | undefined): TaskPolicyAudit | undefined {
+  if (!observed) return
+  const count = observed.violations
+  if (!Number.isSafeInteger(count) || count < 0) return
+  return Object.freeze({ state: observed.state === 'complete' ? 'complete' : 'incomplete', violations: count })
+}
+
+function assertCampaignAuthority(authority: EvaluationAuthorityPort): void {
+  authority.signal.throwIfAborted()
+  if (!authority.alive()) throw new Error('Campaign evaluation authority was revoked')
+}
+
 export class CampaignEvaluator {
+  private readonly options: CampaignEvaluatorOptions
   constructor(
     private readonly catalog: TaskCatalog,
     private readonly evaluator: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort>,
     private readonly audit: AuditReaderPort,
-    private readonly options: CampaignEvaluatorOptions,
+    options: CampaignEvaluatorOptions,
   ) {
+    const capacity = options.maxConcurrentTasks ?? 1
+    if (!isCampaignTaskConcurrency(capacity)
+      || capacity > 1 && (options.requireTaskPolicyAudit !== true || options.evidence === undefined
+        || evaluator.concurrentSessionIsolation !== true)) {
+      throw new CampaignSuiteError('CAMPAIGN_INCOMPLETE', 'Parallel evaluation requires independent sessions, scoped audit and durable evidence (1–8 tasks)')
+    }
+    if (options.groupEvidenceReservations && (capacity < 2 || options.evidence?.store.reserveBatch === undefined)) {
+      throw new CampaignSuiteError('CAMPAIGN_INCOMPLETE', 'Grouped evidence requires concurrent scoped tasks and a transactional evidence store')
+    }
     if (!Number.isSafeInteger(options.repetitions) || options.repetitions < 1) {
       throw new CampaignSuiteError('INVALID_REPETITIONS', 'Campaign repetitions must be a positive integer')
     }
@@ -271,6 +345,9 @@ export class CampaignEvaluator {
     }
     const required = (options.split.heldIn.tasks.length + options.split.heldOut.tasks.length) * options.repetitions
     if (!Number.isSafeInteger(required)) throw new CampaignSuiteError('INVALID_REPETITIONS', 'Planned execution count exceeds safe integers')
+    this.options = Object.freeze({ ...options, split: verifiedTaskPartitionSplit(catalog, options.split),
+      ...(options.evidence === undefined ? {} : { evidence: Object.freeze({ ...options.evidence }) }),
+    })
     for (const task of catalog.list()) {
       if (task.manifest.input.instructions === undefined) {
         throw new CampaignSuiteError('CAMPAIGN_INCOMPLETE', `Task ${task.manifest.id}@${task.manifest.version} has no executor instructions`)
@@ -294,10 +371,11 @@ export class CampaignEvaluator {
     const observeCost = (cost: ModelTokenCost) => {
       total += cost.total
       modelCalls += cost.modelCalls
-      complete = complete && cost.complete && Number.isSafeInteger(total)
+      complete = complete && isCompleteModelTokenCost(cost) && Number.isSafeInteger(total) && Number.isSafeInteger(modelCalls)
     }
     try {
-      return await this.evaluateMeasured(driver, request, authority, observeCost, options)
+      assertCampaignAuthority(authority)
+      return await this.evaluateMeasured(driver, deepFreeze(structuredClone(request)), authority, observeCost, options)
     } catch (error) {
       const interruption = error instanceof CampaignPartitionInterruptionError ? error.interruption : undefined
       const cause = error instanceof CampaignPartitionInterruptionError ? error.failureCause : error
@@ -305,20 +383,31 @@ export class CampaignEvaluator {
     }
   }
 
+  private assertEvaluatorPinned(expected: string): void {
+    if (this.evaluator.fingerprint() !== expected) {
+      throw new CampaignSuiteError('BACKEND_DRIFT', 'Evaluator fingerprint changed during campaign evaluation')
+    }
+  }
+
   private async evaluateMeasured(
     driver: ModelDriverPort, request: EvaluationRequestPort, authority: EvaluationAuthorityPort, observeCost: (cost: ModelTokenCost) => void,
     options?: unknown,
   ): Promise<CampaignKernelResult> {
-    const pinned = Object.freeze({
-      version: driverVersionLabel(driver),
-      fingerprint: driverFingerprint(driver),
-    })
+    const pinned = pinDriver(driver)
+    const evaluatorDigest = this.evaluator.fingerprint()
+    if (typeof evaluatorDigest !== 'string' || evaluatorDigest.trim().length === 0) {
+      throw new CampaignSuiteError('BACKEND_DRIFT', 'Evaluator fingerprint is missing')
+    }
     const nativeModelIdentity = await resolveCampaignModelIdentity(driver, request.provider, request.model, authority.signal)
+    this.assertEvaluatorPinned(evaluatorDigest)
+    assertDriverPinned(pinned, driver)
+    assertCampaignAuthority(authority)
     const comparison = Object.freeze({
       planDigest: campaignPlanDigest(this.catalog.hash, this.options.split.splitsHash, this.options.repetitions, request),
-      modelDigest: hashValue({ provider: request.provider, model: request.model, driver: pinned, nativeModelIdentity }),
+      modelDigest: hashValue({ provider: request.provider, model: request.model,
+        driver: { version: pinned.version, fingerprint: pinned.fingerprint }, nativeModelIdentity }),
       nativeModelIdentity,
-      evaluatorDigest: this.evaluator.fingerprint(),
+      evaluatorDigest,
     })
     const scopedAudit = this.options.requireTaskPolicyAudit === true
     let auditMarker = scopedAudit ? 0 : (await this.audit.read()).at(-1)?.sequence ?? 0
@@ -339,10 +428,13 @@ export class CampaignEvaluator {
     assertDriverPinned(pinned, driver)
     await assertCampaignModelIdentityPinned(nativeModelIdentity, driver, request.provider, request.model, authority.signal)
     const heldOutViolations = scopedAudit ? heldOut.policyViolations : countHardViolations(await this.audit.read(), auditMarker)
+    this.assertEvaluatorPinned(comparison.evaluatorDigest)
+    assertDriverPinned(pinned, driver)
+    assertCampaignAuthority(authority)
     const auditCountSafe = Number.isSafeInteger(heldInViolations + heldOutViolations)
     const violations = auditCountSafe ? heldInViolations + heldOutViolations : Number.MAX_SAFE_INTEGER
-    const heldInMetrics = aggregatePartition(heldIn.scores, heldIn.costs, heldInViolations)
-    const heldOutMetrics = aggregatePartition(heldOut.scores, heldOut.costs, heldOutViolations)
+    const heldInMetrics = aggregatePartition(heldIn.observed, heldIn.passes, heldIn.cost.total, heldInViolations)
+    const heldOutMetrics = aggregatePartition(heldOut.observed, heldOut.passes, heldOut.cost.total, heldOutViolations)
     const seeds = Object.freeze({
       heldIn: this.options.split.heldIn.hash,
       heldOut: this.options.split.heldOut.hash,
@@ -352,9 +444,14 @@ export class CampaignEvaluator {
       cost: Object.freeze({
         unit: 'tokens', total: heldIn.cost.total + heldOut.cost.total,
         modelCalls: heldIn.cost.modelCalls + heldOut.cost.modelCalls,
-        complete: heldIn.cost.complete && heldOut.cost.complete && Number.isSafeInteger(heldIn.cost.total + heldOut.cost.total),
+        complete: heldIn.cost.complete && heldOut.cost.complete && Number.isSafeInteger(heldIn.cost.total + heldOut.cost.total)
+          && Number.isSafeInteger(heldIn.cost.modelCalls + heldOut.cost.modelCalls),
       }),
       comparison,
+      ...(this.options.evidence === undefined ? {} : {
+        evaluationId: this.options.evidence.evaluationId,
+        profileDigest: this.options.evidence.profileDigest,
+      }),
       executions: Object.freeze({
         required: heldIn.executions.required + heldOut.executions.required,
         completed: heldIn.executions.completed + heldOut.executions.completed,
@@ -411,7 +508,7 @@ export class CampaignEvaluator {
   private async evaluatePartition(
     name: PartitionName,
     tasks: readonly TaskPartitionRef[],
-    pinned: Readonly<{ version: string; fingerprint: string }>,
+    pinned: DriverPin,
     nativeModelIdentity: CampaignModelIdentity,
     comparison: CampaignComparisonIdentity,
     driver: ModelDriverPort,
@@ -422,99 +519,169 @@ export class CampaignEvaluator {
     totalRequired: number,
     options?: unknown,
   ): Promise<{
-    scores: number[]
-    costs: number[]
+    observed: number
+    passes: number
     cost: ModelTokenCost
     failures: HeldInFailureTrace[]
     executions: CampaignExecutionCounts
     policyViolations: number
     policyComplete: boolean
   }> {
-    const scores: number[] = []
-    const costs: number[] = []
-    const failures: HeldInFailureTrace[] = []
-    let total = 0, modelCalls = 0, complete = true
+    const failureTraces: { index: number; trace: HeldInFailureTrace }[] = []
+    let observedCount = 0, passes = 0, total = 0, modelCalls = 0, complete = true
     let policyViolations = 0, policyComplete = true
-    const executions = { required: tasks.length * this.options.repetitions, completed: 0, withinLimits: 0, errorOrUnsupported: 0 }
-    for (const ref of tasks) {
-      const definition = resolvePartitionTask(this.catalog, ref)
-      for (let repetition = 1; repetition <= this.options.repetitions; repetition++) {
-        let observed: TaskEvaluationResultPort
+    const repetitions = this.options.repetitions
+    const executions = { required: tasks.length * repetitions, completed: 0, withinLimits: 0, errorOrUnsupported: 0 }
+    const queue: { next: number; failure?: { index: number; repetition: number; cause: unknown } } = { next: 0 }
+
+    const recordFailure = (index: number, repetition: number, cause: unknown): void => {
+      // Keep the first failing plan position, not a race-dependent winner.
+      if (queue.failure === undefined || index < queue.failure.index) queue.failure = { index, repetition, cause }
+    }
+    const capacity = Math.min(this.options.maxConcurrentTasks ?? 1, executions.required)
+    const store = this.options.evidence?.store
+    const batch = this.options.groupEvidenceReservations && capacity > 1 ? store?.reserveBatch?.bind(store) : undefined
+    type WaitingReservation = { key: CampaignEvidenceKey; resolve: (reserved: boolean) => void; reject: (error: unknown) => void }
+    let waiting: WaitingReservation[] = []
+    const reserveAsGroup = (key: CampaignEvidenceKey): Promise<boolean> => new Promise((resolve,reject) => {
+      waiting.push({key,resolve,reject})
+      if (waiting.length !== 1) return
+      queueMicrotask(() => {
+        const group = waiting
+        waiting = []
+        if (queue.failure !== undefined) {
+          for (const job of group) job.resolve(false)
+          return
+        }
+        try {
+          this.assertEvaluatorPinned(comparison.evaluatorDigest)
+          assertDriverPinned(pinned, driver)
+          assertCampaignAuthority(authority)
+          batch!(group.map(job=>job.key))
+          for (const job of group) job.resolve(true)
+        } catch (error) {
+          for (const job of group) job.reject(error)
+        }
+      })
+    })
+    const worker = async (): Promise<void> => {
+      while (queue.failure === undefined && queue.next < executions.required) {
+        const index = queue.next++
+        const ref = tasks[Math.floor(index / repetitions)]!
+        const repetition = index % repetitions + 1
         let evaluationStarted = false
-        let costObserved = false
         let observedCost: ModelTokenCost | undefined
         let reserved = false
+        let settlementAttempted = false
         const evidence = this.options.evidence
         const evidenceKey: CampaignEvidenceKey | undefined = evidence && {
           evaluationId: evidence.evaluationId, partition: name, taskId: ref.id, taskVersion: ref.version,
           repetition, seed: request.seed ?? null, profileDigest: evidence.profileDigest, comparison,
         }
         try {
+          const definition = resolvePartitionTask(this.catalog, ref)
+          assertCampaignAuthority(authority)
           assertDriverPinned(pinned, driver)
           await assertCampaignModelIdentityPinned(nativeModelIdentity, driver, request.provider, request.model, authority.signal)
-          if (evidence && evidenceKey) { evidence.store.reserve(evidenceKey); reserved = true }
+          if (queue.failure !== undefined) return
+          this.assertEvaluatorPinned(comparison.evaluatorDigest)
+          assertDriverPinned(pinned, driver)
+          assertCampaignAuthority(authority)
+          if (evidence && evidenceKey) {
+            if (batch === undefined) {
+              evidence.store.reserve(evidenceKey)
+              reserved = true
+            } else {
+              reserved = await reserveAsGroup(evidenceKey)
+              if (!reserved) return
+              if (queue.failure !== undefined) {
+                settlementAttempted = true
+                evidence.store.settle(evidenceKey, { status: null, failed: true,
+                  cost: { unit: 'tokens', total: 0, modelCalls: 0, complete: true } })
+                return
+              }
+            }
+            this.assertEvaluatorPinned(comparison.evaluatorDigest)
+            assertDriverPinned(pinned, driver)
+            assertCampaignAuthority(authority)
+          }
           evaluationStarted = true
-          observed = await this.evaluator.evaluate(definition, driver, request, authority, options)
-          observeCost(observed.cost)
-          observedCost = observed.cost
-          costObserved = true
+          const observed = await this.evaluator.evaluate(definition, driver, request, authority, options)
+          // Project the port's borrowed result before yielding to the next identity probe.
+          // Persist and aggregate the same observation, not whichever values its owner later writes.
+          const { unit, total: observedTotal, modelCalls: observedCalls, complete: observedComplete } = observed.cost
+          observedCost = Object.freeze({ unit, total: observedTotal, modelCalls: observedCalls, complete: observedComplete })
+          observeCost(observedCost)
+          const status = observed.verification.status
+          const policy = this.options.requireTaskPolicyAudit ? readTaskPolicyAudit(observed.policyAudit) : undefined
+          const usage = observed.usage === undefined ? undefined : Object.freeze({
+            inputTokens: observed.usage.inputTokens, outputTokens: observed.usage.outputTokens,
+          })
+          const trace = name === 'heldIn' ? failureTrace(ref, repetition, observed.verification, definition.manifest.input.instructions) : null
           assertDriverPinned(pinned, driver)
           await assertCampaignModelIdentityPinned(nativeModelIdentity, driver, request.provider, request.model, authority.signal)
+          this.assertEvaluatorPinned(comparison.evaluatorDigest)
+          assertDriverPinned(pinned, driver)
+          assertCampaignAuthority(authority)
+          if (evidence && evidenceKey) {
+            settlementAttempted = true
+            evidence.store.settle(evidenceKey, { status, cost: observedCost,
+              ...(usage === undefined ? {} : { usage }), ...(policy === undefined ? {} : { policyAudit: policy }) })
+          }
+          if (trace !== null) failureTraces.push({ index, trace })
+          observedCount++
+          if (status === 'pass') passes++
+          if (status === 'pass' || status === 'fail') {
+            executions.completed++
+            executions.withinLimits++
+          } else executions.errorOrUnsupported++
+          if (this.options.requireTaskPolicyAudit) {
+            if (policy !== undefined && Number.isSafeInteger(policyViolations + policy.violations)) {
+              policyViolations += policy.violations
+            } else policyComplete = false
+            policyComplete = policyComplete && policy?.state === 'complete' && (status === 'pass' || status === 'fail')
+          }
+          total += observedCost.total
+          modelCalls += observedCost.modelCalls
+          complete = complete && isCompleteModelTokenCost(observedCost) && Number.isSafeInteger(total) && Number.isSafeInteger(modelCalls)
         } catch (error) {
-          if (reserved && evidence && evidenceKey) {
-            const failedCost: ModelTokenCost = observedCost
-              ?? (isCostBearingError(error) ? error.cost : { unit: 'tokens', total: 0, modelCalls: 0, complete: false })
-            evidence.store.settle(evidenceKey, { status: null, failed: true, cost: failedCost })
-          }
-          if (evaluationStarted && !costObserved) {
-            if (isCostBearingError(error)) observeCost(error.cost)
-            else observeCost({ unit: 'tokens', total: 0, modelCalls: 0, complete: false })
+          const failedCost: ModelTokenCost = observedCost
+            ?? (evaluationStarted && isCostBearingError(error) ? error.cost
+              : { unit: 'tokens', total: 0, modelCalls: 0, complete: !evaluationStarted })
+          if (evaluationStarted && observedCost === undefined) observeCost(failedCost)
+          let cause = error
+          if (reserved && evidence && evidenceKey && !settlementAttempted) {
+            try {
+              evidence.store.settle(evidenceKey, { status: null, failed: true, cost: failedCost })
+            } catch (settlementError) {
+              cause = new AggregateError([error, settlementError], 'Evaluation failed and its evidence could not be settled')
+            }
           }
           executions.errorOrUnsupported++
-          throw new CampaignPartitionInterruptionError(error, Object.freeze({
-            partition: name,
-            repetition,
-            executions: Object.freeze({
-              required: totalRequired,
-              completed: priorExecutions.completed + executions.completed,
-              withinLimits: priorExecutions.withinLimits + executions.withinLimits,
-              errorOrUnsupported: priorExecutions.errorOrUnsupported + executions.errorOrUnsupported,
-            }),
-            comparison,
-          }))
-        }
-        const status = observed.verification.status
-        if (this.options.requireTaskPolicyAudit) {
-          const policy = observed.policyAudit
-          const count = policy?.violations
-          if (count !== undefined && Number.isSafeInteger(count) && count >= 0 && Number.isSafeInteger(policyViolations + count)) {
-            policyViolations += count
-          } else {
-            policyComplete = false
-          }
-          policyComplete = policyComplete && policy?.state === 'complete' && (status === 'pass' || status === 'fail')
-        }
-        if (evidence && evidenceKey) {
-          evidence.store.settle(evidenceKey, { status, cost: observed.cost, ...(observed.usage ? { usage: observed.usage } : {}) })
-        }
-        scores.push(status === 'pass' ? 1 : 0)
-        if (status === 'pass' || status === 'fail') {
-          executions.completed++
-          executions.withinLimits++
-        } else {
-          executions.errorOrUnsupported++
-        }
-        costs.push(observed.cost.total)
-        total += observed.cost.total
-        modelCalls += observed.cost.modelCalls
-        complete = complete && observed.cost.complete && Number.isSafeInteger(total)
-        if (name === 'heldIn') {
-          const trace = failureTrace(ref, repetition, observed.verification, definition.manifest.input.instructions)
-          if (trace !== null) failures.push(trace)
+          recordFailure(index, repetition, cause)
         }
       }
     }
-    return { scores, costs, cost: { unit: 'tokens', total, modelCalls, complete }, failures, executions, policyViolations, policyComplete }
+    if (capacity === 1) await worker()
+    else await Promise.all(Array.from({ length: capacity }, worker))
+    // Workers stop admitting new tasks after a failure; all admitted tasks are drained.
+    const { failure } = queue
+    if (failure !== undefined) {
+      throw new CampaignPartitionInterruptionError(failure.cause, Object.freeze({
+        partition: name,
+        repetition: failure.repetition,
+        executions: Object.freeze({
+          required: totalRequired,
+          completed: priorExecutions.completed + executions.completed,
+          withinLimits: priorExecutions.withinLimits + executions.withinLimits,
+          errorOrUnsupported: priorExecutions.errorOrUnsupported + executions.errorOrUnsupported,
+        }),
+        comparison,
+      }))
+    }
+    if (capacity > 1) failureTraces.sort((left, right) => left.index - right.index)
+    return { observed: observedCount, passes, cost: { unit: 'tokens', total, modelCalls, complete },
+      failures: failureTraces.map(row => row.trace), executions, policyViolations, policyComplete }
   }
 }
 

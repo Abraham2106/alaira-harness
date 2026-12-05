@@ -10,7 +10,6 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
         provider: string;
         model: string;
     };
-    campaignId: string;
     host: {
         kind: "dsh-sdk";
         command: string;
@@ -19,6 +18,7 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
         maxTokens: number;
         kind: "openrouter";
     };
+    campaignId: string;
     loop: {
         maxRounds: number;
         candidateCount: number;
@@ -58,10 +58,10 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
         baseProfileDirectory: string;
         maxTokens?: number;
     };
-    enabled?: boolean;
     events?: {
         jsonl: boolean;
     };
+    enabled?: boolean;
     telemetry?: {
         enabled: false;
     };

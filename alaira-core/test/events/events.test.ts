@@ -1,5 +1,5 @@
 /** ADR-D6: event catalog, sanitization, guarded sinks, JSONL sink and run manifest. */
-import { mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, onTestFinished } from '../harness.ts'
@@ -9,7 +9,7 @@ import {
 } from '../../src/events/catalog.ts'
 import { guardedSink, MemoryEventSink, type CampaignEventSink } from '../../src/events/sink.ts'
 import { JsonlEventSink } from '../../src/events/jsonl-sink.ts'
-import { runManifestDigest, writeRunManifest, type RunManifest } from '../../src/events/manifest.ts'
+import { readRunManifest, runManifestDigest, writeRunManifest, type RunManifest } from '../../src/events/manifest.ts'
 import { observeJournal } from '../../src/events/journal-bridge.ts'
 import { JOURNAL_STEP_NAMES, type JournalStepRecord, type JournalStore } from '../../src/stores/journal-store.ts'
 
@@ -126,4 +126,19 @@ it('writes a validated manifest once and returns a stable digest', async () => {
   await expect(writeRunManifest(path, manifest)).rejects.toThrow()
   await expect(writeRunManifest(join(dir, 'm2.json'), { ...manifest, campaignId: 'bad id!' })).rejects.toThrow()
   expect(JSON.parse(await readFile(path, 'utf8')).campaignId).toBe('c1')
+})
+
+it('publishes one complete manifest and ignores interrupted staging files', async () => {
+  const dir = await temp('alaira-manifest-race-')
+  const path = join(dir, 'manifest.json')
+  await writeFile(path + '.old.pending', '{"partial":')
+  expect(await readRunManifest(path)).toBe(null)
+  const variants = [manifest, { ...manifest, campaignId: 'second' }]
+  const decisions = await Promise.allSettled(variants.map(value => writeRunManifest(path, value)))
+  const winners = decisions.flatMap((decision, index) => decision.status === 'fulfilled' ? [index] : [])
+  expect(winners).toHaveLength(1)
+  expect(await readRunManifest(path)).toEqual(variants[winners[0]!])
+  expect((await readdir(dir)).sort()).toEqual(['manifest.json','manifest.json.old.pending'])
+  await writeFile(path, '{"partial":')
+  await expect(readRunManifest(path)).rejects.toThrow()
 })

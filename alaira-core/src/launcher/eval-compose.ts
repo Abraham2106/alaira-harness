@@ -100,6 +100,7 @@ export async function prepareEvaluation(config: EvalConfig) {
       : config.host.routes.map(route => sha256File(route.weights))),
     ...(config.judge?.weights ? [sha256File(config.judge.weights)] : []),
   ])
+  const verifierExtension = import.meta.url.endsWith('.ts') ? '.ts' : '.js'
   const dshEvidence = config.host.kind === 'dsh-sdk' ? {
     entrySha256: fingerprints[0]!,
     nodeSha256: fingerprints[(config.host.patches?.length ?? 0) + 1]!,
@@ -107,8 +108,8 @@ export async function prepareEvaluation(config: EvalConfig) {
     noDelegationPatchSha256: await sha256File(noDelegation),
     profilePatchSha256: profile ? createHash('sha256').update(profilePatchText(profile)).digest('hex') : null,
     verifierSha256: await Promise.all(
-      ['verifier-child-runner.ts', 'verifier-child.ts', 'verifiers.ts'].map(name =>
-        sha256File(fileURLToPath(new URL('../tasks/' + name, import.meta.url)))),
+      ['verifier-child-runner', 'verifier-child', 'verifiers'].map(name =>
+        sha256File(fileURLToPath(new URL('../tasks/' + name + verifierExtension, import.meta.url)))),
     ),
   } : null
   if (config.host.kind === 'llama.cpp' && config.judge?.weights && fingerprints.slice(1, -1).includes(fingerprints.at(-1)!)) {

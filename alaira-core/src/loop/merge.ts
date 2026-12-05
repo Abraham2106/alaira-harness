@@ -8,7 +8,8 @@ import {
   extractWorktreeDelta,
   writeUserlandFile,
 } from '../proposer/index.ts'
-import { selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch } from './merge-plan.ts'
+import { mapDeclaredPatchBytes } from '../proposer/contracts.ts'
+import { canonicalMergedPatches, selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch } from './merge-plan.ts'
 
 export { selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch }
 
@@ -18,6 +19,8 @@ export interface MergeBuildResult {
   readonly diffDigest: string
   readonly delta: readonly { readonly relativePath: string; readonly diffBytes: number }[]
   readonly admission: Awaited<ReturnType<typeof admitCandidateDiff>>
+  /** Present only when the host requests a live, owned worktree. */
+  readonly cleanup?: () => Promise<void>
 }
 
 function digestPatches(patches: readonly MergePatch[]): string {
@@ -36,15 +39,17 @@ export async function mergeAcceptedCandidates(
   gitRoot: string,
   roundId: string,
   accepted: readonly MergeCandidateContribution[],
+  options: { readonly retainWorktree?: true } = {},
 ): Promise<MergeBuildResult> {
   if (accepted.length < 2) throw new Error('merge: requires at least two accepted candidates')
-  const mergedPatches = new Map<string, string>()
-  for (const candidate of accepted) {
-    for (const patch of candidate.patches) mergedPatches.set(patch.relativePath, patch.content)
-  }
-  const patches: MergePatch[] = [...mergedPatches.entries()]
-    .sort(([left], [right]) => left.localeCompare(right))
-    .map(([relativePath, content]) => ({ relativePath, content }))
+  return materializeMergedPatches(manifest, gitRoot, roundId, canonicalMergedPatches(accepted), options.retainWorktree === true)
+}
+
+/** Materialize the immutable plan already fixed by the campaign, and optionally transfer its worktree. */
+export async function materializeMergedPatches(
+  manifest: SurfaceManifest, gitRoot: string, roundId: string,
+  patches: readonly MergePatch[], retain: boolean,
+): Promise<MergeBuildResult> {
   const mergeId = digestPatches(patches)
   const worktree = await createCandidateWorktree({
     gitRoot,
@@ -52,22 +57,26 @@ export async function mergeAcceptedCandidates(
     candidateIndex: 0,
     profile: manifest,
   })
+  let transferred = false
   try {
     for (const patch of patches) {
       await writeUserlandFile(worktree.worktreePath, patch.relativePath, patch.content, manifest)
     }
     await assertWorktreeSigmaClean(worktree.worktreePath, manifest)
-    const delta = await extractWorktreeDelta(worktree.worktreePath)
+    const delta = mapDeclaredPatchBytes(await extractWorktreeDelta(worktree.worktreePath),patches)
     const admission = await admitCandidateDiff(manifest, worktree.worktreePath, delta)
-    return Object.freeze({
+    const result: MergeBuildResult = Object.freeze({
       mergeId,
       worktreePath: worktree.worktreePath,
       diffDigest: mergeId,
       delta,
       admission,
+      ...(retain ? { cleanup: worktree.cancel } : {}),
     })
+    transferred = retain
+    return result
   }
   finally {
-    await worktree.cancel()
+    if (!transferred) await worktree.cancel()
   }
 }

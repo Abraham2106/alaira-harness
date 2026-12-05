@@ -65,26 +65,46 @@ export interface EditableProposerFile {
   readonly content: string
 }
 
-/** Bounded source projection, independent of held-out evidence and protected code. */
-export function projectEditableFiles(files: readonly EditableProposerFile[], policy: ProposerEditPolicy): readonly EditableProposerFile[] {
+/** Bounded projection. Filling it does not waive verification of later archive entries. */
+export function createEditableProposerProjection(policy: ProposerEditPolicy): {
+  add(file: EditableProposerFile): void
+  addVerifiedBytes(artifact: { readonly path: string; readonly digest: string }, content: Buffer): void
+  finish(): readonly EditableProposerFile[]
+} {
   const fixed = new Set([...policy.fixedLoadout.prompts, ...policy.fixedLoadout.tools, ...policy.fixedLoadout.guards])
+  const roots = policy.editablePaths.map(root => root.replace(/\/$/, '') + '/')
   const selected: EditableProposerFile[] = []
   let bytes = 0
-  for (const file of files) {
+  const add = (file: EditableProposerFile) => {
+    if (selected.length >= 8) return
     const path = file.relativePath
     const name = path.split('/').at(-1) ?? ''
     const size = Buffer.byteLength(file.content)
     if (!/^userland\/(prompts|skills)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(txt|md)$/.test(path)
       || path.split('/').some(part => part === '.' || part === '..')
-      || !policy.editablePaths.some(root => path.startsWith(root.replace(/\/$/, '') + '/'))
+      || !roots.some(root => path.startsWith(root))
       || fixed.has(path) || fixed.has(name) || fixed.has(name.replace(/\.(txt|md)$/, ''))
       || selected.some(row => row.relativePath === path)
       || size > 4096 || bytes + size > 16384 || selected.length >= 8
-      || createHash('sha256').update(file.content).digest('hex') !== file.digest) continue
+      || createHash('sha256').update(file.content).digest('hex') !== file.digest) return
     selected.push(Object.freeze({ relativePath: path, digest: file.digest, content: file.content }))
     bytes += size
   }
-  return Object.freeze(selected)
+  return {
+    add,
+    addVerifiedBytes(artifact, content) {
+      if (selected.length < 8 && content.length <= 4096) {
+        add({ relativePath: artifact.path, digest: artifact.digest, content: content.toString('utf8') })
+      }
+    },
+    finish: () => Object.freeze([...selected]),
+  }
+}
+
+export function projectEditableFiles(files: readonly EditableProposerFile[], policy: ProposerEditPolicy): readonly EditableProposerFile[] {
+  const projection = createEditableProposerProjection(policy)
+  for (const file of files) projection.add(file)
+  return projection.finish()
 }
 
 export class ProposerAdapterError extends Error {
@@ -118,6 +138,22 @@ export function deriveProposerSeed(seed: string, roundNumber: number, candidateI
     || !Number.isSafeInteger(candidateIndex) || candidateIndex < 1) throw new Error('Invalid proposer seed coordinates')
   return createHash('sha256').update(JSON.stringify(['alaira-proposer-seed-v1', seed, roundNumber, candidateIndex]))
     .digest().readUInt32BE(0) % 0xffffffff
+}
+
+/** Bind Git-observed paths to the declared text and account UTF-8 bytes, not numstat lines. */
+export function mapDeclaredPatchBytes(
+  observed: readonly Pick<WorktreeChangedFile, 'relativePath'>[],
+  patches: readonly { readonly relativePath: string; readonly content: string }[],
+): CandidateChangedFile[] {
+  const byPath = new Map<string, number>()
+  for (const { relativePath, content } of patches) {
+    if (byPath.has(relativePath)) throw new ProposerAdapterError('ADMISSION_DENIED', 'Duplicate declared patch path')
+    byPath.set(relativePath, Buffer.byteLength(content, 'utf8'))
+  }
+  if (observed.some(({ relativePath }) => !byPath.has(relativePath))) {
+    throw new ProposerAdapterError('ADMISSION_DENIED', 'Observed change was not part of the declared patch')
+  }
+  return [...byPath].map(([relativePath, diffBytes]) => ({ relativePath, diffBytes }))
 }
 
 export function mapWorktreeDelta(delta: readonly WorktreeChangedFile[]): CandidateChangedFile[] {

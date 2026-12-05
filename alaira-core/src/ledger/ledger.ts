@@ -1,5 +1,5 @@
 import type { LedgerStore } from '../stores/ledger-store.ts'
-import { DatabaseSync } from 'node:sqlite'
+import { DatabaseSync, type StatementSync } from 'node:sqlite'
 import { createHash } from 'node:crypto'
 import { isAbsolute, dirname, join } from 'node:path'
 import { mkdir, open, lstat } from 'node:fs/promises'
@@ -8,6 +8,11 @@ import { s, type Infer } from '../schema.ts'
 const label=s.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,199}$/)
 const sha256=s.string().regex(/^[a-f0-9]{64}$/)
 const genesis='0'.repeat(64)
+const ledgerSchema=[
+  "CREATE TABLE experiment_records(sequence INTEGER PRIMARY KEY, record TEXT NOT NULL) STRICT",
+  "CREATE TRIGGER experiment_no_delete BEFORE DELETE ON experiment_records BEGIN SELECT RAISE(ABORT,'experiment records are append-only'); END",
+  "CREATE TRIGGER experiment_no_update BEFORE UPDATE ON experiment_records BEGIN SELECT RAISE(ABORT,'experiment records are append-only'); END",
+]
 
 const FORBIDDEN_PAYLOAD_KEYS=new Set([
   'prompt','prompts','messages','transcript','heldOutTrace','heldOutTraces','sealedTrace','sealedTraces',
@@ -97,11 +102,23 @@ export function canonicalVerificationMarkDigest(body:VerificationMarkBody):strin
 }
 
 /** Host-owned append ledger; callers never receive its connection or mutation primitives. */
+type Tip = Pick<ExperimentRecord, 'sequence' | 'digest'>
+type VersionedTip = Tip & { readonly dataVersion: number }
+
 export class ExperimentLedger implements LedgerStore {
   private closed=false
-  private constructor(
-    private readonly db:DatabaseSync,private readonly path:string,private readonly maximum:number,
-  ){}
+  readonly #db:DatabaseSync
+  #verifiedTip:VersionedTip|undefined
+  #observed:Tip|undefined
+  readonly #rows:StatementSync
+  readonly #version:StatementSync
+  readonly #insert:StatementSync
+  private constructor(db:DatabaseSync,private readonly path:string,private readonly maximum:number){
+    this.#db=db
+    this.#rows=db.prepare('SELECT sequence,record FROM experiment_records ORDER BY sequence LIMIT ?')
+    this.#version=db.prepare('PRAGMA data_version')
+    this.#insert=db.prepare('INSERT INTO experiment_records(sequence,record) VALUES(?,?)')
+  }
 
   /**
    * Open one append-only schema, rejecting incompatible versions and corrupted retained records.
@@ -115,22 +132,24 @@ export class ExperimentLedger implements LedgerStore {
     await mkdir(dirname(path),{ recursive:true,mode:0o700 })
     try{const file=await open(path,'wx',0o600);await file.close()}
     catch(error){if(!(error instanceof Error)||!('code'in error)||error.code!=='EEXIST')throw error}
-    if(!(await lstat(path)).isFile()||(await lstat(path)).isSymbolicLink())throw new Error('Experiment storage must be a regular owned file')
+    const file=await lstat(path)
+    if(!file.isFile()||file.isSymbolicLink())throw new Error('Experiment storage must be a regular owned file')
     const db=new DatabaseSync(path)
     try{
-      db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA trusted_schema=OFF')
-      const row=db.prepare('PRAGMA user_version').get()
-      if(row?.user_version!==0&&row?.user_version!==1)throw new Error('Unsupported experiment schema version')
-      db.exec(`
-        CREATE TABLE IF NOT EXISTS experiment_records(sequence INTEGER PRIMARY KEY, record TEXT NOT NULL) STRICT;
-        CREATE TRIGGER IF NOT EXISTS experiment_no_update BEFORE UPDATE ON experiment_records BEGIN
-          SELECT RAISE(ABORT,'experiment records are append-only'); END;
-        CREATE TRIGGER IF NOT EXISTS experiment_no_delete BEFORE DELETE ON experiment_records BEGIN
-          SELECT RAISE(ABORT,'experiment records are append-only'); END;
-        PRAGMA user_version=1;
-      `)
+      db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA trusted_schema=OFF; BEGIN IMMEDIATE')
+      const version=db.prepare('PRAGMA user_version').get()?.user_version
+      if(version!==0&&version!==1)throw new Error('Unsupported experiment schema version')
+      if(version===0){
+        if(db.prepare("SELECT name FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%' LIMIT 1").get()){
+          throw new Error('Cannot initialize experiment ledger in a nonempty database')
+        }
+        for(const sql of ledgerSchema)db.exec(sql)
+        db.exec('PRAGMA user_version=1')
+      }
       const ledger=new ExperimentLedger(db,path,maximum)
-      ledger.read()
+      const tip=ledger.verifiedWriteTip()
+      db.exec('COMMIT')
+      ledger.rememberTip(tip.dataVersion,tip)
       return ledger
     }catch(error){db.close();throw error}
   }
@@ -145,11 +164,9 @@ export class ExperimentLedger implements LedgerStore {
   }
 
   /** Append a verification-mark payload envelope after host credential checks elsewhere. */
-  appendVerificationMarkPayload(mark:VerificationMarkBody):ExperimentRecord{
+  appendVerificationMarkPayload(mark:VerificationMarkBody,expectedTip?:string):ExperimentRecord{
     const parsed=VerificationMarkBody.parse(mark)
-    const records=this.read()
-    if(parsed.ledgerSequence!==records.length)throw new Error('Verification mark sequence mismatch')
-    return this.append({ kind:'verification-mark',mark:parsed })
+    return this.append({ kind:'verification-mark',mark:parsed },expectedTip)
   }
 
   /**
@@ -157,71 +174,149 @@ export class ExperimentLedger implements LedgerStore {
    * @param entry Host-authorized accepted evaluation.
    * @param input Mark fields before the candidate's sequence is assigned.
    * @param expectedTip Digest observed when the promotion was prepared; concurrent changes refuse the commit.
-   * @returns The committed mark body; a failed transaction cannot publish only the acceptance.
+   * @returns The committed mark body and exact ledger tip; a failed transaction cannot publish only the acceptance.
    */
   appendAcceptanceWithMark(
     entry:ExperimentEntry,input:Omit<VerificationMarkBody,'ledgerSequence'>,expectedTip:string,
-  ):VerificationMarkBody{
+  ):{readonly body:VerificationMarkBody;readonly tip:string}{
     this.assertOpen()
     const accepted=parseExperimentEntry(entry)
     if(accepted.decision!=='accept')throw new Error('Verification mark requires an accepted evaluation')
-    this.db.exec('BEGIN IMMEDIATE')
+    this.#db.exec('BEGIN IMMEDIATE')
     try{
-      const records=this.read()
-      if((records.at(-1)?.digest??genesis)!==expectedTip)throw new Error('Prepared promotion ledger tip changed')
-      const candidate=this.appendPrepared({ kind:'candidate',entry:accepted },records)
+      const tip=this.verifiedWriteTip()
+      if(tip.digest!==expectedTip)throw new Error('Prepared promotion ledger tip changed')
+      const candidate=this.appendPrepared({ kind:'candidate',entry:accepted },tip)
       const mark=VerificationMarkBody.parse({ ...input,ledgerSequence:candidate.sequence })
       if(mark.gateVersion!==accepted.gateVersion)throw new Error('Verification mark gate version mismatch')
-      this.appendPrepared({ kind:'verification-mark',mark },records)
-      this.db.exec('COMMIT')
-      return mark
-    }catch(error){this.db.exec('ROLLBACK');throw error}
+      const recorded=this.appendPrepared({ kind:'verification-mark',mark },candidate)
+      this.#db.exec('COMMIT')
+      this.rememberTip(tip.dataVersion,recorded)
+      return {body:mark,tip:recorded.digest}
+    }catch(error){this.#db.exec('ROLLBACK');throw error}
   }
 
-  private appendPrepared(payload:ExperimentPayload,records:ExperimentRecord[]):ExperimentRecord{
+  /** Hold SQLite's writer reservation until the synchronous pointer publication ends. */
+  holdCurrentTip(expectedTip:string):Disposable{
+    this.assertOpen()
+    this.#db.exec('BEGIN IMMEDIATE')
+    try{
+      const tip=this.verifiedWriteTip()
+      if(tip.digest!==expectedTip)throw new Error('Experiment ledger tip changed before pointer publication')
+      this.rememberTip(tip.dataVersion,tip)
+      let held=true
+      return { [Symbol.dispose]:()=>{
+        if(!held)return
+        this.#db.exec('ROLLBACK')
+        held=false
+      } }
+    }catch(error){this.#db.exec('ROLLBACK');throw error}
+  }
+
+  /** Observe a verified committed tip. This observation is not a writer reservation. */
+  readTip():Readonly<Tip>{
+    this.assertOpen()
+    const tip=this.#verifiedTip
+    return tip!==undefined&&tip.dataVersion===this.dataVersion()
+      ? {sequence:tip.sequence,digest:tip.digest} : this.snapshot(false).tip
+  }
+
+  private dataVersion():number{
+    const current=this.#version.get()?.data_version
+    if(typeof current!=='number'||!Number.isSafeInteger(current))throw new Error('ledger-untrusted: invalid SQLite data version')
+    return current
+  }
+
+  private assertSchema():void{
+    if(this.#db.prepare('PRAGMA user_version').get()?.user_version!==1)throw new Error('Unsupported experiment schema version')
+    const schema=this.#db.prepare("SELECT sql FROM sqlite_schema WHERE tbl_name='experiment_records' ORDER BY type, name").all()
+    if(schema.length!==ledgerSchema.length||schema.some((row,index)=>
+      typeof row.sql!=='string'||row.sql.replace(/\s+/g,' ').trim()!==ledgerSchema[index])){
+      throw new Error('ledger-untrusted: unexpected experiment schema')
+    }
+  }
+
+  /** In a write transaction the version and checked schema cannot be superseded externally. */
+  private verifiedWriteTip():VersionedTip{
+    const dataVersion=this.dataVersion()
+    if(this.#verifiedTip?.dataVersion===dataVersion)return this.#verifiedTip
+    this.assertSchema()
+    return {dataVersion,...this.scan(false).tip}
+  }
+
+  private rememberTip(dataVersion:number|undefined,tip:Tip):void{
+    const {sequence,digest}=tip
+    this.#observed={sequence,digest}
+    this.#verifiedTip=dataVersion===undefined?undefined:{dataVersion,sequence,digest}
+  }
+
+  private appendPrepared(payload:ExperimentPayload,tip:Pick<ExperimentRecord,'sequence'|'digest'>):ExperimentRecord{
     assertNoForbiddenKeys(payload)
     const body=PayloadSchema.parse(payload)
-    if(records.length>=this.maximum)throw new Error('Experiment retention bound reached; host maintenance required')
-    const sequence=records.length+1,previous=records.at(-1)?.digest??genesis,at=new Date().toISOString()
+    if(tip.sequence>=this.maximum)throw new Error('Experiment retention bound reached; host maintenance required')
+    const sequence=tip.sequence+1,previous=tip.digest,at=new Date().toISOString()
     const record:ExperimentRecord={ version:1,sequence,at,previous,digest:digest(sequence,at,previous,body),payload:body }
-    this.db.prepare('INSERT INTO experiment_records(sequence,record) VALUES(?,?)').run(sequence,JSON.stringify(record))
-    records.push(record)
+    if(this.#insert.run(sequence,JSON.stringify(record)).changes!==1)throw new Error('ledger-untrusted: record not appended')
     return record
   }
 
   private append(payload:ExperimentPayload,expectedTip?:string):ExperimentRecord{
     this.assertOpen()
-    this.db.exec('BEGIN IMMEDIATE')
+    this.#db.exec('BEGIN IMMEDIATE')
     try{
-      const records=this.read()
-      if(expectedTip!==undefined&&(records.at(-1)?.digest??genesis)!==expectedTip)throw new Error('Experiment ledger tip changed')
-      const record=this.appendPrepared(payload,records)
-      this.db.exec('COMMIT')
+      const tip=this.verifiedWriteTip()
+      if(expectedTip!==undefined&&tip.digest!==expectedTip)throw new Error('Experiment ledger tip changed')
+      if(payload.kind==='verification-mark'&&payload.mark.ledgerSequence!==tip.sequence)throw new Error('Verification mark sequence mismatch')
+      const record=this.appendPrepared(payload,tip)
+      this.#db.exec('COMMIT')
+      this.rememberTip(tip.dataVersion,record)
       return record
-    }catch(error){this.db.exec('ROLLBACK');throw error}
+    }catch(error){this.#db.exec('ROLLBACK');throw error}
   }
 
   /**
    * Validate and return retained records; gaps, altered content or unsupported schema fail closed.
    */
   read():ExperimentRecord[]{
+    return this.snapshot(true).records
+  }
+
+  private snapshot(retain:boolean):{tip:Tip;records:ExperimentRecord[]}{
     this.assertOpen()
-    const rows=this.db.prepare('SELECT sequence,record FROM experiment_records ORDER BY sequence LIMIT ?').all(this.maximum+1)
-    if(rows.length>this.maximum)throw new Error('Experiment ledger exceeds configured retention bound')
+    this.#db.exec('BEGIN')
+    try{
+      const version=this.dataVersion()
+      const value=this.scan(retain)
+      this.assertSchema()
+      const stable=this.dataVersion()===version
+      this.#db.exec('COMMIT')
+      this.rememberTip(stable?version:undefined,value.tip)
+      return value
+    }catch(error){this.#db.exec('ROLLBACK');throw error}
+  }
+
+  private scan(retain:boolean):{tip:Tip;records:ExperimentRecord[]}{
     const records:ExperimentRecord[]=[]
-    for(const row of rows){
+    const observed=this.#observed
+    let sequence=0,previous=genesis
+    for(const row of this.#rows.iterate(this.maximum+1)){
+      if(++sequence>this.maximum)throw new Error('Experiment ledger exceeds configured retention bound')
       if(typeof row.record!=='string')throw new Error('ledger-untrusted')
       let parsed:unknown
       try{parsed=JSON.parse(row.record)}catch{throw new Error('ledger-untrusted')}
       const record=RecordSchema.safeParse(parsed)
       if(!record.success)throw new Error('ledger-untrusted')
       const envelope=record.data
-      const sequence=records.length+1,previous=records.at(-1)?.digest??genesis
       if(row.sequence!==sequence||envelope.sequence!==sequence||envelope.previous!==previous
         ||envelope.digest!==digest(sequence,envelope.at,previous,envelope.payload))throw new Error('ledger-untrusted')
-      records.push(envelope)
+      if(observed?.sequence===sequence&&observed.digest!==envelope.digest){
+        throw new Error('ledger-untrusted: observed experiment prefix changed')
+      }
+      previous=envelope.digest
+      if(retain)records.push(envelope)
     }
-    return records
+    if(observed!==undefined&&sequence<observed.sequence)throw new Error('ledger-untrusted: observed experiment prefix truncated')
+    return {tip:{sequence,digest:previous},records}
   }
 
   /** Export one verified snapshot beside the database through the trusted host capability only. */
@@ -233,6 +328,6 @@ export class ExperimentLedger implements LedgerStore {
     return { records:records.length,sha256:createHash('sha256').update(contents).digest('hex') }
   }
 
-  close():void{if(!this.closed){this.closed=true;this.db.close()}}
+  close():void{if(!this.closed){this.closed=true;this.#db.close()}}
   private assertOpen():void{if(this.closed)throw new Error('Experiment ledger is closed')}
 }

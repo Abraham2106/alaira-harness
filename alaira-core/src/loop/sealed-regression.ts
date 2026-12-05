@@ -1,4 +1,5 @@
 /** Independent host decisions over stored sealed observations; ordinary gates never receive these scores. */
+import { hashValue } from '../tasks/canonical.ts'
 import type { LedgerStore } from '../stores/ledger-store.ts'
 import { areRequiredExecutionsComplete, assertRollbackTargetMark, latestVerifiedPromotion, reconcileRollbackWithLedger,
   rollbackAfterGateRegression } from '../gate/index.ts'
@@ -12,6 +13,18 @@ export interface SealedRegressionCheck {
   readonly candidateCheckpointId: string
 }
 
+/** Digest to register on the checkpoint runner before consuming either query. The pair is ordered. */
+export function sealedRegressionPolicyDigest(check: SealedRegressionCheck, suiteDigest: string): string {
+  if (![check.id, check.baselineCheckpointId, check.candidateCheckpointId].every(value =>
+    typeof value === 'string' && /^[A-Za-z0-9_.-]{1,200}$/.test(value))
+    || check.baselineCheckpointId === check.candidateCheckpointId
+    || typeof suiteDigest !== 'string' || !/^[a-f0-9]{64}$/.test(suiteDigest)) {
+    throw new SealedSuiteError('SEALED_CHECKPOINT', 'sealed-regression: invalid registered pair or suite digest')
+  }
+  return hashValue({ protocol: 'sealed-regression-mean-v1', checkId: check.id, suiteDigest,
+    baselineCheckpointId: check.baselineCheckpointId, candidateCheckpointId: check.candidateCheckpointId })
+}
+
 /** Independent operational outcome; no sealed score vector is returned to the ordinary optimizer. */
 export interface SealedRegressionDecision {
   readonly checkId: string
@@ -21,7 +34,7 @@ export interface SealedRegressionDecision {
 
 /**
  * Apply a registered comparison using settled observations, never caller-declared quality or consumption.
- * @param check Host-fixed pair, bound into the runner's policy before queries.
+ * @param unpinnedCheck Host-fixed pair, bound into the runner's policy before queries.
  * @param runner Independent checkpoint owner; reads do not dispatch model calls.
  * @param ledger Verified promotion/rollback history.
  * @param pointer Current model's durable pointer; both revisions must have existing verification marks.
@@ -30,9 +43,12 @@ export interface SealedRegressionDecision {
  * @returns A deterministic keep or recoverable rollback; incomplete or mismatched evidence refuses the decision.
  */
 export async function applySealedRegression(
-  check: SealedRegressionCheck, runner: SealedCheckpointService, ledger: LedgerStore,
+  unpinnedCheck: SealedRegressionCheck, runner: SealedCheckpointService, ledger: LedgerStore,
   pointer: ActiveHarnessPointer, store: ModelHarnessProfileStore, suiteDigest: string,
 ): Promise<SealedRegressionDecision> {
+  const { id, baselineCheckpointId, candidateCheckpointId } = unpinnedCheck
+  const check = Object.freeze({ id, baselineCheckpointId, candidateCheckpointId })
+  runner.assertDecisionPolicy(sealedRegressionPolicyDigest(check, suiteDigest))
   const baseline = runner.readCheckpoint(check.baselineCheckpointId)
   const candidate = runner.readCheckpoint(check.candidateCheckpointId)
   const a = baseline.result, b = candidate.result
@@ -66,7 +82,7 @@ export async function applySealedRegression(
     }
     return { checkId: check.id, decision: 'rolled_back', lateRegressions }
   }
-  const active = pointer.active
+  const active = pointer.readCurrent()
   if (!a.profileDigest || !b.profileDigest || a.profileDigest === b.profileDigest
     || active?.profileDigest !== b.profileDigest || active.revertDigest !== a.profileDigest || !active.revertMarkDigest) {
     throw new SealedSuiteError('SEALED_CHECKPOINT', 'sealed-regression: observations do not match a marked rollback target')
@@ -82,7 +98,8 @@ export async function applySealedRegression(
   if (b.metrics.meanP >= a.metrics.meanP) return { checkId: check.id, decision: 'kept', lateRegressions }
   await rollbackAfterGateRegression(ledger, pointer, {
     ...promoted.entry, reasonCodes: [], sealedPartitionConsumed: true, sealedDecision: evidence,
-    expectedTransition: { fromProfileDigest: b.profileDigest, toProfileDigest: a.profileDigest, toMarkDigest: active.revertMarkDigest },
+    expectedTransition: { fromProfileDigest: b.profileDigest, fromMarkDigest: promoted.markDigest,
+      toProfileDigest: a.profileDigest, toMarkDigest: active.revertMarkDigest },
   }, store)
   return { checkId: check.id, decision: 'rolled_back', lateRegressions }
 }

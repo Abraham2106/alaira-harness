@@ -4,6 +4,7 @@ export type ToolPolicyClasses = Readonly<Record<string, ToolEffect>>;
 export type ToolEffect = 'read-only' | 'workspace-write' | 'network' | 'process' | 'admin';
 /** Minimal system-prompt registry surface used to mount verified prompt overlays. */
 export interface SystemPromptOverlayRegistry {
+    /** A throwing registration leaves no effect; a successful one returns its disposer. */
     section(entry: {
         readonly name: string;
         readonly order: number;
@@ -12,6 +13,7 @@ export interface SystemPromptOverlayRegistry {
 }
 /** Minimal skill catalog surface; full Cordis wiring may adapt this at integration time. */
 export interface SkillOverlayRegistry {
+    /** A throwing registration leaves no effect; a successful one returns its disposer. */
     publish(entry: {
         readonly name: string;
         readonly description: string;

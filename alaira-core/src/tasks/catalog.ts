@@ -17,9 +17,20 @@ export class TaskCatalog {
   /** Deterministic hash over every `id@version:manifestHash` entry. */
   readonly hash: string
   private readonly entries: readonly TaskDefinition[]
+  readonly #versions = new Map<string, Map<string, TaskDefinition>>()
 
   private constructor(entries: readonly TaskDefinition[]) {
     this.entries = entries
+    for (const definition of entries) {
+      const { id, version } = definition.manifest
+      let versions = this.#versions.get(id)
+      if (versions === undefined) {
+        versions = new Map()
+        this.#versions.set(id, versions)
+      }
+      if (versions.has(version)) throw new TaskSuiteError('DUPLICATE_TASK', `Duplicate task identity: ${id}@${version}`)
+      versions.set(version, definition)
+    }
     this.hash = hashValue(entries.map(entry => ({
       id: entry.manifest.id,
       version: entry.manifest.version,
@@ -34,16 +45,10 @@ export class TaskCatalog {
    */
   static from(definitions: readonly TaskDefinition[]): TaskCatalog {
     if (definitions.length === 0) throw new TaskSuiteError('EMPTY_CATALOG', 'Task catalog cannot be empty')
-    const seen = new Set<string>()
     const sorted = definitions.map(definition => structuredClone(definition)).sort((left, right) => {
       const id = compareText(left.manifest.id, right.manifest.id)
       return id === 0 ? compareText(left.manifest.version, right.manifest.version) : id
     })
-    for (const definition of sorted) {
-      const identity = `${definition.manifest.id}@${definition.manifest.version}`
-      if (seen.has(identity)) throw new TaskSuiteError('DUPLICATE_TASK', `Duplicate task identity: ${identity}`)
-      seen.add(identity)
-    }
     return deepFreeze(new TaskCatalog(sorted))
   }
 
@@ -62,7 +67,7 @@ export class TaskCatalog {
    * @returns Matching definition.
    */
   get(id: string, version: string): TaskDefinition {
-    const found = this.entries.find(entry => entry.manifest.id === id && entry.manifest.version === version)
+    const found = this.#versions.get(id)?.get(version)
     if (found === undefined) throw new TaskSuiteError('TASK_NOT_FOUND', `Task not found: ${id}@${version}`)
     return found
   }

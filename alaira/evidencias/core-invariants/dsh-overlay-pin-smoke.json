@@ -1,0 +1,183 @@
+{
+  "auditBundleOnly": {
+    "observations": [
+      {
+        "mode": "source",
+        "model": "clean"
+      },
+      {
+        "mode": "source",
+        "model": "denied"
+      },
+      {
+        "mode": "compiled",
+        "model": "clean"
+      },
+      {
+        "mode": "compiled",
+        "model": "denied"
+      }
+    ],
+    "witness": {
+      "clean": {
+        "verification": "pass",
+        "audit": {
+          "state": "complete",
+          "violations": 0
+        },
+        "cost": {
+          "unit": "tokens",
+          "total": 2,
+          "modelCalls": 1,
+          "complete": true
+        },
+        "usage": {
+          "inputTokens": 1,
+          "outputTokens": 1
+        }
+      },
+      "denied": {
+        "verification": "pass",
+        "audit": {
+          "state": "complete",
+          "violations": 1
+        },
+        "cost": {
+          "unit": "tokens",
+          "total": 4,
+          "modelCalls": 2,
+          "complete": true
+        },
+        "usage": {
+          "inputTokens": 2,
+          "outputTokens": 2
+        }
+      }
+    },
+    "realModelRuns": 0
+  },
+  "pinnedOverlayAndAuditBundle": {
+    "observations": [
+      {
+        "mode": "source",
+        "model": "clean"
+      },
+      {
+        "mode": "source",
+        "model": "denied"
+      },
+      {
+        "mode": "compiled",
+        "model": "clean"
+      },
+      {
+        "mode": "compiled",
+        "model": "denied"
+      }
+    ],
+    "witness": {
+      "clean": {
+        "verification": "pass",
+        "audit": {
+          "state": "complete",
+          "violations": 0
+        },
+        "cost": {
+          "unit": "tokens",
+          "total": 2,
+          "modelCalls": 1,
+          "complete": true
+        },
+        "usage": {
+          "inputTokens": 1,
+          "outputTokens": 1
+        }
+      },
+      "denied": {
+        "verification": "pass",
+        "audit": {
+          "state": "complete",
+          "violations": 1
+        },
+        "cost": {
+          "unit": "tokens",
+          "total": 4,
+          "modelCalls": 2,
+          "complete": true
+        },
+        "usage": {
+          "inputTokens": 2,
+          "outputTokens": 2
+        }
+      }
+    },
+    "realModelRuns": 0
+  },
+  "kind": "Compatibility smoke; timings intentionally excluded",
+  "core": {
+    "commit": "4cf0e444b1",
+    "passed": 553,
+    "total": 579,
+    "skipped": 26,
+    "failed": 0,
+    "staticPassed": 2,
+    "n3": 0
+  },
+  "scopedAuditFoldAfterBundle": {
+    "observations": [
+      {
+        "mode": "source",
+        "model": "clean"
+      },
+      {
+        "mode": "source",
+        "model": "denied"
+      },
+      {
+        "mode": "compiled",
+        "model": "clean"
+      },
+      {
+        "mode": "compiled",
+        "model": "denied"
+      }
+    ],
+    "witness": {
+      "clean": {
+        "verification": "pass",
+        "audit": {
+          "state": "complete",
+          "violations": 0
+        },
+        "cost": {
+          "unit": "tokens",
+          "total": 2,
+          "modelCalls": 1,
+          "complete": true
+        },
+        "usage": {
+          "inputTokens": 1,
+          "outputTokens": 1
+        }
+      },
+      "denied": {
+        "verification": "pass",
+        "audit": {
+          "state": "complete",
+          "violations": 1
+        },
+        "cost": {
+          "unit": "tokens",
+          "total": 4,
+          "modelCalls": 2,
+          "complete": true
+        },
+        "usage": {
+          "inputTokens": 2,
+          "outputTokens": 2
+        }
+      }
+    },
+    "realModelRuns": 0
+  }
+}
