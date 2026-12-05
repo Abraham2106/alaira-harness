@@ -15,6 +15,8 @@ export interface DockerDshSdkTextEvaluatorOptions {
   readonly reserve: (name: string) => void | Promise<void>
   /** Ordered patches already present in the immutable image. */
   readonly imagePatches?: readonly string[]
+  /** Require the exact audited composition packaged in this trusted immutable image. */
+  readonly auditDeployment?: { readonly image: string; readonly dshBin: string; readonly imagePatches: readonly string[] }
   readonly turnTimeoutMs?: number
   readonly timeouts?: DshTimeouts
 }
@@ -28,8 +30,22 @@ export class DockerDshSdkTextEvaluator implements TaskEvaluatorPort<ModelDriverP
     if (options.turnTimeoutMs !== undefined && (!Number.isSafeInteger(options.turnTimeoutMs) || options.turnTimeoutMs < 1 || options.turnTimeoutMs > 4_294_967_295)) {
       throw new Error('dsh-sdk: invalid turn timeout')
     }
+    const auditDeployment = options.auditDeployment
+    if (auditDeployment !== undefined && (
+      !/^sha256:[a-f0-9]{64}$/.test(auditDeployment.image)
+      || auditDeployment.image !== options.isolation.image
+      || auditDeployment.dshBin !== options.dshBin
+      || auditDeployment.imagePatches.length === 0
+      || auditDeployment.imagePatches.length !== options.imagePatches?.length
+      || auditDeployment.imagePatches.some((path, index) => path !== options.imagePatches?.[index])
+    )) {
+      throw new Error('dsh-sdk: audited deployment does not match the pinned image, entry or patches')
+    }
     this.options = {
       ...options, isolation: Object.freeze({ ...options.isolation }),
+      ...(auditDeployment === undefined ? {} : { auditDeployment: Object.freeze({
+        ...auditDeployment, imagePatches: Object.freeze([...auditDeployment.imagePatches]),
+      }) }),
       ...(options.imagePatches === undefined ? {} : { imagePatches: Object.freeze([...options.imagePatches]) }),
       ...(options.timeouts === undefined ? {} : { timeouts: Object.freeze({ ...options.timeouts }) }),
     }
@@ -41,6 +57,7 @@ export class DockerDshSdkTextEvaluator implements TaskEvaluatorPort<ModelDriverP
       version: 'docker-dsh-sdk-text-v1', isolation: this.options.isolation, dshBin: this.options.dshBin,
       imagePatches: this.options.imagePatches ?? [], turnTimeoutMs: this.options.turnTimeoutMs ?? null,
       timeouts: this.options.timeouts ?? null,
+      ...(this.options.auditDeployment === undefined ? {} : { auditDeployment: this.options.auditDeployment }),
     })
   }
 
@@ -73,13 +90,16 @@ export class DockerDshSdkTextEvaluator implements TaskEvaluatorPort<ModelDriverP
       if (!Number.isSafeInteger(total)) throw new Error('dsh-sdk: invalid token total')
       cost = { unit: 'tokens', total, modelCalls: turn.modelCalls, complete: false }
       if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority was revoked')
+      const policyAudit = this.options.auditDeployment === undefined ? undefined
+        : await runtime.readEvaluationAudit(turn.sessionId, signal)
+      if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority was revoked')
       await runtime.close()
       runtime = undefined
       signal.throwIfAborted()
       const verification = await evaluateTaskInVerifierChild(definition, { text: turn.finalResponse }, { signal })
       signal.throwIfAborted()
       if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority was revoked')
-      return { cost, verification, usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } }
+      return { cost, verification, ...(policyAudit === undefined ? {} : { policyAudit }), usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } }
     } catch (error) {
       failure = error
       throw new DshSdkEvaluationError(error, cost)

@@ -152,3 +152,49 @@ real('evaluates and verifies a text task through the confined published SDK', as
   expect(spawnSync(executable!, ['--host', endpoint, 'inspect', reserved], { stdio: 'ignore' }).status).not.toBe(0)
   expect(evaluator.fingerprint()).not.toBe(new DockerDshSdkTextEvaluator({ ...options, imagePatches: [] }).fingerprint())
 }, 300_000)
+
+it('requires audit deployment to match the exact immutable runtime and ordered policy patches', () => {
+  const image = 'sha256:' + 'a'.repeat(64)
+  const imagePatches = ['/opt/alaira/model.patch.yml', '/opt/alaira/audit.patch.yml']
+  const options = { isolation: { executable: 'docker', image }, dshBin: bin, imagePatches, reserve() {} }
+  const auditDeployment = { image, dshBin: bin, imagePatches }
+  const audited = new DockerDshSdkTextEvaluator({ ...options, auditDeployment })
+  const standard = new DockerDshSdkTextEvaluator(options)
+  expect(audited.fingerprint()).not.toBe(standard.fingerprint())
+  const initial = audited.fingerprint()
+  imagePatches.reverse()
+  expect(audited.fingerprint()).toBe(initial)
+  expect(() => new DockerDshSdkTextEvaluator({ ...options, imagePatches: [...imagePatches].reverse(),
+    auditDeployment })).toThrow('does not match the pinned image, entry or patches')
+  expect(() => new DockerDshSdkTextEvaluator({ ...options, auditDeployment: { ...auditDeployment, image: 'latest' } }))
+    .toThrow('does not match the pinned image, entry or patches')
+  expect(() => new DockerDshSdkTextEvaluator({ ...options, auditDeployment: { ...auditDeployment, dshBin: '/opt/alaira/other.mjs' } }))
+    .toThrow('does not match the pinned image, entry or patches')
+  expect(() => new DockerDshSdkTextEvaluator({ ...options, imagePatches: [], auditDeployment: { ...auditDeployment, imagePatches: [] } }))
+    .toThrow('does not match the pinned image, entry or patches')
+})
+
+it.skipIf(!executable || !process.env.ALAIRA_AUDITED_SDK_DOCKER_IMAGE)(
+  'reads the scoped R2 result through the pinned, network-disabled SDK container', async () => {
+    const auditedImage = process.env.ALAIRA_AUDITED_SDK_DOCKER_IMAGE!
+    const imagePatches = ['/opt/alaira/dsh/audit.patch.yml']
+    const evaluator = new DockerDshSdkTextEvaluator({
+      isolation: { executable: executable!, image: auditedImage },
+      dshBin: bin,
+      imagePatches,
+      auditDeployment: { image: auditedImage, dshBin: bin, imagePatches },
+      reserve() {},
+    })
+    const task = parseTaskManifest({
+      suite: 'alaira-task-suite', suiteVersion: '1.0.0', id: 'pinned-audit', version: '1.0.0',
+      title: 'Check isolated policy readback', modality: 'text', input: { instructions: 'Return the fixture response.', fixtures: {} },
+      verifier: { kind: 'exact-text', expected: 'audit fixture' }, metric: { name: 'fixture', unit: 'ratio' }, requires: ['text'],
+    }, 'pinned-audit-fixture')
+    const driver = { metadata: { apiVersion: 1, id: 'fixture', kind: 'model', tools: 'declarative',
+      implementation: { name: 'fixture', version: '1' } } } as const
+    const result = await evaluator.evaluate(task, driver, route, { signal: AbortSignal.timeout(30_000), alive: () => true })
+    expect(result.verification.status).toBe('pass')
+    expect(result.policyAudit).toEqual({ state: 'complete', violations: 0 })
+    expect(result.cost.complete).toBe(false)
+  }, 60_000,
+)
