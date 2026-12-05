@@ -16,7 +16,9 @@ cp apps/cli/src/sdk-source.cordis.patch.yml "$destination/sdk/private-model-fixt
 cat > "$destination/sdk/bin.mjs" <<'ENTRY'
 process.env.TSX_TSCONFIG_PATH = '/opt/alaira/dsh/apps/cli/tsconfig.json'
 await import('./node_modules/tsx/dist/esm/index.mjs')
-await import('./apps/cli/src/bin.ts')
+// The source CLI auto-runs only when it is the process entrypoint.
+const { runCli } = await import('./apps/cli/src/bin.ts')
+await runCli()
 ENTRY
 cat > "$destination/sdk/audit.patch.yml" <<'PATCH'
 - id: sdk-jsonrpc-server
