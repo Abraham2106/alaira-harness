@@ -545,3 +545,62 @@ it('awaits completion observers and cannot skip audit when another observer thro
   expect((await pending).isError).toBe(true)
   expect((await f.ctx.alairaAudit.read()).filter(record=>record.fact.action==='echo'&&record.fact.phase==='outcome')).toHaveLength(1)
 })
+
+it('reconciles the exact evaluation lease and counts real tool denials once',async()=>{
+  const f=await setup('read-only','never'),evaluation=nonLocal(f,'evaluation')
+  await evaluation.admit()
+  const policy=f.ctx.alairaToolPolicy,session=f.agent.session.id
+  expect(await policy.readEvaluationAudit(session,{ ...evaluation.authority })).toBeUndefined()
+  expect(await policy.readEvaluationAudit(SessionId('other'),evaluation.authority)).toBeUndefined()
+  expect((await f.invoke()).isError).toBe(false)
+  evaluation.authorize.mockResolvedValue(false)
+  expect((await f.invoke()).isError).toBe(true)
+  expect(f.body).toHaveBeenCalledOnce()
+  expect(await policy.readEvaluationAudit(session,evaluation.authority)).toEqual({
+    state:'reconciled',violations:1,completedModelStreams:0,settledTools:2,
+  })
+  evaluation.lifetime.abort()
+  expect(await policy.readEvaluationAudit(session,evaluation.authority)).toBeUndefined()
+})
+
+it('returns no evaluation audit when the trusted ledger read fails',async()=>{
+  const f=await setup('read-only','never'),evaluation=nonLocal(f,'evaluation')
+  await evaluation.admit()
+  const policy=f.ctx.alairaToolPolicy,session=f.agent.session.id
+  vi.spyOn(f.ctx.alairaAudit,'read').mockRejectedValueOnce(new Error('synthetic read failure'))
+  expect(await policy.readEvaluationAudit(session,evaluation.authority)).toBeUndefined()
+  expect(await policy.readEvaluationAudit(session,evaluation.authority)).toBeUndefined()
+  expect((await f.invoke()).isError).toBe(true)
+  expect(f.body).not.toHaveBeenCalled()
+})
+
+it('admits one fresh local-carrier evaluation without making it an owner',async()=>{
+  const f=await setup('read-only','never'),policy=f.ctx.alairaToolPolicy
+  const signal=new AbortController().signal
+  const authority:SessionAuthority={
+    actor:brandString<AuditActorId>('local-evaluation'),origin:'evaluation',signal,
+    alive:()=>true,authorize:async()=>true,
+  }
+  const lease=await policy.admitEvaluation(f.agent,authority)
+  await expect(policy.admitEvaluation(f.agent,authority)).rejects.toThrow('Fresh live evaluation Agent')
+  await expect(f.admit()).rejects.toThrow('Session authority cannot be replaced')
+  expect((await f.invoke()).isError).toBe(false)
+  expect(await lease.readAudit()).toEqual({ state:'reconciled',violations:0,completedModelStreams:0,settledTools:1 })
+  lease.revoke()
+  lease.revoke()
+  expect(await lease.readAudit()).toBeUndefined()
+  expect((await f.invoke()).isError).toBe(true)
+  expect(f.body).toHaveBeenCalledOnce()
+})
+
+it('does not let local-carrier evaluation inherit owner authority or admit a detached agent',async()=>{
+  const f=await setup('read-only','never'),policy=f.ctx.alairaToolPolicy
+  const signal=new AbortController().signal
+  const authority:SessionAuthority={
+    actor:brandString<AuditActorId>('local-evaluation'),origin:'remote',signal,
+    alive:()=>true,authorize:async()=>true,
+  }
+  await expect(policy.admitEvaluation(f.agent,authority)).rejects.toThrow('Fresh live evaluation Agent')
+  await f.admit()
+  await expect(policy.admitEvaluation(f.agent,{...authority,origin:'evaluation'})).rejects.toThrow('Fresh live evaluation Agent')
+})

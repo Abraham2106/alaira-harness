@@ -70,10 +70,21 @@ async function durablePromptContent(ctx: Context, blocks: SessionPromptParams['c
     : block)
 }
 
+/** Host-only policy capability for a fresh, single-turn SDK evaluation. */
+export interface SdkEvaluationPolicy {
+  /** Admit the actual Agent before evaluation input enters its inbox. */
+  admit(agent: Agent): Promise<{
+    readAudit(): Promise<{ state: 'reconciled' | 'incomplete'; violations: number; completedModelStreams: number; settledTools: number } | undefined>
+    revoke(): void
+  }>
+}
+
 /** Deployment-specific status mapping for SDK turn and subagent outcomes. */
 export interface HarnessSdkJsonRpcServerOptions {
   /** Report max-token termination as an accepted result instead of an infrastructure error. */
   maxTokensAsSuccess?: boolean
+  /** Installed only by the trusted deployment, not by initialize or the model. */
+  evaluationPolicy?: SdkEvaluationPolicy
 }
 
 function successStatus(reason: string, options: HarnessSdkJsonRpcServerOptions): 'ok' | 'error' {
@@ -103,8 +114,19 @@ export class HarnessSdkJsonRpcServer {
   private shutdownTask: Promise<Record<string, never>> | undefined
   private shuttingDown = false
   private initialized = false
+  private auditedInitialization = false
   private approvalRequests = false
   private readonly lifetime = new AbortController()
+  private evaluation: {
+    sessionId: string
+    lease?: Awaited<ReturnType<SdkEvaluationPolicy['admit']>>
+    messageId?: string
+    accepted: boolean
+    modelResults: number
+    toolResults: number
+    modelAttempts: number
+    terminal: 'none' | 'completed' | 'failed'
+  } | undefined
   private readonly userQuestions: SdkUserQuestionBridge
   private readonly initialization = Promise.withResolvers<void>()
   /** Restored by a reminder and available for the client's first resume. */
@@ -142,6 +164,7 @@ export class HarnessSdkJsonRpcServer {
     this.userQuestions = new SdkUserQuestionBridge(ctx, transport, agent =>
       this.sessions.get(agent.session.id)?.handle.agent === agent)
     this.disposers.push(ctx.on('schedule/resolve-agent', async (sessionId) => {
+      if (this.options.evaluationPolicy) throw new Error('Scheduled restoration is unavailable in audited SDK runs')
       // Startup delivery must wait for the SDK model route and output limit.
       await this.initialization.promise
       if (this.shuttingDown) throw new Error('SDK server is shutting down')
@@ -163,6 +186,18 @@ export class HarnessSdkJsonRpcServer {
     }))
     this.disposers.push(ctx.on('session/event', (session, event) => {
       const record = this.sessions.get(session.id)
+      const evaluation = this.evaluation
+      if (evaluation?.sessionId === session.id && record?.handle.agent.session === session) {
+        if (event.type === 'agent/inbox/spliced' && event.data.inserted.some(message => message.id === evaluation.messageId)) {
+          evaluation.accepted = true
+        }
+        if (evaluation.accepted && event.type === 'assistant/message') evaluation.modelResults++
+        if (evaluation.accepted && event.type === 'assistant/attempt') evaluation.modelAttempts++
+        if (evaluation.accepted && event.type === 'tool/result') evaluation.toolResults++
+        if (evaluation.accepted && event.type === 'turn/end') {
+          evaluation.terminal = evaluation.terminal === 'none' && event.data.reason.kind === 'completed' ? 'completed' : 'failed'
+        }
+      }
       if (event.type === 'turn/end' && record?.handle.agent.session === session
         && record.failure !== undefined && event.seq >= record.failure.atOffset) {
         record.failure = undefined
@@ -213,6 +248,22 @@ export class HarnessSdkJsonRpcServer {
    * @returns server identity for the handshake.
    */
   async initialize(params: InitializeParams): Promise<InitializeResult> {
+    if (!this.options.evaluationPolicy) return this.initializeRoute(params)
+    if (this.initialized || this.auditedInitialization || this.shuttingDown) {
+      throw new Error('Audited SDK route cannot be initialized again')
+    }
+    this.auditedInitialization = true
+    try {
+      return await this.initializeRoute(params)
+    } finally {
+      this.auditedInitialization = false
+    }
+  }
+
+  private async initializeRoute(params: InitializeParams): Promise<InitializeResult> {
+    if (this.options.evaluationPolicy && (params.approvalRequests === true || params.capabilities?.userQuestions === true)) {
+      throw new Error('Interactive approval and questions are unavailable in audited SDK runs')
+    }
     if (params.approvalRequests !== undefined && typeof params.approvalRequests !== 'boolean') {
       throw new TypeError('initialize approvalRequests must be a boolean')
     }
@@ -242,6 +293,7 @@ export class HarnessSdkJsonRpcServer {
       ...reasoningEffort === undefined ? {} : { reasoningEffort },
       ...params.maxTokens === undefined ? {} : { maxTokens: params.maxTokens },
     })
+    if (this.options.evaluationPolicy) this.lifetime.signal.throwIfAborted()
     this.cwd = cwd
     this.provider = provider
     this.model = model
@@ -261,6 +313,15 @@ export class HarnessSdkJsonRpcServer {
    */
   async prompt(params: SessionPromptParams): Promise<SessionPromptResult> {
     if (!this.initialized) throw new Error('SDK server is not initialized')
+    const evaluationPolicy = this.options.evaluationPolicy
+    if (evaluationPolicy) {
+      if (this.evaluation !== undefined || params.contentBlocks.some(block => block.type !== 'text')) {
+        throw new Error('Audited SDK runs accept only one text prompt')
+      }
+      this.evaluation = {
+        sessionId: params.sessionId, accepted: false, terminal: 'none', modelResults: 0, toolResults: 0, modelAttempts: 0,
+      }
+    }
     const rec = await this.getOrCreateSession(params.sessionId)
     this.lifetime.signal.throwIfAborted()
     // An agent-loop-only reload disposes the loop's agents while this record
@@ -276,8 +337,41 @@ export class HarnessSdkJsonRpcServer {
       content,
       source: { kind: 'user' },
     })
-    rec.handle.agent.followup(message)
+    const evaluation = this.evaluation
+    if (evaluation && evaluationPolicy) {
+      const lease = await evaluationPolicy.admit(rec.handle.agent)
+      try {
+        this.lifetime.signal.throwIfAborted()
+        this.assertLiveAgent(rec, params.sessionId)
+        evaluation.lease = lease
+        evaluation.messageId = message.id
+        rec.handle.agent.followup(message)
+      } catch (error) {
+        lease.revoke()
+        throw error
+      }
+    } else {
+      rec.handle.agent.followup(message)
+    }
     return { messageId: message.id }
+  }
+
+  private async evaluationAudit(sessionId: string) {
+    const evaluation = this.evaluation
+    if (!evaluation || evaluation.sessionId !== sessionId || !evaluation.lease) {
+      throw new Error('No audit is available for this SDK evaluation')
+    }
+    await this.wait({ sessionId })
+    this.lifetime.signal.throwIfAborted()
+    const observations = await evaluation.lease.readAudit()
+    this.lifetime.signal.throwIfAborted()
+    return {
+      state: evaluation.terminal === 'completed' && observations?.state === 'reconciled'
+        && evaluation.modelAttempts === 0 && evaluation.modelResults > 0
+        && observations.completedModelStreams === evaluation.modelResults && observations.settledTools === evaluation.toolResults
+        ? 'complete' : 'incomplete',
+      violations: observations?.violations ?? 0,
+    }
   }
 
   /**
@@ -452,6 +546,7 @@ export class HarnessSdkJsonRpcServer {
   private async performShutdown(): Promise<Record<string, never>> {
     this.shuttingDown = true
     this.lifetime.abort(new Error('SDK server is shutting down'))
+    this.evaluation?.lease?.revoke()
     this.userQuestions.close()
     this.initialization.resolve()
     const pendingCreations = [...this.sessionCreations.values()]
@@ -497,7 +592,15 @@ export class HarnessSdkJsonRpcServer {
    * @returns the handler's result, to be serialized as the response.
    */
   async handleRequest(method: string, params: Record<string, unknown> | undefined): Promise<unknown> {
+    if (this.options.evaluationPolicy && !['initialize', 'session/prompt', 'session/audit', 'shutdown'].includes(method)) {
+      throw new Error('Method unavailable in an audited SDK run')
+    }
     switch (method) {
+      case 'session/audit': {
+        if (!this.options.evaluationPolicy || typeof params?.sessionId !== 'string'
+          || Object.keys(params).some(key => key !== 'sessionId')) throw new Error('Evaluation audit is unavailable')
+        return this.evaluationAudit(params.sessionId)
+      }
       case 'initialize':
         return this.initialize(params as unknown as InitializeParams)
       case 'session/prompt':

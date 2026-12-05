@@ -13,6 +13,7 @@ import type { RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import type { GenerateOptions,StreamChunk } from '@deepseek-ai/dsh-llm'
 import type {} from '@deepseek-ai/dsh-subagent'
+import { reconcileEvaluationAudit, type EvaluationAuditSnapshot } from './evaluation-audit.ts'
 
 /** Host-owned effect classification; a label never certifies native confinement. */
 export type ToolEffect='read-only'|'workspace-write'|'network'|'process'|'admin'
@@ -44,6 +45,14 @@ export interface SessionAuthority {
  * @returns ephemeral authority, or undefined to deny admission.
  */
 export type SessionAdmission=(session:SessionId,invocation:RemoteInvocation)=>Promise<SessionAuthority|undefined>
+/** In-process access limited to the evaluation admitted by this lease. */
+export interface EvaluationPolicyLease {
+  /** Read content-free observations while the lease is live. */
+  readAudit():Promise<EvaluationAuditSnapshot|undefined>
+  /** Revoke this session's executable permission. Safe to call more than once. */
+  revoke():void
+}
+
 interface Admission { kind:string;resolve:SessionAdmission;lifetime:AbortController }
 interface LiveAuthority { source:Admission;value:SessionAuthority }
 interface Config {
@@ -150,6 +159,10 @@ export class ToolPolicy extends Service {
    * @returns disposer withdrawing the provider and invalidating its retained leases.
    */
   registerAdmission(kind:string,resolve:SessionAdmission):()=>void{
+    return this.installAdmission(kind,resolve).dispose
+  }
+
+  private installAdmission(kind:string,resolve:SessionAdmission):{ entry:Admission;dispose:()=>void }{
     if(kind==='owner'||!kind||this.admissions.has(kind))throw new Error('Invalid or duplicate admission provider')
     const entry:Admission={ kind,resolve,lifetime:new AbortController() }
     const dispose=this.ctx.effect(()=>{
@@ -164,7 +177,56 @@ export class ToolPolicy extends Service {
         }
       }
     },'tool-policy admission provider')
-    return()=>{void dispose()}
+    const withdraw=()=>{entry.lifetime.abort();void dispose()}
+    return { entry,dispose:withdraw }
+  }
+
+  /**
+   * Admit a fresh evaluation Agent immediately before a trusted local carrier queues input.
+   * @param agent - Live Agent obtained from the local registry, not an id received as authority.
+   * @param authority - Host-owned evaluation lease; its authorization must enforce exact-call confinement.
+   * @returns A scoped audit reader and revocation handle. No RPC, owner grant, or restore path is registered.
+   */
+  async admitEvaluation(agent:Agent,authority:SessionAuthority):Promise<EvaluationPolicyLease>{
+    const session=agent.session.id
+    const admit=this.admissionTail.then(async()=>{
+      await this.ready
+      if(!this.healthy||authority.origin!=='evaluation'||this.bindings.has(session)
+        ||this.owner.get('agents')?.get(agent.id)!==agent||agent.session.header.origin==='subagent'){
+        throw new Error('Fresh live evaluation Agent is required')
+      }
+      const { entry,dispose }=this.installAdmission('host-eval-'+randomUUID(),async()=>undefined)
+      const live={ source:entry,value:authority }
+      try{
+        await this.bindAuthority(session,live)
+        if(this.owner.get('agents')?.get(agent.id)!==agent)throw new Error('Evaluation Agent was detached during admission')
+        return { readAudit:()=>this.readEvaluationAudit(session,authority),revoke:dispose }
+      }catch(error){dispose();throw error}
+    })
+    this.admissionTail=admit.then(()=>{},()=>{})
+    return admit
+  }
+
+  /**
+   * Read content-free ledger observations for the exact live evaluation lease.
+   * @param session - Session admitted by the host.
+   * @param authority - The same in-process lease object returned by the admission provider.
+   * @returns Reconciled observations or undefined for an absent, revoked, or unhealthy audit source.
+   * A reconciled result alone is not coverage: a trusted caller must also certify the run's dispatch and terminal state.
+   */
+  async readEvaluationAudit(session:SessionId,authority:SessionAuthority):Promise<EvaluationAuditSnapshot|undefined>{
+    await this.ready
+    const live=this.authorities.get(session)
+    if(!this.healthy||!live||live.value!==authority||authority.origin!=='evaluation'||!this.alive(live))return undefined
+    try{
+      const records=await this.owner.alairaAudit.read()
+      if(!this.healthy||this.authorities.get(session)!==live||!this.alive(live))return undefined
+      return reconcileEvaluationAudit(records,{ session,actor:authority.actor,policy:this.config.revision })
+    }catch(error){
+      this.healthy=false
+      this.owner.logger.error('Evaluation audit read failed')
+      return undefined
+    }
   }
 
   private async admit(session:SessionId,invocation:RemoteInvocation|undefined):Promise<void>{
@@ -181,16 +243,19 @@ export class ToolPolicy extends Service {
     const source=this.admissions.get(principalKind)
     if(!source)throw new Error('Remote admission is not enabled until its transport policy is available')
     const value=await source.resolve(session,invocation),authority=value?{ source,value }:undefined
-    if(!authority||!this.alive(authority)){
-      throw new Error('Non-local admission is unavailable')
-    }
+    if(!authority)throw new Error('Non-local admission is unavailable')
     invocation.signal.throwIfAborted()
     invocation.peer.signal.throwIfAborted()
+    await this.bindAuthority(session,authority)
+  }
+
+  private async bindAuthority(session:SessionId,authority:LiveAuthority):Promise<void>{
+    if(!this.alive(authority))throw new Error('Non-local admission is unavailable')
     await this.bind(session,{ actor:authority.value.actor,origin:authority.value.origin })
     if(!this.alive(authority))throw new Error('Non-local admission expired')
     this.revocations.get(session)?.[Symbol.dispose]()
     this.authorities.set(session,authority)
-    const signal=AbortSignal.any([authority.value.signal,source.lifetime.signal])
+    const signal=AbortSignal.any([authority.value.signal,authority.source.lifetime.signal])
     this.revocations.set(session,addAbortListener(signal,()=>{
       if(this.authorities.get(session)===authority){
         try{this.owner.get('agents')?.get(session)?.cancel({ kind:'hook',reason:'Non-local authority revoked' })}

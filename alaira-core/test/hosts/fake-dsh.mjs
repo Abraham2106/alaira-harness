@@ -23,6 +23,7 @@ createInterface({ input: process.stdin }).on('line', (line) => {
     return send({ id, result: { serverInfo: { name: 'deepseek-harness-sdk-runtime', version: 'fake-1' } } })
   }
   if (method === 'shutdown') { send({ id, result: {} }); return process.exit(0) }
+  if (method === 'session/audit' && Object.hasOwn(script, 'audit')) return send({ id, result: script.audit })
   if (method !== 'session/prompt') return send({ id, error: { code: -32601, message: 'method not found' } })
   const { sessionId } = params
   const prompt = params.contentBlocks?.[0]?.text

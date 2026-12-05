@@ -25,6 +25,8 @@ The awaited `tools/settled` observation records missing refusal outcomes even wh
 
 Model streams observed through `llm/stream` also commit a decision before dispatch and a correlated terminal outcome. Route identifiers are hashed; prompts, responses and provider error messages are excluded. The live initiating Agent supplies attribution, never a request-supplied session ID. Unadmitted or expired non-local Agent requests fail closed. Agentless host calls are explicitly attributed as unknown. Error finish chunks are failures; an unterminated stream is unavailable and requires reconciliation. Middleware that short-circuits before this observer and trusted plugins outside the service are not covered.
 
+Host consumers can read content-free reconciliation for a live evaluation through `readEvaluationAudit`, using the exact in-process lease admitted for that session. The result does not expose records, arguments or prompts. Reconciled records alone do not certify dispatch coverage or that the runtime has stopped. No SDK or remote method is registered by this API.
+
 ## Model Experience
 
 Local in-process descendants inherit the admitted local parent's actor only when the live AgentRegistry confirms runtime ownership and the validated parent catalog contains a continuable edge to that exact child. Header lineage alone grants nothing. Admission is awaited before the child's model request or tool preflight and committed to audit. Remote/evaluation authority is never converted to local authority through this path; their descendants remain unavailable without an explicit provider. Existing delegated sandbox and approval restrictions remain authoritative.
