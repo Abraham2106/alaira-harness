@@ -12,7 +12,7 @@ export type { LineagePanelCardProps } from './LineagePanelCard.tsx'
 export type { LineagePanelFace } from './lineage-panel-controller.ts'
 export type { SelfImprovingLineageLocaleKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'settings.selfImprovingLineage': SelfImprovingLineageLocaleKey
   }

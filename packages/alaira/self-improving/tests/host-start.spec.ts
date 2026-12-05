@@ -14,6 +14,7 @@ import { ExperimentLedger } from '../../experiment-ledger/src/ledger.ts'
 import { GATE_VERSION } from '../../gate/src/gate.ts'
 import { initFixtureGitRepo } from '../../proposer/src/worktree.ts'
 import { parseTaskManifest } from '../../task-suite/src/manifest.ts'
+import { ModelHarnessProfileStore } from '../../userland/src/profile-store.ts'
 import { llmProviderForDriver } from '../src/host-start.ts'
 import {
   buildSelfImprovingCampaignDeps, getMarks, listRounds, runSelfImprovingCampaign,
@@ -370,7 +371,9 @@ it('executes archived overlays, keeps candidate evaluations independent and reop
       expect(rows.every(row => row.state === 'completed' && row.key.profileDigest === evaluated.profileDigest)).toBe(true)
     }
   } finally { evidence.close() }
-  await built.deps.profileStore.withSnapshot(candidateA.profileDigest!, join(root, 'inspect-archive'), async (snapshot) => {
+  const storedProfiles = built.deps.profileStore
+  if (!(storedProfiles instanceof ModelHarnessProfileStore)) throw new Error('Expected a persisted Host profile store')
+  await storedProfiles.withSnapshot(candidateA.profileDigest!, join(root, 'inspect-archive'), async (snapshot) => {
     expect(await readFile(join(snapshot, 'userland/prompts/a.txt'), 'utf8')).toBe('CANDIDATE_A\n')
   })
   expect((await built.deps.hooks.evaluateBaseline()).profileDigest).toBe(baseline.profileDigest)

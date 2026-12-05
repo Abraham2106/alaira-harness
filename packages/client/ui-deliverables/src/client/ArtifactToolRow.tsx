@@ -1,7 +1,7 @@
 /** Keep completed artifacts accessible even if no closing assistant message follows. */
-import { Button, IconDeliverDocRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, IconDeliverDocRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { ToolCallViewProps } from '@deepseek-ai/dsh-client-ui-tool/client'
-import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
+import type { InjectFace, PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type { ArtifactCardsInjected } from './ArtifactCards.tsx'
 import type { NS } from './locales.ts'
 

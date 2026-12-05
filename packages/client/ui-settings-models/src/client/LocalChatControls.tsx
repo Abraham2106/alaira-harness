@@ -1,6 +1,6 @@
 /** Explicit model memory controls beside the existing chat model selector. */
 import { useSyncExternalStore } from 'react'
-import { Button, IconRefreshOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, IconRefreshOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { LocalChatController } from './local-chat-controller.ts'
 import type { LocalModelsKey } from './local-models-copy.ts'
 import css from './LocalChatControls.module.css'

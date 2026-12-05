@@ -13,7 +13,7 @@ import { artifactDefinition } from './artifact-turns.ts'
 import { ArtifactToolRow } from './ArtifactToolRow.tsx'
 import type { DeliverablesKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface ResourceProtocolMap { artifact: readonly ArtifactRevision[] }
 }
 declare module '@deepseek-ai/dsh-client-ui-sidebar-right/client' {

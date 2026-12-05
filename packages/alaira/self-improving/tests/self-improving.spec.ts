@@ -179,7 +179,7 @@ async function fixtureDeps(options: {
   journalPath: string
   ledgerPath: string
   gitRoot: string
-}): Promise<SelfImprovingCampaignDeps> {
+}): Promise<SelfImprovingCampaignDeps & { readonly journal: SelfImprovingJournal }> {
   const manifest = buildSurfaceManifest(loadHarnessProfile(profileInput))
   const ledger = await ExperimentLedger.open(options.ledgerPath, 256)
   onTestFinished(() => { ledger.close() })

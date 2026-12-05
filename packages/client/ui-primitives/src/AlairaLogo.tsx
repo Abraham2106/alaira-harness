@@ -1,4 +1,4 @@
-import type { IconProps } from './icons/props.ts'
+import type { IconProps } from './client/icons/props.ts'
 import { ALAIRA_LOGO_DATA_URL } from './alaira-logo.ts'
 
 /**

@@ -225,7 +225,7 @@ export interface LocalProfilesSnapshot {
     tools: { names: string[] }
   }[]
 }
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface ResourceProtocolMap {
     'alaira-models': LocalSnapshot
     'alaira-catalog': LocalCatalog

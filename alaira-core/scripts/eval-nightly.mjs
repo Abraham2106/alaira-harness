@@ -80,7 +80,7 @@ function runChild(args, options) {
       if (child?.connected && typeof child.send === 'function') {
         try {
           child.send({ type: 'alaira-eval-cancel' })
-        } catch {
+        } catch (_closedIpc) {
           // Continue to the bounded termination fallback if IPC is closing.
         }
       }

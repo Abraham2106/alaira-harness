@@ -1,5 +1,5 @@
 /** Presentational library panel within the existing Harness settings shell. */
-import { Button, Tag, IconPlayOutlineRegular, IconPlusOutlineRegular, IconInfoOutlineRegular, IconTrashOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Tag, IconPlayOutlineRegular, IconPlusOutlineRegular, IconInfoOutlineRegular, IconTrashOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { Dispatch, SetStateAction } from 'react'
 import type { ResourceSnapshot } from '@deepseek-ai/dsh-client-resources/client'
 import type { LocalSnapshot, LocalAssessment, LocalModel } from './local-models-api.ts'

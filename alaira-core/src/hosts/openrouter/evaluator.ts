@@ -36,10 +36,13 @@ export function systemPromptFromPatch(patchPath: string): string {
 /** Artifact for the verifier: text tasks take the reply as is; file tasks take its `files` object. */
 export function artifactFromReply(definition: TaskDefinition, text: string): unknown {
   if (definition.manifest.modality !== 'files') return { text }
+  let parsed: unknown
   try {
-    const parsed: unknown = JSON.parse(text.trim().replace(/^```(?:json)?\s*|\s*```$/g, ''))
-    if (isRecord(parsed) && Object.keys(parsed).length === 1 && isRecord(parsed.files)) return { files: parsed.files }
-  } catch { /* an unparsable reply is verified as text and fails */ }
+    parsed = JSON.parse(text.trim().replace(/^```(?:json)?\s*|\s*```$/g, ''))
+  } catch (_invalidJson) {
+    return { text }
+  }
+  if (isRecord(parsed) && Object.keys(parsed).length === 1 && isRecord(parsed.files)) return { files: parsed.files }
   return { text }
 }
 

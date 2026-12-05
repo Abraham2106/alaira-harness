@@ -314,7 +314,7 @@ export class JsonRpcLineTransport implements JsonRpcTransportPeer {
     this.input.off('data', this.onData)
     this.input.off('end', this.onInputEnd)
     this.failPending(error)
-    try { this.limits?.onFailure(error) } catch { /* Observers cannot reopen a failed transport. */ }
+    try { this.limits?.onFailure(error) } catch (_observerError) { /* Observers cannot reopen a failed transport. */ }
   }
 
   private failPending(error: Error): void {

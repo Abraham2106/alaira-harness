@@ -1,6 +1,6 @@
 /** Register local paths through the authenticated Host; model bytes never traverse the browser. */
 import { useId, useState } from 'react'
-import { Button, IconPlusOutlineRegular, IconPlayOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, IconPlusOutlineRegular, IconPlayOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { LocalModelsKey } from './local-models-copy.ts'
 import css from './LocalModelsSection.module.css'
 

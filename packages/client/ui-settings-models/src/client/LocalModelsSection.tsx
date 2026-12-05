@@ -1,7 +1,7 @@
 /** Local engines, persistent library and online catalogue inside Settings. */
 import { useId, useState } from 'react'
-import { Button, Tag, SegmentedControl, IconRefreshOutlineRegular, IconFollowsystemOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { Button, Tag, SegmentedControl, IconRefreshOutlineRegular, IconFollowsystemOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { InjectFace, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-resources/client'
 import type { LocalModelsKey } from './local-models-copy.ts'
 import { refreshLocalModels, type LocalSnapshot } from './local-models-api.ts'

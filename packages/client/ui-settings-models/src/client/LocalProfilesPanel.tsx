@@ -1,6 +1,6 @@
 /** Saved execution profiles use portable metadata, never a copy of the chat or model weights. */
 import { useId, useState } from 'react'
-import { Button, Tag, IconFollowsystemOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
+import { Button, Tag, IconFollowsystemOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { LocalProfilesSnapshot } from './local-models-api.ts'
 import type { LocalModelsKey } from './local-models-copy.ts'
 import css from './LocalModelsSection.module.css'

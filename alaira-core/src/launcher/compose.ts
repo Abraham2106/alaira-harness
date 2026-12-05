@@ -364,6 +364,6 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     if (!statSync(reportPath).isFile()) throw new Error('alaira run: report not written')
     return { result, campaignDir, manifestDigest, eventsPath, reportPath, profileBefore, profileAfter }
   } finally {
-    for (const close of closers.reverse()) { try { close() } catch { /* best effort */ } }
+    for (const close of closers.reverse()) { try { close() } catch (_closeError) { /* Closing one adapter must not mask the result or skip other closers. */ } }
   }
 }
