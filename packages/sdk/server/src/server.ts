@@ -458,13 +458,17 @@ export class HarnessSdkJsonRpcServer {
 
   private async evaluationAudit(sessionId: string) {
     const evaluation = this.evaluation
-    if (!evaluation || evaluation.sessionId !== sessionId || !evaluation.lease) {
+    const owner = this.sessions.get(sessionId)
+    const lease = evaluation?.lease
+    if (evaluation?.sessionId !== sessionId || !lease || !owner) {
       throw new Error('No audit is available for this SDK evaluation')
     }
     await this.wait({ sessionId })
     this.lifetime.signal.throwIfAborted()
-    const observations = await evaluation.lease.readAudit()
+    this.assertLiveAgent(owner, sessionId)
+    const observations = await lease.readAudit()
     this.lifetime.signal.throwIfAborted()
+    this.assertLiveAgent(owner, sessionId)
     return {
       state: evaluation.terminal === 'completed' && observations?.state === 'reconciled'
         && evaluation.modelAttempts === 0 && evaluation.modelResults > 0

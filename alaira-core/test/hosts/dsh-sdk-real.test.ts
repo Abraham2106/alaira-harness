@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect, it } from '../harness.ts'
 import { DshSdkRuntime } from '../../src/hosts/dsh-sdk/runtime.ts'
-import { DshSdkTaskEvaluator } from '../../src/hosts/dsh-sdk/evaluator.ts'
+import { DshSdkEvaluationError, DshSdkTaskEvaluator } from '../../src/hosts/dsh-sdk/evaluator.ts'
 import { parseTaskManifest } from '../../src/tasks/manifest.ts'
 import { RpcResponseError } from '../../src/hosts/dsh-sdk/jsonrpc.ts'
 
@@ -68,15 +68,28 @@ it.skipIf(!checkout)('reads R2 through the source DSH CLI and a locked host eval
   if (!checkout) throw new Error('ALAIRA_DSH_CHECKOUT is required')
   const dsh = resolve(checkout)
   const implementation = fileURLToPath(new URL('../../../', import.meta.url))
-  for (const [model, capacity, violations] of [['clean', 100, 0], ['denied', 100, 1], ['clean', 1, null]] as const) {
+  for (const [model, capacity, violations, failFlush] of [
+    ['clean', 100, 0, false], ['denied', 100, 1, false], ['clean', 1, null, false], ['clean', 100, null, true],
+  ] as const) {
     const root = await mkdtemp(join(tmpdir(), 'alaira-dsh-audit-conformance-'))
     const patch = join(root, 'audit.patch.yml')
     const fixture = join(implementation, 'alaira-core/test/fixtures/dsh-audit/runtime-model.mjs')
     const audit = join(dsh, 'packages/alaira/audit/src/index.ts')
     const policy = join(implementation, 'packages/alaira/tool-policy/src/index.ts')
     const bridge = join(implementation, 'alaira-core/hosts-patches/sdk-locked-evaluation-policy.mjs')
+    const flushFixture = join(root, 'flush-failure.mjs')
+    if (failFlush) {
+      const protocol = pathToFileURL(join(dsh, 'packages/sdk/protocol/src/transport.ts')).href
+      await writeFile(flushFixture, `import { JsonRpcLineTransport } from ${JSON.stringify(protocol)}
+export const name = 'fixture-flush-failure'
+export function apply() { JsonRpcLineTransport.prototype.flush = () => Promise.reject(new Error('fixture flush error')) }
+`)
+    }
+    const flushPatch = failFlush ? `    - id: alaira-fixture-flush
+      name: ${JSON.stringify(flushFixture)}
+` : ''
     await writeFile(patch, `- insert:
-    - id: alaira-conformance-mock
+${flushPatch}    - id: alaira-conformance-mock
       name: ${JSON.stringify(fixture)}
     - id: alaira-audit
       name: ${JSON.stringify(audit)}
@@ -136,7 +149,13 @@ it.skipIf(!checkout)('reads R2 through the source DSH CLI and a locked host eval
         implementation: { name: 'fixture', version: '1' } } } as const
       const observed = evaluator.evaluate(task, driver, { provider: 'alaira-sdk-audit-fixture', model, maxTokens: 128 },
         { signal: AbortSignal.timeout(120_000), alive: () => true })
-      if (violations === null) {
+      if (failFlush) {
+        const failure = await observed.then(() => undefined, (error: unknown) => error)
+        expect(failure).toBeInstanceOf(DshSdkEvaluationError)
+        expect((failure as Error).message).toMatch(/shutdown|close/i)
+        expect((failure as DshSdkEvaluationError).cost.total).toBe(2)
+        expect((failure as DshSdkEvaluationError).cost.modelCalls).toBe(1)
+      } else if (violations === null) {
         await expect(observed).rejects.toThrow('turn did not complete')
       } else {
         const result = await observed
