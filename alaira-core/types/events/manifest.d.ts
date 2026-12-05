@@ -8,16 +8,16 @@ export declare const RunManifestSchema: import("../schema.ts").Schema<{
         identitySource: string;
         weightsSha256?: string;
     };
+    host: {
+        name: string;
+        version: string;
+        commit?: string;
+    };
     campaignId: string;
     core: {
         version: string;
         commit: string;
         sourceDigest?: string;
-    };
-    host: {
-        name: string;
-        version: string;
-        commit?: string;
     };
     evaluator: {
         version: string;
@@ -33,6 +33,7 @@ export declare const RunManifestSchema: import("../schema.ts").Schema<{
         repetitions: number;
         planDigest: string;
         maxTokens?: number;
+        taskConcurrency?: number;
     };
     profile: {
         baseDigest: string;
@@ -48,6 +49,7 @@ export declare const RunManifestSchema: import("../schema.ts").Schema<{
         version: string;
         rules: string[];
         rho: number;
+        r2AuditCoverage?: "required" | "unavailable";
     };
     exporters: string[];
     loop?: {
@@ -61,8 +63,7 @@ export declare const RunManifestSchema: import("../schema.ts").Schema<{
 export type RunManifest = Infer<typeof RunManifestSchema>;
 /** Canonical SHA-256 of a validated manifest, recorded in reports and preregistration checks. */
 export declare function runManifestDigest(manifest: RunManifest): string;
-/**
- * Validate and write a manifest; refuses to overwrite, so a campaign id has exactly one manifest.
- * @returns The manifest digest.
- */
+/** Only an absent canonical path denotes an uninitialized campaign. */
+export declare function readRunManifest(path: string): Promise<RunManifest | null>;
+/** Publish complete bytes under the canonical name once, without replacing another writer. */
 export declare function writeRunManifest(path: string, manifest: RunManifest): Promise<string>;

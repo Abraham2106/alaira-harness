@@ -1,9 +1,10 @@
 import type { GitSnapshotter } from '../../tasks/git-snapshot.ts';
 import type { EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, ModelMeteringEvidence, ModelTokenCost, TaskEvaluationResultPort, TaskEvaluatorPort } from '../../tasks/ports.ts';
 import type { CandidateArtifact, TaskDefinition } from '../../tasks/types.ts';
+import { type DshIsolatedAuditDeployment } from './isolated-audit.ts';
 import { type DshLaunch, type DshTimeouts } from './runtime.ts';
 /** Version of this evaluator's observable behaviour; bump it when prompts, capture or accounting change. */
-export declare const DSH_SDK_EVALUATOR_VERSION = "dsh-sdk-evaluator-v6";
+export declare const DSH_SDK_EVALUATOR_VERSION = "dsh-sdk-evaluator-v12";
 export interface DshSdkEvaluatorOptions {
     /** Runtime launch without a home; each evaluation gets its own empty home. */
     readonly launch: Omit<DshLaunch, 'dshHome'>;
@@ -14,16 +15,22 @@ export interface DshSdkEvaluatorOptions {
     readonly timeouts?: DshTimeouts;
     /** Required for `git-snapshot` tasks; without it they are reported unsupported. */
     readonly git?: GitSnapshotter;
+    /** Host-only: the caller has pinned a restricted SDK deployment. Never set by the candidate. */
+    readonly readPolicyAudit?: true;
+    /** Host-only audit composition, one private policy database per independent job. */
+    readonly isolatedAudit?: DshIsolatedAuditDeployment;
     /**
      * Evaluation overlay that disables every delegation path (H2.4), applied last so no candidate patch can re-enable
      * it. Only with it can the root session's usage be the complete cost; without it cost stays marked incomplete.
-     * Its content digest enters the fingerprint. See `hosts-patches/evaluation-no-delegation.cordis.patch.yml`.
+     * It must be a self-contained host overlay. Its exact bytes are captured once and enter the fingerprint. See `hosts-patches/evaluation-no-delegation.cordis.patch.yml`.
      */
     readonly noDelegationPatch?: string;
 }
 /** Per-evaluation options: the candidate harness as patch files applied above the launch's own patches. */
 export interface DshSdkEvaluateOptions {
     readonly patches?: readonly string[];
+    /** Immutable prompt-only patch projected from verified profile bytes; mutually exclusive with paths. */
+    readonly canonicalProfilePatch?: string;
     /** Host-only copy of the output, captured once before verification. */
     readonly onArtifact?: (artifact: CandidateArtifact) => void;
 }
@@ -34,10 +41,13 @@ export declare class DshSdkEvaluationError extends Error {
     constructor(cause: unknown, cost: ModelTokenCost, metering?: ModelMeteringEvidence);
 }
 export declare class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, DshSdkEvaluateOptions> {
+    #private;
+    readonly concurrentSessionIsolation?: true;
     private readonly options;
-    private readonly noDelegationDigest;
     constructor(options: DshSdkEvaluatorOptions);
-    /** Digest of everything that defines how this evaluator behaves, excluding the candidate patches. */
+    /** Digest of launch parameters and pinned host overlay; not a transitive binary attestation.
+     * The runtime environment can contain secrets and is intentionally excluded from receipts.
+     */
     fingerprint(): string;
     evaluate(definition: TaskDefinition, _driver: ModelDriverPort, request: EvaluationRequestPort, authority: EvaluationAuthorityPort, options?: DshSdkEvaluateOptions): Promise<TaskEvaluationResultPort>;
 }

@@ -111,3 +111,67 @@ it('requires an explicit rollback transition and consumption before recording a 
   ledger.appendCandidate(rollback)
   expect(ledger.read().at(-1)?.payload).toEqual({ kind: 'candidate', entry: rollback })
 })
+
+it('revalidates write tips after another connection appends or corrupts an older row', async () => {
+  const { ledger, open, path } = await setup()
+  const first = ledger.appendCandidate(entry)
+  const other = await open()
+  const second = other.appendCandidate({ ...entry, candidateId:'other' })
+  expect(() => ledger.appendCandidate(entry, first.digest)).toThrow('tip changed')
+  const third = ledger.appendCandidate(entry, second.digest)
+  expect(third.sequence).toBe(3)
+  const raw = new DatabaseSync(path)
+  try {
+    raw.exec('DROP TRIGGER experiment_no_update')
+    raw.prepare('UPDATE experiment_records SET record = ? WHERE sequence = 1').run('{}')
+    expect(() => ledger.appendCandidate(entry)).toThrow('ledger-untrusted')
+    expect(() => ledger.read()).toThrow('ledger-untrusted')
+    expect(raw.prepare('SELECT COUNT(*) AS total FROM experiment_records').get()?.total).toBe(3)
+  } finally { raw.close() }
+})
+
+it('does not let a returned record or a rejected transaction advance the cached tip', async () => {
+  const { ledger } = await setup(5)
+  const first = ledger.appendCandidate(entry)
+  const currentDigest = first.digest
+  first.digest = zero
+  first.sequence = 4
+  const input={artifactDigest:zero,gateVersion:'other',suiteDigest:zero,metricsDigest:zero}
+  const credential=createHostMarkCredential('cache-rollback')
+  expect(()=>issueAcceptedCandidateMark(credential,ledger,entry,input,currentDigest)).toThrow('gate version mismatch')
+  const second=ledger.appendCandidate(entry,currentDigest)
+  expect(second.sequence).toBe(2)
+  expect(second.previous).toBe(currentDigest)
+})
+
+it('rejects an unexpected insert trigger before it can mutate the retained chain', async () => {
+  const { ledger, path } = await setup()
+  const first=ledger.appendCandidate(entry)
+  const raw=new DatabaseSync(path)
+  try{
+    raw.exec("DROP TRIGGER experiment_no_update; CREATE TRIGGER unexpected AFTER INSERT ON experiment_records BEGIN UPDATE experiment_records SET record='{}' WHERE sequence=1; END;")
+    expect(()=>ledger.appendCandidate(entry,first.digest)).toThrow('unexpected experiment schema')
+    expect(()=>ledger.read()).toThrow('unexpected experiment schema')
+    expect(raw.prepare('SELECT record FROM experiment_records WHERE sequence=1').get()?.record).toBe(JSON.stringify(first))
+  }finally{raw.close()}
+})
+
+it('observes detached committed tips and rejects a witnessed rewind', async () => {
+  const { ledger, open, path }=await setup()
+  const first=ledger.appendCandidate(entry)
+  const external=await open()
+  const second=external.appendCandidate({...entry,candidateId:'next'})
+  expect(ledger.readTip()).toEqual({sequence:2,digest:second.digest})
+  expect(()=>ledger.appendVerificationMarkPayload({artifactDigest:zero,gateVersion:'gamma-1',
+    suiteDigest:zero,metricsDigest:zero,ledgerSequence:2},first.digest)).toThrow('tip changed')
+  const raw=new DatabaseSync(path)
+  try {
+    raw.exec(`BEGIN IMMEDIATE;
+      DROP TRIGGER experiment_no_delete;
+      DELETE FROM experiment_records WHERE sequence=2;
+      CREATE TRIGGER experiment_no_delete BEFORE DELETE ON experiment_records BEGIN
+        SELECT RAISE(ABORT,'experiment records are append-only'); END;
+      COMMIT;`)
+    expect(()=>ledger.readTip()).toThrow('observed experiment prefix truncated')
+  } finally { raw.close() }
+})

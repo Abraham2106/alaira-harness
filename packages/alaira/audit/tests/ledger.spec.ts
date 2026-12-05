@@ -30,11 +30,13 @@ it('retains append order across two real connections and reopening without chang
   const { ledger,open }=await setup(),other=await open()
   const first=ledger.append(fact)
   other.append({ ...fact,phase:'outcome',result:'success' })
-  expect(other.read()).toEqual([first,expect.objectContaining({ sequence:2,previous:first.digest })])
+  const second=expect.objectContaining({ sequence:2,previous:first.digest })
+  const third=ledger.append({ ...fact,operation:brandString<AuditOperationId>('operation-2') })
+  expect(other.read()).toEqual([first,second,third])
   ledger.close();other.close()
   const restored=await open()
   expect(restored.read()[0]).toEqual(first)
-  expect(restored.read()).toHaveLength(2)
+  expect(restored.read()).toHaveLength(3)
 })
 
 it('rejects SQL update/delete and preserves a decision without inventing a completed outcome',async()=>{
@@ -91,4 +93,34 @@ it('detects a changed retained fact even if an external administrator bypasses t
       .run(JSON.stringify({ ...record,fact:{ ...fact,result:'deny' } }))
   }finally{db.close()}
   await expect(open()).rejects.toThrow('integrity check failed')
+})
+
+it('does not reuse a cached prefix when a second connection appends or when retained history rewinds',async()=>{
+  const { ledger,path,open }=await setup(),other=await open()
+  const first=ledger.append(fact)
+  const second=other.append({ ...fact,phase:'outcome',result:'success' })
+  expect(ledger.read()).toEqual([first,second])
+  const db=new DatabaseSync(path)
+  try {
+    db.exec(`BEGIN IMMEDIATE;
+      DROP TRIGGER audit_no_delete;
+      DELETE FROM audit_records WHERE sequence=2;
+      CREATE TRIGGER audit_no_delete BEFORE DELETE ON audit_records BEGIN
+        SELECT RAISE(ABORT,'audit records are append-only'); END;
+      COMMIT;`)
+    expect(()=>ledger.append({ ...fact,result:'deny' })).toThrow('observed prefix truncated')
+    expect(db.prepare('SELECT count(*) AS count FROM audit_records').get()?.count).toBe(1)
+  } finally { db.close() }
+})
+
+it('refuses another append when the trusted schema changes while the connection is open',async()=>{
+  const { ledger,path }=await setup()
+  ledger.append(fact)
+  const db=new DatabaseSync(path)
+  try{
+    db.exec('DROP TRIGGER audit_no_update')
+    expect(()=>ledger.read()).toThrow('Unexpected audit ledger schema')
+    expect(()=>ledger.append(fact)).toThrow('Unexpected audit ledger schema')
+    expect(db.prepare('SELECT count(*) AS count FROM audit_records').get()?.count).toBe(1)
+  }finally{db.close()}
 })

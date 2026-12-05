@@ -8,8 +8,9 @@ import { expect, it, onTestFinished } from '../harness.ts'
 import { parseLauncherConfig } from '../../src/launcher/config.ts'
 import { acquireGpuLock, GpuLockError } from '../../src/launcher/gpu-lock.ts'
 import { main } from '../../src/launcher/main.ts'
-import { runCampaignFromConfig } from '../../src/launcher/compose.ts'
+import { runCampaignFromConfig, type CampaignRunSeams } from '../../src/launcher/compose.ts'
 import { profileContains, ScriptedTaskEvaluator } from '../contracts/doubles.ts'
+import { ModelHarnessProfileStore } from '../../src/userland/profile-store.ts'
 import { parseEventLog, reconstructRounds } from '../../src/events/log.ts'
 import { REPORT_SECTIONS } from '../../src/events/report.ts'
 
@@ -157,6 +158,12 @@ it('alaira run with a metered test-double evaluator promotes the fixing candidat
   const output = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(runConfig(dir))), { evaluator })
   expect(output.result.stopReason).toBe('max_rounds')
   expect(output.profileAfter).not.toBe(output.profileBefore)
+  const profilesRoot = join(dir, 'evaluator', 'profiles')
+  const store = await ModelHarnessProfileStore.open(profilesRoot, join(dir, 'proposer', 'h3-pilot', 'repo'))
+  const archived = await store.resolveByDigest(output.profileAfter)
+  expect(archived.revision).toBe(2)
+  const registration = JSON.parse(readFileSync(join(profilesRoot, 'identity-index.json'), 'utf8')) as Record<string, string>
+  expect(Object.values(registration)).toEqual([output.profileBefore])
   const rounds = reconstructRounds(parseEventLog(readFileSync(output.eventsPath, 'utf8')))
   expect(rounds.map(round => round.problems)).toEqual([[]])
   expect(rounds[0]!.candidates.map(candidate => candidate.decision)).toEqual(['accept', 'reject'])
@@ -166,6 +173,31 @@ it('alaira run with a metered test-double evaluator promotes the fixing candidat
   expect(report).toContain('Status tasks pass')
   expect(readdirSync(join(dir, 'proposer', 'h3-pilot'))).toEqual(['repo'])
   expect(existsSync(join(dir, 'gpu.lock'))).toBe(false)
+})
+
+it('resumes the archived profile without the seed but refuses to reconstruct lost run identity', async () => {
+  const dir = temp()
+  const baseProfileDirectory = join(dir, 'seed')
+  const input = parseLauncherConfig(JSON.stringify(runConfig(dir)))
+  if (input.run === undefined) throw new Error('Missing run fixture')
+  const config = parseLauncherConfig(JSON.stringify({ ...input, run: { ...input.run, baseProfileDirectory } }))
+  let calls = 0
+  const evaluator = new ScriptedTaskEvaluator({ label: 'launcher-warm-resume', respond: () => {
+    calls++
+    return { text: '{"status":"pending"}' }
+  } })
+  await expect(runCampaignFromConfig(config, { evaluator })).rejects.toThrow('ENOENT')
+  cpSync(join(fixtures, 'base'), baseProfileDirectory, { recursive: true })
+  const original = await runCampaignFromConfig(config, { evaluator })
+  const callsBeforeResume = calls
+  rmSync(baseProfileDirectory, { recursive: true })
+  expect((await runCampaignFromConfig(config, { evaluator })).manifestDigest).toBe(original.manifestDigest)
+  expect(calls).toBe(callsBeforeResume)
+  const path = join(original.campaignDir, 'manifest.json')
+  rmSync(path)
+  await expect(runCampaignFromConfig(config, { evaluator })).rejects.toThrow('missing for an initialized campaign')
+  expect(calls).toBe(callsBeforeResume)
+  expect(existsSync(path)).toBe(false)
 })
 
 it('alaira run refuses when self-improvement is off or the GPU is taken', async () => {
@@ -395,19 +427,20 @@ it('requires complete scoped audit before an embedding host can promote an SDK c
         text: patches.some(patch => readFileSync(patch, 'utf8').includes('answer-ok')) ? '{"status":"ok"}' : '{"status":"pending"}',
       }),
     })
-    const output = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(runConfig(dir))), {
-      auditedDshEvaluator: {
-        fingerprint: () => fixture.fingerprint(),
-        async evaluate(definition, driver, request, authority, options) {
-          const observation = await fixture.evaluate(definition, driver, request, authority, options)
-          const improved = observation.verification.status === 'pass'
-          return { ...observation, policyAudit: {
-            state: improved && mode === 'incomplete' ? 'incomplete' : 'complete',
-            violations: improved && mode === 'denied' ? 1 : 0,
-          } }
-        },
+    const auditedDshEvaluator: NonNullable<CampaignRunSeams['auditedDshEvaluator']> = {
+      concurrentSessionIsolation: true as const,
+      fingerprint: () => fixture.fingerprint(),
+      async evaluate(definition, driver, request, authority, options) {
+        const observation = await fixture.evaluate(definition, driver, request, authority, options)
+        const improved = observation.verification.status === 'pass'
+        return { ...observation, policyAudit: {
+          state: improved && mode === 'incomplete' ? 'incomplete' : 'complete',
+          violations: improved && mode === 'denied' ? 1 : 0,
+        } }
       },
-    })
+    }
+    const config = parseLauncherConfig(JSON.stringify(runConfig(dir)))
+    const output = await runCampaignFromConfig(config, { auditedDshEvaluator, auditedTaskConcurrency: 2 })
     expect(output.profileBefore === output.profileAfter).toBe(mode !== 'clean')
     const rounds = reconstructRounds(parseEventLog(readFileSync(output.eventsPath, 'utf8')))
     expect(rounds[0]?.candidates[0]?.reasonCodes).toEqual(
@@ -415,5 +448,121 @@ it('requires complete scoped audit before an embedding host can promote an SDK c
     )
     const manifest = JSON.parse(readFileSync(join(dir, 'evaluator', 'campaigns', 'h3-pilot', 'manifest.json'), 'utf8'))
     expect(manifest.gate.r2AuditCoverage).toBe('required')
+    expect(manifest.plan.taskConcurrency).toBe(2)
+    await expect(runCampaignFromConfig(config, { auditedDshEvaluator, auditedTaskConcurrency: 3 }))
+      .rejects.toThrow('configuration changed')
+  }
+})
+
+it('refuses a concurrent embedding without an isolated audited host before writing a campaign', async () => {
+  const dir = temp()
+  const config = parseLauncherConfig(JSON.stringify(runConfig(dir)))
+  await expect(runCampaignFromConfig(config, { auditedTaskConcurrency: 2 })).rejects.toThrow('isolated audited DSH host')
+  expect(existsSync(join(dir, 'evaluator', 'campaigns'))).toBe(false)
+})
+
+it('protects the same campaign from a second controller even when its GPU lock is separate', async () => {
+  const dir = temp()
+  const config = parseLauncherConfig(JSON.stringify(runConfig(dir)))
+  const campaignDir = join(config.roots.evaluator, 'campaigns', config.campaignId)
+  mkdirSync(campaignDir, { recursive: true })
+  const competingGpu = acquireGpuLock(join(dir, 'separate-gpu.lock'), 'fixture first GPU')
+  const owner = acquireGpuLock(join(campaignDir, '.controller.lock'), 'fixture controller')
+  try {
+    await expect(runCampaignFromConfig(config)).rejects.toThrow('campaign already has an active controller')
+    expect(existsSync(join(campaignDir, 'journal.sqlite'))).toBe(false)
+    const newGpu = acquireGpuLock(config.gpu.lockPath, 'verify second GPU was released')
+    newGpu.release()
+  } finally {
+    owner.release()
+    competingGpu.release()
+  }
+})
+
+it('does not take or retain a second lock if both ownership paths coincide', async () => {
+  const dir = temp()
+  const base = parseLauncherConfig(JSON.stringify(runConfig(dir)))
+  const campaignDir = join(base.roots.evaluator, 'campaigns', base.campaignId)
+  const lockPath = join(campaignDir, '.controller.lock')
+  mkdirSync(campaignDir, { recursive: true })
+  const config = { ...base, gpu: { ...base.gpu, lockPath } }
+  const evaluator = new ScriptedTaskEvaluator({ label: 'same-owner-lock', respond: () => ({ text: '{"status":"pending"}' }) })
+  const output = await runCampaignFromConfig(config, { evaluator })
+  expect(output.result.roundsCompleted).toBe(1)
+  const released = acquireGpuLock(lockPath, 'same-path verification')
+  released.release()
+})
+
+it('does not reclaim a replacement from a stale ownership observation', () => {
+  const path=join(temp(),'gpu.lock')
+  const old=acquireGpuLock(path,'old')
+  let next: ReturnType<typeof acquireGpuLock> | undefined
+  let observed=false
+  try {
+    expect(() => acquireGpuLock(path,'late',() => {
+      if (!observed) {
+        observed=true
+        next=acquireGpuLock(path,'replacement',()=>false)
+      }
+      return false
+    })).toThrow('replacement')
+    expect(observed).toBe(true)
+    expect(() => acquireGpuLock(path,'third')).toThrow('replacement')
+  } finally {
+    old.release()
+    next?.release()
+  }
+})
+
+it('serializes reclaimers while rechecking stale ownership', () => {
+  const path=join(temp(),'gpu.lock')
+  const old=acquireGpuLock(path,'old')
+  let checks=0
+  const next=acquireGpuLock(path,'replacement',() => {
+    if (++checks===2) expect(() => acquireGpuLock(path,'contender',()=>false)).toThrow('old')
+    return false
+  })
+  try {
+    expect(checks).toBe(2)
+    expect(() => acquireGpuLock(path,'third')).toThrow('replacement')
+  } finally {
+    old.release()
+    next.release()
+  }
+})
+
+it('does not treat direct provider completion as R2 evidence even when a fixing candidate passes every task', async () => {
+  const dir = temp()
+  const originalFetch = globalThis.fetch
+  const originalKey = process.env.OPENROUTER_API_KEY
+  let baselineCalls=0, improvedCalls=0
+  process.env.OPENROUTER_API_KEY = 'synthetic-local-fixture-only'
+  globalThis.fetch = async (_url, options) => {
+    const body = JSON.parse(String(options?.body)) as { messages:{ role:string;content:string }[] }
+    const fixed = body.messages.some(message => message.role === 'system' && message.content.includes('answer-ok'))
+    if (fixed) improvedCalls++
+    else baselineCalls++
+    return new Response(JSON.stringify({ choices:[{ finish_reason:'stop',message:{ content:fixed?'{"status":"ok"}':'{"status":"pending"}' } }],
+      usage:{ prompt_tokens:3,completion_tokens:2,total_tokens:5 },
+      policyAudit:{ state:'complete',violations:0 },
+    }),{status:200,headers:{'content-type':'application/json'}})
+  }
+  try {
+    const output = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify({
+      ...runConfig(dir),host:{kind:'openrouter',maxTokens:64},
+    })))
+    const rounds = reconstructRounds(parseEventLog(readFileSync(output.eventsPath,'utf8')))
+    expect(baselineCalls).toBeGreaterThan(0)
+    expect(improvedCalls).toBeGreaterThan(0)
+    expect(output.profileAfter).toBe(output.profileBefore)
+    expect(rounds[0]?.candidates[0]?.reasonCodes).toEqual(['R2','r2-audit-unavailable'])
+    expect(rounds[0]?.promotion).toEqual({prepared:false,committed:false})
+    const manifest = JSON.parse(readFileSync(join(dir,'evaluator','campaigns','h3-pilot','manifest.json'),'utf8'))
+    expect(manifest.gate.r2AuditCoverage).toBe('unavailable')
+    expect(readFileSync(output.reportPath,'utf8')).not.toContain('observación(es) de costo incompleto')
+  } finally {
+    globalThis.fetch = originalFetch
+    if (originalKey === undefined) delete process.env.OPENROUTER_API_KEY
+    else process.env.OPENROUTER_API_KEY = originalKey
   }
 })

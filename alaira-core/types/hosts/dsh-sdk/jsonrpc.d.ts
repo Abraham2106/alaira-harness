@@ -19,6 +19,8 @@ export interface RpcProcessOptions {
     readonly env: NodeJS.ProcessEnv;
     /** Largest accepted line, so a runaway runtime cannot exhaust host memory. */
     readonly maxLineBytes?: number;
+    /** Monotonic time source; wall time must not determine a request deadline. */
+    readonly monotonicNow?: () => number;
     /** Answers runtime-to-host requests; without it every such request is refused. */
     readonly onRequest?: (method: string, params: unknown) => Promise<unknown>;
 }
@@ -27,6 +29,7 @@ export declare class RpcProcess {
     private readonly child;
     private readonly pending;
     private readonly queue;
+    private queueHead;
     private readonly waiters;
     private readonly onRequest;
     private nextId;
@@ -35,6 +38,8 @@ export declare class RpcProcess {
     private stderrTail;
     private failure;
     private readonly exited;
+    private closing;
+    private readonly monotonicNow;
     constructor(options: RpcProcessOptions);
     private receive;
     private answer;
@@ -45,6 +50,7 @@ export declare class RpcProcess {
     request(method: string, params: unknown, timeoutMs: number, signal?: AbortSignal): Promise<unknown>;
     /** Next notification in wire order; rejects when the runtime is gone or the signal aborts. */
     next(signal: AbortSignal): Promise<RpcNotification>;
-    /** Ask for shutdown, then close stdin and escalate to a kill until the process has exited. */
-    close(graceMs?: number): Promise<void>;
+    /** Ask for shutdown and always reap the process. Trusted evaluations can also require an orderly exit. */
+    close(graceMs?: number, requireClean?: boolean): Promise<void>;
+    private shutdown;
 }

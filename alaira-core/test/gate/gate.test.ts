@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { expect, it, onTestFinished } from '../harness.ts'
 import { ExperimentLedger } from '../../src/ledger/ledger.ts'
 import type { ExperimentAuditRecord, ExperimentEntry } from '../../src/ledger/ledger.ts'
-import { createHostMarkCredential, issueVerificationMark } from '../../src/ledger/marks.ts'
+import { createHostMarkCredential, issueAcceptedCandidateMark, issueVerificationMark } from '../../src/ledger/marks.ts'
 import {
   ActiveHarnessPointer,
   ModelHarnessProfileStore,
@@ -22,6 +22,8 @@ import {
   canonicalCampaignMetricsDigest,
   metricsFromPartitionSnapshot,
   promoteAcceptedCandidate,
+  prepareAcceptedCandidate,
+  prepareCampaignPromotion,
   reconcilePointerWithLedger,
   rollbackAfterGateRegression,
   reconcileRollbackWithLedger,
@@ -252,9 +254,8 @@ it('promotes with verification mark then reverts on late Dsl regression and reco
     reasonCodes: [DSL_CHECKPOINT_REGRESSION],
     sealedPartitionConsumed: true,
   }
-  const blocked = await ExperimentLedger.open(join(workspace, 'blocked-rollback.sqlite'), 1)
+  const blocked = await ExperimentLedger.open(ledgerPath, 2)
   onTestFinished(() => { blocked.close() })
-  blocked.appendCandidate({ ...promoted.candidateRecord, decision: 'keep' })
   const beforeBlockedRollback = pointer.active
   await expect(rollbackAfterGateRegression(blocked, pointer, rollbackContext, store)).rejects.toThrow('retention bound')
   expect(pointer.active).toEqual(beforeBlockedRollback)
@@ -312,12 +313,21 @@ it('reconciles pointer activation after a simulated crash between ledger append 
     gateResult,
   }
 
+  const beforeBarrier = ledger.read()
+  const pointerBeforeBarrier = pointer.readCurrent()
+  await expect(promoteAcceptedCandidate(credential, ledger, pointer, context, {
+    get: store.get.bind(store), resolveByDigest: store.resolveByDigest.bind(store),
+    resolveForPublication: async () => { throw new Error('fixture durability barrier') },
+  })).rejects.toThrow('fixture durability barrier')
+  expect(ledger.read()).toEqual(beforeBarrier)
+  expect(pointer.readCurrent()).toEqual(pointerBeforeBarrier)
+
   const originalActivate = pointer.activate.bind(pointer)
   let activateCalls = 0
-  pointer.activate = async (profileDigest, markDigest) => {
+  pointer.activate = async (profileDigest, markDigest, publication) => {
     activateCalls++
     if (activateCalls === 1) throw new Error('simulated promotion crash')
-    return originalActivate(profileDigest, markDigest)
+    return originalActivate(profileDigest, markDigest, publication)
   }
 
   const promoted = await promoteAcceptedCandidate(credential, ledger, pointer, context, store)
@@ -363,7 +373,8 @@ it('restores the prior verified mark, isolates models and respects a newer promo
   const path = pointerPath(storeRoot, identityKey(identity))
   const pointer = await ActiveHarnessPointer.open(path, store)
   await pointer.activate(a.digest)
-  const ledger = await ExperimentLedger.open(join(workspace, 'marked.sqlite'), 32)
+  const ledgerPath = join(workspace, 'marked.sqlite')
+  const ledger = await ExperimentLedger.open(ledgerPath, 32)
   onTestFinished(() => { ledger.close() })
   const credential = createHostMarkCredential('marked-host')
   const context = {
@@ -373,12 +384,34 @@ it('restores the prior verified mark, isolates models and respects a newer promo
     suiteDigest: zero, gateResult: evaluateGate(baseline, candidate({}), { rho: 0.1 }),
   }
   const markedA = await promoteAcceptedCandidate(credential, ledger, pointer, { ...context, profileDigest: a.digest }, store)
-  await promoteAcceptedCandidate(credential, ledger, pointer, { ...context, candidateId: 'marked-c2', profileDigest: b.digest }, store)
+  const markedB = await promoteAcceptedCandidate(credential, ledger, pointer, { ...context, candidateId: 'marked-c2', profileDigest: b.digest }, store)
+  const refreshedB = await promoteAcceptedCandidate(credential, ledger, pointer, { ...context, candidateId: 'marked-c2-refresh', profileDigest: b.digest }, store)
   const reopened = await ActiveHarnessPointer.open(path, store)
   expect(reopened.active?.revertMarkDigest).toBe(markedA.mark.digest)
-  const rolled = await rollbackAfterGateRegression(ledger, reopened, {
-    ...context, reasonCodes: ['host-requested-test'], sealedPartitionConsumed: false,
-  }, store)
+  expect(refreshedB.mark.digest).not.toBe(markedB.mark.digest)
+  const beforeRefreshedDecision = ledger.read()
+  await expect(rollbackAfterGateRegression(ledger, reopened, {
+    ...context, reasonCodes: [], sealedPartitionConsumed: false,
+    expectedTransition: {
+      fromProfileDigest: b.digest, fromMarkDigest: markedB.mark.digest,
+      toProfileDigest: a.digest, toMarkDigest: markedA.mark.digest,
+    },
+  }, store)).rejects.toThrow('active transition differs')
+  expect(ledger.read()).toEqual(beforeRefreshedDecision)
+  const rollback = { ...context, reasonCodes: ['host-requested-test'], sealedPartitionConsumed: false }
+  const restore = reopened.restore.bind(reopened)
+  reopened.restore = async () => { throw new Error('fixture interrupted before projecting rollback') }
+  await expect(rollbackAfterGateRegression(ledger, reopened, rollback, store)).rejects.toThrow('interrupted before projecting')
+  const durableRollback = ledger.read().at(-1)
+  expect(durableRollback?.payload.kind).toBe('candidate')
+  reopened.restore = restore
+  await reopened.activate(b.digest, markedB.mark.digest)
+  await expect(reconcileRollbackWithLedger(ledger, reopened, store)).rejects.toThrow('differs from the recorded transition')
+  expect(ledger.read().at(-1)).toEqual(durableRollback)
+  await reopened.activate(b.digest, refreshedB.mark.digest)
+  const rolled = await reconcileRollbackWithLedger(ledger, reopened, store)
+  if (!rolled) throw new Error('Missing durable rollback')
+  expect(await reconcileRollbackWithLedger(ledger, reopened, store)).toEqual(rolled)
   expect(rolled.pointer).toEqual({ version: 1, profileDigest: a.digest, markDigest: markedA.mark.digest })
   expect(rolled.rollbackRecord.reasonCodes).toEqual(['host-requested-test'])
   const otherIdentity = { ...identity, modelId: 'other-model' }
@@ -397,6 +430,73 @@ it('restores the prior verified mark, isolates models and respects a newer promo
   }, store)).rejects.toThrow('active transition differs')
   expect(ledger.read()).toEqual(recordsBeforeStaleDecision)
   expect(reopened.active?.profileDigest).toBe(c.digest)
+  const peer = await ExperimentLedger.open(ledgerPath, 32)
+  onTestFinished(() => { peer.close() })
+  const originalGet = store.get.bind(store)
+  const previousMark = reopened.active?.markDigest
+  const paused = Promise.withResolvers<void>()
+  const resume = Promise.withResolvers<void>()
+  let once = true
+  store.get = async digest => {
+    if (once && digest === c.digest) {
+      once = false
+      paused.resolve()
+      await resume.promise
+    }
+    return originalGet(digest)
+  }
+  // Prepare a legitimate rollback while another host starts a newer promotion of the same archive.
+  const pending = rollbackAfterGateRegression(ledger, reopened, {
+    ...context, reasonCodes: [], sealedPartitionConsumed: false,
+  }, store)
+  await paused.promise
+  const newer = await promoteAcceptedCandidate(credential, peer, reopened, {
+    ...context, candidateId: 'marked-c4', profileDigest: c.digest,
+  }, store)
+  resume.resolve()
+  await expect(pending).rejects.toThrow('active pointer changed')
+  store.get = originalGet
+  expect(reopened.readCurrent()?.markDigest).toBe(newer.mark.digest)
+  expect(ledger.read().at(-1)?.payload.kind).toBe('verification-mark')
+  await expect(reconcilePointerWithLedger(ledger, reopened, store, {
+    profileDigest: c.digest, markDigest: previousMark!,
+  })).rejects.toThrow('superseded')
+  const originalActivate = reopened.activate.bind(reopened)
+  const committed = Promise.withResolvers<void>()
+  const publish = Promise.withResolvers<void>()
+  let armed = true
+  reopened.activate = async (profileDigest, markDigest, publication) => {
+    if (armed) {
+      armed = false
+      committed.resolve()
+      await publish.promise
+    }
+    return originalActivate(profileDigest, markDigest, publication)
+  }
+  const pendingPublication = promoteAcceptedCandidate(credential, ledger, reopened, {
+    ...context, candidateId: 'marked-c5', profileDigest: b.digest,
+  }, store)
+  await committed.promise
+  const winner = await promoteAcceptedCandidate(credential, peer, reopened, {
+    ...context, candidateId: 'marked-c6', profileDigest: c.digest,
+  }, store)
+  publish.resolve()
+  await expect(pendingPublication).rejects.toThrow('requested profile differs')
+  reopened.activate = originalActivate
+  expect(reopened.readCurrent()).toEqual(winner.pointer)
+  const pinnedBase = reopened.readCurrent()!
+  const candidateContext = { ...context, candidateId: 'marked-c8', profileDigest: a.digest }
+  const ready = await prepareCampaignPromotion(ledger, reopened, pinnedBase, candidateContext, store)
+  expect(ready.expectedTip).toBe(ledger.read().at(-1)?.digest)
+  // The newer decision commits the same archive but has not yet reached the pointer.
+  const remote = prepareAcceptedCandidate(peer, { ...context, candidateId: 'marked-c7', profileDigest: c.digest })
+  const newerMark = issueAcceptedCandidateMark(credential, peer, remote.entry, remote.verification, remote.expectedTip)
+  expect(reopened.readCurrent()).toEqual(pinnedBase)
+  await expect(prepareCampaignPromotion(ledger, reopened, pinnedBase, candidateContext, store))
+    .rejects.toThrow('evaluated base is no longer the active ledger decision')
+  await reconcilePointerWithLedger(peer, reopened, store, { profileDigest: c.digest, markDigest: newerMark.digest })
+  await expect(prepareCampaignPromotion(ledger, reopened, pinnedBase, candidateContext, store))
+    .rejects.toThrow('evaluated base is no longer the active ledger decision')
   const beforeLegacy = reopened.active
   const { transition: _transition, ...legacyRollback } = rolled.rollbackRecord
   ledger.appendCandidate(legacyRollback)

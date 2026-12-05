@@ -1,6 +1,7 @@
 // Scripted stand-in for `dsh --profile sdk`: speaks the same newline-delimited JSON-RPC, no model.
 // Behaviour comes from FAKE_DSH_SCRIPT (JSON): { text, files, usage, crashOnPrompt, hang, recordTo }.
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { createInterface } from 'node:readline'
 
@@ -17,12 +18,25 @@ createInterface({ input: process.stdin }).on('line', (line) => {
     if (script.flood) for (let i = 0; i < 5000; i++) send({ method: 'fixture/noise', params: { i } })
     cwd = params.cwd
     if (script.recordTo) {
-      writeFileSync(script.recordTo, JSON.stringify({ argv: process.argv.slice(2), home: process.env.DSH_HOME, initialize: params }))
+      const argv = process.argv.slice(2)
+      const lastPatchSha256 = script.lastPatchSha256 && argv.at(-2) === '--patch'
+        ? createHash('sha256').update(readFileSync(argv.at(-1))).digest('hex')
+        : undefined
+      writeFileSync(script.recordTo, JSON.stringify({ argv, home: process.env.DSH_HOME, initialize: params, lastPatchSha256 }))
     }
     if (params.model === 'missing-model') return send({ id, error: { code: -32602, message: 'unknown model route' } })
     return send({ id, result: { serverInfo: { name: 'deepseek-harness-sdk-runtime', version: 'fake-1' } } })
   }
-  if (method === 'shutdown') { send({ id, result: {} }); return process.exit(0) }
+  if (method === 'shutdown') {
+    if (script.shutdown === 'no-ack') return process.exit(0)
+    if (script.shutdown === 'stall-after-ack') {
+      send({ id, result: {} })
+      setInterval(() => {}, 1000)
+      return
+    }
+    send({ id, result: script.shutdown === 'malformed-ack' ? null : {} })
+    return process.exit(script.shutdown === 'nonzero' ? 17 : 0)
+  }
   if (method === 'session/audit' && Object.hasOwn(script, 'audit')) return send({ id, result: script.audit })
   if (method !== 'session/prompt') return send({ id, error: { code: -32601, message: 'method not found' } })
   const { sessionId } = params

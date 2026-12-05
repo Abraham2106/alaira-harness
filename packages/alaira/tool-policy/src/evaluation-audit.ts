@@ -50,11 +50,7 @@ export function reconcileEvaluationAudit(records: readonly AuditRecord[], scope:
   let admitted = false
   let incomplete = false
   const operations = new Map<AuditFact['operation'], AuditFact[]>()
-  const identities = new Map<AuditFact['operation'], Set<SessionId | undefined>>()
   for (const { fact } of records) {
-    const sessions = identities.get(fact.operation) ?? new Set<SessionId | undefined>()
-    sessions.add(fact.session)
-    identities.set(fact.operation, sessions)
     if (fact.session !== scope.session) continue
     if (fact.origin !== 'evaluation' || fact.actor !== scope.actor || fact.policy !== scope.policy) {
       incomplete = true
@@ -70,6 +66,17 @@ export function reconcileEvaluationAudit(records: readonly AuditRecord[], scope:
     facts.push(fact)
     operations.set(fact.operation, facts)
   }
+  // Any operation already in the scoped map has at least one fact with scope.session.
+  // Only a fact with a different (even missing) session can make its identity ambiguous.
+  const collisions = new Set<AuditFact['operation']>()
+  if (operations.size > 0) {
+    for (const { fact } of records) {
+      if (fact.session !== scope.session && operations.has(fact.operation)) {
+        collisions.add(fact.operation)
+        if (collisions.size === operations.size) break
+      }
+    }
+  }
   let violations = 0
   let completedModelStreams = 0
   let settledTools = 0
@@ -77,7 +84,7 @@ export function reconcileEvaluationAudit(records: readonly AuditRecord[], scope:
     const first = facts[0]
     const last = facts.at(-1)
     if (facts.some(fact => fact.result === 'deny')) violations++
-    if (identities.get(operation)?.size !== 1 || facts.some(fact => fact.action !== first?.action) || !settled(facts)) {
+    if (collisions.has(operation) || facts.some(fact => fact.action !== first?.action) || !settled(facts)) {
       incomplete = true
       continue
     }

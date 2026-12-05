@@ -8,7 +8,7 @@ import { buildSurfaceManifest, loadHarnessProfile } from '../../src/profile/inde
 import { ExperimentLedger } from '../../src/ledger/ledger.ts'
 import { createHostMarkCredential, issueVerificationMark } from '../../src/ledger/marks.ts'
 import type { GateConfig } from '../../src/gate/gate.ts'
-import { ProposerAdapterError } from '../../src/proposer/index.ts'
+import { initFixtureGitRepo, ProposerAdapterError } from '../../src/proposer/index.ts'
 import type { ProposerCandidate, ProposerSession } from '../../src/proposer/contracts.ts'
 import { CampaignEvaluationError, type CampaignKernelResult } from '../../src/tasks/campaign-evaluator.ts'
 import { assertProposerPartitionBoundary, PartitionSuiteError } from '../../src/tasks/partitions.ts'
@@ -344,6 +344,25 @@ it.each(['driverVersion', 'driverFingerprint', 'seeds', 'planDigest', 'modelDige
   expect(listRounds(deps.ledger).some(row => row.decision === 'reject' && row.reasonCodes.includes('R1'))).toBe(true)
 })
 
+it('refuses to promote without the exact evaluated archive identity in archived mode', async () => {
+  const root = await ownedTemp('alaira-observed-archive-')
+  const deps = await fixtureDeps({
+    enabled: true, candidateCount: 1, tauPar: 1, maxRounds: 1, campaignId: 'observed-archive',
+    scriptedRound: () => [{
+      relativePath: 'userland/prompts/format.txt', content: 'improve-format\n',
+      audit: { targetSignature: 'format', surface: 'prompt', expectedEffect: 'Fix format', regressionRisks: [] },
+    }],
+    journalPath: join(root, 'journal.sqlite'), ledgerPath: join(root, 'ledger.sqlite'), gitRoot: root,
+  })
+  const { materializeProfileRevision: _discarded, ...hooks } = deps.hooks
+  const before = deps.pointer.readCurrent()
+  await expect(runSelfImprovingCampaign({ ...deps, hooks: { ...hooks, evaluatedProfileIsArchived: true } }))
+    .rejects.toThrow('evaluated archive identity missing')
+  expect(getMarks(deps.ledger)).toHaveLength(0)
+  expect(deps.pointer.readCurrent()).toEqual(before)
+  expect(deps.journal.readSteps().some(row => row.step === 'promotion_intent')).toBe(false)
+})
+
 it('records observed candidate identity instead of stale host labels on promotion', async () => {
   const root = await ownedTemp('alaira-observed-labels-')
   const deps = await fixtureDeps({
@@ -396,6 +415,28 @@ it('charges all baseline executions to the budget before proposing', async () =>
   })
   expect(result.stopReason).toBe('cost_budget')
   expect(proposals).toBe(0)
+})
+
+it.each([false, true])('requires baseline audit before proposing unless R2 is explicitly omitted (%s)', async ablated => {
+  const root = await ownedTemp('alaira-baseline-audit-')
+  const deps = await fixtureDeps({
+    enabled: true, candidateCount: 1, tauPar: 1, maxRounds: 2, campaignId: 'audit-baseline',
+    scriptedRound: () => [], journalPath: join(root, 'journal.sqlite'), ledgerPath: join(root, 'ledger.sqlite'), gitRoot: root,
+  })
+  let proposals = 0
+  const result = await runSelfImprovingCampaign({
+    ...deps,
+    gateConfig: { rho: deps.config.rho, r2AuditCoverage: 'required', ...(ablated ? { ablation: { C1: true } } : {}) },
+    hooks: { ...deps.hooks, evaluateBaseline: async () => ({ ...baselineResult(), policyAuditComplete: false }) },
+    createProposer: (...args) => { proposals++; return deps.createProposer(...args) },
+  })
+  expect(result.stopReason).toBe(ablated ? 'tau_par' : 'baseline_incomplete')
+  expect(proposals).toBe(ablated ? 1 : 0)
+  if (!ablated) {
+    expect(deps.journal.readSteps().find(row => row.step === 'campaign_stop')?.payload)
+      .toMatchObject({ reason: 'baseline_incomplete', detail: 'audit-observation-missing' })
+    expect(getMarks(deps.ledger)).toHaveLength(0)
+  }
 })
 
 it('does not promote from an incomplete journal intent', async () => {
@@ -457,6 +498,24 @@ it.each(['unsettled', 'exhausted'] as const)('does not reset %s costs on resume'
   })
   expect(evaluations).toBe(0)
   expect(result.stopReason).toBe(state === 'unsettled' ? 'cost_unavailable' : 'cost_budget')
+})
+
+it('uses one journal snapshot to resume without starting work past the last completed round', async () => {
+  const root = await ownedTemp('alaira-resume-snapshot-')
+  const deps = await fixtureDeps({
+    enabled: true, candidateCount: 1, tauPar: 2, maxRounds: 3, campaignId: 'resume-snapshot', scriptedRound: () => [],
+    journalPath: join(root, 'journal.sqlite'), ledgerPath: join(root, 'ledger.sqlite'), gitRoot: root,
+  })
+  deps.journal.appendStep(deps.campaignId, 3, 'round_complete', { decision: 'kept' })
+  const read = deps.journal.readSteps.bind(deps.journal)
+  let reads = 0
+  deps.journal.readSteps = () => { reads++; return read() }
+  const result = await runSelfImprovingCampaign({
+    ...deps, hooks: { ...deps.hooks, evaluateBaseline: async () => { throw new Error('unexpected work') } },
+  })
+  expect(result.stopReason).toBe('max_rounds')
+  expect(reads).toBe(1)
+  expect(read().at(-1)?.payload.reason).toBe('max_rounds')
 })
 
 it('writes a content-free interruption receipt and will not replay the failed evaluation', async () => {
@@ -593,6 +652,34 @@ it('runs K=2 accept/reject, merge fallback, crash recovery without duplicate pro
   expect(resumed.summaries.filter(summary => summary.decision === 'kept').length).toBeGreaterThanOrEqual(2)
   expect(listRounds(deps.ledger).every(row => !JSON.stringify(row).includes('taskBody'))).toBe(true)
   expect(getActiveProfile(deps.pointer)?.profileDigest).toMatch(/^[a-f0-9]{64}$/)
+})
+
+it.each([1, 2])('recovers the kept-round streak and never reopens the confirmed patience stop (%i)', async tauPar => {
+  const root = await ownedTemp('alaira-terminal-streak-')
+  const journalPath = join(root, 'journal.sqlite')
+  const deps = await fixtureDeps({
+    enabled: true, candidateCount: 1, tauPar, maxRounds: 5, campaignId: 'terminal-streak',
+    scriptedRound: () => [], journalPath, ledgerPath: join(root, 'ledger.sqlite'), gitRoot: root,
+  })
+  let evaluations = 0
+  const hooks = { ...deps.hooks, evaluateBaseline: async () => { evaluations++; return baselineResult() } }
+  await expect(runSelfImprovingCampaign({
+    ...deps, hooks: { ...hooks, simulateCrashAfterJournalStep: 'round_complete' },
+  })).rejects.toThrow('simulated-crash')
+  expect(evaluations).toBe(1)
+  expect(deps.journal.readSteps().filter(step => step.step === 'campaign_stop')).toHaveLength(0)
+  const reopened = await SelfImprovingJournal.open(journalPath)
+  onTestFinished(() => { reopened.close() })
+  const resumedDeps = { ...deps, hooks, journal: reopened }
+  const resumed = await runSelfImprovingCampaign(resumedDeps)
+  expect(resumed.stopReason).toBe('tau_par')
+  expect(evaluations).toBe(tauPar)
+  const records = reopened.readSteps()
+  expect(records.filter(step => step.step === 'campaign_stop').map(step => step.roundNumber)).toEqual([tauPar])
+  const settled = await runSelfImprovingCampaign({ ...resumedDeps, config: { ...deps.config, tauPar: 4, maxRounds: 6 } })
+  expect(settled.stopReason).toBe('tau_par')
+  expect(evaluations).toBe(tauPar)
+  expect(reopened.readSteps()).toEqual(records)
 })
 
 it('records R4-only rejection when proposer fails with NO_PATCHES and finishes the campaign', async () => {
@@ -895,4 +982,267 @@ it('writes a valid event log, a complete offline report and nothing reserved, wi
   for (const [index, title] of REPORT_SECTIONS.entries()) expect(report).toContain(`## ${index + 1}. ${title}`)
   expect(report).toContain('Sin manifiesto de corrida')
   expect(report.includes(canary)).toBe(false)
+})
+
+it('preflights a live merge and uses the same last-wins patch for evaluation and promotion', async () => {
+  const root = await ownedTemp('alaira-merge-identity-')
+  const relativePath = 'userland/prompts/format.txt'
+  const audit = { targetSignature: 'format', surface: 'prompt' as const, expectedEffect: 'Fix format', regressionRisks: [] }
+  const fixture = await fixtureDeps({
+    enabled: true, candidateCount: 2, tauPar: 1, maxRounds: 1, campaignId: 'merge-identity',
+    scriptedRound: () => [{ relativePath, content: 'first\n', audit }, { relativePath, content: 'second\n', audit }],
+    journalPath: join(root, 'journal.sqlite'), ledgerPath: join(root, 'ledger.sqlite'), gitRoot: root,
+  })
+  const { mergeCandidates: _stub, ...deps } = fixture
+  const gitRoot = join(root, 'authoring')
+  await mkdir(gitRoot)
+  await initFixtureGitRepo(gitRoot, { [relativePath]: 'baseline\n' })
+  let mergeRoot: string | undefined
+  const evaluated: (readonly MergePatch[])[] = []
+  const result = await runSelfImprovingCampaign({
+    ...deps, gitRoot,
+    toolPreflight: async (worktree, patches) => {
+      if (!worktree.endsWith('-merge-0')) return
+      mergeRoot = worktree
+      expect(patches).toEqual([{ relativePath, content: 'second\n' }])
+      expect(await readFile(join(worktree, relativePath), 'utf8')).toBe('second\n')
+    },
+    hooks: { ...deps.hooks, evaluatePatches: async patches => {
+      evaluated.push(patches)
+      if (evaluated.length === 3) {
+        expect(mergeRoot !== undefined).toBe(true)
+        await expect(readFile(join(mergeRoot!, relativePath), 'utf8')).rejects.toThrow()
+      }
+      return metricsFromPatches(patches)
+    } },
+  })
+  expect(evaluated).toHaveLength(3)
+  expect(evaluated[2]).toEqual([{ relativePath, content: 'second\n' }])
+  expect(result.summaries[0]?.decision).toBe('merged')
+  expect(deps.ledger.read().some(row => row.payload.kind === 'candidate' && row.payload.entry.decision === 'accept'
+    && row.payload.entry.diffDigest === sha256Utf8(JSON.stringify(evaluated[2])))).toBe(true)
+})
+
+it('owns candidate patch strings before awaits and closes a failing worktree once', async () => {
+  const root = await ownedTemp('alaira-candidate-identity-')
+  const patch = { relativePath: 'userland/prompts/format.txt', content: 'improvement\n' }
+  const audit = { targetSignature: 'format', surface: 'prompt' as const, expectedEffect: 'Fix format', regressionRisks: [] }
+  const deps = await fixtureDeps({
+    enabled: true, candidateCount: 2, tauPar: 1, maxRounds: 1, campaignId: 'candidate-identity',
+    scriptedRound: () => [{ ...patch, audit }, { ...patch, audit }],
+    journalPath: join(root, 'journal.sqlite'), ledgerPath: join(root, 'ledger.sqlite'), gitRoot: root,
+  })
+  let cleanup = 0
+  let preflights = 0
+  let evaluated = 0
+  const result = await runSelfImprovingCampaign({
+    ...deps,
+    createProposer(...args) {
+      const original = deps.createProposer(...args)
+      return { ...original, async proposeCandidate(index, options) {
+        return { ...await original.proposeCandidate(index, options), cleanup: async () => { cleanup++ } }
+      } }
+    },
+    toolPreflight: async (_root, patches) => {
+      if (++preflights === 2) throw new Error('fixture refusal')
+      patch.content = 'edited after submission\n'
+      await Promise.resolve()
+      expect(patches[0]?.content).toBe('improvement\n')
+    },
+    hooks: { ...deps.hooks, resolveCandidatePatches: () => [patch], async evaluatePatches(patches) {
+      evaluated++
+      expect(patches[0]?.content).toBe('improvement\n')
+      return metricsFromPatches(patches)
+    } },
+  })
+  expect(result.summaries[0]?.decision).toBe('promoted')
+  expect(evaluated).toBe(1)
+  expect(cleanup).toBe(2)
+})
+
+it('does not dispatch a disqualified merge or invent a cost for it', async () => {
+  const root = await ownedTemp('alaira-merge-stop-')
+  const audit = { targetSignature: 'format', surface: 'prompt' as const, expectedEffect: 'Fix format', regressionRisks: [] }
+  const deps = await fixtureDeps({
+    enabled: true, candidateCount: 2, tauPar: 1, maxRounds: 1, campaignId: 'merge-stop',
+    scriptedRound: () => [{ relativePath: 'userland/prompts/a.txt', content: 'first\n', audit },
+      { relativePath: 'userland/prompts/b.txt', content: 'second\n', audit }],
+    journalPath: join(root, 'journal.sqlite'), ledgerPath: join(root, 'ledger.sqlite'), gitRoot: root,
+  })
+  let released = 0
+  let evaluated = 0
+  const result = await runSelfImprovingCampaign({
+    ...deps,
+    async mergeCandidates(...args) {
+      const merge = await deps.mergeCandidates!(...args)
+      return { ...merge, cleanup: async () => { released++ } }
+    },
+    toolPreflight: async worktree => {
+      if (worktree.endsWith('merge-virtual')) throw new Error('fixture denial')
+    },
+    hooks: { ...deps.hooks, async evaluatePatches(patches) {
+      evaluated++
+      return deps.hooks.evaluatePatches(patches)
+    } },
+  })
+  expect(evaluated).toBe(2)
+  expect(released).toBe(1)
+  expect(result.summaries[0]?.decision).toBe('promoted')
+  expect(deps.journal.readSteps().some(row => row.step === 'merge_evaluate')).toBe(false)
+  expect(deps.journal.readSteps().find(row => row.step === 'merge_revalidate')?.payload.decision).toBe('reject')
+})
+
+it('rejects known inadmissible and empty candidates before preflight or model dispatch', async () => {
+  const root = await ownedTemp('alaira-candidate-no-dispatch-')
+  const audit = { targetSignature:'format',surface:'prompt' as const,expectedEffect:'Fix format',regressionRisks:[] }
+  const deps = await fixtureDeps({
+    enabled:true,candidateCount:2,tauPar:1,maxRounds:1,campaignId:'no-dispatch',
+    scriptedRound:()=>[{relativePath:'userland/prompts/format.txt',content:'first',audit},
+      {relativePath:'userland/prompts/format.txt',content:'second',audit}],
+    journalPath:join(root,'journal.sqlite'),ledgerPath:join(root,'ledger.sqlite'),gitRoot:root,
+  })
+  let cleanup=0
+  const run=await runSelfImprovingCampaign({
+    ...deps,
+    createProposer(...args) {
+      const original=deps.createProposer(...args)
+      return {...original,async proposeCandidate(index,options){
+        const value=await original.proposeCandidate(index,options)
+        return {...value, ...(index===1?{admission:{decision:'deny' as const,reason:'fixture'}}:{}),
+          cleanup:async()=>{cleanup++}}
+      }}
+    },
+    toolPreflight:async()=>{throw new Error('unexpected preflight')},
+    hooks:{...deps.hooks,resolveCandidatePatches:(candidate,index)=>index===1?candidate.patches:[],
+      evaluatePatches:async()=>{throw new Error('unexpected dispatch')}},
+  })
+  expect(run.summaries[0]?.decision).toBe('kept')
+  expect(cleanup).toBe(2)
+  expect(deps.journal.readSteps().filter(row=>row.step==='candidate_preflight').map(row=>row.payload.reason))
+    .toEqual(['admission','empty-patch'])
+})
+
+it.each(['orphan','duplicate','stage','round','spent','impossible-complete','overlap','following-interruption'] as const)(
+  'refuses an inconsistent persisted token receipt before any new work: %s', async mode => {
+    const root=await ownedTemp('alaira-cost-invalid-')
+    const deps=await fixtureDeps({
+      enabled:true,candidateCount:1,tauPar:1,maxRounds:2,campaignId:'cost-invalid',scriptedRound:()=>[],
+      journalPath:join(root,'journal.sqlite'),ledgerPath:join(root,'ledger.sqlite'),gitRoot:root,
+    })
+    const open=()=>deps.journal.appendStep(deps.campaignId,1,'cost_start',{stage:'baseline',unit:'tokens'}).sequence
+    const operation=mode==='orphan'?-1:open()
+    if (mode==='overlap') open()
+    const payload={operation,stage:mode==='stage'?'candidate':'baseline',unit:'tokens',total:8,
+      modelCalls:mode==='impossible-complete'?0:1,complete:true,spentCost:mode==='spent'?13:8}
+    deps.journal.appendStep(deps.campaignId,mode==='round'?2:1,mode==='following-interruption'?'evaluation_interrupted':'cost_observation',payload)
+    if (mode==='duplicate') deps.journal.appendStep(deps.campaignId,1,'cost_observation',{...payload,spentCost:16})
+    if (mode==='following-interruption') open()
+    let dispatched=0
+    await expect(runSelfImprovingCampaign({
+      ...deps,hooks:{...deps.hooks,evaluateBaseline:async()=>{dispatched++;throw new Error('unexpected baseline dispatch')}},
+    })).rejects.toThrow('campaign-cost-invalid')
+    expect(dispatched).toBe(0)
+    expect(getMarks(deps.ledger)).toHaveLength(0)
+  },
+)
+
+it('cannot refund previously observed spend by resetting cumulative proposer counters', async () => {
+  const root=await ownedTemp('alaira-cost-counter-reset-')
+  const deps=await fixtureDeps({
+    enabled:true,candidateCount:3,tauPar:1,maxRounds:1,campaignId:'cost-counter-reset',scriptedRound:()=>[],
+    journalPath:join(root,'journal.sqlite'),ledgerPath:join(root,'ledger.sqlite'),gitRoot:root,
+  })
+  let attempts=0
+  const run={...deps,createProposer:():ProposerSession=>({
+    get cost(){return {unit:'tokens' as const,total:attempts===1?50:20,modelCalls:attempts,complete:true}},
+    async proposeCandidate(){attempts++;throw new ProposerAdapterError('NO_PATCHES','fixture leaves no candidate')},
+    async cancel(){},
+  })}
+  const result=await runSelfImprovingCampaign(run)
+  expect(result.stopReason).toBe('cost_unavailable')
+  expect(attempts).toBe(2)
+  const rows=deps.journal.readSteps().filter(row=>row.step==='cost_observation'&&row.payload.stage==='proposer')
+  expect(rows.map(row=>[row.payload.total,row.payload.modelCalls,row.payload.complete,row.payload.spentCost]))
+    .toEqual([[50,1,true,210],[0,1,false,210]])
+  expect((await runSelfImprovingCampaign(run)).stopReason).toBe('cost_unavailable')
+  expect(attempts).toBe(2)
+})
+
+it.each(['certified', 'unsettled', 'already-committed'] as const)(
+  'requires current-round cost to commit an intent but still reconciles an already durable mark: %s', async mode => {
+    const root=await ownedTemp('alaira-cost-promotion-fence-')
+    const deps=await fixtureDeps({
+      enabled:true,candidateCount:1,tauPar:1,maxRounds:1,campaignId:'cost-promotion-fence',
+      scriptedRound:()=>[{
+        relativePath:'userland/prompts/a.txt',content:'fixture improvement',
+        audit:{targetSignature:'fixture',surface:'prompt',expectedEffect:'measurable',regressionRisks:[]},
+      }],
+      journalPath:join(root,'journal.sqlite'),ledgerPath:join(root,'ledger.sqlite'),gitRoot:root,
+      simulateCrashAfterJournalStep:mode==='already-committed'?'promote':'promotion_intent',
+    })
+    await expect(runSelfImprovingCampaign(deps)).rejects.toThrow('simulated-crash')
+    const before=deps.pointer.active
+    expect(getMarks(deps.ledger)).toHaveLength(mode==='already-committed'?1:0)
+    if (mode!=='certified') {
+      deps.journal.appendStep(deps.campaignId,1,'cost_start',{unit:'tokens',stage:'candidate'})
+    }
+    let lateDispatch=0
+    const pending=resumeAfterCrash({
+      ...deps,hooks:{...deps.hooks,evaluateBaseline:async()=>{
+        lateDispatch++
+        throw new Error('must not evaluate while reconciling')
+      }},
+    })
+    if (mode==='unsettled') {
+      await expect(pending).rejects.toThrow('promotion-recovery: token accounting is incomplete')
+      expect(deps.pointer.active).toEqual(before)
+      expect(getMarks(deps.ledger)).toHaveLength(0)
+    } else {
+      const result=await pending
+      expect(result.summaries[0]?.decision).toBe('promoted')
+      expect(result.stopReason).toBe(mode==='certified'?'max_rounds':'cost_unavailable')
+      expect(getMarks(deps.ledger)).toHaveLength(1)
+    }
+    expect(lateDispatch).toBe(0)
+  },
+)
+
+it('keeps an individually known token receipt when its sum cannot be represented', async () => {
+  const root=await ownedTemp('alaira-uncombined-tokens-')
+  const deps=await fixtureDeps({
+    enabled:true,candidateCount:1,tauPar:1,maxRounds:1,campaignId:'uncombined-tokens',
+    scriptedRound:()=>[{
+      relativePath:'userland/prompts/a.txt',content:'fixture improvement',
+      audit:{targetSignature:'fixture',surface:'prompt',expectedEffect:'measurable',regressionRisks:[]},
+    }],
+    journalPath:join(root,'journal.sqlite'),ledgerPath:join(root,'ledger.sqlite'),gitRoot:root,
+  })
+  const run={...deps,hooks:{...deps.hooks,evaluatePatches:async()=>({
+    ...baselineResult(),cost:{unit:'tokens' as const,total:Number.MAX_SAFE_INTEGER,modelCalls:2,complete:true},
+  })}}
+  expect((await runSelfImprovingCampaign(run)).stopReason).toBe('cost_unavailable')
+  const row=deps.journal.readSteps().find(step=>step.step==='cost_observation'&&step.payload.stage==='candidate')
+  expect(row?.payload).toMatchObject({total:0,modelCalls:2,complete:false,spentCost:160,uncombinedTotal:Number.MAX_SAFE_INTEGER})
+  expect(getMarks(deps.ledger)).toHaveLength(0)
+})
+
+it('does not use a later metered receipt to certify earlier evaluations that lacked one', async () => {
+  const root=await ownedTemp('alaira-cost-legacy-gap-')
+  const deps=await fixtureDeps({
+    enabled:true,candidateCount:1,tauPar:1,maxRounds:2,campaignId:'cost-legacy-gap',scriptedRound:()=>[],
+    journalPath:join(root,'journal.sqlite'),ledgerPath:join(root,'ledger.sqlite'),gitRoot:root,
+  })
+  deps.journal.appendStep(deps.campaignId,1,'evaluate',{fixture:'historical unpriced evaluation'})
+  const operation=deps.journal.appendStep(deps.campaignId,2,'cost_start',{unit:'tokens',stage:'baseline'}).sequence
+  deps.journal.appendStep(deps.campaignId,2,'cost_observation',{
+    operation,unit:'tokens',stage:'baseline',total:14,modelCalls:1,complete:true,spentCost:14,
+  })
+  deps.journal.appendStep(deps.campaignId,2,'evaluate',{})
+  let baselineCalls=0
+  const result=await runSelfImprovingCampaign({
+    ...deps,hooks:{...deps.hooks,evaluateBaseline:async()=>{baselineCalls++;return baselineResult()}},
+  })
+  expect(result.stopReason).toBe('cost_unavailable')
+  expect(baselineCalls).toBe(0)
+  expect(deps.journal.readSteps().at(-1)?.payload).toMatchObject({reason:'cost_unavailable',spentCost:14})
 })

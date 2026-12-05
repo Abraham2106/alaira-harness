@@ -104,10 +104,11 @@ export class DshSdkRuntime {
    * @param cwd Workspace directory recorded on every session this runtime creates.
    * @param route Provider and model every session runs on; the runtime validates it.
    */
-  static async start(launch: DshLaunch, cwd: string, route: DshRoute, timeouts: DshTimeouts = {}): Promise<DshSdkRuntime> {
+  static async start(launch: DshLaunch, cwd: string, route: DshRoute, timeouts: DshTimeouts = {}, signal?: AbortSignal): Promise<DshSdkRuntime> {
     for (const path of [launch.nodePath, launch.dshBin, launch.dshHome, cwd, ...(launch.patches ?? [])]) {
       if (!isAbsolute(path)) throw new Error(`dsh-sdk: path must be absolute: ${path}`)
     }
+    signal?.throwIfAborted()
     const rpc = new RpcProcess({
       command: launch.nodePath,
       args: [
@@ -117,7 +118,7 @@ export class DshSdkRuntime {
       cwd,
       env: { ...(launch.env ?? process.env), DSH_HOME: launch.dshHome },
     })
-    return this.connect(rpc, cwd, route, timeouts)
+    return this.connect(rpc, cwd, route, timeouts, signal)
   }
 
   /** Initialize a caller-owned stdio process and take ownership of it. */
@@ -219,7 +220,8 @@ export class DshSdkRuntime {
     return Object.freeze({ state: response.state, violations })
   }
 
-  close(): Promise<void> {
-    return this.rpc.close()
+  /** Always reap the process; an audited success also requires its explicit orderly shutdown receipt. */
+  close(requireClean = false): Promise<void> {
+    return this.rpc.close(undefined, requireClean)
   }
 }

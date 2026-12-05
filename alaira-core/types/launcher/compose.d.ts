@@ -1,4 +1,4 @@
-import type { EvaluationRequestPort, ModelDriverPort, TaskEvaluatorPort } from '../tasks/ports.ts';
+import { type EvaluationRequestPort, type ModelDriverPort, type TaskEvaluatorPort } from '../tasks/ports.ts';
 import { type SelfImprovingRunResult } from '../loop/loop.ts';
 import { type CampaignEventSink } from '../events/sink.ts';
 import type { LauncherConfig } from './config.ts';
@@ -17,6 +17,12 @@ export interface CampaignRunSeams {
     readonly evaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, {
         readonly patches?: readonly string[];
     }>;
+    /** Only the embedding host can select a verified audited DSH deployment; never a CLI config key. */
+    readonly auditedDshEvaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, {
+        readonly patches?: readonly string[];
+    }>;
+    /** Trusted audited deployments may request bounded session concurrency; ordinary CLI config stays serial. */
+    readonly auditedTaskConcurrency?: number;
     /** Extra event sinks (exporters such as alaira-otel), each guarded so a failure never reaches the campaign. */
     readonly sinks?: readonly CampaignEventSink[];
 }

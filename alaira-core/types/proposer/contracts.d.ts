@@ -58,7 +58,15 @@ export interface EditableProposerFile {
     readonly digest: string;
     readonly content: string;
 }
-/** Bounded source projection, independent of held-out evidence and protected code. */
+/** Bounded projection. Filling it does not waive verification of later archive entries. */
+export declare function createEditableProposerProjection(policy: ProposerEditPolicy): {
+    add(file: EditableProposerFile): void;
+    addVerifiedBytes(artifact: {
+        readonly path: string;
+        readonly digest: string;
+    }, content: Buffer): void;
+    finish(): readonly EditableProposerFile[];
+};
 export declare function projectEditableFiles(files: readonly EditableProposerFile[], policy: ProposerEditPolicy): readonly EditableProposerFile[];
 export declare class ProposerAdapterError extends Error {
     readonly code: 'AUDIT_INVALID' | 'NO_PATCHES' | 'ADMISSION_DENIED' | 'NOT_CONFIGURED';
@@ -73,4 +81,9 @@ export interface ProposerSession {
 export declare function assertProposerSampling(seed: string | undefined, temperature: number | undefined): void;
 /** Versioned, campaign-id-independent schedule; excludes llama.cpp's random-seed sentinel. */
 export declare function deriveProposerSeed(seed: string, roundNumber: number, candidateIndex: number): number;
+/** Bind Git-observed paths to the declared text and account UTF-8 bytes, not numstat lines. */
+export declare function mapDeclaredPatchBytes(observed: readonly Pick<WorktreeChangedFile, 'relativePath'>[], patches: readonly {
+    readonly relativePath: string;
+    readonly content: string;
+}[]): CandidateChangedFile[];
 export declare function mapWorktreeDelta(delta: readonly WorktreeChangedFile[]): CandidateChangedFile[];

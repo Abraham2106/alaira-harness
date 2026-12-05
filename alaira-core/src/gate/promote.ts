@@ -1,5 +1,5 @@
-import type { ActiveProfilePointer, ProfileStore } from '../stores/profile-store.ts'
-import type { LedgerStore } from '../stores/ledger-store.ts'
+import { resolvePublicationProfile, type ActiveProfilePointer, type ProfileStore } from '../stores/profile-store.ts'
+import { observeLedgerTip, type LedgerStore } from '../stores/ledger-store.ts'
 import type { ActivePointerRecord } from '../userland/index.ts'
 import { identityKey } from '../userland/index.ts'
 import { canonicalVerificationMarkDigest } from '../ledger/index.ts'
@@ -10,7 +10,7 @@ import type {
   PartitionMetrics,
 } from '../ledger/index.ts'
 import {
-  issueAcceptedCandidateMark,
+  commitAcceptedCandidateMark,
   parseExperimentEntry,
   parseVerificationMarkInput,
   type HostMarkCredential,
@@ -98,7 +98,11 @@ function buildVerificationInput(
 
 export interface PromotionReconcileHint {
   readonly profileDigest: string
+  readonly markDigest?: string
 }
+
+const ledgerTip = (records: readonly ExperimentRecord[]): string =>
+  records.at(-1)?.digest ?? '0'.repeat(64)
 
 export interface VerifiedPromotion {
   readonly profileDigest: string
@@ -113,8 +117,12 @@ export interface VerifiedPromotion {
  * @returns Latest bound promotion, or null when no mark exists.
  */
 export function latestVerifiedPromotion(ledger: LedgerStore): VerifiedPromotion | null {
-  const records = ledger.read()
-  for (const record of [...records].reverse()) {
+  return latestPromotionIn(ledger.read())
+}
+
+function latestPromotionIn(records: readonly ExperimentRecord[]): VerifiedPromotion | null {
+  for (let index = records.length - 1; index >= 0; index--) {
+    const record = records[index]!
     if (record.payload.kind === 'candidate' && record.payload.entry.decision === 'rollback') {
       throw new Error('gate-reconcile: latest promotion was rolled back')
     }
@@ -142,16 +150,16 @@ export async function reconcilePointerWithLedger(
   store: ProfileStore,
   hint: PromotionReconcileHint,
 ): Promise<ActivePointerRecord> {
-  const promotion = latestVerifiedPromotion(ledger)
+  const records = ledger.read()
+  const promotion = latestPromotionIn(records)
   if (!promotion) throw new Error('gate-reconcile: ledger has no verification mark')
   if (hint.profileDigest !== promotion.profileDigest) throw new Error('gate-reconcile: requested profile differs from marked profile')
+  if (hint.markDigest !== undefined && hint.markDigest !== promotion.markDigest) {
+    throw new Error('gate-reconcile: requested verification mark was superseded')
+  }
   const { markDigest, profileDigest } = promotion
   await store.resolveByDigest(profileDigest)
-  const active = pointer.active
-  if (active?.markDigest === markDigest && active.profileDigest === hint.profileDigest) {
-    return active
-  }
-  return pointer.activate(profileDigest, markDigest)
+  return pointer.activate(profileDigest, markDigest, { ledger, expectedTip: ledgerTip(records) })
 }
 
 /**
@@ -161,6 +169,10 @@ export async function reconcilePointerWithLedger(
  * @returns Serializable preparation without a host credential.
  */
 export function prepareAcceptedCandidate(ledger: LedgerStore, context: GatePromotionContext): PreparedPromotion {
+  return prepareAtTip(observeLedgerTip(ledger).digest, context)
+}
+
+function prepareAtTip(expectedTip: string, context: GatePromotionContext): PreparedPromotion {
   if (context.gateResult.decision !== 'accept') throw new Error('gate-promote: candidate not accepted')
   const metrics = metricsFromPartitionSnapshot(context.partitionMetrics)
   const entry: ExperimentEntry = {
@@ -177,9 +189,43 @@ export function prepareAcceptedCandidate(ledger: LedgerStore, context: GatePromo
     reasonCodes: [...context.gateResult.reasonCodes],
   }
   return {
-    expectedTip: ledger.read().at(-1)?.digest ?? '0'.repeat(64), entry,
+    expectedTip, entry,
     verification: buildVerificationInput(context, metrics),
   }
+}
+
+/**
+ * Prepare a campaign promotion only for the active revision that supplied its baseline.
+ * @param ledger Host ledger used to validate the current authority and set the append precondition.
+ * @param pointer Current model's canonical active pointer.
+ * @param baseline Pointer observed before evaluating the original profile, including its verification mark.
+ * @param context Candidate decision and evaluated archive.
+ * @param store Immutable archives used to distinguish profiles belonging to other model identities.
+ * @returns An intent bound to the ledger snapshot in which the baseline was still current.
+ */
+export async function prepareCampaignPromotion(
+  ledger: LedgerStore, pointer: ActiveProfilePointer, baseline: ActivePointerRecord, context: GatePromotionContext, store: ProfileStore,
+): Promise<PreparedPromotion> {
+  const records = ledger.read()
+  const base = await store.get(baseline.profileDigest)
+  const key = identityKey(base.identity)
+  const candidate = context.profileDigest === base.digest ? base : await store.get(context.profileDigest)
+  if (identityKey(candidate.identity) !== key) throw new Error('promotion-base-changed: candidate belongs to another model')
+  const latest = await latestTransitionForModel(records, key, store, base.digest)
+  const matches = latest === null ? baseline.markDigest === undefined : latest.kind === 'mark'
+    ? latest.profileDigest === baseline.profileDigest && latest.markDigest === baseline.markDigest
+    : latest.transition.toProfileDigest === baseline.profileDigest && latest.transition.toMarkDigest === baseline.markDigest
+      && baseline.revertDigest === undefined
+  if (!matches || !samePointer(pointer.readCurrent(), baseline)) {
+    throw new Error('promotion-base-changed: evaluated base is no longer the active ledger decision')
+  }
+  return prepareAtTip(ledgerTip(records), context)
+}
+
+function samePointer(active: ActivePointerRecord | null, expected: ActivePointerRecord): boolean {
+  return active !== null && active.version === expected.version && active.profileDigest === expected.profileDigest
+    && active.markDigest === expected.markDigest && active.revertDigest === expected.revertDigest
+    && active.revertMarkDigest === expected.revertMarkDigest
 }
 
 /** Commit the prepared acceptance/mark atomically, then activate its verified archived profile. */
@@ -189,14 +235,14 @@ export async function commitPreparedPromotion(
 ): Promise<GatePromotionOutcome> {
   assertPreparedPromotion(prepared)
   const profileDigest = prepared.verification.artifactDigest
-  await store.resolveByDigest(profileDigest)
-  const mark = issueAcceptedCandidateMark(credential, ledger, prepared.entry, prepared.verification, prepared.expectedTip)
+  await resolvePublicationProfile(store, profileDigest)
+  const { mark, tip } = commitAcceptedCandidateMark(credential, ledger, prepared.entry, prepared.verification, prepared.expectedTip)
   let pointerRecord: ActivePointerRecord
+  const hint = { profileDigest, markDigest: mark.digest }
   try {
-    pointerRecord = await pointer.activate(profileDigest, mark.digest)
-  } catch (error) {
-    pointerRecord = await reconcilePointerWithLedger(ledger, pointer, store, { profileDigest })
-    if (pointerRecord.markDigest !== mark.digest || pointerRecord.profileDigest !== profileDigest) throw error
+    pointerRecord = await pointer.activate(profileDigest, mark.digest, { ledger, expectedTip: tip })
+  } catch {
+    pointerRecord = await reconcilePointerWithLedger(ledger, pointer, store, hint)
   }
   return { mark, pointer: pointerRecord, candidateRecord: prepared.entry }
 }
@@ -221,8 +267,8 @@ export interface GateRollbackContext {
   readonly reasonCodes: readonly string[]
   readonly sealedPartitionConsumed: boolean
   readonly sealedDecision?: ExperimentEntry['sealedDecision']
-  /** Optional observed source/target pair; refusal prevents rebasing an independent decision onto another activation. */
-  readonly expectedTransition?: NonNullable<ExperimentEntry['transition']>
+  /** Optional observed source/target pair; independent evidence can pin the exact source mark. */
+  readonly expectedTransition?: NonNullable<ExperimentEntry['transition']> & { readonly fromMarkDigest?: string }
 }
 
 export interface GateRollbackOutcome {
@@ -268,29 +314,60 @@ export async function reconcileRollbackWithLedger(
 ): Promise<GateRollbackOutcome | null> {
   const records = ledger.read()
   if (!records.some(row => row.payload.kind === 'candidate' && row.payload.entry.decision === 'rollback')) return null
-  const active = pointer.active
+  const active = pointer.readCurrent()
   if (!active) throw new Error('gate-rollback: no active profile identity')
   const current = await store.get(active.profileDigest)
-  for (const record of [...records].reverse()) {
-    if (record.payload.kind === 'verification-mark') {
-      if (record.payload.mark.gateVersion !== GATE_VERSION) throw new Error('gate-rollback: legacy mark cannot identify the latest profile')
-      const marked = await store.get(record.payload.mark.artifactDigest)
-      if (identityKey(marked.identity) === identityKey(current.identity)) return null
-      continue
+  const latest = await latestTransitionForModel(records, identityKey(current.identity), store, current.digest)
+  if (latest?.kind !== 'rollback') return null
+  const { entry, transition, index } = latest
+  const source = await store.get(transition.fromProfileDigest)
+  const modelKey = identityKey(current.identity)
+  if (identityKey(source.identity) !== modelKey) throw new Error('gate-rollback: target belongs to another model')
+  // A rollback is bound to the source decision that preceded its durable record,
+  // not to whichever mark for the same bytes happens to be in the pointer now.
+  const prior = await latestTransitionForModel(records, modelKey, store, source.digest, index - 1)
+  if (prior !== null && (prior.kind !== 'mark' || prior.profileDigest !== source.digest)) {
+    throw new Error('gate-rollback: source differs from its preceding ledger decision')
+  }
+  const sourceMark = prior?.markDigest
+  assertRollbackTargetMark(records, source.digest, sourceMark)
+  const isSource = active.profileDigest === source.digest && active.markDigest === sourceMark
+    && active.revertDigest === transition.toProfileDigest && active.revertMarkDigest === transition.toMarkDigest
+  const isTarget = active.profileDigest === transition.toProfileDigest && active.markDigest === transition.toMarkDigest
+    && active.revertDigest === undefined
+  if (!isSource && !isTarget) throw new Error('gate-rollback: active profile differs from the recorded transition')
+  assertRollbackTargetMark(records, transition.toProfileDigest, transition.toMarkDigest)
+  const restored = await pointer.restore(transition.toProfileDigest, transition.toMarkDigest, {
+    ledger, expectedTip: ledgerTip(records), expectedActive: active,
+  })
+  return { pointer: restored, rollbackRecord: entry }
+}
+
+type ModelTransition =
+  | { readonly kind: 'mark'; readonly markDigest: string; readonly profileDigest: string }
+  | { readonly kind: 'rollback'; readonly entry: ExperimentEntry; readonly transition: NonNullable<ExperimentEntry['transition']>; readonly index: number }
+
+async function latestTransitionForModel(
+  records: readonly ExperimentRecord[], modelKey: string, store: ProfileStore, knownProfileDigest: string,
+  startAt: number = records.length - 1,
+): Promise<ModelTransition | null> {
+  for (let index = startAt; index >= 0; index--) {
+    const { payload } = records[index]!
+    if (payload.kind === 'verification-mark') {
+      const { mark } = payload
+      if (mark.gateVersion !== GATE_VERSION) throw new Error('gate-rollback: legacy mark cannot identify the latest profile')
+      if (mark.artifactDigest === knownProfileDigest || identityKey((await store.get(mark.artifactDigest)).identity) === modelKey) {
+        return { kind: 'mark', markDigest: canonicalVerificationMarkDigest(mark), profileDigest: mark.artifactDigest }
+      }
+    } else if (payload.entry.decision === 'rollback') {
+      const { entry } = payload
+      const { transition } = entry
+      if (!transition || entry.gateVersion !== GATE_VERSION) throw new Error('gate-rollback: legacy rollback has no durable target')
+      if (transition.toProfileDigest === knownProfileDigest
+        || identityKey((await store.get(transition.toProfileDigest)).identity) === modelKey) {
+        return { kind: 'rollback', entry, transition, index }
+      }
     }
-    const entry = record.payload.entry
-    if (entry.decision !== 'rollback') continue
-    const transition = entry.transition
-    if (!transition || entry.gateVersion !== GATE_VERSION) throw new Error('gate-rollback: legacy rollback has no durable target')
-    const target = await store.get(transition.toProfileDigest)
-    if (identityKey(target.identity) !== identityKey(current.identity)) continue
-    const source = await store.get(transition.fromProfileDigest)
-    if (identityKey(source.identity) !== identityKey(target.identity)) throw new Error('gate-rollback: target belongs to another model')
-    if (active.profileDigest !== transition.fromProfileDigest && active.profileDigest !== transition.toProfileDigest) {
-      throw new Error('gate-rollback: active profile differs from the recorded transition')
-    }
-    assertRollbackTargetMark(records, transition.toProfileDigest, transition.toMarkDigest)
-    return { pointer: await pointer.restore(transition.toProfileDigest, transition.toMarkDigest), rollbackRecord: entry }
   }
   return null
 }
@@ -305,20 +382,29 @@ export async function rollbackAfterGateRegression(
   context: GateRollbackContext,
   store: ProfileStore,
 ): Promise<GateRollbackOutcome> {
-  const active = pointer.active
+  const active = pointer.readCurrent()
   if (!active?.revertDigest || active.revertDigest === active.profileDigest) throw new Error('gate-rollback: no prior profile to restore')
   const expected = context.expectedTransition
   if (expected && (expected.fromProfileDigest !== active.profileDigest || expected.toProfileDigest !== active.revertDigest
-    || expected.toMarkDigest !== active.revertMarkDigest)) {
+    || expected.toMarkDigest !== active.revertMarkDigest
+    || expected.fromMarkDigest !== undefined && expected.fromMarkDigest !== active.markDigest)) {
     throw new Error('gate-rollback: active transition differs from the observed decision')
   }
   const records = ledger.read()
-  const expectedTip = records.at(-1)?.digest ?? '0'.repeat(64)
+  const expectedTip = ledgerTip(records)
   assertRollbackTargetMark(records, active.revertDigest, active.revertMarkDigest)
-  const target = await store.resolveByDigest(active.revertDigest)
+  const target = await resolvePublicationProfile(store, active.revertDigest)
   const source = await store.get(active.profileDigest)
-  if (identityKey(target.identity) !== identityKey(source.identity)) throw new Error('gate-rollback: target belongs to another model')
-  if (JSON.stringify(pointer.active) !== JSON.stringify(active)) throw new Error('gate-rollback: active pointer changed during preparation')
+  const modelKey = identityKey(source.identity)
+  if (identityKey(target.identity) !== modelKey) throw new Error('gate-rollback: target belongs to another model')
+  const latest = await latestTransitionForModel(records, modelKey, store, source.digest)
+  const matchesLatest = active.markDigest === undefined ? latest === null : latest?.kind === 'mark'
+    && latest.profileDigest === active.profileDigest && latest.markDigest === active.markDigest
+  if (!matchesLatest) {
+    throw new Error('gate-rollback: active profile does not match the latest durable decision')
+  }
+  if (active.markDigest !== undefined) assertRollbackTargetMark(records, active.profileDigest, active.markDigest)
+  if (!samePointer(pointer.readCurrent(), active)) throw new Error('gate-rollback: active pointer changed during preparation')
   const reasonCodes = [...context.reasonCodes]
   if (context.sealedPartitionConsumed && !reasonCodes.includes(DSL_CHECKPOINT_REGRESSION)) reasonCodes.push(DSL_CHECKPOINT_REGRESSION)
   if (context.sealedPartitionConsumed && !reasonCodes.includes(SEALED_PARTITION_CONSUMED)) {
@@ -342,8 +428,9 @@ export async function rollbackAfterGateRegression(
     },
     ...(context.sealedDecision === undefined ? {} : { sealedDecision: context.sealedDecision }),
   }
-  ledger.appendCandidate(rollbackRecord, expectedTip)
-  const restored = await reconcileRollbackWithLedger(ledger, pointer, store)
-  if (!restored) throw new Error('gate-rollback: durable transition is no longer current')
-  return restored
+  const durable = ledger.appendCandidate(rollbackRecord, expectedTip)
+  const restored = await pointer.restore(active.revertDigest, active.revertMarkDigest, {
+    ledger, expectedTip: durable.digest, expectedActive: active,
+  })
+  return { pointer: restored, rollbackRecord }
 }

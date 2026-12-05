@@ -59,3 +59,13 @@ it.each([
 ])('refuses malformed or content-bearing failure receipts %#', (failure) => {
   expect(() => parseSealedCheckpointFailureReceipt(JSON.stringify({ status: 'failed', failure }))).toThrow()
 })
+
+it('rejects historical claims of complete positive tokens without calls but retains declared lower bounds', () => {
+  const impossible = { ...result, cost: { ...result.cost, modelCalls:0 } }
+  expect(() => parseSealedCheckpointReceipt(JSON.stringify({status:'completed',result:impossible}))).toThrow()
+  const lowerBound = { ...impossible, cost: { ...impossible.cost,complete:false } }
+  expect(parseSealedCheckpointReceipt(JSON.stringify({status:'completed',result:lowerBound})).cost).toEqual(lowerBound.cost)
+  const { metrics:_metrics, ...withoutMetrics } = impossible
+  const failure = { ...withoutMetrics,failureCode:'EVALUATION_FAILED' }
+  expect(() => parseSealedCheckpointFailureReceipt(JSON.stringify({status:'failed',failure}))).toThrow()
+})

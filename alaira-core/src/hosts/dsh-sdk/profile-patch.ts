@@ -12,6 +12,9 @@ import { isAbsolute, join } from 'node:path'
 export const SDK_PERSONA_PREFIX = 'You are a coding agent powered by the {{model}} model.'
 const PROMPT_FILE = /^userland\/prompts\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(txt|md)$/
 const MAX_SUFFIX_BYTES = 32 * 1024
+export const MAX_CANONICAL_PROFILE_BYTES = 6 * MAX_SUFFIX_BYTES + 1024
+
+export const isDshPromptArtifactPath = (path: string): boolean => PROMPT_FILE.test(path)
 
 export interface ProfileArtifactRef {
   readonly path: string
@@ -23,7 +26,7 @@ export interface ProfileArtifactRef {
  */
 export function profilePersonaSuffix(root: string, artifacts: readonly ProfileArtifactRef[]): string {
   if (!isAbsolute(root)) throw new Error('profile-patch: root must be absolute')
-  const sections = artifacts.map(artifact => artifact.path).filter(path => PROMPT_FILE.test(path)).sort().map((path) => {
+  const sections = artifacts.map(artifact => artifact.path).filter(isDshPromptArtifactPath).sort().map((path) => {
     const text = readFileSync(join(root, ...path.split('/')), 'utf8')
     if (text.includes('{{')) throw new Error(`profile-patch: ${path} contains "{{", which the system prompt would interpolate`)
     return `<!-- ${path} -->\n${text.trimEnd()}`
@@ -31,6 +34,28 @@ export function profilePersonaSuffix(root: string, artifacts: readonly ProfileAr
   const suffix = sections.join('\n\n')
   if (Buffer.byteLength(suffix) > MAX_SUFFIX_BYTES) throw new Error('profile-patch: prompts exceed 32 KiB')
   return suffix
+}
+
+/** Bounded prompt fold on verified archive bytes, preserving path order and rejecting truncated projections. */
+export function collectProfilePersonaSuffix(): { add(path: string, bytes: Buffer): void; finish(): string } {
+  const sections: { path: string; text: string }[] = []
+  let size = 0, count = 0
+  let interpolated: string | undefined
+  return {
+    add(path, bytes) {
+      if (!isDshPromptArtifactPath(path)) return
+      const content = bytes.toString('utf8')
+      if (content.includes('{{') && (interpolated === undefined || path < interpolated)) interpolated = path
+      const text = `<!-- ${path} -->\n${content.trimEnd()}`
+      size += Buffer.byteLength(text) + (count++ === 0 ? 0 : 2)
+      if (size <= MAX_SUFFIX_BYTES) sections.push({path,text})
+    },
+    finish() {
+      if (interpolated !== undefined) throw new Error(`profile-patch: ${interpolated} contains "{{", which the system prompt would interpolate`)
+      if (size > MAX_SUFFIX_BYTES) throw new Error('profile-patch: prompts exceed 32 KiB')
+      return sections.sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0).map(section=>section.text).join('\n\n')
+    },
+  }
 }
 
 /** Cordis patch text (YAML; scalars written as JSON strings, which YAML accepts). */
@@ -51,4 +76,21 @@ export async function writeProfilePatch(root: string, artifacts: readonly Profil
   if (!isAbsolute(path)) throw new Error('profile-patch: path must be absolute')
   await writeFile(path, profilePatchText(profilePersonaSuffix(root, artifacts)), { flag: 'wx', mode: 0o600 })
   return path
+}
+
+/** Materialize a canonical prompt-only patch from an immutable host value inside this evaluation's root. */
+export async function writeCanonicalProfilePatch(root: string, text: string, signal: AbortSignal): Promise<string> {
+  const reject = (): never => { throw new Error('dsh-sdk: isolated audit accepts only a canonical prompt profile') }
+  if (typeof text !== 'string' || Buffer.byteLength(text) > MAX_CANONICAL_PROFILE_BYTES) reject()
+  const prefix = '    personaSuffix: '
+  const line = text.split('\n').at(-2)
+  let suffix: unknown
+  if (line?.startsWith(prefix)) {
+    try { suffix = JSON.parse(line.slice(prefix.length)) } catch { /* Not a canonical prompt. */ }
+  }
+  if (typeof suffix !== 'string' || suffix.includes('{{') || Buffer.byteLength(suffix) > MAX_SUFFIX_BYTES
+    || profilePatchText(suffix) !== text) reject()
+  const target = join(root, 'profile.cordis.patch.yml')
+  await writeFile(target, text, { flag: 'wx', mode: 0o400, signal })
+  return target
 }

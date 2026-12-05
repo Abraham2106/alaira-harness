@@ -70,3 +70,10 @@ export declare function resolvePartitionTask(catalog: TaskCatalog, ref: TaskPart
  * @param partition Partition a proposer attempted to read.
  */
 export declare function assertProposerPartitionBoundary(_split: TaskPartitionSplit, partition: PartitionName): void;
+/**
+ * Return the canonical split for a catalog, seed and stored ratios; detached inputs must match every member.
+ * @param catalog Immutable producer; fast reuse requires this exact catalog instance.
+ * @param input Owned split or serialized copy whose claimed ordering and hashes are not trusted.
+ * @returns A frozen split with no caller-controlled aliases.
+ */
+export declare function verifiedTaskPartitionSplit(catalog: TaskCatalog, input: TaskPartitionSplit): TaskPartitionSplit;

@@ -4,12 +4,13 @@
  * names its `bin.js`, using a deterministic model adapter that answers with the tools it was offered.
  */
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it, onTestFinished } from '../harness.ts'
-import { DshSdkTaskEvaluator } from '../../src/hosts/dsh-sdk/index.ts'
+import { DshSdkEvaluationError, DshSdkTaskEvaluator, RpcProcess } from '../../src/hosts/dsh-sdk/index.ts'
 import { DshSdkRuntime } from '../../src/hosts/dsh-sdk/runtime.ts'
 import { profilePatchText, profilePersonaSuffix, SDK_PERSONA_PREFIX, writeProfilePatch } from '../../src/hosts/dsh-sdk/profile-patch.ts'
 import { parseTaskManifest } from '../../src/tasks/manifest.ts'
@@ -61,7 +62,9 @@ it('cost is complete only with the no-delegation overlay and full usage, and the
   const result = await sut.evaluate(task, driver, request, authority(), { patches: [candidate] })
   expect(result.cost).toEqual({ unit: 'tokens', total: 18, modelCalls: 1, complete: true })
   const argv = (JSON.parse(readFileSync(recordTo, 'utf8')) as { argv: string[] }).argv
-  expect(argv.slice(-4)).toEqual(['--patch', candidate, '--patch', noDelegation])
+  expect(argv.slice(-4, -1)).toEqual(['--patch', candidate, '--patch'])
+  expect(basename(argv.at(-1) ?? '')).toBe('evaluation-no-delegation.cordis.patch.yml')
+  expect(argv.at(-1)).not.toBe(noDelegation)
   const unmetered = await evaluator({ text: '{"status":"ok"}', usage: false }, noDelegation).sut.evaluate(task, driver, request, authority())
   expect(unmetered.cost.complete).toBe(false)
 })
@@ -102,6 +105,20 @@ it('the overlay content enters the evaluator fingerprint', () => {
   expect(first).not.toBe(make().fingerprint())
   writeFileSync(copy, `${readFileSync(copy, 'utf8')}# changed\n`)
   expect(make(copy).fingerprint()).not.toBe(first)
+})
+
+it('dispatches the exact host overlay bytes pinned in the fingerprint, not later edits to the source', async () => {
+  const copy = join(temp('alaira-h24-pin-'), 'overlay.yml')
+  copyFileSync(noDelegation, copy)
+  const digest = createHash('sha256').update(readFileSync(copy)).digest('hex')
+  const { sut, recordTo } = evaluator({ text: '{"status":"ok"}', lastPatchSha256: true }, copy)
+  const fingerprint = sut.fingerprint()
+  writeFileSync(copy, '[]\n')
+  const result = await sut.evaluate(task, driver, request, authority())
+  const receipt = JSON.parse(readFileSync(recordTo, 'utf8')) as { lastPatchSha256: string }
+  expect(receipt.lastPatchSha256).toBe(digest)
+  expect(sut.fingerprint()).toBe(fingerprint)
+  expect(result.cost.complete).toBe(true)
 })
 
 const dshBin = process.env.ALAIRA_REAL_DSH_BIN
@@ -171,4 +188,52 @@ real('on a real DeepSeek Harness, the profile patch reaches the system prompt an
   })
   expect(dump.status).toBe(0)
   expect(dump.stdout).toContain(`personaPrefix: ${SDK_PERSONA_PREFIX}`)
+})
+
+it('passes a canonical profile value to its own SDK process without sharing a source path', async () => {
+  const { sut, recordTo } = evaluator({ text: '{"status":"ok"}', lastPatchSha256: true })
+  const original = profilePatchText('Literal original prompt with accents: sí.')
+  const options = { canonicalProfilePatch: original }
+  const pending = sut.evaluate(task, driver, request, authority(), options)
+  options.canonicalProfilePatch = profilePatchText('Later host alias edit.')
+  const result = await pending
+  const receipt = JSON.parse(readFileSync(recordTo, 'utf8')) as { lastPatchSha256: string; argv: string[] }
+  expect(receipt.lastPatchSha256).toBe(createHash('sha256').update(original).digest('hex'))
+  expect(basename(receipt.argv.at(-1)!)).toBe('profile.cordis.patch.yml')
+  expect(result.verification.status).toBe('pass')
+  await expect(sut.evaluate(task, driver, request, authority(), { canonicalProfilePatch: original, patches: ['/unexpected'] }))
+    .rejects.toThrow('cannot mix a canonical profile')
+  await expect(sut.evaluate(task, driver, request, authority(), { canonicalProfilePatch: '# noncanonical\n'+original }))
+    .rejects.toThrow('canonical prompt profile')
+})
+
+
+it.each(['no-ack','malformed-ack','nonzero'] as const)(
+  'does not certify an audited turn after non-orderly runtime shutdown: %s', async shutdown => {
+    const workRoot = temp('alaira-audit-close-')
+    const sut = new DshSdkTaskEvaluator({
+      launch: { nodePath: process.execPath, dshBin: fake, env: {
+        FAKE_DSH_SCRIPT: JSON.stringify({ text: '{"status":"ok"}', audit: { state: 'complete', violations: 0 }, shutdown }),
+      } },
+      workRoot, turnTimeoutMs: 20_000, noDelegationPatch: noDelegation, readPolicyAudit: true,
+    })
+    let artifact = false
+    const error = await sut.evaluate(task, driver, request, authority(), { onArtifact() { artifact = true } }).catch((value:unknown) => value)
+    expect(error).toBeInstanceOf(DshSdkEvaluationError)
+    if (!(error instanceof DshSdkEvaluationError)) throw new Error('Expected a shutdown failure')
+    expect(error.message).toContain('did not acknowledge shutdown and exit cleanly')
+    expect(error.cost).toEqual({ unit:'tokens', total:18, modelCalls:1, complete:true })
+    expect(error.metering?.attempts).toHaveLength(1)
+    expect(artifact).toBe(false)
+  },
+)
+
+it('reaps an acknowledged but stalled child without letting the audited caller certify it', async () => {
+  const rpc = new RpcProcess({ command: process.execPath, args:[fake], env:{ FAKE_DSH_SCRIPT: JSON.stringify({ shutdown:'stall-after-ack' }) } })
+  try {
+    await rpc.request('initialize',{cwd:temp('alaira-rpc-close-'),provider:'local', model:'fixture-model'},20_000)
+    const cleanup = rpc.close(100,true)
+    await expect(cleanup).rejects.toThrow('did not acknowledge shutdown and exit cleanly')
+    await expect(rpc.close()).resolves.toBe(undefined)
+  } finally { await rpc.close() }
 })

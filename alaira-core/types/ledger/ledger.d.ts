@@ -13,8 +13,8 @@ declare const ExperimentAuditRecord: import("../schema.ts").Schema<{
         device?: string;
     };
     usage?: {
-        inputTokens: number;
         outputTokens: number;
+        inputTokens: number;
         latencyMs: number;
     };
 }>;
@@ -49,8 +49,8 @@ declare const ExperimentEntry: import("../schema.ts").Schema<{
             device?: string;
         };
         usage?: {
-            inputTokens: number;
             outputTokens: number;
+            inputTokens: number;
             latencyMs: number;
         };
     };
@@ -117,8 +117,8 @@ declare const PayloadSchema: import("../schema.ts").Schema<{
                 device?: string;
             };
             usage?: {
-                inputTokens: number;
                 outputTokens: number;
+                inputTokens: number;
                 latencyMs: number;
             };
         };
@@ -194,8 +194,8 @@ declare const RecordSchema: import("../schema.ts").Schema<{
                     device?: string;
                 };
                 usage?: {
-                    inputTokens: number;
                     outputTokens: number;
+                    inputTokens: number;
                     latencyMs: number;
                 };
             };
@@ -255,8 +255,9 @@ export type ExperimentRecord = Infer<typeof RecordSchema>;
 export declare function parseExperimentEntry(value: unknown): ExperimentEntry;
 export declare function canonicalVerificationMarkDigest(body: VerificationMarkBody): string;
 /** Host-owned append ledger; callers never receive its connection or mutation primitives. */
+type Tip = Pick<ExperimentRecord, 'sequence' | 'digest'>;
 export declare class ExperimentLedger implements LedgerStore {
-    private readonly db;
+    #private;
     private readonly path;
     private readonly maximum;
     private closed;
@@ -274,21 +275,35 @@ export declare class ExperimentLedger implements LedgerStore {
      */
     appendCandidate(entry: ExperimentEntry, expectedTip?: string): ExperimentRecord;
     /** Append a verification-mark payload envelope after host credential checks elsewhere. */
-    appendVerificationMarkPayload(mark: VerificationMarkBody): ExperimentRecord;
+    appendVerificationMarkPayload(mark: VerificationMarkBody, expectedTip?: string): ExperimentRecord;
     /**
      * Append acceptance and its mark in one transaction, relative to the prepared ledger tip.
      * @param entry Host-authorized accepted evaluation.
      * @param input Mark fields before the candidate's sequence is assigned.
      * @param expectedTip Digest observed when the promotion was prepared; concurrent changes refuse the commit.
-     * @returns The committed mark body; a failed transaction cannot publish only the acceptance.
+     * @returns The committed mark body and exact ledger tip; a failed transaction cannot publish only the acceptance.
      */
-    appendAcceptanceWithMark(entry: ExperimentEntry, input: Omit<VerificationMarkBody, 'ledgerSequence'>, expectedTip: string): VerificationMarkBody;
+    appendAcceptanceWithMark(entry: ExperimentEntry, input: Omit<VerificationMarkBody, 'ledgerSequence'>, expectedTip: string): {
+        readonly body: VerificationMarkBody;
+        readonly tip: string;
+    };
+    /** Hold SQLite's writer reservation until the synchronous pointer publication ends. */
+    holdCurrentTip(expectedTip: string): Disposable;
+    /** Observe a verified committed tip. This observation is not a writer reservation. */
+    readTip(): Readonly<Tip>;
+    private dataVersion;
+    private assertSchema;
+    /** In a write transaction the version and checked schema cannot be superseded externally. */
+    private verifiedWriteTip;
+    private rememberTip;
     private appendPrepared;
     private append;
     /**
      * Validate and return retained records; gaps, altered content or unsupported schema fail closed.
      */
     read(): ExperimentRecord[];
+    private snapshot;
+    private scan;
     /** Export one verified snapshot beside the database through the trusted host capability only. */
     exportSnapshot(name: string): Promise<{
         records: number;

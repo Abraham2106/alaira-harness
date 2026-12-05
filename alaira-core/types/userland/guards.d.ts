@@ -29,6 +29,19 @@ export declare class UserlandGuardRejectedError extends Error {
     constructor(message: string);
 }
 /**
+ * Require an explicit decision at the isolated evaluation process boundary.
+ * @param raw JSON decoded from exactly one complete result record.
+ * @returns A validated allow or deny decision, never abstention.
+ */
+export declare function parseEvaluationGuardDecision(raw: unknown): UserlandToolMutation;
+/**
+ * Validate a serialized version-one guard declaration.
+ * @param raw Untrusted manifest JSON.
+ * @param manifestPath Relative manifest path for diagnostics.
+ * @returns The validated guard manifest.
+ */
+export declare function parseGuardManifest(raw: unknown, manifestPath: string): UserlandGuardManifest;
+/**
  * Kernel ToolPolicy is final: userland cannot upgrade a kernel denial or ask into allow.
  */
 export declare function mergeKernelAndUserlandToolDecision(kernel: KernelToolDecision, userland?: UserlandToolMutation): KernelToolDecision;

@@ -1,3 +1,4 @@
+import { evaluationFence } from '../../tasks/evaluation-authority.ts'
 /** Text-task evaluation through a pinned, network-disabled DSH SDK image. */
 import { hashValue } from '../../tasks/canonical.ts'
 import type { EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, ModelTokenCost, TaskEvaluationResultPort, TaskEvaluatorPort } from '../../tasks/ports.ts'
@@ -54,7 +55,7 @@ export class DockerDshSdkTextEvaluator implements TaskEvaluatorPort<ModelDriverP
   /** Digest of the pinned image and configured process; the Docker engine itself is not attested. */
   fingerprint(): string {
     return hashValue({
-      version: 'docker-dsh-sdk-text-v1', isolation: this.options.isolation, dshBin: this.options.dshBin,
+      version: 'docker-dsh-sdk-text-v2', isolation: this.options.isolation, dshBin: this.options.dshBin,
       imagePatches: this.options.imagePatches ?? [], turnTimeoutMs: this.options.turnTimeoutMs ?? null,
       timeouts: this.options.timeouts ?? null,
       ...(this.options.auditDeployment === undefined ? {} : { auditDeployment: this.options.auditDeployment }),
@@ -74,7 +75,7 @@ export class DockerDshSdkTextEvaluator implements TaskEvaluatorPort<ModelDriverP
     }
     authority.signal.throwIfAborted()
     if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority is unavailable')
-    const signal = AbortSignal.any([authority.signal, AbortSignal.timeout(this.options.turnTimeoutMs ?? 600_000)])
+    const { signal, assertLive } = evaluationFence(authority, this.options.turnTimeoutMs ?? 600_000)
     let cost: ModelTokenCost = { unit: 'tokens', total: 0, modelCalls: 0, complete: false }
     let runtime: DockerDshSdkRuntime | undefined
     let failure: unknown
@@ -85,20 +86,20 @@ export class DockerDshSdkTextEvaluator implements TaskEvaluatorPort<ModelDriverP
           signal, reserve: this.options.reserve, ...(this.options.timeouts === undefined ? {} : { timeouts: this.options.timeouts }),
           ...(this.options.imagePatches === undefined ? {} : { imagePatches: this.options.imagePatches }),
         })
+      assertLive()
       const turn = await runtime.prompt(manifest.input.instructions, signal)
       const total = turn.inputTokens + turn.outputTokens
       if (!Number.isSafeInteger(total)) throw new Error('dsh-sdk: invalid token total')
       cost = { unit: 'tokens', total, modelCalls: turn.modelCalls, complete: false }
-      if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority was revoked')
+      assertLive()
       const policyAudit = this.options.auditDeployment === undefined ? undefined
         : await runtime.readEvaluationAudit(turn.sessionId, signal)
-      if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority was revoked')
+      assertLive()
       await runtime.close()
       runtime = undefined
-      signal.throwIfAborted()
+      assertLive()
       const verification = await evaluateTaskInVerifierChild(definition, { text: turn.finalResponse }, { signal })
-      signal.throwIfAborted()
-      if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority was revoked')
+      assertLive()
       return { cost, verification, ...(policyAudit === undefined ? {} : { policyAudit }), usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } }
     } catch (error) {
       failure = error

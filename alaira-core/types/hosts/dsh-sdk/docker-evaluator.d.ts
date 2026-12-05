@@ -9,6 +9,12 @@ export interface DockerDshSdkTextEvaluatorOptions {
     readonly reserve: (name: string) => void | Promise<void>;
     /** Ordered patches already present in the immutable image. */
     readonly imagePatches?: readonly string[];
+    /** Require the exact audited composition packaged in this trusted immutable image. */
+    readonly auditDeployment?: {
+        readonly image: string;
+        readonly dshBin: string;
+        readonly imagePatches: readonly string[];
+    };
     readonly turnTimeoutMs?: number;
     readonly timeouts?: DshTimeouts;
 }

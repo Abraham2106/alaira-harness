@@ -87,9 +87,9 @@ export declare class SealedCheckpointService {
     private readonly catalog;
     private readonly evaluator;
     private readonly audit;
-    private readonly options;
     private readonly budget;
     private readonly checkpointById;
+    private readonly options;
     constructor(catalog: TaskCatalog, evaluator: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort>, audit: AuditReaderPort, options: SealedCheckpointServiceOptions, openBudget: OpenSealedBudget);
     /** Close this runner's budget connection; never disposes the borrowed driver or evaluator. */
     close(): void;
@@ -106,17 +106,19 @@ export declare class SealedCheckpointService {
         readonly id: string;
         readonly taskRefDigest: string;
     }[];
+    /** Require the same decision policy the host bound into this runner's one-use budget before evaluating. */
+    assertDecisionPolicy(digest: string): void;
     /** Proposer and ordinary gate paths cannot enumerate sealed members. */
     exposeSealedTasksToProposer(): never;
     /**
      * Execute one preregistered checkpoint and return aggregates only.
      * @param checkpointId Id from {@link listPreregisteredCheckpoints}.
      * @param driver Borrowed model driver pinned before and after each observed repetition.
-     * @param request Host-selected generation settings and actual profile prompts; only their digest is retained.
+     * @param unpinnedRequest Host-selected generation settings and actual profile prompts; only their digest is retained.
      * @param authority Host revocation authority, checked before reserving the one-use query.
      * @param profileDigest Archived snapshot revision observed by the host; standalone task evaluation may omit it.
      * @returns Numeric outcome, observed cost and identities; no task body or trace enters the ordinary cycle.
      */
-    runCheckpoint(checkpointId: string, driver: ModelDriverPort, request: EvaluationRequestPort, authority: EvaluationAuthorityPort, profileDigest?: string): Promise<SealedCheckpointResult>;
+    runCheckpoint(checkpointId: string, driver: ModelDriverPort, unpinnedRequest: EvaluationRequestPort, authority: EvaluationAuthorityPort, profileDigest?: string): Promise<SealedCheckpointResult>;
     private evaluateCheckpoint;
 }

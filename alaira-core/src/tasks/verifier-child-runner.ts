@@ -7,10 +7,13 @@ import type { TaskDefinition, TaskResult, TaskStatus } from './types.ts'
 const STATUSES = new Set<TaskStatus>(['pass', 'fail', 'error', 'unsupported'])
 const SENSITIVE_ENV = /token|key|secret|password/i
 const DOCKER_ENV = /^(DOCKER_|ALAIRA_EVAL_DOCKER|ALAIRA_EVAL_IMAGE)/
+const LOADER_ENV = /^(?:NODE_OPTIONS|NODE_PATH|NODE_V8_COVERAGE|NODE_COMPILE_CACHE(?:_PORTABLE)?|LD_PRELOAD|DYLD_INSERT_LIBRARIES)$/i
 
 export interface VerifierChildRunnerOptions {
   readonly childModule?: string
   readonly timeoutMs?: number
+  /** Trusted host clock; defaults to the monotonic clock. */
+  readonly monotonicNow?: () => number
   /** When supplied, cancellation stops this owned child and waits for its close; absent uses only the deadline. */
   readonly signal?: AbortSignal
 }
@@ -28,7 +31,7 @@ function childExecArgv(modulePath: string): string[] {
 export function buildVerifierChildEnv(source: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
   const env: Record<string, string> = {}
   for (const [name, value] of Object.entries(source)) {
-    if (value === undefined || SENSITIVE_ENV.test(name) || DOCKER_ENV.test(name)) continue
+    if (value === undefined || SENSITIVE_ENV.test(name) || DOCKER_ENV.test(name) || LOADER_ENV.test(name)) continue
     env[name] = value
   }
   return env
@@ -84,6 +87,11 @@ export function evaluateTaskInVerifierChild(
 ): Promise<TaskResult> {
   const modulePath = options.childModule ?? defaultChildModule
   const timeoutMs = options.timeoutMs ?? 60_000
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2_147_483_647) {
+    return Promise.resolve(childFailure(definition, 'Verifier child deadline is invalid'))
+  }
+  const now = options.monotonicNow ?? (() => performance.now())
+  const deadline = now() + timeoutMs
   if (options.signal?.aborted) return Promise.resolve(childFailure(definition, 'Verifier child cancelled'))
   return new Promise((resolve) => {
     let reply: { readonly kind: 'result' | 'failure'; readonly value: TaskResult } | undefined
@@ -108,6 +116,10 @@ export function evaluateTaskInVerifierChild(
     child.on('error', () => { fail('Verifier child failed to start or communicate') })
     child.on('message', (message: unknown) => {
       if (reply?.kind === 'failure') return
+      if (now() >= deadline) {
+        fail('Verifier child timed out')
+        return
+      }
       if (reply !== undefined) {
         fail('Verifier child returned multiple replies')
         return
@@ -136,7 +148,16 @@ export function evaluateTaskInVerifierChild(
       clearTimeout(timer)
       if (escalation !== undefined) clearTimeout(escalation)
       options.signal?.removeEventListener('abort', cancel)
-      if (reply?.kind === 'failure' || (reply?.kind === 'result' && code === 0)) {
+      if (reply?.kind === 'failure') {
+        resolve(reply.value)
+        return
+      }
+      // A pending timer callback never extends the deadline, including after a valid reply.
+      if (options.signal?.aborted || now() >= deadline) {
+        resolve(childFailure(definition, options.signal?.aborted ? 'Verifier child cancelled' : 'Verifier child timed out'))
+        return
+      }
+      if (reply?.kind === 'result' && code === 0) {
         resolve(reply.value)
         return
       }

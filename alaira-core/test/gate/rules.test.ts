@@ -147,3 +147,44 @@ it('expresses ablations as rule lists and keeps production rules frozen', () => 
   expect(evaluateGateRules(gateRulesFor({ C1: true }), base, expensive, config).decision).toBe('accept')
   expect(evaluateGateRules(PRODUCTION_GATE_RULES, base, expensive, config).reasonCodes).toEqual(['R3'])
 })
+
+it('never accepts a vacuous rule list or an out-of-domain rate', () => {
+  expect(() => evaluateGateRules([], base, good, config)).toThrow('empty rule set')
+  for (const passMean of [2, -0.25, Number.NaN, Number.POSITIVE_INFINITY]) {
+    const invalid = { ...good, metrics: { ...good.metrics, heldIn: { ...good.metrics.heldIn, passMean } } }
+    expect(evaluateGate(base, invalid, config).reasonCodes).toContain('R1')
+  }
+})
+
+it('exhausts 2592 finite combinations of observed rates and independent gate defects', () => {
+  const scores = [0, 0.5, 1]
+  const metrics = (a: number, b: number, violations = 0) => ({
+    heldIn: { passMean: a, costMean: 1, violations },
+    heldOut: { passMean: b, costMean: 1, violations: 0 },
+  })
+  let combinations = 0, accepted = 0, rejected = 0
+  for (const bIn of scores) for (const bOut of scores) for (const cIn of scores) for (const cOut of scores) {
+    for (let mask = 0; mask < 32; mask++) {
+      const baseline = { ...base, metrics: metrics(bIn, bOut) }
+      const candidate = {
+        ...good, metrics: metrics(cIn, cOut, mask & 2 ? 1 : 0),
+        context: { samePlan: !(mask & 1) }, policyAuditComplete: true,
+        cost: { ...good.cost, complete: !(mask & 4) },
+        admissible: !(mask & 8),
+        requiredExecutions: mask & 16 ? { ...good.requiredExecutions, withinLimits: 3 } : good.requiredExecutions,
+      }
+      const result = evaluateGate(baseline, candidate, { ...config, r2AuditCoverage: 'required' })
+      const nonRegressive = cIn >= bIn && cOut >= bOut && (cIn !== bIn || cOut !== bOut)
+      const expected = mask === 0 && nonRegressive
+      if ((result.decision === 'accept') !== expected) {
+        throw Error(JSON.stringify({ bIn, bOut, cIn, cOut, mask, result }))
+      }
+      combinations++
+      if (expected) accepted++
+      else rejected++
+    }
+  }
+  expect(combinations).toBe(2592)
+  expect(accepted).toBe(27)
+  expect(rejected).toBe(2565)
+})

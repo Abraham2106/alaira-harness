@@ -1,21 +1,23 @@
 /** Algorithm 1 campaign logic (application, ADR-D5); concrete adapters are bound in `loop.ts`. */
 import type { Clock, IdSource } from '../stores/clock.ts'
 import type { ActiveProfilePointer, ProfileStore } from '../stores/profile-store.ts'
-import type { LedgerStore } from '../stores/ledger-store.ts'
+import { observeLedgerTip, type LedgerStore } from '../stores/ledger-store.ts'
 import { createHash } from 'node:crypto'
 import type { ExperimentAuditRecord, ExperimentEntry, PartitionMetrics } from '../ledger/index.ts'
 import type { HostMarkCredential } from '../ledger/index.ts'
+import type { ActivePointerRecord } from '../userland/types.ts'
 import type { SurfaceManifest } from '../profile/index.ts'
 import type { ModelTokenCost } from '../tasks/ports.ts'
 import {
   GATE_VERSION,
   areRequiredExecutionsComplete,
   evaluateGate,
+  gateRulesFor,
   metricsFromPartitionSnapshot,
   latestVerifiedPromotion,
   reconcilePointerWithLedger,
   reconcileRollbackWithLedger,
-  prepareAcceptedCandidate,
+  prepareCampaignPromotion,
   parsePreparedPromotion,
   commitPreparedPromotion,
   type GateBaselineInput,
@@ -28,8 +30,9 @@ import type { CampaignKernelResult, CampaignRoundMetrics } from '../tasks/index.
 import { areCampaignsComparable, CampaignEvaluationError } from '../tasks/index.ts'
 import { ToolPreflightRejectedError, isCallableUserlandToolEffect } from '../userland/tool-policy.ts'
 import type { mergeAcceptedCandidates } from './merge.ts'
-import { selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch } from './merge-plan.ts'
-import type { JournalStore } from '../stores/journal-store.ts'
+import { canonicalMergedPatches, freezeMergePatches, selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch } from './merge-plan.ts'
+import type { JournalStepRecord, JournalStore } from '../stores/journal-store.ts'
+import { proposerSpendDelta, replayCampaignCost, settleCampaignCost, type CampaignCostStage } from './campaign-cost.ts'
 import { campaignEvent, type CampaignEventType } from '../events/catalog.ts'
 import { observeJournal } from '../events/journal-bridge.ts'
 import { guardedSink, type CampaignEventSink } from '../events/sink.ts'
@@ -122,6 +125,8 @@ export interface SelfImprovingCampaignHooks {
   readonly profileDigest: string
   /** Optional hook to register a new immutable profile revision in ModelHarnessProfileStore before activating pointer. */
   readonly materializeProfileRevision?: (patches: readonly MergePatch[]) => Promise<string>
+  /** Host archives the exact evaluated revision before dispatch; promotion uses that digest without replaying the patch. */
+  readonly evaluatedProfileIsArchived?: true
   readonly driverVersion: string
   readonly driverFingerprint: string
   readonly simulateCrashAfterJournalStep?: string
@@ -170,6 +175,7 @@ export interface CampaignAdapters {
     gitRoot: string,
     roundId: string,
     accepted: readonly MergeCandidateContribution[],
+    patches: readonly MergePatch[],
   ) => ReturnType<typeof mergeAcceptedCandidates>
 }
 
@@ -322,8 +328,11 @@ function gatePolicyDigest(config: GateConfig): string {
 }
 
 /** Finish a prepared promotion before another baseline or proposer call can run. */
-async function recoverPromotion(deps: SelfImprovingCampaignDeps): Promise<SelfImprovingRoundSummary | null> {
-  const steps = deps.journal.readSteps().filter(row => row.campaignId === deps.campaignId)
+async function recoverPromotion(
+  deps: SelfImprovingCampaignDeps,
+  steps: readonly JournalStepRecord[],
+  canCommit: boolean,
+): Promise<SelfImprovingRoundSummary | null> {
   const intent = steps.filter(row => row.step === 'promotion_intent').at(-1)
   if (!intent || steps.some(row => row.roundNumber === intent.roundNumber && row.step === 'round_complete')) return null
   const summary = recoveredSummary(intent.payload.summary)
@@ -338,15 +347,25 @@ async function recoverPromotion(deps: SelfImprovingCampaignDeps): Promise<SelfIm
   }
   const promotionKey = deps.journal.promotionKey(deps.campaignId, summary.roundNumber, 'promote', prepared.entry.diffDigest)
   if (intent.payload.promotionKey !== promotionKey) throw new Error('promotion-intent-untrusted')
-  const tip = deps.ledger.read().at(-1)?.digest ?? '0'.repeat(64)
+  const tip = observeLedgerTip(deps.ledger).digest
   if (tip === prepared.expectedTip) {
+    let baselineCost = false, selectedCost = false
+    for (const row of steps) {
+      if (row.sequence >= intent.sequence) break
+      if (row.roundNumber !== intent.roundNumber || row.step !== 'cost_observation' || row.payload.complete !== true) continue
+      if (row.payload.stage === 'baseline') baselineCost = true
+      if (row.payload.stage === (summary.decision === 'merged' ? 'merge' : 'candidate')) selectedCost = true
+    }
+    if (!canCommit || !baselineCost || !selectedCost) throw new Error('promotion-recovery: token accounting is incomplete')
     await commitPreparedPromotion(deps.markCredential, deps.ledger, deps.pointer, prepared, deps.profileStore)
   }
   const promotion = latestVerifiedPromotion(deps.ledger)
   if (!promotion || promotion.entry.roundId !== prepared.entry.roundId || promotion.entry.candidateId !== prepared.entry.candidateId
     || promotion.entry.diffDigest !== prepared.entry.diffDigest || promotion.profileDigest !== prepared.verification.artifactDigest
     || promotion.suiteDigest !== prepared.verification.suiteDigest) throw new Error('promotion-recovery: ledger changed after preparation')
-  await reconcilePointerWithLedger(deps.ledger, deps.pointer, deps.profileStore, { profileDigest: promotion.profileDigest })
+  await reconcilePointerWithLedger(deps.ledger, deps.pointer, deps.profileStore, {
+    profileDigest: promotion.profileDigest, markDigest: promotion.markDigest,
+  })
   deps.journal.commitPromotion(promotionKey, summary.roundNumber)
   if (!steps.some(row => row.step === 'promote' && row.payload.promotionKey === promotionKey)) {
     deps.journal.appendStep(deps.campaignId, summary.roundNumber, 'promote', {
@@ -385,12 +404,19 @@ export async function runSelfImprovingCampaignWith(deps: BoundCampaignDeps): Pro
 }
 
 async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunResult> {
+  if (deps.hooks.evaluatedProfileIsArchived && deps.hooks.materializeProfileRevision !== undefined) {
+    throw new Error('promotion-profile-mismatch: conflicting promotion profile sources')
+  }
   assertProposerSampling(deps.config.proposerSeed, deps.config.proposerTemperature)
+  const auditedBaselineRequired = deps.gateConfig.r2AuditCoverage === 'required'
+    && gateRulesFor(deps.gateConfig.ablation).some(rule => rule.id === 'R2')
   const proposerSampling = {
     seed: deps.config.proposerSeed ?? null, temperature: deps.config.proposerTemperature ?? 0,
     schedule: 'alaira-proposer-seed-v1',
   }
+  // One trusted snapshot per startup; each append still verifies the journal writer tip.
   const priorSteps = deps.journal.readSteps().filter(row => row.campaignId === deps.campaignId)
+  const lastStep = priorSteps.at(-1)
   for (const row of priorSteps.filter(row => row.step === 'round_start')) {
     const previous = row.payload.proposerSampling ?? { seed: null, temperature: 0, schedule: 'alaira-proposer-seed-v1' }
     if (JSON.stringify(previous) !== JSON.stringify(proposerSampling)) {
@@ -403,8 +429,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
   if (rollback?.rollbackRecord.roundId.startsWith(rollbackPrefix)) {
     const roundNumber = Number(rollback.rollbackRecord.roundId.slice(rollbackPrefix.length))
     if (!Number.isSafeInteger(roundNumber) || roundNumber < 1) throw new Error('gate-rollback: invalid campaign round')
-    const previous = deps.journal.resumeState(deps.campaignId)
-    if (previous?.lastStep !== 'campaign_stop' || previous.lastPayload.reason !== 'rolled_back') {
+    if (lastStep?.step !== 'campaign_stop' || lastStep.payload.reason !== 'rolled_back') {
       deps.journal.appendStep(deps.campaignId, roundNumber, 'campaign_stop', {
         reason: 'rolled_back', profileDigest: rollback.pointer.profileDigest,
       })
@@ -412,53 +437,65 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     return { campaignId: deps.campaignId, roundsCompleted: 0, stopReason: 'rolled_back', summaries: [] }
   }
 
+  const terminal = priorSteps.findLast(row => row.step === 'campaign_stop' && row.payload.reason !== 'max_rounds')
+    ?? (lastStep?.step === 'campaign_stop' && deps.config.maxRounds <= lastStep.roundNumber ? lastStep : undefined)
+  if (terminal) {
+    const reason = terminal.payload.reason
+    if (reason !== 'max_rounds' && reason !== 'tau_par' && reason !== 'baseline_incomplete'
+      && reason !== 'cost_budget' && reason !== 'cost_unavailable' && reason !== 'rolled_back') {
+      throw new Error('campaign-stop-untrusted: unknown terminal reason')
+    }
+    return { campaignId: deps.campaignId, roundsCompleted: 0, stopReason: reason, summaries: [] }
+  }
+
+  const replay = replayCampaignCost(priorSteps)
   const summaries: SelfImprovingRoundSummary[] = []
-  const recovered = await recoverPromotion(deps)
+  const recovered = await recoverPromotion(deps, priorSteps, replay.costComplete && !replay.interrupted)
   if (recovered) summaries.push(recovered)
   let parEmpty = 0
-  let roundsCompleted = recovered ? 1 : 0
-  let spentCost = 0
-  let costComplete = true
-  const priorCosts = priorSteps.filter(row => row.step === 'cost_observation' || row.step === 'evaluation_interrupted')
-  for (const row of priorCosts) {
-    const { unit, total, complete } = row.payload
-    if (unit !== 'tokens' || typeof total !== 'number' || !Number.isSafeInteger(total) || total < 0 || typeof complete !== 'boolean') {
-      throw new Error('campaign-cost-invalid: invalid persisted token observation')
+  if (!recovered) {
+    for (let index = priorSteps.length - 1; index >= 0; index--) {
+      const step = priorSteps[index]!
+      if (step.step !== 'round_complete') continue
+      if (step.payload.decision !== 'kept') break
+      parEmpty++
     }
-    spentCost += total
-    costComplete = costComplete && complete && Number.isSafeInteger(spentCost)
   }
-  const settled = new Set(priorCosts.map(row => row.payload.operation))
-  if (priorSteps.some(row => row.step === 'cost_start' && !settled.has(row.sequence))
-    || (priorSteps.length > 0 && priorCosts.length === 0 && priorSteps.some(row => row.step === 'evaluate' || row.step === 'propose'))) {
-    costComplete = false
-  }
-  if (priorSteps.some(row => row.step === 'evaluation_interrupted')) {
+  let roundsCompleted = recovered ? 1 : 0
+  let { spentCost, costComplete } = replay
+  if (replay.interrupted) {
     return { campaignId: deps.campaignId, roundsCompleted, stopReason: 'evaluation_interrupted', summaries }
   }
-  const beginCost = (roundNumber: number, stage: string, metadata: Record<string, unknown> = {}): number =>
-    deps.journal.appendStep(deps.campaignId, roundNumber, 'cost_start', { unit: 'tokens', stage, ...metadata }).sequence
+  const beginCost = (roundNumber: number, stage: CampaignCostStage, metadata: Record<string, unknown> = {}): number =>
+    deps.journal.appendStep(deps.campaignId, roundNumber, 'cost_start', { ...metadata, unit: 'tokens', stage }).sequence
+  const installCost = (raw: ModelTokenCost) => {
+    const settled = settleCampaignCost(spentCost, raw)
+    spentCost = settled.spentCost
+    costComplete = costComplete && settled.cost.complete
+    return settled
+  }
+  const costPayload = (
+    settled: ReturnType<typeof installCost>, stage: CampaignCostStage, operation: number,
+  ) => ({
+    ...settled.cost, stage, spentCost: settled.spentCost, operation,
+    ...(settled.uncombinedTotal === undefined ? {} : { uncombinedTotal: settled.uncombinedTotal }),
+  })
   const accountCost = (
-    roundNumber: number, stage: string, cost: ModelTokenCost, operation: number,
-  ): SelfImprovingStopReason | undefined => {
-    spentCost += cost.total
-    costComplete = costComplete && cost.complete && Number.isSafeInteger(spentCost)
-    deps.journal.appendStep(deps.campaignId, roundNumber, 'cost_observation', { ...cost, stage, spentCost, operation })
-    if (!costComplete) return 'cost_unavailable'
-    if (deps.config.costBudget !== undefined && spentCost >= deps.config.costBudget) return 'cost_budget'
-    return undefined
+    roundNumber: number, stage: CampaignCostStage, raw: ModelTokenCost, operation: number,
+  ): { cost: ModelTokenCost; stop: SelfImprovingStopReason | undefined } => {
+    const settled = installCost(raw)
+    deps.journal.appendStep(deps.campaignId, roundNumber, 'cost_observation', costPayload(settled, stage, operation))
+    const stop = !costComplete ? 'cost_unavailable'
+      : deps.config.costBudget !== undefined && spentCost >= deps.config.costBudget ? 'cost_budget' : undefined
+    return { cost: settled.cost, stop }
   }
   const accountInterruptedEvaluation = (
-    roundNumber: number, stage: string, cost: ModelTokenCost, operation: number, error: unknown,
+    roundNumber: number, stage: CampaignCostStage, raw: ModelTokenCost, operation: number, error: unknown,
   ): void => {
-    spentCost += cost.total
-    costComplete = costComplete && cost.complete && Number.isSafeInteger(spentCost)
+    const settled = installCost(raw)
     const campaignError = error instanceof CampaignEvaluationError ? error : undefined
     deps.journal.appendStep(deps.campaignId, roundNumber, 'evaluation_interrupted', {
-      ...cost,
-      stage,
-      spentCost,
-      operation,
+      ...costPayload(settled,stage,operation),
       failureCode: campaignError?.code ?? 'EVALUATION_FAILED',
       ...(campaignError?.evaluationId === undefined ? {} : { evaluationId: campaignError.evaluationId }),
       ...(campaignError?.interruption === undefined ? {} : { interruption: campaignError.interruption }),
@@ -468,7 +505,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     deps.journal.appendStep(deps.campaignId, roundNumber, 'campaign_stop', { reason, unit: 'tokens', spentCost })
     return { campaignId: deps.campaignId, roundsCompleted, stopReason: reason, summaries }
   }
-  const evaluateWithCost = async (roundNumber: number, stage: string, body: () => Promise<CampaignKernelResult>) => {
+  const evaluateWithCost = async (roundNumber: number, stage: Exclude<CampaignCostStage, 'proposer'>, body: () => Promise<CampaignKernelResult>) => {
     const operation = beginCost(roundNumber, stage)
     let result: CampaignKernelResult
     try {
@@ -479,24 +516,30 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         ? error.cost : { unit: 'tokens', total: 0, modelCalls: 0, complete: false }, operation, error)
       throw error
     }
-    return { result, stop: accountCost(roundNumber, stage, result.cost, operation) }
+    const { cost, stop } = accountCost(roundNumber, stage, result.cost, operation)
+    return { result: { ...result, cost }, stop }
   }
-  const resume = deps.journal.resumeState(deps.campaignId)
   let startRound = 1
-  if (resume) {
-    if (resume.lastStep === 'round_complete' || resume.lastStep === 'campaign_stop' || resume.lastStep === 'promote') {
-      startRound = resume.roundNumber + 1
-    }
-    else {
-      startRound = resume.roundNumber
-    }
+  if (recovered !== null) {
+    startRound = recovered.roundNumber + 1
+  } else if (lastStep !== undefined) {
+    const completed = lastStep.step === 'round_complete' || lastStep.step === 'campaign_stop' || lastStep.step === 'promote'
+    startRound = lastStep.roundNumber + (completed ? 1 : 0)
   }
 
   if (!costComplete) return stopForCost(startRound, 'cost_unavailable')
   if (deps.config.costBudget !== undefined && spentCost >= deps.config.costBudget) return stopForCost(startRound, 'cost_budget')
+  if (parEmpty > 0 && parEmpty >= deps.config.tauPar) {
+    const lastComplete = priorSteps.findLast(row => row.step === 'round_complete')
+    if (!lastComplete) throw new Error('campaign-stop-untrusted: missing completed round for patience stop')
+    deps.journal.appendStep(deps.campaignId, lastComplete.roundNumber, 'campaign_stop', { reason: 'tau_par' })
+    return { campaignId: deps.campaignId, roundsCompleted, stopReason: 'tau_par', summaries }
+  }
   for (let roundNumber = startRound; roundNumber <= deps.config.maxRounds; roundNumber++) {
     if (deps.config.costBudget !== undefined && spentCost >= deps.config.costBudget) return stopForCost(roundNumber, 'cost_budget')
     const rid = roundId(deps.campaignId, roundNumber)
+    const baselinePointer = deps.pointer.readCurrent()
+    if (!baselinePointer) throw new Error('promotion-base-changed: no active profile for baseline')
     deps.journal.appendStep(deps.campaignId, roundNumber, 'round_start', { roundId: rid, proposerSampling })
 
     const { result: baseline, stop: baselineCostStop } = await evaluateWithCost(roundNumber, 'baseline', deps.hooks.evaluateBaseline)
@@ -505,12 +548,18 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
       ...(baseline.evaluationId === undefined ? {} : { evaluationId: baseline.evaluationId }),
       metrics: { heldIn: baseline.heldIn.metrics, heldOut: baseline.heldOut.metrics },
       seeds: baseline.seeds, executions: baseline.executions,
+      ...(baseline.policyAuditComplete === undefined ? {} : { policyAuditComplete: baseline.policyAuditComplete }),
       ...(baseline.profileDigest === undefined ? {} : { profileDigest: baseline.profileDigest }),
     })
     if (baselineCostStop !== undefined) return stopForCost(roundNumber, baselineCostStop)
-    if (!areRequiredExecutionsComplete(baseline.executions)) {
+    if (baseline.profileDigest !== undefined && baseline.profileDigest !== baselinePointer.profileDigest) {
+      throw new Error('promotion-base-changed: evaluator reported a different baseline profile')
+    }
+    const baselineAuditMissing = auditedBaselineRequired && baseline.policyAuditComplete !== true
+    if (!areRequiredExecutionsComplete(baseline.executions) || baselineAuditMissing) {
       deps.journal.appendStep(deps.campaignId, roundNumber, 'campaign_stop', {
         reason: 'baseline_incomplete', executions: baseline.executions,
+        ...(baselineAuditMissing ? { detail: 'audit-observation-missing' } : {}),
         seeds: baseline.seeds,
         ...(baseline.profileDigest === undefined ? {} : { profileDigest: baseline.profileDigest }),
       })
@@ -532,9 +581,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     let proposerCostTotal = 0, proposerModelCalls = 0
     const accountProposer = (operation: number): SelfImprovingStopReason | undefined => {
       const cost = proposer.cost
-      const stop = accountCost(roundNumber, 'proposer', {
-        ...cost, total: cost.total - proposerCostTotal, modelCalls: cost.modelCalls - proposerModelCalls,
-      }, operation)
+      const { stop } = accountCost(roundNumber, 'proposer', proposerSpendDelta(cost, proposerCostTotal, proposerModelCalls), operation)
       proposerCostTotal = cost.total
       proposerModelCalls = cost.modelCalls
       return stop
@@ -571,23 +618,25 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         continue
       }
 
-      const proposerCostStop = accountProposer(proposerOperation)
-      if (proposerCostStop !== undefined) {
-        await proposerResult.cleanup?.()
-        return stopForCost(roundNumber, proposerCostStop)
-      }
-
-      const patchBodies = [...deps.hooks.resolveCandidatePatches(proposerResult, j)]
-
+      const cleanup = proposerResult.cleanup?.bind(proposerResult)
+      let patchBodies: readonly MergePatch[] | undefined
+      let admitted = false
       try {
-        const preflight = deps.adapters.toolPreflight
-        await preflight(proposerResult.worktreePath, patchBodies)
-        deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_preflight', {
-          candidateId, ok: true, diffDigest: diffDigestFromPatches(patchBodies), audit: { ...proposerResult.audit },
-        })
+        admitted = proposerResult.admission.decision === 'allow'
+        const proposerCostStop = accountProposer(proposerOperation)
+        if (proposerCostStop !== undefined) return stopForCost(roundNumber, proposerCostStop)
+        patchBodies = freezeMergePatches(deps.hooks.resolveCandidatePatches(proposerResult, j))
+        const audit = { ...proposerResult.audit, regressionRisks: [...proposerResult.audit.regressionRisks] }
+        if (admitted && patchBodies.length > 0) {
+          await deps.adapters.toolPreflight(proposerResult.worktreePath, patchBodies)
+          deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_preflight', {
+            candidateId, ok: true, diffDigest: diffDigestFromPatches(patchBodies), audit,
+          })
+        }
       }
       catch (error) {
-        await proposerResult.cleanup?.()
+        // A host failure before resolving the patch is not an evaluated candidate.
+        if (patchBodies === undefined) throw error
         rejected++
         const toolGreen = !(error instanceof ToolPreflightRejectedError)
         const violations = error instanceof ToolPreflightRejectedError ? 1 : 0
@@ -602,7 +651,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
           deniedTools,
         })
         const gateResult = evaluateGate(
-          gateBaseline, toGateCandidate(baseline, baseline, proposerResult.admission.decision === 'allow', toolGreen), deps.gateConfig,
+          gateBaseline, toGateCandidate(baseline, baseline, admitted, toolGreen), deps.gateConfig,
         )
         const reasonCodes = deniedTools.length > 0
           ? [...new Set([...gateResult.reasonCodes, 'I3'])]
@@ -617,7 +666,17 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         continue
       }
       finally {
-        await proposerResult.cleanup?.()
+        await cleanup?.()
+      }
+
+      if (!admitted || patchBodies.length === 0) {
+        rejected++
+        const reason = admitted ? 'empty-patch' : 'admission'
+        const reasonCodes = ['R4']
+        deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_preflight', { candidateId, ok: false, reason })
+        adversarialLedgerReject(deps.ledger, rid, candidateId, diffDigestFromPatches(patchBodies), baseline.seeds, deps.hooks, reasonCodes, 0)
+        deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_gate', { candidateId, decision: 'reject', reasonCodes })
+        continue
       }
 
       const { result: candidateEval, stop: candidateCostStop } = await evaluateWithCost(roundNumber, 'candidate', () => deps.hooks.evaluatePatches(patchBodies))
@@ -638,7 +697,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         toGateCandidate(
           baseline,
           candidateEval,
-          proposerResult.admission.decision === 'allow',
+          admitted,
           true,
         ),
         deps.gateConfig,
@@ -696,6 +755,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
       parEmpty++
       deps.journal.appendStep(deps.campaignId, roundNumber, 'round_complete', { decision: 'kept' })
       roundsCompleted++
+      maybeCrash(deps, 'round_complete')
       if (parEmpty >= deps.config.tauPar) {
         deps.journal.appendStep(deps.campaignId, roundNumber, 'campaign_stop', { reason: 'tau_par' })
         return { campaignId: deps.campaignId, roundsCompleted, stopReason: 'tau_par', summaries }
@@ -707,7 +767,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
       const summary: SelfImprovingRoundSummary = {
         roundId: rid, roundNumber, decision: 'promoted', acceptedCount: 1, rejectedCount: rejected,
       }
-      await promoteOnce(deps, rid, roundNumber, firstAccepted, summary)
+      await promoteOnce(deps, rid, roundNumber, baselinePointer, firstAccepted, summary)
       summaries.push(summary)
       parEmpty = 0
       deps.journal.appendStep(deps.campaignId, roundNumber, 'round_complete', { decision: 'promoted' })
@@ -721,44 +781,57 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     }))
     deps.journal.appendStep(deps.campaignId, roundNumber, 'merge_build', { count: accepted.length })
     const mergeFn = deps.adapters.mergeCandidates
-    const mergeBuild = await mergeFn(deps.manifest, deps.gitRoot, rid, contributions)
-    const mergedPatches = contributions.flatMap(row => row.patches)
-    let mergeToolsGreen = true
+    const mergedPatches = canonicalMergedPatches(contributions)
+    const mergeBuild = await mergeFn(deps.manifest, deps.gitRoot, rid, contributions, mergedPatches)
+    let mergeAdmitted = false, mergeToolsGreen = false
     try {
-      const preflight = deps.adapters.toolPreflight
-      await preflight(mergeBuild.worktreePath, mergedPatches)
+      mergeAdmitted = mergeBuild.admission.decision === 'allow'
+      if (mergeAdmitted) {
+        await deps.adapters.toolPreflight(mergeBuild.worktreePath, mergedPatches)
+        mergeToolsGreen = true
+      }
     }
     catch {
       mergeToolsGreen = false
     }
-    const { result: mergeEval, stop: mergeCostStop } = await evaluateWithCost(roundNumber, 'merge', () => deps.hooks.evaluatePatches(mergedPatches))
-    deps.journal.appendStep(deps.campaignId, roundNumber, 'merge_evaluate', {
-      cost: mergeEval.cost, comparison: mergeEval.comparison, executions: mergeEval.executions,
-      ...(mergeEval.evaluationId === undefined ? {} : { evaluationId: mergeEval.evaluationId }),
-      metrics: { heldIn: mergeEval.heldIn.metrics, heldOut: mergeEval.heldOut.metrics },
-      ...(mergeEval.profileDigest === undefined ? {} : { profileDigest: mergeEval.profileDigest }),
-    })
-    if (mergeCostStop !== undefined) return stopForCost(roundNumber, mergeCostStop)
-    const mergeGate = evaluateGate(
-      gateBaseline,
-      toGateCandidate(baseline, mergeEval, mergeBuild.admission.decision === 'allow', mergeToolsGreen),
-      deps.gateConfig,
-    )
-    deps.journal.appendStep(deps.campaignId, roundNumber, 'merge_revalidate', {
-      comparison: mergeEval.comparison,
-      decision: mergeGate.decision,
-      executions: mergeEval.executions,
-      ...(mergeEval.profileDigest === undefined ? {} : { profileDigest: mergeEval.profileDigest }),
-    })
+    finally {
+      await mergeBuild.cleanup?.()
+    }
 
-    if (mergeGate.decision === 'accept') {
+    let mergeEval: CampaignKernelResult | undefined
+    let mergeGate: GateEvaluationResult | undefined
+    if (mergeToolsGreen) {
+      const { result, stop } = await evaluateWithCost(roundNumber, 'merge', () => deps.hooks.evaluatePatches(mergedPatches))
+      mergeEval = result
+      deps.journal.appendStep(deps.campaignId, roundNumber, 'merge_evaluate', {
+        cost: result.cost, comparison: result.comparison, executions: result.executions,
+        ...(result.evaluationId === undefined ? {} : { evaluationId: result.evaluationId }),
+        metrics: { heldIn: result.heldIn.metrics, heldOut: result.heldOut.metrics },
+        ...(result.profileDigest === undefined ? {} : { profileDigest: result.profileDigest }),
+      })
+      if (stop !== undefined) return stopForCost(roundNumber, stop)
+      mergeGate = evaluateGate(gateBaseline, toGateCandidate(baseline, result, true, true), deps.gateConfig)
+      deps.journal.appendStep(deps.campaignId, roundNumber, 'merge_revalidate', {
+        comparison: result.comparison,
+        decision: mergeGate.decision,
+        executions: result.executions,
+        ...(result.profileDigest === undefined ? {} : { profileDigest: result.profileDigest }),
+      })
+    } else {
+      deps.journal.appendStep(deps.campaignId, roundNumber, 'merge_revalidate', {
+        decision: 'reject',
+        reason: mergeAdmitted ? 'tool-preflight' : 'admission',
+      })
+    }
+
+    if (mergeGate?.decision === 'accept' && mergeEval !== undefined) {
       const summary: SelfImprovingRoundSummary = {
         roundId: rid, roundNumber, decision: 'merged', acceptedCount: accepted.length, rejectedCount: rejected,
       }
-      await promoteOnce(deps, rid, roundNumber, {
+      await promoteOnce(deps, rid, roundNumber, baselinePointer, {
         ...firstAccepted,
         candidateId: `${rid}-merge`,
-        patches: contributions.flatMap(row => row.patches),
+        patches: mergedPatches,
         gateResult: mergeGate,
         roundMetrics: {
           cost: mergeEval.cost,
@@ -787,13 +860,13 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
       const summary: SelfImprovingRoundSummary = {
         roundId: rid, roundNumber, decision: 'promoted', acceptedCount: 1, rejectedCount: rejected,
       }
-      await promoteOnce(deps, rid, roundNumber, best, summary)
+      await promoteOnce(deps, rid, roundNumber, baselinePointer, best, summary)
       summaries.push(summary)
       parEmpty = 0
     }
     roundsCompleted++
     deps.journal.appendStep(deps.campaignId, roundNumber, 'round_complete', {
-      decision: mergeGate.decision === 'accept' ? 'merged' : 'promoted',
+      decision: mergeGate?.decision === 'accept' ? 'merged' : 'promoted',
     })
     maybeCrash(deps, 'round_complete')
   }
@@ -806,6 +879,7 @@ async function promoteOnce(
   deps: SelfImprovingCampaignDeps,
   roundIdValue: string,
   roundNumber: number,
+  baselinePointer: ActivePointerRecord,
   accepted: AcceptedCandidateRecord,
   summary: SelfImprovingRoundSummary,
 ): Promise<void> {
@@ -815,23 +889,28 @@ async function promoteOnce(
     deps.journal.appendStep(deps.campaignId, roundNumber, 'promote', { promotionKey, skipped: true })
     return
   }
-  const targetProfileDigest = deps.hooks.materializeProfileRevision
-    ? await deps.hooks.materializeProfileRevision(accepted.patches)
-    : deps.hooks.profileDigest
+  const observedDigest = accepted.roundMetrics.profileDigest
+  const targetProfileDigest = deps.hooks.evaluatedProfileIsArchived
+    ? observedDigest
+    : deps.hooks.materializeProfileRevision
+      ? await deps.hooks.materializeProfileRevision(accepted.patches)
+      : deps.hooks.profileDigest
+  if (targetProfileDigest === undefined) throw new Error('promotion-profile-mismatch: evaluated archive identity missing')
   if (accepted.roundMetrics.profileDigest !== undefined && accepted.roundMetrics.profileDigest !== targetProfileDigest) {
     throw new Error('promotion-profile-mismatch: materialized revision differs from evaluated revision')
   }
   const partitionMetrics = ledgerPartitionMetrics(accepted.roundMetrics)
-  const prepared = prepareAcceptedCandidate(deps.ledger, {
+  const prepared = await prepareCampaignPromotion(deps.ledger, deps.pointer, baselinePointer, {
     roundId: roundIdValue, candidateId: accepted.candidateId, diffDigest, auditRecord: deps.hooks.auditRecord,
     partitionMetrics, driverVersion: accepted.roundMetrics.driverVersion, driverFingerprint: accepted.roundMetrics.driverFingerprint,
     seeds: accepted.roundMetrics.seeds, profileDigest: targetProfileDigest, suiteDigest: deps.hooks.suiteDigest,
     gateResult: accepted.gateResult,
-  })
+  }, deps.profileStore)
   deps.journal.appendStep(deps.campaignId, roundNumber, 'promotion_intent', {
     promotionKey, profileDigest: targetProfileDigest, diffDigest, candidateId: accepted.candidateId,
     gateVersion: GATE_VERSION, policyDigest: gatePolicyDigest(deps.gateConfig), summary, promotion: prepared,
   })
+  maybeCrash(deps, 'promotion_intent')
   const promoted = await commitPreparedPromotion(deps.markCredential, deps.ledger, deps.pointer, prepared, deps.profileStore)
   deps.journal.commitPromotion(promotionKey, roundNumber)
   deps.journal.appendStep(deps.campaignId, roundNumber, 'promote', {

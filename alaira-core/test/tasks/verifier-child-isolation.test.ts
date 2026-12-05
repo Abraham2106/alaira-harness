@@ -49,3 +49,22 @@ it('honors cancellation without accepting a late verifier result', async () => {
   expect(result.status).toBe('error')
   expect(result.detail).toContain('cancelled')
 },15_000)
+
+it.each([
+  ['at reply', [100, 10_100], 'error'],
+  ['at close after an on-time reply', [100, 10_099, 10_100], 'error'],
+  ['before both cutoffs', [100, 10_098, 10_099], 'pass'],
+] as const)('honors the monotonic cutoff %s before timer delivery', async ([, ticks, status]) => {
+  let index = 0
+  const result = await evaluateTaskInVerifierChild(fileTask, { mode: 'clean' }, {
+    childModule: fileURLToPath(new URL('./fixtures/verifier-lifecycle.mjs', import.meta.url)),
+    timeoutMs: 10_000, monotonicNow: () => ticks[Math.min(index++, ticks.length - 1)]!,
+  })
+  expect(result.status).toBe(status)
+  if (status === 'error') expect(result.detail).toContain('timed out')
+})
+
+it('does not inherit ambient verifier loader or trace settings', () => {
+  expect(buildVerifierChildEnv({ NODE_OPTIONS: 'fixture', NODE_PATH: 'fixture', LD_PRELOAD: 'fixture',
+    NODE_COMPILE_CACHE: 'fixture', NODE_V8_COVERAGE: 'fixture', LANG: 'en' })).toEqual({ LANG: 'en' })
+})

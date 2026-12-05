@@ -1,0 +1,72 @@
+{
+  "beforeCommit": "fea9a70e91",
+  "afterCommit": "37f8c25420",
+  "node": "24.22.3",
+  "kind": "launcher end to end with a metered scripted evaluator; no model service",
+  "setup": "same fixture, three paired samples with alternating order; prepare and commit timed from accepted gate event",
+  "samples": [
+    {
+      "name": "before",
+      "pass": 1,
+      "wallMs": 4747.508335,
+      "prepMs": 468.61524499999996,
+      "commitMs": 685.4472670000005
+    },
+    {
+      "name": "after",
+      "pass": 1,
+      "wallMs": 4108.963373,
+      "prepMs": 5.562297000000399,
+      "commitMs": 176.1959769999994
+    },
+    {
+      "name": "after",
+      "pass": 2,
+      "wallMs": 3788.5345350000007,
+      "prepMs": 4.234463000000687,
+      "commitMs": 175.49639899999966
+    },
+    {
+      "name": "before",
+      "pass": 2,
+      "wallMs": 4186.423658,
+      "prepMs": 510.35613100000046,
+      "commitMs": 709.6351509999986
+    },
+    {
+      "name": "before",
+      "pass": 3,
+      "wallMs": 4509.330341000001,
+      "prepMs": 501.02333,
+      "commitMs": 685.3911840000001
+    },
+    {
+      "name": "after",
+      "pass": 3,
+      "wallMs": 3924.2037950000013,
+      "prepMs": 3.7419019999979355,
+      "commitMs": 172.13744999999835
+    }
+  ],
+  "medianMs": {
+    "wall": {
+      "before": 4509.330341000001,
+      "after": 3924.2037950000013
+    },
+    "prep": {
+      "before": 501.02333,
+      "after": 4.234463000000687
+    },
+    "commit": {
+      "before": 685.4472670000005,
+      "after": 175.49639899999966
+    }
+  },
+  "witness": {
+    "before": "ae84330a29cd708dbe2f8b443cc0b3306f79891e1f96ffd932496bf4984892f4",
+    "after": "bbaad018a98102b0a65a638cf0d16ee638c5223991c867bddd7461a088baf6eb",
+    "artifactCount": 513,
+    "decision": "promoted",
+    "stopped": "max_rounds"
+  }
+}

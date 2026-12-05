@@ -1,6 +1,7 @@
 import type { TaskDefinition } from './types.ts';
 /** Ordered set of versioned task definitions. */
 export declare class TaskCatalog {
+    #private;
     /** Deterministic hash over every `id@version:manifestHash` entry. */
     readonly hash: string;
     private readonly entries;

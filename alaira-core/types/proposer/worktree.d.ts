@@ -10,7 +10,7 @@ export interface CandidateWorktreeHandle {
     finish(): Promise<void>;
     cancel(): Promise<void>;
 }
-/** List dirty paths in the worktree; fail when any touch lies outside declared Σ. */
+/** Inspect the exact unstaged/staged paths, not quoted line-oriented Git presentation. */
 export declare function assertWorktreeSigmaClean(worktreePath: string, profile: HarnessProfile): Promise<readonly string[]>;
 /** Write a userland file relative to the worktree root; refuses paths outside the tree. */
 export declare function writeUserlandFile(worktreePath: string, relativePath: string, body: string, profile: HarnessProfile): Promise<void>;
@@ -18,7 +18,10 @@ export interface WorktreeChangedFile {
     readonly relativePath: string;
     readonly diffBytes: number;
 }
-/** Diff stat against HEAD for admission and gate R4. */
+/**
+ * Exact staged paths. The legacy diffBytes field still carries the textual line count here; the archive
+ * evaluation also checks actual UTF-8 patch bytes before dispatch.
+ */
 export declare function extractWorktreeDelta(worktreePath: string): Promise<readonly WorktreeChangedFile[]>;
 export interface CreateCandidateWorktreeOptions {
     readonly gitRoot: string;

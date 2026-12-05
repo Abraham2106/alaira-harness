@@ -1,0 +1,44 @@
+{
+  "node": "24.22.3",
+  "fingerprint": "83e89c4a5a9cc128492c327ed78cd92b23054f37aa28a597a52c758b01179c5d",
+  "observations": 4,
+  "scopedAudits": [
+    {
+      "model": "clean",
+      "classification": "pass",
+      "policyAudit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "cost": {
+        "unit": "tokens",
+        "total": 2,
+        "modelCalls": 1,
+        "complete": true
+      },
+      "usage": {
+        "inputTokens": 1,
+        "outputTokens": 1
+      }
+    },
+    {
+      "model": "denied",
+      "classification": "pass",
+      "policyAudit": {
+        "state": "complete",
+        "violations": 1
+      },
+      "cost": {
+        "unit": "tokens",
+        "total": 4,
+        "modelCalls": 2,
+        "complete": true
+      },
+      "usage": {
+        "inputTokens": 2,
+        "outputTokens": 2
+      }
+    }
+  ],
+  "realModelRuns": 0
+}

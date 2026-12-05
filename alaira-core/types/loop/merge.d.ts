@@ -11,9 +11,15 @@ export interface MergeBuildResult {
         readonly diffBytes: number;
     }[];
     readonly admission: Awaited<ReturnType<typeof admitCandidateDiff>>;
+    /** Present only when the host requests a live, owned worktree. */
+    readonly cleanup?: () => Promise<void>;
 }
 /**
  * Build {@link h_prime} by layering accepted candidate patches in declaration order.
  * Later candidates overwrite the same relative path deterministically.
  */
-export declare function mergeAcceptedCandidates(manifest: SurfaceManifest, gitRoot: string, roundId: string, accepted: readonly MergeCandidateContribution[]): Promise<MergeBuildResult>;
+export declare function mergeAcceptedCandidates(manifest: SurfaceManifest, gitRoot: string, roundId: string, accepted: readonly MergeCandidateContribution[], options?: {
+    readonly retainWorktree?: true;
+}): Promise<MergeBuildResult>;
+/** Materialize the immutable plan already fixed by the campaign, and optionally transfer its worktree. */
+export declare function materializeMergedPatches(manifest: SurfaceManifest, gitRoot: string, roundId: string, patches: readonly MergePatch[], retain: boolean): Promise<MergeBuildResult>;

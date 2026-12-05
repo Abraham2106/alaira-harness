@@ -2,6 +2,8 @@ import type { TaskDefinition, TaskResult } from './types.ts';
 export interface VerifierChildRunnerOptions {
     readonly childModule?: string;
     readonly timeoutMs?: number;
+    /** Trusted host clock; defaults to the monotonic clock. */
+    readonly monotonicNow?: () => number;
     /** When supplied, cancellation stops this owned child and waits for its close; absent uses only the deadline. */
     readonly signal?: AbortSignal;
 }

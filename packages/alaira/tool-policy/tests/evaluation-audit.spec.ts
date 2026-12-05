@@ -50,6 +50,23 @@ describe('evaluation audit reconciliation', () => {
     })
   })
 
+  it('rejects a locally settled operation if its identity overlaps a foreign session anywhere', () => {
+    const decision = fact('model', 'decision', 'allow', modelAction)
+    const settled = fact('model', 'outcome', 'success', modelAction)
+    const foreign = fact('model', 'outcome', 'success', modelAction, { session: SessionId('different') })
+    const withoutSession: AuditFact = { origin: 'local', operation: settled.operation, phase: 'decision',
+      result: 'allow', action: 'read', actor: scope.actor, policy: scope.policy }
+    for (const input of [
+      rows(foreign, admission, decision, settled),
+      rows(admission, decision, settled, foreign),
+      rows(admission, decision, settled, withoutSession),
+    ]) {
+      expect(reconcileEvaluationAudit(input, scope)).toEqual({
+        state: 'incomplete', violations: 0, completedModelStreams: 0, settledTools: 0,
+      })
+    }
+  })
+
   it('distinguishes interrupted evidence from an observed zero', () => {
     const decision = fact('model', 'decision', 'allow', modelAction)
     expect(reconcileEvaluationAudit(rows(), scope).state).toBe('incomplete')

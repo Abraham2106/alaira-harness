@@ -3,9 +3,9 @@ export type { JournalResumeState, JournalStepName, JournalStepRecord } from '../
 declare const genesis: string;
 /** Append-only loop journal; promotions are keyed to avoid duplicates after crash. */
 export declare class SelfImprovingJournal implements JournalStore {
-    private readonly db;
-    private closed;
+    #private;
     private constructor();
+    /** Open a journal; adopt only matching legacy tables and verify every retained step. */
     static open(path: string): Promise<SelfImprovingJournal>;
     appendStep(campaignId: string, roundNumber: number, step: JournalStepName, payload?: Record<string, unknown>): JournalStepRecord;
     readSteps(): JournalStepRecord[];
@@ -16,6 +16,5 @@ export declare class SelfImprovingJournal implements JournalStore {
     listPromotionKeys(): string[];
     lastRoundNumber(campaignId: string): number;
     close(): void;
-    private assertOpen;
 }
 export { genesis as journalGenesisDigest };

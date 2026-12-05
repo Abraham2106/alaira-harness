@@ -12,6 +12,6 @@ process.on('message', ({ task, artifact }) => {
     setTimeout(() => { process.exit(0) }, 10_000).unref()
     process.send({ type: 'result', result })
   } else {
-    process.send({ type: 'result', result }, () => { process.exit(7) })
+    process.send({ type: 'result', result }, () => { process.exit(artifact.mode === 'clean' ? 0 : 7) })
   }
 })

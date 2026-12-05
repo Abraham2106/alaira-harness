@@ -37,6 +37,7 @@ export interface GateCandidateInput {
     readonly admissible: boolean;
     readonly toolTestsGreen: boolean;
     readonly requiredExecutions: GateRequiredExecutions;
+    readonly policyAuditComplete?: boolean;
 }
 /**
  * Protocol ablation flags (Tabla V, harness.pdf): fixed before a campaign, never editable by the agent.
@@ -53,6 +54,8 @@ export interface GateAblationConfig {
 export interface GateConfig {
     readonly rho: number;
     readonly ablation?: GateAblationConfig;
+    /** Set by the trusted launcher, never by a candidate or an SDK notification. */
+    readonly r2AuditCoverage?: 'unavailable' | 'required';
 }
 export type GateDecision = 'accept' | 'reject';
 export interface GateEvaluationResult {

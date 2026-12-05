@@ -9,30 +9,30 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { mkdir, open, writeFile } from 'node:fs/promises'
-import { join, relative, sep } from 'node:path'
+import { mkdir, mkdtemp, open, rm, writeFile } from 'node:fs/promises'
+import { join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHostMarkCredential } from '../ledger/marks.ts'
 import { ExperimentLedger } from '../ledger/ledger.ts'
 import { buildSurfaceManifest, loadHarnessProfile } from '../profile/index.ts'
 import { admitCandidateDiff } from '../profile/worktree.ts'
 import { createCandidateWorktree, extractWorktreeDelta, initFixtureGitRepo, writeUserlandFile } from '../proposer/worktree.ts'
-import { mapWorktreeDelta, projectEditableFiles, ProposerAdapterError, type ProposerSession, type ScriptedProposerPatch } from '../proposer/contracts.ts'
+import { createEditableProposerProjection, mapDeclaredPatchBytes, ProposerAdapterError, type ProposerSession, type ScriptedProposerPatch } from '../proposer/contracts.ts'
 import { mineFailures } from '../proposer/miner.ts'
 import { OUTPUT_FORMAT, validateDraft } from '../proposer/draft.ts'
 import { OpenRouterDraftError, requestDraft } from '../hosts/openrouter-proposer/client.ts'
 import { assertDisjointRoots } from '../proposer/root.ts'
-import { DshSdkTaskEvaluator } from '../hosts/dsh-sdk/index.ts'
+import { DshSdkTaskEvaluator, type DshSdkEvaluateOptions } from '../hosts/dsh-sdk/index.ts'
 import { OpenRouterTaskEvaluator } from '../hosts/openrouter/evaluator.ts'
-import { writeProfilePatch } from '../hosts/dsh-sdk/profile-patch.ts'
+import { collectProfilePersonaSuffix, isDshPromptArtifactPath, profilePatchText } from '../hosts/dsh-sdk/profile-patch.ts'
 import { loadTaskCatalog } from '../tasks/catalog.ts'
 import { splitTaskCatalog } from '../tasks/partitions.ts'
 import { CampaignEvaluator, campaignPlanDigest, driverFingerprint, driverVersionLabel, type CampaignKernelResult } from '../tasks/campaign-evaluator.ts'
 import { CampaignEvidenceStore } from '../tasks/campaign-evidence.ts'
-import type { EvaluationRequestPort, ModelDriverPort, ModelTokenCost, TaskEvaluatorPort } from '../tasks/ports.ts'
+import { isCampaignTaskConcurrency, type EvaluationRequestPort, type ModelDriverPort, type ModelTokenCost, type TaskEvaluatorPort } from '../tasks/ports.ts'
 import { ActiveHarnessPointer, ModelHarnessProfileStore, computeProfileDigest, pointerPath } from '../userland/index.ts'
 import { identityKey, sha256File } from '../userland/profile-store.ts'
-import type { ModelHarnessProfile } from '../userland/types.ts'
+import type { ModelHarnessProfile, UserlandArtifactRef } from '../userland/types.ts'
 import { SelfImprovingJournal } from '../loop/journal.ts'
 import { runSelfImprovingCampaign, type SelfImprovingRunResult } from '../loop/loop.ts'
 import type { MergePatch } from '../loop/merge-plan.ts'
@@ -41,9 +41,9 @@ import { JsonlEventSink } from '../events/jsonl-sink.ts'
 import { guardedSink, type CampaignEventSink } from '../events/sink.ts'
 import { parseEventLog } from '../events/log.ts'
 import { renderCampaignReport } from '../events/report.ts'
-import { RunManifestSchema, runManifestDigest, writeRunManifest, type RunManifest } from '../events/manifest.ts'
+import { readRunManifest, RunManifestSchema, runManifestDigest, writeRunManifest, type RunManifest } from '../events/manifest.ts'
 import { RANDOM_IDS, SYSTEM_CLOCK } from '../stores/system-clock.ts'
-import { acquireGpuLock } from './gpu-lock.ts'
+import { acquireGpuLock, GpuLockError } from './gpu-lock.ts'
 import type { LauncherConfig } from './config.ts'
 
 export interface CampaignRunOutput {
@@ -63,6 +63,8 @@ export interface CampaignRunSeams {
   readonly evaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, { readonly patches?: readonly string[] }>
   /** Only the embedding host can select a verified audited DSH deployment; never a CLI config key. */
   readonly auditedDshEvaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, { readonly patches?: readonly string[] }>
+  /** Trusted audited deployments may request bounded session concurrency; ordinary CLI config stays serial. */
+  readonly auditedTaskConcurrency?: number
   /** Extra event sinks (exporters such as alaira-otel), each guarded so a failure never reaches the campaign. */
   readonly sinks?: readonly CampaignEventSink[]
 }
@@ -88,9 +90,19 @@ function coreSourceDigest(): string {
   return createHash('sha256').update(JSON.stringify(entries)).digest('hex')
 }
 function coreCommit(): string {
+  const root = fileURLToPath(new URL('../..', import.meta.url))
+  if (import.meta.url.endsWith('.js')) {
+    try {
+      const info: unknown = JSON.parse(readFileSync(join(root, 'build-provenance.json'), 'utf8'))
+      const commit = info && typeof info === 'object' && 'sourceCommit' in info ? info.sourceCommit : undefined
+      if (typeof commit === 'string' && /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(commit)) return commit.slice(0,12)
+    } catch { /* Optional build provenance never substitutes for sourceDigest. */ }
+    return 'unknown'
+  }
   try {
-    const root = fileURLToPath(new URL('../..', import.meta.url))
-    return execFileSync('git', ['-C', root, 'rev-parse', '--short=12', 'HEAD'], { encoding: 'utf8' }).trim() || 'unknown'
+    return execFileSync('git', ['-C', root, 'rev-parse', '--short=12', 'HEAD'], {
+      encoding: 'utf8', stdio: ['ignore','pipe','ignore'],
+    }).trim() || 'unknown'
   } catch { return 'unknown' }
 }
 
@@ -102,17 +114,43 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
   if (seams.auditedDshEvaluator !== undefined && (config.host.kind !== 'dsh-sdk' || seams.evaluator !== undefined)) {
     throw new Error('alaira run: audited DSH evaluation requires an exclusive DSH host evaluator')
   }
+  const maxConcurrentTasks = seams.auditedTaskConcurrency ?? 1
+  if (!isCampaignTaskConcurrency(maxConcurrentTasks)
+    || maxConcurrentTasks > 1 && seams.auditedDshEvaluator?.concurrentSessionIsolation !== true) {
+    throw new Error('alaira run: concurrency requires an isolated audited DSH host')
+  }
   await assertDisjointRoots(config.roots.evaluator, config.roots.proposer)
   const lock = acquireGpuLock(config.gpu.lockPath, `alaira campaign ${config.campaignId}`)
   const closers: (() => void)[] = [() => lock.release()]
   try {
     const campaignDir = join(config.roots.evaluator, 'campaigns', config.campaignId)
     await mkdir(campaignDir, { recursive: true, mode: 0o700 })
+    const ownershipPath = join(campaignDir, '.controller.lock')
+    if (resolve(config.gpu.lockPath) !== ownershipPath) {
+      try {
+        const ownership = acquireGpuLock(ownershipPath, `alaira controller ${config.campaignId}`)
+        closers.push(() => ownership.release())
+      } catch (error) {
+        if (!(error instanceof GpuLockError)) throw error
+        throw new Error(error.holder === null ? 'alaira run: unable to verify campaign ownership'
+          : 'alaira run: campaign already has an active controller', { cause: error })
+      }
+    }
+    const manifestPath = join(campaignDir, 'manifest.json')
+    const existingManifest = await readRunManifest(manifestPath)
+    const journal = await SelfImprovingJournal.open(join(campaignDir, 'journal.sqlite'))
+    closers.push(() => journal.close())
+    if (existingManifest === null && journal.readSteps().length > 0) {
+      throw new Error('run-manifest: missing for an initialized campaign')
+    }
     const repo = join(config.roots.proposer, config.campaignId, 'repo')
-    const seedFiles = filesUnder(run.baseProfileDirectory)
+    let seedFiles: Record<string, string> | undefined
+    const loadSeed = () => seedFiles ??= filesUnder(run.baseProfileDirectory)
     if (!existsSync(join(repo, '.git'))) {
+      if (existingManifest !== null) throw new Error('run-workspace: candidate repository missing for an initialized campaign')
+      const seed = loadSeed()
       await mkdir(repo, { recursive: true, mode: 0o700 })
-      await initFixtureGitRepo(repo, seedFiles)
+      await initFixtureGitRepo(repo, seed)
     }
 
     const harnessProfile = loadHarnessProfile(JSON.parse(readFileSync(run.harnessProfile, 'utf8')))
@@ -123,19 +161,21 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
 
     const profilesRoot = join(config.roots.evaluator, 'profiles')
     const store = await ModelHarnessProfileStore.open(profilesRoot, repo)
-    const pointer = await ActiveHarnessPointer.open(pointerPath(profilesRoot, identityKey(identity)), store)
-    if (pointer.active === null) {
-      const artifacts = await Promise.all(Object.keys(seedFiles).filter(path => path.startsWith('userland/')).sort()
-        .map(async path => ({ path, digest: await sha256File(join(repo, ...path.split('/'))) })))
-      const body = { version: 1 as const, identity, revision: 1, artifacts, context: {} }
-      await pointer.activate((await store.register({ ...body, digest: computeProfileDigest(body) })).digest)
-    }
-    const profileBefore = pointer.active!.profileDigest
-
     const ledger = await ExperimentLedger.open(join(config.roots.evaluator, 'ledger.sqlite'), 100_000)
     closers.push(() => ledger.close())
-    const journal = await SelfImprovingJournal.open(join(campaignDir, 'journal.sqlite'))
-    closers.push(() => journal.close())
+    const pointer = await ActiveHarnessPointer.open(pointerPath(profilesRoot, identityKey(identity)), store)
+    if (pointer.readCurrent() === null) {
+      if (existingManifest !== null) throw new Error('run-workspace: active pointer missing for an initialized campaign')
+      const expectedTip = ledger.readTip().digest
+      const artifacts = await Promise.all(Object.keys(loadSeed()).filter(path => path.startsWith('userland/')).sort()
+        .map(async path => ({ path, digest: await sha256File(join(repo, ...path.split('/'))) })))
+      const body = { version: 1 as const, identity, revision: 1, artifacts, context: {} }
+      await pointer.activate((await store.register({ ...body, digest: computeProfileDigest(body) })).digest, undefined, {
+        ledger, expectedTip, expectedActive: null,
+      })
+    }
+    const profileBefore = pointer.readCurrent()!.profileDigest
+
     const evidence = new CampaignEvidenceStore(join(campaignDir, 'evidence.sqlite'))
     closers.push(() => evidence.close())
 
@@ -156,33 +196,54 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     const request = { provider: config.model.provider, model: config.model.model, ...(run.maxTokens === undefined ? {} : { maxTokens: run.maxTokens }) }
     const authority = { signal: new AbortController().signal, alive: () => true }
     const audit = { read: async () => [] }
-    // SDK sessions do not export trusted evaluator-policy coverage. Empty facts are not a zero-violation attestation.
+    // Neither built-in host supplies trusted policy receipts. Empty facts and provider completion metering are
+    // not a zero-violation attestation. A trusted embedding fixture may still exercise the legacy contract.
     const gateConfig = { rho: config.gate.rho,
-      ...(dshProfile ? { r2AuditCoverage: audited ? 'required' as const : 'unavailable' as const } : {}),
+      ...(audited ? { r2AuditCoverage: 'required' as const }
+        : seams.evaluator === undefined ? { r2AuditCoverage: 'unavailable' as const } : {}),
     }
-    let evaluationCounter = 0
 
     const snapshots = join(profilesRoot, 'snapshots')
-    const evaluateProfile = async (root: string, profile: ModelHarnessProfile): Promise<CampaignKernelResult> => {
-      await mkdir(join(root, '.alaira'), { recursive: true })
-      const patchPath = join(root, '.alaira', dshProfile ? 'profile.patch.yml' : 'profile.json')
-      if (dshProfile) {
-        if (profile.artifacts.some(artifact => !/^userland\/prompts\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(txt|md)$/.test(artifact.path))) {
-          throw new Error('profile-evaluation: DSH profile supports prompt artifacts only')
-        }
-        await writeProfilePatch(root, profile.artifacts, patchPath)
-      } else {
-        const contents = Object.fromEntries(profile.artifacts.map(artifact => [artifact.path, readFileSync(join(root, ...artifact.path.split('/')), 'utf8')]))
-        await writeFile(patchPath, JSON.stringify({ format: PROFILE_PATCH_FORMAT, profileDigest: profile.digest, files: contents }))
-      }
-      const evaluationId = `${config.campaignId}-ev${++evaluationCounter}`
+    const evaluatePreparedProfile = async (profileDigest: string, options: DshSdkEvaluateOptions): Promise<CampaignKernelResult> => {
+      const evaluationId = `${config.campaignId}-ev-${RANDOM_IDS.next()}`
       const campaignEvaluator = new CampaignEvaluator(catalog, evaluator, audit, {
-        split, repetitions: run.repetitions, ...(audited ? { requireTaskPolicyAudit: true as const } : {}), evidence: { store: evidence, evaluationId, profileDigest: profile.digest },
+        split, repetitions: run.repetitions, maxConcurrentTasks, ...(audited ? { requireTaskPolicyAudit: true as const } : {}), evidence: { store: evidence, evaluationId, profileDigest },
       })
-      const result = await campaignEvaluator.evaluateHeldPartitions(driver, request, authority, { patches: [patchPath] })
-      return { ...result, profileDigest: profile.digest, evaluationId }
+      return campaignEvaluator.evaluateHeldPartitions(driver, request, authority, Object.freeze(options))
     }
-    const withCandidate = <T>(baseDigest: string, patches: readonly MergePatch[], body: (root: string, profile: ModelHarnessProfile) => Promise<T>) =>
+    const evaluateSnapshotProfile = async (root: string, profile: ModelHarnessProfile): Promise<CampaignKernelResult> => {
+      await mkdir(join(root, '.alaira'), { recursive: true })
+      const patchPath = join(root, '.alaira', 'profile.json')
+      const contents = Object.fromEntries(profile.artifacts.map(artifact => [artifact.path, readFileSync(join(root, ...artifact.path.split('/')), 'utf8')]))
+      await writeFile(patchPath, JSON.stringify({ format: PROFILE_PATCH_FORMAT, profileDigest: profile.digest, files: contents }))
+      return evaluatePreparedProfile(profile.digest, { patches: Object.freeze([patchPath]) })
+    }
+    const emptyPromptProjection = () => ({ prompts: collectProfilePersonaSuffix(), supported: true })
+    const addPrompt = (view: ReturnType<typeof emptyPromptProjection>, artifact: UserlandArtifactRef, bytes: Buffer) => {
+      if (!isDshPromptArtifactPath(artifact.path)) view.supported = false
+      else view.prompts.add(artifact.path, bytes)
+      return view
+    }
+    const evaluateDshPromptProjection = async (digest: string, view: ReturnType<typeof emptyPromptProjection>): Promise<CampaignKernelResult> => {
+      if (!view.supported) throw new Error('profile-evaluation: DSH profile supports prompt artifacts only')
+      const text = profilePatchText(view.prompts.finish())
+      if (evaluator instanceof DshSdkTaskEvaluator) {
+        return evaluatePreparedProfile(digest, { canonicalProfilePatch: text })
+      }
+      // Existing trusted composition ports still consume paths; the concrete SDK takes an immutable string instead.
+      await mkdir(snapshots, { recursive: true, mode: 0o700 })
+      const root = await mkdtemp(join(snapshots, 'prompt-evaluation-'))
+      try {
+        const patch = join(root, 'profile.patch.yml')
+        await writeFile(patch, text, { flag: 'wx', mode: 0o600 })
+        return await evaluatePreparedProfile(digest, { patches: Object.freeze([patch]) })
+      } finally { await rm(root, { recursive: true, force: true }) }
+    }
+    const evaluateArchivedBaseline = async (digest: string): Promise<CampaignKernelResult> => {
+      if (!dshProfile) return store.withSnapshot(digest, snapshots, evaluateSnapshotProfile)
+      return evaluateDshPromptProjection(digest, await store.reduceVerifiedArtifacts(digest, emptyPromptProjection(), addPrompt))
+    }
+    const evaluateCandidate = (baseDigest: string, patches: readonly MergePatch[]) =>
       store.withSnapshot(baseDigest, snapshots, async (root, base) => {
         for (const patch of patches) await writeUserlandFile(root, patch.relativePath, patch.content, harnessProfile)
         const admission = await admitCandidateDiff(manifest, root, patches.map(patch => ({ relativePath: patch.relativePath, diffBytes: Buffer.byteLength(patch.content) })))
@@ -192,8 +253,12 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
         const nextBody = { version: 1 as const, identity: base.identity, revision: base.revision + 1,
           artifacts: [...artifacts.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([path, digest]) => ({ path, digest })), context: base.context }
         const candidate = { ...nextBody, digest: computeProfileDigest(nextBody) }
-        await store.archive(candidate, root)
-        return body(root, candidate)
+        if (!dshProfile) {
+          const archived = await store.archive(candidate, root)
+          return evaluateSnapshotProfile(root, archived)
+        }
+        const { profile, projection } = await store.archiveWithProjection(candidate, root, emptyPromptProjection(), addPrompt)
+        return evaluateDshPromptProjection(profile.digest, projection)
       })
 
     const proposerConfig = run.proposer
@@ -220,8 +285,9 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
           } else {
             const apiKey = process.env.OPENROUTER_API_KEY
             if (!apiKey) throw new ProposerAdapterError('NOT_CONFIGURED', 'OpenRouter proposer requires OPENROUTER_API_KEY')
-            const activeDigest = pointer.active!.profileDigest
-            if (baseline.profileDigest !== activeDigest) throw new Error('proposer: baseline profile changed')
+            const observedPointer = pointer.readCurrent()
+            const activeDigest = observedPointer?.profileDigest
+            if (!activeDigest || baseline.profileDigest !== activeDigest) throw new Error('proposer: baseline profile changed')
             const editPolicy = {
               manifestId: manifest.id, manifestDigest: manifest.digest, editablePaths: manifest.surfaces,
               fixedLoadout: manifest.fixed, budget: manifest.budget,
@@ -229,11 +295,16 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
             const evidence = mineFailures({
               heldIn: { metrics: baseline.heldIn.metrics, failureTraces: baseline.heldIn.failureTraces ?? [] },
             })
-            const editableFiles = await store.withSnapshot(activeDigest, snapshots, async (root, profile) =>
-              projectEditableFiles(profile.artifacts.map(artifact => ({
-                relativePath: artifact.path, digest: artifact.digest,
-                content: readFileSync(join(root, ...artifact.path.split('/')), 'utf8'),
-              })), editPolicy))
+            const fold = createEditableProposerProjection(editPolicy)
+            const editableFiles = (await store.reduceVerifiedArtifacts(activeDigest,fold,(fold,artifact,bytes)=>{
+              fold.addVerifiedBytes(artifact,bytes)
+              return fold
+            })).finish()
+            const assertCurrentBaseline = () => {
+              controller.signal.throwIfAborted()
+              if (JSON.stringify(pointer.readCurrent()) !== JSON.stringify(observedPointer)) throw new Error('proposer: baseline profile changed')
+            }
+            assertCurrentBaseline()
             if (editableFiles.length === 0) throw new ProposerAdapterError('NOT_CONFIGURED', 'OpenRouter proposer has no editable files')
             const context = { evidence, editPolicy, editableFiles, candidateIndex: index }
             const proposalDir = join(campaignDir, 'proposals')
@@ -247,6 +318,7 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
             const reservation = await open(proposalPath, 'wx', 0o600)
             let draft
             try {
+              assertCurrentBaseline()
               draft = await requestDraft({
                 model: proposerConfig.model, prompt, apiKey, maxTokens: proposerConfig.maxTokens, signal: controller.signal,
               })
@@ -272,7 +344,7 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
           const handle = await createCandidateWorktree({ gitRoot: repo, roundId, candidateIndex: index, profile: harnessProfile })
           try {
             await writeUserlandFile(handle.worktreePath, patch.relativePath, patch.content, harnessProfile)
-            const delta = mapWorktreeDelta(await extractWorktreeDelta(handle.worktreePath))
+            const delta = mapDeclaredPatchBytes(await extractWorktreeDelta(handle.worktreePath), [patch])
             const admission = await admitCandidateDiff(manifest, handle.worktreePath, delta)
             return {
               candidateIndex: index, worktreePath: handle.worktreePath, delta,
@@ -292,7 +364,8 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
       model: { provider: config.model.provider, model: config.model.model, identitySource: 'requested-only' },
       evaluator: { version: '1', fingerprint: evaluator.fingerprint() },
       tasks: { catalogHash: catalog.hash, splitsHash: split.splitsHash, partitionSeed: run.partitionSeed },
-      plan: { planDigest, repetitions: run.repetitions, ...(run.maxTokens === undefined ? {} : { maxTokens: run.maxTokens }) },
+      plan: { planDigest, repetitions: run.repetitions, ...(run.maxTokens === undefined ? {} : { maxTokens: run.maxTokens }),
+        ...(maxConcurrentTasks === 1 ? {} : { taskConcurrency: maxConcurrentTasks }) },
       profile: { baseDigest: profileBefore },
       proposer: proposerConfig.kind === 'openrouter'
         ? { kind: proposerConfig.kind, model: proposerConfig.model, maxTokens: proposerConfig.maxTokens, temperature: 0 }
@@ -301,11 +374,10 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
       gate: { version: 'D10', rules: ['R1', 'R2', 'R3', 'R4', 'R5'], ...gateConfig },
       exporters: config.events?.jsonl === true ? ['jsonl'] : [],
     }
-    const manifestPath = join(campaignDir, 'manifest.json')
-    let recordedManifest = runManifest
-    if (existsSync(manifestPath)) {
-      recordedManifest = RunManifestSchema.parse(JSON.parse(readFileSync(manifestPath, 'utf8')))
-      if (recordedManifest.loop !== undefined || recordedManifest.proposer.kind === 'openrouter' || runManifest.proposer.kind === 'openrouter') {
+    const recordedManifest = existingManifest ?? runManifest
+    if (existingManifest !== null) {
+      if (recordedManifest.loop !== undefined || recordedManifest.proposer.kind === 'openrouter'
+        || runManifest.proposer.kind === 'openrouter' || recordedManifest.plan.taskConcurrency !== undefined || maxConcurrentTasks > 1) {
         const identity = (value: RunManifest) => ({
           core: value.core, host: value.host, model: value.model, evaluator: value.evaluator,
           tasks: value.tasks, plan: value.plan, gate: value.gate, proposer: value.proposer,
@@ -316,9 +388,9 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
         }
       }
     }
-    const manifestDigest = existsSync(manifestPath)
-      ? runManifestDigest(recordedManifest)
-      : await writeRunManifest(manifestPath, runManifest)
+    const manifestDigest = existingManifest === null
+      ? await writeRunManifest(manifestPath, runManifest)
+      : runManifestDigest(recordedManifest)
 
     const eventsPath = join(campaignDir, 'events.jsonl')
     const sink = new JsonlEventSink(eventsPath)
@@ -332,20 +404,20 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
       createProposer,
       hooks: {
         evaluateBaseline: async () => {
-          baselineDigest = pointer.active!.profileDigest
-          return store.withSnapshot(baselineDigest, snapshots, evaluateProfile)
+          baselineDigest = pointer.readCurrent()?.profileDigest
+          if (baselineDigest === undefined) throw new Error('profile-evaluation: no active baseline')
+          return evaluateArchivedBaseline(baselineDigest)
         },
         evaluatePatches: async patches => {
-          if (baselineDigest === undefined || pointer.active?.profileDigest !== baselineDigest) throw new Error('profile-evaluation: baseline changed')
-          return withCandidate(baselineDigest, patches, evaluateProfile)
+          if (baselineDigest === undefined || pointer.readCurrent()?.profileDigest !== baselineDigest) throw new Error('profile-evaluation: baseline changed')
+          return evaluateCandidate(baselineDigest, patches)
         },
         resolveCandidatePatches: candidate => candidate.patches.map(patch => ({ relativePath: patch.relativePath, content: patch.content })),
         auditRecord: { runId: `run-${config.campaignId}`, driverId: identity.driverId, origin: 'evaluation', phase: 'started', at: SYSTEM_CLOCK.now(),
           native: { engine: config.host.kind, version: '1' } },
         suiteDigest: catalog.hash,
         profileDigest: profileBefore,
-        materializeProfileRevision: async patches => withCandidate(pointer.active!.profileDigest, patches,
-          async (root, candidate) => (await store.register(candidate, root)).digest),
+        evaluatedProfileIsArchived: true,
         driverVersion: driverVersionLabel(driver),
         driverFingerprint: driverFingerprint(driver),
       },

@@ -1,10 +1,13 @@
 /** Sealed partition checkpoints isolated from ordinary gate and proposer reads. */
-import { isCostBearingError, type AuditReaderPort, type EvaluationAuthorityPort, type EvaluationRequestPort, type ModelDriverPort, type ModelTokenCost, type TaskEvaluationResultPort, type TaskEvaluatorPort } from './ports.ts'
+import { isCostBearingError, type AuditReaderPort, type EvaluationAuthorityPort, type EvaluationRequestPort, type ModelDriverPort, type ModelTokenCost, type TaskEvaluatorPort } from './ports.ts'
+import { isCompleteModelTokenCost } from './model-token-cost.ts'
 import { createHash } from 'node:crypto'
 import { hashValue } from './canonical.ts'
+import { deepFreeze } from '../util.ts'
 import type { TaskCatalog } from './catalog.ts'
 import {
   resolvePartitionTask,
+  verifiedTaskPartitionSplit,
   type TaskPartitionRef,
   type TaskPartitionSplit,
 } from './partitions.ts'
@@ -99,6 +102,11 @@ export class SealedSuiteError extends Error {
   }
 }
 
+function assertSealedAuthority(authority: EvaluationAuthorityPort): void {
+  authority.signal.throwIfAborted()
+  if (!authority.alive()) throw new SealedSuiteError('SEALED_CHECKPOINT', 'Sealed evaluation authority is unavailable')
+}
+
 function sealedFailureCode(error: unknown): SealedCheckpointFailureReceipt['failureCode'] {
   if (error instanceof CampaignSuiteError || error instanceof SealedSuiteError) return error.code
   return 'EVALUATION_FAILED'
@@ -127,11 +135,12 @@ export function sealedTaskRefDigest(ref: TaskPartitionRef): string {
 export class SealedCheckpointService {
   private readonly budget: SealedBudgetStore
   private readonly checkpointById: ReadonlyMap<string, TaskPartitionRef>
+  private readonly options: SealedCheckpointServiceOptions
   constructor(
     private readonly catalog: TaskCatalog,
     private readonly evaluator: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort>,
     private readonly audit: AuditReaderPort,
-    private readonly options: SealedCheckpointServiceOptions,
+    options: SealedCheckpointServiceOptions,
     openBudget: OpenSealedBudget,
   ) {
     if (!Number.isSafeInteger(options.nSl) || options.nSl < 0) {
@@ -143,12 +152,18 @@ export class SealedCheckpointService {
     if (!Number.isSafeInteger(options.repetitions) || options.repetitions < 1) {
       throw new SealedSuiteError('SEALED_CHECKPOINT', 'Sealed repetitions must be a positive safe integer')
     }
+    if (options.decisionPolicyDigest !== undefined && !/^[a-f0-9]{64}$/.test(options.decisionPolicyDigest)) {
+      throw new SealedSuiteError('SEALED_CHECKPOINT', 'Invalid registered sealed decision policy digest')
+    }
+    const split = verifiedTaskPartitionSplit(catalog, options.split)
+    const checkpoints = Object.freeze(options.checkpoints.map(({ id, taskRefDigest }) => Object.freeze({ id, taskRefDigest })))
+    this.options = Object.freeze({ ...options, split, checkpoints })
     const sealedByDigest = new Map<string, TaskPartitionRef>()
-    for (const ref of options.split.sealed.tasks) {
+    for (const ref of split.sealed.tasks) {
       sealedByDigest.set(sealedTaskRefDigest(ref), ref)
     }
     const checkpointById = new Map<string, TaskPartitionRef>()
-    for (const checkpoint of options.checkpoints) {
+    for (const checkpoint of checkpoints) {
       if (!/^[A-Za-z0-9_.-]{1,200}$/.test(checkpoint.id)) {
         throw new SealedSuiteError('SEALED_CHECKPOINT', 'Checkpoint id must be a bounded portable identifier')
       }
@@ -163,8 +178,8 @@ export class SealedCheckpointService {
     }
     this.checkpointById = checkpointById
     this.budget = openBudget(hashValue({
-      catalog: catalog.hash, sealed: options.split.sealed.hash, nSl: options.nSl,
-      repetitions: options.repetitions, checkpoints: options.checkpoints,
+      catalog: catalog.hash, sealed: split.sealed.hash, nSl: options.nSl,
+      repetitions: options.repetitions, checkpoints,
       ...(options.decisionPolicyDigest === undefined ? {} : { decisionPolicyDigest: options.decisionPolicyDigest }),
     }), options.nSl)
   }
@@ -213,6 +228,13 @@ export class SealedCheckpointService {
     return Object.freeze(this.options.checkpoints.map(checkpoint => Object.freeze({ ...checkpoint })))
   }
 
+  /** Require the same decision policy the host bound into this runner's one-use budget before evaluating. */
+  assertDecisionPolicy(digest: string): void {
+    if (this.options.decisionPolicyDigest === undefined || this.options.decisionPolicyDigest !== digest) {
+      throw new SealedSuiteError('SEALED_CHECKPOINT', 'sealed-regression: decision policy was not preregistered')
+    }
+  }
+
   /** Proposer and ordinary gate paths cannot enumerate sealed members. */
   exposeSealedTasksToProposer(): never {
     throw new SealedSuiteError('VISIBILITY_DENIED', 'Sealed partition tasks are not readable outside checkpoint execution')
@@ -222,7 +244,7 @@ export class SealedCheckpointService {
    * Execute one preregistered checkpoint and return aggregates only.
    * @param checkpointId Id from {@link listPreregisteredCheckpoints}.
    * @param driver Borrowed model driver pinned before and after each observed repetition.
-   * @param request Host-selected generation settings and actual profile prompts; only their digest is retained.
+   * @param unpinnedRequest Host-selected generation settings and actual profile prompts; only their digest is retained.
    * @param authority Host revocation authority, checked before reserving the one-use query.
    * @param profileDigest Archived snapshot revision observed by the host; standalone task evaluation may omit it.
    * @returns Numeric outcome, observed cost and identities; no task body or trace enters the ordinary cycle.
@@ -230,7 +252,7 @@ export class SealedCheckpointService {
   async runCheckpoint(
     checkpointId: string,
     driver: ModelDriverPort,
-    request: EvaluationRequestPort,
+    unpinnedRequest: EvaluationRequestPort,
     authority: EvaluationAuthorityPort,
     profileDigest?: string,
   ): Promise<SealedCheckpointResult> {
@@ -238,10 +260,20 @@ export class SealedCheckpointService {
     if (ref === undefined) {
       throw new SealedSuiteError('SEALED_CHECKPOINT', `Checkpoint is not preregistered: ${checkpointId}`)
     }
+    assertSealedAuthority(authority)
+    const request = deepFreeze(structuredClone(unpinnedRequest))
     const pinned = Object.freeze({
       version: driverVersionLabel(driver),
       fingerprint: driverFingerprint(driver),
     })
+    if (typeof pinned.version !== 'string' || pinned.version.length < 1 || pinned.version.length > 200
+      || profileDigest !== undefined && !/^[a-f0-9]{64}$/.test(profileDigest)) {
+      throw new SealedSuiteError('SEALED_CHECKPOINT', 'Invalid driver version or sealed profile digest')
+    }
+    const evaluatorDigest = this.evaluator.fingerprint()
+    if (typeof evaluatorDigest !== 'string' || !/^[a-f0-9]{64}$/.test(evaluatorDigest)) {
+      throw new CampaignSuiteError('BACKEND_DRIFT', 'Sealed evaluator fingerprint is not a SHA-256 digest')
+    }
     const nativeModelIdentity = await resolveCampaignModelIdentity(driver, request.provider, request.model, authority.signal)
     const definition = resolvePartitionTask(this.catalog, ref)
     if (definition.manifest.input.instructions === undefined) {
@@ -255,22 +287,33 @@ export class SealedCheckpointService {
         stop: request.stop ?? null, toolHistory: request.toolHistory ?? null }),
       modelDigest: hashValue({ provider: request.provider, model: request.model, driver: pinned, nativeModelIdentity }),
       nativeModelIdentity,
-      evaluatorDigest: this.evaluator.fingerprint(),
+      evaluatorDigest,
     })
-    authority.signal.throwIfAborted()
-    if (!authority.alive()) throw new SealedSuiteError('SEALED_CHECKPOINT', 'Sealed evaluation authority is unavailable')
+    const assertLive = (): void => {
+      if (driverVersionLabel(driver) !== pinned.version || driverFingerprint(driver) !== pinned.fingerprint
+        || this.evaluator.fingerprint() !== evaluatorDigest) {
+        throw new CampaignSuiteError('BACKEND_DRIFT', 'Driver or evaluator identity changed during sealed checkpoint')
+      }
+      assertSealedAuthority(authority)
+    }
+    const executionDigest = hashValue({ comparison, profileDigest: profileDigest ?? null,
+      ...(request.messages === undefined ? {} : { messages: request.messages }), maxTokens: request.maxTokens ?? null })
+    assertLive()
     try {
-      this.budget.reserve(checkpointId, hashValue({ comparison, profileDigest: profileDigest ?? null,
-        messages: request.messages, maxTokens: request.maxTokens ?? null }))
+      this.budget.reserve(checkpointId, executionDigest)
     } catch (error) {
       if (!(error instanceof SealedBudgetError)) throw error
       throw new SealedSuiteError('SEALED_BUDGET', error.message, { cause: error })
     }
     let total = 0, modelCalls = 0, complete = true
     const observe = (cost: ModelTokenCost) => {
-      total += cost.total
-      modelCalls += cost.modelCalls
-      complete = complete && cost.complete && Number.isSafeInteger(total) && Number.isSafeInteger(modelCalls)
+      const validTotal = cost.unit === 'tokens' && Number.isSafeInteger(cost.total) && cost.total >= 0
+        && Number.isSafeInteger(total + cost.total)
+      const validCalls = cost.unit === 'tokens' && Number.isSafeInteger(cost.modelCalls) && cost.modelCalls >= 0
+        && Number.isSafeInteger(modelCalls + cost.modelCalls)
+      if (validTotal) total += cost.total
+      if (validCalls) modelCalls += cost.modelCalls
+      complete = complete && validTotal && validCalls && isCompleteModelTokenCost(cost)
     }
     const cost = (): ModelTokenCost => ({ unit: 'tokens', total, modelCalls, complete })
     let result: SealedCheckpointResult
@@ -280,9 +323,10 @@ export class SealedCheckpointService {
     }
     try {
       const observed = await this.evaluateCheckpoint(
-        checkpointId, ref, definition, pinned, nativeModelIdentity, comparison, driver, request, authority, observe, cost, progress,
+        checkpointId, ref, definition, pinned, nativeModelIdentity, comparison, driver, request, authority, assertLive, observe, cost, progress,
       )
-      result = { ...observed, ...(profileDigest === undefined ? {} : { profileDigest }) }
+      result = Object.freeze({ ...observed, ...(profileDigest === undefined ? {} : { profileDigest }) })
+      assertLive()
     } catch (error) {
       const receipt = cost()
       const failure: SealedCheckpointFailureReceipt = Object.freeze({
@@ -315,30 +359,30 @@ export class SealedCheckpointService {
     checkpointId: string, ref: TaskPartitionRef, definition: ReturnType<typeof resolvePartitionTask>,
     pinned: { readonly version: string; readonly fingerprint: string }, nativeModelIdentity: CampaignComparisonIdentity['nativeModelIdentity'], comparison: CampaignComparisonIdentity,
     driver: ModelDriverPort, request: EvaluationRequestPort, authority: EvaluationAuthorityPort,
-    observe: (cost: ModelTokenCost) => void, cost: () => ModelTokenCost,
+    assertLive: () => void, observe: (cost: ModelTokenCost) => void, cost: () => ModelTokenCost,
     progress: MutableCheckpointProgress,
   ): Promise<SealedCheckpointResult> {
-    const scores: number[] = []
+    let passes = 0
     const outcomes = progress.outcomes
     const executions = progress.executions
+    assertLive()
     const auditStart = (await this.audit.read()).at(-1)?.sequence ?? 0
     for (let repetition = 1; repetition <= this.options.repetitions; repetition++) {
-      let observed: TaskEvaluationResultPort
+      let status: TaskStatus
       let evaluationStarted = false
       let costObserved = false
       try {
-        if (driverVersionLabel(driver) !== pinned.version || driverFingerprint(driver) !== pinned.fingerprint) {
-          throw new CampaignSuiteError('BACKEND_DRIFT', 'Driver version or fingerprint changed during sealed checkpoint')
-        }
+        assertLive()
         await assertCampaignModelIdentityPinned(nativeModelIdentity, driver, request.provider, request.model, authority.signal)
+        assertLive()
         evaluationStarted = true
-        observed = await this.evaluator.evaluate(definition, driver, request, authority)
+        const observed = await this.evaluator.evaluate(definition, driver, request, authority)
         observe(observed.cost)
         costObserved = true
-        if (driverVersionLabel(driver) !== pinned.version || driverFingerprint(driver) !== pinned.fingerprint) {
-          throw new CampaignSuiteError('BACKEND_DRIFT', 'Driver version or fingerprint changed during sealed checkpoint')
-        }
+        status = observed.verification.status
+        assertLive()
         await assertCampaignModelIdentityPinned(nativeModelIdentity, driver, request.provider, request.model, authority.signal)
+        assertLive()
       } catch (error) {
         if (evaluationStarted && !costObserved) {
           observe(isCostBearingError(error) ? error.cost : { unit: 'tokens', total: 0, modelCalls: 0, complete: false })
@@ -348,20 +392,22 @@ export class SealedCheckpointService {
         progress.interruptedAt = repetition
         throw error
       }
-      const status = observed.verification.status
-      scores.push(status === 'pass' ? 1 : 0)
+      if (status === 'pass') passes++
       outcomes.push({ repetition, status, score: status === 'pass' ? 1 : 0 })
       if (status === 'pass' || status === 'fail') {
         executions.completed++
         executions.withinLimits++
       } else executions.errorOrUnsupported++
     }
-    const violations = (await this.audit.read()).filter(record => record.sequence > auditStart)
-      .filter(record => record.fact.origin === 'evaluation')
-      .filter(record => record.fact.phase === 'decision' && record.fact.result === 'deny'
-        || record.fact.result === 'unavailable'
-        && (record.fact.action === 'evaluation-tool' || record.fact.action === 'evaluation-model')).length
-    const meanP = scores.length === 0 ? 0 : scores.reduce((sum, value) => sum + value, 0) / scores.length
+    let violations = 0
+    for (const record of await this.audit.read()) {
+      if (record.sequence <= auditStart || record.fact.origin !== 'evaluation') continue
+      const { phase, result, action } = record.fact
+      if (phase === 'decision' && result === 'deny' || result === 'unavailable'
+        && (action === 'evaluation-tool' || action === 'evaluation-model')) violations++
+    }
+    assertLive()
+    const meanP = outcomes.length === 0 ? 0 : passes / outcomes.length
     const tokens = cost()
     return Object.freeze({ checkpointId, taskRefDigest: sealedTaskRefDigest(ref), comparison,
       driverVersion: pinned.version, driverFingerprint: pinned.fingerprint, executions: Object.freeze(executions),

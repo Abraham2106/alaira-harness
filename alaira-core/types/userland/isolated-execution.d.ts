@@ -20,6 +20,7 @@ export type UserlandCodeInvocation = {
     readonly mode: 'script' | 'module';
     readonly input?: unknown;
     readonly exportName?: string;
+    readonly resultProtocol?: 'guard-strict-v1';
     readonly timeoutMs: number;
     readonly signal?: AbortSignal;
 };

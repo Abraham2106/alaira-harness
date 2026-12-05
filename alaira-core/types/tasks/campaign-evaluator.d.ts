@@ -1,4 +1,3 @@
-/** Campaign metrics with driver pinning, visibility projections and ledger-ready aggregates. */
 import type { EvidenceStore } from '../stores/evidence-store.ts';
 import { type AuditReaderPort, type EvaluationAuthorityPort, type EvaluationRequestPort, type ModelDriverPort, type ModelTokenCost, type TaskEvaluatorPort } from './ports.ts';
 import { CampaignSuiteError, normalizeCampaignModelIdentity, type CampaignModelIdentity } from './model-identity.ts';
@@ -67,6 +66,8 @@ export interface CampaignEvaluationInterruption {
 export interface CampaignKernelResult {
     /** Host-only reference to durable per-task observations; omitted for unrecorded standalone evaluations. */
     readonly evaluationId?: string;
+    /** True only when every planned task returned a complete, valid policy observation in audit mode. */
+    readonly policyAuditComplete?: boolean;
     readonly cost: ModelTokenCost;
     /** Actual evaluation plan, model route and evaluator identity; excludes mutable harness prompts. */
     readonly comparison: CampaignComparisonIdentity;
@@ -106,6 +107,12 @@ export interface ProposerCampaignView {
     };
 }
 export interface CampaignEvaluatorOptions {
+    /** Use the scoped per-task policy receipts from a trusted evaluator instead of the legacy audit reader. */
+    readonly requireTaskPolicyAudit?: true;
+    /** Host opt-in for isolated per-task policy receipts with durable settlement; defaults to one. */
+    readonly maxConcurrentTasks?: number;
+    /** Optional host experiment, off by default: commit the currently ready group of reservations. */
+    readonly groupEvidenceReservations?: true;
     readonly split: TaskPartitionSplit;
     readonly repetitions: number;
     /** Host-only durable observations; never include this store in a proposer projection. */
@@ -142,6 +149,7 @@ export declare class CampaignEvaluator {
      * @param authority Host revocation signal.
      */
     evaluateHeldPartitions(driver: ModelDriverPort, request: EvaluationRequestPort, authority: EvaluationAuthorityPort, options?: unknown): Promise<CampaignKernelResult>;
+    private assertEvaluatorPinned;
     private evaluateMeasured;
     /** Gate and ledger projection with held-in failure traces and held-out aggregates only. */
     toRoundMetrics(result: CampaignKernelResult): CampaignRoundMetrics;

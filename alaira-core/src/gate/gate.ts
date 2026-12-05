@@ -113,6 +113,7 @@ export function evaluateGateRules(
   config: GateConfig,
 ): GateEvaluationResult {
   if (!Number.isFinite(config.rho) || config.rho < 0) throw new Error('gate-config: invalid rho')
+  if (rules.length === 0) throw new Error('gate-config: empty rule set')
   const reasonCodes: string[] = rules.filter(rule => !rule.holds(baseline, candidate, config)).map(rule => rule.id)
   if (reasonCodes.includes('R2')) {
     if (config.r2AuditCoverage === 'unavailable') reasonCodes.push('r2-audit-unavailable')

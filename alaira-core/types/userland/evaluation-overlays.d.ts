@@ -49,6 +49,8 @@ export type OpenIsolatedEvaluationOverlaysInput = {
     readonly toolPreflightTimeoutMs?: number;
     /** Host-owned OS-confined execution capability for every candidate code surface. */
     readonly executor?: UserlandIsolatedExecutor;
+    /** Require explicit framed guard decisions on Linux; omitted preserves existing guard semantics. */
+    readonly strictLinuxGuards?: boolean;
     readonly signal?: AbortSignal;
 };
 /**
