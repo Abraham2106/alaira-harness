@@ -315,7 +315,7 @@ function recoveredSummary(value: unknown): SelfImprovingRoundSummary {
 
 function gatePolicyDigest(config: GateConfig): string {
   return createHash('sha256').update(JSON.stringify({
-    version: GATE_VERSION, rho: config.rho, C1: config.ablation?.C1 === true, C4: config.ablation?.C4 === true,
+    version: GATE_VERSION, rho: config.rho, r2AuditCoverage: config.r2AuditCoverage, C1: config.ablation?.C1 === true, C4: config.ablation?.C4 === true,
     skipR2Only: config.ablation?.skipR2Only === true, skipR3Only: config.ablation?.skipR3Only === true,
   })).digest('hex')
 }

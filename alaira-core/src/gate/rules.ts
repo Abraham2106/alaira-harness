@@ -41,9 +41,11 @@ export const R1_NO_REGRESSION = defineRule({
 /** R2: zero hard violations observed while evaluating the candidate. */
 export const R2_NO_VIOLATIONS = defineRule({
   id: 'R2',
-  statement: 'No hard policy violation occurred on held-in or held-out',
-  holds(_baseline, candidate) {
-    return candidate.metrics.heldIn.violations + candidate.metrics.heldOut.violations === 0
+  statement: 'No hard policy violation on held-in or held-out; known missing audit coverage cannot pass',
+  holds(_baseline, candidate, config) {
+    return config.r2AuditCoverage !== 'unavailable'
+      && candidate.metrics.heldIn.violations === 0
+      && candidate.metrics.heldOut.violations === 0
   },
 })
 

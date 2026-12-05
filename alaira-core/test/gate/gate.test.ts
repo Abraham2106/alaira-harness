@@ -95,6 +95,20 @@ it('rejects incomplete cost under R3 even when the observed lower bound is cheap
   expect(evaluateGate(baseline, candidate({ cost: { unit: 'tokens', total: 0, complete: false } }), { rho: 0.1 }).reasonCodes).toContain('R3')
 })
 
+it('does not infer R2 from zero counts if the host reports missing audit coverage', () => {
+  const config = { ...gateConfig, r2AuditCoverage: 'unavailable' } as const
+  expect(evaluateGate(baseline, candidate({}), config).reasonCodes).toEqual(['R2', 'r2-audit-unavailable'])
+  expect(evaluateGate(baseline, candidate({}), { ...config, ablation: { C1: true } }).decision).toBe('accept')
+})
+
+it('does not let an invalid partition count cancel a violation in the other partition', () => {
+  const metrics = {
+    heldIn: { ...baselineMetrics.heldIn, passMean: 0.6, violations: -1 },
+    heldOut: { ...baselineMetrics.heldOut, violations: 1 },
+  }
+  expect(evaluateGate(baseline, candidate({ metrics }), gateConfig).reasonCodes).toEqual(['R2'])
+})
+
 async function workspaceRoot() {
   const prefix = join(tmpdir(), 'alaira-gate-')
   const root = await mkdtemp(prefix)

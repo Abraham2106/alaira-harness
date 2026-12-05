@@ -150,6 +150,8 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     const request = { provider: config.model.provider, model: config.model.model, ...(run.maxTokens === undefined ? {} : { maxTokens: run.maxTokens }) }
     const authority = { signal: new AbortController().signal, alive: () => true }
     const audit = { read: async () => [] }
+    // SDK sessions do not export trusted evaluator-policy coverage. Empty facts are not a zero-violation attestation.
+    const gateConfig = { rho: config.gate.rho, ...(dshProfile ? { r2AuditCoverage: 'unavailable' as const } : {}) }
     let evaluationCounter = 0
 
     const snapshots = join(profilesRoot, 'snapshots')
@@ -288,7 +290,7 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
         ? { kind: proposerConfig.kind, model: proposerConfig.model, maxTokens: proposerConfig.maxTokens, temperature: 0 }
         : { kind: proposerConfig.kind },
       loop: config.loop, goal: run.goal, markActor: run.markActor,
-      gate: { version: 'D10', rules: ['R1', 'R2', 'R3', 'R4', 'R5'], rho: config.gate.rho },
+      gate: { version: 'D10', rules: ['R1', 'R2', 'R3', 'R4', 'R5'], ...gateConfig },
       exporters: config.events?.jsonl === true ? ['jsonl'] : [],
     }
     const manifestPath = join(campaignDir, 'manifest.json')
@@ -317,7 +319,7 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     const result = await runSelfImprovingCampaign({
       config: { enabled: true, maxRounds: config.loop.maxRounds, tauPar: config.loop.tauPar, candidateCount: config.loop.candidateCount, rho: config.gate.rho },
       manifest, gitRoot: repo, campaignId: config.campaignId, ledger, pointer, profileStore: store,
-      markCredential: createHostMarkCredential(run.markActor), journal, gateConfig: { rho: config.gate.rho },
+      markCredential: createHostMarkCredential(run.markActor), journal, gateConfig,
       events: { sink: guardedSink([sink, ...(seams.sinks ?? [])]), ids: RANDOM_IDS },
       createProposer,
       hooks: {

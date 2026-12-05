@@ -25,7 +25,10 @@ export const RunManifestSchema = s.strictObject({
   loop: s.strictObject({ maxRounds: s.number().int().positive(), candidateCount: s.number().int().positive(), tauPar: s.number().int().positive() }).optional(),
   goal: s.string().optional(),
   markActor: label.optional(),
-  gate: s.strictObject({ version: label, rules: s.array(label).max(8), rho: s.number().nonnegative() }),
+  gate: s.strictObject({
+    version: label, rules: s.array(label).max(8), rho: s.number().nonnegative(),
+    r2AuditCoverage: s.literal('unavailable').optional(),
+  }),
   exporters: s.array(label).max(8),
 })
 

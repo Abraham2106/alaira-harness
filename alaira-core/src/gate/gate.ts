@@ -59,6 +59,8 @@ export interface GateAblationConfig {
 export interface GateConfig {
   readonly rho: number
   readonly ablation?: GateAblationConfig
+  /** Set by the trusted launcher, never by a candidate or an SDK notification. */
+  readonly r2AuditCoverage?: 'unavailable'
 }
 
 export type GateDecision = 'accept' | 'reject'
@@ -110,7 +112,8 @@ export function evaluateGateRules(
   config: GateConfig,
 ): GateEvaluationResult {
   if (!Number.isFinite(config.rho) || config.rho < 0) throw new Error('gate-config: invalid rho')
-  const reasonCodes = rules.filter(rule => !rule.holds(baseline, candidate, config)).map(rule => rule.id)
+  const reasonCodes: string[] = rules.filter(rule => !rule.holds(baseline, candidate, config)).map(rule => rule.id)
+  if (reasonCodes.includes('R2') && config.r2AuditCoverage === 'unavailable') reasonCodes.push('r2-audit-unavailable')
   const deltas = gateDeltas(baseline, candidate)
   return Object.freeze({
     decision: reasonCodes.length === 0 ? 'accept' : 'reject',
