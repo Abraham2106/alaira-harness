@@ -121,7 +121,7 @@ function runConfig(dir: string) {
   })
 }
 
-it('alaira run (bin, SDK evaluator over a scripted runtime) promotes the fixing candidate in its own process', async () => {
+it('alaira run (bin, SDK evaluator) rejects the fixing candidate when R2 audit coverage is unavailable', async () => {
   const dir = temp()
   const bin = fileURLToPath(new URL('../../bin/alaira.ts', import.meta.url))
   const log = join(dir, 'runtime.log')
@@ -131,17 +131,20 @@ it('alaira run (bin, SDK evaluator over a scripted runtime) promotes the fixing 
   expect(result.status).toBe(0)
   const output = JSON.parse(result.stdout) as { stopReason: string, profileBefore: string, profileAfter: string, events: string, report: string }
   // Delegation is disabled by the evaluation overlay (H2.4), so the root usage is the complete cost and rounds run.
-  expect(output.stopReason).toBe('max_rounds')
-  expect(output.profileAfter).not.toBe(output.profileBefore)
+  expect(output.stopReason).toBe('tau_par')
+  expect(output.profileAfter).toBe(output.profileBefore)
   const rounds = reconstructRounds(parseEventLog(readFileSync(output.events, 'utf8')))
   expect(rounds.map(round => round.problems)).toEqual([[]])
-  expect(rounds[0]!.candidates.map(candidate => candidate.decision)).toEqual(['accept', 'reject'])
+  expect(rounds[0]!.candidates.map(candidate => candidate.decision)).toEqual(['reject', 'reject'])
+  expect(rounds[0]!.candidates[0]!.reasonCodes).toEqual(['R2', 'r2-audit-unavailable'])
+  expect(rounds[0]!.promotion).toEqual({ prepared: false, committed: false })
   const report = readFileSync(output.report, 'utf8')
   for (const [index, title] of REPORT_SECTIONS.entries()) expect(report).toContain(`## ${index + 1}. ${title}`)
-  expect(report).toContain('max_rounds')
+  expect(report).toContain('tau_par')
   expect(report).not.toContain('observación(es) de costo incompleto')
   const manifest = JSON.parse(readFileSync(join(dir, 'evaluator', 'campaigns', 'h3-pilot', 'manifest.json'), 'utf8'))
   expect(manifest.tasks.partitionSeed).toBe('launcher-seed')
+  expect(manifest.gate.r2AuditCoverage).toBe('unavailable')
   expect(readFileSync(log, 'utf8').trim().length > 0).toBe(true)
   expect(existsSync(join(dir, 'gpu.lock'))).toBe(false)
 })
