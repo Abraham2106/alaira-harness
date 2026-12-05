@@ -1,3 +1,5 @@
+import { GATE_VERSION } from '../gate/gate.ts';
+import { type GateRuleId } from '../gate/rules.ts';
 /** Campaign partition cardinalities ($n_{\text{in}}, n_{\text{ho}}, n_{\text{sl}}$). */
 export interface PartitionSizes {
     readonly nIn: number;
@@ -49,6 +51,27 @@ export declare const EXPERIMENTAL_CONDITIONS: Readonly<{
 export declare function createC6ConditionConfig(lineageScope: Extract<LineageScope, 'shared-across-drivers' | 'per-model-profile'>): ExperimentalConditionConfig;
 /** Returns the canonical frozen config for conditions C0–C5 and C7. */
 export declare function conditionConfig(id: Exclude<ExperimentalConditionId, 'C6'>): ExperimentalConditionConfig;
+/** C6 has two canonical variants; all other conditions have a fixed lineage. */
+export type ConditionGateQuery = Readonly<{
+    conditionId: Exclude<ExperimentalConditionId, 'C6'>;
+}> | Readonly<{
+    conditionId: 'C6';
+    lineageScope: Exclude<LineageScope, 'none'>;
+}>;
+export interface ConditionGateReport {
+    readonly scope: 'configured-promotion-policy';
+    readonly conditionId: ExperimentalConditionId;
+    readonly lineageScope: LineageScope;
+    readonly sealedCheckpointsEnabled: boolean;
+    readonly policy: 'no-loop-gate' | 'full-r1-r5' | 'c1-adapted' | 'c4-no-promotion-r2-r3';
+    readonly gateVersion: typeof GATE_VERSION | null;
+    readonly effectiveRules: readonly GateRuleId[];
+}
+/**
+ * Project the canonical, configured promotion policy. This neither enables an experiment nor attests execution,
+ * runtime confinement, audit coverage, or compliance with any rule.
+ */
+export declare function describeConditionGate(query: ConditionGateQuery): ConditionGateReport;
 /** SHA-256 digest over the preregistered manifest (`r`, `K`, `T`, `rho`, partition sizes, `seed`). */
 export declare function preregistrationManifestDigest(manifest: PreregistrationManifest): string;
 /** Default manifest used by integration tests and campaign runners. */
