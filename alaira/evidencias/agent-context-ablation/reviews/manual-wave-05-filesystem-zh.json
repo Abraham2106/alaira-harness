@@ -1,0 +1,550 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/filesystem.zh.md",
+      "blob": "c7e4990d4667728f8a4156a7e6c5c7e29d7d8ad8",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Locale switch links the English counterpart; it does not describe an API."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Provider, observation policy, tool renderer and pure patch parser have distinct owners; backend interchangeability assumes their interfaces are honored."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Observation freshness is an optional policy layer, not equivalent to general filesystem confinement; verify composition and approval before interpreting deployment behavior."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Lists separate source owners for provider, observation actor and read-render logic."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "The caller-facing display path is not a portable identity; rely on the provider rather than inspecting a branded token."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Backend compatibility tests can cover process coordinates, supported host mapping, URI syntax and equality/descendant containment separately."
+        ],
+        [
+          17,
+          31,
+          "code-restatement",
+          "FsTarget equivalence block distinguishes the backend targetKey from its display-oriented path."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Freshness belongs to provider-issued opaque versions; consumer treatment must preserve that boundary even though both brands are strings."
+        ],
+        [
+          35,
+          42,
+          "code-restatement",
+          "Defines the target key brand and documents why its internal representation is not an API."
+        ],
+        [
+          44,
+          53,
+          "code-restatement",
+          "Defines a distinct version brand whose freshness semantics belong to the provider, not callers."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Verify metadata-only stat, absent results, type/size decisions and inclusive raw-byte cap rejection with backend contract fixtures."
+        ],
+        [
+          57,
+          72,
+          "code-restatement",
+          "FsInfo type models optional size and three resolved-entry types; absent results belong to stat rather than this record."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "Path probe tests can establish final-component symlink handling separately from resolution; they do not prove all trust-boundary security."
+        ],
+        [
+          76,
+          91,
+          "code-restatement",
+          "FsPathInfo extends the path-level type vocabulary with symlink and documents final-component behavior."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "Use backend fixtures to assert sorted content-free listings, degraded entries when appropriate and typed failure for permission or I/O errors."
+        ],
+        [
+          95,
+          112,
+          "code-restatement",
+          "FsDirEntry declares basename, resolved child and optional cheap version/size without storing file contents."
+        ],
+        [
+          114,
+          114,
+          "code-restatement",
+          "Anchor links directly to patch syntax records rather than a provider operation."
+        ],
+        [
+          117,
+          117,
+          "code-restatement",
+          "Summarizes the pure parser's unresolved strings and normalized-text matcher; exact grammar is delegated to the patch package."
+        ],
+        [
+          119,
+          134,
+          "code-restatement",
+          "PatchHunk equivalence fence records anchor, original/new lines, patch-input coordinates and end-of-file marker state."
+        ],
+        [
+          136,
+          158,
+          "code-restatement",
+          "PatchOperation includes add/delete/update; a move is represented by a destination on update, not a fourth syntax arm."
+        ],
+        [
+          160,
+          173,
+          "code-restatement",
+          "HunkApplyFailure records the first failed input hunk, match phase, cursor and original pattern for diagnostics."
+        ],
+        [
+          175,
+          180,
+          "code-restatement",
+          "ApplyHunksResult differentiates complete replacement text from structured failure with no partially updated result."
+        ],
+        [
+          184,
+          184,
+          "judgment",
+          "Intent decisions and recording confirmed effects belong to the invoking layer; provider mutators do not own policy observations."
+        ],
+        [
+          186,
+          186,
+          "code-restatement",
+          "Table heading separates operation, decision event and observation of a successful effect."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "Markdown separator adds no mutation or observation semantics."
+        ],
+        [
+          188,
+          188,
+          "mechanically-enforceable",
+          "Verify a committed patch records presence with the returned version, after its edit intent has been resolved."
+        ],
+        [
+          189,
+          189,
+          "mechanically-enforceable",
+          "Verify removal dispatches the delete decision and records source absence only on successful deletion."
+        ],
+        [
+          190,
+          190,
+          "mechanically-enforceable",
+          "Check partial move failure retains the prior source observation unless the returned sourceDeleted flag is true."
+        ],
+        [
+          191,
+          191,
+          "mechanically-enforceable",
+          "The destination uses its own write decision and records the version produced by that destination publication."
+        ],
+        [
+          193,
+          193,
+          "mechanically-enforceable",
+          "Provider fixtures can assert typed same-target, stale and hunk-mismatch outcomes and distinguish committed destination from source-removal status."
+        ],
+        [
+          195,
+          195,
+          "judgment",
+          "Where link rejection is required, review the path-level check and its trust model; lstat alone is not a proof of race-free confinement."
+        ],
+        [
+          197,
+          203,
+          "code-restatement",
+          "FsDeleteOutcome contains an optional normalized before-image, not a mandatory complete record of removed content."
+        ],
+        [
+          205,
+          213,
+          "code-restatement",
+          "FsMoveSourceFailure serializes the code and diagnostic for source removal after publication."
+        ],
+        [
+          215,
+          220,
+          "code-restatement",
+          "Move outcome discriminant pairs destination and bounded source basis with a conditional source failure."
+        ],
+        [
+          222,
+          222,
+          "mechanically-enforceable",
+          "Regression cases can separate omitted expected from version replacement and verify create-if-absent remains non-replacing at publication."
+        ],
+        [
+          224,
+          234,
+          "code-restatement",
+          "Write intent union has just create-if-absent and replace-if-version; omission is parameter-level, not a third variant."
+        ],
+        [
+          236,
+          255,
+          "code-restatement",
+          "Write outcome stores operation/version and normalized before/after bases rather than a rendered diff."
+        ],
+        [
+          257,
+          257,
+          "mechanically-enforceable",
+          "Provider edit tests can verify stale-check precedence and atomic normalized replacement, including the missing-target outcome."
+        ],
+        [
+          259,
+          259,
+          "mechanically-enforceable",
+          "Byte-oriented tests can compare payload exactly and assert import of the shared intent semantics without falling back to text storage."
+        ],
+        [
+          261,
+          273,
+          "code-restatement",
+          "Byte-write outcome exposes operation and version only, unlike the text diff-basis contract."
+        ],
+        [
+          275,
+          285,
+          "code-restatement",
+          "Edit request declares literal search text, replacement and replaceAll; no regex field is defined."
+        ],
+        [
+          287,
+          301,
+          "code-restatement",
+          "Edit outcome exposes normalized text bases and the resulting version for the consumer's diff."
+        ],
+        [
+          305,
+          305,
+          "code-restatement",
+          "Summarizes the event vocabulary and opaque actor while keeping model-facing tools and session ownership out of provider declarations."
+        ],
+        [
+          307,
+          307,
+          "mechanically-enforceable",
+          "An event fixture can verify first decision ownership and non-awaited observation semantics; check thrown listener behavior separately from failed provider mutations."
+        ],
+        [
+          309,
+          318,
+          "code-restatement",
+          "Observation union differentiates absent and present-with-version rather than categorizing displayed read coverage."
+        ],
+        [
+          322,
+          322,
+          "code-restatement",
+          "Documents structural actor adaptation and the dependency boundary that avoids importing tool and agent types."
+        ],
+        [
+          324,
+          342,
+          "code-restatement",
+          "Actor type equivalence captures just optional agent/session identity used as the policy map's opaque key."
+        ],
+        [
+          346,
+          346,
+          "mechanically-enforceable",
+          "Exercise bounded window retention and exact totals separately from the emitted version/absence observation; presentation does not prove freshness."
+        ],
+        [
+          348,
+          360,
+          "code-restatement",
+          "FileReadOutcome is a rendering input with numbered lines, requested offset, total count and optional cap flag."
+        ],
+        [
+          364,
+          364,
+          "mechanically-enforceable",
+          "Test owner separation, the positive/negative/unseen decision matrix and disposal reset without treating the policy map as a filesystem provider."
+        ],
+        [
+          368,
+          368,
+          "mechanically-enforceable",
+          "Verify preflight does not publish observations, commit reacquires decisions and confirmed provider effects determine the recorded outcomes."
+        ],
+        [
+          370,
+          370,
+          "code-restatement",
+          "Matrix headings identify first-use preflight, commit and observation as independent stages."
+        ],
+        [
+          371,
+          371,
+          "code-restatement",
+          "Markdown delimiter gives the four-column format without another executor rule."
+        ],
+        [
+          372,
+          372,
+          "mechanically-enforceable",
+          "Verify patch addition obtains a write intent at commit and records the produced target version."
+        ],
+        [
+          373,
+          373,
+          "mechanically-enforceable",
+          "Verify update reacquires edit intent rather than reusing preflight and records confirmed target presence."
+        ],
+        [
+          374,
+          374,
+          "mechanically-enforceable",
+          "Verify delete uses the deletion decision at both specified stages and records absence after success."
+        ],
+        [
+          375,
+          375,
+          "mechanically-enforceable",
+          "Verify move reacquires separate decisions for both targets and records source absence only after confirmed removal."
+        ],
+        [
+          377,
+          377,
+          "mechanically-enforceable",
+          "Isolated commit fixtures can assert strict output versus durable diff metadata and distinguish preflight rejection, partial results and cancellation."
+        ],
+        [
+          381,
+          381,
+          "code-restatement",
+          "FsError projects stable name/code through the tool error seam; downstream routing does not require parsing a display message."
+        ],
+        [
+          383,
+          383,
+          "mechanically-enforceable",
+          "Exercise patch mismatch diagnostics, same-target rejection and missing-source handling together with the separate policy rejection matrix."
+        ],
+        [
+          385,
+          387,
+          "code-restatement",
+          "Plain example imports the canonical filesystem error code list; it does not define additional meanings."
+        ],
+        [
+          389,
+          392,
+          "code-restatement",
+          "FsErrorCode is the element union derived from the declared code list."
+        ],
+        [
+          394,
+          394,
+          "mechanically-enforceable",
+          "Fault fixtures can distinguish errno mapping and cause preservation from policy and stale failures; verify each reporting path rather than extrapolating from a code name."
+        ],
+        [
+          398,
+          398,
+          "judgment",
+          "Cancellation is best-effort at local syscall boundaries; absence of a timeout should not be documented as an enforceable operation deadline."
+        ],
+        [
+          402,
+          402,
+          "code-restatement",
+          "Recaps the provider/consumer/policy ownership split and points to generated exact signatures rather than restating a second API."
+        ],
+        [
+          404,
+          404,
+          "mechanically-enforceable",
+          "Generated-section marker bounds the catalog artifact checked by the pinned verify-cordis-catalog command."
+        ],
+        [
+          406,
+          406,
+          "code-restatement",
+          "Anchor provides the stable link target for the generated Cordis section."
+        ],
+        [
+          410,
+          410,
+          "mechanically-enforceable",
+          "Package scripts define the generation and freshness checks; locale and original JSDoc belong to generated output rather than manual duplication."
+        ],
+        [
+          412,
+          412,
+          "code-restatement",
+          "Abstract-service anchor names the filesystem seam, not a particular backend."
+        ],
+        [
+          416,
+          416,
+          "code-restatement",
+          "Generated lead summarizes stable identities, atomic single-file publication and partial moves; it is a provider contract, not proof of each backend."
+        ],
+        [
+          418,
+          649,
+          "code-restatement",
+          "Generated provider surface includes watcher lifecycle, path mapping, bounded reads, metadata and guarded mutations; implementations remain at their declared owners."
+        ],
+        [
+          651,
+          651,
+          "code-restatement",
+          "Cross-link supplies the contract for optional per-call sandbox policy inputs."
+        ],
+        [
+          653,
+          653,
+          "code-restatement",
+          "Points to the abstract FileSystem service and method declarations in provider source."
+        ],
+        [
+          655,
+          655,
+          "code-restatement",
+          "Anchor collects the filesystem events separately from methods."
+        ],
+        [
+          659,
+          659,
+          "code-restatement",
+          "Fragment links to the delete-intent waterfall entry."
+        ],
+        [
+          663,
+          663,
+          "code-restatement",
+          "Generated delete lead describes a single deciding slot and the default outcome when nobody supplies a guard."
+        ],
+        [
+          665,
+          674,
+          "code-restatement",
+          "Delete-intent signature accepts a resolved source, opaque actor and optional version-guard continuation."
+        ],
+        [
+          676,
+          676,
+          "code-restatement",
+          "Source pointer identifies the delete-intent declaration owner."
+        ],
+        [
+          678,
+          678,
+          "code-restatement",
+          "Fragment links specifically to the edit-intent waterfall."
+        ],
+        [
+          682,
+          682,
+          "code-restatement",
+          "Generated edit lead distinguishes delegation from the first explicit guard."
+        ],
+        [
+          684,
+          693,
+          "code-restatement",
+          "Edit-intent signature exposes optional version-based decision for the resolved target and actor."
+        ],
+        [
+          695,
+          695,
+          "code-restatement",
+          "Source pointer identifies where edit-intent JSDoc and signature are declared."
+        ],
+        [
+          697,
+          697,
+          "code-restatement",
+          "Fragment links to fs/observed as an emit, not a policy decision waterfall."
+        ],
+        [
+          701,
+          701,
+          "mechanically-enforceable",
+          "A contract fixture can detect a synchronous recorder's throw and confirm returned async work is not awaited."
+        ],
+        [
+          703,
+          714,
+          "code-restatement",
+          "Generated observed payload contains confirmed presence/absence plus actor, with no requested mutation."
+        ],
+        [
+          716,
+          716,
+          "code-restatement",
+          "Source link locates fs/observed declaration in the service package."
+        ],
+        [
+          718,
+          718,
+          "code-restatement",
+          "Fragment identifies the write-intent waterfall separately from edit/delete."
+        ],
+        [
+          722,
+          722,
+          "code-restatement",
+          "Generated write lead describes one decider supplying intent rather than combining policies."
+        ],
+        [
+          724,
+          734,
+          "code-restatement",
+          "Write-intent signature returns the full optional FsWriteIntent union, unlike edit/delete version-only decisions."
+        ],
+        [
+          736,
+          737,
+          "code-restatement",
+          "The source link locates write-intent declaration; the paired end marker closes generated content without adding contract."
+        ]
+      ]
+    }
+  ]
+}

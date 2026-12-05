@@ -1,0 +1,3820 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-01-parent-owned-subagent-catalog.md",
+      "blob": "d5a03d7f9f25cbd1bc055e61072fbc13c8053977",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status label records implementation state as of the note, not a behavioral contract."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify both localized file targets and reciprocal links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Creation already owns child identity and metadata; scanning unrelated logs makes discovery needlessly global."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "A descriptor cannot discover its own container, and a fork must start without inherited child membership."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "The related activation decision owns result and execution policy; this note independently owns catalog rationale."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Fixtures can cover local versus external membership, mode discriminants, historical names, and rejection of invalid required facts."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Exercise local admission and external startup before catalog append, plus release of unpublished failures."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Assert the catalog and descriptor use matching detached metadata while authorization still follows the exact relationship."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "The paragraph describes chunked storage, append ordering, materialization and checkpoint costs of the current projection."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Versioned read fixtures can verify older payloads and force rebuild of incompatible projection caches."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "A fork fold should exclude facts before the exact inherited-event boundary."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Give siblings inverse timestamp and catalog order and verify snapshot roles follow append order."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Normalize timestamps without changing event ordering or source-event references."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Compare current-writer expectations without rewriting the historical replay input."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "A flat copy per insert has linear append cost and shared mutation is unsafe for projection checkpoints."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Chunking bounds copy cost while reducing the serialized nesting of a linked representation."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "The typed projection view avoids exposing unrelated Host state or inventing another observation surface."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "An extra database index would duplicate a fact already ordered in the parent log and need reconciliation."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Record membership after successful admission rather than relying on a compensating failure protocol."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Assert direct and recursive reads use reachable catalog views and preserve unreadable-branch diagnostics without global discovery."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "The linked exclusion rationale owns the decision not to persist model configuration alongside discovery facts."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-01-parent-owned-subagent-catalog.zh.md",
+      "blob": "7ebab0cef768e7f789f9a464149ab8615655dec4",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status label records implementation state as of the note, not a behavioral contract."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify both localized file targets and reciprocal links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Creation already owns child identity and metadata; scanning unrelated logs makes discovery needlessly global."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "A descriptor cannot discover its own container, and a fork must start without inherited child membership."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "The related activation decision owns result and execution policy; this note independently owns catalog rationale."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Fixtures can cover local versus external membership, mode discriminants, historical names, and rejection of invalid required facts."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Exercise local admission and external startup before catalog append, plus release of unpublished failures."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Assert the catalog and descriptor use matching detached metadata while authorization still follows the exact relationship."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "The paragraph describes chunked storage, append ordering, materialization and checkpoint costs of the current projection."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Versioned read fixtures can verify older payloads and force rebuild of incompatible projection caches."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "A fork fold should exclude facts before the exact inherited-event boundary."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Give siblings inverse timestamp and catalog order and verify snapshot roles follow append order."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Normalize timestamps without changing event ordering or source-event references."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Compare current-writer expectations without rewriting the historical replay input."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "A flat copy per insert has linear append cost and shared mutation is unsafe for projection checkpoints."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Chunking bounds copy cost while reducing the serialized nesting of a linked representation."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "The typed projection view avoids exposing unrelated Host state or inventing another observation surface."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "An extra database index would duplicate a fact already ordered in the parent log and need reconciliation."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Record membership after successful admission rather than relying on a compensating failure protocol."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Assert direct and recursive reads use reachable catalog views and preserve unreadable-branch diagnostics without global discovery."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "The linked exclusion rationale owns the decision not to persist model configuration alongside discovery facts."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-01-v2-embedded-assistant-streams.md",
+      "blob": "38101add90a5b5207bd145fd83fc0f644a33e71d",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "Implementation status is document metadata, separate from the v2 format guarantees."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check localized document links in both directions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Physical packing saves storage bytes but cannot reduce logically per-chunk consumer work."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Retain attempt evidence for failed and abandoned output instead of optimizing only successful display."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Migration fixtures can verify unrelated ordering, declared reference rewrites, exact cuts, and refusal when semantics cannot survive."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "The successor decision owns envelope rules without undoing stream encoding or the released migration edge."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "The v2 event schema replaces top-level chunks with one embedded stream per durable attempt settlement."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Verify successful and interrupted-visible attempts retain rendered output, compact evidence, and optional metadata."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "A failed or non-visible attempt should remain durable without entering visible assistant history."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Exact round-trip tests can preserve timing gaps and delta boundaries while rejecting malformed records."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Verify deep publication validation differs from ordinary reads and preserves legitimate empty legacy streams."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "The process-local end event must name an already durable settlement, unless the attempt was abandoned."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Test matching settlement staging, revision-gap reopening, selective context replay, and an active reconnect prefix."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Assert settled renderers use message data directly and only the timing consumer inspects compact evidence."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Migrating interleaved attempts must preserve unrelated order, densify survivors, and independently reconstruct written messages."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Exercise each declared reference type, unchanged legacy title text, and refusal of consumed references or split cuts."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Test tagged cut decoding, row-level encoding, current versus frozen validation, and historical packed rows."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "A child seed should contain inherited parent events only; its setup follows the marker and survives cold resume."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Verify outer request and projection-unit versions do not change just because their Session generation changes."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Publication tests can assert immutable source bytes and inode and a single version-named successor."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "The stated suite covers stream fidelity, malformed data, migration identities, and raw or compressed publication."
+        ],
+        [
+          54,
+          54,
+          "needs-review",
+          "The documented statistics concern routing parsed v2 rows, not v1 speed or backend I/O."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "The recorded test contract spans loop settlement, live/reconnect state, UI projections, and SDK snapshots."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Successful-only persistence would lose failure and usage evidence needed without polluting model history."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Packing physical rows would keep all downstream logical dispatch proportional to chunks."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Packed history transport would impose a second event vocabulary and keep token cardinality observable."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Presentation consumers should choose which durable evidence to inspect rather than having transport strip it."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "An attempt's content and evidence are one durable unit rather than a sidecar with separate lifecycle."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Reject references to consumed facts when the proposed replacement has a different meaning."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "The design keeps compact settled evidence and a separately incremental live presentation without requiring per-delta histories."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "Loss of pre-settlement data on hard termination is the trade-off for not adding a separate durability owner."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Whole-artifact conversion and explicit refusal make uncertainty costly but prevent guessing about historical references."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Requiring a rewrite rule for every same-session reference protects semantic identity during record-count changes."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-01-v2-embedded-assistant-streams.zh.md",
+      "blob": "718333170a1c5f3b175e19095b3e29f03339bd29",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "Implementation status is document metadata, separate from the v2 format guarantees."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check localized document links in both directions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Physical packing saves storage bytes but cannot reduce logically per-chunk consumer work."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Retain attempt evidence for failed and abandoned output instead of optimizing only successful display."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Migration fixtures can verify unrelated ordering, declared reference rewrites, exact cuts, and refusal when semantics cannot survive."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "The successor decision owns envelope rules without undoing stream encoding or the released migration edge."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "The v2 event schema replaces top-level chunks with one embedded stream per durable attempt settlement."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Verify successful and interrupted-visible attempts retain rendered output, compact evidence, and optional metadata."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "A failed or non-visible attempt should remain durable without entering visible assistant history."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Exact round-trip tests can preserve timing gaps and delta boundaries while rejecting malformed records."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Verify deep publication validation differs from ordinary reads and preserves legitimate empty legacy streams."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "The process-local end event must name an already durable settlement, unless the attempt was abandoned."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Test matching settlement staging, revision-gap reopening, selective context replay, and an active reconnect prefix."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Assert settled renderers use message data directly and only the timing consumer inspects compact evidence."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Migrating interleaved attempts must preserve unrelated order, densify survivors, and independently reconstruct written messages."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Exercise each declared reference type, unchanged legacy title text, and refusal of consumed references or split cuts."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Test tagged cut decoding, row-level encoding, current versus frozen validation, and historical packed rows."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "A child seed should contain inherited parent events only; its setup follows the marker and survives cold resume."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Verify outer request and projection-unit versions do not change just because their Session generation changes."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Publication tests can assert immutable source bytes and inode and a single version-named successor."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "The stated suite covers stream fidelity, malformed data, migration identities, and raw or compressed publication."
+        ],
+        [
+          54,
+          54,
+          "needs-review",
+          "The documented statistics concern routing parsed v2 rows, not v1 speed or backend I/O."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "The recorded test contract spans loop settlement, live/reconnect state, UI projections, and SDK snapshots."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Successful-only persistence would lose failure and usage evidence needed without polluting model history."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Packing physical rows would keep all downstream logical dispatch proportional to chunks."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Packed history transport would impose a second event vocabulary and keep token cardinality observable."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Presentation consumers should choose which durable evidence to inspect rather than having transport strip it."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "An attempt's content and evidence are one durable unit rather than a sidecar with separate lifecycle."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Reject references to consumed facts when the proposed replacement has a different meaning."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "The design keeps compact settled evidence and a separately incremental live presentation without requiring per-delta histories."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "Loss of pre-settlement data on hard termination is the trade-off for not adding a separate durability owner."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Whole-artifact conversion and explicit refusal make uncertainty costly but prevent guessing about historical references."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Requiring a rewrite rule for every same-session reference protects semantic identity during record-count changes."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-02-system-prompt-as-surface-node.md",
+      "blob": "7bfb39e0cb923eda3e6d822072ccf2364f73c062",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The implementation label is document metadata."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check that both localized references point to their matching files."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "A header plus a conversation fold creates two durable sources and cannot place late instructions correctly."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test that every first accepted request reserves a protected system head, even when empty and not projected to the model."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "The surface supplies instruction-role messages, while the epoch header now owns only request configuration."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Reject ranges covering the first system node unless exactly replacing it with another system node; later nodes remain editable."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Verify candidate preparation is separate from commitment and rejected or cancelled requests append neither instructions nor user input."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Token accounting should anchor immediately before the successful assistant event and preserve signed adjustment across rewrites."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Keep historical conversion scoped to semantic preservation and explicitly refuse unsupported ordering rather than relaxing ownership."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Retaining header text only for the initial prompt still forces every consumer to join two sources."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "A log-only header change cannot represent the actual position of a late system message."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Protocol adapters lack the historical context required for authoritative instruction reconstruction."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "A user-role snapshot would not deliver native system authority on compatible models."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Compare model-facing inspectors and SDKs with the human transcript, and test that replacing versus appending changes the prefix appropriately."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "All compaction providers must preserve even an empty head while later instruction additions remain removable."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "The declared coverage spans fold, adapter, compaction, model reconstruction, usage anchoring and shipped snapshots."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-02-system-prompt-as-surface-node.zh.md",
+      "blob": "40e7c906c1ad7270c6d05e2c9ea15954353db004",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The implementation label is document metadata."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check that both localized references point to their matching files."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "A header plus a conversation fold creates two durable sources and cannot place late instructions correctly."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test that every first accepted request reserves a protected system head, even when empty and not projected to the model."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "The surface supplies instruction-role messages, while the epoch header now owns only request configuration."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Reject ranges covering the first system node unless exactly replacing it with another system node; later nodes remain editable."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Verify candidate preparation is separate from commitment and rejected or cancelled requests append neither instructions nor user input."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Token accounting should anchor immediately before the successful assistant event and preserve signed adjustment across rewrites."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Keep historical conversion scoped to semantic preservation and explicitly refuse unsupported ordering rather than relaxing ownership."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Retaining header text only for the initial prompt still forces every consumer to join two sources."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "A log-only header change cannot represent the actual position of a late system message."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Protocol adapters lack the historical context required for authoritative instruction reconstruction."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "A user-role snapshot would not deliver native system authority on compatible models."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Compare model-facing inspectors and SDKs with the human transcript, and test that replacing versus appending changes the prefix appropriately."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "All compaction providers must preserve even an empty head while later instruction additions remain removable."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "The declared coverage spans fold, adapter, compaction, model reconstruction, usage anchoring and shipped snapshots."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-03-jobs-seam-consolidation.md",
+      "blob": "04f106edf36b25bfe66960a93e25ac5f9d659a71",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "This marks lifecycle state of the note; it does not assert an API behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The two language links can be validated against the corresponding files."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Duplicate output stores, listeners and naming forced callers to infer which interface represented one job."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Pull and push producers should share identical retained bytes; terminal subagent results appear once to consuming readers."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Test independent observer reads, consuming model cursor, and stable stdout-then-stderr formatting that suppresses observer narration."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Settlement should clear progress and persist terminal detail including an accepted stop reason."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "One client-safe view replaces prior transport shapes, and owner is a Session identifier rather than a live Agent."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Access tests should enforce caller session ownership and limit omitted callers to unowned jobs."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Assert subscriptions filter by owner and discriminate settlement causes and position-only output updates."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Exercise claim withdrawal, accepted cancel, teardown suppression and delivery to the owner currently registered at settlement."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Check mount-scoped roster observation, one coalesced lifecycle frame, and no roster update on output-only append."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Controller ownership remains intact; unsupported mounted-controller cases are explicitly deferred."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Separate registries would create duplicate registration, settlement and roster relationships for a single job."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "A common filter alone would preserve confusing event families and the obsolete live-Agent dependency."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Only the tool can know if a concurrency outcome reached the model and therefore owns notification deduplication."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Moving the roster avoids coupling Session Control to job output and duplicating retention information."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Observer narration should not repeat information that the model already receives in job progress and result fields."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Snapshot compatibility of tool text and schemas while testing kill detail, live expandable rows and tolerance of unfamiliar kinds."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Race and output fixtures can check early pump ordering, terminal retention, claim cancellation, observation failures, gap metadata and failed spawn formatting."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Durable registration and settlement tracking are separately owned; they do not replace the live output contract."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-03-jobs-seam-consolidation.zh.md",
+      "blob": "798f9d2b7c7cd9c40560e0088e2ca2511f91410e",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "This marks lifecycle state of the note; it does not assert an API behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The two language links can be validated against the corresponding files."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Duplicate output stores, listeners and naming forced callers to infer which interface represented one job."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Pull and push producers should share identical retained bytes; terminal subagent results appear once to consuming readers."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Test independent observer reads, consuming model cursor, and stable stdout-then-stderr formatting that suppresses observer narration."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Settlement should clear progress and persist terminal detail including an accepted stop reason."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "One client-safe view replaces prior transport shapes, and owner is a Session identifier rather than a live Agent."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Access tests should enforce caller session ownership and limit omitted callers to unowned jobs."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Assert subscriptions filter by owner and discriminate settlement causes and position-only output updates."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Exercise claim withdrawal, accepted cancel, teardown suppression and delivery to the owner currently registered at settlement."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Check mount-scoped roster observation, one coalesced lifecycle frame, and no roster update on output-only append."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Controller ownership remains intact; unsupported mounted-controller cases are explicitly deferred."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Separate registries would create duplicate registration, settlement and roster relationships for a single job."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "A common filter alone would preserve confusing event families and the obsolete live-Agent dependency."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Only the tool can know if a concurrency outcome reached the model and therefore owns notification deduplication."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Moving the roster avoids coupling Session Control to job output and duplicating retention information."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Observer narration should not repeat information that the model already receives in job progress and result fields."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Snapshot compatibility of tool text and schemas while testing kill detail, live expandable rows and tolerance of unfamiliar kinds."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Race and output fixtures can check early pump ordering, terminal retention, claim cancellation, observation failures, gap metadata and failed spawn formatting."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Durable registration and settlement tracking are separately owned; they do not replace the live output contract."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-05-canonical-feedback-log.md",
+      "blob": "ce7b705b24cb0a4f7432215e19589095a9afc719",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "Status is an implementation marker, not an independently testable behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify reciprocal localized filenames."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Judgment should have an exportable durable source without altering model input or asserting remote acceptance."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Fold Session remarks and item mutations separately, exclude inherited judgments, and preserve deleted history in the log."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test live and cold mutations, durable no-op, failure propagation, strict per-item revisions and fork isolation."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Assert eligible request suffix delivery reuses destination and watermark without scheduling a new model request."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "The command can be tested for plain recording confirmation independent of telemetry and without an immediate flush."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "The sidecar would require a second durable relationship to appear in canonical export."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "A remark event lacks the item identity and deletion semantics required by message feedback edits."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Avoid an extra uploader or model request when existing automatic and explicit paths already have separate owners."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Deletion is not erasure; eligible transport, explicit authorized upload, and cross-tab behavior remain separate."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "The linked suites attach mutation, delivery retry and literal acknowledgement behaviors to distinct owners."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-05-canonical-feedback-log.zh.md",
+      "blob": "7d970ff7aea4962ea52c764fec5b6c07e3669099",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "Status is an implementation marker, not an independently testable behavior."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify reciprocal localized filenames."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Judgment should have an exportable durable source without altering model input or asserting remote acceptance."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Fold Session remarks and item mutations separately, exclude inherited judgments, and preserve deleted history in the log."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test live and cold mutations, durable no-op, failure propagation, strict per-item revisions and fork isolation."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Assert eligible request suffix delivery reuses destination and watermark without scheduling a new model request."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "The command can be tested for plain recording confirmation independent of telemetry and without an immediate flush."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "The sidecar would require a second durable relationship to appear in canonical export."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "A remark event lacks the item identity and deletion semantics required by message feedback edits."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Avoid an extra uploader or model request when existing automatic and explicit paths already have separate owners."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Deletion is not erasure; eligible transport, explicit authorized upload, and cross-tab behavior remain separate."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "The linked suites attach mutation, delivery retry and literal acknowledgement behaviors to distinct owners."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-05-client-resource-model.md",
+      "blob": "9fbaf4b8169814e2f6ff877c2cdfd3e145c464f2",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The implemented marker is status metadata only."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Validate both bilingual links against the pinned filenames."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "A shared address-based resource replaces repeated fetches, copies and component-scoped refresh loops."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "A serializable tab record must restore its body without its opener, so owners register providers rather than injecting runtime objects."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "The registry and root hook expose a single identity and provider dispatch surface."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Test scheme parsing, protocol normalization, encoded scope paths and navigation rejection."
+        ],
+        [
+          23,
+          42,
+          "code-restatement",
+          "The interface excerpt describes existing registration, lifetime pins, address observation, and frame-to-snapshot types."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Check duplicate registration, fiber cleanup, already-aborted pins, and reference stability for non-React callers."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Mount a root-scoped slot to verify the global hook and its none, loading, live and failed transitions."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Script value and failure frames, abort races and stream completion, keeping metadata distinct from independently read payload."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Verify shared first-open and last-close behavior and a stable observable over StrictMode remount and provider replacement."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Test that tab pins outlive mounted bodies, undo creates a new pin, and navigation-only pages are excluded."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Scope belongs inside resource identity rather than making all live data depend on a session context."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Metadata streams announce changes; consumers control the quantity and retention of arbitrary-size data."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Frame failures are expected state, but exceptions from a provider indicate defects that should surface."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "One resource scheme separates data addresses from navigation without a protocol-specific scheme allowlist."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Rely on URL parsing rather than accepting half-parsed invalid addresses through a prefix regex."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "The tab framework owns navigation state, not domain fetchers or resource cache identity."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Verify same-address sharing, re-creating a body from serialized data and keeping a pinned source alive through unmount."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Stable records and plain none responses simplify consumers but carry growth, cancellation and diagnostics trade-offs."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "The described scripted-feed and slot probes make ownership, status transitions, race cleanup and hook removal observable."
+        ],
+        [
+          86,
+          86,
+          "judgment",
+          "Reclamation, transport-independent failures and new protocols are intentionally postponed until there is a consumer."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-05-client-resource-model.zh.md",
+      "blob": "7aeac0d3a5bffcff7f568e426b74abc8f1dd764e",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The implemented marker is status metadata only."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Validate both bilingual links against the pinned filenames."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "A shared address-based resource replaces repeated fetches, copies and component-scoped refresh loops."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "A serializable tab record must restore its body without its opener, so owners register providers rather than injecting runtime objects."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "The registry and root hook expose a single identity and provider dispatch surface."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Test scheme parsing, protocol normalization, encoded scope paths and navigation rejection."
+        ],
+        [
+          23,
+          42,
+          "code-restatement",
+          "The interface excerpt describes existing registration, lifetime pins, address observation, and frame-to-snapshot types."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Check duplicate registration, fiber cleanup, already-aborted pins, and reference stability for non-React callers."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Mount a root-scoped slot to verify the global hook and its none, loading, live and failed transitions."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Script value and failure frames, abort races and stream completion, keeping metadata distinct from independently read payload."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Verify shared first-open and last-close behavior and a stable observable over StrictMode remount and provider replacement."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Test that tab pins outlive mounted bodies, undo creates a new pin, and navigation-only pages are excluded."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Scope belongs inside resource identity rather than making all live data depend on a session context."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Metadata streams announce changes; consumers control the quantity and retention of arbitrary-size data."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Frame failures are expected state, but exceptions from a provider indicate defects that should surface."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "One resource scheme separates data addresses from navigation without a protocol-specific scheme allowlist."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Rely on URL parsing rather than accepting half-parsed invalid addresses through a prefix regex."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "The tab framework owns navigation state, not domain fetchers or resource cache identity."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Verify same-address sharing, re-creating a body from serialized data and keeping a pinned source alive through unmount."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Stable records and plain none responses simplify consumers but carry growth, cancellation and diagnostics trade-offs."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "The described scripted-feed and slot probes make ownership, status transitions, race cleanup and hook removal observable."
+        ],
+        [
+          86,
+          86,
+          "judgment",
+          "Reclamation, transport-independent failures and new protocols are intentionally postponed until there is a consumer."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-05-nonofficial-feedback-otel.md",
+      "blob": "8225d8bea030c4f09b60fd1a228f0425e9489d39",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The header records implementation state without asserting capture semantics."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check reciprocal links for the localized pair."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Explicit submission, not ordinary lifecycle or parent feedback, authorizes this context-sensitive path."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Verify approved own event kinds cover all provider categories and cold commits without constructing a live agent."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Capture must stop at the explicit event and distinguish newly authorized child context from untriggered inherited feedback."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test redaction, disabled transport, rejection of full capture, inability to bypass via direct emit, and no fresh capture during flush."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Durable feedback bookkeeping and the separate request contribution retain their own responsibility boundaries."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "The choice of provider or header presence is not evidence for different feedback authorization."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "A separate feedback capture path serves users without a subsequent eligible model request."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Neither old feedback nor a deployment event grants a new disclosure authorization."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Enqueue is not remote acceptance or erasure; overlapping paths and retries require receiver deduplication."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "The test inventory covers the trigger boundary, lifecycle negatives, history and default composition."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-05-nonofficial-feedback-otel.zh.md",
+      "blob": "e8ea48b3fe2f228ef57ae1a20f92100dfc333f9c",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The header records implementation state without asserting capture semantics."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check reciprocal links for the localized pair."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Explicit submission, not ordinary lifecycle or parent feedback, authorizes this context-sensitive path."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Verify approved own event kinds cover all provider categories and cold commits without constructing a live agent."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Capture must stop at the explicit event and distinguish newly authorized child context from untriggered inherited feedback."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test redaction, disabled transport, rejection of full capture, inability to bypass via direct emit, and no fresh capture during flush."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Durable feedback bookkeeping and the separate request contribution retain their own responsibility boundaries."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "The choice of provider or header presence is not evidence for different feedback authorization."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "A separate feedback capture path serves users without a subsequent eligible model request."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Neither old feedback nor a deployment event grants a new disclosure authorization."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Enqueue is not remote acceptance or erasure; overlapping paths and retries require receiver deduplication."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "The test inventory covers the trigger boundary, lifecycle negatives, history and default composition."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-05-read-only-session-migration-preparation.md",
+      "blob": "4948e31a32c36adf7ff1595f650b07a1fcb6f630",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "This is an implementation status marker, not a migration guarantee."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify the bilingual pair links to the same decision in each language."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Read-only history should not incur publication work or mutate storage just to see validated events."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "The listed readers require a validated logical artifact, not a writable generation."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "The previous historical read path is described as performing temporary write, verification, and target reopen."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Discarding the already prepared logical artifact forces a second decode without benefit to the reader."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "History visibility need not be gated on the append readiness first required for agent resume."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "A read-only historical store should support logical history access without being able to publish."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Early writer return would create an additional unsafe durability state for already accepted appends."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Automatic background publication introduces task ownership and cleanup even without a requesting writer."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Cancel one of two admitted readers and verify the other still receives their shared preparation."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "A read handle should switch from prepared history to the committed path and observe later appended events."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Source changes must not silently replace history that callers already observed."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Separate reader-visible validation from writer-only durable publication while allowing matching reuse."
+        ],
+        [
+          33,
+          39,
+          "code-restatement",
+          "The interface binds a source revision and ready artifact to one explicit publication operation."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Count one Stage run, no read-only write, and one publication attempt even across retries after rejection."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Assert exclusive temporary writes, verification before no-clobber commit, reuse for the winner, and exact prefix comparison for a race loser."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Test cancellation before and after commit, lease release, and terminal drift failure with temporary cleanup."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "The running-work identity is keyed by Session and the selected path and revision."
+        ],
+        [
+          51,
+          60,
+          "code-restatement",
+          "This data structure owns the controller, result promise, settlement and registered waiter count for one preparation."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Use a controlled physical-read barrier to prove waiter admission and backend cancellation only after the last leaves."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Verify query-to-resume reuse through the bounded completed memo rather than retaining a second in-flight cache."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Check producer-established deep freezing and ownership flags survive truncation, empty slices, combination and restoration."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "Runtime reads validate the used fields while migrated publication separately validates full stream reconstruction."
+        ],
+        [
+          72,
+          72,
+          "code-restatement",
+          "The read handle begins with prepared event data and resolves the current physical path per read."
+        ],
+        [
+          74,
+          80,
+          "mechanically-enforceable",
+          "Exercise absent current file, handoff after publication, and refusal of a shrinking committed history."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "An existing historical header should remain visible to stat and list while current-path lookup reports absence."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Assert process ownership and cross-process lease precede generation re-resolution and writable handle publication."
+        ],
+        [
+          88,
+          99,
+          "mechanically-enforceable",
+          "Order tracing can verify ownership, prepare, sync, verify, recheck, publish, then return."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "Service flush must work only on adopted writers and never turn a read preparation into publication."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "A cold follow can show the initial snapshot before writable promotion while new turns remain gated on commit."
+        ],
+        [
+          109,
+          109,
+          "needs-review",
+          "These headings organize the old issue, mechanism, and guarantee."
+        ],
+        [
+          110,
+          110,
+          "needs-review",
+          "This is only the comparison-table delimiter."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Read-open latency paths can assert no encode or verify phase before first content."
+        ],
+        [
+          112,
+          112,
+          "mechanically-enforceable",
+          "Two opens on the same selected revision should cause one migration."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Cancellation is local to an admitted caller while another remains waiting."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "A subsequent write open should use the query's still-matching prepared artifact."
+        ],
+        [
+          115,
+          115,
+          "mechanically-enforceable",
+          "Primed events should be available without creating a canonical successor."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Existing handles should observe committed appends after publication."
+        ],
+        [
+          117,
+          117,
+          "mechanically-enforceable",
+          "A returned writer must already target a verified canonical generation."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "A read-only caller must not launch detached write work."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "A changed input after first observation must reject publication without a hidden remigration."
+        ],
+        [
+          123,
+          123,
+          "needs-review",
+          "The measurement scope is one historical fixture and a fixed codec/Stage chain for the scheduling comparison."
+        ],
+        [
+          127,
+          127,
+          "needs-review",
+          "The timing table header names measured dimensions and does not report values by itself."
+        ],
+        [
+          128,
+          128,
+          "needs-review",
+          "This line encodes alignment of the benchmark columns only."
+        ],
+        [
+          129,
+          129,
+          "needs-review",
+          "The old reader row is a non-migrating baseline and is not equivalent in work to the later rows."
+        ],
+        [
+          130,
+          130,
+          "needs-review",
+          "The whole-artifact row is an OOM lower bound rather than a completed timing."
+        ],
+        [
+          131,
+          131,
+          "needs-review",
+          "The streaming baseline includes serial publication, unlike the deferred read-open result."
+        ],
+        [
+          132,
+          132,
+          "needs-review",
+          "The preparation-first row excludes publication and leaves CPU unreported."
+        ],
+        [
+          134,
+          134,
+          "needs-review",
+          "Both reported percentage changes apply to fixture restoration, not necessarily complete end-to-end publication."
+        ],
+        [
+          138,
+          138,
+          "needs-review",
+          "The headings distinguish measured user-visible milestones from execution methods."
+        ],
+        [
+          139,
+          139,
+          "needs-review",
+          "This is the benchmark table divider and alignment syntax."
+        ],
+        [
+          140,
+          140,
+          "needs-review",
+          "The reported restore gain applies to read-open plus in-memory Session construction."
+        ],
+        [
+          141,
+          141,
+          "needs-review",
+          "The reported opening-snapshot gain times first follow visibility, not writer readiness."
+        ],
+        [
+          142,
+          142,
+          "needs-review",
+          "The writable agent milestone includes publication and therefore has a smaller reported gain."
+        ],
+        [
+          143,
+          143,
+          "needs-review",
+          "The current-format reopen row describes an already migrated artifact rather than a historical open."
+        ],
+        [
+          144,
+          144,
+          "needs-review",
+          "The reported memory difference is for the opening-snapshot execution, not aggregate workloads."
+        ],
+        [
+          146,
+          146,
+          "needs-review",
+          "The stage timing split is fixture-specific; its architectural claim is that read-only calls skip all publication phases."
+        ],
+        [
+          148,
+          148,
+          "needs-review",
+          "The recorded peak differs with simultaneous retained artifact and Worker verification, so compare like phases."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "The listed tests provide observable cases for cancellation, memoization, racing publication, cleanup and the bundled Worker."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "A read-only root fixture should expose history; the first append-capable open must publish once."
+        ],
+        [
+          156,
+          156,
+          "judgment",
+          "Retaining one bounded migrated array avoids repeating dominant work while allowing early reads."
+        ],
+        [
+          158,
+          158,
+          "judgment",
+          "Treat source drift as terminal for that writer without making previously delivered reads retroactively disappear."
+        ],
+        [
+          160,
+          160,
+          "judgment",
+          "The design intentionally leaves general pending backend lifecycle ownership outside this change."
+        ],
+        [
+          164,
+          164,
+          "judgment",
+          "Serial publication simplifies physical state but penalizes readers and requires writable storage."
+        ],
+        [
+          165,
+          165,
+          "judgment",
+          "Background publication lacks a requesting writer and creates scheduling, failure and shutdown obligations."
+        ],
+        [
+          166,
+          166,
+          "judgment",
+          "A premature write handle would let durable-looking work enter an unverified stage."
+        ],
+        [
+          167,
+          167,
+          "judgment",
+          "Independent preparations duplicate decoding work and multiply concurrent memory use."
+        ],
+        [
+          168,
+          168,
+          "judgment",
+          "The first caller must not control a later caller's willingness to wait."
+        ],
+        [
+          169,
+          169,
+          "judgment",
+          "Retry on drift would silently substitute visible history and repeat a large migration."
+        ],
+        [
+          170,
+          170,
+          "judgment",
+          "An always-primed handle cannot participate in normal refresh and append observation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-05-read-only-session-migration-preparation.zh.md",
+      "blob": "41a87efa869e3e752ade0df006b5e4ed4cce0119",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "This is an implementation status marker, not a migration guarantee."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify the bilingual pair links to the same decision in each language."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Read-only history should not incur publication work or mutate storage just to see validated events."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "The listed readers require a validated logical artifact, not a writable generation."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "The previous historical read path is described as performing temporary write, verification, and target reopen."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Discarding the already prepared logical artifact forces a second decode without benefit to the reader."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "History visibility need not be gated on the append readiness first required for agent resume."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "A read-only historical store should support logical history access without being able to publish."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Early writer return would create an additional unsafe durability state for already accepted appends."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Automatic background publication introduces task ownership and cleanup even without a requesting writer."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Cancel one of two admitted readers and verify the other still receives their shared preparation."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "A read handle should switch from prepared history to the committed path and observe later appended events."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Source changes must not silently replace history that callers already observed."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Separate reader-visible validation from writer-only durable publication while allowing matching reuse."
+        ],
+        [
+          33,
+          39,
+          "code-restatement",
+          "The interface binds a source revision and ready artifact to one explicit publication operation."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Count one Stage run, no read-only write, and one publication attempt even across retries after rejection."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Assert exclusive temporary writes, verification before no-clobber commit, reuse for the winner, and exact prefix comparison for a race loser."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Test cancellation before and after commit, lease release, and terminal drift failure with temporary cleanup."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "The running-work identity is keyed by Session and the selected path and revision."
+        ],
+        [
+          51,
+          60,
+          "code-restatement",
+          "This data structure owns the controller, result promise, settlement and registered waiter count for one preparation."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Use a controlled physical-read barrier to prove waiter admission and backend cancellation only after the last leaves."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Verify query-to-resume reuse through the bounded completed memo rather than retaining a second in-flight cache."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Check producer-established deep freezing and ownership flags survive truncation, empty slices, combination and restoration."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "Runtime reads validate the used fields while migrated publication separately validates full stream reconstruction."
+        ],
+        [
+          72,
+          72,
+          "code-restatement",
+          "The read handle begins with prepared event data and resolves the current physical path per read."
+        ],
+        [
+          74,
+          80,
+          "mechanically-enforceable",
+          "Exercise absent current file, handoff after publication, and refusal of a shrinking committed history."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "An existing historical header should remain visible to stat and list while current-path lookup reports absence."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Assert process ownership and cross-process lease precede generation re-resolution and writable handle publication."
+        ],
+        [
+          88,
+          99,
+          "mechanically-enforceable",
+          "Order tracing can verify ownership, prepare, sync, verify, recheck, publish, then return."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "Service flush must work only on adopted writers and never turn a read preparation into publication."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "A cold follow can show the initial snapshot before writable promotion while new turns remain gated on commit."
+        ],
+        [
+          109,
+          109,
+          "needs-review",
+          "These headings organize the old issue, mechanism, and guarantee."
+        ],
+        [
+          110,
+          110,
+          "needs-review",
+          "This is only the comparison-table delimiter."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Read-open latency paths can assert no encode or verify phase before first content."
+        ],
+        [
+          112,
+          112,
+          "mechanically-enforceable",
+          "Two opens on the same selected revision should cause one migration."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Cancellation is local to an admitted caller while another remains waiting."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "A subsequent write open should use the query's still-matching prepared artifact."
+        ],
+        [
+          115,
+          115,
+          "mechanically-enforceable",
+          "Primed events should be available without creating a canonical successor."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Existing handles should observe committed appends after publication."
+        ],
+        [
+          117,
+          117,
+          "mechanically-enforceable",
+          "A returned writer must already target a verified canonical generation."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "A read-only caller must not launch detached write work."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "A changed input after first observation must reject publication without a hidden remigration."
+        ],
+        [
+          123,
+          123,
+          "needs-review",
+          "The measurement scope is one historical fixture and a fixed codec/Stage chain for the scheduling comparison."
+        ],
+        [
+          127,
+          127,
+          "needs-review",
+          "The timing table header names measured dimensions and does not report values by itself."
+        ],
+        [
+          128,
+          128,
+          "needs-review",
+          "This line encodes alignment of the benchmark columns only."
+        ],
+        [
+          129,
+          129,
+          "needs-review",
+          "The old reader row is a non-migrating baseline and is not equivalent in work to the later rows."
+        ],
+        [
+          130,
+          130,
+          "needs-review",
+          "The whole-artifact row is an OOM lower bound rather than a completed timing."
+        ],
+        [
+          131,
+          131,
+          "needs-review",
+          "The streaming baseline includes serial publication, unlike the deferred read-open result."
+        ],
+        [
+          132,
+          132,
+          "needs-review",
+          "The preparation-first row excludes publication and leaves CPU unreported."
+        ],
+        [
+          134,
+          134,
+          "needs-review",
+          "Both reported percentage changes apply to fixture restoration, not necessarily complete end-to-end publication."
+        ],
+        [
+          138,
+          138,
+          "needs-review",
+          "The headings distinguish measured user-visible milestones from execution methods."
+        ],
+        [
+          139,
+          139,
+          "needs-review",
+          "This is the benchmark table divider and alignment syntax."
+        ],
+        [
+          140,
+          140,
+          "needs-review",
+          "The reported restore gain applies to read-open plus in-memory Session construction."
+        ],
+        [
+          141,
+          141,
+          "needs-review",
+          "The reported opening-snapshot gain times first follow visibility, not writer readiness."
+        ],
+        [
+          142,
+          142,
+          "needs-review",
+          "The writable agent milestone includes publication and therefore has a smaller reported gain."
+        ],
+        [
+          143,
+          143,
+          "needs-review",
+          "The current-format reopen row describes an already migrated artifact rather than a historical open."
+        ],
+        [
+          144,
+          144,
+          "needs-review",
+          "The reported memory difference is for the opening-snapshot execution, not aggregate workloads."
+        ],
+        [
+          146,
+          146,
+          "needs-review",
+          "The stage timing split is fixture-specific; its architectural claim is that read-only calls skip all publication phases."
+        ],
+        [
+          148,
+          148,
+          "needs-review",
+          "The recorded peak differs with simultaneous retained artifact and Worker verification, so compare like phases."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "The listed tests provide observable cases for cancellation, memoization, racing publication, cleanup and the bundled Worker."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "A read-only root fixture should expose history; the first append-capable open must publish once."
+        ],
+        [
+          156,
+          156,
+          "judgment",
+          "Retaining one bounded migrated array avoids repeating dominant work while allowing early reads."
+        ],
+        [
+          158,
+          158,
+          "judgment",
+          "Treat source drift as terminal for that writer without making previously delivered reads retroactively disappear."
+        ],
+        [
+          160,
+          160,
+          "judgment",
+          "The design intentionally leaves general pending backend lifecycle ownership outside this change."
+        ],
+        [
+          164,
+          164,
+          "judgment",
+          "Serial publication simplifies physical state but penalizes readers and requires writable storage."
+        ],
+        [
+          165,
+          165,
+          "judgment",
+          "Background publication lacks a requesting writer and creates scheduling, failure and shutdown obligations."
+        ],
+        [
+          166,
+          166,
+          "judgment",
+          "A premature write handle would let durable-looking work enter an unverified stage."
+        ],
+        [
+          167,
+          167,
+          "judgment",
+          "Independent preparations duplicate decoding work and multiply concurrent memory use."
+        ],
+        [
+          168,
+          168,
+          "judgment",
+          "The first caller must not control a later caller's willingness to wait."
+        ],
+        [
+          169,
+          169,
+          "judgment",
+          "Retry on drift would silently substitute visible history and repeat a large migration."
+        ],
+        [
+          170,
+          170,
+          "judgment",
+          "An always-primed handle cannot participate in normal refresh and append observation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-05-workspace-files-service.md",
+      "blob": "0be3ea9c7b2fd4e8aa97c9c6044648a4e59d31f6",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status marker describes the note's lifecycle."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check paths and reciprocal English/Chinese links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "File previews need independent bounded data and freshness APIs rather than an unrelated session-management endpoint."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Regular-file access and directory observation have different authorities; both must remain bounded where they buffer."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Keep file and workspace operations together without giving the client authority to pick a filesystem root or moving lifecycle responsibilities."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Later packaging and authorization decisions supersede narrow choices without unseating paging and notification contracts."
+        ],
+        [
+          21,
+          21,
+          "needs-review",
+          "These table headings only label the packaging breakdown."
+        ],
+        [
+          22,
+          22,
+          "needs-review",
+          "This is the Markdown delimiter for the face/dependency table."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "The inventory identifies the Host compilation leaf, pager, change feed, shared errors and direct dependencies."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "The Client inventory describes its own leaf and shared wire types without importing the Host implementation."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Dependency checks can require matching leaves, correct exports and no reverse dependency from wire types to UI assembly."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Resolve live and cold scope from the selected Session header and assert no activation, parent fallback or client-supplied root."
+        ],
+        [
+          32,
+          38,
+          "code-restatement",
+          "The interface excerpt inventories the five scoped remotes and the sole streaming operation."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "A metadata fixture can assert opaque version, optional size and regular-file-only acceptance."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Test empty versus exhausted pages, line delimiters, range defaults, UTF-8 buffer caps and EOF."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Distinguish complete-file caps from bounded windows and test an empty range object with configured defaults."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Related-file reads require a relative target and authorization and regular-file checks on both records."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Verify direct-child order, directory typing, a named truncation flag and documented link display semantics."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Check ready after registration and root resolution, queued early observations, absence reporting and disposal."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Ensure client change matching uses successful canonical metadata, never browser workspace inference."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Assert opaque freshness changes on a rewrite and distinguish file byte offsets from line-page numbering."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "The security split preserves composed backend file permissions while adding workspace scope to directory behavior."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Exercise missing, empty, link and wrong-kind inputs so file reads and listing obey their respective kind rules."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Test the documented workspace directory scope with positive and negative fixtures without using a raw prefix as authority."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Oversized pages and windows must refuse with an explicit limit, whereas directory listings disclose truncation."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Invalid encoding and NUL fixtures should prove checks apply to the text page and the stated opening sample only."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Simulate a changed file kind during access and assert stable typed failures and directory gate precedence."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Wire tests can verify a typed code/detail pair independent of localized descriptive message text."
+        ],
+        [
+          68,
+          68,
+          "needs-review",
+          "The table headings organize error conditions and typed details."
+        ],
+        [
+          69,
+          69,
+          "needs-review",
+          "This row only specifies Markdown table formatting."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Both an absent initial record and a disappearance after inspection should produce the missing-file code."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Out-of-scope watched or listed directories should fail with the documented path-bearing error."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "Oversize errors should carry the correct page, window, or total cap."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Test that invalid text receives a text-only failure instead of being rejected by the native byte reader."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "File methods should report the actual disallowed kind in the typed failure."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "List of a non-directory should preserve its distinct kind-aware error."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Unsupported client address grammar should yield the specified terminal address error."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "An absolute address without Session scope must not borrow another Session's authority."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Malformed range or empty path should fail early at the Gateway with the documented code."
+        ],
+        [
+          80,
+          80,
+          "mechanically-enforceable",
+          "Snapshot the wire error catalog so additions are allowed while existing identifiers are retained."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Validate positive integer configuration and inclusive defaults for page, line, entry and complete-read limits."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "A distinct windowed primitive permits reading part of a large file without making an unbounded whole-file request."
+        ],
+        [
+          90,
+          92,
+          "code-restatement",
+          "The excerpt exposes a typed byte-range backend hook with an optional cancellation signal."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "Verify short and empty results at EOF, bounded buffering, and range validation at the wire rather than typed internal calls."
+        ],
+        [
+          96,
+          96,
+          "code-restatement",
+          "The note locates bounded reads in the local backend, inherited implementation in the sandbox, and implementations in test doubles."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "Test provider lifetime cleanup and that navigation parameter type registration stays with the preview consumer."
+        ],
+        [
+          102,
+          102,
+          "judgment",
+          "Change metadata belongs on the shared stream, while readers own payload and version-based refresh decisions."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Verify scope forwarding and failure for unsupported or unscoped addresses rather than guessing an identity."
+        ],
+        [
+          104,
+          104,
+          "mechanically-enforceable",
+          "Exercise unchanged version suppression, disappearance recheck, recovery after failed initial stat, and silent abort."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "Test one subscription per Session, server readiness before initial stat, canonical binding and cleanup across generations."
+        ],
+        [
+          106,
+          106,
+          "judgment",
+          "The target line represents navigation state, not a second resource identity for the same file."
+        ],
+        [
+          110,
+          110,
+          "judgment",
+          "The related notes assign discovery, preview, layout, and authorization to distinct owners around one shared service."
+        ],
+        [
+          114,
+          114,
+          "judgment",
+          "File inspection, paging and observation form a capability independent of lifecycle controller operations."
+        ],
+        [
+          116,
+          116,
+          "judgment",
+          "Separating dependency direction fixes project cycles without requiring separate installable packages."
+        ],
+        [
+          118,
+          118,
+          "judgment",
+          "Avoid serving workspace documents as origin-equivalent navigations; transfer data and isolate preview rendering."
+        ],
+        [
+          120,
+          120,
+          "judgment",
+          "Neither log mentions nor generic workspace containment define the backend's file-read authority; attachment access remains separate."
+        ],
+        [
+          122,
+          122,
+          "judgment",
+          "Whole-file cap and slice cannot return a middle window of a larger file, so it is not a valid substitute."
+        ],
+        [
+          124,
+          124,
+          "judgment",
+          "An execution-world path is not a navigable resource URL; accurate naming avoids redundant decoding."
+        ],
+        [
+          126,
+          126,
+          "judgment",
+          "Implementation is required per backend because a default over whole-file reads cannot guarantee the window bound."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Containment belongs to the backend and explicit directory policy, not a naive string-prefix comparison."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "Assert compile/runtime separation and header-only resolution for live, cold and child sessions."
+        ],
+        [
+          133,
+          133,
+          "judgment",
+          "Bounded windows and line pages trade total size flexibility for consumer assembly and refusal of oversize individual lines."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "Provider contract tests can verify a bounded byte window at a nonzero offset."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "Equivalent authorized path spellings should bind to a single canonical change identity."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "An external edit alone sends no event; a later observed read of the changed version does."
+        ],
+        [
+          137,
+          137,
+          "judgment",
+          "The documented phase mismatch and unbounded slow-consumer queue are known limits, not stronger consistency guarantees."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "A failed first stat should leave the address observable and recover on a later authorized observation."
+        ],
+        [
+          139,
+          139,
+          "mechanically-enforceable",
+          "Distinguish the bounded authorization probe from an actual complete-file preview read."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "The listed suites cover authorization, paging boundaries, native bytes, change observations, and registration lifetimes."
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "Backpressure or a queue limit is identified as an unresolved lifecycle improvement."
+        ],
+        [
+          148,
+          148,
+          "judgment",
+          "Write and search are deliberately excluded; this service remains an inspection boundary."
+        ],
+        [
+          149,
+          149,
+          "judgment",
+          "Keep the parser extensible without silently supporting providers for other ownership scopes."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-05-workspace-files-service.zh.md",
+      "blob": "bc3d4ccd54490b94f499bfc4b489b125377ddf37",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status marker describes the note's lifecycle."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check paths and reciprocal English/Chinese links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "File previews need independent bounded data and freshness APIs rather than an unrelated session-management endpoint."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Regular-file access and directory observation have different authorities; both must remain bounded where they buffer."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Keep file and workspace operations together without giving the client authority to pick a filesystem root or moving lifecycle responsibilities."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Later packaging and authorization decisions supersede narrow choices without unseating paging and notification contracts."
+        ],
+        [
+          21,
+          21,
+          "needs-review",
+          "These table headings only label the packaging breakdown."
+        ],
+        [
+          22,
+          22,
+          "needs-review",
+          "This is the Markdown delimiter for the face/dependency table."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "The inventory identifies the Host compilation leaf, pager, change feed, shared errors and direct dependencies."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "The Client inventory describes its own leaf and shared wire types without importing the Host implementation."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Dependency checks can require matching leaves, correct exports and no reverse dependency from wire types to UI assembly."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Resolve live and cold scope from the selected Session header and assert no activation, parent fallback or client-supplied root."
+        ],
+        [
+          32,
+          38,
+          "code-restatement",
+          "The interface excerpt inventories the five scoped remotes and the sole streaming operation."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "A metadata fixture can assert opaque version, optional size and regular-file-only acceptance."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Test empty versus exhausted pages, line delimiters, range defaults, UTF-8 buffer caps and EOF."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Distinguish complete-file caps from bounded windows and test an empty range object with configured defaults."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Related-file reads require a relative target and authorization and regular-file checks on both records."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Verify direct-child order, directory typing, a named truncation flag and documented link display semantics."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Check ready after registration and root resolution, queued early observations, absence reporting and disposal."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Ensure client change matching uses successful canonical metadata, never browser workspace inference."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Assert opaque freshness changes on a rewrite and distinguish file byte offsets from line-page numbering."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "The security split preserves composed backend file permissions while adding workspace scope to directory behavior."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Exercise missing, empty, link and wrong-kind inputs so file reads and listing obey their respective kind rules."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Test the documented workspace directory scope with positive and negative fixtures without using a raw prefix as authority."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Oversized pages and windows must refuse with an explicit limit, whereas directory listings disclose truncation."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Invalid encoding and NUL fixtures should prove checks apply to the text page and the stated opening sample only."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Simulate a changed file kind during access and assert stable typed failures and directory gate precedence."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Wire tests can verify a typed code/detail pair independent of localized descriptive message text."
+        ],
+        [
+          68,
+          68,
+          "needs-review",
+          "The table headings organize error conditions and typed details."
+        ],
+        [
+          69,
+          69,
+          "needs-review",
+          "This row only specifies Markdown table formatting."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Both an absent initial record and a disappearance after inspection should produce the missing-file code."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Out-of-scope watched or listed directories should fail with the documented path-bearing error."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "Oversize errors should carry the correct page, window, or total cap."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Test that invalid text receives a text-only failure instead of being rejected by the native byte reader."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "File methods should report the actual disallowed kind in the typed failure."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "List of a non-directory should preserve its distinct kind-aware error."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Unsupported client address grammar should yield the specified terminal address error."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "An absolute address without Session scope must not borrow another Session's authority."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Malformed range or empty path should fail early at the Gateway with the documented code."
+        ],
+        [
+          80,
+          80,
+          "mechanically-enforceable",
+          "Snapshot the wire error catalog so additions are allowed while existing identifiers are retained."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Validate positive integer configuration and inclusive defaults for page, line, entry and complete-read limits."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "A distinct windowed primitive permits reading part of a large file without making an unbounded whole-file request."
+        ],
+        [
+          90,
+          92,
+          "code-restatement",
+          "The excerpt exposes a typed byte-range backend hook with an optional cancellation signal."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "Verify short and empty results at EOF, bounded buffering, and range validation at the wire rather than typed internal calls."
+        ],
+        [
+          96,
+          96,
+          "code-restatement",
+          "The note locates bounded reads in the local backend, inherited implementation in the sandbox, and implementations in test doubles."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "Test provider lifetime cleanup and that navigation parameter type registration stays with the preview consumer."
+        ],
+        [
+          102,
+          102,
+          "judgment",
+          "Change metadata belongs on the shared stream, while readers own payload and version-based refresh decisions."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Verify scope forwarding and failure for unsupported or unscoped addresses rather than guessing an identity."
+        ],
+        [
+          104,
+          104,
+          "mechanically-enforceable",
+          "Exercise unchanged version suppression, disappearance recheck, recovery after failed initial stat, and silent abort."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "Test one subscription per Session, server readiness before initial stat, canonical binding and cleanup across generations."
+        ],
+        [
+          106,
+          106,
+          "judgment",
+          "The target line represents navigation state, not a second resource identity for the same file."
+        ],
+        [
+          110,
+          110,
+          "judgment",
+          "The related notes assign discovery, preview, layout, and authorization to distinct owners around one shared service."
+        ],
+        [
+          114,
+          114,
+          "judgment",
+          "File inspection, paging and observation form a capability independent of lifecycle controller operations."
+        ],
+        [
+          116,
+          116,
+          "judgment",
+          "Separating dependency direction fixes project cycles without requiring separate installable packages."
+        ],
+        [
+          118,
+          118,
+          "judgment",
+          "Avoid serving workspace documents as origin-equivalent navigations; transfer data and isolate preview rendering."
+        ],
+        [
+          120,
+          120,
+          "judgment",
+          "Neither log mentions nor generic workspace containment define the backend's file-read authority; attachment access remains separate."
+        ],
+        [
+          122,
+          122,
+          "judgment",
+          "Whole-file cap and slice cannot return a middle window of a larger file, so it is not a valid substitute."
+        ],
+        [
+          124,
+          124,
+          "judgment",
+          "An execution-world path is not a navigable resource URL; accurate naming avoids redundant decoding."
+        ],
+        [
+          126,
+          126,
+          "judgment",
+          "Implementation is required per backend because a default over whole-file reads cannot guarantee the window bound."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Containment belongs to the backend and explicit directory policy, not a naive string-prefix comparison."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "Assert compile/runtime separation and header-only resolution for live, cold and child sessions."
+        ],
+        [
+          133,
+          133,
+          "judgment",
+          "Bounded windows and line pages trade total size flexibility for consumer assembly and refusal of oversize individual lines."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "Provider contract tests can verify a bounded byte window at a nonzero offset."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "Equivalent authorized path spellings should bind to a single canonical change identity."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "An external edit alone sends no event; a later observed read of the changed version does."
+        ],
+        [
+          137,
+          137,
+          "judgment",
+          "The documented phase mismatch and unbounded slow-consumer queue are known limits, not stronger consistency guarantees."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "A failed first stat should leave the address observable and recover on a later authorized observation."
+        ],
+        [
+          139,
+          139,
+          "mechanically-enforceable",
+          "Distinguish the bounded authorization probe from an actual complete-file preview read."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "The listed suites cover authorization, paging boundaries, native bytes including unknown-size EOF, change observations, and registration lifetimes."
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "Backpressure or a queue limit is identified as an unresolved lifecycle improvement."
+        ],
+        [
+          148,
+          148,
+          "judgment",
+          "Write and search are deliberately excluded; this service remains an inspection boundary."
+        ],
+        [
+          149,
+          149,
+          "judgment",
+          "Keep the parser extensible without silently supporting providers for other ownership scopes."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-06-v3-canonical-session-envelopes.md",
+      "blob": "68d4386b9e06025fd44d6d9054a95fb51ec8bc3e",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status line marks the decision's lifecycle."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify the reciprocal English and Chinese links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Multiple spellings and contradictory metadata let independent readers reconstruct incompatible facts."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "A fixture matrix can verify required surface placement, opaque ignorable entries and the distinct earlier-reference rules for each role."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test exact replacement shape, actual surface membership order, cited coverage and restricted tool-result replacement without recursively renaming payloads."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Reject only the named contradictory or redundant forms while preserving meaningful whitespace, empty lists and nested payload fields."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Exercise the same event-local constraints at seed, append and restore, leaving relationship checks to the owner with complete history."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Reject malformed follow frames or pages before publish; clients must not infer missing historical membership from a partial window."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical conversion and native admission remain distinct and must not mistake canonical spelling for identity semantics."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Default append would invent recorded placement and may quietly change reconstructed model history."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Released aliases belong to the migration edge, not to divergent current readers."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Normalize only known equivalent representations; changing a payload or guessing a contradictory tool outcome would rewrite facts."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Private compatibility views reuse historic relationship rules while keeping current wire acceptance strict."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Malformed persisted or browser events must fail before affecting projection, with the retained migration input unchanged."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Envelope changes supersede representation details only; ordering, prompt ownership and stream evidence keep separate rationale."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "The listed tests distinguish local acceptance, transport, codec and frozen migrations, including valid descending numeric endpoints."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-06-v3-canonical-session-envelopes.zh.md",
+      "blob": "d3bfc17fa263f8edb0b6f73ce59c626d772dbc1e",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "The status line marks the decision's lifecycle."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify the reciprocal English and Chinese links."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Multiple spellings and contradictory metadata let independent readers reconstruct incompatible facts."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "A fixture matrix can verify required surface placement, opaque ignorable entries and the distinct earlier-reference rules for each role."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test exact replacement shape, actual surface membership order, cited coverage and restricted tool-result replacement without recursively renaming payloads."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Reject only the named contradictory or redundant forms while preserving meaningful whitespace, empty lists and nested payload fields."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Exercise the same event-local constraints at seed, append and restore, leaving relationship checks to the owner with complete history."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Reject malformed follow frames or pages before publish; clients must not infer missing historical membership from a partial window."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical conversion and native admission remain distinct and must not mistake canonical spelling for identity semantics."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Default append would invent recorded placement and may quietly change reconstructed model history."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Released aliases belong to the migration edge, not to divergent current readers."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Normalize only known equivalent representations; changing a payload or guessing a contradictory tool outcome would rewrite facts."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Private compatibility views reuse historic relationship rules while keeping current wire acceptance strict."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Malformed persisted or browser events must fail before affecting projection, with the retained migration input unchanged."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Envelope changes supersede representation details only; ordering, prompt ownership and stream evidence keep separate rationale."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "The listed tests distinguish local acceptance, transport, codec and frozen migrations, including valid descending numeric endpoints."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-07-prebuilt-system-primitives.md",
+      "blob": "183cd3ea984cd779417493f0de17a770f38fc001",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "This implementation marker has no independent package or runtime contract."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check reciprocal references for the two language documents."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Install-time native compilation creates avoidable compiler and runtime ABI dependencies for ordinary use."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "An install matrix can check platform payloads, separate Linux libc builds, macOS exclusions and absence of install compilation."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Exercise package subpath loading, lazy locking, descriptor ownership and rejection if native support is missing."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Verify that platform substitution leaves Windows ownership and Landlock API behavior unchanged."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Run artifact-shape and offline installation tests alongside lock contention, descriptor cleanup and ABI compatibility checks."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Per-Node-ABI publication recreates a compatibility matrix for a binding already served by a stable API."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Bundling alone does not remove install hooks or solve native platform differences."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "A substitute lock type must exclude existing holders; the recorded comparison did not establish interchangeability."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Async native work keeps failure state on the same thread without adding blocking or FFI coordination."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "A small shared release supports independent lazy use while deliberately preserving existing binary, Windows and file-format policies."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-07-prebuilt-system-primitives.zh.md",
+      "blob": "f051bba92910086601aa48a877f360e276df524d",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "This implementation marker has no independent package or runtime contract."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Check reciprocal references for the two language documents."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Install-time native compilation creates avoidable compiler and runtime ABI dependencies for ordinary use."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "An install matrix can check platform payloads, separate Linux libc builds, macOS exclusions and absence of install compilation."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Exercise package subpath loading, lazy locking, descriptor ownership and rejection if native support is missing."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Verify that platform substitution leaves Windows ownership and Landlock API behavior unchanged."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Run artifact-shape and offline installation tests alongside lock contention, descriptor cleanup and ABI compatibility checks."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Per-Node-ABI publication recreates a compatibility matrix for a binding already served by a stable API."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Bundling alone does not remove install hooks or solve native platform differences."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "A substitute lock type must exclude existing holders; the recorded comparison did not establish interchangeability."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Async native work keeps failure state on the same thread without adding blocking or FFI coordination."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "A small shared release supports independent lazy use while deliberately preserving existing binary, Windows and file-format policies."
+        ]
+      ]
+    }
+  ]
+}

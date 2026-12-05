@@ -1,0 +1,1000 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/core.md",
+      "blob": "6b5ad1813c5eb32bb50e581c018366faab8b388e",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language switch is navigation for bilingual readers; it gives no agent behavior instruction."
+        ],
+        [
+          5,
+          5,
+          "needs-review",
+          "Useful topic map, but blanket claim about every composition is not a verified inventory of all composition entries."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "A mock-adapter turn can assert claim, assembly, model stream, tool execution and durable append order; route through actual driver."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Human navigation column labels; no package contract by themselves."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Table syntax only; remove when replacing package catalog."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Session service and SessionEvent declaration identify authoritative event log."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "system-prompt source owns assembly and registry service declaration."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Tool service declaration and execution pipeline own scoped dispatch."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "AgentRegistry and runtime-types.ts own lookup, initiator and event vocabulary."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "agent-loop/src/index.ts defines concrete AgentLoop service."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Scope utility exports provide scoped primitive, not another service."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Import-graph guard can check dependency-free scope and forbid extensions importing concrete loop; keep swappability rationale separate."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Registry create/resume and AgentLoop config source expose programmatic and declarative starts."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Source backlink to AgentHandle owner is link-checkable; not instruction."
+        ],
+        [
+          28,
+          47,
+          "code-restatement",
+          "AgentHandle source owns disposer capability and agent field; lifecycle ordering belongs in owner teardown tests."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Transactional creation fixture should assert setup relative to session/agent publication and preserve restored pending work on each rollback path; config fields live in types."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "AgentRegistry setFactory and agent-loop registration show factory delegation; no duplicate signature needed."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Public Agent declaration and concrete agent.ts show delivery aliases; enforce external import boundary separately."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Agent type source backlink can be verified by doc link checker."
+        ],
+        [
+          59,
+          145,
+          "code-restatement",
+          "Public Agent type defines session/model/inbox and all six delivery/maintenance methods; race ordering needs driver tests rather than copies of JSDoc."
+        ],
+        [
+          147,
+          156,
+          "code-restatement",
+          "AgentStatus type models idle/running, not a disposed state."
+        ],
+        [
+          158,
+          194,
+          "code-restatement",
+          "AssistantStreamFrame declaration owns revision, dense chunk indices and committed/abandoned terminal outcome."
+        ],
+        [
+          196,
+          196,
+          "mechanically-enforceable",
+          "Test drain across queued turns and dispose emit; MessageId tracks inbox lifecycle, not causal output. Keep ownership caveat for receipt-to-idle interpretation."
+        ],
+        [
+          198,
+          214,
+          "code-restatement",
+          "AgentOptions type owns extensible route/output values and their optionality."
+        ],
+        [
+          216,
+          216,
+          "mechanically-enforceable",
+          "Mock route fixtures can reject changed provider/model and nonpositive cap, and verify effort default resolution before header."
+        ],
+        [
+          218,
+          218,
+          "code-restatement",
+          "agent/model-selection.ts owns lastUsed/pending fold; loop registers projection and adapter-defaulted effort is not pinned."
+        ],
+        [
+          220,
+          242,
+          "code-restatement",
+          "Model API source owns current/read and select/write signatures and precedence comments."
+        ],
+        [
+          244,
+          254,
+          "code-restatement",
+          "ModelSelection source defines complete route plus optional explicit effort."
+        ],
+        [
+          256,
+          268,
+          "code-restatement",
+          "Internal model selection projection type distinguishes pending and lastUsed."
+        ],
+        [
+          270,
+          278,
+          "code-restatement",
+          "Client projection exposes next rather than internal pending."
+        ],
+        [
+          280,
+          280,
+          "code-restatement",
+          "Inbox type and loop inbox projection declare the two ordered lists."
+        ],
+        [
+          282,
+          337,
+          "code-restatement",
+          "Inbox interface owns structural mutations; concrete semantics in agent-loop/src/inbox.ts."
+        ],
+        [
+          339,
+          342,
+          "code-restatement",
+          "InboxTarget source is two literals; no independent policy."
+        ],
+        [
+          344,
+          344,
+          "mechanically-enforceable",
+          "Projection fixture can exercise duplicate ids, bad coordinates, replacement event order and claims not emitted as discards; inbox tests already provide an entry point."
+        ],
+        [
+          346,
+          346,
+          "judgment",
+          "Section cue only, not an agent requirement."
+        ],
+        [
+          348,
+          358,
+          "code-restatement",
+          "CancelOptions declaration owns keepInbox shape; cancellation tests measure retention."
+        ],
+        [
+          360,
+          367,
+          "code-restatement",
+          "AgentCancelCause source owns the four typed variants."
+        ],
+        [
+          369,
+          369,
+          "mechanically-enforceable",
+          "Probe exact abort-signal reason identity and durable aborted turn shape separately; intent classification cannot be delegated to mere signal possession."
+        ],
+        [
+          371,
+          371,
+          "code-restatement",
+          "SessionEvent types contain turn/step boundaries; runtime-types carries agent notifications; taxonomy link can remain navigation."
+        ],
+        [
+          375,
+          375,
+          "judgment",
+          "Security boundary: causally attributed Agent is not trusted authorization or liveness. Cross-process authorization must remain an explicit decision."
+        ],
+        [
+          379,
+          379,
+          "mechanically-enforceable",
+          "Interception fixture can prove rewritten batch preserves identities/sources when the bridge does not intentionally replace them; use UserMessage type for shape."
+        ],
+        [
+          381,
+          381,
+          "mechanically-enforceable",
+          "Type-source backlink for interception can be checked without prose."
+        ],
+        [
+          383,
+          383,
+          "mechanically-enforceable",
+          "Inject an ordinary prompt and tool continuation to assert proposed coordinates, open turn and legal empty batch in interception tests."
+        ],
+        [
+          385,
+          385,
+          "mechanically-enforceable",
+          "Reject path should leave no step; enter should append decided batch after step/start and preserve later inbox inserts."
+        ],
+        [
+          387,
+          397,
+          "code-restatement",
+          "PreStepDecision source is reject/enter plus optional request-series start on enter."
+        ],
+        [
+          399,
+          399,
+          "mechanically-enforceable",
+          "Request error test can check closed step, live turn signal, retry result ownership and default terminal branch."
+        ],
+        [
+          401,
+          404,
+          "code-restatement",
+          "RequestErrorAction source limits continuation to retry or undefined."
+        ],
+        [
+          406,
+          406,
+          "mechanically-enforceable",
+          "Test event order relative to request derivation and final steering read instead of relying on exclusivity wording alone."
+        ],
+        [
+          408,
+          408,
+          "code-restatement",
+          "agent/created payload in runtime-types explicitly holds SessionStartSource; downstream matcher is separate."
+        ],
+        [
+          410,
+          413,
+          "code-restatement",
+          "SessionStartSource type identifies startup/resume/clear/compact."
+        ],
+        [
+          417,
+          417,
+          "code-restatement",
+          "Session types and deriveMessages encode append-only envelope and model-history derivation; avoid maintaining a second type catalog."
+        ],
+        [
+          419,
+          419,
+          "mechanically-enforceable",
+          "Exact count/versioned event list can be extracted from known-event-types.ts; persistence link can be checked independent of event count."
+        ],
+        [
+          423,
+          423,
+          "code-restatement",
+          "ToolDefinition and defineTool exports own schema/execute and optional callbacks."
+        ],
+        [
+          425,
+          425,
+          "judgment",
+          "Reader navigation to the tooling DSL and presentation contracts; linked APIs need no duplicate prose."
+        ],
+        [
+          429,
+          429,
+          "judgment",
+          "Narrative rationale for keeping shared type conventions in one place rather than duplicate instructions."
+        ],
+        [
+          431,
+          431,
+          "mechanically-enforceable",
+          "Stable type-pattern anchor is mechanically link-checkable."
+        ],
+        [
+          435,
+          435,
+          "mechanically-enforceable",
+          "Compile fixture declaration merging into an actual owning map demonstrates extendability; all-map prevalence is not proof by itself."
+        ],
+        [
+          437,
+          452,
+          "mechanically-enforceable",
+          "Illustrative ThingMap is ignored by type check and uses fictional imports; a real augmentation compiler fixture is more useful."
+        ],
+        [
+          454,
+          454,
+          "mechanically-enforceable",
+          "Verify the canonical roster by source exports if an exact count is worth maintaining."
+        ],
+        [
+          456,
+          456,
+          "judgment",
+          "Catalog table labels, not coding guidance."
+        ],
+        [
+          457,
+          457,
+          "judgment",
+          "Type map table separator has no independent claim."
+        ],
+        [
+          458,
+          458,
+          "code-restatement",
+          "ContentBlockMap in llm/src/types.ts derives content union."
+        ],
+        [
+          459,
+          459,
+          "code-restatement",
+          "MessageSourceMap in llm/src/types.ts derives message source union."
+        ],
+        [
+          460,
+          460,
+          "code-restatement",
+          "LlmRequestPurposeMap in llm/src/types.ts derives model request purposes."
+        ],
+        [
+          461,
+          461,
+          "code-restatement",
+          "FinishReasonMap in llm/src/types.ts supplies completion reasons."
+        ],
+        [
+          462,
+          462,
+          "code-restatement",
+          "TurnEndReasonMap in session/src/types.ts supplies durable close outcomes."
+        ],
+        [
+          463,
+          463,
+          "code-restatement",
+          "SessionEventMap in session/src/types.ts supplies durable event variants."
+        ],
+        [
+          465,
+          465,
+          "mechanically-enforceable",
+          "Tagged-union exhaustiveness lint/compiler checks narrowing; a scoped AST rule could enforce switch style if desired, since if chains can also narrow."
+        ],
+        [
+          469,
+          469,
+          "code-restatement",
+          "Branded string primitive and ID owner types establish structural strings with distinct compile-time identities."
+        ],
+        [
+          471,
+          471,
+          "code-restatement",
+          "util/brand/src/index.ts owns brandString; validate dependency-freedom via package graph rather than copying it."
+        ],
+        [
+          473,
+          473,
+          "mechanically-enforceable",
+          "Brand source link can be checked for existence."
+        ],
+        [
+          475,
+          478,
+          "code-restatement",
+          "Brand intersection is identical to util/brand declaration; no runtime validator implied."
+        ],
+        [
+          480,
+          480,
+          "code-restatement",
+          "Owning llm/session declarations already distinguish ToolCallId correlation from live/durable SessionId; jobs owns its ID."
+        ],
+        [
+          484,
+          484,
+          "code-restatement",
+          "AgentRegistry turnBoundaryOf and projection.ts already read session-derived state without a live agent parameter."
+        ],
+        [
+          486,
+          486,
+          "mechanically-enforceable",
+          "Projection source backlink is mechanically checkable."
+        ],
+        [
+          488,
+          500,
+          "code-restatement",
+          "TurnBoundaryProjection type owns nullable start/step positions and lastTurn."
+        ],
+        [
+          502,
+          502,
+          "mechanically-enforceable",
+          "Generated Cordis boundary marker must be preserved with its generator; verify generated artifact rather than editing manually."
+        ],
+        [
+          504,
+          504,
+          "mechanically-enforceable",
+          "Cordis surface anchor is generated and can be checked with incoming links."
+        ],
+        [
+          508,
+          508,
+          "code-restatement",
+          "gen-cordis-catalog.ts and package scripts are authoritative for generation/freshness; dispatch primer link is navigation."
+        ],
+        [
+          510,
+          510,
+          "mechanically-enforceable",
+          "Generated default-model service slug can be verified by incoming links."
+        ],
+        [
+          514,
+          514,
+          "code-restatement",
+          "agent-default-model service source owns config independence; transport doesn't implement the choice."
+        ],
+        [
+          516,
+          531,
+          "code-restatement",
+          "Generated config-service signatures and ordered-save comments originate in agent-default-model source."
+        ],
+        [
+          533,
+          533,
+          "mechanically-enforceable",
+          "Default model source pointer should match catalog generator source evidence."
+        ],
+        [
+          535,
+          535,
+          "mechanically-enforceable",
+          "Generated AgentLoop slug is link structure, not a lifecycle rule."
+        ],
+        [
+          539,
+          539,
+          "code-restatement",
+          "AgentLoop implementation is the concrete factory and driver, already evident in its service source."
+        ],
+        [
+          541,
+          569,
+          "code-restatement",
+          "Generated create/createAgent/resume catalog copies agent-loop source and caller ownership JSDoc."
+        ],
+        [
+          571,
+          571,
+          "mechanically-enforceable",
+          "SessionHeader persistence type link below AgentLoop is mechanically checkable."
+        ],
+        [
+          573,
+          573,
+          "mechanically-enforceable",
+          "AgentLoop source link can be regenerated and verified."
+        ],
+        [
+          575,
+          575,
+          "mechanically-enforceable",
+          "Preset registry service anchor can be verified without a lesson."
+        ],
+        [
+          579,
+          579,
+          "code-restatement",
+          "Preset service source owns YAML definitions and retained revision registry."
+        ],
+        [
+          581,
+          677,
+          "code-restatement",
+          "Preset registry source owns roster, select, mount, recompose, revision lease and remote signatures."
+        ],
+        [
+          679,
+          679,
+          "mechanically-enforceable",
+          "Preset service links to ScopeKey and Session are generated metadata and checkable."
+        ],
+        [
+          681,
+          681,
+          "mechanically-enforceable",
+          "Generated preset service source link can be verified with generator freshness."
+        ],
+        [
+          683,
+          683,
+          "mechanically-enforceable",
+          "Agent registry service slug is generated link structure."
+        ],
+        [
+          687,
+          687,
+          "code-restatement",
+          "AgentRegistry tracks live entries and factory delegation in agent/src/index.ts."
+        ],
+        [
+          689,
+          689,
+          "judgment",
+          "Keep explicit identity, liveness and authorization distinction. Nested owner-unload drain carveout is separately testable in initiator tests."
+        ],
+        [
+          691,
+          841,
+          "code-restatement",
+          "Generated AgentRegistry methods and source JSDoc own initiator boundaries and create/register lifecycle API; test exact disposer ordering separately."
+        ],
+        [
+          843,
+          843,
+          "mechanically-enforceable",
+          "Session type backlink in registry catalog is checkable."
+        ],
+        [
+          845,
+          845,
+          "mechanically-enforceable",
+          "Registry source evidence source points to agent/src/index.ts."
+        ],
+        [
+          847,
+          847,
+          "mechanically-enforceable",
+          "Agent-event catalog grouping anchor is link metadata."
+        ],
+        [
+          851,
+          851,
+          "mechanically-enforceable",
+          "Assistant-stream event anchor is derived from emit signature."
+        ],
+        [
+          855,
+          855,
+          "mechanically-enforceable",
+          "A mock stream probe can check transient chunks and final durable settlement precede committed-end frame."
+        ],
+        [
+          857,
+          868,
+          "code-restatement",
+          "runtime-types assistant-stream event declares scoped exact agent/frame payload."
+        ],
+        [
+          870,
+          870,
+          "mechanically-enforceable",
+          "Assistant-stream Scoped link resolves to scope docs."
+        ],
+        [
+          872,
+          872,
+          "mechanically-enforceable",
+          "Assistant-stream source link points to runtime-types event declaration."
+        ],
+        [
+          874,
+          874,
+          "mechanically-enforceable",
+          "Creation event anchor encodes serial dispatch and is generated."
+        ],
+        [
+          878,
+          878,
+          "mechanically-enforceable",
+          "Test listener order, failure skips later listeners, input hold and delayed disposal; prohibit self-deadlock by design rather than relying on comments."
+        ],
+        [
+          880,
+          895,
+          "code-restatement",
+          "runtime-types creation contract already documents serial result, start source and optional factory signal."
+        ],
+        [
+          897,
+          897,
+          "mechanically-enforceable",
+          "Creation catalog Scoped type backlink can be checked."
+        ],
+        [
+          899,
+          899,
+          "mechanically-enforceable",
+          "Creation catalog runtime-types source backlink can be generated."
+        ],
+        [
+          901,
+          901,
+          "mechanically-enforceable",
+          "Disposal emit anchor preserves existing deep links."
+        ],
+        [
+          905,
+          905,
+          "mechanically-enforceable",
+          "Shutdown-drain and scope-lifecycle fixtures can prove quiescence and unwind precede agent/disposed while session is still attached."
+        ],
+        [
+          907,
+          917,
+          "code-restatement",
+          "runtime-types disposal declaration owns exact removed Agent payload and dispatch mode."
+        ],
+        [
+          919,
+          919,
+          "mechanically-enforceable",
+          "Disposal catalog Scoped type backlink is not a rule."
+        ],
+        [
+          921,
+          921,
+          "mechanically-enforceable",
+          "Disposal catalog source link is generated."
+        ],
+        [
+          923,
+          923,
+          "mechanically-enforceable",
+          "Agent error emit anchor is a checkable deep link."
+        ],
+        [
+          927,
+          927,
+          "mechanically-enforceable",
+          "Exercise a failure outside an in-turn durable position and assert error emit still exposes it."
+        ],
+        [
+          929,
+          941,
+          "code-restatement",
+          "Agent error type owns verbatim unknown error and turn/step coordinates."
+        ],
+        [
+          943,
+          943,
+          "mechanically-enforceable",
+          "Agent error catalog Scoped backlink is checkable."
+        ],
+        [
+          945,
+          945,
+          "mechanically-enforceable",
+          "Agent error catalog points to runtime-types declaration."
+        ],
+        [
+          947,
+          947,
+          "mechanically-enforceable",
+          "Inbox claim emit slug is generated link metadata."
+        ],
+        [
+          951,
+          951,
+          "mechanically-enforceable",
+          "Reject a step with a claimed message and assert no inserted user message, no discarded notification and no opened step."
+        ],
+        [
+          953,
+          965,
+          "code-restatement",
+          "Inbox claim catalog duplicates scoped Agent/message/turn source contract."
+        ],
+        [
+          967,
+          967,
+          "mechanically-enforceable",
+          "Claimed event's Scoped and UserMessage backlinks are link-checkable."
+        ],
+        [
+          969,
+          969,
+          "mechanically-enforceable",
+          "Claimed event source evidence is runtime-types source."
+        ],
+        [
+          971,
+          971,
+          "mechanically-enforceable",
+          "Inbox discard event slug should remain stable when catalog compacts."
+        ],
+        [
+          975,
+          975,
+          "code-restatement",
+          "Discard summary duplicates explicit runtime-types emit; inbox settlement tests can show when it occurs."
+        ],
+        [
+          977,
+          986,
+          "code-restatement",
+          "Scoped discard declaration owns exact Agent and UserMessage payload."
+        ],
+        [
+          988,
+          988,
+          "mechanically-enforceable",
+          "Discard catalog links to scope and session for type navigation."
+        ],
+        [
+          990,
+          990,
+          "mechanically-enforceable",
+          "Discard event source backlink is generated."
+        ],
+        [
+          992,
+          992,
+          "mechanically-enforceable",
+          "Inbox inserted emit anchor is generated structure."
+        ],
+        [
+          996,
+          996,
+          "code-restatement",
+          "Insertion description adds nothing to the declared insertion event."
+        ],
+        [
+          998,
+          1007,
+          "code-restatement",
+          "Scoped insertion payload source identifies the Agent and exact inserted message."
+        ],
+        [
+          1009,
+          1009,
+          "mechanically-enforceable",
+          "Insertion catalog scope/message type links can be checked."
+        ],
+        [
+          1011,
+          1011,
+          "mechanically-enforceable",
+          "Insertion runtime-types source link is generator metadata."
+        ],
+        [
+          1013,
+          1013,
+          "mechanically-enforceable",
+          "Pre-step waterfall slug is checkable generated structure."
+        ],
+        [
+          1017,
+          1017,
+          "mechanically-enforceable",
+          "Interception test can distinguish pass-through next from replacement and rejection."
+        ],
+        [
+          1019,
+          1033,
+          "code-restatement",
+          "Pre-step event signature owns captured route and cancellation fields plus waterfall return type."
+        ],
+        [
+          1035,
+          1035,
+          "mechanically-enforceable",
+          "Pre-step catalog links to Scoped and UserMessage declarations."
+        ],
+        [
+          1037,
+          1037,
+          "mechanically-enforceable",
+          "Pre-step generated source evidence points to runtime-types source."
+        ],
+        [
+          1039,
+          1039,
+          "mechanically-enforceable",
+          "Request-error waterfall anchor is link metadata."
+        ],
+        [
+          1043,
+          1043,
+          "mechanically-enforceable",
+          "Request-error fixture can demonstrate retry short-circuit, delegation and no-listener terminal behavior."
+        ],
+        [
+          1045,
+          1062,
+          "code-restatement",
+          "Request-error event source owns normalized adapter failure, retry policy and signal fields."
+        ],
+        [
+          1064,
+          1064,
+          "mechanically-enforceable",
+          "Retry-policy, failure and scope catalog links can be checked automatically."
+        ],
+        [
+          1066,
+          1066,
+          "mechanically-enforceable",
+          "Request-error event source link is generator source evidence."
+        ],
+        [
+          1068,
+          1068,
+          "mechanically-enforceable",
+          "Status emit slug is a catalog navigation artifact."
+        ],
+        [
+          1072,
+          1072,
+          "mechanically-enforceable",
+          "Cancel/driver test can assert waking delivery synchronously reserves cancellation and publishes running before idle convergence."
+        ],
+        [
+          1074,
+          1085,
+          "code-restatement",
+          "Status declaration owns scoped transition destination payload."
+        ],
+        [
+          1087,
+          1087,
+          "mechanically-enforceable",
+          "Status catalog Scoped type link can be checked."
+        ],
+        [
+          1089,
+          1089,
+          "mechanically-enforceable",
+          "Status catalog source link comes from runtime-types."
+        ],
+        [
+          1091,
+          1091,
+          "mechanically-enforceable",
+          "Turn-stopping serial slug can be validated by link test."
+        ],
+        [
+          1095,
+          1095,
+          "mechanically-enforceable",
+          "Fixture should cover tool concludesTurn plus same-step contexts or racing steering, and test final inbox drain before close."
+        ],
+        [
+          1097,
+          1116,
+          "code-restatement",
+          "Turn-stopping source owns awaited serial signature and declares explicit turn signal."
+        ],
+        [
+          1118,
+          1118,
+          "mechanically-enforceable",
+          "Turn-stopping Scoped link is generated navigation."
+        ],
+        [
+          1120,
+          1120,
+          "mechanically-enforceable",
+          "Turn-stopping source evidence points to runtime-types."
+        ],
+        [
+          1122,
+          1122,
+          "mechanically-enforceable",
+          "Loop-event catalog group anchor is navigational, not a startup policy."
+        ],
+        [
+          1126,
+          1126,
+          "mechanically-enforceable",
+          "Config startup failure anchor is generated from loop emit."
+        ],
+        [
+          1130,
+          1130,
+          "mechanically-enforceable",
+          "Fixture should prove declarative startup rejects buffered work through event while intentional teardown does not emit a startup failure."
+        ],
+        [
+          1132,
+          1143,
+          "code-restatement",
+          "AgentLoop source owns exact failed config session id and unknown error parameters."
+        ],
+        [
+          1145,
+          1145,
+          "mechanically-enforceable",
+          "Declarative failure event source pointer comes from agent-loop package."
+        ],
+        [
+          1147,
+          1147,
+          "mechanically-enforceable",
+          "Preset event grouping anchor is catalog navigation."
+        ],
+        [
+          1151,
+          1151,
+          "mechanically-enforceable",
+          "Preset-selected emit slug is mechanically link-checkable."
+        ],
+        [
+          1155,
+          1155,
+          "mechanically-enforceable",
+          "Verify preset commit leads to invalidation for only that session, not for other compositions."
+        ],
+        [
+          1157,
+          1166,
+          "code-restatement",
+          "Preset registry event declaration owns positional sessionId and resulting preset."
+        ],
+        [
+          1168,
+          1169,
+          "mechanically-enforceable",
+          "Generated preset source evidence link and end marker must agree with catalog generation; no free-form rule."
+        ]
+      ]
+    }
+  ]
+}

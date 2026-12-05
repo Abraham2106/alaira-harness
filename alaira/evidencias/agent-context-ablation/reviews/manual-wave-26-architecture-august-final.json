@@ -1,0 +1,3232 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-27-handle-based-session-persistence.md",
+      "blob": "b8b118c179bdc1e7a475576f0caa38d0e1013bd2",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Service and handle types define the current operations and revision vocabulary."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Service and handle types define the current operations and revision vocabulary."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "In-memory persistence fixtures can pin readable attachment, handle acquisition, and consistency across entrypoints."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Service and handle types define the current operations and revision vocabulary."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "In-memory persistence fixtures can pin readable attachment, handle acquisition, and consistency across entrypoints."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-27-handle-based-session-persistence.zh.md",
+      "blob": "6fa993c6dd0a8dcd00263d6a2f88f0d7537b2928",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Service and handle types define the current operations and revision vocabulary."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Service and handle types define the current operations and revision vocabulary."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "In-memory persistence fixtures can pin readable attachment, handle acquisition, and consistency across entrypoints."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Service and handle types define the current operations and revision vocabulary."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "In-memory persistence fixtures can pin readable attachment, handle acquisition, and consistency across entrypoints."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Historical coordinator tradeoffs and linked design decisions explain why storage owns handles, not session repair or batching configuration."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-27-outbound-proxy-policy.md",
+      "blob": "9d91a3b30412133f5af64b4185d9594e6d733cba",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          89,
+          89,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          95,
+          95,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-27-outbound-proxy-policy.zh.md",
+      "blob": "502fe1cd0a2eea733a3d9fdbddc82546b5065ea4",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "Launch snapshot helpers, URL policy, child environment configuration and dispatcher APIs own the current design."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          89,
+          89,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "Use hermetic fake transports and static checks for denied routing, third-party boundary consistency, and filtered environment without live proxy credentials."
+        ],
+        [
+          95,
+          95,
+          "judgment",
+          "Process-wide proxy decisions, third-party transport limitations and historical alternatives explain scope rather than prescribing secret-bearing operations."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-28-ctx-remote-failure-vocabulary.md",
+      "blob": "146a359889092ca3f952ba2b44a751b3ed6d3d02",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          21,
+          29,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Compile-time probes and anonymous local carrier tests can assert declaration ownership, wire round-trips, reconnect and detail alignment."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          42,
+          42,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Compile-time probes and anonymous local carrier tests can assert declaration ownership, wire round-trips, reconnect and detail alignment."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Compile-time probes and anonymous local carrier tests can assert declaration ownership, wire round-trips, reconnect and detail alignment."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Compile-time probes and anonymous local carrier tests can assert declaration ownership, wire round-trips, reconnect and detail alignment."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Compile-time probes and anonymous local carrier tests can assert declaration ownership, wire round-trips, reconnect and detail alignment."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Compile-time probes and anonymous local carrier tests can assert declaration ownership, wire round-trips, reconnect and detail alignment."
+        ],
+        [
+          86,
+          86,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          88,
+          88,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-28-ctx-remote-failure-vocabulary.zh.md",
+      "blob": "12b2ad4f8e6de6522b736720369d66c658929e23",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          21,
+          29,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Compile-time probes and anonymous local carrier tests can assert declaration ownership, wire round-trips, reconnect and detail alignment."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          42,
+          42,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Compile-time probes and anonymous local carrier tests can assert declaration ownership, wire round-trips, reconnect and detail alignment."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Compile-time probes and anonymous local carrier tests can assert declaration ownership, wire round-trips, reconnect and detail alignment."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Compile-time probes and anonymous local carrier tests can assert declaration ownership, wire round-trips, reconnect and detail alignment."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "Compile-time probes and anonymous local carrier tests can assert declaration ownership, wire round-trips, reconnect and detail alignment."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Compile-time probes and anonymous local carrier tests can assert declaration ownership, wire round-trips, reconnect and detail alignment."
+        ],
+        [
+          86,
+          86,
+          "judgment",
+          "Historical drift and rejected transport alternatives explain the domain-local allocation and code vocabulary."
+        ],
+        [
+          88,
+          88,
+          "code-restatement",
+          "RemoteError, typed code declarations, transferred metadata and generic RemoteResult already carry these facts."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-30-retain-ignorable-external-session-events.md",
+      "blob": "8c01a5aae21dd57af54b68dd120f621d6fa17a55",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Canonical event envelope, writer and typed record catalog define the supported form."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Canonical event envelope, writer and typed record catalog define the supported form."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Canonical event envelope, writer and typed record catalog define the supported form."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Frozen reader and migrator fixtures can distinguish current-format ignorable retention from historical refusal."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Frozen reader and migrator fixtures can distinguish current-format ignorable retention from historical refusal."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-30-retain-ignorable-external-session-events.zh.md",
+      "blob": "63fefff2c35a94c829ecbaa677ebd90c8cecf121",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Canonical event envelope, writer and typed record catalog define the supported form."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Canonical event envelope, writer and typed record catalog define the supported form."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Canonical event envelope, writer and typed record catalog define the supported form."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Frozen reader and migrator fixtures can distinguish current-format ignorable retention from historical refusal."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Third-party compatibility, removal threshold, and rejected defaults explain why retention is deliberate."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Frozen reader and migrator fixtures can distinguish current-format ignorable retention from historical refusal."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-31-alpha-historical-unknown-event-refusal.md",
+      "blob": "c63b36f63206e0992416239483d908b0645a98c2",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Released-source catalog and per-event disposition are defined by the versioned migration code."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Representative fixtures should pin equal-version behavior separately from historical-edge refusal."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Released-source catalog and per-event disposition are defined by the versioned migration code."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-31-alpha-historical-unknown-event-refusal.zh.md",
+      "blob": "231c46c11486b05a69a200b857a0ea6df35b6e79",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Released-source catalog and per-event disposition are defined by the versioned migration code."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Representative fixtures should pin equal-version behavior separately from historical-edge refusal."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Released-source catalog and per-event disposition are defined by the versioned migration code."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Losslessness and deployment-independent migration motivate the alpha choice and leave policy changes open."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-31-explicit-agent-runtime-identity.md",
+      "blob": "336151fa837b85235f814dd36a15faa6bcf7a38c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Runtime signatures, opaque registration keys and activation tables carry explicit owner identity."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Runtime signatures, opaque registration keys and activation tables carry explicit owner identity."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Runtime signatures, opaque registration keys and activation tables carry explicit owner identity."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Synthetic children and Remote transport fixtures can pin creator disposal and reject missing or mismatched Agent identities."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Synthetic children and Remote transport fixtures can pin creator disposal and reject missing or mismatched Agent identities."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "Runtime signatures, opaque registration keys and activation tables carry explicit owner identity."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Runtime signatures, opaque registration keys and activation tables carry explicit owner identity."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-31-explicit-agent-runtime-identity.zh.md",
+      "blob": "063f0490bb6e16051c8ba9c4b72261545fb7afee",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Runtime signatures, opaque registration keys and activation tables carry explicit owner identity."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Runtime signatures, opaque registration keys and activation tables carry explicit owner identity."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Runtime signatures, opaque registration keys and activation tables carry explicit owner identity."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Synthetic children and Remote transport fixtures can pin creator disposal and reject missing or mismatched Agent identities."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Synthetic children and Remote transport fixtures can pin creator disposal and reject missing or mismatched Agent identities."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Historical type erasure and rejected ownership shortcuts explain why causal, registration and lifecycle identity differ."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "Runtime signatures, opaque registration keys and activation tables carry explicit owner identity."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Runtime signatures, opaque registration keys and activation tables carry explicit owner identity."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-31-released-session-format-migrations.md",
+      "blob": "007620d641c65955409bebb98c4cbd5c5e449a18",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          32,
+          50,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          56,
+          64,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          70,
+          70,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          72,
+          72,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          80,
+          80,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          88,
+          88,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          90,
+          90,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          94,
+          94,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          98,
+          98,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          106,
+          106,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          108,
+          108,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          110,
+          110,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          114,
+          114,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          122,
+          122,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          123,
+          123,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          124,
+          124,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          125,
+          125,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          126,
+          126,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          127,
+          127,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          129,
+          129,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          130,
+          130,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          131,
+          131,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          132,
+          132,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          136,
+          136,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          142,
+          142,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          144,
+          144,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          149,
+          149,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          151,
+          151,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          152,
+          152,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          153,
+          153,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          154,
+          154,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          156,
+          156,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          157,
+          157,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          158,
+          158,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          159,
+          159,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          160,
+          160,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          161,
+          161,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          163,
+          163,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          165,
+          170,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          174,
+          174,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          176,
+          176,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          180,
+          180,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          182,
+          182,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          186,
+          186,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          187,
+          187,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          188,
+          188,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          189,
+          189,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          190,
+          190,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          194,
+          194,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          195,
+          195,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          196,
+          196,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          197,
+          197,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          198,
+          198,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          200,
+          200,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          204,
+          204,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          205,
+          205,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          206,
+          206,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          207,
+          207,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          208,
+          208,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          210,
+          210,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          214,
+          214,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          216,
+          216,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          217,
+          217,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          218,
+          218,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          219,
+          219,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          220,
+          220,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          221,
+          221,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          222,
+          222,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          223,
+          223,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          224,
+          224,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          225,
+          225,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          226,
+          226,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          228,
+          228,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          230,
+          230,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          234,
+          234,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          236,
+          236,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          238,
+          238,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          240,
+          240,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          244,
+          244,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          245,
+          245,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          246,
+          246,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          247,
+          247,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          248,
+          248,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          249,
+          249,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          250,
+          250,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          251,
+          251,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-31-released-session-format-migrations.zh.md",
+      "blob": "2984219dd95be12395f30681c3c7f83209b9bda2",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          32,
+          50,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          56,
+          64,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          70,
+          70,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          72,
+          72,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          80,
+          80,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          88,
+          88,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          90,
+          90,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          94,
+          94,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          98,
+          98,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          106,
+          106,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          108,
+          108,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          110,
+          110,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          114,
+          114,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          122,
+          122,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          123,
+          123,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          124,
+          124,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          125,
+          125,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          126,
+          126,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          127,
+          127,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          129,
+          129,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          130,
+          130,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          131,
+          131,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          132,
+          132,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          136,
+          136,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          142,
+          142,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          144,
+          144,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          149,
+          149,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          151,
+          151,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          152,
+          152,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          153,
+          153,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          154,
+          154,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          156,
+          156,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          157,
+          157,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          158,
+          158,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          159,
+          159,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          160,
+          160,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          161,
+          161,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          163,
+          163,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          165,
+          170,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          174,
+          174,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          176,
+          176,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          180,
+          180,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          182,
+          182,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          186,
+          186,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          187,
+          187,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          188,
+          188,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          189,
+          189,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          190,
+          190,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          194,
+          194,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          195,
+          195,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          196,
+          196,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          197,
+          197,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          198,
+          198,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          200,
+          200,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          204,
+          204,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          205,
+          205,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          206,
+          206,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          207,
+          207,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          208,
+          208,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          210,
+          210,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          214,
+          214,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          216,
+          216,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          217,
+          217,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          218,
+          218,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          219,
+          219,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          220,
+          220,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          221,
+          221,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          222,
+          222,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          223,
+          223,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          224,
+          224,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          225,
+          225,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          226,
+          226,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          228,
+          228,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          230,
+          230,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          234,
+          234,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          236,
+          236,
+          "code-restatement",
+          "Stage types, per-version specifications, catalog APIs and physical format providers encode the current migration and preparation path."
+        ],
+        [
+          238,
+          238,
+          "mechanically-enforceable",
+          "Synthetic frozen-format fixtures and built worker checks can pin bounded streaming, admission, reference repairs, atomic publication, and read-only behavior."
+        ],
+        [
+          240,
+          240,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          244,
+          244,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          245,
+          245,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          246,
+          246,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          247,
+          247,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          248,
+          248,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          249,
+          249,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          250,
+          250,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ],
+        [
+          251,
+          251,
+          "judgment",
+          "Historical measured costs and rejected streaming/publication alternatives belong in evidence; the historical corpus and CLI examples were not executed."
+        ]
+      ]
+    }
+  ]
+}

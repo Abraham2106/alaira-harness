@@ -1,0 +1,928 @@
+{
+  "files": [
+    {
+      "path": "docs/defensive-patterns/README.md",
+      "blob": "ca2a12bc856afd9171fbce8701b0cb2d7bba9209",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Bilingual switcher target and parity are checked mechanically by the documentation gates."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "A reviewer chooses the relevant artifact and interprets whether a stated pattern applies; do not infer universal machine enforcement."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "This is an editorial grouping of the five rules, not an independent invariant."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Explicit ownership and ordering are design decisions that cannot be inferred from the mere presence of named functions."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Single-source ownership must be decided for each authoritative fact before implementing structural checks."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Choose the registered seam that actually owns the capability; not every infrastructure extension is a business hook."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Diff boundaries and causally relevant measurement need review of the actual change, not merely a diff-size threshold."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "For named acceptance claims, capture reproducible probes and benchmark receipts rather than asking readers to trust prose."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "An optional artifact-to-owner index can represent these headers as structured fields."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "The separator is Markdown table syntax, not an architecture claim."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Route package manifests, exports and build changes to the package-surface owner via an explicit path rule."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Map remote methods and API dispatch paths to review ownership; whether behavior belongs to API remains judgment."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Derive a client-surface review link from declared package groups and changed paths."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Route known session and conversation package paths using ownership metadata."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Timing, lifecycle and concurrency cut across file paths; choose the applicable subset by behavior."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "The distinction between requirements, subsystem semantics and review is useful navigation; avoid forcing all into context."
+        ]
+      ]
+    },
+    {
+      "path": "docs/defensive-patterns/general.md",
+      "blob": "a310a76ce2d470c95817d7296fa0fd02fc92ef9b",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Bilingual switcher relationship is a pairing/link check."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Select this guidance for the affected lifecycle and test surfaces; historical origin is not engineering evidence."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "A typed termination receipt and tests for simultaneous facts can prevent accidental collapse into success."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "An independent-field test can assert the reporting contract without specifying the signal or kill policy."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test normalization through the runtime's public stream across each supported provider failure representation and distinct caller defects."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "The public boundary and owner of a defect are semantic choices; once identified, assert caller-observable discrimination."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Existing per-message semantics are not implied by whole-agent idle; typed interval receipts and no-work tests can protect an explicit automation path."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Only the caller can say which observed interval it actually owns and how to attribute its results."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "For an owned state machine, deterministic interleaving tests can check readiness independently of unrelated scheduling behavior."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "A timeout bound or a deliberate UX delay is not faulty ordering by itself; review the causal dependency and the owner."
+        ],
+        [
+          31,
+          39,
+          "mechanically-enforceable",
+          "The safe demonstration can be a state-machine regression verifying the old owner finishes before the next is created."
+        ],
+        [
+          41,
+          44,
+          "mechanically-enforceable",
+          "Use a deterministic negative control for a missing handoff rather than preserve repeated before/after prose."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Count the actual missed update in a repeatable interleaving test instead of relying on an intermittent symptom."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "An optional input parser/type should expose both declared outputs; test both once their semantic difference is decided."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Optional chaining is not a defect by syntax alone; the interface owner decides presence, absence and effects."
+        ],
+        [
+          54,
+          63,
+          "mechanically-enforceable",
+          "Exercise the two branches of the input contract as typed tests with explicit output states."
+        ],
+        [
+          65,
+          67,
+          "judgment",
+          "A chain of fallbacks is a review signal, not a universally invalid AST pattern."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "Trace whether a fallback hides a real error; a narrow matcher cannot distinguish benign content defaults."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "A discriminated absence state and decoder tests can preserve unknown, empty and present distinctions."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "The preferred representation and owning type pattern already live in subsystem definitions."
+        ],
+        [
+          77,
+          79,
+          "code-restatement",
+          "The union illustrates the same representation available in the owning type pattern rather than a new policy."
+        ],
+        [
+          81,
+          83,
+          "mechanically-enforceable",
+          "Use a three-case negative control showing that missing-value collapse loses distinct outcomes."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Only affected consumers determine whether retry, cache and UI must each act differently."
+        ],
+        [
+          89,
+          89,
+          "mechanically-enforceable",
+          "A narrow new-mutable-singleton check can back the prohibition, with an independently owned selection test as stronger evidence."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "A single shared service concept and per-view selection have different ownership; reviewer decides which is present."
+        ],
+        [
+          93,
+          96,
+          "mechanically-enforceable",
+          "A two-instance rendering test can verify each view uses its own selection key."
+        ],
+        [
+          98,
+          100,
+          "mechanically-enforceable",
+          "A scoped mutable module selection lint can reject this structural pattern without judging constants."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Demonstrate cross-instance interference with isolation tests rather than relying on anecdote."
+        ],
+        [
+          106,
+          106,
+          "mechanically-enforceable",
+          "Detect new mutable global state in scoped files and add lifecycle/resource reclamation tests for sanctioned services."
+        ],
+        [
+          108,
+          108,
+          "judgment",
+          "Decisions about legitimate service ownership, lifetime and exceptions require a domain owner."
+        ],
+        [
+          110,
+          116,
+          "mechanically-enforceable",
+          "A service-vs-instance injection test can verify independently allocated state."
+        ],
+        [
+          118,
+          120,
+          "mechanically-enforceable",
+          "A narrowly scoped rule can reject a newly introduced mutable ambient cache."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Independently instanced visitors can verify isolation and release without relying on prose."
+        ],
+        [
+          126,
+          126,
+          "code-restatement",
+          "verify-cordis-root directly gates the documented root-access syntactic forms; consequences explain the restriction but do not require duplicate injunctions."
+        ],
+        [
+          128,
+          128,
+          "code-restatement",
+          "Existing verify-cordis-root rule, baseline and exemptions are the executable authority; documented exception ownership is separate."
+        ],
+        [
+          130,
+          144,
+          "mechanically-enforceable",
+          "A plugin lifecycle integration fixture can demonstrate typed service injection and deliberately scoped listener registration."
+        ],
+        [
+          146,
+          149,
+          "code-restatement",
+          "The rejected root access forms are covered by the existing verify-cordis-root gate."
+        ],
+        [
+          151,
+          151,
+          "judgment",
+          "The lifetime and realm rationale explains impact beyond the gate's syntactic check."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Decide which logic is business-owned versus shared orchestration; enforce established package edges after that decision."
+        ],
+        [
+          157,
+          157,
+          "judgment",
+          "Choosing producer, consumer or shared owner depends on actual maintenance cost and consumer expectations."
+        ],
+        [
+          159,
+          159,
+          "judgment",
+          "Shared infrastructure exemption and new central branches require review of real semantic ownership."
+        ],
+        [
+          161,
+          172,
+          "mechanically-enforceable",
+          "Use a registration/disposal fixture showing an added behavior can attach without modifying central routing."
+        ],
+        [
+          174,
+          176,
+          "judgment",
+          "Not every name-based branch is misplaced domain logic; decide from the implementation and consumers."
+        ],
+        [
+          178,
+          178,
+          "judgment",
+          "The central bottleneck is design rationale, not itself a testable universal assertion."
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "A predeclared benchmark report can capture matched before/after runtime, peak memory and steady-state memory per changed path."
+        ],
+        [
+          184,
+          184,
+          "judgment",
+          "Significance and representative workload need preregistered thresholds appropriate to the path."
+        ],
+        [
+          186,
+          186,
+          "mechanically-enforceable",
+          "Include an uninstrumented control arm to detect observer overhead in a benchmark that uses hooks."
+        ],
+        [
+          188,
+          188,
+          "code-restatement",
+          "benchmarks/AGENTS and scenario definitions own the existing entry path and ownership conventions."
+        ],
+        [
+          190,
+          193,
+          "code-restatement",
+          "Package scripts already define the executable benchmark entry; benchmarks need a chosen scenario, not a memorized command."
+        ],
+        [
+          195,
+          195,
+          "code-restatement",
+          "Package scripts and CI workflows define current jobs, modes and report behavior; memory script owns how the budget is applied."
+        ],
+        [
+          197,
+          197,
+          "judgment",
+          "Decide whether a change touches runtime or a performance cost is acceptable, and require owner approval; record measured facts mechanically."
+        ],
+        [
+          199,
+          201,
+          "judgment",
+          "A green aggregate is insufficient when it omits the real changed path; the reviewer identifies mismatch."
+        ],
+        [
+          203,
+          203,
+          "mechanically-enforceable",
+          "Add an owning scenario covering the unmeasured changed path rather than asserting aggregate success."
+        ],
+        [
+          207,
+          207,
+          "mechanically-enforceable",
+          "For a named migration, parity tests can compare declared output, ordering and timing requirements on both entry paths."
+        ],
+        [
+          209,
+          209,
+          "judgment",
+          "Decide legitimate differences, approval and how unrelated defects must be separated from the move."
+        ],
+        [
+          211,
+          214,
+          "judgment",
+          "The example shows a narrow move, but the affected surface and needed reference edits cannot be inferred from git rename tracking alone."
+        ],
+        [
+          216,
+          219,
+          "mechanically-enforceable",
+          "Assert that a migration preserves the prior failure behavior when it is part of the contract."
+        ],
+        [
+          221,
+          221,
+          "judgment",
+          "Keeping migrations separable is review scope discipline, not a blanket rejection of mixed-looking diffs."
+        ],
+        [
+          225,
+          225,
+          "mechanically-enforceable",
+          "Deterministic shutdown tests can prove started owned work has settled before dependencies are released."
+        ],
+        [
+          227,
+          227,
+          "judgment",
+          "Classifying an operation as truly detached and unowned is a contract decision requiring review."
+        ],
+        [
+          231,
+          231,
+          "mechanically-enforceable",
+          "A dispatcher probe can require later listeners to run and the error to be recorded without misreporting state."
+        ],
+        [
+          233,
+          233,
+          "judgment",
+          "Distinguish an intentionally propagated caller failure from a contained observer failure by the declared contract."
+        ],
+        [
+          235,
+          241,
+          "mechanically-enforceable",
+          "Replace illustrative containment snippet with a listener-ordering and observable reporting fixture."
+        ],
+        [
+          245,
+          245,
+          "mechanically-enforceable",
+          "Central guarded process-environment and private-storage helpers can enforce defensive handling; no operational examples needed in the review manifest."
+        ],
+        [
+          247,
+          247,
+          "judgment",
+          "The trust boundary determines where containment is required; avoid using generic path or process lint to grant exceptions."
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "A defensive filesystem helper and owned tests can preserve safe removal semantics across platform-specific link types."
+        ],
+        [
+          253,
+          253,
+          "judgment",
+          "Only a proved ownership boundary justifies broader removal; avoid inferring trust from path spelling."
+        ]
+      ]
+    },
+    {
+      "path": "docs/defensive-patterns/package-surface.md",
+      "blob": "2775d2c7955c5008bb6af70e5f9fbb9719bbabb9",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Pair crosslink is a structural documentation check."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Route package work to the owning standards instead of repeating concurrent README instructions."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "verify-plugin-entry-exports and client package checks cover parts of Loader export shape; same-package testing access and supported host declarations still need scope checks."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Loader export convention is already defined in the owning runtime contract and repository gate."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "Add distinctly verified assertions for entry shape, client exports and cross-package test boundaries; do not assume one checker covers all."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Determining an exported service definition or a test-only convenience is a semantic ownership call where structural checks are insufficient."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Domain owner approval cannot be replaced by a green checker."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "The compliant entry pattern can be a positive verifier fixture including a local internal test import."
+        ],
+        [
+          18,
+          30,
+          "mechanically-enforceable",
+          "Exercise the accepted named-export shape and permitted local import rather than keeping a large repeated example."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Keep independent negative controls for widened entry, mixed Loader forms and out-of-package test access."
+        ],
+        [
+          34,
+          43,
+          "mechanically-enforceable",
+          "Structural gate fixtures can cover the three rejected patterns without relying on memorized examples."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Package shape, compiler faces, output and rosters should be generated/checked; historical exclusions belong in explicit scoped metadata."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Enforce graph/manifest shape with package/config checks; centralize exceptions as baseline data rather than additional instructions."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "Workspace manifests and tsconfig files answer counts; never maintain a text census."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Compiler-face inclusion and exclusions are data in the graph and can be verified at its entry point."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Changing a package architecture is a design decision even when unsupported shape is blocked by automation."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Keep the appropriate owner link for package shape, groups and creation rather than duplicate each reference."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Use a positive manifest/build check fixture for derived externals and expected exports."
+        ],
+        [
+          57,
+          67,
+          "mechanically-enforceable",
+          "A project scaffold or schema test can verify required manifest fields without showing bare boilerplate."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "A package-graph regression can reject hand-authored externals or an unrecognized compiler face."
+        ],
+        [
+          71,
+          73,
+          "mechanically-enforceable",
+          "Move the malformed-manifest illustration into a negative checker fixture."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Model export-key meanings as typed lint input and explicitly version the approved exception set."
+        ],
+        [
+          79,
+          79,
+          "code-restatement",
+          "The active standard spellings and targets should come from manifest/workspace checks, generated registry and owning definitions rather than repeated catalog."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "Manifest scan shows exact special-key distribution; printed counts are transient."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "Check pipeline export target/publication files and test runtime identity between exported entries."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Validate provider row public targets and a fixture that exercises registry linkage from the owning package."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Validate server row public targets and a fixture that exercises manager-owned registration."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "An allowed-key set check can reject a newly added unowned export key."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Changing the approved key set needs the owner's recorded decision before updating the guard."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "Counts can be regenerated from manifests instead of maintained in text."
+        ],
+        [
+          88,
+          90,
+          "mechanically-enforceable",
+          "Give tooling a reusable inventory generator or command rather than a copy-paste query."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Test a valid client declaration and aligned export map in a shared checker."
+        ],
+        [
+          94,
+          104,
+          "mechanically-enforceable",
+          "Machine-readable positive fixtures can cover standard keys and artifact paths without reproducing boilerplate."
+        ],
+        [
+          106,
+          106,
+          "mechanically-enforceable",
+          "For formerly ad-hoc keys, a legacy allowlist plus negative controls should restrict new uses while existing owners decide migration."
+        ],
+        [
+          108,
+          116,
+          "mechanically-enforceable",
+          "Move the out-of-policy manifest into a verifier negative test with reviewable diagnostics."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "verify-package-dependencies already enforces current declarations; a separate approval policy must guard edits to its policy and baseline."
+        ],
+        [
+          122,
+          122,
+          "code-restatement",
+          "The package script, run-gates and release workflow define current wiring."
+        ],
+        [
+          123,
+          123,
+          "code-restatement",
+          "PACKAGE_DEPENDENCY_POLICY is the executable owner; avoid repeating section/range/exemption lists elsewhere."
+        ],
+        [
+          124,
+          124,
+          "code-restatement",
+          "The policy itself supplies the detail that this navigation sentence intentionally omits."
+        ],
+        [
+          125,
+          125,
+          "code-restatement",
+          "Commands and references can be discovered by inspecting the gate graph; this search recipe adds no policy."
+        ],
+        [
+          126,
+          126,
+          "judgment",
+          "Permission to alter the dependency guard and the reason for doing so require owner review."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "One failing manifest fixture can prove a diagnostic points to the repairable field; correcting intended policy remains judgment."
+        ],
+        [
+          130,
+          142,
+          "mechanically-enforceable",
+          "Move the diagnostic walkthrough into an executable positive/negative test and retained minimal CLI help."
+        ],
+        [
+          144,
+          144,
+          "judgment",
+          "Lowering enforcement to match a new diff defeats the policy; intentional policy changes remain separate decisions."
+        ],
+        [
+          146,
+          149,
+          "judgment",
+          "These examples describe bad governance and documentation duplication, not properties a check should silently waive."
+        ],
+        [
+          153,
+          153,
+          "code-restatement",
+          "Existing workspaceRange dependency check determines package-family protocol and rejects mismatches."
+        ],
+        [
+          155,
+          155,
+          "code-restatement",
+          "workspaceRange and scans are the direct source for the stated family rule."
+        ],
+        [
+          156,
+          156,
+          "code-restatement",
+          "The external package exception is ownership membership data and the stated version is available in actual manifests."
+        ],
+        [
+          157,
+          157,
+          "code-restatement",
+          "Current distribution is a generated report from manifests, not a maintained prose promise."
+        ],
+        [
+          158,
+          158,
+          "judgment",
+          "Authorizing a genuine global policy exception cannot be implied by current parser acceptance."
+        ],
+        [
+          159,
+          159,
+          "code-restatement",
+          "This is a navigation lead-in for a query, not a new architecture invariant."
+        ],
+        [
+          161,
+          163,
+          "mechanically-enforceable",
+          "Derive the dependency-range histogram by a reusable inventory check rather than embed an ad hoc command."
+        ],
+        [
+          165,
+          165,
+          "code-restatement",
+          "workspace family and third-party exception behavior are defined by the current scan."
+        ],
+        [
+          167,
+          178,
+          "code-restatement",
+          "The example restates workspaceRange and a third-party manifest declaration."
+        ],
+        [
+          180,
+          180,
+          "code-restatement",
+          "The dependency scan rejects family assignment and internal external-range mismatches."
+        ],
+        [
+          182,
+          189,
+          "mechanically-enforceable",
+          "Maintained negative manifest cases cover the invalid range pairs; prose example can be removed once coverage verified."
+        ],
+        [
+          193,
+          193,
+          "judgment",
+          "Resolve strategy change requires a system-level review and owner authorization, both separate from lint."
+        ],
+        [
+          195,
+          195,
+          "mechanically-enforceable",
+          "A narrowly bounded source check can detect newly exported hooks, but semantic wrappers require review."
+        ],
+        [
+          196,
+          196,
+          "judgment",
+          "This decision only governs new hooks; service ownership and design remain separate."
+        ],
+        [
+          197,
+          197,
+          "code-restatement",
+          "The selected launch hook is discoverable in source launch wiring; unique design rationale can remain in the decision record."
+        ],
+        [
+          198,
+          198,
+          "judgment",
+          "The two preconditions are evidence of review and authority, not author self-approval."
+        ],
+        [
+          200,
+          200,
+          "judgment",
+          "Ordering of design evaluation and owner approval is a process obligation rather than test syntax."
+        ],
+        [
+          202,
+          212,
+          "judgment",
+          "The scenario illustrates the decision process; preserve its review requirements once without repeating mock procedure."
+        ],
+        [
+          214,
+          214,
+          "mechanically-enforceable",
+          "Check resolution stays aligned with declared owners in supported launch-path tests without repeating implementation-specific negative examples."
+        ],
+        [
+          216,
+          227,
+          "mechanically-enforceable",
+          "Add safe resolver contract probes for representative unsupported branches; avoid preserving excerpts as instructions."
+        ],
+        [
+          231,
+          231,
+          "code-restatement",
+          "verify-no-top-level-await already gates top-level async forms within the package source domain; compiler rationale is separate."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "The existing verifier and its scoped executable exclusions own the rule."
+        ],
+        [
+          234,
+          234,
+          "code-restatement",
+          "No new exceptions are accepted by the declared checker policy beyond the enumerated coverage boundary."
+        ]
+      ]
+    }
+  ]
+}

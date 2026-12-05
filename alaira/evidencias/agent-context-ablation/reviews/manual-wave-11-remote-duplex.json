@@ -1,0 +1,2368 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-19-remote-duplex-stream.md",
+      "blob": "d4ef849456494a61d6558f495fc287a90823de22",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Status metadata marks the ADR; not a runtime guarantee."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify Chinese counterpart link near the ADR header."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Test generated Host/Client duplex signatures, backward-compatible downlink-only types and out-of-band AbortSignal."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Exercise two directions scoped to one stream identity without crossing sibling logical streams."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Direction/frame/definition table labels are formatting."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Markdown divider carries no wire contract."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Open frame fields duplicate stream-protocol source declaration."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Client item envelope mirrors the wire union."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Client end frame is already a source variant."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Client cancel frame restates typed identity and discriminator."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Host item envelope mirrors source declaration."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Host error fields and discriminator already belong to protocol source."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Host end frame shape duplicates the source variant."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Test send/half-close/dispose as distinct operations and verify the Host sees admitted peer and cancellation via invocation."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Transport does not determine business permissions or replay eligibility; those responsibilities belong to consumer protocols."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Consumer table labels describe columns."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Markdown row separator asserts nothing."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "terminal-controller stream tests can exercise current attachment input, ack budgeting and no replay after reconnect."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "Upload transport location is implementation inventory; separate its actual typed/validation surface from Remote metadata."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "remote-event-protocol tests can verify stale or foreign correlation does not answer another event; current unary carrier is discoverable from source."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Terminal, upload and approval answer transport choices reflect different protocols, not interchangeable authority."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Test newer controlling attachment owns input while older followers receive output and writable state changes appropriately."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Verify consecutive order, result acknowledgment and no implicit replay permission from acceptance."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Test cancellation drops queued actions and joins the active operation without closing the retained terminal."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Distinguish raw input from encoded complete-frame budgets; enforce bounded queues and release only after provider acknowledgement."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Keeping approval replies on their own carrier is intentional deferral; carrier details are discoverable from source."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Jobs/stdin is motivation, not scope or evidence of an implemented interactive jobs carrier."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Validate protocol direction/frame taxonomy and isolate one physical generation per logical open."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "The return type ties both stream item types together in source."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Invocation's typed Peer and uplink members already live in the protocol package."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "Generated handles already expose read/write/close methods rather than a bare iterable."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Keeping domain protocols out of transport is an architectural boundary; owned tests can detect concrete coupling."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Compile paired stream codecs and client handle shape; test backward compatibility for no-uplink and host-side optional invocation dependences."
+        ],
+        [
+          65,
+          78,
+          "mechanically-enforceable",
+          "Replace the illustrative successful flow with a deterministic echo/half-close frame transcript; keep no open action as ambient permission."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "Glossary header is formatting."
+        ],
+        [
+          83,
+          83,
+          "code-restatement",
+          "The table divider has no definition."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "streamId and open/termination frame declarations already delimit a logical call."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "One generation versus application recovery is useful ownership intent not a reconnect recipe."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "Downlink item/end/error is the source side of the wire union."
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "Uplink item/end/cancel is the source-side vocabulary."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Test Host can continue downlink after Client closes uplink."
+        ],
+        [
+          89,
+          89,
+          "mechanically-enforceable",
+          "Verify each typed input is independently decoded rather than treating the first validation as sufficient."
+        ],
+        [
+          90,
+          90,
+          "code-restatement",
+          "Bounded inbox ownership already appears in stream-server implementation."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Test carrier passes the original scoped Peer/principal and disposal; check current behavior rather than assuming ownership from a connection shape."
+        ],
+        [
+          92,
+          92,
+          "code-restatement",
+          "RemoteInvocation's request/service/peer/signal/uplink shape is declared in source."
+        ],
+        [
+          96,
+          122,
+          "code-restatement",
+          "The RemoteStream/handle declarations are a source-shaped example; generator and public types are canonical."
+        ],
+        [
+          124,
+          124,
+          "judgment",
+          "Alias versus interface is an evolution tradeoff, not evidence Node-stream replacement is implemented."
+        ],
+        [
+          128,
+          160,
+          "needs-review",
+          "Historical invocation block needs drift review against current protocol types before reuse; visible uplinkWindow now has additional fields/behavior."
+        ],
+        [
+          162,
+          162,
+          "code-restatement",
+          "Rules lead-in alone adds no claim."
+        ],
+        [
+          164,
+          164,
+          "mechanically-enforceable",
+          "Verify unary and stream invocation lifetimes against synthetic inputs; do not infer unary uplink availability from types alone."
+        ],
+        [
+          165,
+          165,
+          "mechanically-enforceable",
+          "Test inert pre-read buffering, cap and cleanup when an invocation does not read uplink."
+        ],
+        [
+          166,
+          166,
+          "mechanically-enforceable",
+          "Type-check default never and test no-codec JSON-safe data remains unknown and never grants extra authority."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "Verify ordinary Context lacks invocation and call-scoped accessor loads with the Remote base service without leaking between calls."
+        ],
+        [
+          171,
+          171,
+          "code-restatement",
+          "This lead-in points to vendored mechanisms without adding contract."
+        ],
+        [
+          173,
+          173,
+          "code-restatement",
+          "ctx.extend inheritance implementation is source-owned; 'costs nothing' is qualitative, not measured."
+        ],
+        [
+          174,
+          174,
+          "code-restatement",
+          "Traceable proxy and shadow receiver mechanics are directly inspectable in vendored source."
+        ],
+        [
+          175,
+          175,
+          "mechanically-enforceable",
+          "Test receiver contextual binding persists into delayed generator body and rejects cross-call context contamination."
+        ],
+        [
+          179,
+          195,
+          "code-restatement",
+          "Peer ID, principal and scope lifecycle fields mirror source declarations."
+        ],
+        [
+          197,
+          197,
+          "mechanically-enforceable",
+          "Verify per-scope ownership/disposal and browser Peer creation in connection tests without using production identity."
+        ],
+        [
+          199,
+          199,
+          "code-restatement",
+          "Peer member table heading is display only."
+        ],
+        [
+          200,
+          200,
+          "code-restatement",
+          "Markdown divider adds no contract."
+        ],
+        [
+          201,
+          201,
+          "mechanically-enforceable",
+          "Test browserPeer shared within the same authorized service and retired with Connection; don't generalize to non-browser principal."
+        ],
+        [
+          202,
+          202,
+          "mechanically-enforceable",
+          "Use fake credentials in local admission tests and assert distinct no-session/refusal outcomes and disposal; do not reproduce transport evasion."
+        ],
+        [
+          204,
+          204,
+          "mechanically-enforceable",
+          "Test required explicit Peer at all supported ingress seams, fixed socket association and safe closed-state cleanup."
+        ],
+        [
+          206,
+          206,
+          "judgment",
+          "Selection of Peer identity is not authorization; method-level policy owns capability decisions and changes independently."
+        ],
+        [
+          210,
+          220,
+          "code-restatement",
+          "Client handle methods/signatures restate their typed public source; cancellation semantics need separate fixtures."
+        ],
+        [
+          222,
+          222,
+          "mechanically-enforceable",
+          "Verify loss marks generation terminal and consumer obtains classified error without implicit reopen."
+        ],
+        [
+          223,
+          223,
+          "mechanically-enforceable",
+          "Use invalid lossless-JSON shapes in local fixtures and check early synchronous refusal; do not equate lack of client window with unbounded host buffering."
+        ],
+        [
+          224,
+          224,
+          "mechanically-enforceable",
+          "Test terminal receipt shuts uplink immediately even without next downlink read."
+        ],
+        [
+          225,
+          225,
+          "mechanically-enforceable",
+          "Verify dispose or iterator break cancels promptly, discards buffered items and doesn't require a pending consumer."
+        ],
+        [
+          226,
+          226,
+          "judgment",
+          "Keeping supervisor surface downlink-only is a deliberate evolution decision; compile-test absence of direct send."
+        ],
+        [
+          230,
+          242,
+          "code-restatement",
+          "Typed Client/Server frame unions are authoritative in stream-protocol.ts; note duplicate code should not own drift."
+        ],
+        [
+          244,
+          244,
+          "mechanically-enforceable",
+          "stream-protocol.host.spec.ts can assert exact frame schema, safe JSON and rejection of unsupported formats with synthetic local frames."
+        ],
+        [
+          250,
+          260,
+          "mechanically-enforceable",
+          "Model opening/running state transition and deterministic frame ordering in transport tests rather than keeping stale diagrams."
+        ],
+        [
+          262,
+          262,
+          "mechanically-enforceable",
+          "Verify start creates bounded inbox before asynchronous opener completes so the first valid items are retained in order."
+        ],
+        [
+          266,
+          272,
+          "mechanically-enforceable",
+          "Fake socket lifecycle can exercise queue flush after open and terminal closure before late send."
+        ],
+        [
+          276,
+          276,
+          "code-restatement",
+          "The uplink/downlink/result column labels are presentation."
+        ],
+        [
+          277,
+          277,
+          "code-restatement",
+          "Markdown alignment line has no contract."
+        ],
+        [
+          278,
+          278,
+          "mechanically-enforceable",
+          "Assert Client end leaves output alive while Host uplink iterator reaches EOF."
+        ],
+        [
+          279,
+          279,
+          "mechanically-enforceable",
+          "Assert normal Host completion terminates both client send and pending Host reads."
+        ],
+        [
+          280,
+          280,
+          "mechanically-enforceable",
+          "Assert Host failure maps to typed RemoteError and releases remaining input."
+        ],
+        [
+          281,
+          281,
+          "mechanically-enforceable",
+          "Probe explicit stop/abort disposition and ensure release order prevents waiting decoder deadlocks."
+        ],
+        [
+          282,
+          282,
+          "mechanically-enforceable",
+          "Verify socket loss aborts and joins all logical streams and returns client generation failures once."
+        ],
+        [
+          283,
+          283,
+          "mechanically-enforceable",
+          "Assert protocol violation affects only its stream, not unrelated multiplexed streams."
+        ],
+        [
+          284,
+          284,
+          "mechanically-enforceable",
+          "Test stale frames for retired IDs are contained without treating them as fresh opens."
+        ],
+        [
+          288,
+          288,
+          "mechanically-enforceable",
+          "Use retention tests and synthetic buffered objects to verify completed races are collectable and read wait state is bounded."
+        ],
+        [
+          290,
+          290,
+          "mechanically-enforceable",
+          "Exercise normal completion and abort with overlapping pending reads and source closure; use controlled iterators for callback-release evidence."
+        ],
+        [
+          294,
+          294,
+          "mechanically-enforceable",
+          "Assert per-direction FIFO and no ordering assumption across directions, with request IDs in ordinary application fixtures."
+        ],
+        [
+          298,
+          298,
+          "judgment",
+          "On one connection there is no per-stream flow-control promise; how much head-of-line delay matters requires workload evidence."
+        ],
+        [
+          300,
+          300,
+          "mechanically-enforceable",
+          "Verify complete encoded frame-byte cap, bounded buffered state, explicit overflow failure and unaffected sibling stream."
+        ],
+        [
+          302,
+          302,
+          "judgment",
+          "Deferring explicit credit is consumer/capacity design rationale, not a currently negotiated feature."
+        ],
+        [
+          306,
+          306,
+          "code-restatement",
+          "Security table headings add no independent rule."
+        ],
+        [
+          307,
+          307,
+          "code-restatement",
+          "Markdown delimiter is formatting."
+        ],
+        [
+          308,
+          308,
+          "mechanically-enforceable",
+          "Test WebServer admission and method open permission/lookup validation using established peer fixture, not production auth requests."
+        ],
+        [
+          309,
+          309,
+          "mechanically-enforceable",
+          "Verify invocation always sees the scoped Peer bound at upgrade."
+        ],
+        [
+          310,
+          310,
+          "mechanically-enforceable",
+          "Check valid and invalid codec cases plus untyped lossless JSON on permitted test transports, with classified rejection and no method side effects."
+        ],
+        [
+          311,
+          311,
+          "mechanically-enforceable",
+          "Test individual payload cap versus aggregate inbox cap with separate small limits."
+        ],
+        [
+          312,
+          312,
+          "mechanically-enforceable",
+          "Validate compression configuration/default and threshold in local-only negotiation tests rather than stale numeric prose."
+        ],
+        [
+          316,
+          316,
+          "code-restatement",
+          "Carrier/change table title is presentation."
+        ],
+        [
+          317,
+          317,
+          "code-restatement",
+          "Markdown table divider adds no contract."
+        ],
+        [
+          318,
+          318,
+          "mechanically-enforceable",
+          "Verify in-process carrier composes directly with provided iterator and honors consumption pace without a socket queue."
+        ],
+        [
+          319,
+          319,
+          "mechanically-enforceable",
+          "Test own worker lifecycle and documented same-origin local handling/cache limits; don't infer another carrier uses the same trust policy."
+        ],
+        [
+          320,
+          320,
+          "mechanically-enforceable",
+          "Check remote-mock returns same supplied uplink iterator and production type shape."
+        ],
+        [
+          322,
+          322,
+          "mechanically-enforceable",
+          "Verify fake in-process Peer passed explicitly and worker tunnel host binds intended authorized browser Peer."
+        ],
+        [
+          326,
+          326,
+          "judgment",
+          "Future approval-answer transport migration is deferred. Scope and role authorization should not be combined with transport correlation."
+        ],
+        [
+          332,
+          348,
+          "needs-review",
+          "Historical type summary includes elided invocation and incomplete declaration sketch; regenerate from actual protocol types before reusing."
+        ],
+        [
+          350,
+          350,
+          "code-restatement",
+          "Accepted decorator mode already belongs to RemoteMethodOptions/marker declarations."
+        ],
+        [
+          354,
+          354,
+          "code-restatement",
+          "Optional uplink boundary mirrors invocation generator model field."
+        ],
+        [
+          355,
+          355,
+          "mechanically-enforceable",
+          "Compile analyzer fixtures for declared wrapper and omitted/never uplink, preserving standard iterable downlink semantics."
+        ],
+        [
+          356,
+          356,
+          "mechanically-enforceable",
+          "Verify generated descriptor includes uplink codec only when expected and Client handle matches both generic arguments."
+        ],
+        [
+          357,
+          357,
+          "mechanically-enforceable",
+          "Type-test argument named uplink remains business input, not a reserved transport parameter."
+        ],
+        [
+          361,
+          361,
+          "code-restatement",
+          "Separation of exported Host stream and generated Client handle is expressed by package types."
+        ],
+        [
+          365,
+          398,
+          "needs-review",
+          "Historical gateway type listing may omit current window/accounting details; compare exact current declarations before treating as authoritative."
+        ],
+        [
+          400,
+          400,
+          "code-restatement",
+          "This prepareInvocation label is only a code introduction."
+        ],
+        [
+          402,
+          414,
+          "needs-review",
+          "Historical preparation sketch shouldn't be executed and may omit newer uplinkWindow/control wiring; real code and local fixtures should be used."
+        ],
+        [
+          416,
+          416,
+          "mechanically-enforceable",
+          "Assert single uplink claim, typed decode on each value, abort reason mapping and close decoder before joining method iterator."
+        ],
+        [
+          420,
+          431,
+          "needs-review",
+          "Source-like UplinkInbox signature predates current queue/window details; replace with source if needed and check behavior separately."
+        ],
+        [
+          433,
+          433,
+          "code-restatement",
+          "Dispatch label introduces lifecycle table but adds no rule."
+        ],
+        [
+          435,
+          440,
+          "mechanically-enforceable",
+          "stream-server host tests should exercise state changes for opens/items/end/cancel using inert synthetic payloads."
+        ],
+        [
+          442,
+          442,
+          "mechanically-enforceable",
+          "Distinguish typed abort error delivery from plain caller cancellation and always settle inbox teardown."
+        ],
+        [
+          446,
+          446,
+          "mechanically-enforceable",
+          "Compile-test transport leaves ordinary args intact and only injects final AbortSignal."
+        ],
+        [
+          447,
+          447,
+          "mechanically-enforceable",
+          "Test Client handle sends and ends queue correctly and disposal terminates exactly its own generation."
+        ],
+        [
+          448,
+          448,
+          "mechanically-enforceable",
+          "Simulate fake socket replacement and source completion/rejection/stall; older pump must not affect the replacement and local closure cannot wait indefinitely."
+        ],
+        [
+          449,
+          449,
+          "code-restatement",
+          "This in-process method signature is a source API pointer, not a distinct contract."
+        ],
+        [
+          453,
+          453,
+          "code-restatement",
+          "Package capability table label is presentational."
+        ],
+        [
+          454,
+          454,
+          "code-restatement",
+          "Markdown separator adds no statement."
+        ],
+        [
+          455,
+          455,
+          "code-restatement",
+          "The protocol ownership and typed exported declarations belong to package registration/source."
+        ],
+        [
+          456,
+          456,
+          "mechanically-enforceable",
+          "Test registry rejects an invalid uplink codec at composition time."
+        ],
+        [
+          457,
+          457,
+          "code-restatement",
+          "Typert analyzer/emitter module mapping is implementation inventory; generator tests own behavior."
+        ],
+        [
+          458,
+          458,
+          "code-restatement",
+          "Connection API/Peer and transport signatures are discoverable in the connection source."
+        ],
+        [
+          459,
+          459,
+          "code-restatement",
+          "Gateway Host component and config inventory restates current owner modules; defaults should derive from configuration."
+        ],
+        [
+          460,
+          460,
+          "code-restatement",
+          "Gateway Client handle/provider pump location is declared implementation ownership."
+        ],
+        [
+          461,
+          461,
+          "code-restatement",
+          "Worker/mock source declarations expose frame forwarding and real-handle API."
+        ],
+        [
+          462,
+          462,
+          "mechanically-enforceable",
+          "Verify listed owners/docs links and compile source-derived type snippets for freshness."
+        ],
+        [
+          468,
+          481,
+          "mechanically-enforceable",
+          "Verify local echo frame ordering, buffering and output with synthetic test events; diagram is optional."
+        ],
+        [
+          485,
+          493,
+          "mechanically-enforceable",
+          "Verify explicit disposal and early consumer exit release fake sources and cancel exactly one stream."
+        ],
+        [
+          497,
+          503,
+          "mechanically-enforceable",
+          "Confirm overflow settles paired sides without hanging using low synthetic limits."
+        ],
+        [
+          507,
+          507,
+          "code-restatement",
+          "Lifecycle state table headings are display only."
+        ],
+        [
+          508,
+          508,
+          "code-restatement",
+          "Table separator does not constrain transitions."
+        ],
+        [
+          509,
+          509,
+          "mechanically-enforceable",
+          "Probe valid item during opening and running, refusal after input end and ignored item after retirement."
+        ],
+        [
+          510,
+          510,
+          "mechanically-enforceable",
+          "Probe idempotent end before/after open and ignored stale end after terminal."
+        ],
+        [
+          511,
+          511,
+          "mechanically-enforceable",
+          "Check pending and active cancel abort the stream without resurrecting a retired ID."
+        ],
+        [
+          512,
+          512,
+          "mechanically-enforceable",
+          "Trigger local capped inbox overflow in opening and running states only."
+        ],
+        [
+          513,
+          513,
+          "mechanically-enforceable",
+          "Check strict rejection on decoder read, including values buffered before opening and drained after EOF."
+        ],
+        [
+          514,
+          514,
+          "mechanically-enforceable",
+          "Assert successful Host completion sends one terminal and returns decoder once despite prior input close."
+        ],
+        [
+          515,
+          515,
+          "mechanically-enforceable",
+          "Check Host opener versus producer failure each send typed error once."
+        ],
+        [
+          516,
+          516,
+          "mechanically-enforceable",
+          "Close fake socket while operations are pending and await their cleanup."
+        ],
+        [
+          517,
+          517,
+          "mechanically-enforceable",
+          "Probe send queue before socket ready, flush when active and reject after closing."
+        ],
+        [
+          518,
+          518,
+          "needs-review",
+          "Reconcile table 'ignored' after termination with earlier prose that end throws; test Local/WS handle behavior before retaining this row."
+        ],
+        [
+          519,
+          519,
+          "mechanically-enforceable",
+          "Assert terminal receive stops source pump without spuriously ending an already terminal input."
+        ],
+        [
+          523,
+          523,
+          "code-restatement",
+          "Error code table headers merely organize existing taxonomies."
+        ],
+        [
+          524,
+          524,
+          "code-restatement",
+          "Markdown delimiter makes no claim."
+        ],
+        [
+          525,
+          525,
+          "mechanically-enforceable",
+          "Test both positional and uplink decode failures share correct typed error and context field."
+        ],
+        [
+          526,
+          526,
+          "mechanically-enforceable",
+          "Check byte cap crossing yields the named overflow code."
+        ],
+        [
+          527,
+          527,
+          "mechanically-enforceable",
+          "Test item after input end resolves protocol error, not global carrier shutdown."
+        ],
+        [
+          528,
+          528,
+          "mechanically-enforceable",
+          "Verify signal cancellation has its typed classifier when applicable."
+        ],
+        [
+          530,
+          530,
+          "code-restatement",
+          "Error-code source owns vocabulary and README caveats are derivable; verify links rather than maintaining lists."
+        ],
+        [
+          534,
+          534,
+          "code-restatement",
+          "Exact echo suite location is executable evidence; doc does not need replay of the test body."
+        ],
+        [
+          536,
+          554,
+          "code-restatement",
+          "The snippet mirrors an echo fixture; preserve actual tested behavior in the test source, not an untracked duplicate."
+        ],
+        [
+          558,
+          558,
+          "judgment",
+          "Read-local promises preserve each loop's cancellation ownership; retaining that rationale is separate from testing retention."
+        ],
+        [
+          560,
+          560,
+          "judgment",
+          "Arbitrary iterator behavior makes transport-owned waiter release a design requirement; verify with non-cooperative inert sources."
+        ],
+        [
+          562,
+          562,
+          "judgment",
+          "One transport principle versus a special duplex method mode is architecture judgment; compile the actual mode and signature rules."
+        ],
+        [
+          564,
+          564,
+          "judgment",
+          "Compiler-visible type arguments are chosen over brittle string lookup; exact analyzer behavior is testable."
+        ],
+        [
+          566,
+          566,
+          "judgment",
+          "Code generation owns validation, separate from user-written accessor generic and optional application rules."
+        ],
+        [
+          568,
+          568,
+          "judgment",
+          "Not cross-checking a business-level assertion is a tooling tradeoff, not proof mismatches are harmless."
+        ],
+        [
+          570,
+          570,
+          "judgment",
+          "Application resumption differs across consumers; generation and replay belong to different owners."
+        ],
+        [
+          572,
+          572,
+          "judgment",
+          "A named handle over attaching methods implicitly is a clarity/API design choice."
+        ],
+        [
+          574,
+          574,
+          "judgment",
+          "Admission/identity and permissions are separate; later Peer decision supersedes historical access mechanism rationale."
+        ],
+        [
+          576,
+          576,
+          "judgment",
+          "RPC versus duplex transport tradeoffs concern correlation, lifetime and resource cost, not an actionable permission path."
+        ],
+        [
+          578,
+          578,
+          "judgment",
+          "Separate native upload route is not a general duplex fallback; browser compatibility and association are deployment design concerns."
+        ],
+        [
+          580,
+          580,
+          "judgment",
+          "One dedicated WebSocket would sacrifice shared lifecycle and multiplexing; rationale depends on current service ownership."
+        ],
+        [
+          582,
+          582,
+          "judgment",
+          "Historic browser/proxy compatibility evidence should be checked before treating this alternative as current advice."
+        ],
+        [
+          586,
+          586,
+          "judgment",
+          "The tradeoff summary mentions illustrative consumers and compatibility goals; do not claim every example migrated, especially deferred approvals."
+        ],
+        [
+          587,
+          587,
+          "mechanically-enforceable",
+          "Test direct service calls receive no invocation and type handles the optional value."
+        ],
+        [
+          588,
+          588,
+          "mechanically-enforceable",
+          "Verify terminal current-generation acks and no automatic input replay after reconnect."
+        ],
+        [
+          589,
+          589,
+          "mechanically-enforceable",
+          "Test even unread uplink remains capped and reports typed transport failure."
+        ],
+        [
+          590,
+          590,
+          "mechanically-enforceable",
+          "Validate shared browser Peer association only after authorized admission, plus scoped in-process peers and disposal."
+        ],
+        [
+          591,
+          591,
+          "mechanically-enforceable",
+          "Preserve independent directional ordering tests; protocol pairing depends on consumer correlation."
+        ],
+        [
+          592,
+          592,
+          "mechanically-enforceable",
+          "Compile-check supervisors expose no send while generated physical handle supports input in the intended generation."
+        ],
+        [
+          593,
+          593,
+          "mechanically-enforceable",
+          "Verify worker same-origin lifetime behavior independently rather than assuming WebSocket queue semantics."
+        ],
+        [
+          597,
+          597,
+          "code-restatement",
+          "The listed retention/lifecycle suite claims can be read directly from actual tests; test run results are stronger evidence."
+        ],
+        [
+          599,
+          599,
+          "code-restatement",
+          "The pinned echo test suite is the executable source for local carrier parity."
+        ],
+        [
+          600,
+          600,
+          "code-restatement",
+          "This Host coverage list duplicates test inventory, not proof of fresh execution."
+        ],
+        [
+          601,
+          601,
+          "code-restatement",
+          "Client coverage list belongs to gateway client tests and actual outcomes."
+        ],
+        [
+          602,
+          602,
+          "code-restatement",
+          "Typert analyzer and codec cases should be indexed from testing source, not duplicate prose."
+        ],
+        [
+          603,
+          603,
+          "code-restatement",
+          "Connection authorization observations should be reported from tests and owned types."
+        ],
+        [
+          604,
+          604,
+          "code-restatement",
+          "Remote mock/worker pass-through coverage should come from executable suites."
+        ],
+        [
+          605,
+          605,
+          "needs-review",
+          "A historical 'tests pass' statement isn't current proof; need a fresh recorded run for the audited target."
+        ],
+        [
+          609,
+          609,
+          "judgment",
+          "Upper-layer writing was deferred; consumer ownership and safe replay need design before widening."
+        ],
+        [
+          610,
+          610,
+          "judgment",
+          "Approval event transport migration remains an explicit future design, not operative policy."
+        ],
+        [
+          611,
+          611,
+          "judgment",
+          "Credit frames await a demonstrated high-volume consumer; current byte cap is a separate invariant."
+        ],
+        [
+          612,
+          612,
+          "judgment",
+          "Deferral of Host-originated half-close is a product/consumer decision."
+        ],
+        [
+          613,
+          613,
+          "judgment",
+          "Unary uplink utility judgment should remain distinct from tested lifetime support."
+        ],
+        [
+          617,
+          617,
+          "mechanically-enforceable",
+          "Check linkage to current unary event-answer documentation without inferring deferred design is live."
+        ],
+        [
+          618,
+          618,
+          "mechanically-enforceable",
+          "Verify event-history note path and separation from upper-layer stream supervisors."
+        ],
+        [
+          619,
+          619,
+          "mechanically-enforceable",
+          "Verify terminal ownership link and use existing recovery tests to document nonreplay, rather than duplicate it here."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-19-remote-duplex-stream.zh.md",
+      "blob": "8c72fa3cb3d8336234b26b4d36ca03f0cc7e6c89",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Status metadata marks the ADR; not a runtime guarantee."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify Chinese locale menu points to the English ADR."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Compile localized signatures against Typert generated types; the added cancellation argument belongs to invocation and must not appear in payload."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Exercise two directions scoped to one stream identity without crossing sibling logical streams."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Direction/frame/definition table labels are formatting."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Markdown divider carries no wire contract."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Open frame fields duplicate stream-protocol source declaration."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Client item envelope mirrors the wire union."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Client end frame is already a source variant."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Client cancel frame restates typed identity and discriminator."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Host item envelope mirrors source declaration."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Host error fields and discriminator already belong to protocol source."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Host end frame shape duplicates the source variant."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Test send/half-close/dispose as distinct operations and verify the Host sees admitted peer and cancellation via invocation."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Chinese prose separates transport validation/capacity from consumer authority, acknowledgments and recovery. Reword only to maintain that boundary."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Consumer table labels describe columns."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Markdown row separator asserts nothing."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "terminal-controller stream tests can exercise current attachment input, ack budgeting and no replay after reconnect."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "Upload transport location is implementation inventory; separate its actual typed/validation surface from Remote metadata."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Use scripted local events to test side-channel answer identity and lifecycle; translated transport description is not authorization."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Terminal, upload and approval answer transport choices reflect different protocols, not interchangeable authority."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Test newer controlling attachment owns input while older followers receive output and writable state changes appropriately."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Verify consecutive order, result acknowledgment and no implicit replay permission from acceptance."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Test cancellation drops queued actions and joins the active operation without closing the retained terminal."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Verify separate UTF-8 versus complete encoded input accounting, envelope overhead and ack release using tiny deterministic budgets."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Chinese paragraph explicitly retains separate approval carrier and defers the migration; not evidence of duplex approvals."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Jobs/stdin is motivation, not scope or evidence of an implemented interactive jobs carrier."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Validate protocol direction/frame taxonomy and isolate one physical generation per logical open."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "The return type ties both stream item types together in source."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Invocation's typed Peer and uplink members already live in the protocol package."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "Generated handles already expose read/write/close methods rather than a bare iterable."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Keeping domain protocols out of transport is an architectural boundary; owned tests can detect concrete coupling."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Distinguish default In=never compile prohibition from runtime unknown/no-codec data, and confirm both generated directional codecs where declared."
+        ],
+        [
+          65,
+          78,
+          "mechanically-enforceable",
+          "Replace the illustrative successful flow with a deterministic echo/half-close frame transcript; keep no open action as ambient permission."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "Glossary header is formatting."
+        ],
+        [
+          83,
+          83,
+          "code-restatement",
+          "The table divider has no definition."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "streamId and open/termination frame declarations already delimit a logical call."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "One generation versus application recovery is useful ownership intent not a reconnect recipe."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "Downlink item/end/error is the source side of the wire union."
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "Uplink item/end/cancel is the source-side vocabulary."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Test Host can continue downlink after Client closes uplink."
+        ],
+        [
+          89,
+          89,
+          "mechanically-enforceable",
+          "Verify each typed input is independently decoded rather than treating the first validation as sufficient."
+        ],
+        [
+          90,
+          90,
+          "code-restatement",
+          "Bounded inbox ownership already appears in stream-server implementation."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Verify only admitted scope is shared among authenticated browser connections; principal and authority beyond the scope are consumer policy."
+        ],
+        [
+          92,
+          92,
+          "code-restatement",
+          "RemoteInvocation's request/service/peer/signal/uplink shape is declared in source."
+        ],
+        [
+          96,
+          122,
+          "code-restatement",
+          "The RemoteStream/handle declarations are a source-shaped example; generator and public types are canonical."
+        ],
+        [
+          124,
+          124,
+          "judgment",
+          "Alias versus interface is an evolution tradeoff, not evidence Node-stream replacement is implemented."
+        ],
+        [
+          128,
+          160,
+          "needs-review",
+          "Shared historical sketch is incomplete for current RemoteInvocation.uplinkWindow shape; current public type owns it."
+        ],
+        [
+          162,
+          162,
+          "code-restatement",
+          "Rules lead-in alone adds no claim."
+        ],
+        [
+          164,
+          164,
+          "mechanically-enforceable",
+          "Verify unary and stream invocation lifetimes against synthetic inputs; do not infer unary uplink availability from types alone."
+        ],
+        [
+          165,
+          165,
+          "mechanically-enforceable",
+          "Test inert pre-read buffering, cap and cleanup when an invocation does not read uplink."
+        ],
+        [
+          166,
+          166,
+          "mechanically-enforceable",
+          "Type-check default never and test no-codec JSON-safe data remains unknown and never grants extra authority."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "Check invocation absent on plain Context and isolated on a registered service method."
+        ],
+        [
+          171,
+          171,
+          "code-restatement",
+          "This lead-in points to vendored mechanisms without adding contract."
+        ],
+        [
+          173,
+          173,
+          "code-restatement",
+          "ctx.extend inheritance implementation is source-owned; 'costs nothing' is qualitative, not measured."
+        ],
+        [
+          174,
+          174,
+          "code-restatement",
+          "Traceable proxy and shadow receiver mechanics are directly inspectable in vendored source."
+        ],
+        [
+          175,
+          175,
+          "mechanically-enforceable",
+          "Test receiver contextual binding persists into delayed generator body and rejects cross-call context contamination."
+        ],
+        [
+          179,
+          195,
+          "code-restatement",
+          "Peer ID, principal and scope lifecycle fields mirror source declarations."
+        ],
+        [
+          197,
+          197,
+          "mechanically-enforceable",
+          "Verify per-scope ownership/disposal and browser Peer creation in connection tests without using production identity."
+        ],
+        [
+          199,
+          199,
+          "code-restatement",
+          "Peer member table heading is display only."
+        ],
+        [
+          200,
+          200,
+          "code-restatement",
+          "Markdown divider adds no contract."
+        ],
+        [
+          201,
+          201,
+          "mechanically-enforceable",
+          "Test browserPeer shared within the same authorized service and retired with Connection; don't generalize to non-browser principal."
+        ],
+        [
+          202,
+          202,
+          "mechanically-enforceable",
+          "Exercise the translated accepted/missing/refused cases using local fixture principals; preserve distinction between authentication and method access."
+        ],
+        [
+          204,
+          204,
+          "mechanically-enforceable",
+          "Test required explicit Peer at all supported ingress seams, fixed socket association and safe closed-state cleanup."
+        ],
+        [
+          206,
+          206,
+          "judgment",
+          "Chinese text defers what caller may do to role and access policy instead of treating transport possession as authority."
+        ],
+        [
+          210,
+          220,
+          "code-restatement",
+          "Client handle methods/signatures restate their typed public source; cancellation semantics need separate fixtures."
+        ],
+        [
+          222,
+          222,
+          "mechanically-enforceable",
+          "Verify loss marks generation terminal and consumer obtains classified error without implicit reopen."
+        ],
+        [
+          223,
+          223,
+          "mechanically-enforceable",
+          "Use throwaway test values to verify synchronous safe-JSON guard and enforce bounded Host side accounting."
+        ],
+        [
+          224,
+          224,
+          "mechanically-enforceable",
+          "Test terminal receipt shuts uplink immediately even without next downlink read."
+        ],
+        [
+          225,
+          225,
+          "mechanically-enforceable",
+          "Verify dispose or iterator break cancels promptly, discards buffered items and doesn't require a pending consumer."
+        ],
+        [
+          226,
+          226,
+          "judgment",
+          "Keeping supervisor surface downlink-only is a deliberate evolution decision; compile-test absence of direct send."
+        ],
+        [
+          230,
+          242,
+          "code-restatement",
+          "Typed Client/Server frame unions are authoritative in stream-protocol.ts; note duplicate code should not own drift."
+        ],
+        [
+          244,
+          244,
+          "mechanically-enforceable",
+          "Validate exact-key, safe-value and protocol violations on a local fixture without external traffic."
+        ],
+        [
+          250,
+          260,
+          "mechanically-enforceable",
+          "Model opening/running state transition and deterministic frame ordering in transport tests rather than keeping stale diagrams."
+        ],
+        [
+          262,
+          262,
+          "mechanically-enforceable",
+          "Verify start creates bounded inbox before asynchronous opener completes so the first valid items are retained in order."
+        ],
+        [
+          266,
+          272,
+          "mechanically-enforceable",
+          "Fake socket lifecycle can exercise queue flush after open and terminal closure before late send."
+        ],
+        [
+          276,
+          276,
+          "code-restatement",
+          "The uplink/downlink/result column labels are presentation."
+        ],
+        [
+          277,
+          277,
+          "code-restatement",
+          "Markdown alignment line has no contract."
+        ],
+        [
+          278,
+          278,
+          "mechanically-enforceable",
+          "Test stdin-style input EOF while the inert Host sends remaining output."
+        ],
+        [
+          279,
+          279,
+          "mechanically-enforceable",
+          "Assert normal Host completion terminates both client send and pending Host reads."
+        ],
+        [
+          280,
+          280,
+          "mechanically-enforceable",
+          "Assert Host failure maps to typed RemoteError and releases remaining input."
+        ],
+        [
+          281,
+          281,
+          "mechanically-enforceable",
+          "Probe explicit stop/abort disposition and ensure release order prevents waiting decoder deadlocks."
+        ],
+        [
+          282,
+          282,
+          "mechanically-enforceable",
+          "Verify socket loss aborts and joins all logical streams and returns client generation failures once."
+        ],
+        [
+          283,
+          283,
+          "mechanically-enforceable",
+          "Assert protocol violation affects only its stream, not unrelated multiplexed streams."
+        ],
+        [
+          284,
+          284,
+          "mechanically-enforceable",
+          "Test stale frames for retired IDs are contained without treating them as fresh opens."
+        ],
+        [
+          288,
+          288,
+          "mechanically-enforceable",
+          "Verify read-local cancellation promise behavior with retention harness; language rendering does not change GC semantics."
+        ],
+        [
+          290,
+          290,
+          "mechanically-enforceable",
+          "Exercise normal completion and abort with overlapping pending reads and source closure; use controlled iterators for callback-release evidence."
+        ],
+        [
+          294,
+          294,
+          "mechanically-enforceable",
+          "Assert per-direction FIFO and no ordering assumption across directions, with request IDs in ordinary application fixtures."
+        ],
+        [
+          298,
+          298,
+          "judgment",
+          "On one connection there is no per-stream flow-control promise; how much head-of-line delay matters requires workload evidence."
+        ],
+        [
+          300,
+          300,
+          "mechanically-enforceable",
+          "Verify Chinese claim that entire logical stream fails when complete encoded frame-byte cap is exceeded, while another stream remains healthy."
+        ],
+        [
+          302,
+          302,
+          "judgment",
+          "Deferring explicit credit is consumer/capacity design rationale, not a currently negotiated feature."
+        ],
+        [
+          306,
+          306,
+          "code-restatement",
+          "Security table headings add no independent rule."
+        ],
+        [
+          307,
+          307,
+          "code-restatement",
+          "Markdown delimiter is formatting."
+        ],
+        [
+          308,
+          308,
+          "mechanically-enforceable",
+          "Test an already-admitted Peer and open-time method authority separately. Never use real credentials to show transport behavior."
+        ],
+        [
+          309,
+          309,
+          "mechanically-enforceable",
+          "Verify invocation always sees the scoped Peer bound at upgrade."
+        ],
+        [
+          310,
+          310,
+          "mechanically-enforceable",
+          "Check valid and invalid codec cases plus untyped lossless JSON on permitted test transports, with classified rejection and no method side effects."
+        ],
+        [
+          311,
+          311,
+          "mechanically-enforceable",
+          "Test individual payload cap versus aggregate inbox cap with separate small limits."
+        ],
+        [
+          312,
+          312,
+          "mechanically-enforceable",
+          "Validate compression configuration/default and threshold in local-only negotiation tests rather than stale numeric prose."
+        ],
+        [
+          316,
+          316,
+          "code-restatement",
+          "Carrier/change table title is presentation."
+        ],
+        [
+          317,
+          317,
+          "code-restatement",
+          "Markdown table divider adds no contract."
+        ],
+        [
+          318,
+          318,
+          "mechanically-enforceable",
+          "Verify in-process carrier composes directly with provided iterator and honors consumption pace without a socket queue."
+        ],
+        [
+          319,
+          319,
+          "mechanically-enforceable",
+          "Worker tunnel is a separate same-origin carrier; test lifecycle and end behavior with local stubs and don't project that trust onto WS."
+        ],
+        [
+          320,
+          320,
+          "mechanically-enforceable",
+          "Check remote-mock returns same supplied uplink iterator and production type shape."
+        ],
+        [
+          322,
+          322,
+          "mechanically-enforceable",
+          "Verify fake in-process Peer passed explicitly and worker tunnel host binds intended authorized browser Peer."
+        ],
+        [
+          326,
+          326,
+          "judgment",
+          "The future unified carrier does not itself settle approval authority or replay questions."
+        ],
+        [
+          332,
+          348,
+          "needs-review",
+          "Historical type summary includes elided invocation and incomplete declaration sketch; regenerate from actual protocol types before reusing."
+        ],
+        [
+          350,
+          350,
+          "code-restatement",
+          "Chinese wording says restored to stream-only. Current decorator and marker types, not historical transition prose, define accepted options."
+        ],
+        [
+          354,
+          354,
+          "code-restatement",
+          "Optional uplink boundary mirrors invocation generator model field."
+        ],
+        [
+          355,
+          355,
+          "mechanically-enforceable",
+          "Compile analyzer fixtures for declared wrapper and omitted/never uplink, preserving standard iterable downlink semantics."
+        ],
+        [
+          356,
+          356,
+          "mechanically-enforceable",
+          "Verify generated descriptor includes uplink codec only when expected and Client handle matches both generic arguments."
+        ],
+        [
+          357,
+          357,
+          "mechanically-enforceable",
+          "Chinese wording conveys no longer special-cased; type test ordinary application arguments vs supported injected signal."
+        ],
+        [
+          361,
+          361,
+          "code-restatement",
+          "Separation of exported Host stream and generated Client handle is expressed by package types."
+        ],
+        [
+          365,
+          398,
+          "needs-review",
+          "Historical gateway type listing may omit current window/accounting details; compare exact current declarations before treating as authoritative."
+        ],
+        [
+          400,
+          400,
+          "code-restatement",
+          "This prepareInvocation label is only a code introduction."
+        ],
+        [
+          402,
+          414,
+          "needs-review",
+          "Historical preparation sketch shouldn't be executed and may omit newer uplinkWindow/control wiring; real code and local fixtures should be used."
+        ],
+        [
+          416,
+          416,
+          "mechanically-enforceable",
+          "Test single claim, strict decoding, no-codec JSON safety and cleanup in the current implementation; Chinese adds an explicit SRC fallback claim that must not be equated with valid typed authority."
+        ],
+        [
+          420,
+          431,
+          "needs-review",
+          "Source-like UplinkInbox signature predates current queue/window details; replace with source if needed and check behavior separately."
+        ],
+        [
+          433,
+          433,
+          "code-restatement",
+          "Dispatch label introduces lifecycle table but adds no rule."
+        ],
+        [
+          435,
+          440,
+          "mechanically-enforceable",
+          "stream-server host tests should exercise state changes for opens/items/end/cancel using inert synthetic payloads."
+        ],
+        [
+          442,
+          442,
+          "mechanically-enforceable",
+          "Distinguish typed abort error delivery from plain caller cancellation and always settle inbox teardown."
+        ],
+        [
+          446,
+          446,
+          "mechanically-enforceable",
+          "Compile-test transport leaves ordinary args intact and only injects final AbortSignal."
+        ],
+        [
+          447,
+          447,
+          "mechanically-enforceable",
+          "Test Client handle sends and ends queue correctly and disposal terminates exactly its own generation."
+        ],
+        [
+          448,
+          448,
+          "mechanically-enforceable",
+          "Simulate fake socket replacement and source completion/rejection/stall; older pump must not affect the replacement and local closure cannot wait indefinitely."
+        ],
+        [
+          449,
+          449,
+          "code-restatement",
+          "This in-process method signature is a source API pointer, not a distinct contract."
+        ],
+        [
+          453,
+          453,
+          "code-restatement",
+          "Package capability table label is presentational."
+        ],
+        [
+          454,
+          454,
+          "code-restatement",
+          "Markdown separator adds no statement."
+        ],
+        [
+          455,
+          455,
+          "code-restatement",
+          "The protocol ownership and typed exported declarations belong to package registration/source."
+        ],
+        [
+          456,
+          456,
+          "mechanically-enforceable",
+          "Test registry rejects an invalid uplink codec at composition time."
+        ],
+        [
+          457,
+          457,
+          "code-restatement",
+          "Typert analyzer/emitter module mapping is implementation inventory; generator tests own behavior."
+        ],
+        [
+          458,
+          458,
+          "code-restatement",
+          "Connection API/Peer and transport signatures are discoverable in the connection source."
+        ],
+        [
+          459,
+          459,
+          "code-restatement",
+          "Gateway Host component and config inventory restates current owner modules; defaults should derive from configuration."
+        ],
+        [
+          460,
+          460,
+          "code-restatement",
+          "Gateway Client handle/provider pump location is declared implementation ownership."
+        ],
+        [
+          461,
+          461,
+          "code-restatement",
+          "Worker/mock source declarations expose frame forwarding and real-handle API."
+        ],
+        [
+          462,
+          462,
+          "mechanically-enforceable",
+          "Verify listed owners/docs links and compile source-derived type snippets for freshness."
+        ],
+        [
+          468,
+          481,
+          "mechanically-enforceable",
+          "Verify local echo frame ordering, buffering and output with synthetic test events; diagram is optional."
+        ],
+        [
+          485,
+          493,
+          "mechanically-enforceable",
+          "Verify explicit disposal and early consumer exit release fake sources and cancel exactly one stream."
+        ],
+        [
+          497,
+          503,
+          "mechanically-enforceable",
+          "Confirm overflow settles paired sides without hanging using low synthetic limits."
+        ],
+        [
+          507,
+          507,
+          "code-restatement",
+          "Lifecycle state table headings are display only."
+        ],
+        [
+          508,
+          508,
+          "code-restatement",
+          "Table separator does not constrain transitions."
+        ],
+        [
+          509,
+          509,
+          "mechanically-enforceable",
+          "Probe valid item during opening and running, refusal after input end and ignored item after retirement."
+        ],
+        [
+          510,
+          510,
+          "mechanically-enforceable",
+          "Probe idempotent end before/after open and ignored stale end after terminal."
+        ],
+        [
+          511,
+          511,
+          "mechanically-enforceable",
+          "Check pending and active cancel abort the stream without resurrecting a retired ID."
+        ],
+        [
+          512,
+          512,
+          "mechanically-enforceable",
+          "Trigger local capped inbox overflow in opening and running states only."
+        ],
+        [
+          513,
+          513,
+          "mechanically-enforceable",
+          "Check strict rejection on decoder read, including values buffered before opening and drained after EOF."
+        ],
+        [
+          514,
+          514,
+          "mechanically-enforceable",
+          "Assert successful Host completion sends one terminal and returns decoder once despite prior input close."
+        ],
+        [
+          515,
+          515,
+          "mechanically-enforceable",
+          "Check Host opener versus producer failure each send typed error once."
+        ],
+        [
+          516,
+          516,
+          "mechanically-enforceable",
+          "Close fake socket while operations are pending and await their cleanup."
+        ],
+        [
+          517,
+          517,
+          "mechanically-enforceable",
+          "Probe send queue before socket ready, flush when active and reject after closing."
+        ],
+        [
+          518,
+          518,
+          "needs-review",
+          "Chinese table repeats ignored vs throw inconsistency. Check queue behavior after terminal receive before keeping literal guidance."
+        ],
+        [
+          519,
+          519,
+          "mechanically-enforceable",
+          "Assert terminal receive stops source pump without spuriously ending an already terminal input."
+        ],
+        [
+          523,
+          523,
+          "code-restatement",
+          "Error code table headers merely organize existing taxonomies."
+        ],
+        [
+          524,
+          524,
+          "code-restatement",
+          "Markdown delimiter makes no claim."
+        ],
+        [
+          525,
+          525,
+          "mechanically-enforceable",
+          "Test both positional and uplink decode failures share correct typed error and context field."
+        ],
+        [
+          526,
+          526,
+          "mechanically-enforceable",
+          "Check byte cap crossing yields the named overflow code."
+        ],
+        [
+          527,
+          527,
+          "mechanically-enforceable",
+          "Test item after input end resolves protocol error, not global carrier shutdown."
+        ],
+        [
+          528,
+          528,
+          "mechanically-enforceable",
+          "Verify signal cancellation has its typed classifier when applicable."
+        ],
+        [
+          530,
+          530,
+          "code-restatement",
+          "Error-code source owns vocabulary and README caveats are derivable; verify links rather than maintaining lists."
+        ],
+        [
+          534,
+          534,
+          "code-restatement",
+          "Exact echo suite location is executable evidence; doc does not need replay of the test body."
+        ],
+        [
+          536,
+          554,
+          "code-restatement",
+          "The snippet mirrors an echo fixture; preserve actual tested behavior in the test source, not an untracked duplicate."
+        ],
+        [
+          558,
+          558,
+          "judgment",
+          "Read-local promises preserve each loop's cancellation ownership; retaining that rationale is separate from testing retention."
+        ],
+        [
+          560,
+          560,
+          "judgment",
+          "Arbitrary iterator behavior makes transport-owned waiter release a design requirement; verify with non-cooperative inert sources."
+        ],
+        [
+          562,
+          562,
+          "judgment",
+          "One transport principle versus a special duplex method mode is architecture judgment; compile the actual mode and signature rules."
+        ],
+        [
+          564,
+          564,
+          "judgment",
+          "Compiler-visible type arguments are chosen over brittle string lookup; exact analyzer behavior is testable."
+        ],
+        [
+          566,
+          566,
+          "judgment",
+          "Code generation owns validation, separate from user-written accessor generic and optional application rules."
+        ],
+        [
+          568,
+          568,
+          "judgment",
+          "Not cross-checking a business-level assertion is a tooling tradeoff, not proof mismatches are harmless."
+        ],
+        [
+          570,
+          570,
+          "judgment",
+          "Application resumption differs across consumers; generation and replay belong to different owners."
+        ],
+        [
+          572,
+          572,
+          "judgment",
+          "A named handle over attaching methods implicitly is a clarity/API design choice."
+        ],
+        [
+          574,
+          574,
+          "judgment",
+          "Treat the access-mechanism reference as historical rationale superseded by Peer principals; no call authority comes from link or Peer presence alone."
+        ],
+        [
+          576,
+          576,
+          "judgment",
+          "RPC versus duplex transport tradeoffs concern correlation, lifetime and resource cost, not an actionable permission path."
+        ],
+        [
+          578,
+          578,
+          "judgment",
+          "Separate native upload route is not a general duplex fallback; browser compatibility and association are deployment design concerns."
+        ],
+        [
+          580,
+          580,
+          "judgment",
+          "One dedicated WebSocket would sacrifice shared lifecycle and multiplexing; rationale depends on current service ownership."
+        ],
+        [
+          582,
+          582,
+          "judgment",
+          "Historic browser/proxy compatibility evidence should be checked before treating this alternative as current advice."
+        ],
+        [
+          586,
+          586,
+          "judgment",
+          "Translate the design payoff without implying each motivating consumer already migrated; approvals remain deferred."
+        ],
+        [
+          587,
+          587,
+          "mechanically-enforceable",
+          "Test direct service calls receive no invocation and type handles the optional value."
+        ],
+        [
+          588,
+          588,
+          "mechanically-enforceable",
+          "Verify terminal current-generation acks and no automatic input replay after reconnect."
+        ],
+        [
+          589,
+          589,
+          "mechanically-enforceable",
+          "Test even unread uplink remains capped and reports typed transport failure."
+        ],
+        [
+          590,
+          590,
+          "mechanically-enforceable",
+          "Validate shared browser Peer association only after authorized admission, plus scoped in-process peers and disposal."
+        ],
+        [
+          591,
+          591,
+          "mechanically-enforceable",
+          "Preserve independent directional ordering tests; protocol pairing depends on consumer correlation."
+        ],
+        [
+          592,
+          592,
+          "mechanically-enforceable",
+          "Compile-check supervisors expose no send while generated physical handle supports input in the intended generation."
+        ],
+        [
+          593,
+          593,
+          "mechanically-enforceable",
+          "Verify worker same-origin lifetime behavior independently rather than assuming WebSocket queue semantics."
+        ],
+        [
+          597,
+          597,
+          "code-restatement",
+          "The listed retention/lifecycle suite claims can be read directly from actual tests; test run results are stronger evidence."
+        ],
+        [
+          599,
+          599,
+          "code-restatement",
+          "The pinned echo test suite is the executable source for local carrier parity."
+        ],
+        [
+          600,
+          600,
+          "code-restatement",
+          "This Host coverage list duplicates test inventory, not proof of fresh execution."
+        ],
+        [
+          601,
+          601,
+          "code-restatement",
+          "Client coverage list belongs to gateway client tests and actual outcomes."
+        ],
+        [
+          602,
+          602,
+          "code-restatement",
+          "Typert analyzer and codec cases should be indexed from testing source, not duplicate prose."
+        ],
+        [
+          603,
+          603,
+          "code-restatement",
+          "Connection authorization observations should be reported from tests and owned types."
+        ],
+        [
+          604,
+          604,
+          "code-restatement",
+          "Remote mock/worker pass-through coverage should come from executable suites."
+        ],
+        [
+          605,
+          605,
+          "needs-review",
+          "The same historical pass assertion has no fresh run metadata."
+        ],
+        [
+          609,
+          609,
+          "judgment",
+          "Upper-layer writing was deferred; consumer ownership and safe replay need design before widening."
+        ],
+        [
+          610,
+          610,
+          "judgment",
+          "Approval event transport migration remains an explicit future design, not operative policy."
+        ],
+        [
+          611,
+          611,
+          "judgment",
+          "Credit frames await a demonstrated high-volume consumer; current byte cap is a separate invariant."
+        ],
+        [
+          612,
+          612,
+          "judgment",
+          "Deferral of Host-originated half-close is a product/consumer decision."
+        ],
+        [
+          613,
+          613,
+          "judgment",
+          "Unary uplink utility judgment should remain distinct from tested lifetime support."
+        ],
+        [
+          617,
+          617,
+          "mechanically-enforceable",
+          "Verify localized remotes README and preserve present-versus-future distinction."
+        ],
+        [
+          618,
+          618,
+          "mechanically-enforceable",
+          "Verify Chinese Session history reference and no claim this change rewrites snapshot/journal protocol."
+        ],
+        [
+          619,
+          619,
+          "mechanically-enforceable",
+          "Verify Chinese terminal reference and prove input nonreplay with synthetic reconnect."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2512 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-01-replace-changed-package-modules-on-recomposition.md",
+      "blob": "f599d864076b02f610dc90bba7c2ea7431f96df7",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status timeline, not fresh validation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale switch."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Same-URL ESM/CJS path fixture can detect stale reopened behavior across removal/reinstall and linked build update."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Assert exclusive profile recomposition and refuse known overwrite pre-install; ConfigEditor retains separate owner."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Read patch and compare disk observations for profile and link targets only."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Injected patch/compare failure occurs before eviction changes."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Mixed affected graph should preserve host/unmanaged closure and replace remaining paths."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Entry runtime deletion must not persist disabled state."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Ordered fixture plans one publication with preflight admission, paired config/version, stopped-row restoration on no applied generation, warning for waiting."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Evict dropped mapping trees including dynamic dependencies, but keep unchanged mapped disabled bundles."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Distinct fixtures for ctime-only hard-link changes, mtime/inode/size mismatch, post-snapshot edits and late-load boundary."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Cover ESM/CJS reachability, affected manifests, unmanaged ownership, exact Loader admission and retry failed imports; preserve shared dependency identity."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Typed result fixture distinguishes pending reasons, comparison failure, activation failed and overridden; localized consumers not parsing strings."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Mock worker lacks eviction API and requires restart; Native composition branch separate."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Test retained directory/scope version change, relink relocation and moved rejection with unchanged old resolution."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "One transaction follows graph ownership; second package-manager call cannot know loader importers."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Package versions/specs aren't content identity for source links or same-version replacement."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Preserve one owner for each part of recomposition order rather than cyclic calling."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Avoid exposing intermediate stages with unenforceable call ordering."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Avoid third temporary publication generation requiring rollback logic."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Existing remove/install sequence avoids hidden automated overwrite and rollback responsibilities."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Preloading would violate Loader-only admission and complicate rollback; broken source needs fix."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Starting new code under old config is unsafe and can evaluate denied rows."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Starting old code under new config can fail valid upgrades and preserve stale imports."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Stopping before package manager would hold queue and increase downtime; explicit trade-off."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Preserving unchanged dependency singletons limits eviction closure."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Timestamp fallback trades imperfect detection for avoided always-on load hook."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "Test real reload fixture applied/no restart, failed code not silently resumed, corrected artifacts retry."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Instrument stats per profile file and conditional graph collection."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Verify documented dynamic edge/thread boundaries with inert cache fixture."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Count exactly one next start in successful replacement; old version cannot return."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Out-of-profile restart is an explicit compatibility-check limitation."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Self-HMR fixture records current observation and loses pending old-instance state as documented."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "Regression ensures pending is profile-wide and cannot imply target-specific stale package."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Late-load/older hardlink timestamp fixture documents known undetected condition."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Manifest-only write should not trigger profile watcher; explicit recomposition detects actual module changes."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Test inventory column labels only."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Markdown separator only."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "Named HMR package-reload fixture already holds these cases; verify suite inventory instead of duplicating."
+        ],
+        [
+          83,
+          83,
+          "code-restatement",
+          "Plugin Manager specs are owning source for refused overwrite, relink and comparison case coverage."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "App-boot profile-resolution spec owns identity/move/lookup fixtures."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Enforce tests run environment with no key and network/model call tripwire."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-01-replace-changed-package-modules-on-recomposition.zh.md",
+      "blob": "35ba5c98e9933b0024421dff3aa163ab277c9d80",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "历史状态标签。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文导航。"
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "同路径旧版缓存、移除重装和 link 输出更新可用本地测试复现。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "重组在互斥内，已知同包拒绝覆盖，Config Editor 路径独立。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "在 profile 和 link target 区域范围读取 changes。"
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "预读/比较失败需在模块缓存改变前检查。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "保护入口静态图/无 owner 插件，替换剩余受影响图。"
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "删除 runtime 暂停，不能将用户 enabled 改为 disabled。"
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "一次发布并匹配新代码/配置，测试 disabled 不启动、等待只警告、没应用代际恢复。"
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "删除映射时模块驱逐含动态依赖；仅停用而仍 mapped 保持。"
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "覆盖 inode/size/mtime，而 ctime-only 忽略；补测后观察编辑和晚加载误差。"
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "验证静态导入闭包、ES/CJS 缓存、Loader 拥有权、失败重试和共享实例保护。"
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "状态字段而非诊断文字消费；比较失误/激活故障与 overridden 分开。"
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Worker 缓存无原生 API 的时候总报告重启而不是伪热载。"
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "用本地路径 fixture 测同 scope 更新、relink 以及拒绝发布后状态不变。"
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "把包替换放入同一重组避免跨 owner 事务顺序不明。"
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "锁文件版本不能证明内容相同，尤其 file/link。"
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "不让 app-boot 再调用上层 HMR；保留单步入口。"
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "暴露阶段会给调用者额外时序责任。"
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "第二次发布意味着第三状态代际，失败时更难恢复。"
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "覆盖安装需要恢复选择及释放路径；此处沿用删除/安装。"
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "预加载绕过 Loader admission 且旧代码配新配置不可靠。"
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "先启动新版可能执行已禁用行或读旧配置。"
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "晚替换让新行绑定旧缓存依赖。"
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "启动停机窗口与队列阻塞是提前停止的代价。"
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "全部重新求值会破坏未改依赖的 singleton。"
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "每次 load hook 成本和集成代价换取较小时间窗。"
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "验证原地更新、失败停在 failed、修正后加载且不需重启。"
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "测试 stat 计数及变化后才走模块图。"
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "动态 import 边及 Worker/TSX 缓存界限可做无害 fixture。"
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "旧运行时先停，新版本一次启动。"
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "组合范围外 entry 不拥有兼容检查是明确局限。"
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "HMR 自重启后应丢失旧实例 pending。"
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "共享模块 pending 为整个 profile 报告，不保证是当前插件特有。"
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "晚首次加载加旧硬链接记录为已知检测空隙。"
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "manifest-only 不触发重组监听，显式重组另测。"
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "测试矩阵表头。"
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Markdown 分隔。"
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "HMR spec 已拥有依赖图/重装/准备失败的回归。"
+        ],
+        [
+          83,
+          83,
+          "code-restatement",
+          "Plugin Manager fixtures 已拥有拒绝覆盖和重新链接用例。"
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "App-boot 测试文件拥有映射和路径重定位测试。"
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "测试进程无钥匙/模型依赖可用网络探针与环境清空约束。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-05-anonymous-reasoning-translation.md",
+      "blob": "1e67961bf1aa9bb8996effb927d874159cc34c59",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical implementation status is not present-day test evidence."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Language link is navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Accessibility rationale and cancellation ownership are product constraints, not implementation commands."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Mock both routes, locale normalization, authenticated bridge and timeout; no model loop or Session type dependency."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test opt-in/default route, no external fallback after failure, raw history unchanged and collapsed no send."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Slot fixture activates only expanded body, aborts in-flight and ignores stale results; current Factory ownership supersedes historical composition."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Separate translator avoids credential/billing coupling to selected conversation model."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Translation is display-only to preserve original reasoning/passback integrity."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "New receiver requires user choice; same-provider retry can be asserted independently."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Mock POST request payload, no model billing and no collapsed work; endpoint availability isn't guaranteed."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Test exact Session-bound cache write versus stateless no retention."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-05-anonymous-reasoning-translation.zh.md",
+      "blob": "4c2bb2854c33340f72b8e7bd14fff14aed3353ff",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Implemented 标签是历史状态。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "切换英文链接只做导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "读者选择语言而不替换助手输出，外发请求需单独生命周期管理。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "用假的 Google/Bing provider 检查标签映射、请求界限和授权 Remote 入口。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "验证默认 Bing、未启用不发、失败不切换并保留纯展示译文。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "展开后才发请求；折叠/切换/卸载中止且丢弃晚到，Factory 最新职责依链接。"
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "独立翻译服务不继承对话模型凭据/定价。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "原始轨迹及回传语义是拒绝改写的设计原因。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "接收方重新选择是用户决定；匿名服务也不意味着允许自动转发另一方。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "可 mock 原文只进 POST、无模型 token 消耗及折叠摘要不翻；在线可用性不是保障。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "有 Session 才按共享缓存写，stateless 测试无持久副作用。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-05-official-on-demand-bundles.md",
+      "blob": "a67acd25f926b670efac6e6720f22f4cd7521b22",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status is historical metadata."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale link is only navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Discoverability and avoid-unneeded-runtime download is rationale."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Offline catalog check confirms embedded metadata/icons without native package imports."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Installer parity fixture covers ordinary profile lifecycle, cancel and build approval without handling native credentials."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test exact registry pin vs actual installation source checkout, no fallback for incomplete source and explicit replacement with same-version mismatch."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Pack fixture exact DSH-family pins, catalog publication order and absence of runtime deps in base artifact."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Retained policy ownership avoids duplicate identity/selection decisions in this note."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Universal shipping trades offline first activation against unused download cost."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Registry discovery would tie usability to network and lose installation-owned target contract."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Reusing ordinary installer prevents second activation behavior."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Version string alone does not identify development source artifacts."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Local checkout links avoid separate artifact invalidation ownership."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Test offline metadata, source pin and clean artifacts, off vs remove, activation failure preserves saved intent."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-05-official-on-demand-bundles.zh.md",
+      "blob": "0949f6b72c55b3072aa4d242b786d0e6b70ca4b9",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "历史实现状态标签。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "语言导航，不是运行指令。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "集成可见性与默认安装体积是产品取舍。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "测试离线嵌入本地化元信息和 icon，发现不触发导入原生包。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "确认复用普通安装工作流含取消、兼容与构建审批，认证仍归提供方。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "安装判定以真实 checkout/发行版为准，不用 cwd 或版本后缀；等版本来源不同要明确替换。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "检查发布图和精确家族依赖，目录条目/生成内容不漂移。"
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "普通 Host 行与三篇策略的职责指针，避免本笔记重定义标识。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "默认全装会牺牲不用该集成用户的下载成本。"
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "网络注册表不能可靠提供离线发现和已运行版本的绑定。"
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "官方身份不需要另一套安装/激活机制。"
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "源码变化不能由相同版本字符串证明。"
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "链接当前 checkout 的交付保证不需要单独缓存生命周期。"
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "区分关闭/移除和激活失败保存状态，另做可离线目录与发行序检查。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-05-paid-native-flash-reasoning-translation.md",
+      "blob": "948ae90f1b86f41ffff989f93bd9d8265efab9b5",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status label not verification."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Additional billing and receiver require distinct explicit choice."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Synthetic adapters verify exact built-in ID/owner/credential eligibility, single text-only disabled-thinking request and no included history."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test audit append+flush before miss dispatch, cache before admission and no main Session identity or extra history sent to model."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "One-fragment non-conversation request protects privacy and billing attribution."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Supporting arbitrary models requires additional receiver/billing decisions, not inference from display labels."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Display translation must not overwrite the original reasoning source."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Cache replay works without credentials, no route fallback, pay disclosure for uncached and anonymous default."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-05-paid-native-flash-reasoning-translation.zh.md",
+      "blob": "9feb7e8dff2ff03cd662ca97f389d52ecf90f23b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Implemented 只是历史标签。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "语言切换导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "有额外费用/接收方选择不可从对话设置推断。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "只接受确切 built-in route/ID，片段单次纯文本请求且关闭思考、不传历史。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "命中先于准入，未命中先持久化审计再计费；用 mock 验证无主 Session identity。"
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "防止为译一个片段发送完整聊天或复用无关设置。"
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "显示标签不能替代精确路由及商业选择。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "译文结果与持久原思考隔离。"
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "重新展开走持久缓存、无凭据仍可读；失败不换路由，默认匿名。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-05-persistent-machine-translation.md",
+      "blob": "08262743925e2b2dc6ce440aff6beeb41cc68e95",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical implementation status."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Language navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Persisted display avoids repeat billing/recipient traffic on reopen and restart."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Fixture verifies exact request recipe and paired result seq, with flush before dispatch and display."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test provider/recipe cache isolation, exact authorized target and singleflight; text source evidence is expressly not verified."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Read cache before activation; miss on inactive owner must not dispatch, active retry once."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Keep original model history unchanged and allow stateless use; test saved result without provider."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Disclosure-only caching risks billing and redisclosure on reopen."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Uniform request/result shape avoids provider-specific consumption; optional metadata holds provider facts."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Translation is derived, not durable source for model history."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Avoid competing historical writer; activation remains controller-owned."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Distinguish persisted completed vs failed/incomplete; late cancel may not erase committed result."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Cold cache read is non-activating; cache miss joins normal lifecycle without second writer."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-05-persistent-machine-translation.zh.md",
+      "blob": "bf9b9b2c561fe44354d9a3c0e9c158701ca5cd78",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "历史状态标记。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "语言导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "持久译文防重开时外发和重复计费。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "以 request/result 关联、准确 recipe 和写入次序做 fixture。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "验证 cache key 含提供方/语言等，重复并发单次任务；不能把已认证 Client 的原文当已验证。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "未激活且没命中时不得派发；只读检查先做，正常激活后一次重试。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "原事件和模型输入未改，缓存跨 provider 不可用时可读，无 Session 可 stateless。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "临时展开缓存不是持久结果。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "同一种读者语义不需要两套结果格式，provider 信息可选。"
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "保持原始思考而非替换。"
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "不要创建与 Session controller 竞争的写入器。"
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "仅已完成持久记录可缓存，迟取消不能擦除 append-only 结果。"
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "缓存读取不发布旧 generation；需要生成则跟随现有激活和恢复。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-05-shared-agents-root-instructions.md",
+      "blob": "56871309614b6a38e76e168e4da6515e62b767a1",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status is history, not verification."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Language switch is navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical single-root problem explains duplicate copies, not current behavior."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test shared resolver with blank env, tilde and both root precedences."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Fixture trimmed-content dedupe, last-good, promotion, budget omission and one resume delta."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Rendered delta hides internal global directory key and escapes conflicting first path segment."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "USER_GLOBAL_DIRECTORIES source is authoritative for stable ordering."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Replacing earlier root loses DSH-specific layer and durable scope referent."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Fallback-only shared root conflicts with composition semantics."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Same-directory candidate naming cannot stand in for separate roots."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Content dedupe prevents divergent-path aliases and identical copies from repeating."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Test independent shared root and symlink duplicate render once."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Replay old session with differing shared instructions and count one transition."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Schema check roots process-owned for instruction plugin, explicit home options remain for skill provider."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Probe one inaccessible candidate preserves group consistency."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Named agent-instructions spec captures root order, digest/reconcile and rendering behavior already."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-05-shared-agents-root-instructions.zh.md",
+      "blob": "bea805d075c5ce6368cce21e0ed5a651f3a93daa",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "历史实现标签。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "导航到英文译本。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "单全局根目录是历史动机，不是当前合同。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "用户环境空值、tilde 和真实两个根目录的顺序可测试。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "人工构造相同内容、消失候选、预算省略与恢复对账。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "渲染全局增量不显示内部目录，冲突项目名带前导点。"
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "源码 USER_GLOBAL_DIRECTORIES 决定顺序。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "保留 DSH 自有指令层与旧 scope 身份。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "单独 fallback 会无声压制共享规则，不符合组合。"
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "不同根不能塞进同一目录标量选项。"
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "比较文本而非路径才能消除重复副本。"
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "无需复制即可读共享；symlink 重复仅呈现一次。"
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "以老会话夹具验证新增不同共享内容只发一次变更。"
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "检查两种 loader schema 配置字段边界。"
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "一个候选探测失败就保留组的最后成功状态。"
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "指定测试文件拥有顺序、提升、措辞与不同路径命名回归。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-06-web-desktop-plugin-identity-compatibility.md",
+      "blob": "a6b66bc1fb8ddda9d84a46e144fa2847363887f1",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status is timeline metadata."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale link navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Support classification can change independently from published identity."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use sole typed package map to test moved/missing/duplicate identities across manifests and packaging."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Snapshot old row overrides and new selection; absent-row patch must not opt into a bundle."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Compatibility composition fixture includes retained Web/Desktop credentials and normal Host rows for other profiles."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Compatibility table labels are navigation."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Table separator only."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Preserve user selector IDs until explicit migration; optional naming cleanup is not required."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Future identity cleanup calls for explicit release, upgrade inventory and proof, not a source-directory move."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Uniform naming is not worth unnecessary user-config migration."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Alias identity can cause double registration and complicate removal."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Ordinary Host rows avoid another packaging lifecycle."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Verify retained names through direct/alias/transitive/packed paths and no implicit default admission."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Keep profile compatibility distinct from persistence and hook compatibility."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-06-web-desktop-plugin-identity-compatibility.zh.md",
+      "blob": "6a34639ec6398537f3fb8f9f17e0479fd079d13c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "历史状态。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文链接导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "文件目录归属与用户持有身份是两个兼容维度。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "包 manifest/消费者/发布 artifact 都与唯一 typed map 比较。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "检查旧徽章/Ralph/委派行覆盖仍生效，缺失行不自动选 bundle。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "用跨 profile 测试保留认证/选项，普通 Host rows 适合其它组合。"
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "兼容表头不承诺行为。"
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Markdown 分隔。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "旧 selector 留存是保护既有用户覆盖的决定。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "明确迁移证据前不更名，不能把尚未稳定当替代理由。"
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "统一名称的好处不抵额外兼容成本。"
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "双身份会带来重复注册和移除问题。"
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "普通 Host 行已经足够使用，额外 wrapper 增加维护。"
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "覆盖别名、传递图、产物和旧行覆盖，不能从拼写推断默认产品准入。"
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "不把 Session schema 和 hook 名变更混为 profile 改名。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-08-desktop-shell-configuration.md",
+      "blob": "caf92e553db7a8e8b0ea29045519232c11c3a0af",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status label only."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Host unavailability motivates shell-owned preferences when runtime needs independent startup."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test Electron reads validated local settings without Host, and covers version migration/default locked channel."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Ownership follows runtime dependency, not whether setting appears in Desktop."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Path fixture preserves independent device keybinding file and Host composition."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Raw patch cannot reconstruct Cordis defaults and layering."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Relocating shared preferences based on UI placement creates incorrect ownership."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Document effective timing/owner per setting; unified UI needn't imply one store."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Future migration requires one authority and defined cutover, not scheduled relocation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-08-desktop-shell-configuration.zh.md",
+      "blob": "e7c5bb1a54cbf557ddd2d7565ee612424a8ed199",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "历史状态标签。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "本地化导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "原生恢复与更新需独立于 Host 的取舍原因。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "使用独立 Electron 设置测试读取、version 迁移和 stable 锁定。"
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "仅在 Desktop 展现不是变更配置归属的依据。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "验证快捷键文件路径保持，Host patch 仍由现有路径管理。"
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "只解析 patch 无法替代 Cordis 求值。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "移动共用设置会偏离使用它的功能所有者。"
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "每项记录生效时机，不新建第二应用后端。"
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "无既定迁移日程；实际转移须单一真源及无歧义优先级。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-08-persistent-ptc-sandbox.md",
+      "blob": "21c3d591883c7623111032432e2f776ab4752221",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Timeline status."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Long-lived memory must not extend a temporary authority decision."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Inert adapter proves same sandbox provider and rejects inconsistent exact owner mode/root/session."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Supersession note keeps cleanup with PTC and policy commit timing independent."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test isolated one-shot state and cleanup without touching filesystem or running live policy changes."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Keeping variables is not justification for unconstrained access."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Existing launch enforcement cannot safely transfer live handles/background work."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Committed policy event fixture should trigger cleanup regardless of originating direct or preset call."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "One-time approval cannot authorize future work; preserve temporal scope."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Verify scope identity mismatch fails and mode changes release retained memory; document backend limits without using them."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-08-persistent-ptc-sandbox.zh.md",
+      "blob": "6403ed5ef1e77f2fb37034e2049ae42511e59903",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "历史状态标签。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "语言导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "保留变量不扩大文件权限，授权到期不应延到未来调用。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "用 mock provider 验证相同沙箱入口和准确 owner 权限范围。"
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "后续决策接管清理归属与生效点。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "隔离临时内存、返回前释放、原 owner 无副作用可用无害 fixture 检查。"
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "不需给原型更大权限证明变量保留。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "在旧接口中无法安全迁移运行中的句柄或背景工作。"
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "直接或预设变更均产生同一 committed-event 清理路径。"
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "单次授权不应继续保留到空闲阶段；保持时限边界。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "验证模式改动丢弃旧状态及不一致复用拒绝；不做活体权限探测。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-09-composer-command-chip.md",
+      "blob": "8445cb44be41cc3ffb05393572db755be6f477b0",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical status only."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Language link."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Historical issue details and previously unverified image-paste/IME need independently rerun regression, not a claim of actual current failure."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Node source uses atomic inline decorator followed by separate text separator."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test history restores closure while JSON roundtrip degrades to token literal."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Assert distinct detect/clipboard/reference projections and claim from leading chip only."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "State machine fixture cover delete/displace/undo/failure with chip vs typed-text Enter."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Check local transforms demote chip when preceded by sibling or block, and no whole-document walk."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Browser matrix covers collapsed two-press deletion, ranged iOS path, nondeletion clears, focus and Escape."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Restore waits for exact catalog+revision, never executes, keeps literal on edit/failure and merges seed history."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Static negative check obsolete decoration helper and priority logic removed."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Contract tests assert token separator and args from clipboard slice."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Atomic token removes gesture-by-gesture transform conflict strategy."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Command is not model-visible reference occurrence; separate ownership needed."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Rendering test verifies empty-arg hint stays on chip line with external separator."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Using NodeSelection would require duplicate editor semantics for ordinary gestures."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Node-owned claim avoids another history-pruned key map."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Real-key test deletes whole chip in two presses and retains args."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Reload test shows literal pre-catalog and restores only when eligible."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Named browser spec is source of keyboard sequence assertions; jsdom lane not presumed equivalent."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-09-composer-command-chip.zh.md",
+      "blob": "268e0a720992690cb5402f9c53bd41b92aeea7e9",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "历史状态标签。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文链接导航。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "旧 issue 和 IME/图片粘贴需真实浏览器回归；记录并非当前失败证明。"
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "CommandChipNode 源码是行首原子装饰节点，分隔符独立。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "历史撤销恢复 claim 闭包，JSON 只能还原字面 token。"
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "分别验证检测占位、剪贴板去分隔与非 occurrence。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "删除或挤移释放 claim，撤销恢复；提交流程失败仅有真实 chip 才保持。"
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "前置兄弟/段落使 chip 变回字面值，不扫描全篇。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "实际键盘及 iOS input fixture 测两步删除、取消标记及 Escape。"
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "实体仅保存 token，恢复等待 catalog/版本且不执行；早编辑时不覆盖。"
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "静态检查移除旧 claim-decor 和优先级规则。"
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "事件/状态形状保持，分隔符后精确读取参数。"
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "逐个修手势仍不能解决旧 transform 的系统冲突。"
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Command 不是引用 occurrence，不能送进模型。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "渲染小窗确认分隔符外置保持空参数提示同一行。"
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "选择普通 range 避免重写编辑手势。"
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "节点存储代替 NodeKey 索引，避免跟踪历史清理。"
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "边缘两次键删除整体 chip 并留普通参数。"
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "重开目录前显示字面 token，加载后按资格恢复。"
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Chrome E2E 已保存真实键序，jsdom 不作为等价证据。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-09-cua-shared-native-helper.md",
+      "blob": "ff06f52dc15914b3467db0522c124d86e17c3b9a",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical status."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Language selector."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Platform-specific retained capture observation needs independent platform evidence, not claim established from static source."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Inert races assert same user/digest service identity and process-exit/last connection lifecycle."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Signing identity and integrity rationale remain distinct from permission; verify launcher contract only without native probing."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Mock per-connection handle isolation, FIFO full operation and disposal of own resources only."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Mock late callback asserts one bounded capture slot and no automatic replay of uncertain input."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Shared service trades capture-client count against state isolation and distinct crash containment."
+        ],
+        [
+          27,
+          27,
+          "needs-review",
+          "Historical competing client not identified; fake races/timeout tests do not prove native reset."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-09-cua-shared-native-helper.zh.md",
+      "blob": "2fa2f9b07fc18986e3b337a585f2595193274d5d",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "历史状态文字。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "语言导航。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "具体 macOS 捕获碰撞需平台实证，静态审阅不复现。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "假服务启动 race 验证摘要身份、锁和最后连接退出次序。"
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "签名、系统权限与启动所有权关系不应当成授权步骤。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "模拟两个 Agent 连接隔离句柄与取消，FIFO 只约束完整操作。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "假的截图回调滞后时槽位仍持有，不排队重复且不自动重放。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "单服务保留状态隔离，不能把共有应用句柄当独占许可。"
+        ],
+        [
+          27,
+          27,
+          "needs-review",
+          "历史冲突客户端未识别，可靠 backend reset 另需平台证据。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-09-message-node-factories-and-delegates.md",
+      "blob": "054dbe24accac64f933e9b868b177ea67edddd5b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical implementation label."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Share gallery implementation without conflating replacement scopes or caller read authority."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Typed registration fixture should require domain Slot seat and reusable Factory path."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Entry table headers navigate responsibilities."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "Separator only."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "User content Factory owns user messages, steering and echo image slot declaration."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Assistant registration and Markdown renderer own output image group slot."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Trajectory ledger slot declaration/consumer is separate."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "read_image tool-view registration owns tool result-image slot used by ToolRow."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Attachment plugin source owns reusable root-scoped Content Factory."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Test four default adapters at priority 100, lower own-domain replacement, restore on disposal and explicit loader/layout."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "A forwarding Factory adds no value over direct Slot; user text is independent."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Props wiring fixture should prove correct loaders/seats across all consumers, preserve order/keys."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Verify exact Session cache/cleanup, no ambient lookup and local echo URL preservation."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Markdown delegate/link/file handling remains testably distinct from native imagery."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Custom complete labels preserved, omitted uses locale."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Independent replacement is why one universal Slot was rejected."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Direct import bypasses ownership and in-place replacement path."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Explicit authorized loader and framework seat preserve caller authority, unlike hidden context."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Replace user-only entry, assert output gallery stays mounted and unchanged."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Verify 100 vs 0 priority and disposal recovery."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Assert all default adapters use shared Factory, original scoped loader and layout props."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Regression checks order/key/retry/cached preview/lightbox."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Fixture complete supplied labels untouched, omitted defaults."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Unloading attachment removes its registrations, not domain-owned slot."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Reusable implementation isn't universal slot owner; preserve authority with explicit scope forwarding."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-09-message-node-factories-and-delegates.zh.md",
+      "blob": "03869f2dbb29998f3a19df38b8c1d0eae429bca2",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "历史 implemented 标签。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "语言导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "共享画廊不合并可替换位置或读取授权。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "合同测试要求领域 slot seat 和附件共享 Factory。"
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "入口/归属表头无行为主张。"
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "表格分隔行。"
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "用户 Factory 源码拥有 UserContent 图片入口，并驱动 steering/echo。"
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "AssistantMarkdown 输出图片组使用其注册的 Slot。"
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Trajectory view 的账本席位承接记录和工具图片。"
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "read_image 工具行源码提供结果图 Slot。"
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "附件插件注册 MessageImagesContent 的共享入口。"
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "优先级 100、仅替换目标领域和释放恢复都用同 fixture，loader 从参数传入。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "直接 Slot 不需要只转发的 Factory；文本另行设计。"
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "查验 Assistant/User/Trajectory props 保持 loader/顺序/key 正确。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "不查全局 Session，检查调用方授权 loader 与 echo URL 回收。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "原生图不替代 Markdown 的委托和失败提示。"
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "自定义标签原样，省略走 locale。"
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "单一 Slot 会误替换其它领域。"
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "直接跨包导入绕过可替换机制。"
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "显式 seat/loader 保留授权，避免私有 Context 隐藏。"
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "替换一个槽对已挂载另一个无影响。"
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "确认 default 100、replacement 0 和释放恢复。"
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "四个默认共享 Factory 与 scoped loader。"
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "排序、key、缓存、重试和灯箱做回归。"
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Factory labels 有值保留、无值默认。"
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "附件卸载不删除声明者的 Slot。"
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "位置和实现生命周期不同，领域需显式传递席位和授权。"
+        ]
+      ]
+    }
+  ]
+}

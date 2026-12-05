@@ -1,0 +1,2680 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-11-process-specific-prompt-values-in-runtime-context.md",
+      "blob": "86bda9b2a6961d3e4a0c067b52ca042d28beffcb",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          86,
+          86,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-11-process-specific-prompt-values-in-runtime-context.zh.md",
+      "blob": "b37e09e6bb60b301b2b5879daaaccaa15ebafcdd",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          86,
+          86,
+          "judgment",
+          "Versioned motivation, compatibility limit, or rejected alternative. Context/runtime migration depends on preserving observed behavior; no provider calls needed."
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "Package ownership, order constants, context strings and exported API already live in executable composition."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "Use benign simulated URL/path changes and synthetic old-format replay to assert stable prompt bytes, scoped projection, normalized fresh context and no stale provider input."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-21-subagent-end-turn-guidance.md",
+      "blob": "8a25a2310207116347513280e9fec950220ea072",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "The exact runtime guidance is already an executable prompt template and snapshot expectation, not default maintainer text."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "The exact runtime guidance is already an executable prompt template and snapshot expectation, not default maintainer text."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "The exact runtime guidance is already an executable prompt template and snapshot expectation, not default maintainer text."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Template/unit and keyless snapshot replay can pin rendered runtime wording and wake semantics, but cannot establish model compliance."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Template/unit and keyless snapshot replay can pin rendered runtime wording and wake semantics, but cannot establish model compliance."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-21-subagent-end-turn-guidance.zh.md",
+      "blob": "ba1c5cbc6a90898e56dd56c0ae8c8a0c90097ebc",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "The exact runtime guidance is already an executable prompt template and snapshot expectation, not default maintainer text."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "The exact runtime guidance is already an executable prompt template and snapshot expectation, not default maintainer text."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "The exact runtime guidance is already an executable prompt template and snapshot expectation, not default maintainer text."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Template/unit and keyless snapshot replay can pin rendered runtime wording and wake semantics, but cannot establish model compliance."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Template/unit and keyless snapshot replay can pin rendered runtime wording and wake semantics, but cannot establish model compliance."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Historical behavioral measurement and maintainership rationale. Test future edits with a new isolated model experiment; the old probe is not reproducible from this manifest."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-22-series-start-unchanged-prompt-prefix.md",
+      "blob": "226bf97e548ab36f5bd3cf43c442bacc94deb9f8",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Cache/replay tradeoff, rejected alternatives and conditional adapter parity; do not promise token or latency improvement without a probe."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use existing synthetic admission and replay fixtures to distinguish unchanged prefix, genuine prompt change, compaction, and tool declaration refresh."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use existing synthetic admission and replay fixtures to distinguish unchanged prefix, genuine prompt change, compaction, and tool declaration refresh."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Use existing synthetic admission and replay fixtures to distinguish unchanged prefix, genuine prompt change, compaction, and tool declaration refresh."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Use existing synthetic admission and replay fixtures to distinguish unchanged prefix, genuine prompt change, compaction, and tool declaration refresh."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Use existing synthetic admission and replay fixtures to distinguish unchanged prefix, genuine prompt change, compaction, and tool declaration refresh."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Cache/replay tradeoff, rejected alternatives and conditional adapter parity; do not promise token or latency improvement without a probe."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Cache/replay tradeoff, rejected alternatives and conditional adapter parity; do not promise token or latency improvement without a probe."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Cache/replay tradeoff, rejected alternatives and conditional adapter parity; do not promise token or latency improvement without a probe."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Cache/replay tradeoff, rejected alternatives and conditional adapter parity; do not promise token or latency improvement without a probe."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Cache/replay tradeoff, rejected alternatives and conditional adapter parity; do not promise token or latency improvement without a probe."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-22-series-start-unchanged-prompt-prefix.zh.md",
+      "blob": "55408933dd87063da991a3990edf39eea3794719",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Cache/replay tradeoff, rejected alternatives and conditional adapter parity; do not promise token or latency improvement without a probe."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use existing synthetic admission and replay fixtures to distinguish unchanged prefix, genuine prompt change, compaction, and tool declaration refresh."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use existing synthetic admission and replay fixtures to distinguish unchanged prefix, genuine prompt change, compaction, and tool declaration refresh."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Use existing synthetic admission and replay fixtures to distinguish unchanged prefix, genuine prompt change, compaction, and tool declaration refresh."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Use existing synthetic admission and replay fixtures to distinguish unchanged prefix, genuine prompt change, compaction, and tool declaration refresh."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Use existing synthetic admission and replay fixtures to distinguish unchanged prefix, genuine prompt change, compaction, and tool declaration refresh."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Cache/replay tradeoff, rejected alternatives and conditional adapter parity; do not promise token or latency improvement without a probe."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Cache/replay tradeoff, rejected alternatives and conditional adapter parity; do not promise token or latency improvement without a probe."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Cache/replay tradeoff, rejected alternatives and conditional adapter parity; do not promise token or latency improvement without a probe."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Cache/replay tradeoff, rejected alternatives and conditional adapter parity; do not promise token or latency improvement without a probe."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Cache/replay tradeoff, rejected alternatives and conditional adapter parity; do not promise token or latency improvement without a probe."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-25-shared-preset-delegation-tools.md",
+      "blob": "5fc077b02c189270eff3307b5e7c7216fc2d6d68",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Lifecycle ownership and rejected design alternatives; shared schema should not imply approval to delegate."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test local preset switch, ownership/disposal, validated schema, and rejection of missing target before any child side effects; no real delegation."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test local preset switch, ownership/disposal, validated schema, and rejection of missing target before any child side effects; no real delegation."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test local preset switch, ownership/disposal, validated schema, and rejection of missing target before any child side effects; no real delegation."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Lifecycle ownership and rejected design alternatives; shared schema should not imply approval to delegate."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Lifecycle ownership and rejected design alternatives; shared schema should not imply approval to delegate."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Lifecycle ownership and rejected design alternatives; shared schema should not imply approval to delegate."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Test local preset switch, ownership/disposal, validated schema, and rejection of missing target before any child side effects; no real delegation."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Test local preset switch, ownership/disposal, validated schema, and rejection of missing target before any child side effects; no real delegation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-25-shared-preset-delegation-tools.zh.md",
+      "blob": "3c3cadfd1ab12b1e3744e68b11ace0af3fc40f09",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Lifecycle ownership and rejected design alternatives; shared schema should not imply approval to delegate."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test local preset switch, ownership/disposal, validated schema, and rejection of missing target before any child side effects; no real delegation."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test local preset switch, ownership/disposal, validated schema, and rejection of missing target before any child side effects; no real delegation."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test local preset switch, ownership/disposal, validated schema, and rejection of missing target before any child side effects; no real delegation."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Lifecycle ownership and rejected design alternatives; shared schema should not imply approval to delegate."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Lifecycle ownership and rejected design alternatives; shared schema should not imply approval to delegate."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Lifecycle ownership and rejected design alternatives; shared schema should not imply approval to delegate."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Test local preset switch, ownership/disposal, validated schema, and rejection of missing target before any child side effects; no real delegation."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Test local preset switch, ownership/disposal, validated schema, and rejection of missing target before any child side effects; no real delegation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-26-malformed-charset-declaration.md",
+      "blob": "9e36964e098a4da4c359dd3eb581d40bfb3cf7ec",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Decoder ambiguity, rejected recovery choices and intentional scope limits; successful fixture decoding is not proof of the source encoding."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use owned byte buffers and synthetic response headers to test strict decode, absent/unsupported values, bounded fallback and explicit errors; no live destinations."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use owned byte buffers and synthetic response headers to test strict decode, absent/unsupported values, bounded fallback and explicit errors; no live destinations."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Decoder ambiguity, rejected recovery choices and intentional scope limits; successful fixture decoding is not proof of the source encoding."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Decoder ambiguity, rejected recovery choices and intentional scope limits; successful fixture decoding is not proof of the source encoding."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Decoder ambiguity, rejected recovery choices and intentional scope limits; successful fixture decoding is not proof of the source encoding."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Decoder ambiguity, rejected recovery choices and intentional scope limits; successful fixture decoding is not proof of the source encoding."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Use owned byte buffers and synthetic response headers to test strict decode, absent/unsupported values, bounded fallback and explicit errors; no live destinations."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Use owned byte buffers and synthetic response headers to test strict decode, absent/unsupported values, bounded fallback and explicit errors; no live destinations."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Use owned byte buffers and synthetic response headers to test strict decode, absent/unsupported values, bounded fallback and explicit errors; no live destinations."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Use owned byte buffers and synthetic response headers to test strict decode, absent/unsupported values, bounded fallback and explicit errors; no live destinations."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Decoder ambiguity, rejected recovery choices and intentional scope limits; successful fixture decoding is not proof of the source encoding."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-26-malformed-charset-declaration.zh.md",
+      "blob": "8e9d1f31ed852fc2a52179e524023e54f714d092",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Decoder ambiguity, rejected recovery choices and intentional scope limits; successful fixture decoding is not proof of the source encoding."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use owned byte buffers and synthetic response headers to test strict decode, absent/unsupported values, bounded fallback and explicit errors; no live destinations."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use owned byte buffers and synthetic response headers to test strict decode, absent/unsupported values, bounded fallback and explicit errors; no live destinations."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Decoder ambiguity, rejected recovery choices and intentional scope limits; successful fixture decoding is not proof of the source encoding."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Decoder ambiguity, rejected recovery choices and intentional scope limits; successful fixture decoding is not proof of the source encoding."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Decoder ambiguity, rejected recovery choices and intentional scope limits; successful fixture decoding is not proof of the source encoding."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Decoder ambiguity, rejected recovery choices and intentional scope limits; successful fixture decoding is not proof of the source encoding."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Use owned byte buffers and synthetic response headers to test strict decode, absent/unsupported values, bounded fallback and explicit errors; no live destinations."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Use owned byte buffers and synthetic response headers to test strict decode, absent/unsupported values, bounded fallback and explicit errors; no live destinations."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Use owned byte buffers and synthetic response headers to test strict decode, absent/unsupported values, bounded fallback and explicit errors; no live destinations."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Use owned byte buffers and synthetic response headers to test strict decode, absent/unsupported values, bounded fallback and explicit errors; no live destinations."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Decoder ambiguity, rejected recovery choices and intentional scope limits; successful fixture decoding is not proof of the source encoding."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-26-read-guidance-line-ranges.md",
+      "blob": "60ad77abeedbdd0d7510ce51d55e8191c18f78f5",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Exact runtime prompt is defined by the tool plugin template, not the decision note."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Verify byte-stable text across tool registration and keyless snapshot rendering without treating replay as model proof."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Verify byte-stable text across tool registration and keyless snapshot rendering without treating replay as model proof."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-26-read-guidance-line-ranges.zh.md",
+      "blob": "25487ea73325fbdfd8a47add3a2b7520489aebb3",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Exact runtime prompt is defined by the tool plugin template, not the decision note."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Verify byte-stable text across tool registration and keyless snapshot rendering without treating replay as model proof."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Verify byte-stable text across tool registration and keyless snapshot rendering without treating replay as model proof."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historical behavior and measured/observed retention rationale. A wording check cannot validate model behavior; use a separate blind runtime ablation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-28-forge-git-session-permissions.md",
+      "blob": "fd753156d01e9673cca66651241abe9a07972d1d",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical authority design and version limitation; do not turn this note into instructions for weakening confinement."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use an owned inert test repository to assert permitted inspection behavior, refusal when required controls are unavailable, and unchanged worktree/configuration. No bypass exercise."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use an owned inert test repository to assert permitted inspection behavior, refusal when required controls are unavailable, and unchanged worktree/configuration. No bypass exercise."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Historical authority design and version limitation; do not turn this note into instructions for weakening confinement."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical authority design and version limitation; do not turn this note into instructions for weakening confinement."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical authority design and version limitation; do not turn this note into instructions for weakening confinement."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical authority design and version limitation; do not turn this note into instructions for weakening confinement."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical authority design and version limitation; do not turn this note into instructions for weakening confinement."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Use an owned inert test repository to assert permitted inspection behavior, refusal when required controls are unavailable, and unchanged worktree/configuration. No bypass exercise."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-28-forge-git-session-permissions.zh.md",
+      "blob": "49ad8f7be5d9764b2b0b6d97cd2ba670d0bf596b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical authority design and version limitation; do not turn this note into instructions for weakening confinement."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use an owned inert test repository to assert permitted inspection behavior, refusal when required controls are unavailable, and unchanged worktree/configuration. No bypass exercise."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use an owned inert test repository to assert permitted inspection behavior, refusal when required controls are unavailable, and unchanged worktree/configuration. No bypass exercise."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Historical authority design and version limitation; do not turn this note into instructions for weakening confinement."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical authority design and version limitation; do not turn this note into instructions for weakening confinement."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical authority design and version limitation; do not turn this note into instructions for weakening confinement."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical authority design and version limitation; do not turn this note into instructions for weakening confinement."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical authority design and version limitation; do not turn this note into instructions for weakening confinement."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Use an owned inert test repository to assert permitted inspection behavior, refusal when required controls are unavailable, and unchanged worktree/configuration. No bypass exercise."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-28-plugin-install-failure-diagnostics.md",
+      "blob": "89712bf9f7f3805a98c17b0dafb2c40a63b41cf5",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "No contract extension: existing type fields and export snapshots are authoritative."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "No contract extension: existing type fields and export snapshots are authoritative."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-10-28-plugin-install-failure-diagnostics.zh.md",
+      "blob": "5c8220ed13057b920b10d65bb47716330dee9ff3",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "No contract extension: existing type fields and export snapshots are authoritative."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "No contract extension: existing type fields and export snapshots are authoritative."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Historical UX, scope limits and rejected presentation tradeoffs; no external installs or auth steps."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Use local failed-process fixtures to assert diagnostic visibility, truthful exit status, captured outcome and safe path projection in the Client."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-11-01-locked-python-runtime-deploy.md",
+      "blob": "a1763148c8925a90413229206cfa0a0163b3eabb",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical lockfile graph, required install-script trust decisions, and previously measured comparison. Do not infer permissions to run third-party scripts."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "A pinned offline packaging fixture can assert lockfile integrity, reviewed approval handling, and failure before bundling an incomplete graph."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "A pinned offline packaging fixture can assert lockfile integrity, reviewed approval handling, and failure before bundling an incomplete graph."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "A pinned offline packaging fixture can assert lockfile integrity, reviewed approval handling, and failure before bundling an incomplete graph."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical lockfile graph, required install-script trust decisions, and previously measured comparison. Do not infer permissions to run third-party scripts."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical lockfile graph, required install-script trust decisions, and previously measured comparison. Do not infer permissions to run third-party scripts."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical lockfile graph, required install-script trust decisions, and previously measured comparison. Do not infer permissions to run third-party scripts."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical lockfile graph, required install-script trust decisions, and previously measured comparison. Do not infer permissions to run third-party scripts."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "A pinned offline packaging fixture can assert lockfile integrity, reviewed approval handling, and failure before bundling an incomplete graph."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-11-01-locked-python-runtime-deploy.zh.md",
+      "blob": "8b24c383e721e726484b3c1ec471f5ed5633e5f0",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical lockfile graph, required install-script trust decisions, and previously measured comparison. Do not infer permissions to run third-party scripts."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "A pinned offline packaging fixture can assert lockfile integrity, reviewed approval handling, and failure before bundling an incomplete graph."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "A pinned offline packaging fixture can assert lockfile integrity, reviewed approval handling, and failure before bundling an incomplete graph."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "A pinned offline packaging fixture can assert lockfile integrity, reviewed approval handling, and failure before bundling an incomplete graph."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical lockfile graph, required install-script trust decisions, and previously measured comparison. Do not infer permissions to run third-party scripts."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical lockfile graph, required install-script trust decisions, and previously measured comparison. Do not infer permissions to run third-party scripts."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical lockfile graph, required install-script trust decisions, and previously measured comparison. Do not infer permissions to run third-party scripts."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical lockfile graph, required install-script trust decisions, and previously measured comparison. Do not infer permissions to run third-party scripts."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "A pinned offline packaging fixture can assert lockfile integrity, reviewed approval handling, and failure before bundling an incomplete graph."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-11-07-forge-changes-view-responsiveness.md",
+      "blob": "9ceef3f98f87bcd02b415b9dfbfe7f9ebc05225a",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "An owned UI fixture can test scoped rows, preserved selection/drafts, stable rendering and reduced scheduled reads; avoid fixed-clock performance assertions."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "An owned UI fixture can test scoped rows, preserved selection/drafts, stable rendering and reduced scheduled reads; avoid fixed-clock performance assertions."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "An owned UI fixture can test scoped rows, preserved selection/drafts, stable rendering and reduced scheduled reads; avoid fixed-clock performance assertions."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "An owned UI fixture can test scoped rows, preserved selection/drafts, stable rendering and reduced scheduled reads; avoid fixed-clock performance assertions."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-11-07-forge-changes-view-responsiveness.zh.md",
+      "blob": "fda2dc4b11ca30490ceebfca96f5aefabba4bb30",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "An owned UI fixture can test scoped rows, preserved selection/drafts, stable rendering and reduced scheduled reads; avoid fixed-clock performance assertions."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "An owned UI fixture can test scoped rows, preserved selection/drafts, stable rendering and reduced scheduled reads; avoid fixed-clock performance assertions."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "An owned UI fixture can test scoped rows, preserved selection/drafts, stable rendering and reduced scheduled reads; avoid fixed-clock performance assertions."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "An owned UI fixture can test scoped rows, preserved selection/drafts, stable rendering and reduced scheduled reads; avoid fixed-clock performance assertions."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Historic browser performance, rejected tradeoffs, and rationale. Numbers are observations, not production guarantees."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-11-13-draft-attachments-across-session-switches.md",
+      "blob": "3c45613f1d16179c0e9aa836e94ab74164280a67",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Scope of loss recovery and rejected persistence choices; do not infer attachment restoration or browse private drafts."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use benign synthetic draft attachments to assert lifetime across view switches and discard notification on reload, without remote calls."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use benign synthetic draft attachments to assert lifetime across view switches and discard notification on reload, without remote calls."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Scope of loss recovery and rejected persistence choices; do not infer attachment restoration or browse private drafts."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Scope of loss recovery and rejected persistence choices; do not infer attachment restoration or browse private drafts."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Scope of loss recovery and rejected persistence choices; do not infer attachment restoration or browse private drafts."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Scope of loss recovery and rejected persistence choices; do not infer attachment restoration or browse private drafts."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-11-13-draft-attachments-across-session-switches.zh.md",
+      "blob": "e6a29cd8fe9c716d7ece9e2fcf02c1f9c78f4388",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Scope of loss recovery and rejected persistence choices; do not infer attachment restoration or browse private drafts."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Use benign synthetic draft attachments to assert lifetime across view switches and discard notification on reload, without remote calls."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use benign synthetic draft attachments to assert lifetime across view switches and discard notification on reload, without remote calls."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Scope of loss recovery and rejected persistence choices; do not infer attachment restoration or browse private drafts."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Scope of loss recovery and rejected persistence choices; do not infer attachment restoration or browse private drafts."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Scope of loss recovery and rejected persistence choices; do not infer attachment restoration or browse private drafts."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Scope of loss recovery and rejected persistence choices; do not infer attachment restoration or browse private drafts."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-11-19-conversation-file-references-after-directory-moves.md",
+      "blob": "d93a12e0069d76bbcd2143b45ddf87e4e5350949",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Use synthetic directories and references to assert canonical identity survives moves while legacy text continues to use the documented fallback."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Guidance string lives in the executable prompt plugin; separately evaluate effects on model behavior."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Use synthetic directories and references to assert canonical identity survives moves while legacy text continues to use the documented fallback."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Use synthetic directories and references to assert canonical identity survives moves while legacy text continues to use the documented fallback."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Use synthetic directories and references to assert canonical identity survives moves while legacy text continues to use the documented fallback."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Use synthetic directories and references to assert canonical identity survives moves while legacy text continues to use the documented fallback."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/bug-fix/2026-11-19-conversation-file-references-after-directory-moves.zh.md",
+      "blob": "dea041fd4b5c6a1da38ec1172f338edab3bddfc3",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Status, translation link, or table navigation; not default agent instruction."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Use synthetic directories and references to assert canonical identity survives moves while legacy text continues to use the documented fallback."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Guidance string lives in the executable prompt plugin; separately evaluate effects on model behavior."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Use synthetic directories and references to assert canonical identity survives moves while legacy text continues to use the documented fallback."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Use synthetic directories and references to assert canonical identity survives moves while legacy text continues to use the documented fallback."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Use synthetic directories and references to assert canonical identity survives moves while legacy text continues to use the documented fallback."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Use synthetic directories and references to assert canonical identity survives moves while legacy text continues to use the documented fallback."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Historical breakage, rejected storage alternatives, compatibility limits and restricted measurement population."
+        ]
+      ]
+    }
+  ]
+}

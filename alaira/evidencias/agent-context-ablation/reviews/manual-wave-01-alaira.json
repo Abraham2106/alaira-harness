@@ -1,0 +1,502 @@
+{
+  "files": [
+    {
+      "path": "alaira/docs/INFORME-2026-12-03.md",
+      "blob": "8e3803b776327fe790534920ff3709c0c942d5bd",
+      "claims": [
+        [
+          3,
+          3,
+          "needs-review",
+          "Distinguishes a Qwen model evaluation from zero local self-improvement runs, and a separate two-round synthetic Inkling promotion. Historical counts and result not established by source; linked private evidence not opened. PLAN is only navigation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Explicit warning that two sections are a pre-closure snapshot. Keep as source evidence caveat; do not load the snapshot as standing instructions or infer the underlying command outputs."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Specific external cycle and two cost-based rejections, versus zero local cycles. R3 can constrain costs, but the two decisions and local counters require those historical receipts."
+        ],
+        [
+          10,
+          10,
+          "needs-review",
+          "Summarizes that phase’s prose-to-code cleanup. Source checks show individual enforced rules, not what was removed in the dated branch; do not count this as current implementation evidence."
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "A later section in the same report prints scores, but no causal claim about all agent text follows; underlying dated model outputs and ablation transcripts not checked."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Headers deliberately separate mechanism from what it does not cover. Preserve that scope distinction if shortening the table; no independently normative claim."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Three-column Markdown table delimiter; no instruction or invariant to classify beyond retaining parseability when table remains."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "eval-config.ts requires an ID; loopback-eval/device.ts checks listed NVIDIA ownership and managed.ts passes --device. This verifies current enforcement only, not the dated no-live-server caveat."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "assertNode24 in scripts/rules.mjs is called by bin/alaira.ts, scripts/verify.mjs and shared test/harness.ts. Scoped to those entry points; scripts without the guard do not inherit it."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "scripts/verify.mjs derives N0/N1 counters and supplies explicit zero live runs; it owns its report, not chat text or actual provider accounting."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Root commit-msg matches AI-credit trailers; alaira-core/.githooks/commit-msg invokes scripts/commit-msg.mjs. Both require active hooks and can be skipped by Git; no historical activation claimed."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Both tracked pre-push scripts exit 1 unconditionally when invoked. Their presence does not establish core.hooksPath, activation in historical worktrees, publication history, or current user authorization."
+        ],
+        [
+          24,
+          24,
+          "needs-review",
+          "Historical Claude-only prompt permissions are not demonstrated by this base: .claude/settings.json is absent from the tracked tree and client prompts would not cover shell reads. Do not delete stronger confidentiality rules."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "scripts/verify.mjs checks selected disabled IDs and upload only when .dsh-home/cordis.patch.yml exists. Do not turn that conditional scope into a universal telemetry guarantee."
+        ],
+        [
+          27,
+          27,
+          "needs-review",
+          "scripts/local-model.mjs checks listed RTX 2050 and weight digest, but a successful historical preflight, seven new tests and whether serve ever ran are different event claims not verified here."
+        ],
+        [
+          29,
+          29,
+          "needs-review",
+          "A deletion-free authorization history cannot be inferred from the current AGENTS.md. Retain as dated narrative, not authority to execute anything."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Labels the following numbers as previous byte counts. Keep only if serving the historical size comparison; not a check target."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Four columns record filename, old/new size and owner. The schema is useful for human source evidence but is not itself a normative rule."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Four-column delimiter is presentation scaffolding. No agent claim independent of table rows."
+        ],
+        [
+          37,
+          37,
+          "needs-review",
+          "3587→1883 refers to a previous AGENTS revision, not the current root reduction. Would need both exact historical blobs to verify the byte delta."
+        ],
+        [
+          38,
+          38,
+          "needs-review",
+          "The deleted ESTADO.md and claimed 2820 B are tied to older history. verify.mjs supplies current checks, not proof of that exact deletion or size."
+        ],
+        [
+          39,
+          39,
+          "needs-review",
+          "Executable architecture checks can be reviewed separately; the 1675 B historical deletion and substitution cannot be certified from this report."
+        ],
+        [
+          40,
+          40,
+          "needs-review",
+          "rules.ts owns executable gate rules but does not establish the earlier evals.md size or deletion. Retain only as a dated inventory row."
+        ],
+        [
+          41,
+          41,
+          "needs-review",
+          "local-model.mjs is executable now; neither its presence nor this row independently authenticates the 2849 B prior runbook and deletion."
+        ],
+        [
+          42,
+          42,
+          "needs-review",
+          "Node guard does not establish that the old 448 B nested instructions were removed, or that all former authorization claims are checked."
+        ],
+        [
+          43,
+          43,
+          "needs-review",
+          "A particular README delta 6175→3324 is historic, not the current block size or proof that every removed fact is still discoverable."
+        ],
+        [
+          45,
+          45,
+          "needs-review",
+          "Old commits and inventory link are recovery references, and “0 skills” is scoped to the old workspace not this fork. Historical recovery and private evidence not tested."
+        ],
+        [
+          47,
+          47,
+          "needs-review",
+          "Scope of that earlier ROADMAP diff and unchanged note can be checked only against the relevant historical commits, not the present ROADMAP alone."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "eval-config.ts requires managed llama.cpp device; device.ts validates that the offered ID is NVIDIA. Vulnerability/permission claims about untested launch paths do not follow."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "alaira-core/package.json maps check to scripts/verify.mjs, whose TAP loop includes both core and packages test globs. Shell hook setup is separate."
+        ],
+        [
+          53,
+          53,
+          "needs-review",
+          "A claim that a README link was removed is specific to that earlier branch; it cannot be treated as a link policy or inferred from current existence of USO-LOCAL.md."
+        ],
+        [
+          54,
+          54,
+          "needs-review",
+          "State across prior worktrees is not visible in a pinned tree. Git uses active core.hooksPath; do not assume all current worktrees are protected or unprotected."
+        ],
+        [
+          55,
+          55,
+          "needs-review",
+          "Claims a prior local commit incorporated pending user edits. Not safe to infer from final content or turn into an instruction to commit current user changes."
+        ],
+        [
+          59,
+          59,
+          "needs-review",
+          "Remote and publish status describe the 2026-12-03 workspace, not this fork: cannot use it as a present publication guarantee or permission."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Table header denotes one point-in-time workspace comparison; useful to a reader of the historical report, no agent operation."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Branch-state table delimiter has no independent factual content."
+        ],
+        [
+          63,
+          63,
+          "needs-review",
+          "Snapshot names one root branch, commits and uncommitted output paths. Treat as old workspace state and do not inspect the linked experiment output or infer current Git state."
+        ],
+        [
+          64,
+          64,
+          "needs-review",
+          "Old alaira-core history and dirty paths belong to that local checkout. Never infer present uncommitted work from this historical report."
+        ],
+        [
+          65,
+          65,
+          "needs-review",
+          "Historical DSH branch, ignored regenerated types and untracked items are local effects not represented by the pinned current source tree."
+        ],
+        [
+          67,
+          67,
+          "needs-review",
+          "Old main SHA, other refs and stash need a dated refs snapshot. Not permission to read or act on stash contents; not current status."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "N-level table header separates label, meaning and observed result. Keep only to interpret the associated historical metrics."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Three-column formatting delimiter; no evidence or executable rule."
+        ],
+        [
+          73,
+          73,
+          "needs-review",
+          "2/2 and 144 files are a reported static run for b6f8356. verify.mjs defines N0 but present checks cannot authenticate these dated counts."
+        ],
+        [
+          74,
+          74,
+          "needs-review",
+          "475/498, zero failures and 23 skips are historical TAP totals. Do not reuse as the latest result; would require a recorded run receipt."
+        ],
+        [
+          75,
+          75,
+          "needs-review",
+          "0/0 live model specifically labels the reported run, not the lifetime of the project. Preserve the denominator and scope, not a standing prohibition."
+        ],
+        [
+          77,
+          77,
+          "needs-review",
+          "Describes why a suite was not repeated and earlier declaration/type checks with 144 files. Do not state they were run in this review or infer they survive subsequent commits."
+        ],
+        [
+          81,
+          81,
+          "code-restatement",
+          "alaira-core/src/gate/rules.ts defines the five executable acceptance rules and the loop applies their decisions. The shorter prose is not a substitute for rule-specific exceptions."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "The heading couples roadmap steps with the date’s state; editorial context, not an instruction to replay listed operations."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "Two-column status table delimiter; drop only when removing that presentation."
+        ],
+        [
+          85,
+          85,
+          "needs-review",
+          "Pause priority and old RTX verification are separate assertions. A historical preflight is not live inference, proof of GPU availability now, or authorization."
+        ],
+        [
+          86,
+          86,
+          "needs-review",
+          "The 16/16 named external Dev evaluation and pending judge cost concern a dated report. No rerun, provider access or evidence transcript inspected."
+        ],
+        [
+          87,
+          87,
+          "needs-review",
+          "Planted-defect correction on synthetic tasks with an external model is narrower than DSH acceptance; the historical run’s success cannot be established by current test fixtures."
+        ],
+        [
+          88,
+          88,
+          "needs-review",
+          "“Not started” pertains to the report snapshot; cannot establish present shipped sealed mode or experiment backlog."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Records an explicit limit of study: product usability and fork delta were not evaluated. Keep to prevent broader inference from old scores."
+        ],
+        [
+          91,
+          91,
+          "needs-review",
+          "Campaign metadata is one putative instance, not general config. Verify only from a sanctioned receipt, not tracked code or private session artifacts."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Metric labels keep heldIn, heldOut, tokens and gate decision separate. Useful for interpreting these experiment rows rather than imposing a rule."
+        ],
+        [
+          94,
+          94,
+          "judgment",
+          "Campaign table separator with no independent claim."
+        ],
+        [
+          95,
+          95,
+          "needs-review",
+          "Specific baseline means and token total concern one dated archive entry. No licensed receipt inspection for this review."
+        ],
+        [
+          96,
+          96,
+          "needs-review",
+          "First candidate’s means, cost and R3 outcome are reported historical measurements, not derived from current numeric thresholds alone."
+        ],
+        [
+          97,
+          97,
+          "needs-review",
+          "Second candidate’s separate stated token value and rejection require its own historical receipt; do not copy results from the first."
+        ],
+        [
+          99,
+          99,
+          "needs-review",
+          "Reported baseline ceiling follows the stated 1.1× multiplier arithmetically, but actual promotion/profile state and benchmark saturation still require the dated campaign and catalog context."
+        ],
+        [
+          101,
+          101,
+          "needs-review",
+          "GPU model, available memory and driver are time-dependent local observations. Do not assume them on the attached cloud machine or probe GPU without task scope."
+        ],
+        [
+          105,
+          105,
+          "needs-review",
+          "18/18 and /10 scale are previous-study bookkeeping. Not the later nine-run experiment or current significance evidence."
+        ],
+        [
+          107,
+          107,
+          "judgment",
+          "Expands the old A/B/C names; useful solely to interpret this separate score table and avoid mixing it with the newer ablation."
+        ],
+        [
+          108,
+          108,
+          "judgment",
+          "Old scoreboard separator is Markdown syntax rather than method or execution instruction."
+        ],
+        [
+          109,
+          109,
+          "needs-review",
+          "10/9/10 programming medians are for the previous study only. Original scores and blinded assignments not verified."
+        ],
+        [
+          110,
+          110,
+          "needs-review",
+          "10/10/10 state-auditing medians are for a distinct old task; no verification of files opened or judges in this review."
+        ],
+        [
+          112,
+          112,
+          "needs-review",
+          "Old decision plus README deletion/test addition, with marker link. No extrapolation to deleting current files; did not open experiment transcripts."
+        ],
+        [
+          114,
+          114,
+          "needs-review",
+          "2/2 static, 476/499 test totals and 0/0 real refer to a separate old commit. Verify current counts independently; no historical log inspected."
+        ],
+        [
+          118,
+          118,
+          "judgment",
+          "Windows-shell lead-in constrains these illustrative historical commands. It is not a requirement to switch platform or execute them."
+        ],
+        [
+          120,
+          122,
+          "code-restatement",
+          "scripts/verify.mjs is the executable source for suite counters. The fixed relative Windows node.exe path is workstation-specific and not promised by the checkout."
+        ],
+        [
+          124,
+          126,
+          "code-restatement",
+          "local-model.mjs exposes preflight; the example only selects an earlier Windows binary. It is not model-serving permission and is not needed in default context."
+        ],
+        [
+          128,
+          130,
+          "needs-review",
+          "Git history command names a historical branch range; availability of both refs is not established. Do not run with substituted branch names to claim old results."
+        ],
+        [
+          132,
+          134,
+          "needs-review",
+          "Stat command names separate earlier alaira-core root and refs. Current repo topology cannot establish those refs or the historic output."
+        ],
+        [
+          136,
+          138,
+          "judgment",
+          "Evidence-access example targets an old run log. This is archive navigation only; do not follow it, expose contents or load as agent context."
+        ],
+        [
+          140,
+          140,
+          "needs-review",
+          "Identifies earlier output paths and claims they were unversioned. Existence/state cannot be inferred from this line, and the listed private evidence was not opened."
+        ]
+      ]
+    },
+    {
+      "path": "alaira/docs/PLAN.md",
+      "blob": "2b56b204adca8e1d6b7dfa31e823e94d829d59e2",
+      "claims": [
+        [
+          9,
+          9,
+          "judgment",
+          "Column names distinguish previous and desired states. Removing them independently would make the roadmap table ambiguous; no rule to enforce."
+        ],
+        [
+          10,
+          10,
+          "judgment",
+          "Markdown separator is table syntax, not a project rule. Delete only with the whole comparison table."
+        ]
+      ]
+    },
+    {
+      "path": "alaira/docs/decisiones.md",
+      "blob": "8ea5f0970a1b6f6d06acddddb71d72575de167ea",
+      "claims": [
+        [
+          5,
+          5,
+          "judgment",
+          "Header separates date, decision and rationale; useful grammar for a historical decision ledger, not a runtime instruction."
+        ],
+        [
+          6,
+          6,
+          "judgment",
+          "Three-column Markdown delimiter carries no project claim; keep only while the accompanying ledger is presented as a table."
+        ]
+      ]
+    }
+  ]
+}

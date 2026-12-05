@@ -1,0 +1,2668 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/proposed/process/2026-06-11-api-extractor-reports.md",
+      "blob": "df04821628d759b13ba8f056be2ee608aa52e80a",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed report design, not live gate evidence."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Chinese navigation link."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Typechecking shipped separately; report work explicitly deferred."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Review visibility rationale rather than proof that every change is currently hidden."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Facade declaration report generation + freshness gate can mechanically surface API diffs."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Select lightweight compiler report or larger tooling based on maintenance cost."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "CI can compare committed normalized dumps with regeneration."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Negative fixtures can demonstrate export/field/signature changes become report diff."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Compiler churn and tooling burden are policy tradeoffs."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Original defer condition was internal-only package scope."
+        ],
+        [
+          34,
+          34,
+          "needs-review",
+          "Verify publishing claim and successor decision status; do not implement superseded design."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/process/2026-06-11-api-extractor-reports.zh.md",
+      "blob": "f21f46eb8637330dd7c727d1c858e8a42560ba31",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "堆栈中提案不代表已有门禁。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文入口。"
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "已交付文档校验与未做报告分开。"
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "人工评审可能没注意 API 改动是工具动机。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "生成规范报告并在 CI 判断差异可执行。"
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "选择较重或较轻机制由成本与覆盖决定。"
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "每包报告和门禁 freshness 用测试约束。"
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "合成声明的字段、导出与签名变化必须呈现报告差异。"
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "编译器更新导致变动成本需要判断。"
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "包是否对外是当时重审触发点。"
+        ],
+        [
+          34,
+          34,
+          "needs-review",
+          "查看已发布证据与后继统一 API 规范是否已生效。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/process/2026-06-11-supply-chain-and-vendor-drift.md",
+      "blob": "aecab81292e8d6eb59fe13a5530ba78de9b307a5",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Supply-chain checks proposed, not claimed deployed."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Paired locale navigation."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Verify actual current commit-time gate directions before declaring gap."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Compare vendored fixtures to pinned upstream input and approved patch outputs in CI."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Defensive SCA can run on schedule and changed lockfiles without vulnerability recreation."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "License inventory can validate carried LICENSE and manifest declaration."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "Routine updates should remain small, gated and require repository ownership review."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Network and private mirror access need approved credentials; don't assume availability."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Tool choice is implementation tradeoff inside defensive advisory scanning."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Scheduled proposer vs automation service isn't execution authority for changes."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Compare manifest license fields and required files against inventory."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Check source reconstruction with explicitly approved inputs and patch baselines."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Validate workflow triggers cover both schedule and lockfile diffs."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Fallback location depends on authorized mirror access and operator choice."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/process/2026-06-11-supply-chain-and-vendor-drift.zh.md",
+      "blob": "ba55b3b1815c8164650dd4aa5022dd4f98efd6a4",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案不是已运行的扫描。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文导航。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "需核对现行 manifest gate 是否仍只检查一个方向。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "用已授权固定输入重建并比较 vendor 与允许补丁。"
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "防御性依赖扫描可检查触发覆盖而不复现漏洞。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "校验每包许可证文件和 manifest 声明。"
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "小 PR 跑门禁且 vendor 例外是更新策略。"
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "私有来源凭据与网络访问需另外批准，不能自动取用。"
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "审计工具选型可以后定。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "调度替代 Renovate 不意味着授权提交或合并。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "CI 发现缺许可或字段冲突应明确失败。"
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "检查快照重建未记录差异。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "工作流测试可固定变更 lockfile 和周期触发。"
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "选择本地/CI 需看私有镜像的安全访问方式。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/process/2026-06-20-discover-package-inventory.md",
+      "blob": "81674dd4d1e6f1ca15491754fbb35f5262be9581",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed inventory direction, not universal current generation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Language navigation."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Scan project references and aggregate scripts for redundant hand lists; retain genuine policy."
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "Check historical publint derivation and other moved inventories at current source."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Policy whitelist vs duplicated layout is meaningful distinction."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Generate references and module graph from canonical manifests and workspace discovery."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Hierarchy classification expresses maintenance policy and shouldn't absorb every detail."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Freshness gate compares generated aggregate projects."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Adding fake package to fixture should pick up all applicable gates with no list edit."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Docs should explain source, not display derived inventory unless genuinely needed."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "CI workflow schema/scan can check aggregate invoked instead of duplicate sublists."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Keep explicit filters and actionable diagnostics; avoid clever hidden inference."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Pre-format alternatives comment is structural metadata."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/process/2026-06-20-discover-package-inventory.zh.md",
+      "blob": "2a782d07ddbefc1d80eef2825220de179428377b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "草案不能说明发现机制已全面实现。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文入口。"
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "可对比包引用与清单建立重复清单审计。"
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "核对 publint-all 和历史已移位置是否仍准确。"
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "策略的静态清单有价值，事实清单才应生成。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "生成器从 workspace manifest 构造项目引用和模块图。"
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "包层级只表达粗粒度维护政策。"
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "用 --check 验提交引用新鲜。"
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "合成新包应自动加入适合的门禁。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "文档介绍真源而不是摹写生成表。"
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "检查工作流统一使用聚合命令。"
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "实现需简单透明且失败可诊断，避免隐式启发。"
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "注释记录早期缺替代项的格式元数据。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/process/2026-07-13-human-review-skill-maintenance.md",
+      "blob": "b741c8b595fcd36613cb246af483863d1e056697",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed private maintenance contract isn't permission to read actual reviews."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Chinese language link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Useful patterns require review, not indiscriminately ingesting every comment."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Private scope and maintaining existing worktree boundaries are operating choices."
+        ],
+        [
+          15,
+          29,
+          "judgment",
+          "Diagram expresses intended review ownership and promotion sequence."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Synthetic git refs can test reachable merge selection irrespective of direct base."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Fake force-push and branch history can verify bounded evidence excludes unavailable feedback baselines."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Observer independence and attribution require genuine role separation, not solely distinct labels."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Stub reviewer can assert only structured guidance enters drafting and no tools or writes are exposed."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Synthetic adapters test byte bounds, schema and duplicate executable refusal."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Sandbox fixtures verify stale blob and dirty checkout stop promotion, without opening actual PR."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Private tools, credentials and scheduler stay out of repo; protocol isn't access grant."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Single-maintainer scope justifies not adding permanent product maintenance surface."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Higher causal precision trades off continuous observer complexity."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Overlap window reduces cursor state recovery, a deliberate operating model."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "New-comment frequency doesn't provide adoption evidence before final change."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Merged/thread closed can't establish comment was acted upon."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Human approval for promotion remains required, not an autonomous merge workflow."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Authorship evidence must distinguish human feedback from forwarded automation."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Independent judging mitigates author self-confirmation."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Moving from proposal to shipped needs real evidence and reviewer authorization."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "Scratch runner fixture ensures only intended skill candidate diff or no-candidate result."
+        ],
+        [
+          73,
+          73,
+          "needs-review",
+          "Verify historical observation against permitted run records; independent policy doesn't follow automatically."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "Test fake notification delivery and record noninteractive status without touching real private channel."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Synthetic commit graph isolates PR changes from matching target-only changes."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Stale-candidate rejection and draft metadata can be verified with mock promotion transport only."
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "Practical human-reviewed actual candidate is evidence criterion, not authority to create PR here."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Timestamp baseline is approximate under skew or history rewrites."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Disagreement among non-candidates has limited policy consequence but reporting accuracy tradeoff."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Distinct hashes don't establish independent reasoning or configuration."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "File CAS race cannot be assumed atomic; scope limited to single operator by design."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Maintenance continuity risk requires handover plan, not just schedule."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/process/2026-07-13-human-review-skill-maintenance.zh.md",
+      "blob": "b43e05c79b60056f3f38eabb00dd5af9a3611c6e",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "私有审查提案不授权访问真实评审。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文阅读导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "一次意见不一定能推广为稳定技能。"
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "工具留在维护者机器且与仓库分开是运营选择。"
+        ],
+        [
+          15,
+          29,
+          "judgment",
+          "流程图表达建议流程和所需人工推广。"
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "用合成 refs 验 merged commit 可达才允许读取模拟证据。"
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "模拟 force-push 及基线缺失，证据提取应该拒绝。"
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "分类人的独立性与作者类型不能只靠 schema。"
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "验起草只接收结构化共同指导且没有写入/工具权限。"
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "模拟适配器限制 JSON 字节、schema、相同 executable 情况。"
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "用工作区 fixture 检查 blob 过期时不生成应用动作。"
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "源码、凭据、定时器边界不是授权访问的入口。"
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "内置维护开销是否值得取决于单人实际需求。"
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "反馈即时观察的额外可靠性需承担持续运维成本。"
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "带重叠窗口减少持久游标恢复负担。"
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "评论事件缺最终产物，不足判断采纳。"
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "合并和讨论解决状态不足以推断因果。"
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "保留维护者批准，不做自动推广或合并。"
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "人类评审与机器转发需要来源判别和保守拒绝。"
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "让独立评审阻止作者自己证实其概括。"
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "只有真实端到端证据才足以上升已实现。"
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "合成 runner 验无候选或仅指定文件 diff。"
+        ],
+        [
+          73,
+          73,
+          "needs-review",
+          "历史观察仍需可验证证据，不代表独立性永远成立。"
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "模拟无终端触发及持久通知，勿访问私有渠道。"
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "合成图排除 target-only 的匹配变更。"
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "模拟过期拒绝和 draft request payload，不送真实 PR。"
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "人审推广是采纳证据，不授权此审计创建变更。"
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "时间戳默认不能证明采纳因果。"
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "非候选理由争议可保留记录，分类策略需审查。"
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "执行文件字节差异不证明模型独立判断。"
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "POSIX 尽力 CAS 的并发有限，不应宣传原子。"
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "单维护者故障需明确恢复/交接。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/process/2026-07-26-remove-packed-session-fixture-migrator.md",
+      "blob": "0a29ef98828ac07d291392d637b0508937c9a9a6",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Migration retirement proposed, not already executed."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale link."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Verify current packed default and temporary command still exists."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Command retention requires affected contributor need, not indefinite convenience."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Deletion conditioned on actual open PR evidence, not local inventory alone."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Permanent layout module and snapshot test own normalization."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Branch coordination requires users' active branches and permission; description isn't execution request."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Mutation capability cost after transition motivates retirement."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Permanent read-only canonicalizer is not temporary write tool."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Early removal could strand migrations and create conflicts."
+        ],
+        [
+          31,
+          31,
+          "needs-review",
+          "Current open-PR coverage needed before concluding migration population zero."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Source graph and snapshot test confirm only temporary surface removed."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Run real snapshot/doc/lint gates without command."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "Packed default description can derive from permanent gate and fixture writer settings."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Decision depends on complete live branch scope, not elapsed time."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/process/2026-07-26-remove-packed-session-fixture-migrator.zh.md",
+      "blob": "aa9aece710587cef6c84ad9cf078821a2506deb1",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案不证明命令已移除。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文导航。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "核对现行写入默认与临时 CLI。"
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "转换结束再删写操作，需确认维护者需求已消失。"
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "先以实时已授权 PR 证据确认受影响集合为空。"
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "永久规范化由源码及快照测试维护。"
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "每个分支迁移需独立授权和协调，不能因读到说明自动运行。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "不无限保留大范围写入工具；仅维护校验能力。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "永久检查与一次性迁移所有权不同。"
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "提前删可能迫使开放分支手改快照并制造冲突。"
+        ],
+        [
+          31,
+          31,
+          "needs-review",
+          "需要当前 PR 清单证据，不能依赖旧段落。"
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "断言临时命令、文档和诊断消失且永久门禁仍可用。"
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "无临时 CLI 时执行真实测试和文档门禁。"
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "规范打包默认由写入器与 gate 定义。"
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "何时移除取决于分支确实收敛，不是等待天数。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-17-defer-office-background-scheduling.md",
+      "blob": "f7dc19948782f2b13a18f963b6c3dac0cb688cd6",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed contraction not delivered."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale navigation."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Verify present queue promotion/demotion implementation."
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "Check actual preview priority callsite."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Existing foreground reservation is deliberate supported behavior."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Type/API checks can verify retired priority names disappear."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Characterize provider reuse, bounded access, source validation and sharing before removal."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Update generated contract via build and retire obsolete fixture cases."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Future prewarming is not evidence yet of current API need."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Default disable leaves complexity despite avoiding speculative execution."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Remove scheduling only if meaningful conversion/cache consumers still need remaining seam."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Confirm prewarm's actual needs and rerun consumer discovery."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Diff built types/catalogs to confirm scheduling-only surface removed."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Queue tests can preserve ownership, isolated cancellation and delayed capacity release."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Run foreground path and compare recorded snapshot only when behavior changes."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "External compatibility still matters despite absence of direct internal calls."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-17-defer-office-background-scheduling.zh.md",
+      "blob": "36a28472b3afcfdf62e2d99d64f5b343c1a421cb",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案并非交付结论。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文导航。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "核对现行后台优先级机制。"
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "核实 Office preview 未传优先级的调用。"
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "前台保留资源是已做的设计决策。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "类型和代码检查可确认优先字段真正移除。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "回归测试保留授权读取、限额、共享和版本校验。"
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "更新生成目录并对比非优先配置与 fixture。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "未来预热不能自动证明今天保留接口。"
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "默认关后台仍保留全部复杂度。"
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "转换和缓存仍是独立能力，不应一道删除。"
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "预热 PR 若有真实用途就保留必要调度。"
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "源与构件查已删除字段，清除过时目录。"
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "有界接纳、取消隔离和容量释放均可测。"
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "验真实前台预览和有变更时的快照。"
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "仓库外兼容范围需产品拥有者确认。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-config-only-hmr.md",
+      "blob": "a5f447a8a426e9f2831a1292cae1132acab99023",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed scope, not released behavior."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale link."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Confirm HMR still owns both modes before applying plan."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Existing supported replacement isn't dead just because simplifying it is appealing."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Focused fixture proves retained config queues, readiness and precise watchers."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Verify removed source branches/config symbols and no dangling generated API."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Review narrow amendment of active ownership records."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Live replacement tradeoff matters to plugin development workflow."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Partial rollback removal risks implementation-fiber mismatch."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Exercise valid/invalid config refresh, readiness, self-removal and drain."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Test restart behavior and explicit errors for obsolete source options."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Inspect package exports and tests to remove only module replacement, preserving install path."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Run real built CLI profile refresh with typed and integration checks."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Restart can interrupt long work; this is real external behavior loss."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-config-only-hmr.zh.md",
+      "blob": "24651aa310994b3fec4d925a84fe5d88ae6a5851",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案状态。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "语言导航。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "核对两条现行 HMR 行为再改。"
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "已支持的源码替换有产品成本，不能视为死代码。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "缓存及串行刷新和精确监听可做回归。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "删除的选项和替换路径可由构建差异验证。"
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "只更新相关架构所有者，不能自动撤销其他承诺。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "开发体验的损失须单独权衡。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "模块与 fiber 代际分叉不是等价简化。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "配置改动、准备度及排空用真实路径测试。"
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "源码重启生效与废弃配置明确报错可分别验证。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "只删除模块专属导出，保留队列和安装功能。"
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "构件 CLI 与配置/刷新套件给出实测。"
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "重启影响长会话，需披露外部退化。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-provider-only-instruction-reads.md",
+      "blob": "c3951a65106baae27357adf35427e25ae4779851",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposal status limits claimed rollout."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Paired language link."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Verify duplicate local/provider implementations still remain."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Typed production call graph can prove all current callers provide filesystem."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Compile omission failures and scan to prevent direct Node I/O fallback."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test absent-provider no-op and pure renderer alongside original limits and precedence."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Use explicitly owned fake/local filesystem in fixture, verify disposer."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Symlink extension semantics belong to existing owner contract."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "External convenience versus duplicate runtime path is real tradeoff."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Implicit fallback hides filesystem selection and resource ownership."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Typed and graph test required provider with graceful unavailable plugin."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Regression matrix pins symlink, absent files, marker errors, cancellation and budget."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Compare synthetic workspace/resume process text and event order unchanged."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "External users may depend on omitted provider; validate impact before contract shrink."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-provider-only-instruction-reads.zh.md",
+      "blob": "b678ea69bea9fefd4b7dcb31475bd2dc7595ebcd",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案不是现行约束。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文导航。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "检查 Node 与 provider 双实现是否仍在。"
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "对直接消费者做编译图遍历，确认都有 FileSystem。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "必填类型测试和 Node I/O 导入限制可守住提议方案。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "缺省 provider 时 no-op、纯 renderer 与优先级要分别测试。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "测试自己拥有并释放模拟文件系统。"
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "符号链接行为属于包参考，不应随简化删掉。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "便利出口对外仍可能有用，需要评审。"
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "隐式提供方会遮蔽所有者，不能当等效迁移。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "编译期省略失败和插件无 provider 减损分别覆盖。"
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "用路径、复原和取消 fixture 保留已有行为。"
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "对比恢复进程和 PTC 场景的文字及事件。"
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "查外部使用，不因为仓库无调用就判断完全无影响。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-prune-stream-visibility-helpers.md",
+      "blob": "8c64dba54565a913a5e2126a84435f34e3c8d5a5",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed API deletion not reality."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Chinese link."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Recheck present visibility exports and external documentation."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Protect first-token consumers with Stats and Trajectory replay checks."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Build removal of five APIs and exclusive helpers via export assertions."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Compare mixed tests to retain all timing/early-exit/fragment assertions."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Compact reader fixture can measure absence of unnecessary expanded materialization."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "External utility convenience not disproved by empty internal search."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "No reason to add unused replacement or expand work per invocation."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Export/API scan verifies removed names and no replacement hot-path expansion."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Run mixed reader and stats timing tests unchanged."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Build published entry and compare durable/model/transcript artifacts."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "A pre-stable scope reduction still breaks someone; prove consumer requirements first."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-prune-stream-visibility-helpers.zh.md",
+      "blob": "406b21847b85572c473a09dc172d55e7c2f4a4eb",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案边界不是实现结论。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文导航。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "核对五个可见性入口的现行导出。"
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "首 token 的真实调用用统计和轨迹测试保护。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "以构件导出检查删除范围，不凭预估行数。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "不相关混合断言应该沿用，仅删除已废弃查询测试。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "验读取器避免构造完整逐成员展开。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "无内部调用不证明外部无需整个工具组。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "不新增替代查询或多做展开以制造空用途。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "扫最终导出与目录并对照生产路径无新展开。"
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "保留时间测试和混合 fixture 的独立断言。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "编译和发布产物要验证模型历史与格式不变。"
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "外部导入影响必须如实报告。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-python-sdk-directional-client.md",
+      "blob": "439a479ac6b279ec01b5b912b09b94c6c343ca32",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed Python scope only."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale navigation."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Confirm SDK current reverse queue and wakeup methods."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Server durability/TS transport not changed by Python role."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Test direction guard before response id matching and remove obsolete types."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Replace harness-only notifications without weakening retained routing coverage."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Generic external reverse use may exist; absence of official SDK method is scope rationale."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Shared TypeScript bidirectionality serves a current consumer."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Static export inventory assures Python client doesn't keep reverse methods."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Simulate server frame sharing pending id and ensure correct sibling/final delivery."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Prompt result must remain enqueue receipt, independent from later completion."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Run installed runtime smoke and TS regression separately."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Hypothetical external runtime loses reverse methods, important compatibility disclosure."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-python-sdk-directional-client.zh.md",
+      "blob": "e6279dbb800485e62e413a9919fd1672a50a8ec0",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Python 提案不替代服务器合同。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "语言选择。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "反向队列和关闭唤醒是否仍在需核对。"
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "持久入队 receipt 和共享 TS 通道保持职责。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "请求 frame 不得参与待处理 response 匹配；删除私有队列后测。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "用实际 fixture 请求替代仅用通知的触发，不删保留覆盖。"
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "外部 generic peer 可能依赖，不能只看 SDK 描述。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "TS 双向服务现有 adapter，超出范围。"
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "扫描 Python 输出和示例不再暴露反向操作。"
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "同 id 反向请求不能唤醒等待方，后续通知/排空仍可用。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "用合成 SDK 队列验证 prompt 仅回入队，不等待轮次完成。"
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "运行安装产物 smoke 和 TypeScript 旧测试。"
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "清楚描述自定义插件的兼容损失。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-retire-app-bin-boot-helpers.md",
+      "blob": "c67013bfae8569d0f750b3c8be5e56c57a2a66aa",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed export contraction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale link."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Verify current helper export and basename substitution in source."
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "Historical exact-symbol counts need re-run at implementation."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Shared-bin reuse rationale helps assess whether convenience still serves real owner."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Path parity test compares all affected fixtures against old valid output."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Compare public boot APIs and remove only dedicated helper-side tests."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "External convenience is useful only if remaining maintenance benefit warrants it."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Layered environment policy isn't equivalent to one optional file read."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Exact-name export/call scan plus selected absolute path fixture."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Test missing dotenv, present file and warning via fixture owner."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Run built entry and shipped profile smoke, not just direct helper unit tests."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Generated catalog and package checks require no compatibility alias."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "External embedders need explicit replacement/compatibility communication."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-retire-app-bin-boot-helpers.zh.md",
+      "blob": "5ef68ff3d8666e8b74d36c50eacbcf5048a4438a",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案状态。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文入口。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "查函数现行是否导出和重放 basename 替换。"
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "十次调用和八个文件是历史统计，重跑搜索。"
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "初始共享设计说明抽出便利函数的理由。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "断言本地 fixture 替换后仍选择原绝对路径。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "保留 boot 和层级环境测试，只删辅助专属测试。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "是否维护外部底层入口取决于已知使用需求。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "分层环境规则与只读一个可选文件语义不同。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "逐项测绝对路径替换和无旧导入。"
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "用户模拟文件缺失、存在和警告保持现行 fixture。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "构件入口 smoke 证明实际装配未变。"
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "文档同步和 build 查无被遗弃的兼容别名。"
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "明确外部低层使用者替代入口。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-retire-prompt-registry-change-event.md",
+      "blob": "80cee5fbad887d64eba96cb432e20e317dc83a8d",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposal contraction not current guarantee."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Language nav."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Check event producer current and actual listeners."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Explicit active preservation promise can't be erased by no local consumers."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Loss for installed/dynamic plugins requires intentional approval."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Tests ensure optional callback for prompt while unaffected registries retain notifications."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Amend exact active promise only; other Remote semantics remain."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Hypothetical dashboards don't automatically justify preserving unused events."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Per-step input reconstruction cannot prove notification compatibility."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Scan source/catalog absence and regenerate event inventory."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Preserve membership, shadowing and HMR tests while retiring event-only cases."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Run composed prompt loop and scoped service integration checks."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Listener veto and push removal both affect external behavior."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-retire-prompt-registry-change-event.zh.md",
+      "blob": "41563c0e9ba0f02b6c0855510a45db1bc51d694b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "尚未交付的收缩。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文导航。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "检查目前事件发送路径与监听者。"
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "已明确保留的承诺不能由仓库搜索自动取消。"
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "安装与动态插件会失去推送需归属审查。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "测作用域层可选回调且其他使用保持不变。"
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "只变所列 Remote 事件承诺，不能扩大撤销。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "未来 dashboard 需证据而非预留复杂度。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "请求重建通过不证明通知兼容。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "生成门禁核对事件导出已移且当前目录正常。"
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "只去通知断言，保留成员、重复、覆盖、释放。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "跑绑定环路和工具/任务/MCP 组合用例。"
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "监听器异常曾改变注册结果，属于可见退化。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-shell-env-key-declarations.md",
+      "blob": "1509d58f1944e11febe6780c1aeabb995a5ede3c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed simplification marker."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale navigation."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Check current registry description requirement and list export."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Generic inspection reachability is real even without static imports."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Enforce readonly key schema and remove description-only exports in build output."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Preserve deterministic ownership, reserved-key validation and scoped cleanup tests."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Completing diagnostics requires real product use before adding API."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Descriptions without any reader are maintenance burden, not execution contract."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "First prove no real diagnostic consumers, including dynamic ecosystem."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Validate duplicate/reserved/conflict/undeclared-output cases and disposal."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Use synthetic maps and assert parity across Bash/PowerShell without exposing any credentials."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Verify registry, Web contributor and generated inspection catalogs."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Loss of enumeration without running resolver is real external behavior change."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-shell-env-key-declarations.zh.md",
+      "blob": "987a53c39883437378b50739c765e23029732e1c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案状态。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文导航。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "核对目前 list 与每键描述是否仍存在。"
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Cordis 间接发现也算实际公开面。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "只读键数组与旧类型移除可做编译检查。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "既有注册/收集、作用域与保留键通过回归。"
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "没有诊断消费者不应额外完成目录能力。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "描述无读取方时是维护负担，不是环境策略内容。"
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "需审计动态/已发布调用，而非固定搜索就删除。"
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "测冲突、重复、保留、未声明输出和释放。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "用假环境表核对两个 shell 映射与不变的凭据处理隔离。"
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "真实集成和生成目录校验需保持。"
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "插件失去无求值枚举能力，属于明确兼容变化。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-trim-session-query-convenience-api.md",
+      "blob": "1a3d558c9be5e16b5e9e84a59a9731b55174114c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed query surface contraction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Chinese link."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Check present four methods and actual supported consumers."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Removing copies and wrappers only warranted if retained seam covers real use."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "API/diff scan can ensure removed methods and orphan types gone."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Literal filter and exact observations hold distinct retained semantics."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Historical query decision routes owner reasoning, not today's export list."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "External migration burden must be weighed against unused internal functions."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Fixture proves literal substring differs from FTS tokenization."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Verify generated and source exports removed without removing retained literal scan."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Consolidated tests cover live precedence, detached values, cancellation and corrupted logs."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Run query/search adapters with synthetic logs and catalog generation."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Dynamic plugins aren't visible to static search; known use needs explicit migration."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/simplification/2026-09-19-trim-session-query-convenience-api.zh.md",
+      "blob": "63c3ae309edee8366eae4d5db10cc59f0b72e843",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案非现行删减证明。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文阅读入口。"
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "查四个出口的当前真实消费。"
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "简化有益需与保留版本覆盖相对照。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "构建产物检查 orphan 类型和四方法不再导出。"
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "保留字面筛选和准确快照语义的理由不能丢。"
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "历史 unified-query 文档说明结构所有权，不是当前 API 清单。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "外部插件更新成本是实际取舍。"
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "对同一 fixture 对比字面子串与 FTS 搜索词元。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "确认提议删除源/生成目录且不破坏保留入口。"
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "用模拟日志检查优先、损坏、取消、冷态与批量标题。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "执行 SQLite/工具/引用组合和目录生成。"
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "静态搜索遗漏动态插件，应明确兼容替代方案。"
+        ]
+      ]
+    }
+  ]
+}

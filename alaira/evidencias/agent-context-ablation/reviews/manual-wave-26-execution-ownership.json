@@ -1,0 +1,316 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-23-environment-transport-process-ownership.md",
+      "blob": "c2d3ec97706a59b0e06ef2ebe8249bcdc2f80169",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Paired locale navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Transport-specific lifecycle complexity is unnecessary without resumable state or cross-connection ownership."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Fake channel test verifies per-connection process ownership, cache reuse and no cross-registration process sharing."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Preserve explicit supersession boundary between transport decisions and unchanged function contracts."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Resident supervision belongs with a provider that has an evidenced requirement, not default protocol."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "One connection-one lifecycle matches retained capabilities; it cannot promise resumability."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Cross-host shared admission risks coupling unrelated connection failures."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Stronger stop guarantees require a provider-specific owner and evidence."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Authentication belongs at the channel boundary; tests must never assume arbitrary peer trust."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Mock two connections and verify process ownership and independent teardown."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Use local benign simulated work for worker teardown and confirm disconnect reporting rather than production termination claims."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Trusting the executor is a deployment decision; realm separation is not authority confinement."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Fault injection verifies uncertain outcome with no retry, rollback claim or resumed state."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-23-environment-transport-process-ownership.zh.md",
+      "blob": "039d0a8c8b6923148a802928304620042998e985",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Paired locale navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Transport-specific lifecycle complexity is unnecessary without resumable state or cross-connection ownership."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Fake channel test verifies per-connection process ownership, cache reuse and no cross-registration process sharing."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Preserve explicit supersession boundary between transport decisions and unchanged function contracts."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Resident supervision belongs with a provider that has an evidenced requirement, not default protocol."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "One connection-one lifecycle matches retained capabilities; it cannot promise resumability."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Cross-host shared admission risks coupling unrelated connection failures."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Stronger stop guarantees require a provider-specific owner and evidence."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Authentication belongs at the channel boundary; tests must never assume arbitrary peer trust."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Mock two connections and verify process ownership and independent teardown."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Use local benign simulated work for worker teardown and confirm disconnect reporting rather than production termination claims."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Trusting the executor is a deployment decision; realm separation is not authority confinement."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Fault injection verifies uncertain outcome with no retry, rollback claim or resumed state."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-26-environment-runner-selects-handle.md",
+      "blob": "d37954205c667b73092eddc262f1ff1f3196565b",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Paired locale navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Definition code identity and environment selection have different ownership, avoiding consumer-side cache copies."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Type plus fake registry test validates per-call handle lookup, result validation, cancellation and same definition across inert targets."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Handler closures remain fixed to definition, so request-local host state still needs explicit per-call ownership."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Registry caching already meets consumer lifetime needs without another tool-owned cache."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "One public form is enough, including callers with fixed handles."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Integration can verify one runner dispatches through different fake environments without map proliferation."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Record definition hash and send count per fake connection after equal definitions."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Compile call sites so environment identity cannot be silently inherited by omission."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-26-environment-runner-selects-handle.zh.md",
+      "blob": "b10e3ea566d0f5f37b8fda04a71820dd6bd93e60",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Paired locale navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Definition code identity and environment selection have different ownership, avoiding consumer-side cache copies."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Type plus fake registry test validates per-call handle lookup, result validation, cancellation and same definition across inert targets."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Handler closures remain fixed to definition, so request-local host state still needs explicit per-call ownership."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Registry caching already meets consumer lifetime needs without another tool-owned cache."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "One public form is enough, including callers with fixed handles."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Integration can verify one runner dispatches through different fake environments without map proliferation."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Record definition hash and send count per fake connection after equal definitions."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Compile call sites so environment identity cannot be silently inherited by omission."
+        ]
+      ]
+    }
+  ]
+}

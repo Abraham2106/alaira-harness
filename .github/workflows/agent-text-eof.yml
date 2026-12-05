@@ -1,0 +1,28 @@
+name: Maintainer agent text
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  final-lf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: 24
+      - name: Check bounded agent entrypoints, final newlines and regressions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node --test scripts/verify-agent-text-eof.test.mjs scripts/verify-agent-entrypoints.test.mjs scripts/verify-alaira-phase-one-help.test.mjs scripts/agent-context-inventory.test.mjs scripts/manual-context-review-queue.test.mjs
+          node scripts/verify-agent-entrypoints.mjs
+          node scripts/verify-agent-text-eof.mjs "$BASE" "$HEAD"
+      - name: Validate semantic review manifests against the pinned source
+        run: |
+          baseline="$(node -p 'require("./scripts/agent-context-eval/preregister.json").base')"
+          node scripts/agent-context-inventory.mjs --rev "$baseline" --require-reviewed-blobs >/dev/null

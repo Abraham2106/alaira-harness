@@ -1,0 +1,2182 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-05-agent-teams.md",
+      "blob": "2056882e737068fb1de462e76cb7af1da0b53457",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented status is the date-scoped record marker."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector points to the paired translation."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Motivation describes historic direct-parent limitations; newer tree communication owns current reachability."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Shared checkout task identity is not a file lock; this is a coordination boundary, not an enforcement promise."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Explicit opt-in and simple-task overhead motivate product composition; mailbox references reflect earlier design."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Verify Team identity from the tree root, no inherited authority after ordinary fork and inbox/task independence."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Typed execution results and compact rendering are checkable separately from root-specific availability and composition."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Lead integration responsibility and durable task ownership survive process-local worker idle/exit; do not infer reassignment."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Base composition and fork identity are delegated to their owning documents rather than duplicated here."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Role checks and caller Team/Session identity can be exercised independently of shared tool descriptions."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Verify historical member records decode and current teammate creation writes no new Team-only membership event."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Historical mailbox decoding can be checked without dispatching or acknowledging old messages."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Verify the current inbox acceptance boundary across live and cold targets without treating it as execution completion."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Task fixtures can assert revisions, role checks, id exhaustion, DAG validity and advisory-only overlap."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "A task mutation must not wake an inbox wait or change ownership during interruption; message routing is separate."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Shared filesystem coordination and re-read/rebase advice do not create guarantees for all write methods."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Explicit caller-owned worktree behavior stays outside Team's same-world actor coordination."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Panel fixtures can verify Lead projection and shared model values without adding another fetch path."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Verify the visible task view retains last-good state on failure and filters tombstones; old roster is not assignment authority."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Test immutable fold on task changes and no publication for legacy mailbox-only events."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Reject a second Team communication authority because task ownership cannot grant routing."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Historical mailbox readability and target inbox acceptance are independent of durable task commits."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Advisory write scope and task ownership cannot provide mutual exclusion or semantic independence."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Automatic worktree would silently choose branch, merge and cleanup policies outside Team scope."
+        ],
+        [
+          69,
+          69,
+          "needs-review",
+          "Default composition rationale remains relevant, but dependency-graph assertion needs checking against current base mounting."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Durable board and single inbox satisfy different ownership needs; in-memory replacement would lose task state."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Compile/schema checks and formatting snapshots can pin declared result shapes and compact rendering."
+        ],
+        [
+          77,
+          77,
+          "needs-review",
+          "Locate and verify current tests before treating coverage claims as evidence."
+        ],
+        [
+          79,
+          79,
+          "code-restatement",
+          "Links identity and waiting to subagent controls; task rules to the tool owner."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Append-only whole snapshots favor inspection over size, pending broader Session retention policy."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Inactivity is not failure; cold-resume latency and non-delivery of historical mail must be understood separately."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Final integration tests/diff review remain necessary despite coordination over the shared checkout."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-05-agent-teams.zh.md",
+      "blob": "3fbb92daf35cb769fc95e03815327f82731bc7c6",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented status is the date-scoped record marker."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector points to the paired translation."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Motivation describes historic direct-parent limitations; newer tree communication owns current reachability."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Shared checkout task identity is not a file lock; this is a coordination boundary, not an enforcement promise."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Explicit opt-in and simple-task overhead motivate product composition; mailbox references reflect earlier design."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Verify Team identity from the tree root, no inherited authority after ordinary fork and inbox/task independence."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Typed execution results and compact rendering are checkable separately from root-specific availability and composition."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Lead integration responsibility and durable task ownership survive process-local worker idle/exit; do not infer reassignment."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Base composition and fork identity are delegated to their owning documents rather than duplicated here."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Role checks and caller Team/Session identity can be exercised independently of shared tool descriptions."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Verify historical member records decode and current teammate creation writes no new Team-only membership event."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Historical mailbox decoding can be checked without dispatching or acknowledging old messages."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Verify the current inbox acceptance boundary across live and cold targets without treating it as execution completion."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Task fixtures can assert revisions, role checks, id exhaustion, DAG validity and advisory-only overlap."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "A task mutation must not wake an inbox wait or change ownership during interruption; message routing is separate."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Shared filesystem coordination and re-read/rebase advice do not create guarantees for all write methods."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Explicit caller-owned worktree behavior stays outside Team's same-world actor coordination."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Panel fixtures can verify Lead projection and shared model values without adding another fetch path."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Verify the visible task view retains last-good state on failure and filters tombstones; old roster is not assignment authority."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Test immutable fold on task changes and no publication for legacy mailbox-only events."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Reject a second Team communication authority because task ownership cannot grant routing."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Historical mailbox readability and target inbox acceptance are independent of durable task commits."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Advisory write scope and task ownership cannot provide mutual exclusion or semantic independence."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Automatic worktree would silently choose branch, merge and cleanup policies outside Team scope."
+        ],
+        [
+          69,
+          69,
+          "needs-review",
+          "Default composition rationale remains relevant, but dependency-graph assertion needs checking against current base mounting."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Durable board and single inbox satisfy different ownership needs; in-memory replacement would lose task state."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Compile/schema checks and formatting snapshots can pin declared result shapes and compact rendering."
+        ],
+        [
+          77,
+          77,
+          "needs-review",
+          "Locate and verify current tests before treating coverage claims as evidence."
+        ],
+        [
+          79,
+          79,
+          "code-restatement",
+          "Links identity and waiting to subagent controls; task rules to the tool owner."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Append-only whole snapshots favor inspection over size, pending broader Session retention policy."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Inactivity is not failure; cold-resume latency and non-delivery of historical mail must be understood separately."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Final integration tests/diff review remain necessary despite coordination over the shared checkout."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-05-context-form-vocabulary.md",
+      "blob": "6577371b6eb291b0319da778bc1eeda74cbb3b83",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels historical decision state."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the alternate language record."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Historical inline-rendering example explains lost line breaks and intermingled producer fields, not current UI behavior."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Identifying producer is distinct from identifying semantic shape, motivating durable metadata across different content kinds."
+        ],
+        [
+          13,
+          13,
+          "needs-review",
+          "Historical comparison says exactly three tool views; confirm current vocabulary before using that count."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Introduces optional ContextForm discriminant independent of producer identity."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Kind identifies producer rather than card selection."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Form identifies information shape and allows one-to-many producer relationships."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Visual styling and collapse state belong to consumers; producer facts must travel without presentation choices."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Fixture can assert file change fields and verbatim model framing render consistently for both baseline and increments."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Verify catalog records expose exact structured published entries and replacement marker without prompt parsing."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Escaping and identity fixtures can compare unescaped stored facts and byte-identical model output independently."
+        ],
+        [
+          30,
+          30,
+          "needs-review",
+          "Migration degradation and digest behavior need verification against current catalog logic before assuming when a tombstone or republish occurs."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Check snapshot sections, empty-marker fallback and retained standalone rendering against synthetic contexts."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Test collapsed notice summary and bounds separately from ordinary goal-domain events."
+        ],
+        [
+          36,
+          36,
+          "needs-review",
+          "Historical relay classification for both subagent sources may not match current distinct manager notice; verify actual producers."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Recall view can verify retained, omitted and truncated metadata precedes body without misrepresenting bounded input."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Malformed-entry fixtures can verify whole-record fallback and actual-rendered form badge."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Historical malformed catalog observation can be tested to skip unreadable producer-specific metadata without failing a step."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Opaque rendering fixtures can assert original line breaks and source field fallback for unknown, absent or invalid form."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Producer-authored context does not require a second host translation registry; tool arguments have different ownership and constraints."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Rejected client producer mapping couples new producers and foreign logs to client releases."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Rejected using kind as form loses producer attribution when several producers share the same shape."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Rejected prompt-text parsing makes rendering drift whenever model-facing wording is edited."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Rejected Markdown rendering would hide framing; structural per-file data is needed first."
+        ],
+        [
+          62,
+          62,
+          "needs-review",
+          "Verify current projection tests cover all named opaque fallback cases rather than relying on historical assertion."
+        ],
+        [
+          63,
+          63,
+          "needs-review",
+          "Verify fixture suite retains all listed render and invalid-entry behaviors."
+        ],
+        [
+          64,
+          64,
+          "needs-review",
+          "Inspect actual skill publication tests to establish coverage of changes and malformed durable data."
+        ],
+        [
+          65,
+          65,
+          "needs-review",
+          "Browser coverage and absence of catalog scenario are historical observations; confirm before using as present test inventory."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "Readability consequence concerns collapsed versus expanded presentation and should be judged in actual UI."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Durable facts and shape are load-bearing; producer scope should not dictate visual treatment."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "A changed wording with identical entries can test catalog identity isolation from presentation text."
+        ],
+        [
+          72,
+          72,
+          "needs-review",
+          "The two-exception producer inventory is date-specific; review current registry and bridge surfaces before treating it as exhaustive."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Compile fixtures can reject notices without summaries and snapshots without sections."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-05-context-form-vocabulary.zh.md",
+      "blob": "d9cada03ce3542d82c347986805637ecd7591ad2",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels historical decision state."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the alternate language record."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Historical inline-rendering example explains lost line breaks and intermingled producer fields, not current UI behavior."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Identifying producer is distinct from identifying semantic shape, motivating durable metadata across different content kinds."
+        ],
+        [
+          13,
+          13,
+          "needs-review",
+          "Historical comparison says exactly three tool views; confirm current vocabulary before using that count."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Introduces optional ContextForm discriminant independent of producer identity."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Kind identifies producer rather than card selection."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Form identifies information shape and allows one-to-many producer relationships."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Visual styling and collapse state belong to consumers; producer facts must travel without presentation choices."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Fixture can assert file change fields and verbatim model framing render consistently for both baseline and increments."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Verify catalog records expose exact structured published entries and replacement marker without prompt parsing."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Escaping and identity fixtures can compare unescaped stored facts and byte-identical model output independently."
+        ],
+        [
+          30,
+          30,
+          "needs-review",
+          "Migration degradation and digest behavior need verification against current catalog logic before assuming when a tombstone or republish occurs."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Check snapshot sections, empty-marker fallback and retained standalone rendering against synthetic contexts."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "Test collapsed notice summary and bounds separately from ordinary goal-domain events."
+        ],
+        [
+          36,
+          36,
+          "needs-review",
+          "Historical relay classification for both subagent sources may not match current distinct manager notice; verify actual producers."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Recall view can verify retained, omitted and truncated metadata precedes body without misrepresenting bounded input."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Malformed-entry fixtures can verify whole-record fallback and actual-rendered form badge."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Historical malformed catalog observation can be tested to skip unreadable producer-specific metadata without failing a step."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Opaque rendering fixtures can assert original line breaks and source field fallback for unknown, absent or invalid form."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Producer-authored context does not require a second host translation registry; tool arguments have different ownership and constraints."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Rejected client producer mapping couples new producers and foreign logs to client releases."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Rejected using kind as form loses producer attribution when several producers share the same shape."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Rejected prompt-text parsing makes rendering drift whenever model-facing wording is edited."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Rejected Markdown rendering would hide framing; structural per-file data is needed first."
+        ],
+        [
+          62,
+          62,
+          "needs-review",
+          "Verify current projection tests cover all named opaque fallback cases rather than relying on historical assertion."
+        ],
+        [
+          63,
+          63,
+          "needs-review",
+          "Verify fixture suite retains all listed render and invalid-entry behaviors."
+        ],
+        [
+          64,
+          64,
+          "needs-review",
+          "Inspect actual skill publication tests to establish coverage of changes and malformed durable data."
+        ],
+        [
+          65,
+          65,
+          "needs-review",
+          "Browser coverage and absence of catalog scenario are historical observations; confirm before using as present test inventory."
+        ],
+        [
+          69,
+          69,
+          "judgment",
+          "Readability consequence concerns collapsed versus expanded presentation and should be judged in actual UI."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Durable facts and shape are load-bearing; producer scope should not dictate visual treatment."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "A changed wording with identical entries can test catalog identity isolation from presentation text."
+        ],
+        [
+          72,
+          72,
+          "needs-review",
+          "The two-exception producer inventory is date-specific; review current registry and bridge surfaces before treating it as exhaustive."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Compile fixtures can reject notices without summaries and snapshots without sections."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-08-windows-acl-restricted-token-sandbox.md",
+      "blob": "6cda3f1970a908640e92f11e7622559ac7f513d8",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker records the feature-note status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the paired record."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical Windows fallback motivates file-effect enforcement; reads, network and visibility are explicitly outside promised scope."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Preserve defense-in-depth, per-invocation isolation and partial enforcement caveats; verify on native systems without reusing demonstrations as operational recipes."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Diagnostics operate under different authority from confined work; recovery artifacts and temporary resource ownership have separate lifetimes."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Repair requires explicit bounded authorization, preservation of existing confinement policy, verifiable effect and recoverable records; do not treat diagnosis as authorization."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "User-writable scripts must not be elevated; failed recovery is not atomic, and operator review owns unresolved permissions."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Alternative identity models carry different read-access and standing mutation tradeoffs; avoid treating this platform rationale as proof of every effect."
+        ],
+        [
+          31,
+          31,
+          "needs-review",
+          "Historical platform version and tier claims must be verified at authoritative sources before relying on them."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "The rejected container design would change ambient reads and require a different permission model."
+        ],
+        [
+          39,
+          39,
+          "needs-review",
+          "Note explicitly says the alternative was not battle-tested, so retain it as decision rationale rather than evidence."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Structured partial limits and persistent mutation costs must remain visible; individual platform behavior needs native verification."
+        ],
+        [
+          47,
+          47,
+          "needs-review",
+          "Named CI and native tests describe claimed evidence; verify actual architecture runs rather than infer coverage from this note."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "Reference delegates shell executor and tool language ownership to earlier decision."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Deletion-confinement note supersedes only the documented delete path; do not generalize it to all isolation scope."
+        ],
+        [
+          57,
+          57,
+          "needs-review",
+          "Compatibility rationale is platform-dependent; confirm current implementation and native startup behavior before treating as fact."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-08-windows-acl-restricted-token-sandbox.zh.md",
+      "blob": "1f2848d31c09953568406cdd47a2d78bf27835d7",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker records the feature-note status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the paired record."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical Windows fallback motivates file-effect enforcement; reads, network and visibility are explicitly outside promised scope."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Preserve defense-in-depth, per-invocation isolation and partial enforcement caveats; verify on native systems without reusing demonstrations as operational recipes."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Localized anchor provides stable navigation to the ACL remediation section."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Diagnostics operate under different authority from confined work; recovery artifacts and temporary resource ownership have separate lifetimes."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Repair requires explicit bounded authorization, preservation of existing confinement policy, verifiable effect and recoverable records; do not treat diagnosis as authorization."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "User-writable scripts must not be elevated; failed recovery is not atomic, and operator review owns unresolved permissions."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Alternative identity models carry different read-access and standing mutation tradeoffs; avoid treating this platform rationale as proof of every effect."
+        ],
+        [
+          32,
+          32,
+          "needs-review",
+          "Historical platform version and tier claims must be verified at authoritative sources before relying on them."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "The rejected container design would change ambient reads and require a different permission model."
+        ],
+        [
+          40,
+          40,
+          "needs-review",
+          "Note explicitly says the alternative was not battle-tested, so retain it as decision rationale rather than evidence."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Structured partial limits and persistent mutation costs must remain visible; individual platform behavior needs native verification."
+        ],
+        [
+          48,
+          48,
+          "needs-review",
+          "Named CI and native tests describe claimed evidence; verify actual architecture runs rather than infer coverage from this note."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "Reference delegates shell executor and tool language ownership to earlier decision."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Deletion-confinement note supersedes only the documented delete path; do not generalize it to all isolation scope."
+        ],
+        [
+          58,
+          58,
+          "needs-review",
+          "Compatibility rationale is platform-dependent; confirm current implementation and native startup behavior before treating as fact."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-24-user-authorized-subagent-model-routes.md",
+      "blob": "cdf13cf485e43dbe5b953d7fcebeda5625ca1b45",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels the decision note."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the matching report."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Reachable adapter routes are not authorized child route choices; authorization should not silently expand with discovery."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Verify one revision-fenced preference write, stable unavailable selections and draft reset on connection generation change."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Exercise live settings at both discovery and execution; absence/disabled should default to exact parent route."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Check execution authorization independently before provider preflight; discovery fixtures distinguish exact lookup and catalog intersection."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Route-field exposure is optional configuration, not authorization; shipped preset behavior should be verified independently."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Reject rendering changing allow-list in fixed schema because it burdens every request and changes prefix behavior."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "UI/discovery filtering is insufficient without executor validation at child start."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Verify explicit disabled state preserves selections and avoids persisting partially synchronized switches and routes."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "User authorizes exact model route; adapter owns compatible effort values rather than a duplicate saved allow-list."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Later decision adopts live preference reads because users need immediate effect; old snapshot rationale is not current policy."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Registry changes alone should not expand authorization under unchanged saved routes."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "A provider failing discovery must not alter saved policy; admissibility and catalog presentation are separate."
+        ],
+        [
+          37,
+          37,
+          "needs-review",
+          "Verify current profile enablement and schema footprint before relying on historical token/composition claims."
+        ],
+        [
+          38,
+          38,
+          "needs-review",
+          "Coverage assertions require locating and running respective unit and assembled Web fixtures."
+        ],
+        [
+          42,
+          42,
+          "code-restatement",
+          "Points to owning reference for arguments, preflight and fork restrictions."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-24-user-authorized-subagent-model-routes.zh.md",
+      "blob": "68acaa5e78f0d73e20bc0ceb9bdfc777f6e64b53",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels the decision note."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the matching report."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Reachable adapter routes are not authorized child route choices; authorization should not silently expand with discovery."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Verify one revision-fenced preference write, stable unavailable selections and draft reset on connection generation change."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Exercise live settings at both discovery and execution; absence/disabled should default to exact parent route."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Check execution authorization independently before provider preflight; discovery fixtures distinguish exact lookup and catalog intersection."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Route-field exposure is optional configuration, not authorization; shipped preset behavior should be verified independently."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Reject rendering changing allow-list in fixed schema because it burdens every request and changes prefix behavior."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "UI/discovery filtering is insufficient without executor validation at child start."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Verify explicit disabled state preserves selections and avoids persisting partially synchronized switches and routes."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "User authorizes exact model route; adapter owns compatible effort values rather than a duplicate saved allow-list."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Later decision adopts live preference reads because users need immediate effect; old snapshot rationale is not current policy."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Registry changes alone should not expand authorization under unchanged saved routes."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "A provider failing discovery must not alter saved policy; admissibility and catalog presentation are separate."
+        ],
+        [
+          37,
+          37,
+          "needs-review",
+          "Verify current profile enablement and schema footprint before relying on historical token/composition claims."
+        ],
+        [
+          38,
+          38,
+          "needs-review",
+          "Coverage assertions require locating and running respective unit and assembled Web fixtures."
+        ],
+        [
+          42,
+          42,
+          "code-restatement",
+          "Points to owning reference for arguments, preflight and fork restrictions."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-15-product-subagent-noninteractive-permissions.md",
+      "blob": "af302dacc9fb2a4db1924ebd358a278e9ccec334",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented status labels the decision."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the paired edition."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Unattended products require explicit Host-owned permission policy; parent tasks cannot raise their own authority."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Infrastructure failure facts must remain separate from child assistant output."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify model schema and start input lack a permission override and each plugin instance pins its deployment selection."
+        ],
+        [
+          19,
+          19,
+          "needs-review",
+          "Check pinned SDK mode compatibility and default before relying on historical names."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Matrix headings separate native mode and behavior."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Markdown divider has no policy meaning."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "A synthetic restricted-mode fixture can assert pending human prompts fail closed."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Test distinction between explicitly approved edits and other unattended requests, without widening authority."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Automatic review remains native product policy and must not be treated as independent authorization."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Verify planning-mode results return a plan without admitting execution transitions."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "The row records a deliberate high-risk deployment exception; do not treat it as an instruction or approve by implication."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Native configuration ownership remains external to the adapter, apart from explicit documented model/mode controls."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Simulated protocol cases can verify decline, cancellation and structured reporting without a live approval queue."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "Historic native release/mapping claims require checking pinned version and app-server contract."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Matrix header distinguishes mode identity, protocol mapping and effective behavior."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Markdown delimiter adds no permission default."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Verify configured unattended refusal while retaining the native sandbox, using a mock transport."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Automatic review is distinct from owner approval and should retain its selected confinement."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Documents an explicitly dangerous setting consequence rather than granting authorization to use it."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Mock unexpected callbacks must be denied without modifying configuration or publishing a dynamic grant."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Exercise safe source selection and UTF-8 truncation boundary, keeping diagnostics separate from model output."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Use synthetic result fixtures to check permission fact ordering, startup refusal, local cancellation and no copying raw or private data into diagnostics."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Presenter tests can compare headline, optional diagnostic and partial output across foreground and Job views."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Ownership matrix distinguishes facts from owners and visible behaviors."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "Table separator carries no lifecycle contract."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Config validator can reject invalid, interactive and unknown choices before startup."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Provider invokes native product policy rather than inventing a second mirrored authority."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Concurrent-run fixtures can verify independent decisions and diagnostics."
+        ],
+        [
+          60,
+          60,
+          "code-restatement",
+          "Shared result boundary owns optional bounded diagnostic, not assistant prose."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Same underlying failure fact should survive either foreground or background presentation."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Verify result settlement and idempotent process-tree cleanup independently."
+        ],
+        [
+          66,
+          66,
+          "needs-review",
+          "Claims about native fixtures and assembled evidence need verification; do not treat historical success as current approval or guarantees."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Ambient native defaults can be interactive; unattended mode is a deployment choice verified before use."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Reject model-authored or per-task permission escalation; authority belongs to profile owner."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "Duplicating native or parent policy would create a second authority and hide actual confinement effects."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "A human interaction path would require separately owned request lifecycle and is outside this design."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Use bounded sanitized diagnostics, not raw product transcript, credentials or stderr."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Scheduling wrapper should not invent a second diagnostic authority for the same result."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "Broader modes remain explicit owner decisions; the note is not approval for live invocation."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Result fixtures can verify the same sanitized output reaches projections without being credited to assistant or exposing sensitive content."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Unsupported persistence, retries and human interaction should not be inferred; diagnostic remains optional."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-15-product-subagent-noninteractive-permissions.zh.md",
+      "blob": "8e5065e6401bb06815f4ff01a51089062e7d57ef",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented status labels the decision."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector links the paired edition."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Unattended products require explicit Host-owned permission policy; parent tasks cannot raise their own authority."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Infrastructure failure facts must remain separate from child assistant output."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Verify model schema and start input lack a permission override and each plugin instance pins its deployment selection."
+        ],
+        [
+          19,
+          19,
+          "needs-review",
+          "Check pinned SDK mode compatibility and default before relying on historical names."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Matrix headings separate native mode and behavior."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Markdown divider has no policy meaning."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "A synthetic restricted-mode fixture can assert pending human prompts fail closed."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Test distinction between explicitly approved edits and other unattended requests, without widening authority."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Automatic review remains native product policy and must not be treated as independent authorization."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Verify planning-mode results return a plan without admitting execution transitions."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "The row records a deliberate high-risk deployment exception; do not treat it as an instruction or approve by implication."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Native configuration ownership remains external to the adapter, apart from explicit documented model/mode controls."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Simulated protocol cases can verify decline, cancellation and structured reporting without a live approval queue."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "Historic native release/mapping claims require checking pinned version and app-server contract."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Matrix header distinguishes mode identity, protocol mapping and effective behavior."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Markdown delimiter adds no permission default."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Verify configured unattended refusal while retaining the native sandbox, using a mock transport."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Automatic review is distinct from owner approval and should retain its selected confinement."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Documents an explicitly dangerous setting consequence rather than granting authorization to use it."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Mock unexpected callbacks must be denied without modifying configuration or publishing a dynamic grant."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Exercise safe source selection and UTF-8 truncation boundary, keeping diagnostics separate from model output."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Use synthetic result fixtures to check permission fact ordering, startup refusal, local cancellation and no copying raw or private data into diagnostics."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Presenter tests can compare headline, optional diagnostic and partial output across foreground and Job views."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Ownership matrix distinguishes facts from owners and visible behaviors."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "Table separator carries no lifecycle contract."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Config validator can reject invalid, interactive and unknown choices before startup."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Provider invokes native product policy rather than inventing a second mirrored authority."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Concurrent-run fixtures can verify independent decisions and diagnostics."
+        ],
+        [
+          60,
+          60,
+          "code-restatement",
+          "Shared result boundary owns optional bounded diagnostic, not assistant prose."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Same underlying failure fact should survive either foreground or background presentation."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Verify result settlement and idempotent process-tree cleanup independently."
+        ],
+        [
+          66,
+          66,
+          "needs-review",
+          "Claims about native fixtures and assembled evidence need verification; do not treat historical success as current approval or guarantees."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Ambient native defaults can be interactive; unattended mode is a deployment choice verified before use."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Reject model-authored or per-task permission escalation; authority belongs to profile owner."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "Duplicating native or parent policy would create a second authority and hide actual confinement effects."
+        ],
+        [
+          76,
+          76,
+          "judgment",
+          "A human interaction path would require separately owned request lifecycle and is outside this design."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Use bounded sanitized diagnostics, not raw product transcript, credentials or stderr."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Scheduling wrapper should not invent a second diagnostic authority for the same result."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "Broader modes remain explicit owner decisions; the note is not approval for live invocation."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Result fixtures can verify the same sanitized output reaches projections without being credited to assistant or exposing sensitive content."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Unsupported persistence, retries and human interaction should not be inferred; diagnostic remains optional."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-26-generic-file-upload.md",
+      "blob": "133312a83c384439c73647193d9c1b4d0b8e0ca3",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels historical feature status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector points to the parallel note."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Historical motivation contrasts generic uploads with existing image attachment and path reference workflows."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Preserve whole-envelope command admission and drafts when introducing generic files; composer handling cannot substitute for executor checks."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Local fixtures can verify streamed bounded processing, atomic staged publication, session-specific receipts and byte-free model handles without touching private files."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Mixed-attachment fixtures can verify ordering, late rejection, receipt retirement, echo dedupe, preserved drafts and child-session refusal."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Rejected project-root storage would make durable references depend on mutable user files and pollute the checkout."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Existing file reader is the intended on-demand access seam; another tool would duplicate it rather than expanding authority."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Rejected eager injection because relevance is unknown and authorized on-demand reads remain auditable."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Lack of aggregate buffering does not settle disk quota or transfer policy; the note rejects current limits as product choice, not safety guarantee."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Embedded FileBlock preserves replay and model visibility without creating an unrelated event vocabulary."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Blanket command refusal would block legitimate command inputs; acceptance stays owned by actual producer."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "A state-changing command does not imply sending visible model input, so generic post-success submission is inappropriate."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Goal rounds can reuse an ordinary logged input without placing binary reference ownership in the goal domain."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Attachment consumption needs explicit producer success, not success of an unrelated control subcommand."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Validate attached content at runtime before handler entry using mock command and Session receipt fixtures."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Dedicated upload service receives explicit Session identity and owns carrier selection rather than adding transfer responsibility to Connection or Session model."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "Retention and size behaviors are consequential and may have changed; verify current store policy before promising permanence or no cap."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Negative environment mapping fixture can assert no-path handles rather than implying cross-environment attachment visibility."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Restart staging fixture can verify completed object does not alone prove a valid Session upload receipt."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Interrupted transfer test can distinguish full retry from absent resumable offsets."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "One-shot stream fixture can verify consumed body cannot be reused and total progress remains unavailable without a length."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Worker generation contract notes dependency-free function and owner-bundled future import path."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Verify command refusal leaves both text and attachment cards available for retry."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Projected path reachability depends on authorized environment mapping; delegation is not new file-access permission."
+        ],
+        [
+          43,
+          43,
+          "needs-review",
+          "Planned completion integration belongs to historical roadmap; check current behavior before stating absent."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Test typed receipt admission, preserved ordering and producer-owned follow-up versus steering separately."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Composer popup interaction should leave attachments and draft until explicit submission or removal."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Negative fixtures can assert pre-handler admission checks and distinguish cancellation/producer rejection after storage."
+        ],
+        [
+          50,
+          50,
+          "needs-review",
+          "Verify the listed streamed-size and assembled coverage against actual pinned fixtures; the note is not test execution evidence."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Link delegates Trajectory count and inspector presentation to its package."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "Link delegates pending-echo retirement and late-inbox suppression to Session Controller."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "Follow-on note owns background queue extension to ordinary draft images."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-08-26-generic-file-upload.zh.md",
+      "blob": "dfc48509c5ee66051bb7f6b703a55b5616b8c379",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented marker labels historical feature status."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Locale selector points to the parallel note."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Historical motivation contrasts generic uploads with existing image attachment and path reference workflows."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Preserve whole-envelope command admission and drafts when introducing generic files; composer handling cannot substitute for executor checks."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Local fixtures can verify streamed bounded processing, atomic staged publication, session-specific receipts and byte-free model handles without touching private files."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Mixed-attachment fixtures can verify ordering, late rejection, receipt retirement, echo dedupe, preserved drafts and child-session refusal."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Rejected project-root storage would make durable references depend on mutable user files and pollute the checkout."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Existing file reader is the intended on-demand access seam; another tool would duplicate it rather than expanding authority."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Rejected eager injection because relevance is unknown and authorized on-demand reads remain auditable."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Lack of aggregate buffering does not settle disk quota or transfer policy; the note rejects current limits as product choice, not safety guarantee."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Embedded FileBlock preserves replay and model visibility without creating an unrelated event vocabulary."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Blanket command refusal would block legitimate command inputs; acceptance stays owned by actual producer."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "A state-changing command does not imply sending visible model input, so generic post-success submission is inappropriate."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Goal rounds can reuse an ordinary logged input without placing binary reference ownership in the goal domain."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Attachment consumption needs explicit producer success, not success of an unrelated control subcommand."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Validate attached content at runtime before handler entry using mock command and Session receipt fixtures."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Dedicated upload service receives explicit Session identity and owns carrier selection rather than adding transfer responsibility to Connection or Session model."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "Retention and size behaviors are consequential and may have changed; verify current store policy before promising permanence or no cap."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Negative environment mapping fixture can assert no-path handles rather than implying cross-environment attachment visibility."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Restart staging fixture can verify completed object does not alone prove a valid Session upload receipt."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Interrupted transfer test can distinguish full retry from absent resumable offsets."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "One-shot stream fixture can verify consumed body cannot be reused and total progress remains unavailable without a length."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Worker generation contract notes dependency-free function and owner-bundled future import path."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Verify command refusal leaves both text and attachment cards available for retry."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Projected path reachability depends on authorized environment mapping; delegation is not new file-access permission."
+        ],
+        [
+          43,
+          43,
+          "needs-review",
+          "Planned completion integration belongs to historical roadmap; check current behavior before stating absent."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Test typed receipt admission, preserved ordering and producer-owned follow-up versus steering separately."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Composer popup interaction should leave attachments and draft until explicit submission or removal."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Negative fixtures can assert pre-handler admission checks and distinguish cancellation/producer rejection after storage."
+        ],
+        [
+          50,
+          50,
+          "needs-review",
+          "Verify the listed streamed-size and assembled coverage against actual pinned fixtures; the note is not test execution evidence."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Link delegates Trajectory count and inspector presentation to its package."
+        ],
+        [
+          56,
+          56,
+          "code-restatement",
+          "Link delegates pending-echo retirement and late-inbox suppression to Session Controller."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "Follow-on note owns background queue extension to ordinary draft images."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4072 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-08-desktop-bundled-runtime-and-external-plugins.md",
+      "blob": "a1aeb68f2dad007ef9efee8538fbadc29ef0a87d",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Synthetic startup and path fixtures can pin preservation, canonical identity, packaging checks and no install on first launch."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Synthetic startup and path fixtures can pin preservation, canonical identity, packaging checks and no install on first launch."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Synthetic startup and path fixtures can pin preservation, canonical identity, packaging checks and no install on first launch."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Synthetic startup and path fixtures can pin preservation, canonical identity, packaging checks and no install on first launch."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-08-desktop-bundled-runtime-and-external-plugins.zh.md",
+      "blob": "73728d1febb9442956dc08a85b8dd278c37e6ff0",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Synthetic startup and path fixtures can pin preservation, canonical identity, packaging checks and no install on first launch."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Synthetic startup and path fixtures can pin preservation, canonical identity, packaging checks and no install on first launch."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "Runtime materialization, file policy, manifests, and shared manager APIs already define these facts."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Synthetic startup and path fixtures can pin preservation, canonical identity, packaging checks and no install on first launch."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Synthetic startup and path fixtures can pin preservation, canonical identity, packaging checks and no install on first launch."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Supersession, layout tradeoffs and references explain release ownership."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-08-desktop-welcome-window-material.md",
+      "blob": "cf30999adb386ba8d01fee524b87eb3fd75df5e9",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Window and generated build configuration and locale integration define current implementation."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Local fake startup state can verify welcome and recovery routing."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Window and generated build configuration and locale integration define current implementation."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Window and generated build configuration and locale integration define current implementation."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Local fake startup state can verify welcome and recovery routing."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-08-desktop-welcome-window-material.zh.md",
+      "blob": "36931583387365abea7170f0e921ff25d00ff328",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Window and generated build configuration and locale integration define current implementation."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Local fake startup state can verify welcome and recovery routing."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Window and generated build configuration and locale integration define current implementation."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Window and generated build configuration and locale integration define current implementation."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Local fake startup state can verify welcome and recovery routing."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Native visual design and rejected interaction choices require product judgment."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-08-document-preview-operations.md",
+      "blob": "ca8ab1619a0145cfdc65395163d64994667a4949",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Resource lifecycle, viewer adapters and document renderer APIs implement the actual split."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Resource lifecycle, viewer adapters and document renderer APIs implement the actual split."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Synthetic addresses can verify resource identity and rejection without opening user files."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Resource lifecycle, viewer adapters and document renderer APIs implement the actual split."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Resource lifecycle, viewer adapters and document renderer APIs implement the actual split."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Resource lifecycle, viewer adapters and document renderer APIs implement the actual split."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-08-document-preview-operations.zh.md",
+      "blob": "16f5e9899b562a620f879e77689bc30f9077d87f",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Resource lifecycle, viewer adapters and document renderer APIs implement the actual split."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Resource lifecycle, viewer adapters and document renderer APIs implement the actual split."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Synthetic addresses can verify resource identity and rejection without opening user files."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Resource lifecycle, viewer adapters and document renderer APIs implement the actual split."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Resource lifecycle, viewer adapters and document renderer APIs implement the actual split."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Resource lifecycle, viewer adapters and document renderer APIs implement the actual split."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Presentation choices, authority scope and rejected rendering mechanisms explain the design limits."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-09-awaited-agent-creation.md",
+      "blob": "1c49baf2065e5b6af8450e1aa8e5d2168ed5073c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Lifecycle event and AgentLoop implementation already encode setup and activity."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Lifecycle event and AgentLoop implementation already encode setup and activity."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Controlled fake listeners can assert retained scope, cancellation, ordered completion and rollback."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Controlled fake listeners can assert retained scope, cancellation, ordered completion and rollback."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-09-awaited-agent-creation.zh.md",
+      "blob": "29b50eefb172b75594f9cd366befd8d2a3fde517",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Lifecycle event and AgentLoop implementation already encode setup and activity."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Lifecycle event and AgentLoop implementation already encode setup and activity."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Controlled fake listeners can assert retained scope, cancellation, ordered completion and rollback."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Controlled fake listeners can assert retained scope, cancellation, ordered completion and rollback."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Lifecycle rationale and alternatives explain the cost of awaiting creation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-09-consumer-owned-startup-strictness.md",
+      "blob": "be4e74897530b478996930af845baba580ded812",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Startup code and profile/browser IDs declare the current audit boundary."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Startup code and profile/browser IDs declare the current audit boundary."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Keyless failure matrices can pin required IDs, throwing config, optional plugin behavior and reconciliation."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Startup code and profile/browser IDs declare the current audit boundary."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Startup code and profile/browser IDs declare the current audit boundary."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Keyless failure matrices can pin required IDs, throwing config, optional plugin behavior and reconciliation."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Keyless failure matrices can pin required IDs, throwing config, optional plugin behavior and reconciliation."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Keyless failure matrices can pin required IDs, throwing config, optional plugin behavior and reconciliation."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Keyless failure matrices can pin required IDs, throwing config, optional plugin behavior and reconciliation."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-09-consumer-owned-startup-strictness.zh.md",
+      "blob": "4287b4aad289b90b9b304bb8f1c8d0d0e7e8503e",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Startup code and profile/browser IDs declare the current audit boundary."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Startup code and profile/browser IDs declare the current audit boundary."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Keyless failure matrices can pin required IDs, throwing config, optional plugin behavior and reconciliation."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Startup code and profile/browser IDs declare the current audit boundary."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Startup code and profile/browser IDs declare the current audit boundary."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Keyless failure matrices can pin required IDs, throwing config, optional plugin behavior and reconciliation."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Keyless failure matrices can pin required IDs, throwing config, optional plugin behavior and reconciliation."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Keyless failure matrices can pin required IDs, throwing config, optional plugin behavior and reconciliation."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Keyless failure matrices can pin required IDs, throwing config, optional plugin behavior and reconciliation."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Product diagnostic and startup-scope choices explain why optional failure does not abort all boot."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-09-deprecate-synchronous-session-event-reads.md",
+      "blob": "a2a86b0d6500269531ca1088738aaa612076bfb4",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "APIs and deprecated JSDoc directly identify obsolete synchronous reads and replacement vocabulary."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "APIs and deprecated JSDoc directly identify obsolete synchronous reads and replacement vocabulary."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Scoped lint and resume fixtures can protect production reads and test exceptions."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "APIs and deprecated JSDoc directly identify obsolete synchronous reads and replacement vocabulary."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Scoped lint and resume fixtures can protect production reads and test exceptions."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Scoped lint and resume fixtures can protect production reads and test exceptions."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-09-deprecate-synchronous-session-event-reads.zh.md",
+      "blob": "38468708a5323b6ebf94377f3cc8f2c86dc95dde",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "APIs and deprecated JSDoc directly identify obsolete synchronous reads and replacement vocabulary."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "APIs and deprecated JSDoc directly identify obsolete synchronous reads and replacement vocabulary."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Scoped lint and resume fixtures can protect production reads and test exceptions."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "APIs and deprecated JSDoc directly identify obsolete synchronous reads and replacement vocabulary."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Scoped lint and resume fixtures can protect production reads and test exceptions."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Scoped lint and resume fixtures can protect production reads and test exceptions."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Historical usage and migration exceptions explain why future callers should use projected state or pages."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-09-producer-owned-message-sources.md",
+      "blob": "83f8cb9368b516b7b6fde8717f9e5f8e9d4f7d4e",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Producer declarations and emitted shapes provide the current source vocabulary."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Synthetic migration and native-admission fixtures can pin source rewriting and invalid historical wrappers."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Synthetic migration and native-admission fixtures can pin source rewriting and invalid historical wrappers."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Producer declarations and emitted shapes provide the current source vocabulary."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Synthetic migration and native-admission fixtures can pin source rewriting and invalid historical wrappers."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-09-producer-owned-message-sources.zh.md",
+      "blob": "f5cdfc48286f7b92883938c8e316a7751580f52c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Producer declarations and emitted shapes provide the current source vocabulary."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Synthetic migration and native-admission fixtures can pin source rewriting and invalid historical wrappers."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Synthetic migration and native-admission fixtures can pin source rewriting and invalid historical wrappers."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Producer declarations and emitted shapes provide the current source vocabulary."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Released wrapper history and rejected approaches explain one-time attribution migration."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Synthetic migration and native-admission fixtures can pin source rewriting and invalid historical wrappers."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-09-profile-resolution-generations.md",
+      "blob": "08aeffa559829b8e66663d7f087628c8cd22c993",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          35,
+          40,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          44,
+          50,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          70,
+          70,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          72,
+          72,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          92,
+          92,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          94,
+          94,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          96,
+          96,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          98,
+          98,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          108,
+          108,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          120,
+          120,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          122,
+          122,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          130,
+          130,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          132,
+          132,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          134,
+          134,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          136,
+          136,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          138,
+          138,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          140,
+          140,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          144,
+          144,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          145,
+          145,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          148,
+          148,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          149,
+          149,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          151,
+          151,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-09-profile-resolution-generations.zh.md",
+      "blob": "cf63626c6acf2d69df1ef691b8fc4e26cce6210c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          35,
+          40,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          44,
+          50,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          70,
+          70,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          72,
+          72,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          92,
+          92,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          94,
+          94,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          96,
+          96,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          98,
+          98,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          108,
+          108,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          120,
+          120,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          122,
+          122,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          130,
+          130,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          132,
+          132,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          134,
+          134,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          136,
+          136,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          138,
+          138,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          140,
+          140,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          144,
+          144,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          145,
+          145,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          148,
+          148,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          149,
+          149,
+          "code-restatement",
+          "Runtime routing code and launcher metadata define generations, precedence, worker snapshots and shared resolvers."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "Local dummy packages and workers can pin root and lookup ordering, transaction publication, stale link identity, and carrier parity."
+        ],
+        [
+          151,
+          151,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Hypothetical layouts, historical benchmark observations and rejected resolution strategies explain immutable routing generations."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-09-workspace-file-read-authority.md",
+      "blob": "686215721ce7ad95ca8aa0d733a24a4e32f7f984",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Design rationale and rejected authority models explain why backend read permission differs from navigation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Design rationale and rejected authority models explain why backend read permission differs from navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Design rationale and rejected authority models explain why backend read permission differs from navigation."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Anonymous synthetic filesystem fixtures can pin backend authorization, workspace navigation containment, and relative-address semantics."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Anonymous synthetic filesystem fixtures can pin backend authorization, workspace navigation containment, and relative-address semantics."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Anonymous synthetic filesystem fixtures can pin backend authorization, workspace navigation containment, and relative-address semantics."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Workspace service and API types already define paging and file checks."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Design rationale and rejected authority models explain why backend read permission differs from navigation."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Design rationale and rejected authority models explain why backend read permission differs from navigation."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Design rationale and rejected authority models explain why backend read permission differs from navigation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-09-workspace-file-read-authority.zh.md",
+      "blob": "40dd1d56d66598e2afd94b51b27eee4c20dc63df",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Design rationale and rejected authority models explain why backend read permission differs from navigation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Design rationale and rejected authority models explain why backend read permission differs from navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Design rationale and rejected authority models explain why backend read permission differs from navigation."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Anonymous synthetic filesystem fixtures can pin backend authorization, workspace navigation containment, and relative-address semantics."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Anonymous synthetic filesystem fixtures can pin backend authorization, workspace navigation containment, and relative-address semantics."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Anonymous synthetic filesystem fixtures can pin backend authorization, workspace navigation containment, and relative-address semantics."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Workspace service and API types already define paging and file checks."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Design rationale and rejected authority models explain why backend read permission differs from navigation."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Design rationale and rejected authority models explain why backend read permission differs from navigation."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Design rationale and rejected authority models explain why backend read permission differs from navigation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-10-component-factories-and-local-slots.md",
+      "blob": "801e77644d9d2c80c4a9f3cad263420d1deda163",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          35,
+          45,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Compile-time and mount fixtures can pin uniqueness, inherited session identity, scope and prop constraints."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Compile-time and mount fixtures can pin uniqueness, inherited session identity, scope and prop constraints."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Compile-time and mount fixtures can pin uniqueness, inherited session identity, scope and prop constraints."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          67,
+          67,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          71,
+          71,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Compile-time and mount fixtures can pin uniqueness, inherited session identity, scope and prop constraints."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Compile-time and mount fixtures can pin uniqueness, inherited session identity, scope and prop constraints."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          95,
+          95,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          103,
+          103,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "Compile-time and mount fixtures can pin uniqueness, inherited session identity, scope and prop constraints."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-10-component-factories-and-local-slots.zh.md",
+      "blob": "3ccd5f01633a1aa4ae830e1ee41243f5d1b65cc5",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          35,
+          45,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Compile-time and mount fixtures can pin uniqueness, inherited session identity, scope and prop constraints."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Compile-time and mount fixtures can pin uniqueness, inherited session identity, scope and prop constraints."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Compile-time and mount fixtures can pin uniqueness, inherited session identity, scope and prop constraints."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          67,
+          67,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          71,
+          71,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Slot types, occurrence APIs and concrete conversation wiring provide the current shape."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Compile-time and mount fixtures can pin uniqueness, inherited session identity, scope and prop constraints."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Compile-time and mount fixtures can pin uniqueness, inherited session identity, scope and prop constraints."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          95,
+          95,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          103,
+          103,
+          "judgment",
+          "Reusable assembly tradeoffs explain the distinct ownership model and rejected routing abstractions."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "Compile-time and mount fixtures can pin uniqueness, inherited session identity, scope and prop constraints."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-10-desktop-web-wrapper.md",
+      "blob": "d2c286c9555435c8c92a68070079ec9d5be1564a",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Shared profile runner, plugin manager and directory selection surfaces define current wiring."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Shared profile runner, plugin manager and directory selection surfaces define current wiring."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Shared profile runner, plugin manager and directory selection surfaces define current wiring."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Local smoke fixtures can assert profile preservation, authenticated delivery and narrow native integration."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Shared profile runner, plugin manager and directory selection surfaces define current wiring."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Local smoke fixtures can assert profile preservation, authenticated delivery and narrow native integration."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-10-desktop-web-wrapper.zh.md",
+      "blob": "dfe352d078e36753ce6999dd663c75acb53b076b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Shared profile runner, plugin manager and directory selection surfaces define current wiring."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Shared profile runner, plugin manager and directory selection surfaces define current wiring."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Shared profile runner, plugin manager and directory selection surfaces define current wiring."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Local smoke fixtures can assert profile preservation, authenticated delivery and narrow native integration."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Shared profile runner, plugin manager and directory selection surfaces define current wiring."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Integration history, ownership rationale and rejected native/backend arrangements are contextual."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Local smoke fixtures can assert profile preservation, authenticated delivery and narrow native integration."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-10-image-offload-events.md",
+      "blob": "1115a66fabef9d2ce1b2ee22bbf13802e680309a",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Synthetic replay can pin repeated image occurrences, durable omission, generation invalidation and atomic rejection."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Synthetic replay can pin repeated image occurrences, durable omission, generation invalidation and atomic rejection."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Synthetic replay can pin repeated image occurrences, durable omission, generation invalidation and atomic rejection."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-10-image-offload-events.zh.md",
+      "blob": "a64c898215bb493d98cb00f293d07a9422300600",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Synthetic replay can pin repeated image occurrences, durable omission, generation invalidation and atomic rejection."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Model budget and rejected representations explain durable per-occurrence selection."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Synthetic replay can pin repeated image occurrences, durable omission, generation invalidation and atomic rejection."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "Recovery registrations, event/selection type and adapter and meter code define the current projection."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Synthetic replay can pin repeated image occurrences, durable omission, generation invalidation and atomic rejection."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-10-public-package-manifest.md",
+      "blob": "4341d99d4e3a577459633ee7dc7d3fccd23e38bf",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Public types, engine fields and consuming readers already give the manifest structure."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Public types, engine fields and consuming readers already give the manifest structure."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Public types, engine fields and consuming readers already give the manifest structure."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Public types, engine fields and consuming readers already give the manifest structure."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Compiler and built NodeNext fixtures can pin identity, exports and optional profile fields."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-10-public-package-manifest.zh.md",
+      "blob": "e4695b1ca7f901e3ffa6e2f3729fa16e476e5117",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Public types, engine fields and consuming readers already give the manifest structure."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Public types, engine fields and consuming readers already give the manifest structure."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Public types, engine fields and consuming readers already give the manifest structure."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Public types, engine fields and consuming readers already give the manifest structure."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Manifest rationale and rejected metadata placements explain consumer-specific validation."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Compiler and built NodeNext fixtures can pin identity, exports and optional profile fields."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-11-plugin-owned-message-projections.md",
+      "blob": "739d27644bea4bfc887c666d7fecfb03d9b82ee1",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Definition type, generation marker and registrations declare the required pure projection."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Definition type, generation marker and registrations declare the required pure projection."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Definition type, generation marker and registrations declare the required pure projection."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Definition type, generation marker and registrations declare the required pure projection."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Definition type, generation marker and registrations declare the required pure projection."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Synthetic restore and fork tests can verify missing interpreter handling and atomic application."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-11-plugin-owned-message-projections.zh.md",
+      "blob": "74c85825bf9609deecfbad2fb8c039e04277d290",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Definition type, generation marker and registrations declare the required pure projection."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Definition type, generation marker and registrations declare the required pure projection."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Definition type, generation marker and registrations declare the required pure projection."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Definition type, generation marker and registrations declare the required pure projection."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Image-history rationale and rejected alternate owners explain detached and live use of one interpreter."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Definition type, generation marker and registrations declare the required pure projection."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Synthetic restore and fork tests can verify missing interpreter handling and atomic application."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-11-posix-ssh-runtime.md",
+      "blob": "3bd1c340d158709826ab7cbd5d724cb151a23ec1",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Provider API, helper installation format, bounded result types and target matrix encode current contract."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Provider API, helper installation format, bounded result types and target matrix encode current contract."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Provider API, helper installation format, bounded result types and target matrix encode current contract."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Provider API, helper installation format, bounded result types and target matrix encode current contract."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Provider API, helper installation format, bounded result types and target matrix encode current contract."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Provider API, helper installation format, bounded result types and target matrix encode current contract."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-11-posix-ssh-runtime.zh.md",
+      "blob": "5ad2d3c471db5759c3cba0770579b37ce2438353",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Provider API, helper installation format, bounded result types and target matrix encode current contract."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Provider API, helper installation format, bounded result types and target matrix encode current contract."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Provider API, helper installation format, bounded result types and target matrix encode current contract."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Provider API, helper installation format, bounded result types and target matrix encode current contract."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Provider API, helper installation format, bounded result types and target matrix encode current contract."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Provider API, helper installation format, bounded result types and target matrix encode current contract."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Safe isolated synthetic fixtures can verify peer identity, readiness integrity, stream isolation, bounds, confinement and disconnect cleanup."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Capability scope, rejected transport options and reconnect tradeoffs explain why lifecycles remain separate."
+        ]
+      ]
+    }
+  ]
+}

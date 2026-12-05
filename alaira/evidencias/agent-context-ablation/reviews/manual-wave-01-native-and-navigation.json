@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "path": "docs/AGENTS.md",
+      "blob": "ed55da172134e21c6a0bd4f18bfedf4a572c1609",
+      "claims": [[54, 54, "judgment", "This introduces the escalation sequence for a failed documentation budget. CI detects overage but cannot choose between moving, shortening, or justifying a higher ceiling."]]
+    },
+    {
+      "path": "docs/testing.md",
+      "blob": "3c6051ba6b006c3563b88e56640f1792e6337bcd",
+      "claims": [[3, 3, "judgment", "This is the English/Chinese edition switch, not an executable test rule. Keep the reader navigation on both versions."]]
+    },
+    {
+      "path": "packages/client/AGENTS.md",
+      "blob": "d004cfd831d908b6939b9570dca6bae18746a137",
+      "claims": [[90, 90, "mechanically-enforceable", "This explicit compatibility anchor serves inbound links to hand-written package roots. The Markdown link check can prove those links still resolve; retain the anchor unless references are updated."]]
+    },
+    {
+      "path": "native/system/docs/architecture.md",
+      "blob": "7c258752a3cf181bfac627c1b02f058b68341c52",
+      "claims": [
+        [3, 3, "judgment", "The two capabilities are visible in the entry package exports, but who owns policy and the session lifecycle is an important architecture decision. Preserve the ownership distinction."],
+        [7, 7, "code-restatement", "Entry and per-platform package manifests are authoritative for version, OS, and CPU; prebuilds.json is the payload inventory and avoids a second concrete matrix in prose."],
+        [9, 9, "mechanically-enforceable", "The entry manifest gives the exact subpaths and flock.ts owns lazy loading. A package-entry smoke without installed native payload can check import availability independently of operation availability."],
+        [13, 13, "mechanically-enforceable", "The launcher kind is declared in the platform prebuild manifest; launcher tests own the claim that unsupported enforcement does not start the child. Preserve the fail-closed contract rather than treating existence as a successful probe."],
+        [15, 15, "mechanically-enforceable", "N-API version appears in build.ts and prebuilds.json. The callback, errno, and completion lifecycle are native binding behavior; retain the error/lifetime contract until each behavior is tested, not merely because N-API 8 is pinned."],
+        [17, 17, "judgment", "The caller keeping its descriptor open is a cross-layer ownership obligation, not something a Node type can guarantee. Native non-ownership can be tested separately."],
+        [19, 19, "mechanically-enforceable", "The JSONL lease uses platform-specific implementations; the worker has an explicit flock proxy. Source and platform tests can establish selection and teardown without duplicating all wrapper details."],
+        [23, 23, "code-restatement", "The native build script, compatibility matrix generator, platform manifests, and Alpine jobs specify the actual host build and Node versions. Update those sources instead of restating their numbers here."],
+        [25, 25, "mechanically-enforceable", "Platform prepack invokes the binary checker and the release workflow invokes verify-packed-install. Importing or installing the package is not itself a native build; keep the release checks as the executable evidence."]
+      ]
+    }
+  ]
+}

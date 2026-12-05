@@ -1,0 +1,778 @@
+{
+  "files": [
+    {
+      "path": "docs/defensive-patterns/conversation-and-session.md",
+      "blob": "de9f4e8f07962e4ea781234b6c320d8f44c05fec",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language navigation, not a runtime or review restriction; keep if the bilingual guide remains."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Scopes this guide to Session readers and renderers and names its two domain references. Useful orientation rather than a prescribed execution path."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Single-owner derivation limits contradictory views; choosing what counts as Session-derived computation still needs domain review."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "A focused regression can compare a component’s published projection read versus a second request during render, but known entry points do not prove every client follows this rule."
+        ],
+        [
+          12,
+          12,
+          "code-restatement",
+          "packages/session/session-projection/src/index.ts defines ProjectionDefinition’s fold state, wire view, and registration interfaces."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "The registry rejects inconsistent versions, but currently accepts nonnegative versions including 0; a starting-version convention and old-checkpoint suffix/full-replay equivalence are separate testable policies."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "The domain expert decides whether reduced computation still covers required state; performance measurements alone cannot grant that approval."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Distinguishing a display-only placeholder from a result that commits behavior requires interpreting each caller's responsibility."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Introduces the positive illustration; it claims no particular component already implements it."
+        ],
+        [
+          19,
+          34,
+          "mechanically-enforceable",
+          "Illustrated publication and render-position subscription can be made a UI integration fixture, but the sample identifiers are not an existing shipped module."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Introduces the independently updated client value as a design anti-pattern; depends on whether the extra read represents the same authority."
+        ],
+        [
+          38,
+          46,
+          "mechanically-enforceable",
+          "A local render test can detect a second source request and divergence when the official projection updates; the illustrative block is not an executable production test."
+        ],
+        [
+          48,
+          48,
+          "needs-review",
+          "Contradictory copies are plausible, but the blanket claim that no version check can establish current state is not shown for all possible protocols."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Keeps expensive full reads explicit rather than triggered by client cache size. Equivalence and caller ownership must be decided before applying a fallback policy."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "For named listing paths, a regression can assert a cache miss is surfaced rather than silently reading the full journal; the guide itself does not enforce every call path."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "The calling feature must decide what unknown/stale means. The absence of a size exception is policy, not proof that every caller is correctly implemented."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Client/host division is intentional; a host-owned recovery read is not evidence that a client fallback is acceptable."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Introduces the explicit miss-state example, not a promise about all listing code."
+        ],
+        [
+          60,
+          71,
+          "mechanically-enforceable",
+          "A discriminated cached/unknown result is a typed design candidate. The block is ignore-check, so it is not proof of a checked source type."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "Lead-in distinguishes an ordinary list rendering from a separate user-requested cold retrieval."
+        ],
+        [
+          75,
+          81,
+          "mechanically-enforceable",
+          "Test that a cache miss does not call the full-loader dependency on the listing path; no need to transplant the illustrative anti-pattern."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "A failed-cache fixture with counted journal opens can quantify the foreground regression. No repository-wide timing result is present here."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "ClientSessionReference exists in packages/api/session-controller/src/client/sessions/service.ts. Auditing all holders and in-flight work through reclamation remains a path-specific behavioral check."
+        ],
+        [
+          89,
+          89,
+          "mechanically-enforceable",
+          "A lifecycle matrix of retained/unretained and settling/idle work can test the reclaim predicate and balanced releases."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "Distinguishes predicate enforcement from a manually audited release trigger; do not certify release coverage merely from the predicate."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "SessionReference lifecycle contract is defined under api/session-controller/src/client/contract and implemented in sessions/service.ts; durable message references are a different domain type."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Positive-example framing describes acquire/use/dispose ownership, not a fact about an existing Sidebar view."
+        ],
+        [
+          95,
+          108,
+          "mechanically-enforceable",
+          "Test scope exits and rejected readiness with a balanced retain/release count; the illustrative class is not an installed lifecycle check."
+        ],
+        [
+          110,
+          110,
+          "judgment",
+          "Explains why invisible ownership defeats reclamation accounting without asserting an existing offender."
+        ],
+        [
+          112,
+          124,
+          "mechanically-enforceable",
+          "A component integration fixture can test that session ownership is revealed to retain/release accounting, without recreating an anti-pattern in production."
+        ],
+        [
+          126,
+          126,
+          "needs-review",
+          "Possible missed future state and invisible ownership are consequences of the example. The projected non-reclamation of every new state is not an empirically established guarantee."
+        ],
+        [
+          130,
+          130,
+          "needs-review",
+          "The stated character cutoff and 16 MB retention depend on V8 internals and object lifetime; no pinned-engine measurement here substantiates the numerical example."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "A heap-isolated negative control with an otherwise unreferenced source can test the retention property using matched payload sizes and explicit GC."
+        ],
+        [
+          133,
+          133,
+          "needs-review",
+          "Text origin and lifetime influence copying, but guarantees that named string operations always do or do not keep storage require engine-version evidence and distinct tests."
+        ],
+        [
+          134,
+          134,
+          "judgment",
+          "Ownership decision puts copying where the excerpt’s origin is known rather than forcing copies for every Session value."
+        ],
+        [
+          136,
+          136,
+          "code-restatement",
+          "packages/fs/tool-fs/src/read-render.ts explicitly handles the slice case before returning a line."
+        ],
+        [
+          138,
+          140,
+          "code-restatement",
+          "The same scoped copy expression appears in packages/fs/tool-fs/src/read-render.ts and need not be a second authoritative snippet."
+        ],
+        [
+          142,
+          142,
+          "needs-review",
+          "A sliced representation can keep a parent alive; the lead-in's unconditional phrasing needs a pinned heap observation to be empirical."
+        ],
+        [
+          144,
+          146,
+          "mechanically-enforceable",
+          "The illustrative unchanged value is a suitable heap-test negative control, not a measurement repeated by this review."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "Conversation assembler/assembly code and publication types own the mechanisms; per-chunk complexity and actual frame cost warrant workload-count and batching probes."
+        ],
+        [
+          152,
+          152,
+          "mechanically-enforceable",
+          "Count touched nodes and published frames while emitting fixed chunks; report complexity for the changed path rather than assume a universal bound."
+        ],
+        [
+          153,
+          153,
+          "judgment",
+          "Judgment concerns cadence in the actual publication path. A term in a diff is not alone proof of a streaming regression."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "A streaming fixture can reject immediate delta publication and observe incremental work; no global checker is evidenced here."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Distinguish structural/terminal change from a high-frequency delta before treating a publication as forbidden."
+        ],
+        [
+          157,
+          157,
+          "judgment",
+          "Introduces the coalescing example as a design demonstration, not a reported production benchmark."
+        ],
+        [
+          159,
+          169,
+          "mechanically-enforceable",
+          "One changed subtree and coalesced publication are independent assertions for a streaming negative/positive fixture."
+        ],
+        [
+          171,
+          171,
+          "judgment",
+          "Lead-in explains that two separate costs appear in the example; does not identify a live occurrence."
+        ],
+        [
+          173,
+          178,
+          "mechanically-enforceable",
+          "A test can detect full rebuilds and per-chunk publication by counting operations, without making the illustrative anti-pattern executable."
+        ],
+        [
+          180,
+          180,
+          "mechanically-enforceable",
+          "A pinned frame-budget benchmark can test this claimed causal cost; no timings or device baseline supplied."
+        ],
+        [
+          184,
+          184,
+          "judgment",
+          "Business versus infrastructure placement is a domain boundary; exact enum/group types belong in conversation-nodes/process-groups.ts and its contract."
+        ],
+        [
+          186,
+          186,
+          "judgment",
+          "The reviewer has to decide whether a field/level/semantic change serves one feature or a valid general grouping capability."
+        ],
+        [
+          187,
+          187,
+          "judgment",
+          "Explains why per-feature exceptions would impose cost and shape changes on unrelated consumers; not a standalone classifier."
+        ],
+        [
+          188,
+          188,
+          "mechanically-enforceable",
+          "The placement vocabulary can be typed and all variants covered by group tests; a semantic decision is still needed for each new placement."
+        ],
+        [
+          189,
+          189,
+          "judgment",
+          "Domain-owner review is an authorization boundary; a typed enum does not decide who may approve an infrastructure change."
+        ],
+        [
+          191,
+          191,
+          "judgment",
+          "Example framing separates selecting a business meaning from projecting a placement value."
+        ],
+        [
+          193,
+          203,
+          "mechanically-enforceable",
+          "A typed placement API and focused tests can exercise caller-owned selection independently of infrastructure grouping."
+        ],
+        [
+          205,
+          205,
+          "judgment",
+          "Introduces a business-specific grouping example; recognizing business semantics still requires review."
+        ],
+        [
+          207,
+          213,
+          "judgment",
+          "A semantic anti-pattern illustration, not executable proof of an unauthorized production case. Keep only as an optional explanation if necessary."
+        ],
+        [
+          215,
+          215,
+          "judgment",
+          "Explains the cross-consumer cost of one feature’s grouping meaning; review requires knowing who consumes the group structure."
+        ],
+        [
+          219,
+          219,
+          "judgment",
+          "Shared seats and registration preserve generic dispatch; deciding whether an edit is business-specific is a domain judgment, not a syntax check."
+        ],
+        [
+          221,
+          221,
+          "judgment",
+          "This review trigger requires interpreting a field or traversal change in context; not every change to a shared seat is business-specific."
+        ],
+        [
+          222,
+          222,
+          "code-restatement",
+          "ui-chat/src/client/contract/chat-nodes.ts provides the extensible ChatNodeDataMap and contract/slots.ts describes the kind registration surface."
+        ],
+        [
+          223,
+          223,
+          "judgment",
+          "Ownership changes across common accessibility, ordering or virtualization should not be rejected as feature-specific automatically."
+        ],
+        [
+          224,
+          224,
+          "judgment",
+          "Maintainer confirmation is a human exception decision, not something successful render tests supply."
+        ],
+        [
+          226,
+          226,
+          "judgment",
+          "Introduces the extension example and tells the reader which shared component should remain unchanged."
+        ],
+        [
+          228,
+          240,
+          "mechanically-enforceable",
+          "Typechecking a contributed node kind plus a fixture that renders the registered contribution exercises the intended extension surface."
+        ],
+        [
+          242,
+          242,
+          "judgment",
+          "Lead-in contrasts a shared component with its feature-specific provider; no assertion of a real regression."
+        ],
+        [
+          244,
+          249,
+          "judgment",
+          "Illustration of policy ownership, not a measured production defect or code that needs to be reproduced."
+        ],
+        [
+          251,
+          251,
+          "judgment",
+          "Consequence concerns future coupling among features and therefore needs architectural review rather than deterministic parsing."
+        ],
+        [
+          255,
+          255,
+          "judgment",
+          "Determining whether a renderer is generic, a business-specific extension, or an inline fallback requires reviewing the feature goal and ownership."
+        ],
+        [
+          257,
+          257,
+          "judgment",
+          "A feature-specific input or style rule is suspicious in common Markdown infrastructure, but branch syntax alone is not a meaningful predicate."
+        ],
+        [
+          258,
+          258,
+          "code-restatement",
+          "The existing registration and renderer interfaces are documented in packages/client/ui-renderer/README.md; keep design guidance separate from the access syntax."
+        ],
+        [
+          259,
+          259,
+          "mechanically-enforceable",
+          "A module-boundary check can reject private cross-package imports, and a render fixture can check published fallback use; no evidence in this line of universal enforcement."
+        ],
+        [
+          260,
+          260,
+          "judgment",
+          "Host/contributor division of position, cleanup and actions depends on lifecycle ownership of the feature."
+        ],
+        [
+          261,
+          261,
+          "code-restatement",
+          "ui-chat/src/client/chat/ReasoningContent.tsx selects supplied labels or defaults and uses compact rendering; no field-level merge."
+        ],
+        [
+          262,
+          262,
+          "judgment",
+          "Choosing whether syntax or performance applies to all Markdown consumers is a scope judgment."
+        ],
+        [
+          263,
+          263,
+          "judgment",
+          "The relevant domain expert decides an exception; API compatibility cannot replace that decision."
+        ],
+        [
+          265,
+          265,
+          "judgment",
+          "Introduces the single-seat plus official Factory path to illustrate responsibility, not a claim of every plugin."
+        ],
+        [
+          267,
+          283,
+          "mechanically-enforceable",
+          "Component-slot and default-content interaction is independently render-testable, as in ui-chat/tests/reasoning-content.client.spec.tsx."
+        ],
+        [
+          285,
+          285,
+          "judgment",
+          "Context for the anti-pattern; which behavior is “business” requires domain understanding."
+        ],
+        [
+          287,
+          295,
+          "judgment",
+          "This is a pedagogical rendering counterexample, not an executable acceptance fixture or evidence of a live problem."
+        ],
+        [
+          297,
+          297,
+          "judgment",
+          "Rationale for keeping the common renderer measurable in isolation; actual performance effects still need a separate measurement."
+        ],
+        [
+          301,
+          301,
+          "judgment",
+          "Deciding if a field represents universal user-message semantics or feature metadata cannot be proved by typecheck alone."
+        ],
+        [
+          303,
+          303,
+          "judgment",
+          "Names and branches are cues for review, not decisive automated classification of business ownership."
+        ],
+        [
+          304,
+          304,
+          "code-restatement",
+          "packages/llm/llm/src/message.ts defines declaration-merge extensible MessageSourceMap and derived MessageSource."
+        ],
+        [
+          305,
+          305,
+          "judgment",
+          "Whether attachments, quotes or edit state are genuinely generic depends on established product semantics."
+        ],
+        [
+          306,
+          306,
+          "judgment",
+          "An exception requires the domain owner's decision rather than a runtime permission inferred from code."
+        ],
+        [
+          308,
+          308,
+          "judgment",
+          "Narrative lead-in shows where producer metadata belongs; not a claim a particular source kind is deployed."
+        ],
+        [
+          310,
+          322,
+          "mechanically-enforceable",
+          "A type-level fixture can prove an added source kind flows through createUserMessage without widening the common model."
+        ],
+        [
+          324,
+          324,
+          "judgment",
+          "Explains the anti-pattern, not a claim about an existing deployed field."
+        ],
+        [
+          326,
+          334,
+          "judgment",
+          "Illustration of a cross-consumer design burden, not proof of a real defect or a command to replicate it."
+        ],
+        [
+          336,
+          336,
+          "judgment",
+          "Future branching and consumer ripple are architectural consequences, not an established performance measurement."
+        ]
+      ]
+    },
+    {
+      "path": "docs/defensive-patterns/remote-and-api.md",
+      "blob": "d79fa0309d20bb02488e197e028b7a39b7fdedef",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Translation navigation only; no API requirement."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Scope and reviewer roadmap, plus navigation to actual API call semantics. Keep only where it helps find the appropriate owner."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Domain boundaries cannot be inferred from endpoint count. The service ownership decision remains architectural even when decorator registration is checked."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Review the owner of the capability, not just the method location. packages/subagent/subagent/src/index.ts illustrates a separate service but does not define all boundaries."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Recognizing common ownership versus a distinct stream/projection protocol is a domain decision; avoid enforcing a rule that splits cohesive helpers."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Explicit human escalation for contested ownership; a single caller and a green build do not settle it."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Generator output and registrations can verify that concrete methods are exposed under an owning namespace, while the selection of that namespace still needs review."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "packages/subagent/subagent/src/index.ts already illustrates a dedicated TypertRemoteService owner. The introduction need not be an additional authority for the example."
+        ],
+        [
+          18,
+          32,
+          "mechanically-enforceable",
+          "A generator compile fixture can check service registration for the positive example. The ignore-check sample is not a tracked implementation of subagent behavior."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Introduces a brittle ownership arrangement; not evidence it exists in the live repository."
+        ],
+        [
+          36,
+          41,
+          "judgment",
+          "Pedagogical counterexample about unrelated capability owners, not executable proof or encouragement to copy it."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Explains architectural coupling across domains. The particular policy, pagination and event interactions require owner review."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Generator, codec and Gateway allow separate compatibility and authorization regression predicates, but no checker can infer all touched resources or domain ownership from this paragraph."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Whether a method performs the discrete capability or simply hides another owner calls for implementation review; trivial delegation detection risks false positives."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Generated TypertClientRemote consistency can be compared in a compile-time fixture; duplicated handwritten client declarations require a separately scoped check."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "packages/api/gateway/src/index.ts and types.ts document the Gateway result boundary and stream mode; generated contract behavior belongs to typert/protocol and generator, not duplicate prose."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "A typed baseline or external contract manifest can flag removed shipped names. Renames still need an explicit compatibility decision."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Defensive coverage for declared resources, resolved aggregates and authoritative caller identity can be added with focused authorization tests. The document is not proof of complete coverage; do not use caller wire inputs as authority."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Remote registration distinguishes exposed methods from ordinary service methods; packages/typert/protocol and registry define the mechanism."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Public compatibility exceptions are a domain-owner authorization decision, not a passing-codec or test inference."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Introduces three positive examples with separate purposes; it does not establish that every live client uses generated types."
+        ],
+        [
+          59,
+          71,
+          "mechanically-enforceable",
+          "Build a generated-contract fixture that checks the typed alias and method exposure together. This ignored snippet does not prove the SessionController has exactly this shape."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "Explains that drift, compatibility breakage and unchecked decoding are distinct failure classes, not a present test result."
+        ],
+        [
+          75,
+          79,
+          "mechanically-enforceable",
+          "Use separate harmless contract checks for generated-map drift, shipped names and codec ownership; do not replay the anti-pattern in a live endpoint."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "A preexisting-client contract test and result codec fixture can substantiate compatibility claims. The paragraph alone does not demonstrate any shipped client broke."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Feature ownership and generic orchestration are architectural judgments, not a package-name or branch-count rule."
+        ],
+        [
+          87,
+          87,
+          "needs-review",
+          "The example's business-condition criterion is semantic, and the numeric package/file census is version-bound. Recompute from the pinned tree before citing; do not treat the numbers as policy."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Generic session, storage and transport concerns stay at the orchestration layer; determine shared semantics before treating a call as improper aggregation."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Independent-package review asks why the feature owner cannot hold the rule. Static checks do not authorize an exception."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "Proposed relocation relies on mapping ownership and an existing registry seam. Not every generic helper should be moved."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Introduces one projected-value pattern; not a statement every controller already consumes this particular value."
+        ],
+        [
+          94,
+          108,
+          "mechanically-enforceable",
+          "A projection registration/consumption fixture can test generic orchestration independently of its feature. Example is an ignored illustrative snippet, not a live harness action."
+        ],
+        [
+          110,
+          110,
+          "judgment",
+          "Lead-in separates shared orchestration from feature decision placement; no claim a specific controller already violates it."
+        ],
+        [
+          112,
+          115,
+          "judgment",
+          "Example architecture anti-pattern, not an executable experiment or evidence the live controller behaves this way."
+        ],
+        [
+          117,
+          117,
+          "judgment",
+          "Maintainer rationale for one source of feature semantics. Counting files alone cannot establish ownership or duplication."
+        ]
+      ]
+    }
+  ]
+}

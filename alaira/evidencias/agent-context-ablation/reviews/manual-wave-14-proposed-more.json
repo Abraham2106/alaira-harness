@@ -1,0 +1,2836 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/proposed/architecture/2026-09-10-session-developer-transition.md",
+      "blob": "cde78cbc2005435c48c823b2902da5e9e129d131",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed status distinguishes migration advice from shipped policy."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Chinese translation link is navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Developers must choose entry point based on branch maturity, not future names."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Service/logic/provider division is the useful mental model behind the migration."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Stage table headings add no instruction."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Markdown table separator only."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Current branch types override intended releases."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Compile compatibility fixtures using old constructors alongside migrated typed signatures."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Graph and integration can check exclusive live-registry ownership and no retained handles in Agent or plugins."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Verify ordinary feature dependencies exclude storage interface; provider contract tests accept either reader/writer role."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Scan deprecated internal aliases and test enqueue/projection ownership after later phases."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Provider interchangeability is architecture goal rather than claimed progress."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Integration can verify create/fork/lookup resolve same live registry identity via service."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Type and alternate implementation fixtures can catch consumer assumptions about concrete maps/arrays."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Backend format and physical I/O scope distinct from feature-specific derived read ownership."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Shared provider contract and dependency checks catch provider-name branching."
+        ],
+        [
+          30,
+          30,
+          "needs-review",
+          "Need current-release check before banning names Stage 5 has not removed."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Branch/release evidence and accurate labeling need reviewer judgment."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Adopting plugin dependency versus retaining legacy external compatibility is scope-specific."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Explicit pseudocode caveat prevents copying unavailable stage methods."
+        ],
+        [
+          39,
+          76,
+          "needs-review",
+          "Sketch requires authoritative current declarations before using as executable examples."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Reading order introduces decision motivation rather than actionable check."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Target protocols and current branch facts have different authorities."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Stage-order review protects against backporting later changes inadvertently."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Choosing one consumer without mixing lifecycle changes is review discipline."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Validate gates and typed handoff manifest with exact commit, target, gap and removal condition."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Migration cannot wait passively while new concrete dependencies accumulate."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "Remove temporary entries only after external use evidence and decision."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "Confirm both new typed service path and legacy external compatibility compile."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "Graph gate ordinary plugins' imports of providers with explicit exceptions."
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Track old consumer and removal condition in typed deprecation inventory plus tests."
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "Discoverability of safe contribution depends on developer understanding, not tool checks alone."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Avoid API from wrong stage and excessive logical facade growth through ownership review."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/architecture/2026-09-10-session-developer-transition.zh.md",
+      "blob": "a20cb8d4ef0c10fe0abfe25c7189d2f0eb43333c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案标签区分迁移说明和已发行为。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文链接是导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "开发者按 branch 选择接口，不能靠目标草案反推当前。"
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "逻辑对象、服务与提供方的层次是理解迁移的关键。"
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "阶段表头无独立规则。"
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "表格分行只排版。"
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "master 以现行 API 为准，未合并不能代表发布。"
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "编译测试同时覆盖新类型与旧外部入口。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "查职责图和存储挂接测试，确保插件不保留句柄。"
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "通过接口和 provider 套件区分 reader/writer 与普通消费者。"
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "静态扫描桥接别名并验证实时入队及投影归属。"
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "组合根允许替换 provider 是目标方向而非当前保证。"
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "集成测试可检查服务的查建/恢复/列举保持唯一实例入口。"
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "用替代假实现测试消费者不访问具体数组或 Map。"
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "物理 I/O 和领域搜索/统计属于不同责任。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "共享契约套件及模块方向门禁可以约束提供方注册。"
+        ],
+        [
+          30,
+          30,
+          "needs-review",
+          "禁用旧名字前须核对阶段状态及外部公开接口。"
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "区分 current、target、兼容的判断基于发布证据。"
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "插件依赖与兼容窗口选择不适合无条件禁用旧 API。"
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "目标片段应明确提示以分支声明为准。"
+        ],
+        [
+          39,
+          76,
+          "needs-review",
+          "伪代码需要跟真实类型做对照后再考虑升级示例。"
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "迁移的第一步理解解耦目标，是读者导航。"
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "目标协议与当前 subsystem 文档不是同一事实源。"
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "避免仅看最后阶段就改动上游兼容性，属评审次序。"
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "选择具体消费者以及把失败次序拆开是迁移项目判断。"
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "交接可要求结构化记录和可复跑 check 与准确提交。"
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "推迟所有迁移会扩大现有耦合，解释不接受的方式。"
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "双接口保留需证据并有明确移除决策。"
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "用源码兼容测试和服务消费 fixture 并行验证。"
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "依赖门可限制普通插件的具体 provider 导入。"
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "合同记录追踪旧调用、移除条件与测试引用。"
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "是否容易定位安全任务应从贡献者实际使用判断。"
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "目标分支与逻辑边界需要人判断，避免新大对象。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/architecture/2026-09-10-session-refactor-faq.md",
+      "blob": "cae6dbaaf0354836c34d1414da16f7b274da382e",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposal FAQ is not live API."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Translation link navigates reading."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Need distinguish naming transition, stable ownership and draft progress."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Compatibility collision motivates transitional LogicalSession name."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Logical identity and events differ from storage/listing/publication execution."
+        ],
+        [
+          21,
+          21,
+          "needs-review",
+          "Verify current deprecated exports and Stage 1 consumer guarantees against branch."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Service supplies live identity; storage is physical protocol, keep FAQ distinction."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Projection is derivative read model and not the durable source of truth."
+        ],
+        [
+          33,
+          33,
+          "needs-review",
+          "Confirm exact query/statistics APIs actually shipped before taking already-covers literally."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Released-format fixtures can demonstrate unchanged disk/start behavior and derived-index rebuild."
+        ],
+        [
+          41,
+          41,
+          "needs-review",
+          "Draft completeness and extraction status are historical and need verification."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Reading and choosing bounded migration is contribution judgment."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Rename deferred while concrete class still coexists."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Runtime naming reserved for active work is architecture dictionary decision."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Keeping FAQ separate avoids mixing navigation with normative protocol."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "New readers explaining five roles is content usefulness, not executable rule."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Whether to eventually rename Session requires postmigration review."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Direct links to authority avoid duplicating full protocol."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Refresh FAQ against current code and tests when status changes."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/architecture/2026-09-10-session-refactor-faq.zh.md",
+      "blob": "b0d5099250d439a133ca80b6f555d78541906367",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "草案 FAQ 不是已发布规范。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文入口用于导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "FAQ 的价值在于区分临时命名、职责和阶段。"
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "旧具体名称冲突是采用 LogicalSession 的缘由。"
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "逻辑事件/身份与物理目录、发布和列举责任分开。"
+        ],
+        [
+          21,
+          21,
+          "needs-review",
+          "阶段一入口与内部调用现状需要查当前 branch。"
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "活实例从 service 获取，storage 只提供物理持久化能力。"
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "投影能重建且非写入/恢复权威。"
+        ],
+        [
+          33,
+          33,
+          "needs-review",
+          "统一 query 的具体统计与读取承诺要查已发源。"
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "用合成旧版本 fixture 对照磁盘格式、首次打开及索引重建。"
+        ],
+        [
+          41,
+          41,
+          "needs-review",
+          "草稿和实际已完成阶段不能只凭文字。"
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "选有限迁移任务且不同时改写耐久约定是评审判断。"
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "旧实现仍共存时不提前收回 Session 名称。"
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Runtime 命名体现主动运行与取消职责，而非被动对象。"
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "FAQ 与正式协议保持分开以免掩盖义务。"
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "读者能否描述职责是编辑效果，不是 CI。"
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "迁移完成后再决定最终名字。"
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "答案指向单一规范来源以避免漂移。"
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "状态变化时核对事实而非复用 FAQ 草案。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/architecture/2026-09-14-composer-model-and-draft-editor.md",
+      "blob": "3f66ab2c73da0a8f66bf43a821cbe5f85363867a",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposal is not current API."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Translation navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Shared draft versus editor instance identity is core ownership rationale."
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "Verify described combined shell still matches source."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test one attachment upload owner and ordinary skill text insertion."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Editor isolation scope is independent of session activity policy."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Distinguish mechanical and behavior PRs by preserved intent."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Coverage check can show extracted files execute with no placeholder APIs."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Extraction table headings only."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Markdown divider."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Runtime path ownership inspectable in module graph once extracted."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Snapshot text-area DOM with no attach rail or wrapper changes."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Real view binding tests cover focus, keymap and wheel ordering."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Editor-specific type module directly owns actual extracted declarations."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Count document drop effect registration and disposal through original mount."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Assert single editor/projector and guards remain shell-owned."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Trace span guard, node edit and dispatch ordering across failure cases."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "DOM/ref and effect ordering regressions can be snapshot/integration tested."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Import/export graph and source types own actual moved interfaces."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Count shell/editor creation, reuse and teardown by exact Session."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Contract fixtures pin Lexical undo, node identity and revision behavior."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Compare public APIs, event payloads and Host output untouched."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Characterize attachment selection/preview, submit timing and restore."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Verify no behavior-stage fix slipped into mechanical drop/picker extraction."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Diff gate can reject changed fixture/assertion and snapshot content."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Mechanical scope check can flag path, CSS and dependency churn."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Outcomes table headers."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Table separator."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Extracted module responsibilities visible in source import boundaries."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Draft editor must not own submit/upload policy."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Distinct Session drafts remain independent during re-extraction."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "One Session reuses owner and no duplicate upload requests."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Explicitly defer separate editor instances in mechanical phase."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Separate file locations do not imply independent IME or undo behavior."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Reserve multi-view routing to behavior change."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Avoid mixing structural refactors with behavior evidence."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "If prerequisite is needed, separate it rather than enlarging semantic review."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Import graph guards Session Controller against Lexical/editor dependency."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "State table headings."
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Table delimiter."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "Two mounted widgets prove semantic draft edits propagate through one owner."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Concurrent submits can verify one settlement and one attachment ordering."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Other view should retain active upload after one unmounts."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Distinct editors keep independent root, composition and selection."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Route dialog/focus response only to original view, even after disposal."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "Session Controller source already owns history/running/queue."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Typed props and graph boundaries exclude DOM from model and services from editor."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Roundtrip text/newline/reference across private node mapping with stable semantic IDs."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Exercise revision and loopback echo avoidance under crossed editor edits."
+        ],
+        [
+          90,
+          90,
+          "mechanically-enforceable",
+          "Browser IME case covers concurrent external edit, clear and teardown plus Undo."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Explicit origin token prevents late UI action and duplicate drop."
+        ],
+        [
+          94,
+          94,
+          "judgment",
+          "Retaining text draft does not imply structural/file persistence or cross-browser collaboration."
+        ],
+        [
+          98,
+          98,
+          "judgment",
+          "Rename alone doesn't justify a mechanical phase."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "Fixture can show shared editor can't maintain two roots independently."
+        ],
+        [
+          102,
+          102,
+          "judgment",
+          "Independent drafts violate desired shared session contract and split submission authority."
+        ],
+        [
+          104,
+          104,
+          "judgment",
+          "Changing authoritative state or drop count isn't mechanical extraction."
+        ],
+        [
+          108,
+          108,
+          "mechanically-enforceable",
+          "Golden behavior assertions and hook/DOM effect traces validate phase one unchanged."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Two mounted real-editor regression matrix exercises shared content and independence."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Test ref attachment and nested update/history cleanup relative order."
+        ],
+        [
+          116,
+          116,
+          "judgment",
+          "Explain why file separation is not state isolation until behavior phase."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/architecture/2026-09-14-composer-model-and-draft-editor.zh.md",
+      "blob": "aa040b0fa68961d4d5884d73791c4986b8bfab50",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案不能当现行接口。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "同一草稿需共享，但编辑实例不共享 DOM。"
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "核对现行 shell 和 InputBar 是否还混合所列职责。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "验证附件上传只有一个 owner、skill 插入普通文本。"
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "编辑隔离与活跃会话策略范围不同。"
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "机械移动和行为改动需分开评审。"
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "覆盖率或组装可证明提取模块已实际运行。"
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "提取表头为排版。"
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "分隔无要求。"
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "runtime 路径上的 editor 资源归代码实际模块。"
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "核对 JSX 内容及 DOM 不增包装和附件栏。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "绑定层可测试滚轮、focus、picker 和键盘效果。"
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "提取的类型由真实 contract 模块维护。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "注册和清理 document drop 应保留 effect 次序。"
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "回归断言 editor 映射不克隆且 shell 仍控制提交。"
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "测 span、phase、节点替换、dispatch 和失败恢复时点。"
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "对比原 DOM、refs 和 hook effect 执行次序。"
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "实际声明与重导出图决定类型位置。"
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "测 InputHub 单 Session 创建、复用和结束次数不变。"
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "固定撤销、节点身份和 revision 规则。"
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "对比公开接口与持久/Host 输出。"
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "保留选择、上传时序、图片预览及取消恢复。"
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "机械阶段不应改变重复 drop 和单 picker 可观察行为。"
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "检查测试 diff 仅允许类型导入而不重写样本。"
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "CI 可检查未搬文件、依赖、CSS 或 renderer scope。"
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "结果表头。"
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "纯表分隔。"
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "节点、呈现和绑定职责由实际模块结构确定。"
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "提交与附件不能让 editor 自行接管。"
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "单独 Session 状态互相独立可验证。"
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "同一 Session 不为另视图复制附件上传任务。"
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "标明独立编辑器未实施，避免把代码抽取当完成。"
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "位移不能替代独立 IME、选择与历史实现。"
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "picker/focus/drop 多视图安排属于后期。"
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "行为变更保留边界，避免顺手重命名混淆证据。"
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "需要机械前置就单独实现而非并在行为 PR。"
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "静态约束 Session Controller 不导入 Lexical 和草稿 UI。"
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "状态所有权表头。"
+        ],
+        [
+          74,
+          74,
+          "code-restatement",
+          "Markdown 表线。"
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "两处挂载编辑发布到同一个语义草稿源。"
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "多视图提交只结算一次，附件顺序一致。"
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "卸载一处不撤销共同上传对象与资源。"
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "两套 root、selection 和 IME 不相互解绑。"
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "菜单和焦点只能路由到发起窗口。"
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "既有 Session Controller 源管理日志和运行队列。"
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "模型和 editor 接口限制 DOM 和服务对象跨界。"
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "往返合成 chip 和换行，验证稳定语义 id 不依赖 NodeKey。"
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "避免编辑回声，测试旧 revision 丢弃。"
+        ],
+        [
+          90,
+          90,
+          "mechanically-enforceable",
+          "用真实 IME 组合和撤销回归检查跨视图改变。"
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "发起 token 失效时迟到对话结果不能转给其他视图。"
+        ],
+        [
+          94,
+          94,
+          "judgment",
+          "保持 text 恢复不顺带把文件和跨浏览器编辑承诺持久。"
+        ],
+        [
+          98,
+          98,
+          "judgment",
+          "改名不能单独达成行为准备。"
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "两根挂同一 editor 的用例可验证独立性问题。"
+        ],
+        [
+          102,
+          102,
+          "judgment",
+          "独立草稿会破坏共享及发送所有权，不是等价架构。"
+        ],
+        [
+          104,
+          104,
+          "judgment",
+          "权威状态、undo 与 drop 约束需行为评审而非机械。"
+        ],
+        [
+          108,
+          108,
+          "mechanically-enforceable",
+          "检查方法次序、清理、现有挂载和持久输出。"
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "两份挂载可验文字、引用、附件、IME、撤销和继续工作。"
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "ref 和 history 清理需要原顺序的直接测试。"
+        ],
+        [
+          116,
+          116,
+          "judgment",
+          "阶段一局限保留，不能用目录位置来推断视图隔离。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/architecture/2026-09-20-unified-typert-remote-metadata.md",
+      "blob": "c99fd9effd16ec87df2e9ca6102057d187b68426",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Draft status bounds downstream migration claims."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Locale navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Offline tooling needs descriptive metadata without Host authority."
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "Verify retirement of source delivery flags and inventory against current packages."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Independent compiler faces motivate generation, not source duplication."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Export table headings only."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Markdown table separator."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Test Loader loads ordinary local contribution and validates descriptors."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Verify built Remote export aliases and registry mounting honor declared identity."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Distinguish Client-local schemas from Host Remote shape via build fixture."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Two fake contexts must not share registration state."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Generator/factory code owns one method spec and package export location."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Check instance construction performs no codec/projection work."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Test strict and normal policies separately with declared object fields and named envelope."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Count each lazy selector/parser/projection call and ensure only successful factory outputs cache."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Compile exact endpoint types at typed index and narrow dynamic descriptors without casts."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Fault injection distinguishes supported schema failure from unexpected exceptions without losing parser."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Incomplete downstream integration is release scope limitation."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Build offline direct import without Cordis plus registration-based same descriptor parity."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Test strict prebuilt startup and deliberately limited fallback separately."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Simulate late local registration to ensure strict startup waits rather than trusting hasSeen."
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "Historical downstream counts are not current inventory evidence."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Consumer table headings."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Table separator."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Real built browser/Node fixtures can assert ordinary mount once per context."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Offline help must perform no connection and use strict parsing before selection."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "MCP fixture separates list metadata from fake live call and keeps owner envelope."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Native tool fixture validates registration output schema and same-process dispatch."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Independent adapter compiles typed method import without Registry coupling."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Fake adapter tests cover current selection, completed attachment args and restricted activation defaults."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Historical examples must be clearly marked removed, not copied as runnable API."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Compare owned business signature while Loader owns generated registration."
+        ],
+        [
+          69,
+          84,
+          "needs-review",
+          "Migration examples intentionally mix retired and current APIs; extract only real current fixture."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Mount ordinary remote artifact once in actual consumer context."
+        ],
+        [
+          88,
+          98,
+          "mechanically-enforceable",
+          "Compile built unary and stream invocation including typed signals."
+        ],
+        [
+          100,
+          100,
+          "judgment",
+          "Alternative metadata selection routes are not simultaneous required setup."
+        ],
+        [
+          102,
+          106,
+          "code-restatement",
+          "Old source-export snippet is superseded by current artifacts."
+        ],
+        [
+          108,
+          117,
+          "mechanically-enforceable",
+          "Offline registry fixture checks strict selected descriptor without networking."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "Dispose fiber and verify registration withdrawal; selection never mutates descriptors."
+        ],
+        [
+          121,
+          121,
+          "mechanically-enforceable",
+          "Test local target/attachment resolution precedes typed parse/dispatch."
+        ],
+        [
+          123,
+          130,
+          "mechanically-enforceable",
+          "Typed fixture rejects misuse of stream endpoint as unary and preserves output parsing."
+        ],
+        [
+          132,
+          132,
+          "judgment",
+          "Tool selection requirements belong to consumer, not generator policy."
+        ],
+        [
+          134,
+          144,
+          "mechanically-enforceable",
+          "Selected-tool validation fixture should reject missing description/input projection without blocking general generation."
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "MCP listing performs no connection, invocation preserves envelopes and output parsing."
+        ],
+        [
+          148,
+          148,
+          "mechanically-enforceable",
+          "Compare native local descriptor selection and strict parse without duplicated schema."
+        ],
+        [
+          150,
+          152,
+          "code-restatement",
+          "Direct controller call example mirrors existing method signature."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "Prove independent typed index usage compiles with no registry."
+        ],
+        [
+          156,
+          161,
+          "mechanically-enforceable",
+          "Build artifact scoped fake invocation verifies direct parse/invoke typing."
+        ],
+        [
+          163,
+          163,
+          "code-restatement",
+          "Actual package scripts and prebuild gate own command sequence."
+        ],
+        [
+          165,
+          168,
+          "code-restatement",
+          "Shell example duplicates project launch/build invocations."
+        ],
+        [
+          172,
+          172,
+          "judgment",
+          "Remove committed source delivery because one prebuild path meets offline needs."
+        ],
+        [
+          173,
+          173,
+          "judgment",
+          "One descriptor identity avoids redundant method and result schema facts."
+        ],
+        [
+          174,
+          174,
+          "judgment",
+          "Mandatory registry would add unusable lifecycle for external standalone readers."
+        ],
+        [
+          175,
+          175,
+          "judgment",
+          "Fallback designed for subset and not erased strict metadata."
+        ],
+        [
+          176,
+          176,
+          "judgment",
+          "Single build-time compiler owner avoids hand-authored schema drift."
+        ],
+        [
+          180,
+          180,
+          "mechanically-enforceable",
+          "Assert static endpoint count/identity across compiler faces and validate stream/binary types."
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "Test Loader registration touches no lazy parser or schema factories."
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "Parameter test matrix covers nested strictness, dictionary exceptions and extra names."
+        ],
+        [
+          183,
+          183,
+          "mechanically-enforceable",
+          "Dependency graph checks no Zod runtime in protocol and zero-arg parser rejects extra values."
+        ],
+        [
+          184,
+          184,
+          "mechanically-enforceable",
+          "Fault-test atomic registration, identity aliasing and scoped withdrawal."
+        ],
+        [
+          185,
+          185,
+          "mechanically-enforceable",
+          "Missing optional docs/schema keeps code generation intact but excludes selected tools."
+        ],
+        [
+          186,
+          186,
+          "mechanically-enforceable",
+          "Prove withdrawn strict descriptor doesn't reopen fallback."
+        ],
+        [
+          187,
+          187,
+          "mechanically-enforceable",
+          "Build freshness and graph gates ensure no old source exports or stale declarations."
+        ],
+        [
+          191,
+          191,
+          "judgment",
+          "Distinguish metadata completeness from product adoption and explicit-prebuild tradeoff."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/architecture/2026-09-20-unified-typert-remote-metadata.zh.md",
+      "blob": "9370060e1ee8b9677bb08072416e873fde09bf98",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案未宣称下游迁移已完成。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文链接供导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "离线发现与运行调用的职责和权限应区分。"
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "核对源码 flag、提交文件和导出是否已从现行路径移除。"
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "共享模型与独立编译面解释生成交叉声明的理由。"
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "导出表头。"
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Markdown 表分隔。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Loader fixture 测 Host 本地贡献加载及校验。"
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "普通 remote 导出、默认值与方法实例身份可对照。"
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Client-local 编译 fixture 不应误挂 Host Remote 投影。"
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "模拟两个上下文，注册结果不得共享状态。"
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "生成器与工厂源码定义静态 spec 数量及入口。"
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "验证类构造不构造 parser 或 schema。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "测 normal/strict 选项含嵌套对象和具名词封套。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "计数惰性求值与独立成功缓存，勿合并错误。"
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "动态描述符只提供窄类型；精确类型走索引并由编译断言。"
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "可选投影失败不能取消 parser 和说明，非专用错误穿透。"
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "未迁移下游留作后续范围。"
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "测无 Cordis 离线导入和现有 registry 路径得到同一业务描述。"
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "分开验证预构建严格启动和有限 fallback 方法。"
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "首次注册前严格 Host 仍不得接收需要 metadata 的调用。"
+        ],
+        [
+          51,
+          51,
+          "needs-review",
+          "#4111 统计属历史快照，核对现行消费方而非作为清单。"
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "消费方表列名。"
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "表格线无行为。"
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "实际 Browser/Node 产物测普通入口及只挂载一次。"
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "CLI help 离线、strict parse 在目标发现前可用。"
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "MCP 离线列表与实际调用应保持独立，保留工具封套。"
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "本地方法元数据与 output.schema 联合测试原生工具边界。"
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "编译独立适配器无需 Registry 的 typed 索引使用。"
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "测选会话、附件准备后仍使用严格视图，覆盖受限激活。"
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "旧 API 的历史片段不能被当现行 runnable 代码。"
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "注册分离后保持原业务签名，由 Loader 持有注册。"
+        ],
+        [
+          69,
+          84,
+          "needs-review",
+          "历史与现行示例混合，需先区分接口版本。"
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "实际调用上下文仅挂载普通 remote 产物一次。"
+        ],
+        [
+          88,
+          98,
+          "mechanically-enforceable",
+          "构建 unary 与 stream 参数、返回和取消类型测试。"
+        ],
+        [
+          100,
+          100,
+          "judgment",
+          "离线查找途径是备选项，不能按两份同时注册理解。"
+        ],
+        [
+          102,
+          106,
+          "code-restatement",
+          "旧源码查找片段已不是维护权威。"
+        ],
+        [
+          108,
+          117,
+          "mechanically-enforceable",
+          "无连接 fixture 验 profile 元数据注册与严格读取。"
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "纤程释放撤销注册，选择操作不更改描述符。"
+        ],
+        [
+          121,
+          121,
+          "mechanically-enforceable",
+          "模拟解析必须在 session 选择和附件准备之后。"
+        ],
+        [
+          123,
+          130,
+          "mechanically-enforceable",
+          "一元适配测试拒绝 stream 版本并作结构化输入校验。"
+        ],
+        [
+          132,
+          132,
+          "judgment",
+          "工具必需说明/schema 属于消费方选择策略。"
+        ],
+        [
+          134,
+          144,
+          "mechanically-enforceable",
+          "缺工具说明或受支持 schema 的候选应拒绝，仍能正常生成。"
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "离线 list 不向后端发送请求，fake call 保留封套并解析。"
+        ],
+        [
+          148,
+          148,
+          "mechanically-enforceable",
+          "原生工具通过本地 descriptor 收窄和严格视图，避免复制 schema。"
+        ],
+        [
+          150,
+          152,
+          "code-restatement",
+          "直调 controller 的短片段复述源码签名。"
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "独立 typed 索引可编译且不依赖 Registry。"
+        ],
+        [
+          156,
+          161,
+          "mechanically-enforceable",
+          "用生成产物 fake invoke 验输入与结果的类型。"
+        ],
+        [
+          163,
+          163,
+          "code-restatement",
+          "严格启动使用的项目命令由源码 scripts 维护。"
+        ],
+        [
+          165,
+          168,
+          "code-restatement",
+          "构建和源码启动命令不是新的合同。"
+        ],
+        [
+          172,
+          172,
+          "judgment",
+          "不提交模型生成源码以免重复维护和发布。"
+        ],
+        [
+          173,
+          173,
+          "judgment",
+          "同一 descriptor 持有校验与调用身份，避免两表漂移。"
+        ],
+        [
+          174,
+          174,
+          "judgment",
+          "不强迫 standalone 导入依赖注册生命周期。"
+        ],
+        [
+          175,
+          175,
+          "judgment",
+          "fallback 不是严格元数据替代物。"
+        ],
+        [
+          176,
+          176,
+          "judgment",
+          "构建期提取而非手写 schema 或运行期 TS 是依赖决策。"
+        ],
+        [
+          180,
+          180,
+          "mechanically-enforceable",
+          "检查每端点一份 spec、索引引用一致和跨面流/二进制类型。"
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "测静态 Loader 验证不调用惰性 parser 或投影。"
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "对严格和普通 codec 测未知具名参数及字典边界。"
+        ],
+        [
+          183,
+          183,
+          "mechanically-enforceable",
+          "扫协议依赖，测无参输入拒绝额外字段与实际 profile prebuild。"
+        ],
+        [
+          184,
+          184,
+          "mechanically-enforceable",
+          "注册、撤销、identity 与失败原子性用独立测试。"
+        ],
+        [
+          185,
+          185,
+          "mechanically-enforceable",
+          "可选元数据缺失不阻断生成，但选择工具必须拒绝。"
+        ],
+        [
+          186,
+          186,
+          "mechanically-enforceable",
+          "严格 descriptor 撤销不静默回退，分 lane 验证。"
+        ],
+        [
+          187,
+          187,
+          "mechanically-enforceable",
+          "检查源码不读陈旧生成产物、build 声明真实输入。"
+        ],
+        [
+          191,
+          191,
+          "judgment",
+          "包组合迁移不能从生成元数据推断，显式 prebuild 是取舍。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/architecture/2026-09-29-session-migration-follow-redirect.md",
+      "blob": "282722f2eb53d2f93e5c23a5b845ff9e9f8075be",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed state marks waiting UX not shipped promise."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Chinese link is navigation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Migration progress shouldn't share sequence or model-visible history authority."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Exercise typed redirect reference, progress and return to same request without arbitrary navigation."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Client fixture renders migration/failure, preserves loaded pages and declares history ready only on valid snapshot."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Assert shared progress, isolated waiter cancellation and no rollback of committed generations."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Existing endpoints need distinct regression matrix for automatic versus explicit preparation."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Choosing read-result retention or write publication changes user semantics and must be decided before implementation."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "One operation owns progress; don't require shared global control."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Journal test can enforce snapshot first and adapter filtering separate migration frames."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Only recoverable harmless reads replay; committed effects require explicit ownership consideration."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Record real phase text then snapshot and failure without retry loop."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Concurrent observers see one migration and stale attempt signals cannot win."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Evict transient cache in synthetic fixture and ensure resumption doesn't redo migration."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Unknown totals render indeterminate; measure responsiveness independently."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Existing create/search, fork/catalog policies need separate compatibility cases."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Retention/cancel and scheduling solve distinct risks; progress isn't evidence of responsive Host."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/architecture/2026-09-29-session-migration-follow-redirect.zh.md",
+      "blob": "5dbc213167f935150285f2af71bbbc5864dd152f",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案不代表已实现跳转体验。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文入口用于导航。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "进度不是可持久会话事件，也不与模型历史争序号。"
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "测类型化业务跳转、相同目标回读且拒绝任意目标。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "UI fixture 验迁移阶段、失败原因、显式重试与历史读取保留。"
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "模拟多等待者、后来加入及一个退出后仍保持共享任务。"
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "自动路径与显式准备路径分别跑回归。"
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "选择等待只读结果或新 generation 发布会改变完成语义，须先定。"
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "单操作拥有进度，不引入全局同步作为默认。"
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "验通用 journal 只收正常历史，snapshot-first 不变。"
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "不安全副作用不能随重定向自动重播，需限制到读取。"
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "UI 观察真实阶段再就绪；失败不触发无限重试。"
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "并发重新附加与退出不污染同任务状态，旧尝试变更忽略。"
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "在测试中淘汰临时缓存也不重新迁移，已发布不回滚。"
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "未知总量不编造百分比，独立测轻请求延迟。"
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "为各类接口准备独立兼容 fixture。"
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "不把进度显示等同于可响应性，保活与取消职责必须决定。"
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/architecture/2026-10-09-cordis-cleanup-dependency-lifetimes.md",
+      "blob": "86111905d866ec0c0071db1b620f64823be0cc0f",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed findings do not claim shipped fixes."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Language switch for reader."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Controlled promise fixture can prove a final disposer awaiting consumers doesn't keep sibling resource alive."
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "Check current Cordis unload implementation and skill severity policy before relying on historical assessment."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Paused accepted work must preserve completion dependencies until settled, while new work is rejected."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Distinguish dated focused audit from implementation status and other lifecycle rules."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Compose fake final persistence observer and tracker withdrawal to test actual dependency sequence."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Verify a synthetic final session suffix stays routed and durable despite root shutdown."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Graceful versus abrupt-loss guarantee deliberately changes policy; owner approval required."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Fixture DomainFacility close with blocked accepted consumer commit under teardown."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Restart simulated Schedule after a final commit and assert completed occurrence isn't redelivered."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Focused in-memory finding doesn't establish complete product restart consequence."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Simulate authorization update and operation-owned observer lifetime with dummy records."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Fault test callback unload while mock store completes; result should match commit."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Distinguish accepted queued operation from new admission when closing mock credential provider."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Synthetic helper fixture can probe teardown ordering without any external host."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Mock remote request carrier retains owned cleanup capabilities until consumers settle."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Measure provider cleanup-effect order in owned temp-directory fixture with mocked permissions."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Verify temporary resources survive until fake confined child fully settles before cleanup."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Mock ACL validates timing, not native platform access."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Early removal of admission visibility is not permission to remove observers needed to finish."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Audit sweep describes method and coverage, not proof of no other faults."
+        ],
+        [
+          65,
+          65,
+          "needs-review",
+          "These exclusions need current-source checks; historically disproven paths aren't forever impossible."
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "Partial policy overlap doesn't remove authority for other lifetime or format choices."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Reproduce reversed registration with controlled promises to show simultaneous teardown doesn't ensure completion ordering."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "Global serialization risks deadlocks; use locally justified order."
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "Crash repair is different from graceful finishing; suppressing failures is not equivalent."
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "Independent ownership fixes needn't wait for broad Session redesign."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "Regression matrix pauses real synthetic consumer last-use and awaits teardown, asserts retained then disposed."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Compare exact emitted suffix between in-memory state and recovered test history at shutdown/reload."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Interleave fixture flush and Schedule commit, then restart and confirm no normal redelivery."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Fake credential commit outcome and queue exercise preserve success through cleanup and reject new writes."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "In isolated test adapter, assert owned child/PTY quiescence before request resource release; no real external process needed."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Native Windows CI can check temp-object cleanup only after owned sandbox process exits using test fixture."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Documentation owner and exact changed visible behavior need review; format/snapshots can be tested."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Controlled test cleanup must release barriers on assertions and report bounded teardown timing."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Clarify limited reproduction and missing integration evidence before claiming full fixed behavior."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/proposed/architecture/2026-10-09-cordis-cleanup-dependency-lifetimes.zh.md",
+      "blob": "8b779d84cc2d1abe8c082383ec58d6b5a14db11e",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "提案标签区分发现与已交付修复。"
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "英文导航。"
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "用同级受控 disposer 证明等待最终释放不保证资源仍可用。"
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "核对当前 Cordis 语义和 P0 措辞是否未变。"
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "测拒绝新工作后，旧消费者终结期间保留资源和侦听器。"
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "历史审查范围只针对清理依赖，不能视其他规则为覆盖。"
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "用假 tracker 和可观测监听器检测持久路径卸载先后。"
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "根关闭时的最后合成事件应进入 writer，重开对比。"
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "允许突然终止损失不等于优雅关闭可丢尾部；改变合同需单列。"
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "域设施的接受中写入在 close 之前须可完成，故障 fixture 可验。"
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "模拟 Schedule drain 与 flush 后提交，重启不重复完成提醒。"
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "局部复现只证明提前关闭，非完整 Schedule 后果。"
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "用假 store 验提交观察器的寿命归属。"
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "dispose 与成功写入交错时结果应反映实际存储。"
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "队列中的已接纳任务与新准入需要两种不同卸载行为断言。"
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "模拟 helper 和 carrier 验 teardown 不应对外请求真实主机。"
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "保留测试资源直到依赖者的退出确认完成，再关闭连接。"
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "本地临时目录和模拟权限可检测清理 effect 执行顺序。"
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "合成受限进程尚未结束时，资源不能先撤销。"
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "模拟 Windows 权限不构成原生访问证明。"
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "关闭新准入与移除仍被清理使用的观察器是不同动作。"
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "扫描范围是历史证据，不保证没有额外路径。"
+        ],
+        [
+          65,
+          65,
+          "needs-review",
+          "候选排除需根据现行 owner 检查而不是旧记录保证。"
+        ],
+        [
+          67,
+          67,
+          "judgment",
+          "只改收尾策略，不因此推翻既有格式与协议。"
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "受控实验可比较逆转同级顺序与真实等待，证明两者不等价。"
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "不全局串行化，局部依赖更易控制死锁风险。"
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "不可把吞掉失败或崩溃修复作为正常结束的替代。"
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "涉及其他领域，修复不必等待 Session 重构。"
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "为每项隔离测试暂停最后依赖使用，验证先保留再释放。"
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "对比实时和重开后的完整尾部事件，涵盖替换和根卸载。"
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Schedule 捕获真实模拟结束状态，不让已完成项在重启重投。"
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "合成存储已成功后不得虚报失败；拒绝新写时继续排空旧操作。"
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "组合 fake helper 验后台和 PTY 已完全停止才关资源。"
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "原生 Windows 测试需证明测试令牌能访问到进程收尾，之后才撤权清理。"
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "变更归属文档和快照证据不能机械替代可见行为评审。"
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "测试中失败也释放 barrier、保留外部操作时限并报告耗时。"
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "区分局部复现与全产品/平台验证，尚缺集成证据。"
+        ]
+      ]
+    }
+  ]
+}

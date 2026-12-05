@@ -1,0 +1,1036 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/core.zh.md",
+      "blob": "b5f2e8149a522f8cb7088a95ff3c7ef476b74465",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Locale selector points readers to the English counterpart without stating runtime behavior."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Package ownership and the Agent/driver separation explain where public contracts belong, not where every optional composition must live."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Connects the driver, Session, prompt assembly, LLM and tool registry; the conversation vocabulary is delegated to the LLM owner."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Table header identifies subsystem responsibilities and their documentation destinations."
+        ],
+        [
+          12,
+          12,
+          "code-restatement",
+          "Markdown table delimiter makes no package claim."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Session inventory row names the append-only event log and store as the session service surface."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "Prompt inventory row associates section and schema assembly with systemPrompt."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Tools inventory row distinguishes scoped registration from guarded invocation within the same package."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Agent inventory row collects the public interface, live lookup and initiator attribution under ctx.agents."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "AgentLoop inventory row identifies the concrete driver as an implementation behind Agent."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Scope inventory row identifies reusable primitives rather than a driver-owned service."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Preserve substitutability by depending on Agent rather than the loop; the package DAG and bundled alternatives give context but do not confer permission to use internal driver APIs."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Stable creation-and-ownership anchor provides a fragment for documentation links."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Fixtures can distinguish a new caller-supplied session from resume loading persistence and check both resolve an owned handle."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Points to the declared AgentHandle source in the agent package."
+        ],
+        [
+          30,
+          49,
+          "code-restatement",
+          "Type-equivalence block reproduces the handle's two members; capability and structural-owner teardown semantics are documented beside the type."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Setup and rollback ordering can be checked with injected setup failure, commit failure and owner-disposal cases; assert resumed pending records survive failure."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Registry delegation through the factory separates caller context ownership from the default implementation; exact signatures are provided in the generated catalog."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Stable fragment names the public Agent-handle section."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "Summarizes the public Agent façade and its preset send aliases without exporting the driver type."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "Source pointer for the public Agent type contract."
+        ],
+        [
+          63,
+          149,
+          "code-restatement",
+          "Agent interface block records the Session-backed identity, lifecycle/maintenance API and identified delivery boundaries; runtime behavior is not proved by the type outline."
+        ],
+        [
+          151,
+          160,
+          "code-restatement",
+          "AgentStatus block represents idle/running only; disposal is described as registry removal rather than another discriminant."
+        ],
+        [
+          162,
+          198,
+          "code-restatement",
+          "Stream-frame union distinguishes transient start/chunk and terminal frames, and durable commitment from abandonment."
+        ],
+        [
+          200,
+          200,
+          "judgment",
+          "Treat agent quiescence as completion of an owned run only when the caller owns the interval; MessageId is not a completion token."
+        ],
+        [
+          202,
+          218,
+          "code-restatement",
+          "AgentOptions block declares initial route, effort and output token controls; persona is not part of the route type."
+        ],
+        [
+          220,
+          220,
+          "mechanically-enforceable",
+          "Request preparation tests can inspect route validation, adapter default resolution and token bounds before headers; persona precedence should be tested at scoped prompt assembly."
+        ],
+        [
+          222,
+          222,
+          "mechanically-enforceable",
+          "Replay the model-selection fold across inherited events, matching headers and default effort, verifying pending and lastUsed are not conflated."
+        ],
+        [
+          224,
+          246,
+          "code-restatement",
+          "Model interface differentiates non-mutating next-step inspection from durable choice replacement."
+        ],
+        [
+          248,
+          258,
+          "code-restatement",
+          "ModelSelection defines a complete provider/model route with optional adapter-owned effort."
+        ],
+        [
+          260,
+          272,
+          "code-restatement",
+          "Persisted fold type exposes last-used selection and pending explicit selection as distinct nullable fields."
+        ],
+        [
+          274,
+          282,
+          "code-restatement",
+          "Client projection publishes next separately from lastUsed and uses null for the options-backed initial route."
+        ],
+        [
+          284,
+          284,
+          "code-restatement",
+          "Introduces the two ordered durable pending lists represented by the Inbox interface."
+        ],
+        [
+          286,
+          341,
+          "code-restatement",
+          "Inbox signature block exposes list mutations and splice results without giving callers the driver's internal claim operation."
+        ],
+        [
+          343,
+          346,
+          "code-restatement",
+          "InboxTarget discriminant identifies the turn and step queues exactly."
+        ],
+        [
+          348,
+          348,
+          "mechanically-enforceable",
+          "Exercise replacement order, id collisions, claim versus discard notifications and malformed cold replay with event fixtures; they are independent of the signature."
+        ],
+        [
+          350,
+          350,
+          "code-restatement",
+          "Cancellation label introduces the two associated type blocks without adding an option."
+        ],
+        [
+          352,
+          362,
+          "code-restatement",
+          "CancelOptions block declares keepInbox as the input-preservation override while allowing active cancellation."
+        ],
+        [
+          364,
+          371,
+          "code-restatement",
+          "Cancellation cause union exposes four caller intents, including a reason for hook cancellation."
+        ],
+        [
+          373,
+          373,
+          "mechanically-enforceable",
+          "Verify runtime abort reason identity separately from the durable turn-end representation; never infer authority from either."
+        ],
+        [
+          375,
+          375,
+          "code-restatement",
+          "Links event taxonomy and distinguishes durable turn/step boundaries from transient Agent emission."
+        ],
+        [
+          377,
+          377,
+          "code-restatement",
+          "Initiator section anchor is a navigation surface, not an attribution token."
+        ],
+        [
+          381,
+          381,
+          "judgment",
+          "Use ambient initiator for process-local causality only; resolve authority and liveness through explicit context."
+        ],
+        [
+          383,
+          383,
+          "code-restatement",
+          "Interception anchor points to the proposed-step and request-error decisions."
+        ],
+        [
+          387,
+          387,
+          "mechanically-enforceable",
+          "A bridge contract test can verify identified UserMessage shape and preservation of id/source across the finalized batch."
+        ],
+        [
+          389,
+          389,
+          "code-restatement",
+          "Names the source of the decision types rather than claiming bridge behavior."
+        ],
+        [
+          391,
+          391,
+          "mechanically-enforceable",
+          "A loop fixture can observe claimed batches and turn/step coordinates before first step and on an empty continuation batch."
+        ],
+        [
+          393,
+          393,
+          "mechanically-enforceable",
+          "Reject and enter tests can distinguish no step from full replay batch and assert later arrivals remain pending."
+        ],
+        [
+          395,
+          405,
+          "code-restatement",
+          "Decision union declares rejection or entry with a complete batch and an optional request-series boundary."
+        ],
+        [
+          407,
+          407,
+          "mechanically-enforceable",
+          "A failed-attempt fixture can pin listener timing and verify retry versus terminal behavior when no handler takes ownership."
+        ],
+        [
+          409,
+          412,
+          "code-restatement",
+          "Recovery action type is explicitly a retry request or undefined, not an arbitrary new message."
+        ],
+        [
+          414,
+          414,
+          "mechanically-enforceable",
+          "Observable listener ordering and the final steering drain can be verified with staged tool-free and steered turns."
+        ],
+        [
+          416,
+          416,
+          "code-restatement",
+          "Connects creation-source classification to the SessionStart bridge without adding another event type."
+        ],
+        [
+          418,
+          421,
+          "code-restatement",
+          "Startup source union distinguishes fresh or seeded startup, resume, clear and compaction."
+        ],
+        [
+          425,
+          425,
+          "mechanically-enforceable",
+          "Event append and replay can enforce ordered fields and derived history rather than a separately authoritative message store."
+        ],
+        [
+          427,
+          427,
+          "code-restatement",
+          "Points exact event envelopes and derivation to Session, and persistence/flush/recovery contracts to the persistence page."
+        ],
+        [
+          431,
+          431,
+          "code-restatement",
+          "Describes ToolDefinition as schema plus execution/presentation callbacks, while defineTool is its construction convenience."
+        ],
+        [
+          433,
+          433,
+          "code-restatement",
+          "Routes typed schema, execution result and presentation details to the tools subsystem instead of duplicating them."
+        ],
+        [
+          435,
+          435,
+          "code-restatement",
+          "Anchor provides the stable entry to cross-repository type conventions."
+        ],
+        [
+          439,
+          439,
+          "code-restatement",
+          "Introductory sentence declares the single documentation owner for the two patterns summarized below."
+        ],
+        [
+          441,
+          441,
+          "code-restatement",
+          "Stable anchor identifies the map-to-derived-union pattern."
+        ],
+        [
+          445,
+          445,
+          "mechanically-enforceable",
+          "A compile fixture can add a map entry by module augmentation and show it becomes part of the keyed union; not all sums need this pattern."
+        ],
+        [
+          447,
+          462,
+          "code-restatement",
+          "Marked unchecked schematic ThingMap illustration shows declaration merge, not a live plugin or named extension contract."
+        ],
+        [
+          464,
+          464,
+          "needs-review",
+          "The six named examples may be canonical, but verify map declarations before treating the number as a complete inventory."
+        ],
+        [
+          466,
+          466,
+          "code-restatement",
+          "Table schema separates map owner, resulting union and relevant catalog reference."
+        ],
+        [
+          467,
+          467,
+          "code-restatement",
+          "Pipe-table separator has no type requirement."
+        ],
+        [
+          468,
+          468,
+          "code-restatement",
+          "ContentBlockMap row names the LLM-owned projection to ContentBlock and its catalog section."
+        ],
+        [
+          469,
+          469,
+          "code-restatement",
+          "MessageSourceMap row locates message-origin extensibility under the LLM vocabulary."
+        ],
+        [
+          470,
+          470,
+          "code-restatement",
+          "LlmRequestPurposeMap row points to the request/result section for the derived purpose."
+        ],
+        [
+          471,
+          471,
+          "code-restatement",
+          "FinishReasonMap row identifies the model finish reason as distinct from an agent turn outcome."
+        ],
+        [
+          472,
+          472,
+          "code-restatement",
+          "TurnEndReasonMap row locates the Session-owned turn-ending union."
+        ],
+        [
+          473,
+          473,
+          "code-restatement",
+          "SessionEventMap row points to the Session event catalog for the derived event union."
+        ],
+        [
+          475,
+          475,
+          "mechanically-enforceable",
+          "Typechecking catches misspelled tags in a narrowed switch; AST policy can check switch use separately for these two unions."
+        ],
+        [
+          477,
+          477,
+          "code-restatement",
+          "Anchor identifies the cross-package identifier branding discussion."
+        ],
+        [
+          481,
+          481,
+          "mechanically-enforceable",
+          "Compile tests can reject swapping SessionId and ToolCallId, and runtime tests can verify the branded values serialize as strings."
+        ],
+        [
+          483,
+          483,
+          "code-restatement",
+          "Names the util brand package as owner of compile-only brandString, independent of harness capabilities."
+        ],
+        [
+          485,
+          485,
+          "code-restatement",
+          "Source pointer locates the brand declaration."
+        ],
+        [
+          487,
+          490,
+          "code-restatement",
+          "Type-equivalence fence expresses branding as a string intersection with a unique branded property."
+        ],
+        [
+          492,
+          492,
+          "code-restatement",
+          "Identity overview contrasts tool correlation and the shared session/agent id, giving JobId as a separate domain example."
+        ],
+        [
+          496,
+          496,
+          "mechanically-enforceable",
+          "A cold Session fixture can exercise turnBoundaryOf without a live Agent or a consumer-owned registration."
+        ],
+        [
+          498,
+          498,
+          "code-restatement",
+          "Source pointer locates the turn/step projection type in the public agent package."
+        ],
+        [
+          500,
+          512,
+          "code-restatement",
+          "Projection type lists open-turn and last-step coordinates and the initial lastTurn value."
+        ],
+        [
+          514,
+          514,
+          "mechanically-enforceable",
+          "The generated marker gives tooling a bounded replacement region; verify-cordis-catalog checks for drift rather than hand-editing the region."
+        ],
+        [
+          516,
+          516,
+          "code-restatement",
+          "Cordis surface anchor links explanatory text to the generated catalog."
+        ],
+        [
+          520,
+          520,
+          "mechanically-enforceable",
+          "Pinned package scripts declare generation and freshness commands; locale links and comment/signature fidelity are generated output concerns."
+        ],
+        [
+          522,
+          522,
+          "code-restatement",
+          "Anchor exposes the default-model service fragment for cross-reference."
+        ],
+        [
+          526,
+          526,
+          "code-restatement",
+          "Generated service description states default-model ownership is separate from host/transport."
+        ],
+        [
+          528,
+          543,
+          "code-restatement",
+          "Catalog block reproduces currentSelection and ordered saveSelection, including failure isolation between submissions."
+        ],
+        [
+          545,
+          545,
+          "code-restatement",
+          "Source link identifies the default-model package that owns the generated methods."
+        ],
+        [
+          547,
+          547,
+          "code-restatement",
+          "Dedicated anchor labels the concrete AgentLoop service."
+        ],
+        [
+          551,
+          551,
+          "code-restatement",
+          "Generated lead identifies AgentLoop as driver/factory and adds no independent API."
+        ],
+        [
+          553,
+          581,
+          "code-restatement",
+          "Catalog block distinguishes convenience create, caller-owned createAgent and persistence resume rather than replacing their source contracts."
+        ],
+        [
+          583,
+          583,
+          "code-restatement",
+          "SessionHeader cross-link directs readers to workspace/session persistence fields used by create."
+        ],
+        [
+          585,
+          585,
+          "code-restatement",
+          "Source pointer locates the three AgentLoop creation entry points."
+        ],
+        [
+          587,
+          587,
+          "code-restatement",
+          "Anchor gives a durable fragment for the preset registry surface."
+        ],
+        [
+          591,
+          591,
+          "code-restatement",
+          "Preset service lead ties YAML definitions to revisions retained by active Agents."
+        ],
+        [
+          593,
+          689,
+          "code-restatement",
+          "Generated preset catalog separates roster queries, revision binding, scoped service reads and the disposable cold-read lease."
+        ],
+        [
+          691,
+          691,
+          "code-restatement",
+          "Companion type links locate scope keys and Session for preset method inputs and leases."
+        ],
+        [
+          693,
+          693,
+          "code-restatement",
+          "Points to the preset registry implementation as owner of generated method text."
+        ],
+        [
+          695,
+          695,
+          "code-restatement",
+          "AgentRegistry service anchor points to live lookup and initiator methods."
+        ],
+        [
+          699,
+          699,
+          "code-restatement",
+          "Describes live registry and process-local attribution while naming setFactory as the constructor seam."
+        ],
+        [
+          701,
+          701,
+          "judgment",
+          "The identity must stay explicit at persistence and transport boundaries; nested self-unload describes a special drain case, not authorization."
+        ],
+        [
+          703,
+          853,
+          "code-restatement",
+          "Catalog signatures separate attribution, factory setup, lifecycle registration and query methods; retain exact disposer identity when consulting source."
+        ],
+        [
+          855,
+          855,
+          "code-restatement",
+          "Session link resolves the registry's durable replay input and shared identity type."
+        ],
+        [
+          857,
+          857,
+          "code-restatement",
+          "Source pointer locates registry methods in the agent package."
+        ],
+        [
+          859,
+          859,
+          "code-restatement",
+          "Anchor groups generated event signatures for the Agent service."
+        ],
+        [
+          863,
+          863,
+          "code-restatement",
+          "Anchor names the transient assistant stream emit entry specifically."
+        ],
+        [
+          867,
+          867,
+          "code-restatement",
+          "Event lead distinguishes transient chunks from a committed final embedded stream record."
+        ],
+        [
+          869,
+          880,
+          "code-restatement",
+          "Generated stream event shows scoped Agent plus a single ordered AssistantStreamFrame payload."
+        ],
+        [
+          882,
+          882,
+          "code-restatement",
+          "Scope type link explains the event receiver filter independently of frame data."
+        ],
+        [
+          884,
+          884,
+          "code-restatement",
+          "Source link locates assistant-stream declaration in agent runtime types."
+        ],
+        [
+          886,
+          886,
+          "code-restatement",
+          "Anchor explicitly identifies creation as a serial event, not a plain notification."
+        ],
+        [
+          890,
+          890,
+          "mechanically-enforceable",
+          "Lifecycle fixtures can hold creation listeners open and check publication, failure, skipped listeners and teardown ordering; self-await code needs separate review."
+        ],
+        [
+          892,
+          907,
+          "code-restatement",
+          "Catalog reproduces agent/created with source and optional setup cancellation, plus serial mode and scope."
+        ],
+        [
+          909,
+          909,
+          "code-restatement",
+          "Scope link documents why a creation listener sees only matching agents."
+        ],
+        [
+          911,
+          911,
+          "code-restatement",
+          "Source pointer resolves the created-event declaration, distinct from its driver implementation."
+        ],
+        [
+          913,
+          913,
+          "code-restatement",
+          "Event anchor identifies agent/disposed as emit rather than serial."
+        ],
+        [
+          917,
+          917,
+          "mechanically-enforceable",
+          "A disposal fixture can observe default driver/scope/session ordering; custom implementations own their own driver contract."
+        ],
+        [
+          919,
+          929,
+          "code-restatement",
+          "The generated disposed emit carries the exact removed Agent as its scope and payload."
+        ],
+        [
+          931,
+          931,
+          "code-restatement",
+          "Scope link supplies the filtering type for disposal notification."
+        ],
+        [
+          933,
+          933,
+          "code-restatement",
+          "Source pointer locates the disposed emit declaration."
+        ],
+        [
+          935,
+          935,
+          "code-restatement",
+          "Stable anchor for the live error notification."
+        ],
+        [
+          939,
+          939,
+          "code-restatement",
+          "Error event lead notes transient reporting when failure has no durable in-turn position."
+        ],
+        [
+          941,
+          953,
+          "code-restatement",
+          "Generated failure payload carries verbatim unknown plus turn/step coordinates for the reporting Agent."
+        ],
+        [
+          955,
+          955,
+          "code-restatement",
+          "Scope cross-link provides the filter semantics for agent/error listeners."
+        ],
+        [
+          957,
+          957,
+          "code-restatement",
+          "Source link locates the public runtime error event declaration."
+        ],
+        [
+          959,
+          959,
+          "code-restatement",
+          "Separate fragment identifies claimed input rather than discarded or inserted input."
+        ],
+        [
+          963,
+          963,
+          "mechanically-enforceable",
+          "A rejected-step regression can assert claimed input is neither discarded nor re-emitted, with no opened step."
+        ],
+        [
+          965,
+          977,
+          "code-restatement",
+          "Generated claimed event carries the identified message and owning turn as distinct from ordinary discard."
+        ],
+        [
+          979,
+          979,
+          "code-restatement",
+          "Type links identify both scope filtering and the durable UserMessage vocabulary for a claim."
+        ],
+        [
+          981,
+          981,
+          "code-restatement",
+          "Runtime-types pointer locates the exact declaration for inbox claims."
+        ],
+        [
+          983,
+          983,
+          "code-restatement",
+          "Navigation anchor selects the discard notification."
+        ],
+        [
+          987,
+          987,
+          "code-restatement",
+          "Event lead summarizes live inbox discard without claiming that a claim is a discard."
+        ],
+        [
+          989,
+          998,
+          "code-restatement",
+          "Generated discard event carries Agent and message but does not require a turn coordinate."
+        ],
+        [
+          1000,
+          1000,
+          "code-restatement",
+          "Discard event links reuse Scoped and UserMessage definitions rather than redefining them."
+        ],
+        [
+          1002,
+          1002,
+          "code-restatement",
+          "Source pointer directs readers to discard event metadata in runtime types."
+        ],
+        [
+          1004,
+          1004,
+          "code-restatement",
+          "Fragment names the inserted-message emit separately from claim and discard."
+        ],
+        [
+          1008,
+          1008,
+          "code-restatement",
+          "Event lead describes a message entering the live inbox, not the opening of its turn."
+        ],
+        [
+          1010,
+          1019,
+          "code-restatement",
+          "Generated insertion payload is scoped by Agent and carries one UserMessage."
+        ],
+        [
+          1021,
+          1021,
+          "code-restatement",
+          "Cross-links give the inserted event's scope and message vocabulary."
+        ],
+        [
+          1023,
+          1023,
+          "code-restatement",
+          "Runtime-types source pointer locates the inbox insertion emit declaration."
+        ],
+        [
+          1025,
+          1025,
+          "code-restatement",
+          "Anchor distinguishes the pre-step waterfall from same-section emits."
+        ],
+        [
+          1029,
+          1029,
+          "code-restatement",
+          "Catalog lead states rejection or substitution of proposed messages, including unchanged delegation via next."
+        ],
+        [
+          1031,
+          1045,
+          "code-restatement",
+          "Generated pre-step declaration includes signal, coordinates and captured selection, and returns PreStepDecision through the waterfall."
+        ],
+        [
+          1047,
+          1047,
+          "code-restatement",
+          "Type links identify the event scope and claimed-message type of pre-step listeners."
+        ],
+        [
+          1049,
+          1049,
+          "code-restatement",
+          "Source pointer locates the pre-step event contract in runtime types."
+        ],
+        [
+          1051,
+          1051,
+          "code-restatement",
+          "Anchor identifies request-error as a waterfall recovery seam."
+        ],
+        [
+          1055,
+          1055,
+          "code-restatement",
+          "Generated lead distinguishes a listener taking retry ownership from delegation and no recovery."
+        ],
+        [
+          1057,
+          1074,
+          "code-restatement",
+          "Catalog defines normalized failure, adapter policy, turn signal and request recovery action without exposing vendor error shape."
+        ],
+        [
+          1076,
+          1076,
+          "code-restatement",
+          "Three type links resolve normalized LLM failure, adapter retry policy and scoping contracts for request-error."
+        ],
+        [
+          1078,
+          1078,
+          "code-restatement",
+          "Source link locates the request-error declaration, not the adapter implementation."
+        ],
+        [
+          1080,
+          1080,
+          "code-restatement",
+          "Event anchor identifies the status transition emit."
+        ],
+        [
+          1084,
+          1084,
+          "mechanically-enforceable",
+          "A synchronous wake fixture can observe cancellation reservation before running; wait for exhaustion before asserting idle."
+        ],
+        [
+          1086,
+          1097,
+          "code-restatement",
+          "Generated status payload supplies the destination AgentStatus for the scoped transition."
+        ],
+        [
+          1099,
+          1099,
+          "code-restatement",
+          "Scope link refers to listener filtering rather than adding another status value."
+        ],
+        [
+          1101,
+          1101,
+          "code-restatement",
+          "Source pointer locates the agent/status declaration."
+        ],
+        [
+          1103,
+          1103,
+          "code-restatement",
+          "Anchor labels turn-stopping as a serial boundary hook."
+        ],
+        [
+          1107,
+          1107,
+          "mechanically-enforceable",
+          "A stop-boundary fixture can race fresh steering or additional context with a concluding tool result and verify pending work is drained."
+        ],
+        [
+          1109,
+          1128,
+          "code-restatement",
+          "Generated turn-stopping payload supplies Agent, turn and cancellation signal; source comment owns serial stop semantics."
+        ],
+        [
+          1130,
+          1130,
+          "code-restatement",
+          "Scope link resolves the filtered receiver type for turn-stopping."
+        ],
+        [
+          1132,
+          1132,
+          "code-restatement",
+          "Runtime-types pointer locates the turn-stopping declaration."
+        ],
+        [
+          1134,
+          1134,
+          "code-restatement",
+          "Separate anchor groups agent-loop events rather than Agent interface emissions."
+        ],
+        [
+          1138,
+          1138,
+          "code-restatement",
+          "Navigation fragment names declarative startup failure specifically."
+        ],
+        [
+          1142,
+          1142,
+          "mechanically-enforceable",
+          "Compare failed declarative startup with ordinary cancellation to verify only the failure rejects identity-buffered work via this emit."
+        ],
+        [
+          1144,
+          1155,
+          "code-restatement",
+          "Generated startup-failure contract carries the configured SessionId and error without requiring a live Agent."
+        ],
+        [
+          1157,
+          1157,
+          "code-restatement",
+          "Source pointer locates the loop's startup-failure emit in its owning package."
+        ],
+        [
+          1159,
+          1159,
+          "code-restatement",
+          "Navigation anchor groups notifications of preset events."
+        ],
+        [
+          1163,
+          1163,
+          "code-restatement",
+          "Event-specific anchor locates the selected preset emit."
+        ],
+        [
+          1167,
+          1167,
+          "code-restatement",
+          "Event lead ties invalidation to the session whose preset commitment changed, not a global roster refresh."
+        ],
+        [
+          1169,
+          1178,
+          "code-restatement",
+          "Generated preset emit carries session identity and selected preset string following commitment."
+        ],
+        [
+          1180,
+          1181,
+          "code-restatement",
+          "Preset source pointer locates event types; the adjacent generated-end marker closes the catalog region rather than defining behavior."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2476 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/account.md",
+      "blob": "22073c8ad6e427ab2d02195a7ea071fa1bc8c949",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language switch is navigation only."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Assert Remote account serializers never carry stored grants; Host chooses exact authorized origin and request-only header."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Account service source backlink is path-checkable."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Mock origin, credential rotation, replacement service and listener-held sign-out; assert revocation ordering, not just credential presence."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Register a report inside an effect and assert sign-out warning disappears on disposal while a previously issued request still cancels via revocation."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Probe Host snapshot identity caching and grant changes during read; UI partitioning by stable issuer/user id versus transient unknown user is a consumer test."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Balance fixtures can distinguish recharge and promotional amounts and assert neither array appears on failure."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Notification fixtures can assert ordering, consumed-by-id behavior, credential-free payload and locale via header rather than query."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Generated account-catalog boundary should be preserved and checked by generator."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Cordis surface anchor can be validated for incoming links."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Generator and doc-sync package scripts already define operation; primer links are navigation."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Account namespace slug is generated metadata."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "DeepSeekAccount source separates Remote and Host operations."
+        ],
+        [
+          37,
+          166,
+          "code-restatement",
+          "Generated service API mirrors account source: Remote decorators on client-safe methods, Host snapshot/resolver and report lifecycle signatures."
+        ],
+        [
+          168,
+          168,
+          "mechanically-enforceable",
+          "Generated account service source pointer can be compared with code catalog."
+        ],
+        [
+          170,
+          170,
+          "mechanically-enforceable",
+          "Auth service slug is generated link metadata."
+        ],
+        [
+          174,
+          174,
+          "code-restatement",
+          "DeepSeekAuth source supplies two credential kinds behind authorize."
+        ],
+        [
+          176,
+          213,
+          "code-restatement",
+          "Auth catalog restates source connect/routeKind/candidates/authorize; order and no-store candidate checks belong to tests."
+        ],
+        [
+          215,
+          215,
+          "mechanically-enforceable",
+          "Auth catalog source path can be validated automatically."
+        ],
+        [
+          217,
+          217,
+          "mechanically-enforceable",
+          "Account event group anchor is link metadata."
+        ],
+        [
+          221,
+          221,
+          "mechanically-enforceable",
+          "Generated model-sign-in-required emit slug is checkable."
+        ],
+        [
+          225,
+          225,
+          "code-restatement",
+          "Model sign-in required description repeats event declaration."
+        ],
+        [
+          227,
+          232,
+          "code-restatement",
+          "Event types source declares zero-argument model-sign-in-required."
+        ],
+        [
+          234,
+          234,
+          "mechanically-enforceable",
+          "Model sign-in event source is types.ts; generated path can be validated."
+        ],
+        [
+          236,
+          236,
+          "mechanically-enforceable",
+          "Session expiry event slug is a stable deep link."
+        ],
+        [
+          240,
+          240,
+          "mechanically-enforceable",
+          "Assert server rejection removes current matching grant and new expiry stream does not replay."
+        ],
+        [
+          242,
+          247,
+          "code-restatement",
+          "Session expiration event is already declared as zero-argument emit."
+        ],
+        [
+          249,
+          249,
+          "mechanically-enforceable",
+          "Session expired source pointer identifies account event types."
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "Signed-out emit anchor is checkable generated structure."
+        ],
+        [
+          255,
+          255,
+          "mechanically-enforceable",
+          "Listen during account removal and assert old revocation signal aborts only after notification settles."
+        ],
+        [
+          257,
+          262,
+          "code-restatement",
+          "Signed-out event catalog repeats source declaration and comment."
+        ],
+        [
+          264,
+          265,
+          "mechanically-enforceable",
+          "Account end marker and source link should agree with generated catalog."
+        ],
+        [
+          267,
+          267,
+          "code-restatement",
+          "AccountView/AccountUpdate source and service methods own state variants; credential-change coalescing priority needs a separate behavior test."
+        ],
+        [
+          269,
+          269,
+          "mechanically-enforceable",
+          "Stub client clock and capture login/revocation metadata; offset sign and reuse across retries are objective."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/agent-team.md",
+      "blob": "48b2e8c129b6a606343464761ed2f0fdafd30e18",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Translation selector is not a Team instruction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Separates task semantics from typed durable/client shapes; keep as concise navigation if useful."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Historical decode and authority are distinct; verify deeper live subagents eligible but old roster never grants access."
+        ],
+        [
+          11,
+          22,
+          "code-restatement",
+          "TeamMemberSnapshot type owns historical member phase and identity fields."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Decode legacy phases unchanged without assigning those phases to a live task owner."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Test task mutation neither wakes agent nor resolves inbox wait, while explicit subagent message carries actual sender."
+        ],
+        [
+          30,
+          39,
+          "code-restatement",
+          "TeamMessageSnapshot source owns retained sender/recipient and content fields."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Historical source fixture can assert projected title/icon from recorded sender without re-delivering message."
+        ],
+        [
+          43,
+          52,
+          "code-restatement",
+          "TeamMessageSource preserves tagged legacy ID and sender attribution."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "CAS tests should validate exact revision increment, dangling edges and graph cycles; overlaps are warnings, not locks."
+        ],
+        [
+          58,
+          72,
+          "code-restatement",
+          "TeamTaskSnapshot source defines required revision, status and dependency fields plus captured owner."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "Project readiness from blocker status and surface write overlap without mutating log or discarding tombstone."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Web projection anchor can be checked with inbound links."
+        ],
+        [
+          80,
+          80,
+          "mechanically-enforceable",
+          "Mock flush failure, descendant rejection and queued mode changes; retry identical selection must flush without new event or waking agent."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Replay malformed task or mode record freezes last valid projected state, filters tombstones and preserves id fallback."
+        ],
+        [
+          84,
+          100,
+          "code-restatement",
+          "TeamTaskView defines derived readiness and overlap warnings beside durable fields."
+        ],
+        [
+          102,
+          113,
+          "code-restatement",
+          "TeamProjection interface owns enabled, task list and optional replay failure."
+        ],
+        [
+          117,
+          117,
+          "mechanically-enforceable",
+          "Replay fixture should partition by TeamId and Session event order, ignoring inherited catalog membership."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "Generated start marker should be validated via freshness check."
+        ],
+        [
+          121,
+          121,
+          "mechanically-enforceable",
+          "Cordis catalog anchor is link-only structure."
+        ],
+        [
+          125,
+          125,
+          "code-restatement",
+          "Generator and package scripts already define catalog refresh workflow."
+        ],
+        [
+          127,
+          127,
+          "mechanically-enforceable",
+          "TeamService slug can be generated and link-checked."
+        ],
+        [
+          131,
+          131,
+          "code-restatement",
+          "Service source binds task board to live Lead Session log."
+        ],
+        [
+          133,
+          189,
+          "code-restatement",
+          "Generated Teams service replicates source operations; persistence-unconfirmed and authorized CAS semantics warrant tests."
+        ],
+        [
+          191,
+          191,
+          "mechanically-enforceable",
+          "Agent backlink to core docs is checkable."
+        ],
+        [
+          193,
+          194,
+          "mechanically-enforceable",
+          "Generated Team source link and end marker can be checked automatically."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/alaira-drivers.md",
+      "blob": "e7c3ed994e09c872f85bca8c2a5ba4b10d61971f",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Context policy fixtures can vary ceilings and unknown capacity and verify caps are in durable request header without compaction."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Language switch provides navigation only."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Use synthetic time to test 5s priority, matching-load promotion, cancelled waiters and retained ownership. No native-unload evidence implied."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "kernel-contracts driver types reuse model and subagent protocols; registry source is sole declaration inventory."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Mock rejected cleanup: keep identity reserved and unavailable until successful disposal; metadata itself grants nothing."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Define who owns trusted audit decisions and retention; a driver declaring facts must not become the authorizing principal."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Synthetic evidence limitation is irreducible for real hardware/OS/provider claims; conformance tests remain executable."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Cost guard fixtures can use declared tariffs, missing routes and canceled iterators without network. Invoice verification lies outside scope."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Retained hash chain detects local corruption, not wholesale privileged replacement; keep only concise threat model."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Policy fixtures should cover unbound/missing classification, approval-time withdrawal and expiry, and assert no executable lease restored from durable records."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Production Gateway, tailnet and OS-confined guarantees need separate evidence; carrier fixture tests do not establish deployment readiness."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Verify trusted audit export does not delete retained records and incomplete operation remains unavailable, using only content-free fixtures."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Generator start marker is freshness-checkable."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Cordis surface anchor is link-only metadata."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Script and package workflow encode regeneration command; no need to repeat workflow in agent context."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "API drivers service slug is generated structure."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Cost fixture should fail authorization on missing or expired tariff using synthetic clock."
+        ],
+        [
+          41,
+          46,
+          "code-restatement",
+          "API driver status signature already describes declaration-only result and counts."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "API driver source backlink can be validated automatically."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Audit service slug is generated navigation."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Check audit service has no Remote registration, tool descriptor or exporter in composition."
+        ],
+        [
+          56,
+          80,
+          "code-restatement",
+          "Audit service source owns append/read/status/exportSnapshot signatures; do not duplicate them in instructions."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Audit catalog source link is checkable."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Context policy slug is generated link structure."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Settings fixtures can verify editable overlay writes are atomic and cannot exceed declared deployment bounds."
+        ],
+        [
+          90,
+          98,
+          "code-restatement",
+          "ContextPolicy inspect signature requires exact route and returns nullable metadata, not transcript."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "Context policy source link can be regenerated."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Driver registry slug is checkable as a generated anchor."
+        ],
+        [
+          106,
+          106,
+          "mechanically-enforceable",
+          "Cleanup-failure test can assert resolve denied and registration remains reserved."
+        ],
+        [
+          108,
+          142,
+          "code-restatement",
+          "Registry source defines model/agent registration, owner disposal, lookup and metadata-only list."
+        ],
+        [
+          144,
+          144,
+          "mechanically-enforceable",
+          "Kernel contracts source pointer is generated source evidence."
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "RemoteControl anchor is link metadata, not access permission."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "Carrier fixture should reject local credential/forwarded or owner identity; avoid live traffic."
+        ],
+        [
+          152,
+          161,
+          "code-restatement",
+          "rotateToken/revoke signatures in service source return nothing secret and own cancellation."
+        ],
+        [
+          163,
+          163,
+          "mechanically-enforceable",
+          "Remote control source link can be checked."
+        ],
+        [
+          165,
+          165,
+          "mechanically-enforceable",
+          "ToolPolicy service slug is generated anchor."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Admission guard tests should assert no authorization for unbound session even after policy allows."
+        ],
+        [
+          171,
+          179,
+          "code-restatement",
+          "ToolPolicy registerAdmission declares provider lifetime and returns withdrawal disposer."
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "ToolPolicy source link is mechanically checkable."
+        ],
+        [
+          183,
+          183,
+          "mechanically-enforceable",
+          "Scripted drivers service slug can be checked for incoming links."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "Driver-fake source owns fixture registration through calling fiber."
+        ],
+        [
+          189,
+          205,
+          "code-restatement",
+          "Scripted model/agent definitions already type stream and content fixtures separately."
+        ],
+        [
+          207,
+          207,
+          "mechanically-enforceable",
+          "ContentBlock and StreamChunk backlinks can be verified by documentation checker."
+        ],
+        [
+          209,
+          210,
+          "mechanically-enforceable",
+          "Driver-fake source link and catalog end marker are generator metadata."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/approval.md",
+      "blob": "5a2513775a5841819e1218a5dc0e30425af0d81c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Locale switch is navigation, not policy."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Compose no/non-owning answerer with tool callers and assert nothing proceeds without allowed-once."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Approval service backlink points to index.ts and can be checked."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Test fresh IDs and matching requested/decided audit pair; brand handles cross-type substitution."
+        ],
+        [
+          13,
+          19,
+          "code-restatement",
+          "ApprovalRequestId source is a branded service-issued id."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Fixture missing, throwing, non-owning and invalid answerers should all fail closed; grants apply to one action."
+        ],
+        [
+          23,
+          29,
+          "code-restatement",
+          "ApprovalOutcome source is closed four-way union."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Replay last policy override, apply config fallback and prove never runs no answerer."
+        ],
+        [
+          35,
+          47,
+          "code-restatement",
+          "ApprovalPolicy declaration owns the literal ask/never vocabulary."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Snapshot test should append full sourced user/message after retained history while preserving system prompt nodes."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Assert request omits arguments and links to streamed callId; displayReason locale is distinct from audited reason."
+        ],
+        [
+          55,
+          82,
+          "code-restatement",
+          "ApprovalRequest type owns Agent/call identity and live signal; withdrawal is behavior for tests."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Test open-turn precondition, ordered audit pair, prepend answerer blocked by never, and first decision wins."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Projection test must exclude approval audit events from model history and verify disposed context contributions unwind."
+        ],
+        [
+          90,
+          90,
+          "mechanically-enforceable",
+          "Catalog start marker can be checked by freshness verification."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Cordis approval page anchor is link-only."
+        ],
+        [
+          96,
+          96,
+          "code-restatement",
+          "Generator and package scripts already own regeneration instructions."
+        ],
+        [
+          98,
+          98,
+          "mechanically-enforceable",
+          "ApprovalService slug is generator metadata."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Use policy switch fixture to check deterministic runtime context visibility and logged outcome."
+        ],
+        [
+          104,
+          140,
+          "code-restatement",
+          "Generated approval service catalog reflects source method contracts; precommit append failures vs observer failures should be tested."
+        ],
+        [
+          142,
+          142,
+          "mechanically-enforceable",
+          "Agent and Session backlinks can be validated."
+        ],
+        [
+          144,
+          144,
+          "mechanically-enforceable",
+          "Approval service source link can be regenerated."
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "Approval event group anchor is generated navigation."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "Approval waterfall slug derives from event name and mode."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "Fixture should verify answerer ownership/scope, delegation and one settled outcome."
+        ],
+        [
+          156,
+          165,
+          "code-restatement",
+          "Source event types own scoped waterfall request and outcome promise."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "Approval event Agent/Scoped backlinks are link-checkable."
+        ],
+        [
+          169,
+          170,
+          "mechanically-enforceable",
+          "Approval event source pointer and catalog end marker are generated source evidence."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/attachment.md",
+      "blob": "75d8bbf8879fe74d3cdc268299720806d73717d4",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Locale control has no attachment semantics."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Contract probe can assert bytes committed before reference and serialized events contain no paths, provider URLs or payload equivalents."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Host tests should verify upload receipt and accepted message happen after storage, with durable model-image output following same rule."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Attachment type source link is checkable."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Opaque ID is a design boundary; only provider owns a host path and host path is not execution-world access."
+        ],
+        [
+          15,
+          18,
+          "code-restatement",
+          "Attachment types define exactly four raster MIME literal members."
+        ],
+        [
+          20,
+          44,
+          "code-restatement",
+          "ImageAttachmentRef source owns verified dimensions, length and optional presentation-only hints."
+        ],
+        [
+          46,
+          57,
+          "code-restatement",
+          "ImageAttachmentLimits declaration owns all per-message and image constraints."
+        ],
+        [
+          59,
+          59,
+          "mechanically-enforceable",
+          "Admission/normalization boundary tests can read configuration values directly rather than freeze duplicated default counts."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Mismatch fixture should reject mismatched digest, type, dimensions or size, and preserve unevaluated display fields."
+        ],
+        [
+          65,
+          80,
+          "code-restatement",
+          "PromptContentPart wire type has text or browser-upload data, not arbitrary durable references."
+        ],
+        [
+          82,
+          93,
+          "code-restatement",
+          "AttachmentAdmissionPart type introduces stored references only after Host resolution and carries uploaded image size."
+        ],
+        [
+          95,
+          101,
+          "code-restatement",
+          "AdmittedPromptContentPart is text or typed durable file/image reference."
+        ],
+        [
+          103,
+          113,
+          "code-restatement",
+          "EncodedImageAttachment declaration types canonical encoded transport without claiming caller MIME is trusted."
+        ],
+        [
+          115,
+          124,
+          "code-restatement",
+          "SaveImageAttachment source requires typed bytes and declared MIME, optional display name."
+        ],
+        [
+          126,
+          132,
+          "code-restatement",
+          "StoredImageAttachment source pairs verified bytes and reference."
+        ],
+        [
+          134,
+          146,
+          "code-restatement",
+          "Request target type distinguishes max dimensions, hard max bytes and preferred size."
+        ],
+        [
+          148,
+          154,
+          "code-restatement",
+          "ProjectedDimensions type owns output width and height."
+        ],
+        [
+          156,
+          176,
+          "code-restatement",
+          "RequestImageAttachment declaration includes deterministic variant id, actual encoded metadata, uchar/srgb and alpha."
+        ],
+        [
+          178,
+          178,
+          "mechanically-enforceable",
+          "Fixture ordered batch atomic validation, exact aggregate byte accounting, blocked path assumptions and shared-waiter cancellation; retention policy is separate judgment."
+        ],
+        [
+          180,
+          180,
+          "mechanically-enforceable",
+          "Catalog marker is generated and freshness-checkable."
+        ],
+        [
+          182,
+          182,
+          "mechanically-enforceable",
+          "Cordis surface anchor is navigation structure."
+        ],
+        [
+          186,
+          186,
+          "code-restatement",
+          "Generator and package scripts already define catalog verification."
+        ],
+        [
+          188,
+          188,
+          "mechanically-enforceable",
+          "Abstract attachment seam slug can be validated for deep links."
+        ],
+        [
+          192,
+          192,
+          "mechanically-enforceable",
+          "Provider conformance test should not return reference before validate-and-commit settles."
+        ],
+        [
+          194,
+          309,
+          "code-restatement",
+          "AttachmentStore source defines abstract validation/read/write/request APIs; stream contracts need bounded chunk tests rather than JSDoc copies."
+        ],
+        [
+          311,
+          311,
+          "mechanically-enforceable",
+          "Attachment service source link is generator metadata."
+        ],
+        [
+          313,
+          313,
+          "mechanically-enforceable",
+          "FileUploads service slug is checkable."
+        ],
+        [
+          317,
+          317,
+          "mechanically-enforceable",
+          "Fixture foreign same-id and exact Session ownership cases, with staged upload tied to receiver."
+        ],
+        [
+          319,
+          381,
+          "code-restatement",
+          "File upload service owns resolver/stream/receipt/bind/retire signatures; rollbacks and canceled receipt guarantees warrant tests."
+        ],
+        [
+          383,
+          383,
+          "mechanically-enforceable",
+          "Agent/SessionId links point to core docs; check incoming anchors."
+        ],
+        [
+          385,
+          386,
+          "mechanically-enforceable",
+          "File upload source link and catalog end marker can be regenerated."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/commands.md",
+      "blob": "bc64f1a7221f883f1503f40803d4053ffa39b0d0",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language selector is navigational."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Command probe should distinguish direct exact-Agent execution from model delivery and verify no durable user message is created."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Command registry source backlink can be validated."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Adapter discovery should reflect effective composition and report input hint/attachment flag from the command descriptor."
+        ],
+        [
+          13,
+          27,
+          "code-restatement",
+          "CommandInputDescriptor source owns hint and optional attachments allowance."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Registry fixture can reject invalid registration and assert detached descriptor immutable."
+        ],
+        [
+          33,
+          53,
+          "code-restatement",
+          "CommandDefinition source owns plugin identity, name, recordInput and handler type."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Test precise separator retention and caller signal through direct UI dispatch, without tool result or model request."
+        ],
+        [
+          59,
+          79,
+          "code-restatement",
+          "CommandInvocation owns exact target, raw input, admitted refs and caller cancellation."
+        ],
+        [
+          81,
+          91,
+          "code-restatement",
+          "CommandResult union permits source event link only for success."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "Assert linked source event is earlier and non-command, and command/done stores exact reference for projection."
+        ],
+        [
+          97,
+          97,
+          "mechanically-enforceable",
+          "Unknown syntax-valid command must parse but fail resolution; returned descriptors carry no handler."
+        ],
+        [
+          99,
+          111,
+          "code-restatement",
+          "CommandDescriptor type owns handler-free discovery fields."
+        ],
+        [
+          113,
+          121,
+          "code-restatement",
+          "ParsedCommand source defines parser output before registry lookup."
+        ],
+        [
+          123,
+          123,
+          "mechanically-enforceable",
+          "Generated catalog start marker is freshness-checkable."
+        ],
+        [
+          125,
+          125,
+          "mechanically-enforceable",
+          "Cordis surface slug is navigation metadata."
+        ],
+        [
+          129,
+          129,
+          "code-restatement",
+          "Catalog generator and scripts specify freshness workflow already."
+        ],
+        [
+          131,
+          131,
+          "mechanically-enforceable",
+          "CommandRuntime service anchor can be checked for incoming links."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "Scoped command fixture should prove command-injected child shadows global only for exact Agent."
+        ],
+        [
+          137,
+          196,
+          "code-restatement",
+          "Generated CommandRuntime methods mirror registry/receipt/list/find/execute source; direct-log and admission order need fixtures."
+        ],
+        [
+          198,
+          198,
+          "mechanically-enforceable",
+          "Command catalog Agent type backlink can be verified."
+        ],
+        [
+          200,
+          200,
+          "mechanically-enforceable",
+          "Command registry source link is generated structure."
+        ],
+        [
+          202,
+          202,
+          "mechanically-enforceable",
+          "Commands event group anchor is link metadata."
+        ],
+        [
+          206,
+          206,
+          "mechanically-enforceable",
+          "commands/change emit slug is generated navigation."
+        ],
+        [
+          210,
+          210,
+          "mechanically-enforceable",
+          "Test throwing global or scoped listener does not veto command registration/removal and sees unfiltered change."
+        ],
+        [
+          212,
+          220,
+          "code-restatement",
+          "Commands event source declares zero-argument change emit; behavior needs observer test."
+        ],
+        [
+          222,
+          223,
+          "mechanically-enforceable",
+          "Event source link and generated catalog footer can be checked."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/compaction.md",
+      "blob": "474daa160bdca695eecc937098aee5fa6a44cdd9",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language selector is reader navigation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Optional seam/provider/consumer split explains architectural reason to avoid integrating compaction into the core loop."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Compaction type source link can be validated."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Projection fixture must hold lock/summary bookkeeping out of model history and admit summary through positional user/message replacement."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Table headings only describe event, payload and role."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Table separator has no independent operational claim."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Check numeric start encloses automatic turn whereas null records standalone lock."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Reconstruct a marked one-shot summary using complete rawOutput and positional span; unmarked output must not identify call path."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Assert end marker matches owner and stores failure when appropriate."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Crash-test marker order; end cannot precede actual summary replacement, orphan start detectable."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Manual fixture must retain concurrent unrelated injection; live orphan blocks but pre-seed orphan does not."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Verify declaration merging through compiler fixture; top-level-only extractor does not validate table definitions."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Image offload anchor can be link-checked."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Replay offload should preserve current node/message identities and exact depth-first occurrences without introducing surfaceOp."
+        ],
+        [
+          30,
+          38,
+          "code-restatement",
+          "ImageOffloadTarget type owns SessionSeq plus exact nested image indices."
+        ],
+        [
+          42,
+          42,
+          "code-restatement",
+          "CompactionResult already declares summary, markers, span and token accounting."
+        ],
+        [
+          44,
+          73,
+          "code-restatement",
+          "Result type documents transaction id and authoritative ordered shadowedSeqs versus positional bounds."
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "Policy may treat actual overflow differently from anticipated pressure; thresholds remain backend choices."
+        ],
+        [
+          79,
+          82,
+          "code-restatement",
+          "CompactionTrigger source is two literal cases."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Test true idle maintenance, no-op no write, flush before queued work, signal forwarding and backend-neutral checkpoint source recognition."
+        ],
+        [
+          86,
+          86,
+          "code-restatement",
+          "Error-code segue refers to authoritative union directly below."
+        ],
+        [
+          88,
+          97,
+          "code-restatement",
+          "ManualCompactionErrorCode source owns six explicit failure classes."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Assert changed/summary fail with closed bracket and retained recovery; distinguish partial commit/failed flush and exact cancellation reason."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "Pressure and overflow fixtures should cover prior model route, prune-before-measure, retry only on advanced generation, cancellation precedence and active-turn balanced slicing."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Test both pairing edges for orphan and missing positions plus cache invalidation after replacement."
+        ],
+        [
+          107,
+          107,
+          "code-restatement",
+          "Pruner result declarations own landed replacements and code-point counts."
+        ],
+        [
+          109,
+          123,
+          "code-restatement",
+          "PrunedEntry source defines original/replacement seq, call id and before/after counts."
+        ],
+        [
+          125,
+          133,
+          "code-restatement",
+          "PruneResult declares ordered replacements and total removed code points."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "Catalog begin marker can be verified for freshness."
+        ],
+        [
+          137,
+          137,
+          "mechanically-enforceable",
+          "Cordis surface anchor is generated metadata."
+        ],
+        [
+          141,
+          141,
+          "code-restatement",
+          "Generator and package scripts encode regeneration workflow."
+        ],
+        [
+          143,
+          143,
+          "mechanically-enforceable",
+          "Abstract CompactionEngine anchor is reusable link structure."
+        ],
+        [
+          147,
+          147,
+          "mechanically-enforceable",
+          "Synthetic backend conformance should prove one installed implementation, same-session exclusion, exact replacement checkpoint identity."
+        ],
+        [
+          149,
+          207,
+          "code-restatement",
+          "Abstract service source owns automatic, manual and region signatures; queueing and activity behavior can be tested."
+        ],
+        [
+          209,
+          209,
+          "mechanically-enforceable",
+          "CommandId and SessionSeq type backlinks can be validated."
+        ],
+        [
+          211,
+          211,
+          "mechanically-enforceable",
+          "Compaction service source link is generated."
+        ],
+        [
+          213,
+          213,
+          "mechanically-enforceable",
+          "ToolResultPruner slug is link metadata."
+        ],
+        [
+          217,
+          217,
+          "code-restatement",
+          "Pruner source implements deterministic clipping strategy; use Unicode fixtures for behavior."
+        ],
+        [
+          219,
+          249,
+          "code-restatement",
+          "Generated pruner signatures duplicate measureContent/pruneContent/pruneSession service source, including limitation of grapheme splitting."
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "Pruning ContentBlock/Session links are checkable."
+        ],
+        [
+          253,
+          253,
+          "mechanically-enforceable",
+          "Pruner service source path can be generated."
+        ],
+        [
+          255,
+          255,
+          "mechanically-enforceable",
+          "Compaction event group anchor is documentation navigation."
+        ],
+        [
+          259,
+          259,
+          "mechanically-enforceable",
+          "Summary error waterfall slug encodes dispatch mode."
+        ],
+        [
+          263,
+          263,
+          "mechanically-enforceable",
+          "Recovery fixture should require actual durable progress and remeasure, retaining recorded decisions if retry later aborts."
+        ],
+        [
+          265,
+          280,
+          "code-restatement",
+          "Summary error event source owns synchronous boolean recovery and scoped input arguments."
+        ],
+        [
+          282,
+          282,
+          "mechanically-enforceable",
+          "Recovery Session and SessionSeq type backlinks can be checked."
+        ],
+        [
+          284,
+          285,
+          "mechanically-enforceable",
+          "Generated event source pointer and end marker should be catalog-verified."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/conversation.md",
+      "blob": "fcab4a382e11b44fb5fab48bd4a09266c9a7ee20",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Locale selector is navigational."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Contract test can verify one stable assembler/binding per SessionBinding and segregated target-owned snapshots."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Architecture pointers orient authoring without imposing a standalone runtime rule."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Feed durable and transient entries through one loaded window; assert no second history read and per-target sources."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Table column labels describe ownership navigation only."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Markdown separator has no operational content."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Node-definition contract already types match, stable id, State fold and optional target node."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Synthetic replay should leave update-only context pending, then start from oldest loaded start."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "ConversationLocation contract owns Session/Turn/Step and location data types."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "View definition source owns builder and target-specific snapshot."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Group definition API owns root references and business group snapshots."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Renderer test can assert Chat/Trajectory each read only their target source."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Exercise same event family in two targets with independent state/payload and shared ordering."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Test source read is lazy, first subscription activates once and later unsubscribe doesn't deactivate."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Shell fixture should reject malformed persisted focus, choose visible accepting target, fall back to Chat and keep assembler default-free."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Group definitions anchor can be link-checked."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Reject duplicate/group-less target with no Builder construction; dispose old context on registration replacement."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Group contract source backlink can be path-checked."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Type table labels are navigation only."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Group type table delimiter has no rule."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "ConversationGroupDefinition source specifies create/update/build and replacement branch."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Type GroupInput discriminant and prove readers are only scoped to one call rather than kept in state."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "GroupNodePosition type enumerates immediate neighbors and owning turn."
+        ],
+        [
+          42,
+          42,
+          "code-restatement",
+          "Reference union brands node/group keys and optional renderer part."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "GroupSnapshot declaration allows member node references only, not nested groups."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Fixture updates selected groups without deleting nodes and requires full entries/group replacement for replace branch."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "ConversationGroupDataMap augmentation determines typed payload for grouped target."
+        ],
+        [
+          46,
+          46,
+          "code-restatement",
+          "ConversationGroupedView source owns root entries and keyed group source readers."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Instrument activation and update sequence: build Location/Nodes, install groups, publish once; missing groupInput fails first activation."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Test moved node invalidates both owning turns, unscoped insertion adjacent turns and lifecycle-only separate channel."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Group result adversarial validation: duplicate member parts, whole/part conflicts, dangling refs and invalid upsert/remove should reject transactionally."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Business owns segmentation/completeness/presentation policies; ensure separate tests for component identity and reference-only rendering."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Replay interleaved business ids and prove match never assigns progress to most recent open context."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Hypothetical review-job example introduction, not production requirement."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Example table headings identify role and payload; no rule independent of sample."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "Example table separator only."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "A compile fixture can demonstrate producer-owned identity plus coordinates for start."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Interleaved updates fixture should require same review id and replayable progress rather than global state."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Terminal fixture should retain stable review id and deterministic summary."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "Compile fixture can verify producer type-only augmentation, import activation and stable single-event id."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Replay delta equality and update-only tail behavior; choosing inexpensive whole checkpoint over delta is producer judgment."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "Fixture should verify live transients and embedded durable replay agree, tool name gates visibility and unrelated definitions do not expand streams."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Import-graph/type-only export check can enforce producer/client split; explanatory single-block layout doesn't enforce it."
+        ],
+        [
+          78,
+          244,
+          "mechanically-enforceable",
+          "Replace ignore-check review-job example with compiled producer merge, client match/fold, step data and renderer fixture."
+        ],
+        [
+          246,
+          246,
+          "mechanically-enforceable",
+          "Remove transient start fixture and verify earliest remaining durable start chosen, else state undefined; later starts update."
+        ],
+        [
+          248,
+          248,
+          "mechanically-enforceable",
+          "Test function matches all and table matches only subscribed event types, copied registry data immune to caller mutation."
+        ],
+        [
+          250,
+          250,
+          "mechanically-enforceable",
+          "Permute registration order; assert one exclusive claim disables only same target/fallback and rejects duplicate/targetless claims."
+        ],
+        [
+          252,
+          252,
+          "mechanically-enforceable",
+          "Compile augmentation test for typed location keys and restrict consumer input to narrow slot accessor."
+        ],
+        [
+          254,
+          254,
+          "mechanically-enforceable",
+          "Type pair target+buildViewNode and test temporary hidden state keeps same stable React node key."
+        ],
+        [
+          256,
+          256,
+          "code-restatement",
+          "Chat group-tree contract defines position hierarchy consumed by folding logic."
+        ],
+        [
+          258,
+          258,
+          "judgment",
+          "Position classification table headings are navigation."
+        ],
+        [
+          259,
+          259,
+          "judgment",
+          "Position table separator only."
+        ],
+        [
+          260,
+          260,
+          "mechanically-enforceable",
+          "Fixture Step 1 human input with exchange tag opens a new exchange."
+        ],
+        [
+          261,
+          261,
+          "mechanically-enforceable",
+          "Test input placement before/after process changes opening input/whole-turn state."
+        ],
+        [
+          262,
+          262,
+          "mechanically-enforceable",
+          "Verify error/footer turn notices remain visible outside whole-turn folding."
+        ],
+        [
+          263,
+          263,
+          "mechanically-enforceable",
+          "Retry row stays independent yet hidden by whole-turn folding when process tagged."
+        ],
+        [
+          264,
+          264,
+          "mechanically-enforceable",
+          "Missing groupTree on ordinary content should join surrounding step run."
+        ],
+        [
+          266,
+          266,
+          "mechanically-enforceable",
+          "Built-in position tests and an exclusive-claim fixture can replace duplicated prose; README link can remain navigation."
+        ],
+        [
+          270,
+          270,
+          "mechanically-enforceable",
+          "Indexed reader fixture must return nearest earlier started state read-only without giving Context collection."
+        ],
+        [
+          272,
+          272,
+          "mechanically-enforceable",
+          "Older page supplying nearer predecessor, closing gap or updating predecessor must rerun dependent fold in ascending seq."
+        ],
+        [
+          276,
+          276,
+          "mechanically-enforceable",
+          "Reject overlapping logical ranges, then replay accepted pages in ascending first seq."
+        ],
+        [
+          278,
+          278,
+          "judgment",
+          "Replay table headings are structural, no independent rule."
+        ],
+        [
+          279,
+          279,
+          "judgment",
+          "Replay table separator has no behavioral content."
+        ],
+        [
+          280,
+          280,
+          "mechanically-enforceable",
+          "Replace fixture rematches each packed run once and leaves update-only state absent."
+        ],
+        [
+          281,
+          281,
+          "mechanically-enforceable",
+          "Prepend fixture should match only fresh ranges, activate found starts and preserve unaffected keyed nodes."
+        ],
+        [
+          282,
+          282,
+          "mechanically-enforceable",
+          "Append instrumentation should show one update and requested publication, no collection-wide scans."
+        ],
+        [
+          283,
+          283,
+          "mechanically-enforceable",
+          "Force incremental and replacement failures; assert correct rebuilt flag, all-target recovery and next-flush retry, with separate immediate/frame logging."
+        ],
+        [
+          285,
+          285,
+          "mechanically-enforceable",
+          "Measure match count and Context lookup/walker invocations under increasing history, with measured no-scan bound for known plugins."
+        ],
+        [
+          287,
+          287,
+          "mechanically-enforceable",
+          "Mock frame clock should prove updates retained in log order while publication coalesces; choosing cadence for UX remains judgment."
+        ],
+        [
+          291,
+          291,
+          "mechanically-enforceable",
+          "Checklist introduces deterministic tests; place assertions in fixture rather than retain instruction to write them."
+        ],
+        [
+          293,
+          293,
+          "mechanically-enforceable",
+          "Complete replace test should snapshot folded State, Location, renderer payload and anchorSeq."
+        ],
+        [
+          294,
+          294,
+          "mechanically-enforceable",
+          "Update-only then prepend is compared against complete replay for equivalence."
+        ],
+        [
+          295,
+          295,
+          "mechanically-enforceable",
+          "Initial history plus live append should equal replaying the same window concatenated."
+        ],
+        [
+          296,
+          296,
+          "mechanically-enforceable",
+          "Prepend test should assert referential equality of existing unchanged keyed nodes."
+        ],
+        [
+          297,
+          297,
+          "mechanically-enforceable",
+          "Fake animation clock should count at most one publication per frame and preserve keyed identity."
+        ],
+        [
+          298,
+          298,
+          "mechanically-enforceable",
+          "Renderer fixture can reject access to event/context/Chat collections by exposing only node data and restricted Location hooks."
+        ],
+        [
+          299,
+          299,
+          "mechanically-enforceable",
+          "Compare packed and scalar streams for same state/timing/snapshot and count one Match through all replays."
+        ],
+        [
+          300,
+          300,
+          "mechanically-enforceable",
+          "Assert source creation inert, first activation one replace, and all active targets receive later updates."
+        ],
+        [
+          301,
+          301,
+          "mechanically-enforceable",
+          "Inject incremental error and verify fully rebuilt every active view and successful next event."
+        ],
+        [
+          303,
+          303,
+          "judgment",
+          "Pointers to representative streaming, predecessor and Location-only implementations are navigation, not additional rules."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/deliverables.md",
+      "blob": "ccdc3ec640be5014ddc86231b07899597d500f7c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Language switch is navigational."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Turn fixture should assert client-only final deliverables, git-covered and file-tool fallback comparisons, and no model history events."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Both deliverables type-source paths can be checked."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Git-external move probe yields deleted old and added new; stopped commit reports actual net changes only."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "CAS fixture should reject stale/cross-format update and tests should prove endpoint auth, isolation, and no model surface publication."
+        ],
+        [
+          17,
+          25,
+          "code-restatement",
+          "PresentedFile type owns live workspace path and optional description, not a content snapshot."
+        ],
+        [
+          29,
+          49,
+          "code-restatement",
+          "WorkspaceChangedFile type declares display key, counts and binary/oversize flags."
+        ],
+        [
+          53,
+          71,
+          "code-restatement",
+          "WorkspaceChangesSummary owns capped items and uncapped totals, cwd and optional Git tree snapshots."
+        ],
+        [
+          75,
+          89,
+          "code-restatement",
+          "WorkspaceDiffHunk defines before/after starts, line counts and prefixed lines."
+        ],
+        [
+          93,
+          115,
+          "code-restatement",
+          "WorkspaceFileDiff union defines text with coarse fallback and binary/oversized without hunks."
+        ],
+        [
+          119,
+          140,
+          "code-restatement",
+          "WorkspaceChanges source owns summary/diff methods; session lifetime guarantees can be probed."
+        ],
+        [
+          144,
+          144,
+          "mechanically-enforceable",
+          "Replay tests should verify one present event on successful call, latest workspace event only, no reopened Host comparison, and both log-only."
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "Generated boundary delimiter is freshness-checkable."
+        ],
+        [
+          148,
+          148,
+          "mechanically-enforceable",
+          "Deliverables Cordis anchor is generated link metadata."
+        ],
+        [
+          152,
+          152,
+          "code-restatement",
+          "Generator and package script already define refresh commands."
+        ],
+        [
+          154,
+          154,
+          "mechanically-enforceable",
+          "WorkspaceChanges service anchor can be checked via incoming links."
+        ],
+        [
+          158,
+          158,
+          "code-restatement",
+          "WorkspaceChanges service declaration already describes live-session lifetime."
+        ],
+        [
+          160,
+          179,
+          "code-restatement",
+          "Generated summary/diff signatures repeat workspace-changes types source."
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "SessionId type backlink can be validated."
+        ],
+        [
+          183,
+          184,
+          "mechanically-enforceable",
+          "Workspace changes source pointer and end marker should match generated catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/environment.md",
+      "blob": "2cd77ce8e3ff1f13b632a9e79806ea6ac911615d",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Environment locale switch is navigational only."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Environment registry source declares ctx.environments and runner definition seam."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Service fixture should reject empty/duplicate handles but permit duplicate labels, keep transport private, and emit only effective add/remove."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "With mock transport verify SSH config alias changes and reuse of process only while channel remains live; no live hosts needed."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Run inert fixture to assert no contact on define, one execution, worker independence, validated result and origin limited to exact active connection/run."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Roundtrip structured-clone payload variants, encoded limit/framing, and typed remote error with local mock process."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Inject failure before and after send and replacement registration; assert no sent run replay or migration."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Generated environment start marker can be freshness-checked."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Cordis surface anchor is generated navigation."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Generator and package scripts own catalog generation commands."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "EnvironmentRegistry slug can be validated for incoming links."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Fixture should verify lazy connection open, reconnect on new call and no replay of in-flight work."
+        ],
+        [
+          35,
+          80,
+          "code-restatement",
+          "Registry service source defines handle/register/list/get/define; limit self-contained function constraints to compiler/fixture checks."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Registry source link is generated."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Environment event group anchor is link-only metadata."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Environment change event slug can be checked automatically."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Assert event only after lookup state reflects change, detach connection before notification and contain observer exception."
+        ],
+        [
+          94,
+          103,
+          "code-restatement",
+          "Environment registry event declaration owns zero-argument change emit."
+        ],
+        [
+          105,
+          106,
+          "mechanically-enforceable",
+          "Environment event source backlink and end marker can be regenerated."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/extensions.md",
+      "blob": "5d5c4ccca132289cb013fc64bbece52270095f21",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Translation selector navigates readers only."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Architecture pointer separates extension lifecycle and sandbox ownership; not evidence of secure runtime."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Generator begin marker should be freshness-checked."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Cordis surface anchor is link-only."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Catalog script and package commands are authoritative for generated view."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Inspect registry slug is generated metadata."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "inspect-registry source defines Host registry and browser query routing."
+        ],
+        [
+          21,
+          65,
+          "code-restatement",
+          "Inspection service source owns provider registration, manifest mirror, query and exact resolution signatures; timeout/first-valid behavior is tested separately."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Agent and SessionId type backlinks are checkable."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Inspect registry source link can be generated and verified."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Dynamic runner slug can be link-checked."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Host runner service owns registration and Host-side lifecycle, not browser renderer."
+        ],
+        [
+          77,
+          258,
+          "code-restatement",
+          "Generated runner surface mirrors package define/run/version, session ownership and render-report APIs; enforce approvals and stale-run rejection with inert fixture."
+        ],
+        [
+          260,
+          260,
+          "mechanically-enforceable",
+          "Runner Agent/SessionId type links are generated metadata."
+        ],
+        [
+          262,
+          262,
+          "mechanically-enforceable",
+          "Host runner source link can be checked."
+        ],
+        [
+          264,
+          264,
+          "mechanically-enforceable",
+          "Inspector service anchor is navigation structure."
+        ],
+        [
+          268,
+          268,
+          "code-restatement",
+          "Inspector service source is shared facade over realm publisher."
+        ],
+        [
+          270,
+          278,
+          "code-restatement",
+          "Inspector publish method signature owns JSON payload and optional monotonic clock; test asynchronous carrier details separately."
+        ],
+        [
+          280,
+          280,
+          "mechanically-enforceable",
+          "Inspector source pointer identifies experimental inspector service."
+        ],
+        [
+          282,
+          282,
+          "mechanically-enforceable",
+          "Cordis event group anchor is generated link structure."
+        ],
+        [
+          286,
+          286,
+          "mechanically-enforceable",
+          "Dynamic package activation slug reflects generated event name/mode."
+        ],
+        [
+          290,
+          290,
+          "mechanically-enforceable",
+          "Inert lifecycle test can correlate exact plugin/package/run activation announcement with live Host state."
+        ],
+        [
+          292,
+          299,
+          "code-restatement",
+          "Dynamic package event source declares stable plugin, version and run payload."
+        ],
+        [
+          301,
+          301,
+          "mechanically-enforceable",
+          "Activation event source link points to Host runner types."
+        ],
+        [
+          303,
+          303,
+          "mechanically-enforceable",
+          "Retraction emit slug can be checked."
+        ],
+        [
+          307,
+          307,
+          "mechanically-enforceable",
+          "Assert teardown emits the precise activation withdrawn, not newer replacement."
+        ],
+        [
+          309,
+          316,
+          "code-restatement",
+          "Retraction event source owns typed plugin/package/run payload."
+        ],
+        [
+          318,
+          318,
+          "mechanically-enforceable",
+          "Retraction catalog source link is checkable."
+        ],
+        [
+          320,
+          320,
+          "mechanically-enforceable",
+          "Inspect query emit slug is link metadata."
+        ],
+        [
+          324,
+          324,
+          "mechanically-enforceable",
+          "Use harmless fixture to test exact live Client provider and read-only request scope; prose alone is not enforcement."
+        ],
+        [
+          326,
+          333,
+          "code-restatement",
+          "Inspect event declaration owns Session/provider/method/correlation fields through request type."
+        ],
+        [
+          335,
+          335,
+          "mechanically-enforceable",
+          "Inspect query source evidence points to Host runner types."
+        ],
+        [
+          337,
+          337,
+          "mechanically-enforceable",
+          "Inspect resolved slug is generated navigation."
+        ],
+        [
+          341,
+          341,
+          "mechanically-enforceable",
+          "Assert clients are notified when success or cancellation removes answerability and late replies cannot resolve again."
+        ],
+        [
+          343,
+          350,
+          "code-restatement",
+          "Inspect resolution event is typed to exact no-longer-answerable query."
+        ],
+        [
+          352,
+          352,
+          "mechanically-enforceable",
+          "Inspect resolved source pointer can be generated."
+        ],
+        [
+          354,
+          354,
+          "mechanically-enforceable",
+          "Client run request anchor is link metadata."
+        ],
+        [
+          358,
+          358,
+          "mechanically-enforceable",
+          "Test client-bearing activation needs live browser and denies when required approval isn't granted."
+        ],
+        [
+          360,
+          367,
+          "code-restatement",
+          "Request-run source declaration owns owner, version, mode and approval requirement payload."
+        ],
+        [
+          369,
+          369,
+          "mechanically-enforceable",
+          "Run request source link is catalog source link."
+        ],
+        [
+          371,
+          371,
+          "mechanically-enforceable",
+          "Run resolution anchor is generated structure."
+        ],
+        [
+          375,
+          375,
+          "mechanically-enforceable",
+          "Check transition out of pending permits no second accepted request answer."
+        ],
+        [
+          377,
+          384,
+          "code-restatement",
+          "Run request resolved event owns exact request identity and outcome."
+        ],
+        [
+          386,
+          387,
+          "mechanically-enforceable",
+          "Final source link and end marker should agree with generator output."
+        ]
+      ]
+    }
+  ]
+}

@@ -22,11 +22,9 @@ Cada fase termina con un recibo en `evidencias/`.
 
 ### 1. Una tarea real a través de DSH — siguiente
 
-1. Con Node **24.22.1**, desde la raíz del fork, correr `node alaira/fase1.mjs validate`. En PowerShell también se puede usar `& .\.runtime\node-v24.22.1-win-x64\node.exe alaira/fase1.mjs validate`. Si el núcleo y el fork están en carpetas separadas, definir `ALAIRA_ROOT` con la ruta absoluta a la carpeta que contiene `alaira-core/` y `deepseek-harness/`.
-2. Correr `node alaira/fase1.mjs run --probe` para comprobar el recorrido sin API. El lanzador usa DSH compilado cuando está disponible; desde un checkout de código fuente necesita `pnpm install --frozen-lockfile` en el fork. En Linux compila el componente nativo si falta (se necesitan los headers de Node y `cc`, o `musl-gcc` en musl). No cambia los permisos de DSH para esquivar fallos.
-3. Con `OPENROUTER_API_KEY` definida en esa terminal, correr `node alaira/fase1.mjs run`. No poner la clave en el repositorio. Se ejecutan los **8 casos cortos de desarrollo** con `--phase execute`; el comprobante de lanzamiento sigue exigiendo 10 y es un paso distinto.
-4. Revisar el JSON y el Markdown en `.runtime/eval/fase1/reports/`. El JSON de la corrida real incluye tarea, respuesta, tokens y costo; `report` puede regenerarlo sin llamar al modelo. El simulador usa una carpeta separada, `.runtime/eval/fase1-probe/`, y no cuenta como inferencia. Repetir el mismo comando para reanudar; si cambian los insumos o el binario, usar `--run-id ID` diferente.
-5. Cuando haya respuesta real, copiar los informes, la configuración y el patch sin secretos a `evidencias/`, anotar los commits y hacer el commit local. No copiar sesiones.
+Los comandos y la versión local requerida salen de `node alaira/fase1.mjs --help`. Empezar por validar y ejecutar el proveedor sintético. Una ejecución real requiere autorización; dejar la credencial en el entorno, no en un archivo ni en el chat. Los ocho casos cortos de desarrollo no sustituyen el comprobante de lanzamiento que exige diez.
+
+Cuando exista una respuesta real autorizada, registrar en `evidencias/` únicamente los informes e insumos necesarios, con commits y sin secretos ni sesiones. La salida del simulador no acredita inferencia. Regenerar los informes a partir de la evidencia guardada.
 
 Riesgo: el registro del proveedor ya falló una vez con el modelo local. Si falla, se arregla en el fork.
 

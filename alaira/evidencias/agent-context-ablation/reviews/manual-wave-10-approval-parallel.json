@@ -1,0 +1,1216 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/feature/2026-07-06-approval-seam.md",
+      "blob": "dede6ae6b74c562dc06918d964fa16c5a9479a9d",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Historical status header labels the note, not independent proof of current implementation."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify the Chinese approval note counterpart."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Sharing a narrowly scoped decision vocabulary across both callers is architecture rationale; absence and cancellation remain executable contracts."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Verify exact-owner channel routing and refusal for unowned Agents even when another answerer is mounted."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Separating fixed approval mechanism from channel policy/transport and avoiding premature package splits requires architecture judgment."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Test omitted service denies tool execution with no request or audit events."
+        ],
+        [
+          21,
+          26,
+          "mechanically-enforceable",
+          "Parse the YAML mount through a local test profile and reject unsupported policy values; no real approval decision is needed."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Use inert ACP transport tests for exact tool id, closed options and fail-closed no answerer; verify never policy before answerer, and invalid config rejection."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Assert per-call one-shot scope, distinguish non-grant outcomes, and fail closed on audit or idle admission error."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "The introduction points to an existing scripted fixture; a neutral generated trace can be authoritative rather than retaining narrative replay."
+        ],
+        [
+          34,
+          46,
+          "mechanically-enforceable",
+          "Compare event/decision ordering using inert stub effects and redacted request fixtures; no actual escalation is necessary to check one-shot semantics."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Test rejection and unavailable keep the effect stub uncalled and preserve each caller's distinct denial result."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Verify cancellation and invalid responses, contained observers, audit ordering and exactly one decision when both commits succeed with no opens outside a turn."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Test waterfall precedence, delegation and disposed-listener absence; the one-terminal-answerer deployment convention is not automatically guaranteed."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Check request type and dependency direction with compile/lint gates; assert richer tool arguments do not duplicate into the prompt."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Probe absent service and agent-less execution in the ToolRuntime ask path, refusing without attempting dispatch."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Exercise persisted policy folding, never short-circuit, atomic context exposure and same per-request audit regardless of answer path."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "ACP approval.spec.ts is the seam for exact ownership, matching call identity, unknown choice denial, cancellation and transport loss."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "Verify exact-agent ownership remains isolated to the Session. Link checks only guarantee referenced notes resolve."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Simulate second-append failure separately from idle or first-append failure; assert approvals never enter model history."
+        ],
+        [
+          80,
+          80,
+          "mechanically-enforceable",
+          "Enforce dependency direction around approval, ACP and delegated tools; sandbox execution and static grants should not depend on channel decision implementation."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "Test-scope inventory restates executable approval suites; keep precise observed artifacts/results instead of assertion prose."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Assert scripted snapshot no-answer behavior and compare only sanitized in-memory traces for policy context and response branches."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "Persistent grants require a deliberate scope/revocation design; verify only currently supported options are offered."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "The remaining coverage priority is a choice, but the difference between snapshot and unit evidence must be reported accurately."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Parent/child permission delegation is a design decision, not implied by current child-side answers."
+        ],
+        [
+          96,
+          96,
+          "judgment",
+          "Rejecting one provider registry in favor of scoped waterfall composition is rationale; test concrete disposal and zero-listener behavior."
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "Separating transport ownership from ask policy makes multiple call sites possible; a static test cannot select the best architecture."
+        ],
+        [
+          98,
+          98,
+          "judgment",
+          "Free-text questions are not closed approval events. This rationale should survive independently of testable event/config shapes."
+        ],
+        [
+          99,
+          99,
+          "judgment",
+          "Why opportunistic access is chosen is worth a concise explanation; type-test mandatory injection and verify unload behavior separately."
+        ],
+        [
+          100,
+          100,
+          "judgment",
+          "The stable body and replaceable listeners drive package boundaries; avoiding an empty provider layer is a judgment."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Do not promise lasting grant support without storage, explicit scope and revocation; supported option IDs can be an invariant."
+        ],
+        [
+          105,
+          105,
+          "code-restatement",
+          "This lead-in merely points to the owning tests."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Assert one authorized effect only and all other outcomes disabled, with never denying without dispatching to answerers."
+        ],
+        [
+          108,
+          108,
+          "mechanically-enforceable",
+          "Add refusal-case matrix for missing, foreign, disconnected, invalid, throwing and missing-Agent scenarios."
+        ],
+        [
+          109,
+          109,
+          "mechanically-enforceable",
+          "Check owner-scoped route, replayable hidden audit pairing and pre-commit refusal on idle or audit failure."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Check Session boundaries when ACP answers and that an absent approval service leaves no approval trace."
+        ],
+        [
+          112,
+          112,
+          "code-restatement",
+          "The limits lead-in is presentation; its claims are below."
+        ],
+        [
+          114,
+          114,
+          "judgment",
+          "Competing terminal answerers are a composition risk and the convention is not an enforced ordering/priority guarantee."
+        ],
+        [
+          115,
+          115,
+          "judgment",
+          "State that verification in a specific tested composition does not certify other deployments; breadth is an evidence judgment."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Verify distinct Agent objects with same Session id do not gain authority; proxy behavior needs new design if introduced."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Empty listener dispatch must return a model-readable no-channel denial and no side effect."
+        ],
+        [
+          121,
+          121,
+          "mechanically-enforceable",
+          "Probe a second otherwise-identical ask is not authorized from an earlier allowed-once result."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Compare derived model messages to stored approval records and check classification distinctions remain model-readable without exposing audit payloads."
+        ],
+        [
+          123,
+          123,
+          "judgment",
+          "The owner of deciding whether to request consent is intentionally separate from the routing mechanism."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Test already-aborted and mid-flight abort with delayed fake answer and one settled audit decision."
+        ],
+        [
+          125,
+          125,
+          "mechanically-enforceable",
+          "Verify unknown choice cannot authorize the action, even when the response is syntactically well formed."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "Test in-process delegation pins never before any answerer and provides correct context, with ACP child behavior separate."
+        ],
+        [
+          127,
+          127,
+          "mechanically-enforceable",
+          "Verify never short-circuits even prepended listeners, records paired events and participates in the next context snapshot."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Test owner unload/remount lifecycle and next-request refusal rather than hanging."
+        ],
+        [
+          129,
+          129,
+          "mechanically-enforceable",
+          "Check correlation by exact typed call id and no copied tool argument payload."
+        ],
+        [
+          133,
+          133,
+          "code-restatement",
+          "Introduces related designs without asserting a new runtime rule."
+        ],
+        [
+          135,
+          135,
+          "judgment",
+          "Decision-slot similarity describes precedent, not the approval provider's complete contract."
+        ],
+        [
+          136,
+          136,
+          "judgment",
+          "The hook audit analogy explains history; the current user-approval audit should be tested directly."
+        ],
+        [
+          137,
+          137,
+          "mechanically-enforceable",
+          "Verify pipeline reference resolves and compile-check allow/deny/ask exhaustiveness."
+        ],
+        [
+          138,
+          138,
+          "judgment",
+          "The ACP Session ownership notes explain design lineage; a link alone is not verification."
+        ],
+        [
+          139,
+          139,
+          "mechanically-enforceable",
+          "Isolate an optional service availability test across plugin disposal and prove the tools fiber remains live."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-07-06-approval-seam.zh.md",
+      "blob": "61632594a13eab2ab1c8a087d2e52a80a2f9d84d",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Historical status header labels the note, not independent proof of current implementation."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Validate return link from the Chinese approval note to the English original."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "The Chinese note presents two approval consumers and why they share one closed mechanism; no implied permission follows from naming escalation."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Verify exact-owner channel routing and refusal for unowned Agents even when another answerer is mounted."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Translation preserves mechanism/channel/policy ownership and rationale against an empty separate provider package."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Test omitted service denies tool execution with no request or audit events."
+        ],
+        [
+          21,
+          26,
+          "mechanically-enforceable",
+          "Parse the YAML mount through a local test profile and reject unsupported policy values; no real approval decision is needed."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Test invalid policy admission, zero-answerer refusal and ACP exact-call choice with a scripted channel; no external capability required."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Assert per-call one-shot scope, distinguish non-grant outcomes, and fail closed on audit or idle admission error."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "The Chinese prose leads into a byte-identical recorded test scenario; generated sanitized event evidence can replace both quotations."
+        ],
+        [
+          34,
+          46,
+          "mechanically-enforceable",
+          "Confirm same pairing and one-shot outcome as English counterpart using stubs only; source command is not an instruction to execute."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Test rejection and unavailable keep the effect stub uncalled and preserve each caller's distinct denial result."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Verify cancellation and invalid responses, contained observers, audit ordering and exactly one decision when both commits succeed with no opens outside a turn."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Test waterfall precedence, delegation and disposed-listener absence; the one-terminal-answerer deployment convention is not automatically guaranteed."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Check request type and dependency direction with compile/lint gates; assert richer tool arguments do not duplicate into the prompt."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Probe absent service and agent-less execution in the ToolRuntime ask path, refusing without attempting dispatch."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Exercise persisted policy folding, never short-circuit, atomic context exposure and same per-request audit regardless of answer path."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Retain distinction between ACP machine-channel routing and presentation; verify foreign/call-less requests don't get authority from unrelated owners."
+        ],
+        [
+          72,
+          72,
+          "mechanically-enforceable",
+          "Verify exact-agent ownership remains isolated to the Session. Link checks only guarantee referenced notes resolve."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Simulate second-append failure separately from idle or first-append failure; assert approvals never enter model history."
+        ],
+        [
+          80,
+          80,
+          "mechanically-enforceable",
+          "Enforce dependency direction around approval, ACP and delegated tools; sandbox execution and static grants should not depend on channel decision implementation."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "Test-scope inventory restates executable approval suites; keep precise observed artifacts/results instead of assertion prose."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Assert scripted snapshot no-answer behavior and compare only sanitized in-memory traces for policy context and response branches."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "Persistent grants require a deliberate scope/revocation design; verify only currently supported options are offered."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "The remaining coverage priority is a choice, but the difference between snapshot and unit evidence must be reported accurately."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Parent/child permission delegation is a design decision, not implied by current child-side answers."
+        ],
+        [
+          96,
+          96,
+          "judgment",
+          "Rejecting one provider registry in favor of scoped waterfall composition is rationale; test concrete disposal and zero-listener behavior."
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "Separating transport ownership from ask policy makes multiple call sites possible; a static test cannot select the best architecture."
+        ],
+        [
+          98,
+          98,
+          "judgment",
+          "Chinese text explicitly contrasts free-text solicitation with closed-scope consent; preserve the distinction rather than treating a reply as permission."
+        ],
+        [
+          99,
+          99,
+          "judgment",
+          "Why opportunistic access is chosen is worth a concise explanation; type-test mandatory injection and verify unload behavior separately."
+        ],
+        [
+          100,
+          100,
+          "judgment",
+          "The stable body and replaceable listeners drive package boundaries; avoiding an empty provider layer is a judgment."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Do not promise lasting grant support without storage, explicit scope and revocation; supported option IDs can be an invariant."
+        ],
+        [
+          105,
+          105,
+          "code-restatement",
+          "This lead-in merely points to the owning tests."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Assert one authorized effect only and all other outcomes disabled, with never denying without dispatching to answerers."
+        ],
+        [
+          108,
+          108,
+          "mechanically-enforceable",
+          "Add refusal-case matrix for missing, foreign, disconnected, invalid, throwing and missing-Agent scenarios."
+        ],
+        [
+          109,
+          109,
+          "mechanically-enforceable",
+          "Check owner-scoped route, replayable hidden audit pairing and pre-commit refusal on idle or audit failure."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Check Session boundaries when ACP answers and that an absent approval service leaves no approval trace."
+        ],
+        [
+          112,
+          112,
+          "code-restatement",
+          "The limits lead-in is presentation; its claims are below."
+        ],
+        [
+          114,
+          114,
+          "judgment",
+          "The translated warning correctly labels the singleton terminal-answerer convention as a composition constraint, not proven bus priority."
+        ],
+        [
+          115,
+          115,
+          "judgment",
+          "State that verification in a specific tested composition does not certify other deployments; breadth is an evidence judgment."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Verify distinct Agent objects with same Session id do not gain authority; proxy behavior needs new design if introduced."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Empty listener dispatch must return a model-readable no-channel denial and no side effect."
+        ],
+        [
+          121,
+          121,
+          "mechanically-enforceable",
+          "Probe a second otherwise-identical ask is not authorized from an earlier allowed-once result."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Compare derived model messages to stored approval records and check classification distinctions remain model-readable without exposing audit payloads."
+        ],
+        [
+          123,
+          123,
+          "judgment",
+          "The owner of deciding whether to request consent is intentionally separate from the routing mechanism."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Verify two cancellation paths settle exactly once and late approval cannot revive the request."
+        ],
+        [
+          125,
+          125,
+          "mechanically-enforceable",
+          "Verify unknown choice cannot authorize the action, even when the response is syntactically well formed."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "Test in-process delegation pins never before any answerer and provides correct context, with ACP child behavior separate."
+        ],
+        [
+          127,
+          127,
+          "mechanically-enforceable",
+          "Verify never short-circuits even prepended listeners, records paired events and participates in the next context snapshot."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Test owner unload/remount lifecycle and next-request refusal rather than hanging."
+        ],
+        [
+          129,
+          129,
+          "mechanically-enforceable",
+          "Check correlation by exact typed call id and no copied tool argument payload."
+        ],
+        [
+          133,
+          133,
+          "code-restatement",
+          "Introduces related designs without asserting a new runtime rule."
+        ],
+        [
+          135,
+          135,
+          "judgment",
+          "Decision-slot similarity describes precedent, not the approval provider's complete contract."
+        ],
+        [
+          136,
+          136,
+          "judgment",
+          "The hook audit analogy explains history; the current user-approval audit should be tested directly."
+        ],
+        [
+          137,
+          137,
+          "mechanically-enforceable",
+          "Verify pipeline reference resolves and compile-check allow/deny/ask exhaustiveness."
+        ],
+        [
+          138,
+          138,
+          "judgment",
+          "The ACP Session ownership notes explain design lineage; a link alone is not verification."
+        ],
+        [
+          139,
+          139,
+          "mechanically-enforceable",
+          "Isolate an optional service availability test across plugin disposal and prove the tools fiber remains live."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-07-10-parallel-tool-call-execution.md",
+      "blob": "434d0457b636b0ab72a4760259f1ab68b4158643",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Historical implementation status is a note field; runtime behavior must be independently verified."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify the Chinese parallel execution note counterpart."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Latency motivates scheduling independent sibling calls; measured effects depend on workload and scheduling budget."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Host scheduling rather than model metadata is an API boundary choice; test accidental schema exposure separately."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Assert replay-visible call/result pairs and original result order despite reversed completion, including abort."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Compile-check synchronous classifier shape and probe reject/throw/nontrue cases with stub tools; general purity needs strong owner discipline."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "The unary promise limits what the scheduler can prove; retain rationale rather than implying explicit true guarantees compatibility."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Relational safety is outside this input-only contract; preferences on when to classify exclusive are feature-specific."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Probe parsed argument validation and unknown tool fallback to exclusive without treating classification as execution."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Tagged return design leaves room for future modes; exact current tags are source types."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Verify no dispatch before final assistant message, separate executions, exclusive barrier and replacement invalidation on pool replenishment."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Introduces example; no independent claim."
+        ],
+        [
+          33,
+          39,
+          "mechanically-enforceable",
+          "Encode this schedule with fake read/write tasks and serialized barriers rather than requiring a prose arrow diagram."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Record task start/time ordering to prove active order barriers and actual permitted overlap."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Verify rolling replenishment before slow siblings finish and hard cap, including serial cap of one."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Test middleware stays ordered while execute wrappers overlap with distinct execution objects."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Test event append before pre-execute, in-order commits and context flush despite concurrently completed dispatches."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Simulate abort and scheduler fault independently; wait for started tasks, retain reason and synthesize correct undispatched recovery pairs."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Exercise outer and nested scheduler ownership without external tools; verify archived PTC link indicates its own behavior."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Probe no parent Session mutation through eligible test tools and enforce API boundary with capabilities or typing where possible."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Concurrency safety across providers depends on actual shared resources; provider capacity and stress fixtures can illustrate but not certify every implementation."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Validate cap positivity, resolved default and serial case against config and test, not repeating the numeric default in policy."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Compare current declarations via source-derived contract checks per tool. Keep policy judgment about resource/read classifications separate from volatile lists."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Use stale-version and serialized recovery fixtures to cover bounded side effects of read-only classification independently."
+        ],
+        [
+          69,
+          69,
+          "code-restatement",
+          "The historic test-scope checklist restates executable suites; inspect real gate results for current behavior."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Use deterministic snapshot checks for pending versus committed order and nested boundary; choice not to run provider-backed tests is not external conformance."
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "Keeping everything serial trades simpler error behavior against avoidable latency; workload determines benefit."
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "A global Boolean would remove per-argument choice; the rejection rationale is a design tradeoff."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Moving stateful checks out of classifier helps avoid split authority; exact runtime rules should remain in tools/policy."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Resource-aware scheduling requires shared resource identities and conflict design; no safe write concurrency follows from a unary classifier."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Ordered hooks versus concurrent core execution is chosen to protect existing middleware assumptions."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Deferring public scheduler extension hooks is a maintainability choice, not an invariant."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Preserve uncertainty about whether a failed dispatch executed a body rather than asserting ordinary cancellation; tests cover the recovery path."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Streaming dispatch could alter replay authority; wait-for-complete is a designed boundary with independent timing tests."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Rolling replenishment trades coordination complexity for avoiding fixed-window idle time."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Host metadata not helping model choices is design rationale; measured utility depends on task and model."
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "Fail-closed default does not prove every opt-in tool is safe; retain responsibility at the tool owner."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Abort under concurrency: verify no replenishment, outstanding calls drain and never-started calls get synthetic pairs."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Ordered replay versus prompt display latency is a deliberate tradeoff; UI may display pending progress."
+        ],
+        [
+          103,
+          103,
+          "judgment",
+          "Scheduling budgets depend on provider quota/capacity; step-local cap is not a provider-global admission promise."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "Replace a registered tool during a controlled pool run and assert new step-only activation for it, preserving already-started calls."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Verify all started tasks settle before failed-step recovery and unknown results do not overwrite original failure source evidence."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/feature/2026-07-10-parallel-tool-call-execution.zh.md",
+      "blob": "080b6d556b34412cae80fad6b262982fdd3e7703",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Historical implementation status is a note field; runtime behavior must be independently verified."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Validate Chinese locale switch links to the English parallel scheduler note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Latency motivates scheduling independent sibling calls; measured effects depend on workload and scheduling budget."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Host scheduling rather than model metadata is an API boundary choice; test accidental schema exposure separately."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Assert replay-visible call/result pairs and original result order despite reversed completion, including abort."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Verify the Chinese fail-closed description matches classifier behavior for absent, invalid or thrown proof and exact boolean true; sync typing alone isn't purity."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "The unary promise limits what the scheduler can prove; retain rationale rather than implying explicit true guarantees compatibility."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Relational safety is outside this input-only contract; preferences on when to classify exclusive are feature-specific."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Probe parsed argument validation and unknown tool fallback to exclusive without treating classification as execution."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Tagged return design leaves room for future modes; exact current tags are source types."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Use fake executions to verify final-message gate and rolling reclassification invalidate stale not-started definitions without discarding active tasks."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Introduces example; no independent claim."
+        ],
+        [
+          33,
+          39,
+          "mechanically-enforceable",
+          "The shared byte-identical read/write schedule can be an executable fixture with inert tasks, not a second handwritten sequence."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Record task start/time ordering to prove active order barriers and actual permitted overlap."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Verify rolling replenishment before slow siblings finish and hard cap, including serial cap of one."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Test middleware stays ordered while execute wrappers overlap with distinct execution objects."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Test event append before pre-execute, in-order commits and context flush despite concurrently completed dispatches."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Distinguish abort recovery from unexpected failures and check started tasks drained, result order maintained and original failure retained."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Exercise outer and nested scheduler ownership without external tools; verify archived PTC link indicates its own behavior."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Probe no parent Session mutation through eligible test tools and enforce API boundary with capabilities or typing where possible."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Concurrency safety across providers depends on actual shared resources; provider capacity and stress fixtures can illustrate but not certify every implementation."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Config source and runner should establish validated positive cap plus default; confirm serial behavior at one rather than treating Chinese numeric prose as authority."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Verify conservative declarations through per-tool executable tests and keep ownership explanation for child sessions, read consumption and serial providers separate."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Check bounded semantic exceptions in observation freshness and directory recovery, not assuming all operations classified read are entirely effect-free."
+        ],
+        [
+          69,
+          69,
+          "code-restatement",
+          "The historic test-scope checklist restates executable suites; inspect real gate results for current behavior."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Use deterministic snapshot checks for pending versus committed order and nested boundary; choice not to run provider-backed tests is not external conformance."
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "Keeping everything serial trades simpler error behavior against avoidable latency; workload determines benefit."
+        ],
+        [
+          77,
+          77,
+          "judgment",
+          "A global Boolean would remove per-argument choice; the rejection rationale is a design tradeoff."
+        ],
+        [
+          79,
+          79,
+          "judgment",
+          "Moving stateful checks out of classifier helps avoid split authority; exact runtime rules should remain in tools/policy."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "The Chinese alternative explains the cost of globally shared resource/conflict identity; it is not a request to implement concurrent writes."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Ordered hooks versus concurrent core execution is chosen to protect existing middleware assumptions."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Deferring public scheduler extension hooks is a maintainability choice, not an invariant."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Preserve uncertainty about whether a failed dispatch executed a body rather than asserting ordinary cancellation; tests cover the recovery path."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Streaming dispatch could alter replay authority; wait-for-complete is a designed boundary with independent timing tests."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Rolling replenishment trades coordination complexity for avoiding fixed-window idle time."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Host metadata not helping model choices is design rationale; measured utility depends on task and model."
+        ],
+        [
+          97,
+          97,
+          "judgment",
+          "Fail-closed default does not prove every opt-in tool is safe; retain responsibility at the tool owner."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "Abort under concurrency: verify no replenishment, outstanding calls drain and never-started calls get synthetic pairs."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Waiting for prior result improves replay consistency while slowing publication of later result; preserving ordered history is a design choice."
+        ],
+        [
+          103,
+          103,
+          "judgment",
+          "Scheduling budgets depend on provider quota/capacity; step-local cap is not a provider-global admission promise."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "Replace a registered tool during a controlled pool run and assert new step-only activation for it, preserving already-started calls."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Verify all started tasks settle before failed-step recovery and unknown results do not overwrite original failure source evidence."
+        ]
+      ]
+    }
+  ]
+}

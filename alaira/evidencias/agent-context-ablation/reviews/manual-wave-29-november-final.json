@@ -1,0 +1,2680 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-23-slot-module-boundaries-for-css-scope.md",
+      "blob": "4d2d4fe3c43928a1721f13e53d4f096691504da0",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status records implementation lifecycle."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Reciprocal locale link is checkable."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Scope should follow component supplier, not only named position or visual nesting."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Configuration tests can distinguish global default, own CSS isolation and script-only Realm."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Module metadata and supplier-marker cases can be asserted without relying on display names."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Installer wraps chosen sheets using CSS-escaped package strings."
+        ],
+        [
+          19,
+          23,
+          "judgment",
+          "Code example illustrates one scoped probe rule, not a mandatory package name."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Nested same-package roots can still match; a different supplier interrupts outer anchoring and allows separate re-entry."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Global stylesheet behavior can be checked independently of ownership markers."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Example setup distinguishes factory/block layout from isolation settings."
+        ],
+        [
+          33,
+          41,
+          "judgment",
+          "Markup sketch illustrates three supplier boundaries without asserting literal app markup."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Factory cases can test ownership changes, default locals, null replacements and root removal."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Permission to render and fallback content attribution can be tested as separate decisions."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "HOC forwarding can assert the inner supplier rather than forwarding layer."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Two-layer scenario motivates different owners for equally named children outlets."
+        ],
+        [
+          53,
+          60,
+          "judgment",
+          "Tree diagram illustrates package changes through one chain."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Two-slot scenario separates an assembled group from the original nested content."
+        ],
+        [
+          64,
+          71,
+          "judgment",
+          "Tree diagram illustrates B-owned group preserving A-owned child."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Shared chains, empty forwarding and crash fallback retain per-call markers."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Mixed-provider lists can assert untouched shared outlet and per-item scope for all output shapes."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Reorder and only preserve selected mount; filtering, fallback, and exhaustion have distinct outcomes."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Position-based inference is insufficient because different suppliers can occupy the same handoff."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Existing elements avoid breaking selector topology and cover text-only components."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Marking shared lists would conflate owners or block the route to matching descendants."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Shadow DOM is intentionally rejected because this is selector scoping, not security isolation."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Scoped package selector review should move shared layout or theme dependence to appropriate ownership."
+        ],
+        [
+          95,
+          95,
+          "judgment",
+          "Inheritance, portals, and direct imports are explicit limits of selector scoping."
+        ],
+        [
+          97,
+          97,
+          "mechanically-enforceable",
+          "Installation can assert module lifetime, generation retention, and fail-closed omission when scope parsing fails."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "Built Chromium fixture can distinguish scoped versus global styles and preserve loaded button state."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Renderer and stylesheet tests can assert stable anchors, error neutrality, caching, and conflict behavior."
+        ],
+        [
+          105,
+          105,
+          "judgment",
+          "Browser and layout coverage is intentionally limited; measure concrete controls rather than boxless items."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-23-slot-module-boundaries-for-css-scope.zh.md",
+      "blob": "6c155bcfdf71058b156ecbb30578e9b9e87fa010",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status records implementation lifecycle."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Reciprocal locale link is checkable."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Scope should follow component supplier, not only named position or visual nesting."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Configuration tests can distinguish global default, own CSS isolation and script-only Realm."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Module metadata and supplier-marker cases can be asserted without relying on display names."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Installer wraps chosen sheets using CSS-escaped package strings."
+        ],
+        [
+          19,
+          23,
+          "judgment",
+          "Code example illustrates one scoped probe rule, not a mandatory package name."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Nested same-package roots can still match; a different supplier interrupts outer anchoring and allows separate re-entry."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Global stylesheet behavior can be checked independently of ownership markers."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Example setup distinguishes factory/block layout from isolation settings."
+        ],
+        [
+          33,
+          41,
+          "judgment",
+          "Markup sketch illustrates three supplier boundaries without asserting literal app markup."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Factory cases can test ownership changes, default locals, null replacements and root removal."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Permission to render and fallback content attribution can be tested as separate decisions."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "HOC forwarding can assert the inner supplier rather than forwarding layer."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Two-layer scenario motivates different owners for equally named children outlets."
+        ],
+        [
+          53,
+          60,
+          "judgment",
+          "Tree diagram illustrates package changes through one chain."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Two-slot scenario separates an assembled group from the original nested content."
+        ],
+        [
+          64,
+          71,
+          "judgment",
+          "Tree diagram illustrates B-owned group preserving A-owned child."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Shared chains, empty forwarding and crash fallback retain per-call markers."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Mixed-provider lists can assert untouched shared outlet and per-item scope for all output shapes."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Reorder and only preserve selected mount; filtering, fallback, and exhaustion have distinct outcomes."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Position-based inference is insufficient because different suppliers can occupy the same handoff."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "Existing elements avoid breaking selector topology and cover text-only components."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Marking shared lists would conflate owners or block the route to matching descendants."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Shadow DOM is intentionally rejected because this is selector scoping, not security isolation."
+        ],
+        [
+          93,
+          93,
+          "judgment",
+          "Scoped package selector review should move shared layout or theme dependence to appropriate ownership."
+        ],
+        [
+          95,
+          95,
+          "judgment",
+          "Inheritance, portals, and direct imports are explicit limits of selector scoping."
+        ],
+        [
+          97,
+          97,
+          "mechanically-enforceable",
+          "Installation can assert module lifetime, generation retention, and fail-closed omission when scope parsing fails."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "Built Chromium fixture can distinguish scoped versus global styles and preserve loaded button state."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Renderer and stylesheet tests can assert stable anchors, error neutrality, caching, and conflict behavior."
+        ],
+        [
+          105,
+          105,
+          "judgment",
+          "Browser and layout coverage is intentionally limited; measure concrete controls rather than boxless items."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-26-package-local-chunk-dependencies.md",
+      "blob": "e9d8ae9f0a98a1afcb9b5796d50bfbebe80392c8",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle marker for the chunk architecture."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Paired language link can be checked."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "The previous self-contained loading assumption fails for real shared lazy output graphs."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Two dependency lists express distinct correctness and latency concerns."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Registration dependencies must arrive before synchronous factory execution, including their closure."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Prefetch hints can change round trips but must not be required for correctness or cross-package use."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Build can verify inlined entry closure, deleted chunk files, map offset and rejection of imports back to the entry."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Loader fixtures can assert invalidation retries, sibling settlement, actionable failure chain and package-local validation."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Shared filename rule and publication checks can distinguish registered factory chunks from real ESM files."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Per-chunk copies would duplicate both grammar graph entries and module state."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Grouping into the entry would introduce an unsupported relative address and duplicate graph analysis."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Separate entry dependencies would add cold boot round trips."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "A correct hint cannot replace authoritative registration requirements."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Synchronous CommonJS requires prearrival rather than asynchronous waiting inside require."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Download-round behavior can be counted with and without hints."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Boot can assert moved factories register immediately but materialize only at first require."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Generated entry maps deliberately do not map the moved factories."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "HMR race is documented as unsupported until new entry registration arrives."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Externally authored chunks can be validated for mandatory registration edges, independent of hints."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Loader suite enumerates concrete dependencies, errors, and generation-race controls."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Built fixture verifies graph artifacts, adjusted maps, invalid entry imports and execution together."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Worker base image test checks hinted chunks are moved out."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Closure lint can distinguish entry-registered factory requests from unsupported missing files."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-26-package-local-chunk-dependencies.zh.md",
+      "blob": "132689092f41788b72d5ee6dc84b52c40266457c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle marker for the chunk architecture."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Paired language link can be checked."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "The previous self-contained loading assumption fails for real shared lazy output graphs."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Two dependency lists express distinct correctness and latency concerns."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Registration dependencies must arrive before synchronous factory execution, including their closure."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Prefetch hints can change round trips but must not be required for correctness or cross-package use."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Build can verify inlined entry closure, deleted chunk files, map offset and rejection of imports back to the entry."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Loader fixtures can assert invalidation retries, sibling settlement, actionable failure chain and package-local validation."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Shared filename rule and publication checks can distinguish registered factory chunks from real ESM files."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Per-chunk copies would duplicate both grammar graph entries and module state."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Grouping into the entry would introduce an unsupported relative address and duplicate graph analysis."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Separate entry dependencies would add cold boot round trips."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "A correct hint cannot replace authoritative registration requirements."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Synchronous CommonJS requires prearrival rather than asynchronous waiting inside require."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Download-round behavior can be counted with and without hints."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Boot can assert moved factories register immediately but materialize only at first require."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Generated entry maps deliberately do not map the moved factories."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "HMR race is documented as unsupported until new entry registration arrives."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Externally authored chunks can be validated for mandatory registration edges, independent of hints."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Loader suite enumerates concrete dependencies, errors, and generation-race controls."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Built fixture verifies graph artifacts, adjusted maps, invalid entry imports and execution together."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Worker base image test checks hinted chunks are moved out."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Closure lint can distinguish entry-registered factory requests from unsupported missing files."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-27-client-packages-as-immediately-dynamic-plugins.md",
+      "blob": "49c29cb8baf59f585c0d5785a84fcb4b8ffada78",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status records the client packaging decision."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The translation pair is mechanically checkable."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Scope is package conversion, compatibility, and specifier guidance rather than general shell rules."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Prior shell linked three shared browser libraries and their dependencies statically."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Separate Host/runtime paths are necessary because source aliases do not mirror conditional publishing resolution."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Compose designated rows and ensure first-tier factory registration before materializing consumers."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Existing value exports are a legacy compatibility exception, not a policy for new exports."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Client-store stays a leaf statically linked library and remains a shared module-table value."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Gate can check Host root resolves to empty JavaScript entry and published type file is shared."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Both spellings can resolve the same module-table export without inline copies on dynamic builds."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Workspace lint can reject roots for the affected manifest shape and resolve all augmentations through the client entry."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Client subpath is guidance even for consumers with preserved root compatibility."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Published single type-file identity can be verified under mixed external consumer spellings."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Header introduces explicit external compatibility assertions and their witnesses."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Markdown alignment carries no package contract."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Hygiene fixtures exercise mixed type augmentations in both resolutions and fail a forwarding-root negative control."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Loader/browser fixtures can compare export object identity for the two spellings."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Purity test asserts no inlining; Node root values and former manifest export are outside compatibility."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Launch-only resolve hooks would create tool-specific behavior."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "General module-table resolution already satisfies these packages without dedicated branches."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Plain package name avoids per-composition naming special cases."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Duplicated aliases would make tools carry incompatible configurations."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Custom export conditions require opt-in across each toolchain and consumer."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Explicit Host source keeps gates from relying on coincidental file existence."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Immediate packages do not warrant another classification or variable."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "Alias workaround would leave source imports failing in new environments."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Separate forwarding declarations cause order-dependent augmentation and require gate accommodations."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Root-only augmentation keeps the repository on the deprecated practical spelling."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "A future store service would have an independent lifecycle rather than reclassifying the leaf library."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Bundle inspection and composition can verify removal of the dynamic trio and retention of static store dependencies."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Both legacy acceptance and canonical workspace spelling can be checked across build and runtime."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "Node root returns only the Host entry; browser imports go through the subpath."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "Config row gates can verify they resolve the intended Host source."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Consumer negative control isolates the single-declaration-file requirement for mixed augmentations."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "New shared runtime behavior should use services, slots, or browser-safe libraries rather than extending exceptions."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-27-client-packages-as-immediately-dynamic-plugins.zh.md",
+      "blob": "cf9c30c5b7098273eb7180931f23af123f7a9b39",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status records the client packaging decision."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The translation pair is mechanically checkable."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Scope is package conversion, compatibility, and specifier guidance rather than general shell rules."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Prior shell linked three shared browser libraries and their dependencies statically."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Separate Host/runtime paths are necessary because source aliases do not mirror conditional publishing resolution."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Compose designated rows and ensure first-tier factory registration before materializing consumers."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Existing value exports are a legacy compatibility exception, not a policy for new exports."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Client-store stays a leaf statically linked library and remains a shared module-table value."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Gate can check Host root resolves to empty JavaScript entry and published type file is shared."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Both spellings can resolve the same module-table export without inline copies on dynamic builds."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Workspace lint can reject roots for the affected manifest shape and resolve all augmentations through the client entry."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Client subpath is guidance even for consumers with preserved root compatibility."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Published single type-file identity can be verified under mixed external consumer spellings."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Header introduces explicit external compatibility assertions and their witnesses."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Markdown alignment carries no package contract."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Hygiene fixtures exercise mixed type augmentations in both resolutions and fail a forwarding-root negative control."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Loader/browser fixtures can compare export object identity for the two spellings."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Purity test asserts no inlining; Node root values and former manifest export are outside compatibility."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Launch-only resolve hooks would create tool-specific behavior."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "General module-table resolution already satisfies these packages without dedicated branches."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Plain package name avoids per-composition naming special cases."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Duplicated aliases would make tools carry incompatible configurations."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Custom export conditions require opt-in across each toolchain and consumer."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Explicit Host source keeps gates from relying on coincidental file existence."
+        ],
+        [
+          66,
+          66,
+          "judgment",
+          "Immediate packages do not warrant another classification or variable."
+        ],
+        [
+          68,
+          68,
+          "judgment",
+          "Alias workaround would leave source imports failing in new environments."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Separate forwarding declarations cause order-dependent augmentation and require gate accommodations."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Root-only augmentation keeps the repository on the deprecated practical spelling."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "A future store service would have an independent lifecycle rather than reclassifying the leaf library."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Bundle inspection and composition can verify removal of the dynamic trio and retention of static store dependencies."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "Both legacy acceptance and canonical workspace spelling can be checked across build and runtime."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "Node root returns only the Host entry; browser imports go through the subpath."
+        ],
+        [
+          81,
+          81,
+          "mechanically-enforceable",
+          "Config row gates can verify they resolve the intended Host source."
+        ],
+        [
+          82,
+          82,
+          "mechanically-enforceable",
+          "Consumer negative control isolates the single-declaration-file requirement for mixed augmentations."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "New shared runtime behavior should use services, slots, or browser-safe libraries rather than extending exceptions."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-24-inbox-returns-claims-for-an-unopened-step.md",
+      "blob": "f4f1d99a6254c628863d68e887737cc4c4216e22",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status marks implemented queue recovery."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Reciprocal translation link is checkable."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Recovery belongs to shared inbox because failures before step opening affect multiple producers lacking copies."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "One projection can recover removed identities while publishing an unchanged queue reference for claim-only events."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Table header separates historic from current transition semantics."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "The separator formats transitions, not state."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Queue splice validates boundaries and rejects duplicate pending identity."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Removal without outcome preserves the removed batch's order in pending claims."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Explicit cancellation removes related claims except those reinserted by the same splice."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "A step start settles pending claims."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Interrupted turns move pending claims to recoverable state; other endings clear it."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Inherited seed completion leaves queue but not parent's pending or interrupted claims."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Unrelated events can preserve projection identity."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Wire view can preserve queue object identity on claim-only transitions."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Old checkpoint versions can be tested to replay while v3 stores complete state."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Keep-versus-clear Stop behavior, duplicate avoidance, and reporting return refusal can be verified."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Resume restores once only after writes open; fresh and inherited fork paths can assert no repair return."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Producers with request/retry ownership can exercise withdrawal or classification without changing default recovery."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Duplicating queue derivation or storing removed messages carries unacceptable redundant state."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Grouping keeps wire view identity without a separate reference cache."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Error hooks cannot recover crash loss, and early user history would retain an unprocessed prompt."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Cancellation does not mean discard when Stop explicitly keeps the queue."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Per-producer retry would leave producers that keep no copy unprotected."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Next-turn placement lets user notice and edit a steer whose original step ended."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Inbox already owns clear/claim intent, so an extra turn-driver flag or wrapper is unnecessary."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Projection fixtures can cover each transition, reference reuse, invalid input, and migration."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Settlement fixtures cover clearing and preserving cancellation, refusal, and the fork boundary."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Queue order can be asserted after cancellation and next wake."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Resume fixture asserts restored prompt once and before creation event and later input."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Cross-consumer fixtures target different returned input types and stale goal behavior."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Before-opening and after-start failures must take distinct recovery paths."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Persistent prep failure can keep blocking the head until repair or owner removal."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Later due occurrences can still cause repeated schedule wakes; not an exactly-once promise."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Loop delegates to the inbox at one point and owns no extra recovery state."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-24-inbox-returns-claims-for-an-unopened-step.zh.md",
+      "blob": "b73075efe1538124977265e9952de2046da5aafd",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status marks implemented queue recovery."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Reciprocal translation link is checkable."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Recovery belongs to shared inbox because failures before step opening affect multiple producers lacking copies."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "One projection can recover removed identities while publishing an unchanged queue reference for claim-only events."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Table header separates historic from current transition semantics."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "The separator formats transitions, not state."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Queue splice validates boundaries and rejects duplicate pending identity."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Removal without outcome preserves the removed batch's order in pending claims."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Explicit cancellation removes related claims except those reinserted by the same splice."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "A step start settles pending claims."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Interrupted turns move pending claims to recoverable state; other endings clear it."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Inherited seed completion leaves queue but not parent's pending or interrupted claims."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Unrelated events can preserve projection identity."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Wire view can preserve queue object identity on claim-only transitions."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Old checkpoint versions can be tested to replay while v3 stores complete state."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Keep-versus-clear Stop behavior, duplicate avoidance, and reporting return refusal can be verified."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Resume restores once only after writes open; fresh and inherited fork paths can assert no repair return."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Producers with request/retry ownership can exercise withdrawal or classification without changing default recovery."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Duplicating queue derivation or storing removed messages carries unacceptable redundant state."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Grouping keeps wire view identity without a separate reference cache."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Error hooks cannot recover crash loss, and early user history would retain an unprocessed prompt."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Cancellation does not mean discard when Stop explicitly keeps the queue."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Per-producer retry would leave producers that keep no copy unprotected."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Next-turn placement lets user notice and edit a steer whose original step ended."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Inbox already owns clear/claim intent, so an extra turn-driver flag or wrapper is unnecessary."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Projection fixtures can cover each transition, reference reuse, invalid input, and migration."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Settlement fixtures cover clearing and preserving cancellation, refusal, and the fork boundary."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Queue order can be asserted after cancellation and next wake."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Resume fixture asserts restored prompt once and before creation event and later input."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Cross-consumer fixtures target different returned input types and stale goal behavior."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Before-opening and after-start failures must take distinct recovery paths."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Persistent prep failure can keep blocking the head until repair or owner removal."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Later due occurrences can still cause repeated schedule wakes; not an exactly-once promise."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Loop delegates to the inbox at one point and owns no extra recovery state."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-24-mcp-manager-server-rows.md",
+      "blob": "a20175f9cad61f8ebfee4597dafe5508b7f6d3c0",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle label marks independent server-row composition."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The reciprocal locale link can be validated."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Whole-row config composition made independent servers awkward to layer and validate."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Config patch replaces prior config rather than deep-merging server entries."
+        ],
+        [
+          12,
+          12,
+          "code-restatement",
+          "Dictionary entry switch is separate from loader row disabled state."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "One invalid dictionary entry can be tested to block the manager's startup."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "The design adds server rows without replacing the dictionary."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Row plugin schema reuses entry definition with a name and without enabled."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Registration uses the same manager path as connector entries."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Tests can add/edit/disable/remove one row and assert isolated failure and awaited teardown."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Existing dictionary Settings, status, and diagnostics remain compatibility surfaces."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Duplicate name cases can assert prior ownership even for disabled dictionary entries."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "A row carrying dictionary-only enabled must fail closed rather than activate unexpectedly."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Supersession is limited to allowing independent rows; existing manager and grant behavior remain owned elsewhere."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Removing the dictionary would break published config and disabled-entry capabilities."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "First reservation is kept to preserve connector behavior and make conflicts visible."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "A separate package would add schema exports and boilerplate for one narrow entry."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Loader disabled is chosen over a second switch and releases both name and credential reservation."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Isolated patch behavior and restart can be verified for per-server rows."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Invalid whole-dictionary configuration still leaves dependent rows waiting."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Dictionary disable preserves management visibility, unlike entirely absent loader rows."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Migration can be tested as one composition edit with no duplicate reservation."
+        ],
+        [
+          44,
+          44,
+          "code-restatement",
+          "Connectors edits configuration rows instead of adding mutable server operations to the manager."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Editor rollback and boot-time checking of manual edits have distinct boundaries."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Rejection diagnostics can be checked for shared server-name prefix."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Loader, process and manager fixtures cover composition, individual refusals, collisions, migration and disposal."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-24-mcp-manager-server-rows.zh.md",
+      "blob": "4d6eb5283380f985bf304795dbb5fa3217984656",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Lifecycle label marks independent server-row composition."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The reciprocal locale link can be validated."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Whole-row config composition made independent servers awkward to layer and validate."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Config patch replaces prior config rather than deep-merging server entries."
+        ],
+        [
+          12,
+          12,
+          "code-restatement",
+          "Dictionary entry switch is separate from loader row disabled state."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "One invalid dictionary entry can be tested to block the manager's startup."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "The design adds server rows without replacing the dictionary."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Row plugin schema reuses entry definition with a name and without enabled."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Registration uses the same manager path as connector entries."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Tests can add/edit/disable/remove one row and assert isolated failure and awaited teardown."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Existing dictionary Settings, status, and diagnostics remain compatibility surfaces."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Duplicate name cases can assert prior ownership even for disabled dictionary entries."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "A row carrying dictionary-only enabled must fail closed rather than activate unexpectedly."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Supersession is limited to allowing independent rows; existing manager and grant behavior remain owned elsewhere."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Removing the dictionary would break published config and disabled-entry capabilities."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "First reservation is kept to preserve connector behavior and make conflicts visible."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "A separate package would add schema exports and boilerplate for one narrow entry."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Loader disabled is chosen over a second switch and releases both name and credential reservation."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Isolated patch behavior and restart can be verified for per-server rows."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Invalid whole-dictionary configuration still leaves dependent rows waiting."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Dictionary disable preserves management visibility, unlike entirely absent loader rows."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Migration can be tested as one composition edit with no duplicate reservation."
+        ],
+        [
+          44,
+          44,
+          "code-restatement",
+          "Connectors edits configuration rows instead of adding mutable server operations to the manager."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Editor rollback and boot-time checking of manual edits have distinct boundaries."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Rejection diagnostics can be checked for shared server-name prefix."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Loader, process and manager fixtures cover composition, individual refusals, collisions, migration and disposal."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-25-desktop-channel-convergence-and-decoupled-publishing.md",
+      "blob": "9eab33560728e3f6458b6333dea56e6e76940f62",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "The status identifies implemented channel changes, not external gateway cutover."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Locale counterpart can be checked."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Coupled packaging and unversioned preferences threatened intentional isolation of experimental releases."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Runtime selection, package marker, publication target, and feed routing have different owners."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Workflow fixtures can check independent publication options, retained artifacts, and rollback chosen by destination."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "First-run migration and confirmation controls can assert stable lock and non-overwrite for malformed files."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Feed requests can assert approved metadata while binary downloads omit those headers."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "A package marker is not the runtime channel or prerelease classification; no downgrade is a stated constraint."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Header distinguishes endpoint, eligibility condition, and metadata served."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Divider is Markdown structure only."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Gateway contract calls for stable metadata on stable feed regardless of request headers."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Gateway contract can exercise missing-metadata requests as stable fallback."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Gateway contract requires both version and explicit-choice fields for the nightly branch."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Gateway tests can assert platform-specific live fallback and cache separation across responses."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "External gateway routing is identified as pending outside repository, not verified by client code."
+        ],
+        [
+          36,
+          36,
+          "needs-review",
+          "Later enforcement of stable-marked website artifacts is deferred until old packages age out."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Account identifiers on feed requests require a separate backend/privacy decision."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Two channels cover ordinary and opted-in release flows without a third legacy migration problem."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "New and migrated locked files share one schema version because the effective behavior matches."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Reuse signed artifacts to avoid duplicate signing and preserve tested promotion."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Limit metadata to feeds to avoid changing binary transport cache and origin behavior."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Empty 204 is rejected in favor of parseable non-upgrading metadata under the specified library behavior."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Ordinary installations and migrated settings can assert stable selection without showing the switch by default."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Upgrade fixtures can verify skipped migration releases and disabled automatic downgrade."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Independent destinations and correct rollback can be checked even when publication and package markers differ."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Versioned feed metadata can be tested without claiming external gateway deployment."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Unsupported settings versions fail validation and preserve original bytes."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-25-desktop-channel-convergence-and-decoupled-publishing.zh.md",
+      "blob": "dae80f39005c31bdba3a818ae800441c504c0c23",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "The status identifies implemented channel changes, not external gateway cutover."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Locale counterpart can be checked."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Coupled packaging and unversioned preferences threatened intentional isolation of experimental releases."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Runtime selection, package marker, publication target, and feed routing have different owners."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Workflow fixtures can check independent publication options, retained artifacts, and rollback chosen by destination."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "First-run migration and confirmation controls can assert stable lock and non-overwrite for malformed files."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Feed requests can assert approved metadata while binary downloads omit those headers."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "A package marker is not the runtime channel or prerelease classification; no downgrade is a stated constraint."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Header distinguishes endpoint, eligibility condition, and metadata served."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Divider is Markdown structure only."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Gateway contract calls for stable metadata on stable feed regardless of request headers."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Gateway contract can exercise missing-metadata requests as stable fallback."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Gateway contract requires both version and explicit-choice fields for the nightly branch."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Gateway tests can assert platform-specific live fallback and cache separation across responses."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "External gateway routing is identified as pending outside repository, not verified by client code."
+        ],
+        [
+          36,
+          36,
+          "needs-review",
+          "Later enforcement of stable-marked website artifacts is deferred until old packages age out."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Account identifiers on feed requests require a separate backend/privacy decision."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Two channels cover ordinary and opted-in release flows without a third legacy migration problem."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "New and migrated locked files share one schema version because the effective behavior matches."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Reuse signed artifacts to avoid duplicate signing and preserve tested promotion."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Limit metadata to feeds to avoid changing binary transport cache and origin behavior."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Empty 204 is rejected in favor of parseable non-upgrading metadata under the specified library behavior."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Ordinary installations and migrated settings can assert stable selection without showing the switch by default."
+        ],
+        [
+          54,
+          54,
+          "mechanically-enforceable",
+          "Upgrade fixtures can verify skipped migration releases and disabled automatic downgrade."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Independent destinations and correct rollback can be checked even when publication and package markers differ."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Versioned feed metadata can be tested without claiming external gateway deployment."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Unsupported settings versions fail validation and preserve original bytes."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-25-sqlite-event-rows-and-derived-tables.md",
+      "blob": "1ce755b434da2b813c815879cd8b199644410166",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status records the implemented storage decision."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Translation companion can be validated."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Opaque frames motivated native querying, and compaction after writing imposed an unwanted rewrite cost."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Shared history must remain correct when replacing log-wide reads with SQL queries."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Row envelope and thresholded payload codec describe persisted layout and stable event identity."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Ancestor cuts and session views can be tested across forks without separate consumer lineage logic."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Same-transaction derived rows and replay after version changes can be checked against authoritative events."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Ordered migration can verify atomic in-place upgrade while isolating the only legacy frame reader."
+        ],
+        [
+          25,
+          25,
+          "needs-review",
+          "Reported corpus and timing setup are historical observations; no source sessions were accessed."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Header distinguishes storage variant from checkpointed size."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Markdown divider supplies presentation only."
+        ],
+        [
+          29,
+          29,
+          "needs-review",
+          "Compressed JSONL size is an observed baseline, not a format bound."
+        ],
+        [
+          30,
+          30,
+          "needs-review",
+          "Frame-store size depends on the documented live batch arrangement."
+        ],
+        [
+          31,
+          31,
+          "needs-review",
+          "Derived-row total needs the benchmark artifact to establish measured size."
+        ],
+        [
+          32,
+          32,
+          "needs-review",
+          "Uncompressed event-row size is a historical comparison."
+        ],
+        [
+          33,
+          33,
+          "needs-review",
+          "Single-JSON-value row size is another benchmark comparison, not a schema invariant."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "Timing and space breakdowns need original measurements; cross-store performance is not guaranteed."
+        ],
+        [
+          37,
+          37,
+          "needs-review",
+          "Single-writer latencies and write-page attribution are empirical."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Merged frames retain opacity and rewrite behavior despite compaction benefit."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Readable uncompressed rows were rejected for measured storage overhead."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Compression threshold balances SQL visibility and size; dictionary would become format material."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "After-commit derivation was rejected for additional synchronization and reread costs."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "SQL triggers cannot remove transaction cost and would miss compressed JSON payloads."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Generic table cuts page writes at the cost of readable schema and direct queries."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Per-Session counters would duplicate authority and complicate fork correctness."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Versioned SQL files avoid silently changing a historical schema through a shared constant."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Persisted alpha data warrants migration instead of outright refusal."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Transactional in-place migration avoids coordinating extra artifact publication."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Separate read-model ownership remains useful for optional large text index, not event-derived facts here."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Per-session projections retain display semantics rather than cross-corpus SQL responsibilities."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Public extension is deferred until a consumer needs to register derivations."
+        ],
+        [
+          57,
+          57,
+          "needs-review",
+          "SQL availability is architectural; reported size and append-cost changes depend on benchmark runs."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "External clients must handle the payload codec, and JSONL consumers still need log derivation."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Migration fixtures can assert version-owned SQL, retained unreadable sequences, invalid lineage refusal and new-schema equivalence."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "No deletion/API switch or extension hook currently supplies reclamation or optional built-in derivation."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Recovery can preserve unreadable bytes separately, create a fresh store, or report without replacing."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Lock and newer-schema cases must fail without moving a live or compatible-with-newer-build database."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Returning an opt-in provider does not waive owner, use case, and format-transition obligations."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Old chunk-row compression addressed a layout where streamed chunks were separate events."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "The handle protocol remains the service contract supplied by this provider."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-25-sqlite-event-rows-and-derived-tables.zh.md",
+      "blob": "5e3dba5874d2b74869dceef3ba887576abc1b512",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Status records the implemented storage decision."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Translation companion can be validated."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Opaque frames motivated native querying, and compaction after writing imposed an unwanted rewrite cost."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Shared history must remain correct when replacing log-wide reads with SQL queries."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Row envelope and thresholded payload codec describe persisted layout and stable event identity."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Ancestor cuts and session views can be tested across forks without separate consumer lineage logic."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Same-transaction derived rows and replay after version changes can be checked against authoritative events."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Ordered migration can verify atomic in-place upgrade while isolating the only legacy frame reader."
+        ],
+        [
+          25,
+          25,
+          "needs-review",
+          "Reported corpus and timing setup are historical observations; no source sessions were accessed."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Header distinguishes storage variant from checkpointed size."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Markdown divider supplies presentation only."
+        ],
+        [
+          29,
+          29,
+          "needs-review",
+          "Compressed JSONL size is an observed baseline, not a format bound."
+        ],
+        [
+          30,
+          30,
+          "needs-review",
+          "Frame-store size depends on the documented live batch arrangement."
+        ],
+        [
+          31,
+          31,
+          "needs-review",
+          "Derived-row total needs the benchmark artifact to establish measured size."
+        ],
+        [
+          32,
+          32,
+          "needs-review",
+          "Uncompressed event-row size is a historical comparison."
+        ],
+        [
+          33,
+          33,
+          "needs-review",
+          "Single-JSON-value row size is another benchmark comparison, not a schema invariant."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "Timing and space breakdowns need original measurements; cross-store performance is not guaranteed."
+        ],
+        [
+          37,
+          37,
+          "needs-review",
+          "Single-writer latencies and write-page attribution are empirical."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Merged frames retain opacity and rewrite behavior despite compaction benefit."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "Readable uncompressed rows were rejected for measured storage overhead."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Compression threshold balances SQL visibility and size; dictionary would become format material."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "After-commit derivation was rejected for additional synchronization and reread costs."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "SQL triggers cannot remove transaction cost and would miss compressed JSON payloads."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Generic table cuts page writes at the cost of readable schema and direct queries."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Per-Session counters would duplicate authority and complicate fork correctness."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Versioned SQL files avoid silently changing a historical schema through a shared constant."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Persisted alpha data warrants migration instead of outright refusal."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Transactional in-place migration avoids coordinating extra artifact publication."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Separate read-model ownership remains useful for optional large text index, not event-derived facts here."
+        ],
+        [
+          52,
+          52,
+          "judgment",
+          "Per-session projections retain display semantics rather than cross-corpus SQL responsibilities."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Public extension is deferred until a consumer needs to register derivations."
+        ],
+        [
+          57,
+          57,
+          "needs-review",
+          "SQL availability is architectural; reported size and append-cost changes depend on benchmark runs."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "External clients must handle the payload codec, and JSONL consumers still need log derivation."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Migration fixtures can assert version-owned SQL, retained unreadable sequences, invalid lineage refusal and new-schema equivalence."
+        ],
+        [
+          63,
+          63,
+          "judgment",
+          "No deletion/API switch or extension hook currently supplies reclamation or optional built-in derivation."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Recovery can preserve unreadable bytes separately, create a fresh store, or report without replacing."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Lock and newer-schema cases must fail without moving a live or compatible-with-newer-build database."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Returning an opt-in provider does not waive owner, use case, and format-transition obligations."
+        ],
+        [
+          72,
+          72,
+          "judgment",
+          "Old chunk-row compression addressed a layout where streamed chunks were separate events."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "The handle protocol remains the service contract supplied by this provider."
+        ]
+      ]
+    }
+  ]
+}

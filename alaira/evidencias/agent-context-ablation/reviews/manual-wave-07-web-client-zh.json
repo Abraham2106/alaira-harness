@@ -1,0 +1,2824 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/browser-use.zh.md",
+      "blob": "573b15962eddab154947a33e9bebe2303cb24fea",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Locale link selects the English documentation."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Separates the DSH task loop from provider-owned browser operations and turn-to-turn state."
+        ],
+        [
+          9,
+          9,
+          "needs-review",
+          "Experimental distribution and Chromium support describe release state; confirm in provider manifests before treating as current."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Matrix identifies provider and integration columns."
+        ],
+        [
+          12,
+          12,
+          "code-restatement",
+          "Markdown separator has no integration semantics."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Playwright row identifies the browser controller as an MCP integration."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "DevTools row identifies Chrome inspection and control via its MCP provider."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Stagehand row distinguishes native assistance from the two MCP integrations."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "A registry test can reject a second registration even with the same name; provider selection stays outside this shared service."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Verify resources survive multiple turns but remain attached to the exact live Agent/Session and are released or recreated across lifecycle boundaries."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Test same-instance attachment exclusivity and cleanup by disconnecting without closing the externally owned browser; do not extrapolate across processes."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Teardown ordering can be measured with pending calls and an owned resource; cancellation does not prove external actions were undone."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Agent creation can be held on the provider discovery barrier and fault injection can check startup rejection and cleanup."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "A blocked-attachment fixture can distinguish the continuing current activation, no turn retry and later eligible activation."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Keep model ownership and metering limitations explicit; evaluate them at the exact supported provider instead of assuming shared routing or capture."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Scope tests can verify resource queue isolation and that server instructions contribute only to the owning Session."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Points to the owning decision for provider-slot and session-lifetime rationale."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Generated boundary is machine-readable and freshness can be checked."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Anchor names the generated Cordis surface."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Published generate/check commands automate catalog refresh; localized links are generated output, not a second API."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Anchor identifies the BrowserUseRegistry service."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Generated summary states the shared registry slot is optional and singular."
+        ],
+        [
+          55,
+          64,
+          "code-restatement",
+          "Registration signature returns the exact contribution disposer; comments assign shutdown ordering to its provider."
+        ],
+        [
+          66,
+          67,
+          "code-restatement",
+          "Source pointer identifies the registration method owner and closes the generated section."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/client-modules.zh.md",
+      "blob": "f17eae9ff1f9a04eac6474922feb143c6d6033ae",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Language switch refers to the English page."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Boundary narrative distinguishes the optional Node registry from browser lazy modules and from the host web carrier that exposes routes."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Source pointer identifies browser manifest types."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Manifest parser fixtures can reject unknown membership and script-isolated conflicts; safe embedding needs a separate escaping regression."
+        ],
+        [
+          13,
+          43,
+          "code-restatement",
+          "Type fence reproduces graph row dependencies, revision and synced config metadata."
+        ],
+        [
+          45,
+          48,
+          "code-restatement",
+          "Scheduling phase union distinguishes application and bootstrap."
+        ],
+        [
+          50,
+          62,
+          "code-restatement",
+          "Batch structure carries ordered member ids and document-relative revisioned resource identity."
+        ],
+        [
+          64,
+          72,
+          "code-restatement",
+          "Release record pairs version with optional host build commit."
+        ],
+        [
+          74,
+          93,
+          "code-restatement",
+          "Graph interface represents ordered rows and scheduling batches separately from Cordis activation order."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "Revision tests can pin metadata-derived behavior, descriptors and byte budget without interpreting the revision as a cryptographic byte digest."
+        ],
+        [
+          97,
+          97,
+          "mechanically-enforceable",
+          "HMR acceptance fixtures can separate graph revision from the Host release pair and check a release change waits for reload."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "Loader fixtures can check local manifest identity, duplicate-source rejection and survival after one source unloads."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Reconciliation tests can assert one loader enumeration per flush, dirty-name batching and deferred notification scheduling."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "Test activation failure aggregation separately from recoverable steady-state enumeration and per-name reconciliation failures."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Unchanged and changed metadata fixtures can verify row identity and explicitly distinguish rebuild notification from restart reconciliation."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Validate revisioned requests, lazy map construction, 404/405 semantics, HEAD behavior and bundling budget with local route fixtures."
+        ],
+        [
+          115,
+          127,
+          "code-restatement",
+          "Artifact baseline type captures path, mtime, ctime and size before snapshot read."
+        ],
+        [
+          129,
+          129,
+          "mechanically-enforceable",
+          "Check stable graph object, lazy bundle/asset behavior and separate listener channels; throwing callbacks should not stop sibling notifications."
+        ],
+        [
+          131,
+          131,
+          "mechanically-enforceable",
+          "A client HMR fixture can distinguish reconnect snapshots, source-map-only changes and serialized rebuild handling; startup modules retain page scope."
+        ],
+        [
+          133,
+          133,
+          "mechanically-enforceable",
+          "Marker bounds the freshness-checked generated region."
+        ],
+        [
+          135,
+          135,
+          "code-restatement",
+          "Anchor identifies the generated API section."
+        ],
+        [
+          139,
+          139,
+          "mechanically-enforceable",
+          "Generation and verify scripts own catalog fidelity across localized documents."
+        ],
+        [
+          141,
+          141,
+          "code-restatement",
+          "Registry fragment gives a stable reference for the service."
+        ],
+        [
+          145,
+          145,
+          "code-restatement",
+          "Generated lead summarizes scanning and publishing, including activation aggregation."
+        ],
+        [
+          147,
+          220,
+          "code-restatement",
+          "Generated method surface separates graph and peer-filtered graph, fetch, baselines and notification APIs; headers/body behavior remains source-owned."
+        ],
+        [
+          222,
+          222,
+          "code-restatement",
+          "Type cross-link resolves the Principal used in peer-filtered graph publication."
+        ],
+        [
+          224,
+          224,
+          "code-restatement",
+          "Source link identifies owner of the registry catalog."
+        ],
+        [
+          226,
+          226,
+          "code-restatement",
+          "Config service fragment links to the second generated service."
+        ],
+        [
+          230,
+          230,
+          "code-restatement",
+          "Generated description separates read access to other packages from receiving one's own configured values at apply."
+        ],
+        [
+          232,
+          241,
+          "code-restatement",
+          "Resolver signature may return undefined and renewed activations have a new config object."
+        ],
+        [
+          243,
+          244,
+          "code-restatement",
+          "Source pointer and closing marker identify generated config ownership without adding a behavior."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/client-resources.zh.md",
+      "blob": "742d8d1ac9faf682f503fa004b05d009f5465c4b",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Language selector points to the English counterpart."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Protocol owner supplies the implementation; consumers use a shared address and hook rather than importing provider runtime."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Scope statement is navigation for address, status and lifecycle topics."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Protocol parser and typed file-address helpers can be verified for normalization, unsupported schemes and workspace-scoped round trips."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Address example table separates parsed protocol from lookup interpretation."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "Table delimiter adds no resource rule."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Workspace-relative metadata example is conditional on registered provider and uses a session-scoped address."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "A scope fixture can assert absent explicit workspace fails without borrowing live Tab/session context."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test string-keyed record identity separately from scheme/host parsing and provider canonical address checks."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "The subagent resource example demonstrates a value leased for resource lifetime, not an instruction to open a session."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Navigation-scheme row shows an address that is not a resource and reads none."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Plain-path row shows why filesystem strings are not standalone resource identifiers."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Provider contract fixtures can check initial frame, updates, abort and structured failures separately from uncaught iterator defects."
+        ],
+        [
+          26,
+          49,
+          "code-restatement",
+          "Unchecked NoteView example illustrates protocol augmentation and abort-aware current/follow operations, not a live installed provider."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Check duplicate provider registration, opening existing held addresses and teardown to none after provider removal."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Mount a second subscriber to an already-held address and assert cached read without opening a second stream."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "Snapshot table headings distinguish status, value and failure fields."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "Markdown separator is non-substantive."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "None row represents absent provider or non-resource address with no value or failure."
+        ],
+        [
+          60,
+          60,
+          "code-restatement",
+          "Loading row defines open stream before its first frame, with no retained value."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "Live row is latest successful frame value with no failure."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "Failed row retains last success while publishing the latest structured failure."
+        ],
+        [
+          64,
+          80,
+          "code-restatement",
+          "Unchecked FileHeader example uses injected hook and consumer-owned failure rendering at the tab address."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Decide whether stale content can be presented alongside an error; shared model intentionally does not own visible copy."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Lifecycle fixture can check first/last-holder semantics, pin signal, stale-frame suppression and stable source identity without treating a bare snapshot read as a hold."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Verify metadata-only file updates and separate content retrieval; the addressed conversation reference has a distinct release test."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Retained address records and slow-to-abort providers impose operational limits; do not imply arbitrary providers stop immediately or that none diagnoses bad addresses."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/computer-use.zh.md",
+      "blob": "5ac6938fde125694f1945ae9362b48fb4b625ae4",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Language selector links the English edition."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Introduction distinguishes shared capability terminology from the upstream brand."
+        ],
+        [
+          7,
+          7,
+          "needs-review",
+          "Optional distribution, supported platforms and experimental status should be confirmed in the bundle manifests."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Provider contract tests can verify a request requiring a decision routes to user questions and cannot dispatch without authorization."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Exercise app/window enforcement independently of the page that displays system status, requests and revocations."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Permissions table headings differentiate data types and meaning."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "Divider carries no native permission requirement."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Application identity and saved decision are explicit, separate data on the permissions surface."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Privilege type names accessibility and capture purposes as user-chosen requests."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Platform-tagged process metadata documents different macOS and Windows report fields without asserting consent."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Verify session-only grants are not durable and independent system/icon loads do not hold back saved decisions."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "A handle and element identity are scoped to prior observation and provider capabilities; capabilities are not an approval grant."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Profile composition and retained program objects are separate from model turns and root-call logging; unattended approvals require explicit owner policy."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Bundle chooses the native implementation by platform; custom composition decides its provider and owns that dependency."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Matrix names implementation and runtime columns."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Column separator has no provider-selection contract."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "macOS row identifies the Swift accessibility helper."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Windows row identifies the .NET UI Automation helper."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "MCP row associates its transport with a separate installed upstream runtime."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Native row distinguishes a platform runtime delivered by dependency rather than MCP."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "One-provider registration can be tested with matching-name duplicates; external publication status is a separate release claim."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Observe registration through startup failure, owned teardown and MCP reconnect to verify correct exclusivity."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "One provider in a process does not reserve shared desktop state; coordinating authorization and effect confirmation remains a caller responsibility."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Exercise attachment-enabled image routing and unsupported-route diagnostics without assuming every screenshot is durable."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Links the architectural rationale for registration-only shared service."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Generated marker defines the catalog comparison boundary."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Anchor labels API catalog section."
+        ],
+        [
+          57,
+          57,
+          "mechanically-enforceable",
+          "Generator/check commands own catalog text and localized destination differences."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "Stable link resolves the ComputerUseRegistry service."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "Generated service lead declares optional singleton registration."
+        ],
+        [
+          65,
+          74,
+          "code-restatement",
+          "Register signature returns contribution disposal; its comment links release to stopping and draining owned work."
+        ],
+        [
+          76,
+          76,
+          "code-restatement",
+          "Source pointer names the shared registry implementation owner."
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "Anchor identifies the CuaAccess client-facing surface."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "Generated description labels permission controls as projections of the provider, not replacements for it."
+        ],
+        [
+          84,
+          142,
+          "code-restatement",
+          "Catalog distinguishes PTC persistence, status, request and permission-remediation methods; a request/retry is not consent."
+        ],
+        [
+          144,
+          144,
+          "code-restatement",
+          "Source pointer locates CuaAccess definitions."
+        ],
+        [
+          146,
+          146,
+          "code-restatement",
+          "Fragment points to program-environment controls."
+        ],
+        [
+          150,
+          150,
+          "code-restatement",
+          "Generated lead associates program lifecycle controls with the host-facing service."
+        ],
+        [
+          152,
+          182,
+          "code-restatement",
+          "Catalog separates environment release, input release and screenshot target hint; resource cleanup and grants are not the same state."
+        ],
+        [
+          184,
+          184,
+          "code-restatement",
+          "Cross-links locate Agent identity and image types used by program methods."
+        ],
+        [
+          186,
+          187,
+          "code-restatement",
+          "Source link locates program-control ownership and generated end marker."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/web.zh.md",
+      "blob": "054c5e684a9cccf56065f84987341919ab2a75b7",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Locale selector links related English documentation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Shared service, provider selection and model tool shapes have separate owners, outside the core loop."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Source pointer locates Web request and result contracts."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Separating capability providers from tool presentation is intentional; not grounds to invent a shared request schema."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Fixture can verify one-query provider requests, result cap/truncation and model-route attribution for consumer fan-out."
+        ],
+        [
+          17,
+          41,
+          "code-restatement",
+          "Search request block declares a single query, optional portable cap and optional provider-route context."
+        ],
+        [
+          43,
+          59,
+          "code-restatement",
+          "Normalized search result separates optional answer content, citations and truncation."
+        ],
+        [
+          61,
+          78,
+          "code-restatement",
+          "Citation type requires URL while allowing provider-supplied optional metadata instead of invented fields."
+        ],
+        [
+          82,
+          92,
+          "code-restatement",
+          "Fetch request retains a URL only; execution cancellation and higher-level presentation stay out of the schema."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "Offline transport fixtures can assert non-success HTTP status remains a structured result, versus a typed retrieval failure."
+        ],
+        [
+          96,
+          113,
+          "code-restatement",
+          "Fetch result type distinguishes final address, status, classified decoded body and its cap marker."
+        ],
+        [
+          115,
+          128,
+          "mechanically-enforceable",
+          "Type exhaustiveness checks can enforce adding all cases when the closed body union changes."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "Registration and runtime availability can be tested separately; readiness inspection must not issue a network request."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "A local selector fixture can verify readiness checks the actual selected provider, hides unavailable tool actions and re-evaluates when input changes."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Test selection matrix in different registration orders and verify saved configuration applies on the next operation."
+        ],
+        [
+          140,
+          140,
+          "judgment",
+          "Network-tool permissions are distinct from filesystem sandbox presets; verify deployment policy and explicit approval rather than infer authorization."
+        ],
+        [
+          142,
+          142,
+          "judgment",
+          "Treat Web destination isolation as a deployment requirement to verify; the documented transport behavior does not itself establish a network trust boundary."
+        ],
+        [
+          146,
+          146,
+          "judgment",
+          "Stable shared errors and open provider-specific identities require resilient consumer handling; localized presentation is distinct from routing."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "Provider tests can validate accepted transport, redirect safety, typed rejection and resource bounds without invoking external addresses."
+        ],
+        [
+          152,
+          152,
+          "mechanically-enforceable",
+          "The marker delimits mechanically verified generated content."
+        ],
+        [
+          154,
+          154,
+          "code-restatement",
+          "Anchor links the generated service catalog."
+        ],
+        [
+          158,
+          158,
+          "mechanically-enforceable",
+          "Source generator and freshness scripts govern the two localized catalogs; hand edits to fences are not authoritative."
+        ],
+        [
+          160,
+          160,
+          "code-restatement",
+          "Service anchor resolves the WebRuntime section."
+        ],
+        [
+          164,
+          164,
+          "code-restatement",
+          "Generated lead identifies ctx.web and the remote provider list projection."
+        ],
+        [
+          166,
+          166,
+          "code-restatement",
+          "Selection preamble names execution-time, order-independent resolution."
+        ],
+        [
+          168,
+          168,
+          "mechanically-enforceable",
+          "Test explicit available registration wins even if multiple providers are available."
+        ],
+        [
+          169,
+          169,
+          "mechanically-enforceable",
+          "Assert a missing explicitly configured id reports its specific configured-missing code."
+        ],
+        [
+          170,
+          170,
+          "mechanically-enforceable",
+          "Assert a registered but unavailable explicit id does not silently select another provider."
+        ],
+        [
+          171,
+          171,
+          "mechanically-enforceable",
+          "Test route preference with local provider stubs, separately from implicit single-provider fallback."
+        ],
+        [
+          172,
+          172,
+          "mechanically-enforceable",
+          "Verify implicit selection of exactly one usable registered provider."
+        ],
+        [
+          173,
+          173,
+          "mechanically-enforceable",
+          "Multiple usable implicit candidates must return structured ambiguity rather than an order-dependent result."
+        ],
+        [
+          174,
+          174,
+          "mechanically-enforceable",
+          "No usable implicit candidate yields the unavailable identity."
+        ],
+        [
+          176,
+          244,
+          "code-restatement",
+          "Generated methods separate provider registration, unfiltered listing, readiness and cancellable execution."
+        ],
+        [
+          246,
+          246,
+          "code-restatement",
+          "Source pointer identifies the WebRuntime owner."
+        ],
+        [
+          248,
+          248,
+          "code-restatement",
+          "Web events anchor groups notifications separately from service methods."
+        ],
+        [
+          252,
+          252,
+          "code-restatement",
+          "Fragment identifies provider-set change notification."
+        ],
+        [
+          256,
+          256,
+          "mechanically-enforceable",
+          "Exercise emitted mutation notification after register/dispose and verify observer errors cannot undo committed state."
+        ],
+        [
+          258,
+          268,
+          "code-restatement",
+          "Generated event is payload-free; callers re-read the list rather than treating it as an availability attestation."
+        ],
+        [
+          270,
+          271,
+          "code-restatement",
+          "Source pointer resolves the event declaration and generated boundary close."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/persistence.zh.md",
+      "blob": "44a4239004dae44cc162b0a23c8a3e78182cccf3",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Locale selector links the English persistence contract."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Scope overview separates in-memory Session behavior, recovery and generated durable event vocabulary."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Capability namespace exposes creation, opening and metadata inquiry; actual log IO uses a handle over existing events."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Handle fixtures can assert runtime read-only enforcement, exclusive write ownership and caller-owned slice semantics."
+        ],
+        [
+          13,
+          24,
+          "code-restatement",
+          "Slice result type carries event alias state independently of the outer array."
+        ],
+        [
+          26,
+          100,
+          "code-restatement",
+          "SessionHandle block documents close, monotone reads, acknowledged append visibility and flush durability as separate guarantees."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Verify an unmaterialized Session can be observed locally and a flush materializes it for a second process."
+        ],
+        [
+          106,
+          106,
+          "mechanically-enforceable",
+          "Fake-clock and backend failure tests can pin fixed batching, ordered retry on explicit flush and close draining; do not infer wall-clock IO service bounds."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Synthetic torn-tail and interrupted-turn fixtures can distinguish physical recovery from replay closers appended by the owning resume path."
+        ],
+        [
+          112,
+          112,
+          "mechanically-enforceable",
+          "Test concurrent write-lease rejection and that cold observer repair doesn't write back."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Assert monotone cold reads and use revision fixtures to verify the query-owned cache invalidates without moving prepared Sessions into storage."
+        ],
+        [
+          118,
+          118,
+          "judgment",
+          "Diagnostic artifact location does not confer access; use the authorized handle rather than interpreting a reported path as permission."
+        ],
+        [
+          120,
+          133,
+          "code-restatement",
+          "SessionLocation type describes backend artifact metadata and explicitly is not persisted conversation content."
+        ],
+        [
+          135,
+          135,
+          "code-restatement",
+          "Anchor identifies the separated metadata-header section."
+        ],
+        [
+          139,
+          139,
+          "mechanically-enforceable",
+          "Replay fixtures can prove the inherited cut travels outside the event stream and never appears in derived model messages."
+        ],
+        [
+          141,
+          141,
+          "code-restatement",
+          "Source pointer resolves public SessionHeader declaration."
+        ],
+        [
+          143,
+          194,
+          "code-restatement",
+          "Header equivalence block records version, workspace and lineage metadata; origin and parent fields are not proof of continuability."
+        ],
+        [
+          198,
+          198,
+          "mechanically-enforceable",
+          "Format fixtures can verify readonly historical preparation, writer migration publication, future-version refusal and different unknown-event policies."
+        ],
+        [
+          202,
+          202,
+          "mechanically-enforceable",
+          "Store tests can assert explicit seeded cut, child-owned marker before setup and metadata defaults; origin alone does not validate runtime eligibility."
+        ],
+        [
+          204,
+          225,
+          "code-restatement",
+          "CreateSessionOptions represents replay seed, explicit cut and metadata, not authorization to resume lineage."
+        ],
+        [
+          227,
+          227,
+          "code-restatement",
+          "Describes buildSessionHeader as the owner of merging the caller-supplied metadata."
+        ],
+        [
+          229,
+          244,
+          "code-restatement",
+          "SessionHeaderMeta type defines which storage fields a caller may supply."
+        ],
+        [
+          246,
+          246,
+          "mechanically-enforceable",
+          "Verify fork prerequisites and exact persisted prefix/suffix by creating synthetic parent and child through the factory."
+        ],
+        [
+          250,
+          250,
+          "mechanically-enforceable",
+          "Test alias handling, synchronous/idempotent preparation disposal and ownership of repair events before publication."
+        ],
+        [
+          252,
+          258,
+          "code-restatement",
+          "Seed event-state union distinguishes detached data from selectively shared frozen data."
+        ],
+        [
+          260,
+          275,
+          "code-restatement",
+          "Restore input contract transfers seed, header, cut and alias state without another copy pass."
+        ],
+        [
+          277,
+          282,
+          "code-restatement",
+          "Prepare options union distinguishes restored-state input from ordinary creation input."
+        ],
+        [
+          284,
+          290,
+          "code-restatement",
+          "Preparation options expose a provider-specific release callback."
+        ],
+        [
+          292,
+          312,
+          "code-restatement",
+          "Public class block describes one unpublished Session and synchronous idempotent dispose, including consumed state on publication."
+        ],
+        [
+          316,
+          316,
+          "mechanically-enforceable",
+          "Check revision cache semantics across equal and changed revisions, and ensure writer-lease churn alone does not invalidate."
+        ],
+        [
+          318,
+          324,
+          "code-restatement",
+          "Revision brand identifies a backend-owned comparison token rather than a universal counter."
+        ],
+        [
+          326,
+          349,
+          "code-restatement",
+          "Snapshot shape provides cheap detached metadata and optional counts, size or location without returning the event body."
+        ],
+        [
+          351,
+          351,
+          "mechanically-enforceable",
+          "A cold-listing fixture can assert identity-checked cache hints are used without reading full log bodies."
+        ],
+        [
+          355,
+          355,
+          "mechanically-enforceable",
+          "A shared contract suite can exercise create/open, handle visibility and flush invariants on multiple provider implementations."
+        ],
+        [
+          357,
+          357,
+          "mechanically-enforceable",
+          "JSONL-specific fixtures can verify compression format, atomic materialization, committed append durability and torn-tail recovery."
+        ],
+        [
+          358,
+          358,
+          "mechanically-enforceable",
+          "SQLite-specific fixtures can verify indexed storage/fork mapping, first-open migration and that metadata listing does not import history."
+        ],
+        [
+          360,
+          360,
+          "mechanically-enforceable",
+          "Generated marker bounds the region covered by catalog freshness checks."
+        ],
+        [
+          362,
+          362,
+          "code-restatement",
+          "Fragment points readers to generated Cordis APIs."
+        ],
+        [
+          366,
+          366,
+          "mechanically-enforceable",
+          "Source generation and verify scripts own code-fence freshness and locale-specific links."
+        ],
+        [
+          368,
+          368,
+          "code-restatement",
+          "Dedicated fragment identifies the import service within the persistence catalog."
+        ],
+        [
+          372,
+          372,
+          "code-restatement",
+          "Generated import lead describes owner-only route and preliminary client-visible limits."
+        ],
+        [
+          374,
+          383,
+          "mechanically-enforceable",
+          "An authorization fixture can assert non-owner denial and owner-visible byte limits without uploading user data."
+        ],
+        [
+          385,
+          385,
+          "code-restatement",
+          "Source pointer locates the import service's limits declaration."
+        ],
+        [
+          387,
+          387,
+          "code-restatement",
+          "Anchor labels the abstract persistence provider contract."
+        ],
+        [
+          391,
+          391,
+          "code-restatement",
+          "Generated summary identifies durable append-only storage through per-session handles."
+        ],
+        [
+          393,
+          393,
+          "needs-review",
+          "Fail-closed shorthand needs reconciliation with the documented ignorable current-event exception; keep append versus flush semantics distinct."
+        ],
+        [
+          395,
+          395,
+          "mechanically-enforceable",
+          "Test same-process visibility before materialization separately from cross-process observations after a flush."
+        ],
+        [
+          397,
+          397,
+          "mechanically-enforceable",
+          "Enforce minimum acknowledged prefix for reads started after a completed append or flush using deterministic ordering."
+        ],
+        [
+          399,
+          466,
+          "code-restatement",
+          "Generated service block records ownership, migration caveat, aggregate flushing and metadata-only reads with opaque revision semantics."
+        ],
+        [
+          468,
+          468,
+          "code-restatement",
+          "Type link identifies the SessionId shared with the core service."
+        ],
+        [
+          470,
+          471,
+          "code-restatement",
+          "Source pointer locates persistence declaration and terminates generated catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/mcp.zh.md",
+      "blob": "b38298f36e88015f913ac7641aef8383d4812c86",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Locale link opens the English edition."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Protocol, scope and execution contract remain distinct from external server configuration; configured capabilities do not override tool permissions."
+        ],
+        [
+          11,
+          11,
+          "code-restatement",
+          "Contents entry links to the configuration section."
+        ],
+        [
+          12,
+          12,
+          "code-restatement",
+          "Contents entry links to responsibilities and scope."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Contents entry targets protocol and result adaptation."
+        ],
+        [
+          14,
+          14,
+          "code-restatement",
+          "Contents entry targets resources and server instructions."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Contents entry links the provider type reference."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Contents entry points to supported-feature limits."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Contents entry groups further package reading."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Fragment marks the configuration section."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "A composition fixture can check active visible servers are needed for model tools/text across native and PTC modes."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Profile management owns configured and plugin-mounted servers while account presentation belongs to the account registry; permission remains explicit."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Table heading separates setup choices and where they are owned."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Markdown delimiter is not a configuration field."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Maps server identity and transport parameters to client configuration ownership."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Maps request timing and reconnect/startup policy to the same client schema."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Identifies shared resource tooling as bundled without separate service configuration fields."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Points server-instruction size to client options and assembly to the prompt service."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "Directs permission and image behavior to execution and attachment contracts."
+        ],
+        [
+          36,
+          36,
+          "needs-review",
+          "Validate supported negotiation and lack of a forced-revision setting against the pinned SDK/config, not a claimed universal protocol matrix."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Anchor labels the ownership/scope section."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Distinguishes per-server client, globally mounted manager, protocol SDK and external server responsibilities."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Test inherited resource visibility and first/last registrations independently of transient connection failures."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Same-scope duplicates and cross-scope reuse are testable, as is disposal withdrawing tools and the occupied name."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Source boundary identifies native provider reusing result adaptation without protocol transport."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Fragment points to negotiation and result normalization."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Mock SDK discovery can verify negotiation path and preservation of the last known tool generation after refresh errors."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Result fixtures can assert programmatic JSON, attachment projection, unsupported content diagnostics and typed server/transport failures."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "Anchor selects the resources/instructions section."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Test caller-scope registered names and refusal before external dispatch for a name not available to that Agent."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Resource registration teardown and no read-on-connect are observable separately from programmatic and model result projections."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Test instruction size and blank handling, scope ownership and publication only after replacement discovery succeeds."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Anchor identifies resource provider data types."
+        ],
+        [
+          76,
+          76,
+          "code-restatement",
+          "Describes provider's request and exact execution context as separate arguments."
+        ],
+        [
+          78,
+          83,
+          "code-restatement",
+          "Request union exposes list/template list with optional cursor and identified read."
+        ],
+        [
+          85,
+          98,
+          "code-restatement",
+          "Provider signature binds one generation and receives execution identity and cancellation; return is JSON."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "Stable fragment identifies documented limits."
+        ],
+        [
+          105,
+          105,
+          "judgment",
+          "Unsupported client features are product-scope limits; verify per profile rather than transferring them to every server integration."
+        ],
+        [
+          109,
+          109,
+          "code-restatement",
+          "Anchor marks further reading."
+        ],
+        [
+          112,
+          112,
+          "code-restatement",
+          "Link identifies group package entry point."
+        ],
+        [
+          113,
+          113,
+          "code-restatement",
+          "Link identifies resource tooling and provider semantics."
+        ],
+        [
+          114,
+          114,
+          "code-restatement",
+          "Link identifies manager ownership for configured and registered entries plus status."
+        ],
+        [
+          115,
+          115,
+          "code-restatement",
+          "Link calls out profile mounting and server-dependent visibility."
+        ],
+        [
+          116,
+          116,
+          "code-restatement",
+          "Product configuration pointer covers third-party memory server guidance, not authorization."
+        ],
+        [
+          117,
+          117,
+          "code-restatement",
+          "Client package link delegates negotiation and compatibility discussion."
+        ],
+        [
+          118,
+          118,
+          "code-restatement",
+          "Links separate CUA MCP server role as an outward-facing stdio composition."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Marker bounds source-generated content eligible for drift checks."
+        ],
+        [
+          122,
+          122,
+          "code-restatement",
+          "Fragment selects the generated Cordis catalog."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "Generator/check scripts automate catalog fidelity; localized references are output differences."
+        ],
+        [
+          128,
+          128,
+          "code-restatement",
+          "Anchor identifies the connector account registration service."
+        ],
+        [
+          132,
+          132,
+          "code-restatement",
+          "Generated lead positions server account presentation within the connector registry."
+        ],
+        [
+          134,
+          143,
+          "code-restatement",
+          "Account method signs one contribution lifetime; idempotent withdrawal and duplicates are recorded in source comments."
+        ],
+        [
+          145,
+          145,
+          "code-restatement",
+          "Source pointer identifies account registry ownership."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "Stable fragment targets MCP client host service."
+        ],
+        [
+          151,
+          151,
+          "code-restatement",
+          "Generated lead separates client-host validation, mount, probe and authorization operations."
+        ],
+        [
+          153,
+          187,
+          "code-restatement",
+          "Host catalog signatures distinguish configuration validation and short-lived probe from live mount and explicit authorization ownership."
+        ],
+        [
+          189,
+          189,
+          "code-restatement",
+          "Source pointer locates MCP host API declarations."
+        ],
+        [
+          191,
+          191,
+          "code-restatement",
+          "Anchor identifies manager service contract."
+        ],
+        [
+          195,
+          195,
+          "mechanically-enforceable",
+          "Verify probe cancellation cleanup and instance replacement ordering independently of reconciliation concurrency."
+        ],
+        [
+          197,
+          282,
+          "code-restatement",
+          "Manager catalog distinguishes list/watch/wait, replacement/probe and explicit grant lifecycle; don't treat a status record as authorization."
+        ],
+        [
+          284,
+          284,
+          "code-restatement",
+          "Source pointer resolves manager lifecycle API owner."
+        ],
+        [
+          286,
+          286,
+          "code-restatement",
+          "Fragment identifies the shared resource runtime."
+        ],
+        [
+          290,
+          290,
+          "code-restatement",
+          "Generated lead distinguishes scoped resource service from a per-server transport."
+        ],
+        [
+          292,
+          300,
+          "code-restatement",
+          "Register signature binds named provider and returns its exact scope-owned disposer."
+        ],
+        [
+          302,
+          302,
+          "code-restatement",
+          "Source link locates resource registration implementation."
+        ],
+        [
+          304,
+          304,
+          "code-restatement",
+          "Anchor groups manager notifications."
+        ],
+        [
+          308,
+          308,
+          "code-restatement",
+          "Event fragment marks manager status as parallel dispatch."
+        ],
+        [
+          312,
+          312,
+          "mechanically-enforceable",
+          "Fixtures can verify non-blocking status observers and containment of sync throws and async rejections during lifecycle updates."
+        ],
+        [
+          314,
+          328,
+          "code-restatement",
+          "Generated status signature carries name and current status; manager list/watch own detailed and removed views."
+        ],
+        [
+          330,
+          331,
+          "code-restatement",
+          "Runtime type source link and end marker terminate the generated event catalog."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/sidebar-right.zh.md",
+      "blob": "6afc6f989a9549faf3e0abfde636fa59fe708e9f",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Language selector points to the English sidebar reference."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Sidebar owns navigation and layout while resource and workspace packages own data; keep the dockkit engine internal."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Index of this page's contract delegates internal composition and generic slots to their owners."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "UI fixtures can verify a per-session dock/store, frontmost visibility, restoration and nonempty docked pane invariants."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Static type declaration and keyed rendering are intentionally separate; feature runtime dependencies must not be inferred from type references."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Responsibility matrix headings provide documentation structure."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Table separator does not impose any package dependencies."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Sidebar package row lists pane seats, layout state and navigation/type services."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Internal layout engine status cautions against making its React surfaces part of a stable client interface."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Resources package row names registry, global hook and protocol-to-value type map."
+        ],
+        [
+          20,
+          20,
+          "code-restatement",
+          "Workspace-files row connects Host service, Remote surface and client metadata provider without combining their roles."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Workspace path utility owns address construction/parsing, not workspace authorization."
+        ],
+        [
+          22,
+          22,
+          "code-restatement",
+          "Builtin viewer packages separately own preview, tree and browser kinds."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Introduces content addresses as the identity input for the two navigation families."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Round-trip synthetic resource address fixtures can check scheme/host, session scope, segment encoding and cwd changes without any real workspace access."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "A page-open test can assert the service produces its own internal address from kind rather than taking a caller-crafted navigation location."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Same kind/address should reveal an existing tab while a different kind can represent the same resource independently."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "Verify duplicate-id rejection and automatic removal of the static contribution after its owning effect ends."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Type definition table headings label field and interpretation."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Column separator contains no registration obligation."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Definition id uniquely keys a particular implementation and its rendering/title registrations."
+        ],
+        [
+          41,
+          41,
+          "code-restatement",
+          "Kind is navigation identity, not a globally unique implementation identifier."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Glob fixtures can distinguish whole-address patterns from pathname patterns and verify documented case/dot behavior."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Priority row specifies extension, builtin and fallback levels and the default."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Verify matching candidates can still be vetoed by synchronous canOpen on each routing decision."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Capture title at open time and assert changing the static title function does not rewrite a stored label."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Mounted-view fixtures can verify lazy keepMounted body retention across hiding and lifetime ownership of its Session reference."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Guide field shape includes order and translated content callbacks; omission excludes that contribution from guide."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Pattern matching classifies content, not workspace permission; verify provider-side authorization separately from routing."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Candidate fixtures can check priority, specificity, ties and explicit-kind veto while preserving exact content id."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Extension shadowing and builtin restoration are testable independently of slot id matching and duplicate-policy failures."
+        ],
+        [
+          55,
+          74,
+          "code-restatement",
+          "Unchecked image viewer example demonstrates paired identity for an image definition and body registration, not a shipped type."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Temporary content should survive switching Session, while bodies without reconstructible content are dropped on layout restore."
+        ],
+        [
+          80,
+          80,
+          "mechanically-enforceable",
+          "Navigation tests can assert one history entry, focus versus creation, expansion/reveal exceptions and frontmost-only pulse."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "Options table headings separate navigation control from effect."
+        ],
+        [
+          83,
+          83,
+          "code-restatement",
+          "Divider does not supply an option default."
+        ],
+        [
+          84,
+          84,
+          "mechanically-enforceable",
+          "Test default docked-pane choice and fallback from a currently active floating pane."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Replacement fixture can compare docked position or floating rectangle and ensure revealing a match does not close the candidate."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Distinguish default duplicate reveal with parameters from forced new occurrence."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Verify pane creation under budget, fallback when it cannot split and precedence of replacement."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Destination tests can assert re-use or same-occurrence movement, alternate option precedence and unchanged sidebar expansion for floats."
+        ],
+        [
+          89,
+          89,
+          "mechanically-enforceable",
+          "Explicit resource kind bypasses candidate ordering but must still respect its eligibility veto."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "Parameters are compile-time extensible and JSON-shaped by convention; callers cannot assume runtime validation."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Placement belongs to caller context; keep file-nav callbacks and guide-specific replacement behavior with their feature owners."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "Hostless reads and hostless mutation errors are distinct from ordinary tab hide/toggle history behavior."
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "UI state tests can verify focus, split, float and dock each make one valid change and avoid logging impossible/no-op requests."
+        ],
+        [
+          98,
+          98,
+          "mechanically-enforceable",
+          "Verify captured focus identity, stale marker rejection and invalidation after a new occurrence or navigation revision."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "Identifies the sidebar's extension slots and the preview-owned nested slot."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Extension matrix headings label cardinality independently of renderer purpose."
+        ],
+        [
+          105,
+          105,
+          "code-restatement",
+          "Markdown separator imposes no slot constraint."
+        ],
+        [
+          106,
+          106,
+          "code-restatement",
+          "Keyed body slot uses effective implementation id and owner fallback when no body is contributed."
+        ],
+        [
+          107,
+          107,
+          "code-restatement",
+          "Optional keyed title slot shares body inputs; absence falls back to captured title text."
+        ],
+        [
+          108,
+          108,
+          "code-restatement",
+          "Guide chain offers first non-rejecting body and builtin content if all reject."
+        ],
+        [
+          109,
+          109,
+          "judgment",
+          "Menu action ownership requires dismissal only after execution; user behavior matters more than syntactic function presence."
+        ],
+        [
+          110,
+          110,
+          "code-restatement",
+          "Keyed document body slot leaves common loading and toolbar responsibility with preview parent."
+        ],
+        [
+          112,
+          112,
+          "mechanically-enforceable",
+          "Fixture can check live owner props through dock/float changes, visibility gates, action placement and abort only on real lifecycle end."
+        ],
+        [
+          114,
+          114,
+          "mechanically-enforceable",
+          "Verify navigation revision within one occurrence and that restoration creates a new pinned occurrence after previous lifecycle release."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Verify an old command disposer cannot remove a newer refresh binding; unmount/release must clear the current owner's commands."
+        ],
+        [
+          120,
+          120,
+          "judgment",
+          "Document preview parent owns identity and common controls while renderer plugins contribute keyed bodies; changing renderer must not redefine the resource."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Test renderer ordering, selection persistence, fallback eligibility, and loading/wrap metadata independently from tab-kind shadowing."
+        ],
+        [
+          124,
+          124,
+          "judgment",
+          "Treat borrowed buffers as transient and read-only; owner must manage copying/transfer and paged versus whole-file loading without persisting contents."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "Per-tab refresh tests can distinguish baseline establishment, later version changes and other tabs retaining their state."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Simulate self-loading renderer revisions and failures to verify stale reports are ignored, requests cancelled and later changes can retry."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "Provider contract can mechanically reject duplicate registration and validate cancellation with structured frame failures; source remains resource-owned."
+        ],
+        [
+          134,
+          134,
+          "code-restatement",
+          "Snapshot overview repeats the shared status model and differentiates navigation-only address from a resource."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Lifecycle test can verify one shared stream for multiple holders while actual file text remains a separate authorized request."
+        ],
+        [
+          140,
+          140,
+          "mechanically-enforceable",
+          "Workspace service fixtures can assert caps, paging, readiness and typed failure with synthetic paths; provider rules, not UI, own filesystem authorization."
+        ],
+        [
+          142,
+          142,
+          "mechanically-enforceable",
+          "Verify explicit Session scoping, readiness-before-stat and watch filtering without borrowing authorization from a focused tab."
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "Guide layout tests can verify per-pane uniqueness, single-entry default, title contributions and selection replacement."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "Document-preview summary identifies fallback file handling, tab-scoped rendering controls and optional file navigator slots."
+        ],
+        [
+          148,
+          148,
+          "code-restatement",
+          "Files view overview points to feature-owned tree behavior and per-pane reuse."
+        ],
+        [
+          149,
+          149,
+          "judgment",
+          "Browser link routing and local document handling are separate surfaces; inspect provider bounds without interpreting link behavior as permission."
+        ],
+        [
+          150,
+          150,
+          "code-restatement",
+          "Subagent renderer row describes a provider-held Conversation reference and a shared renderer, not authority to inspect sessions."
+        ],
+        [
+          152,
+          152,
+          "code-restatement",
+          "Anchor marks the intentionally excluded features."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Browser-local layout persistence is product scope, not a promise to synchronize across devices."
+        ],
+        [
+          156,
+          156,
+          "judgment",
+          "Internal layout snapshots are not exposed through navigation service; keep inspection separate from the supported API."
+        ],
+        [
+          157,
+          157,
+          "code-restatement",
+          "Records absence of a service capability-discovery array."
+        ],
+        [
+          158,
+          158,
+          "code-restatement",
+          "Records absence of a list-only priority level without changing existing priority ordering."
+        ],
+        [
+          159,
+          159,
+          "code-restatement",
+          "Differentiates fixed record title from the optional live title slot."
+        ],
+        [
+          160,
+          160,
+          "judgment",
+          "Explicit kind selection does not select a particular implementation; preserve independent preview-toolbar choice."
+        ],
+        [
+          161,
+          161,
+          "judgment",
+          "Use open-and-reveal for normal navigation rather than relying on an unexposed address lookup operation."
+        ],
+        [
+          162,
+          162,
+          "judgment",
+          "Declared internal address is not a complete navigation scheme; further controller syntax remains deferred."
+        ],
+        [
+          163,
+          163,
+          "judgment",
+          "Sidebar-wide undo/navigation is intentionally deferred; embedded browser history solves a narrower problem."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/schedule.zh.md",
+      "blob": "04db7e1f6f651b0b11eafa742f6e04b44057bb71",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Locale selector points to the English schedule reference."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Overview distinguishes Host-owned tasks and delivery targets from Session activation; time kinds remain separate."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Anchor identifies the independent source-instance section."
+        ],
+        [
+          10,
+          10,
+          "judgment",
+          "Producers own intermediate observation and evaluate conditions before submitting a final value; no implicit model visibility or source graph."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "Observe accepted submission completion after inbox and receipt storage, then verify teardown drain without callback rebinding."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Fake-clock fixtures can verify timer coalescing and wall-clock handoff separately from runtime due-scan delivery policy."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "Stable fragment identifies durable task storage."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Preserve the stored kind/expression and committed occurrence through schema changes; plugin schema is the authority."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Synthetic storage fixtures can verify invalid records are refused without mutation and management reads do not activate absent targets."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Anchor labels versioning discussion."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Migration tests can distinguish compatible old decoder stamps, read-only preservation and rewriting only during ordinary state updates."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Fragment links recurrence rules."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Time utility owns parsing and occurrence calculations; Schedule maps invalid input and owns admission/storage/delivery."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Verify persisted canonical UTC cut and catch-up under an injected clock without recomputing previously committed instants."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Recurrence table headings separate timing kind from stored authority fields."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Table separator carries no timing semantics."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Validate positive integer delay with fixed committed UTC target for after."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "Validate one-shot instant input from explicit offset or explicit local calendar zone."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Verify minimum fixed interval and continued alignment to its committed anchor."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Check local daily time string and explicit time zone are canonicalized without requiring a recurring UTC offset."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Assert unique ascending ISO weekdays and nonempty weekly selection."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Assert five-field canonical cron input and independent time zone."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Validate the two required recurrence lines and that the start supplies anchor and zone."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "DST fixtures can verify skipping gaps and selecting earlier overlap; fixed elapsed intervals and delivery floors are separate controls."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Fragment links to absolute-time selectors."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Test explicit offset and calendar-zone forms, date validity and strict future representability."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "Anchor identifies wall-clock daily inputs."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Exercise first future and latest due wall-clock occurrences plus equivalent edit preserving stored alias and milliseconds."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "Anchor identifies fixed-rate input and catch-up."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "Fake-clock tests can prove rate changes re-anchor while unchanged rates and metadata edits preserve alignment."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "Fragment labels Cron-specific wall-clock controls."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Parser cases can cover accepted field syntax, Sunday canonicalization and rejection of aliases, six-field and invalid step forms."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Pin distinct date match modes with fixtures and bound future search; reject rules with no representable next instant at activation."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Persistence tests can assert cron expression/time zone survive rename, retarget and restart rather than conversion."
+        ],
+        [
+          71,
+          71,
+          "code-restatement",
+          "Anchor marks supported recurrence-rule input."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "Validate ordered DTSTART/RRULE lines, allowed timezone forms and supported frequency subset without assuming full standards support."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "Table-driven parser tests can verify uniqueness, numeric bounds and valid field/frequency combinations before enumeration."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Validation regression can pin candidate budgets, finite count/end constraints and intentional difference between authoring and stored-rule resume."
+        ],
+        [
+          80,
+          80,
+          "mechanically-enforceable",
+          "Calendar fixtures can verify invalid start, skipped gap instances and deduplicated overlap/position counts."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Keep custom rule timezone as entered and distinguish model-facing accepted guidance from the broader management API."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "Stable link points to delivery-target variants."
+        ],
+        [
+          87,
+          87,
+          "code-restatement",
+          "Target matrix headings separate variant and dispatch behavior."
+        ],
+        [
+          88,
+          88,
+          "code-restatement",
+          "Markdown divider has no routing semantics."
+        ],
+        [
+          89,
+          89,
+          "mechanically-enforceable",
+          "Verify committed target exists, is not delegated/archived and is rechecked for archive state on delivery."
+        ],
+        [
+          90,
+          90,
+          "mechanically-enforceable",
+          "Reserve the first target id durably and verify retries keep it before changing new_once to reusable Session."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Verify per-delivery new target id persists before creation and is retained on failure retry."
+        ],
+        [
+          93,
+          93,
+          "mechanically-enforceable",
+          "Test default target, composition capability refusal before write and nonblocking workspace/title errors separately."
+        ],
+        [
+          95,
+          95,
+          "code-restatement",
+          "Anchor links the management surface."
+        ],
+        [
+          98,
+          98,
+          "code-restatement",
+          "Shared management types and browser-safe import path avoid parallel Session-bound request aliases."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "Management matrix labels operation and behavior columns."
+        ],
+        [
+          101,
+          101,
+          "code-restatement",
+          "Format delimiter imposes no API behavior."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Creation test can verify one assigned id and atomic storage of typed timing, title, instructions and target."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Test default and maximum page sizes and nonnegative filtered offsets."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Catalog/view row distinguishes all-task unpaged access from one identified task lookup."
+        ],
+        [
+          105,
+          105,
+          "mechanically-enforceable",
+          "History fixture should assert page bound and no target activation."
+        ],
+        [
+          106,
+          106,
+          "mechanically-enforceable",
+          "Edit fixture can prove one-id update/delete behavior is atomic."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Batch deletion test retains active/paused rows and performs no durable write for an empty ended set."
+        ],
+        [
+          108,
+          108,
+          "mechanically-enforceable",
+          "Manual delivery must use the same admission logic without consuming the planned occurrence or ending the task."
+        ],
+        [
+          109,
+          109,
+          "code-restatement",
+          "Limit query row reports configured spacing for per-delivery new targets."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Verify wrapper and native operations share logic but map invalid input to different error surfaces."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Store fault cases can assert success/rejection invalidation, all-or-unknown effects and quarantine without falsely reporting a count."
+        ],
+        [
+          115,
+          115,
+          "mechanically-enforceable",
+          "Verify patch omission preservation, recomputation at acceptance, equivalent-time preservation and expired one-shot resume refusal."
+        ],
+        [
+          117,
+          117,
+          "mechanically-enforceable",
+          "Compare omitted, null and explicit revisions; verify no rollback after durable write starts and monotonic updates through time rollback."
+        ],
+        [
+          119,
+          119,
+          "code-restatement",
+          "Stable fragment identifies timing edits."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Validate discriminated timing payload pairing and test unmodified rule preservation via the same UI API."
+        ],
+        [
+          124,
+          124,
+          "code-restatement",
+          "Anchor labels saved delivery receipt semantics."
+        ],
+        [
+          127,
+          127,
+          "mechanically-enforceable",
+          "Assert timestamp sampling and receipt fields across timer/manual/source routes, including legacy-target preservation and no inference of model completion."
+        ],
+        [
+          129,
+          129,
+          "mechanically-enforceable",
+          "Legacy decoding tests can expose only known history and reject duplicates or inconsistent latest receipt rather than inventing missing entries."
+        ],
+        [
+          131,
+          131,
+          "mechanically-enforceable",
+          "Test append order through clock rollback, pruning boundaries and exclusive cursor; deleting the task does not delete the queued input."
+        ],
+        [
+          133,
+          133,
+          "code-restatement",
+          "Fragment marks host-driven delivery behavior."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Test FIFO coordination, serialized reused-target execution, allowed independent new-target work and due coalescing with a clock fixture."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Verify type-specific delivery floors and that deferral does not move the committed timed occurrence."
+        ],
+        [
+          140,
+          140,
+          "judgment",
+          "Two stores leave a documented crash-duplication possibility; do not promise exactly-once delivery or treat a stopped Host as operational."
+        ],
+        [
+          142,
+          142,
+          "mechanically-enforceable",
+          "Notification fixtures can assert no new turn, exclusion of the actor and independence from the management/delivery queue."
+        ],
+        [
+          144,
+          144,
+          "code-restatement",
+          "Anchor labels historical Session event compatibility."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "Frozen legacy event types remain data without reactivation; Host tasks still use the ordinary decoder."
+        ],
+        [
+          149,
+          149,
+          "mechanically-enforceable",
+          "Generated boundary marks catalog refresh and freshness-check scope."
+        ],
+        [
+          151,
+          151,
+          "code-restatement",
+          "Anchor selects generated Cordis service contracts."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "Source generation and verify commands control localized catalog freshness and code fences."
+        ],
+        [
+          157,
+          157,
+          "code-restatement",
+          "Fragment identifies ScheduleService."
+        ],
+        [
+          161,
+          161,
+          "code-restatement",
+          "Generated summary makes activation a delivery behavior, not a management access effect."
+        ],
+        [
+          163,
+          163,
+          "code-restatement",
+          "Persistence contribution owns header-only target validation and durable inbox flush acknowledgement."
+        ],
+        [
+          165,
+          290,
+          "code-restatement",
+          "Generated service catalog distinguishes external observation submission, core operations, transport wrappers and completion/cancellation boundaries."
+        ],
+        [
+          292,
+          292,
+          "code-restatement",
+          "Cross-link resolves the shared SessionId used at management and delivery boundaries."
+        ],
+        [
+          294,
+          294,
+          "code-restatement",
+          "Source pointer locates ScheduleService declarations."
+        ],
+        [
+          296,
+          296,
+          "code-restatement",
+          "Anchor groups schedules' events separately from service methods."
+        ],
+        [
+          300,
+          300,
+          "code-restatement",
+          "Fragment identifies the task-set change emit."
+        ],
+        [
+          304,
+          304,
+          "code-restatement",
+          "Generated lead asks clients to refetch after changes rather than rely on event payload."
+        ],
+        [
+          306,
+          311,
+          "code-restatement",
+          "Event signature is payload-free and uses emit dispatch."
+        ],
+        [
+          313,
+          313,
+          "code-restatement",
+          "Source pointer identifies schedule event type ownership."
+        ],
+        [
+          315,
+          315,
+          "code-restatement",
+          "Fragment names the Agent-resolution waterfall separately from change notice."
+        ],
+        [
+          319,
+          319,
+          "code-restatement",
+          "Generated lead describes embedding-owned resolution with Web fallback on delegation."
+        ],
+        [
+          321,
+          329,
+          "code-restatement",
+          "Waterfall signature accepts explicit SessionId and resolves Agent, keeping activation at the embedding boundary."
+        ],
+        [
+          331,
+          331,
+          "code-restatement",
+          "Agent and SessionId type links resolve both sides of the target lookup."
+        ],
+        [
+          333,
+          334,
+          "code-restatement",
+          "Source pointer locates the resolver's owner and closes the generated catalog."
+        ]
+      ]
+    }
+  ]
+}

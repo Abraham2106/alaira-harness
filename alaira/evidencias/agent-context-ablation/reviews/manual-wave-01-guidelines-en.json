@@ -1,0 +1,760 @@
+{
+  "files": [
+    {
+      "path": "docs/core-guidelines/README.md",
+      "blob": "d8a744f0f74ef2f992a11b9e597c96ad346448b5",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The specific bilingual link and destination are mechanically verified by verify-md-links; do not confuse a working link with verified translation quality."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Describes the purpose of the guideline collection and why stable rule IDs are useful; the concrete format is delegated to G.1."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "The index entry can be derived by matching the General file H1 and validated by the Markdown link gate; navigation itself is useful."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "The G.1 index label repeats the actual section title; a heading/index consistency check can generate or verify the label."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "The G.2 index text repeats its target heading; link resolution already validates g2, while exact label parity could be checked."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "The G.3 index text repeats its owning heading and can be mechanically synchronized, independent of the merits of the rule."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "The Frontend index link repeats the source section title; presence and heading parity are structural checks."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "The Backend entry repeats its section heading and link; a generated index can replace the duplicated label."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "The B.1 index describes the heading verbatim and links to b1; this is deterministic document-to-document parity, not a test of lifecycle behavior."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "The B.2 label matches the owner rule text; generate or verify it as index structure."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "The Data exchange section entry has a concrete target and title that can be checked mechanically."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "The Prompt index repeats the file heading; title and target are independently available."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "The linked P.1 heading supplies the rule text and stable ID; an index generator can carry these facts."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "The analogy frames the distinction between code design and the feature implemented, not a current repository behavior."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Applying a candidate rule to a different feature to decide its generality requires a reviewer to understand the rule and what the features vary."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Deciding which owner carries a business contract or artifact-specific review check depends on responsibility, not a filename match."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Choosing applicable rules, assessing explanations and avoiding unrelated migrations are review decisions; individual syntactic rules may have independent gates."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Requesting stable identifiers and referring readers to relevant defensive checks are review guidance; valid anchors do not prove good review coverage."
+        ]
+      ]
+    },
+    {
+      "path": "docs/core-guidelines/backend.md",
+      "blob": "45d6c722a5729fb01a19a5ddc3815a708cdb5de3",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The English/Chinese links and destinations are validated structurally by the doc gates; translations still need review."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The scope sentence distinguishes Host design from browser/prompt rules; choosing whether a shared service belongs to scope is semantic."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "The b1 anchor implements the G.1 ID convention and is consumed by relative links; its exact spelling is mechanically verifiable."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "The race depends on the interval between an observed idle state and an operation plus intervening traffic/disposal, not merely a call to whenIdle."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Deciding whether a loop reimplements an existing transition requires identifying the state machine that owns the transition."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "A targeted lifecycle test can prove whether this watcher stops at disposal and reports failure through an owner; the prose is not universal enforcement."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "The absence of an owned event is a possible design smell, not a conclusion a polling loop proves."
+        ],
+        [
+          19,
+          38,
+          "judgment",
+          "The anti-example demonstrates specific polling/seq/timer interactions; TypeScript can compile it without detecting whether summaries cover the correct turn."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Missed/coalesced events and detached failure follow from this example's schedule and ownership; useful counterexample, not a repo-wide measurement."
+        ],
+        [
+          44,
+          58,
+          "judgment",
+          "This is a teaching example choosing completed turn/end plus scoped cleanup. A compile pass can validate types, but selecting the due event needs the summary requirement."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "The emitted event fields, scoped cleanup and disallowing reentrant append are concrete contracts to test separately; one event-ordering test does not prove all three claims."
+        ],
+        [
+          64,
+          64,
+          "code-restatement",
+          "turn/start and turn/end on session/event are typed lifecycle events; source protocol owns their existence. The example does not decide when an arbitrary feature needs them."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "packages/core/agent-loop/src/agent.ts emits agent/turn-stopping before terminal append; agent/src/runtime-types.ts declares the matching payload."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "The typed agent/pre-step hook is already documented by the Agent runtime event API; keep this as a lookup suggestion rather than a second behavioral contract."
+        ],
+        [
+          67,
+          67,
+          "code-restatement",
+          "agent/status is the Agent runtime's state event; the event declarations, not this list, own its availability."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "agent.ctx effects and disposal ordering are observable via a scoped/unscoped listener test; a new subscriber should not assume both contexts observe teardown."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "runMaintenance excludes starting concurrent work and rejects an already-owned Agent; exercise positive/negative owner states rather than infer from method naming."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Selecting the state owner and whether a new event or API belongs there is an architecture decision."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "A one-shot wait may legitimately observe idleness without polling; context and repetition determine whether the exception applies."
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "The runtime implementing idleness has to observe internal state; deciding the ownership exception is more than matching a package path."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "A syntax-aware checker could flag a narrow cohort of loops repeatedly calling whenIdle or reading status, but first proving they decide whether to act is semantic."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Can add a narrow advisory AST predicate with owner/tests exceptions; no current complete executable detector demonstrated for aliased reads or helper-mediated loops."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "The b2 anchor is an ID-derived link target and a simple structure check."
+        ],
+        [
+          90,
+          90,
+          "code-restatement",
+          "Whole-config replacement is a Loader composition behavior; separate bundle edits at row granularity follow that implementation contract."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "Row-level disabled conditions belong to Loader config syntax; values in Config do not acquire independent Loader semantics just by having a field named disabled."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Exceptions such as model-provider diffing may be intentional; compare the desired per-entry lifecycle against the owning validator before changing one."
+        ],
+        [
+          96,
+          108,
+          "judgment",
+          "This example is deliberately a coherent provider config but poor for independently patchable entries; parsing success cannot decide design quality."
+        ],
+        [
+          110,
+          110,
+          "judgment",
+          "Describes how whole-config replacement interacts with this specific example and validation of the combined providers map."
+        ],
+        [
+          114,
+          129,
+          "judgment",
+          "The registry plus two rows is an illustrative decomposition. Names and required Config shape can be compiled/parsed, but using independent rows is an architecture choice."
+        ],
+        [
+          131,
+          131,
+          "code-restatement",
+          "packages/preset/agent-preset/src/index.ts yields agentPresets.register in its effect; registry index.ts returns an async disposer, the authoritative example for row removal."
+        ],
+        [
+          135,
+          135,
+          "judgment",
+          "Choosing registry ownership, default-setting scope, and whether diagnostics are per-entry is a design judgment."
+        ],
+        [
+          139,
+          139,
+          "judgment",
+          "Identity-free values can act together as one value; whether a collection member has independent ownership depends on deployment meaning."
+        ],
+        [
+          140,
+          140,
+          "judgment",
+          "A field that merely describes an entry is not automatically another registry owner; determine where mutation/identity lives."
+        ],
+        [
+          141,
+          141,
+          "code-restatement",
+          "group:true represents separate Loader child entries with row-based patch targeting; the group composition contract, not this example, defines when override/disable applies."
+        ],
+        [
+          145,
+          145,
+          "judgment",
+          "Independent identity is a deployment decision, with provider and preset as examples rather than exhaustive names."
+        ],
+        [
+          149,
+          149,
+          "judgment",
+          "An array/dictionary AST lint cannot distinguish an independent collection from an inseparable value; keep reviewer control unless a typed distinction is adopted."
+        ]
+      ]
+    },
+    {
+      "path": "docs/core-guidelines/data-exchange.md",
+      "blob": "c9ec721220d3b902d4dd436e5985ca4c647f5c67",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The English and Chinese linked files can be checked for publication and link validity, separately from translated meaning."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Empty-section status can be determined by absence of rule headings; its ownership scope still needs reviewer judgment for cross-boundary features."
+        ]
+      ]
+    },
+    {
+      "path": "docs/core-guidelines/frontend.md",
+      "blob": "9dcd246e35231c99c4804406033f56750de15724",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Its bilingual destination is checked by the existing link/translation-pairing tools."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "A parser can confirm no local rule headings exist; deciding whether new UI guidance belongs here rather than package rules is editorial."
+        ]
+      ]
+    },
+    {
+      "path": "docs/core-guidelines/general.md",
+      "blob": "a0539ef9def5c32bda33955753308250c9996f2c",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "validate English and Chinese destinations structurally via doc link and pairing checks, without claiming translations convey identical meaning."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The scope is a policy decision that makes G.1–G.3 repository-wide, not an exported runtime restriction."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "The g1 anchor follows stable rule ID derivation and supports link checking."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Stable identifiers reduce quotation and fixed layout reduces search; this explains the rule, while enforcing the layout is a separate deterministic problem."
+        ],
+        [
+          16,
+          20,
+          "mechanically-enforceable",
+          "This negative fixture lacks the parseable G.n heading and Enforcement section; it would be useful as a test for any grammar gate."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Missing ID/Enforcement are mechanically rejectable; whether the imperative title expresses a clear requirement is still semantic."
+        ],
+        [
+          26,
+          34,
+          "mechanically-enforceable",
+          "The positive example gives a minimal grammar for heading levels, explicit anchor and named sections; could become a parser fixture."
+        ],
+        [
+          38,
+          38,
+          "mechanically-enforceable",
+          "File naming, one unique section label, structure and index parity can be checked, with verify-translation-pairing covering bilingual shape but not every structural assertion."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Rule ID, lowercased anchor and monotonic numbering can be checked against current files and a historical tombstone manifest; absence in a diff cannot alone prove an ID was never reused."
+        ],
+        [
+          42,
+          42,
+          "judgment",
+          "A parser can spot sentence count, but judging imperative meaning across languages and whether the title states a real requirement needs review."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Required heading set/order, one example and nonempty optional sections are deterministic Markdown AST validations."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "A valid heading does not prove the stated defect or cost explains this rule."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "A bad example should genuinely violate the intended rule rather than merely be inside an Example, bad section."
+        ],
+        [
+          48,
+          48,
+          "judgment",
+          "Demonstrating a compliant solution for the same usage depends on behavioral equivalence, not presence of code."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Knowing whether an alternative fits the intended extension point is semantic design judgment."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "An exception must name genuinely exempt cases; a structural slot does not verify applicability."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Which definition or detail is needed for this rule depends on its readers and contracting code."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "A named gate can be checked for registration and executable discovery, but whether it rejects the specific violation needs an explicit negative control."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Writing concise direct prose is editorial and cannot be established by sentence length alone."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "verify-translation-pairing is registered in run-gates doc checks and validates parity; a separate structural parser could enforce the English format before translations match."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "g2 is the stable heading anchor, suitable for an exact structure check."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Invocation timing, multiplicity and exception owner are API design facts not apparent from a bare callback type."
+        ],
+        [
+          66,
+          66,
+          "mechanically-enforceable",
+          "Remote/SDK IPC interfaces can assert function-valued options are excluded by codec/types, without implying the same restriction for all in-process surfaces."
+        ],
+        [
+          70,
+          78,
+          "judgment",
+          "The callback sample is valid TypeScript but deliberately leaves progress ownership unsettled; deciding whether this imposes unacceptable ambiguity is a design review."
+        ],
+        [
+          80,
+          80,
+          "judgment",
+          "Post-resolution callbacks and exception propagation are not derivable from this signature; need precise contract rather than syntax-only prohibition."
+        ],
+        [
+          84,
+          94,
+          "mechanically-enforceable",
+          "Typing discriminated progress/done output is executable; ordering and cancel-on-break should be tested rather than assumed from AsyncIterable alone."
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Iteration failure, break cleanup and caller-thrown exceptions are observable; do not claim every AsyncIterable implementation actually cancels underlying work."
+        ],
+        [
+          100,
+          100,
+          "judgment",
+          "Returning a Promise for one result is familiar guidance; choosing whether the operation really has a single desired result is design judgment."
+        ],
+        [
+          101,
+          101,
+          "judgment",
+          "Splitting calls gives the caller sequencing but changes transaction/orphan states; determine whether the intermediate result truly belongs to the caller."
+        ],
+        [
+          102,
+          102,
+          "judgment",
+          "An AsyncIterable fits a sequence where caller-driven cleanup is sound; not every sequence should expose lazy iteration."
+        ],
+        [
+          103,
+          103,
+          "judgment",
+          "Typed broadcast is a design choice for multiple observers; consumer isolation and exact lifecycle still require review."
+        ],
+        [
+          104,
+          104,
+          "judgment",
+          "Model a strategy/factory as a service only when replacement/provider ownership warrants it."
+        ],
+        [
+          108,
+          108,
+          "judgment",
+          "Registration with explicit disposer, React event prop and waterfall next are deliberate modeled callbacks; an indiscriminate function-param lint would flag these."
+        ],
+        [
+          109,
+          109,
+          "judgment",
+          "Whether the callee retains a function past return or settles with its exception requires behavioral reasoning, even if some wrappers can test it."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "Package entry exports, service methods and annotated Remote/SDK declarations are discoverable as candidates; proving effective public visibility may need compiler symbol analysis."
+        ],
+        [
+          117,
+          117,
+          "judgment",
+          "A syntax checker may locate function-valued parameters, but the retained callback/exception rules make denial a reviewer decision absent stronger ownership types."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "g3 anchor is mechanically derivable from the rule ID and supports stable backlinks."
+        ],
+        [
+          124,
+          124,
+          "judgment",
+          "Historical baseline is a rollout policy for enforceable violations, not proof that a new gate has sufficient corpus coverage."
+        ],
+        [
+          128,
+          132,
+          "mechanically-enforceable",
+          "A registration-consistency lint can recognize an Enforcement section that references no executable gate when a feature has an explicit mechanical marker."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "Direct AST assertions to unknown are concretely checkable; applicable exception/corpus boundaries need to be made explicit."
+        ],
+        [
+          138,
+          142,
+          "code-restatement",
+          "scripts/verify-no-unknown-casts.ts and scripts/no-unknown-casts.baseline.json own the executable example; scripts/run-gates.ts wires that check in."
+        ],
+        [
+          146,
+          146,
+          "judgment",
+          "Classifying rules as judgment-free requires understanding false positives and exceptions, not detecting imperative words."
+        ],
+        [
+          148,
+          148,
+          "mechanically-enforceable",
+          "A review of a rule-change diff can mechanically check shared commits include declared enforcement artifacts once a reliable mapping is provided."
+        ],
+        [
+          150,
+          150,
+          "mechanically-enforceable",
+          "Positive/negative fixtures can require a gate reject any new unlisted candidate; structural registration doesn't prove that behavior independently."
+        ],
+        [
+          151,
+          151,
+          "judgment",
+          "A baseline records deliberate grandfathering decisions; forbidding autogenerated registration is a review policy, not proved by a current baseline's existence."
+        ],
+        [
+          152,
+          152,
+          "mechanically-enforceable",
+          "CI aggregate enrollment is mechanically testable via scripts/run-gates.ts executable declarations."
+        ],
+        [
+          153,
+          153,
+          "mechanically-enforceable",
+          "Gate name presence and resolution to a registered executable can be checked in a named Enforcement section."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "A stale-entry negative test is feasible; monotonic removal is a separate base-vs-head check, not established by stale-entry detection alone."
+        ],
+        [
+          157,
+          157,
+          "code-restatement",
+          "scripts/baseline-inventory.ts owns syntax fingerprints and prune implementation; use its executable flags rather than duplicate format algorithms."
+        ],
+        [
+          161,
+          161,
+          "judgment",
+          "Whether a rule can be checked with acceptable error rates requires review; diffing an established baseline for growth is independently mechanical."
+        ]
+      ]
+    },
+    {
+      "path": "docs/core-guidelines/prompt.md",
+      "blob": "c68c189c54e03cd105cb7d5d2e77345cb8ed926d",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The bilingual link is mechanically checked; language equivalence remains an editorial responsibility."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The scope separates model-visible prompt text from other documentation; audience ownership is semantic."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "The p1 anchor is derivable from its heading identifier and validated when referenced by links."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Co-location aids maintenance, but no text parser can universally tell what content describes just one tool versus shared policy."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "A tool-set filtering fixture can compare visible schemas and sections with a tool disabled and prove leakage for a specific composition."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Cohesion is a model-experience rationale, not measured efficacy from the presence of a description field."
+        ],
+        [
+          18,
+          33,
+          "judgment",
+          "The bad example duplicates ownership for a single tool; a TS parser can find registration calls, but deciding what prose owns a tool requires reading semantics."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "The fixed example can be tested in a tool-excluded step to prove the section remains. This does not show that all static sections are inappropriate."
+        ],
+        [
+          39,
+          51,
+          "judgment",
+          "The good example demonstrates owning guidance in description; requiring readable, scoped wording still needs a reviewer."
+        ],
+        [
+          55,
+          55,
+          "judgment",
+          "Guidance spanning tools or a policy owner needs semantic interpretation; preserve authorization hierarchy and do not infer trust from plain text."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "A cross-call habit may need separate persistent guidance even when it concerns one tool; requires comparing the purpose and effect of repeated calls."
+        ],
+        [
+          61,
+          61,
+          "judgment",
+          "Distinguishing single-tool text from multi-tool/cross-call exceptions is semantic; phrase matching alone would not make the rule authoritative."
+        ]
+      ]
+    }
+  ]
+}

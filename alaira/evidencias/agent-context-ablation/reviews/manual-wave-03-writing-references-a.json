@@ -1,0 +1,718 @@
+{
+  "files": [
+    {
+      "path": ".agents/skills/dsh-doc-writing/references/metadata-links-i18n.md",
+      "blob": "4ea476085c77cb8b06e2a4f79d33120493003697",
+      "claims": [
+        [
+          5,
+          5,
+          "judgment",
+          "Retrieval and equal linguistic authority are design goals; template lookup, line counts and URL validity can be enforced independently, but cannot prove lookup usefulness or semantic parity."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Generate the Summary-reference menu entry from the README metadata heading; verify its fragment locally."
+        ],
+        [
+          10,
+          10,
+          "mechanically-enforceable",
+          "The kind-system table-of-contents target should resolve against the heading slug."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Generate the description-quality link from the corresponding H2 rather than synchronizing manually."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "Validate the repository-links-and-path-mentions fragment using the same Markdown slugger as production."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Assert the bilingual-line-alignment fragment resolves; the heading menu does not establish cross-language parity."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Use a TOC sync check to catch drift between this bilingual-records link and its H2."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Link checker can verify the Dev Note section target; terminal position is a separate requirement."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Scope a YAML-frontmatter requirement to authored README families, consulting the governed exceptions; known common field types are checkable without banning all custom keys."
+        ],
+        [
+          21,
+          26,
+          "mechanically-enforceable",
+          "Parse the example YAML against package README metadata and valid template kinds. It is a specimen, not a reason to require its literal description."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "doc-standard.spec.ts already rejects the redundant name/audience/tags/i18n keys and checks the package kind; add schema validation for arbitrary extension key style only if exceptions are known."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Pin kind-to-template coverage and discriminate records from index READMEs by path. The package and persistence tests are existing evidence; upgrade-guide path parity should be confirmed separately."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "Root packages and group README precedence is already an expectedKind branch in doc-standard.spec.ts."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "The dsh.bundle.patch discrimination is already encoded in expectedKind, not a reader-dependent label."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "The audited library registry is executable input to the README kind check; repeating the condition does not extend the registry."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "The reference fallback is the remaining expectedKind branch; source exports can expose exceptions needing registry correction."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "The table's column header is presentational, not a standalone documentation requirement."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "This Markdown table separator has no claim."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Existing path and template checks establish package-group shape; an index test can assert direct package links without scoring whether composition relationships are explained well."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "The package-reference kind and linked template/deep anchors can be checked; substantive review quality remains in the delegated standard."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Check library README samples do not advertise profile-install or mount schema, and assert the type against the audited library registry."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Smoke-test install examples for actual profile-layer activation, not just successful dependency fetch; pair with dsh.bundle.patch metadata validation."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Check change-note filenames, predecessor references and generated after schemas against the persistence change source; compatibility acceptance still needs ownership."
+        ],
+        [
+          46,
+          46,
+          "mechanically-enforceable",
+          "Check release comparison evidence against pinned tags and computed digest/version source; the document kind is already tested separately."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Verify historical format roots and reachable types from pinned source, generated separately from the current writer catalog."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Check upgrade-guide path/kind, required section headings and 500-word English cap. Whether exactly one externally meaningful break is covered remains editorial."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Kind derivation and banned keys are already checks; a fixture can prove npm install does not mean layer activation for plain modules, while a new kind needs a bidirectional template mapping."
+        ],
+        [
+          54,
+          54,
+          "judgment",
+          "Whether a description disambiguates a page for real search needs a relevance or retrieval evaluation. Sentence and title checks alone cannot reject vague marketing reliably."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Illustrates a useful description by naming shipped JSONL, consumer intent and optional compression; exact wording is not an invariant."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "The superlative example illustrates low retrieval information; a banned-word list alone would reject useful descriptions or miss equivalent fluff."
+        ],
+        [
+          62,
+          62,
+          "mechanically-enforceable",
+          "Check TOC links are fragments, internal links resolve relative to their source, and external resources are absolute URLs; clarity of path mentions is separate."
+        ],
+        [
+          64,
+          64,
+          "mechanically-enforceable",
+          "A parser-aware lint can reject unchecked root-style repository hrefs and a dual-renderer fixture can prove the alternative; avoid treating script omission as validation."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "verify-translation-pairing and translation link tests are the right seams for structural alignment, code equality and locale sibling fallback; natural language equivalence is not thereby checked."
+        ],
+        [
+          70,
+          70,
+          "judgment",
+          "Completeness, terminology and single-line proposition equivalence require linguistic judgment despite matching line counts."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "The sidecar records and section fingerprints belong to verify-translation-pairing and its writer. Verify generated-region and fence exclusion in its tests; avoid restoring redundant README hash fields."
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "Empty Dev Note sentinel adds no instruction; formation of the section is checked separately."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-doc-writing/references/structure-hierarchy.md",
+      "blob": "6586c815a5e1cb80e708b1e93dabf586f159af09",
+      "claims": [
+        [
+          5,
+          5,
+          "judgment",
+          "Explains balance among a newcomer front door, package proximity, searchable granularity and Dev Note scope; discovery and fragmentation judgments are not resolvable from paths alone."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Resolve the page-order menu fragment against the actual H2."
+        ],
+        [
+          10,
+          10,
+          "mechanically-enforceable",
+          "Verify the section-progression fragment or generate the TOC from headings."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Verify the documentation-hierarchy target when headings change."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "Check the small-rule-files menu entry resolves."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Generate the Further Exploration menu fragment and verify it does not drift after changes in case or heading."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Resolve the Dev Note ownership fragment against its own section, not the final Dev Note."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Assert the final Dev Note anchor still resolves after section rearrangement."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Resolve each file to a governed document kind before applying skeleton checks, with explicit machine-owned, generated, Agent Note and postmortem exceptions."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "A frontmatter parser can verify that metadata is first in the applicable layouts."
+        ],
+        [
+          22,
+          22,
+          "mechanically-enforceable",
+          "Check first content node is H1 in the generic human-facing layout after YAML."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "A bilingual fixture can require reciprocal locale links immediately after the H1."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Existing package README Summary word-limit gate can enforce the size; check 3–5 sentences only where reliable, and leave decision-relevance to review."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Ensure Table of Contents links resolve to exactly the intended H2s and occur before body; concise link phrasing remains editorial."
+        ],
+        [
+          26,
+          26,
+          "judgment",
+          "Reader-facing versus developer depth differs by audience; a heading-order rule cannot determine narrative progression reliably."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "The optional heading can be placement-checked when present; usefulness of the selected adjacent subjects is judgment."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Check final Dev Note heading ownership by document kind; non-authoritative content is not proved by location."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Encode parser/format exceptions and check package README terminal H2s plus nested final Dev Note; avoid forcing one layout over all owners."
+        ],
+        [
+          34,
+          34,
+          "mechanically-enforceable",
+          "AST check could detect H2 immediately followed by a table/fence/H3 without an orienting paragraph; what the paragraph contributes is editorial."
+        ],
+        [
+          36,
+          36,
+          "judgment",
+          "Introduces a progression by reader learning depth, not a distinct syntax rule."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Choosing the shortest safe example, success signal and likely recovery requires feature-specific judgment."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Which options, operational limits and integration behavior belong in advanced coverage depends on the audience and actual product edges."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "Select maintainable technical ownership, failure and extension details rather than mandating exhaustive boilerplate subsections."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Check disclosure blocks and accessible summaries in developer and Dev Note folds where a template marks them; size threshold should be explicit rather than inferred from heavy."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Distinguishing an informative conceptual overview from a redundant catalog, or deciding what is still tentative, requires content review."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "The cost of scanning unrelated groups and the right generated-catalog owner depend on lookup scenarios; a static length budget is only a proxy."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Package ownership versus cross-package learning is an authoring decision even though a known contract path can be linted."
+        ],
+        [
+          52,
+          63,
+          "judgment",
+          "This directory tree is an aspirational taxonomy, not evidence of existing layout or a migration specification."
+        ],
+        [
+          65,
+          65,
+          "judgment",
+          "Decide coherent move batches and whether a route change is justified; use link and alias checks for objective breakage, not for topic cohesion."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Validate tracked scratch ownership/date/expiry/promotion metadata, flag expired pages, and reject tracking known disposable scratch locations."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Granularity balances independent change cadence, ownership and reader cross-file effort; do not enforce a one-rule-per-file count blindly."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Compare an index's direct child targets to the directory and validate links; concise purpose descriptions rather than mini rules need human judgment."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "If present, a Further Exploration section can enforce 3–7 working links; newcomer relevance and prerequisite ordering are editorial."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Distinguishing live hypotheses from accepted rationale or required limitations is governance judgment; a heading check cannot classify the claims."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "Choosing whether closed work becomes durable guidance, an incident timeline or no retained text requires owner judgment. Avoid inferring progress from mirrored notes."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "Require a final Dev Note or explicit format exception; lint empty instances to the None sentinel without forcing it on active notes."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/skills/dsh-doc-writing/references/website-sync.md",
+      "blob": "0dc05e201f1e6a175255b9603a858ca35cf4c68d",
+      "claims": [
+        [
+          5,
+          5,
+          "code-restatement",
+          "Public manifest, disposable projection, raw twins and llms index are implemented in website/docs.ts, project-doc-site.ts and website/build.ts; retain only distinct publication decisions."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Check the manifest-ownership TOC fragment resolves."
+        ],
+        [
+          10,
+          10,
+          "mechanically-enforceable",
+          "Generate the classify-the-change menu entry from its H2 and lint the fragment."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Validate DocsPage fields slug resolution; capitalization in display text can differ."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "Check the preserve-link-behavior menu link against the heading."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Verify the preview-and-validate anchor independently of command correctness."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Verify the keep-deployment-separate anchor; its approval boundary is not link-checkable."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Dev Note menu anchor can be checked using generated heading slugs."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Consult current source/settings when deciding whether work changes manifest or navigation, and choose restrained bilingual review. Static checks cannot prove that someone read specific files or had a reason to invoke a skill."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Reject tracked artifacts under the listed generated directories and website stray Markdown except AGENTS; catalogs need independent freshness checks and explicit manifest entries."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Diff-aware check can flag unnecessary manifest changes when canonical content changes but navigation and route data remain stable; allow deliberate metadata edits."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Validate publication of a single canonical source through a unique manifest entry and permissible source owner. Appropriate tier for a novel topic still requires judgment."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "docs:check exercises projection against sources; verify-md-links and route regression tests can catch broken inbound targets and aliases during atomic moves."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Regenerate and compare canonical catalogs; reject stale generated bytes instead of assuming a mapped file was edited via its generator."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Changing information architecture rather than reusing an existing sidebar, section or locale is a design choice."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Public allowlist authorization and classification of internal RFCs/testing material require owner judgment; a path blacklist may help but cannot infer permission."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "DocsPage, DocsSidebar and the sections owner live in website/docs.ts; no prose snapshot is needed for authoritative field names."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "PairedPage and pairedPages own the English source input and derive the locale-specific source rows and aliases."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "DocsPage.route already defines the .md-suffixed path; validate malformed routes separately."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "DocsPage.label is navigation text separate from the document H1; the interface doesn't require matching values."
+        ],
+        [
+          40,
+          40,
+          "judgment",
+          "The union restricts legal sidebar keys, but determining when another sidebar is worth adding is information architecture judgment."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Validate that every declared section resolves through the sections record; preference for reuse is a separate decision."
+        ],
+        [
+          42,
+          42,
+          "code-restatement",
+          "Stable section order is the DocsPage.order field's intended meaning; a tie checker can diagnose ambiguous ordering if needed."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Source aliases are alternate source keys in the projector, not additional public routes."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Check intentionally mirrored locale fallback and convert when an equivalent sibling exists; paired helper tests can establish Chinese root and English en route mapping."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Lint canonical links as renderer-compatible relative references and reserve route rewriting for projection."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "The mapped-target rewrite is projector behavior and can be inspected in project-doc-site.ts/spec."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "Fallback to GitHub source URLs and permitted line suffix handling belong to projector logic and fixtures."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Assert image projection copies ordinary repository-contained files and rejects outside paths or nonregular files; this is stronger than a generic asset link check."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "The pass-through URL categories are described by the projector's link classification, not separate instructions."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "The projection error for a missing repository-relative destination can be observed in the existing projector gate."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "verify-doc-site-fragments can check link targets; fixtures should exercise differing sluggers and explicit/generated alias parity."
+        ],
+        [
+          58,
+          58,
+          "mechanically-enforceable",
+          "Detect site-only hrefs in canonical Markdown and verify directory-style alias projection to a unique mapped index."
+        ],
+        [
+          62,
+          62,
+          "judgment",
+          "Local preview is useful when render behavior matters; requiring it for all edits is workflow judgment, with the command already discoverable separately."
+        ],
+        [
+          64,
+          66,
+          "code-restatement",
+          "The exact docs:dev shortcut is defined in root package.json."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "If watcher semantics matter, smoke-test edits to existing source and manifest additions independently; don't treat restart as proof that manifest hot-reload works."
+        ],
+        [
+          70,
+          70,
+          "mechanically-enforceable",
+          "Require a successful targeted projection/fragment build in CI for website changes rather than relying on an agent attesting it ran."
+        ],
+        [
+          72,
+          74,
+          "code-restatement",
+          "Root package.json defines docs:check and the actual test/build sequence."
+        ],
+        [
+          76,
+          76,
+          "mechanically-enforceable",
+          "The fragment gate exposes the failing source/destination; verify an explicit authored alias or generator output resolves the canonical ID."
+        ],
+        [
+          78,
+          78,
+          "mechanically-enforceable",
+          "Wire appropriate checks into the precommit or CI gate for doc-site changes rather than policing whether commands were typed locally."
+        ],
+        [
+          80,
+          85,
+          "mechanically-enforceable",
+          "test:docs, doc-sync, lint and diff whitespace can be composed into an executable gate with visible individual results."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Selecting push checks and which observed route/manifest changes to report needs release context. Machine summaries can supply changed files and exit codes."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Changing the build is not authorization to publish. Deployment permissions, domains and public hosting require an explicit owner decision not inferable from the checked-in route map."
+        ],
+        [
+          95,
+          95,
+          "code-restatement",
+          "Empty Dev Note sentinel adds no operational claim."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1018 @@
+{
+  "files": [
+    {
+      "path": "docs/AGENTS.md",
+      "blob": "ed55da172134e21c6a0bd4f18bfedf4a572c1609",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Skill routing and historical references are guidance, not a runtime invariant."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Subject ownership, appropriate scope, and whether chronology conveys necessary incident evidence require editorial judgment."
+        ],
+        [
+          9,
+          13,
+          "judgment",
+          "Tutorial versus reference, audience knowledge, step ordering and document placement cannot be proved by layout alone."
+        ],
+        [
+          17,
+          33,
+          "judgment",
+          "Tier ownership and duplication of meaning require editorial comparison. Mechanical ownership checks do not decide what fact belongs in a document."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "Catalog sources and freshness are declared in scripts/run-gates.ts doc gates and the specific generators; the generated listings derive from code."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Do not mistake the generated English contract for an editable translation or remove review of translated text."
+        ],
+        [
+          35,
+          37,
+          "judgment",
+          "Placement of workflows versus product contracts is semantic; preserve only at the documentation entry point."
+        ],
+        [
+          41,
+          42,
+          "judgment",
+          "Selecting current facts, retaining version-specific information and deciding if a note is durable require judgment."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "scripts/verify-md-wrap.ts owns physical paragraph lines and scripts/run-gates.ts schedules it. Remove duplicate examples before changing the executable scope."
+        ],
+        [
+          44,
+          44,
+          "code-restatement",
+          "CI doc-typecheck, verify-type-equiv and the snippet manifest encode compilability and equivalence of registered examples."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "verify-subsystem-pages.ts and verify-type-equiv.ts enforce placement and existing registered examples; absence of a required new example is not automatically caught."
+        ],
+        [
+          46,
+          46,
+          "judgment",
+          "Translation timing and which terms need reconsideration require review even when pairing metadata passes."
+        ],
+        [
+          47,
+          48,
+          "judgment",
+          "Retention of behavior/failure/timing facts and direct wording cannot be inferred from syntax alone."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "scripts/doc-budgets.manifest.json and verify-doc-budgets.ts are the numeric authority and gate."
+        ],
+        [
+          56,
+          59,
+          "judgment",
+          "Whether to relocate, condense, or justify a higher limit is an editorial decision."
+        ],
+        [
+          60,
+          60,
+          "code-restatement",
+          "Current enforced numeric ceilings already have one authority, scripts/doc-budgets.manifest.json. Do not restate them in prose; the root ceiling changed in this audit already."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "The 5% headroom convention, unbudgeted tiers and semantic reason for raising a ceiling are policy, not proved by the limit checker."
+        ],
+        [
+          64,
+          74,
+          "judgment",
+          "The editorial checks depend on whether meaning is redundant or obsolete, paragraph scope, and the lifecycle status of the note; a linter may enforce specific patterns, not the checklist wholesale."
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "verify-md-links.ts checks relative targets and fragments; verify-repository-references.ts encodes SHA and URL policies, including the numeric-token exception."
+        ],
+        [
+          78,
+          78,
+          "judgment",
+          "Choosing useful historical references beyond those accepted by the validator is still editorial."
+        ]
+      ]
+    },
+    {
+      "path": "packages/AGENTS.md",
+      "blob": "edf7817e140e62cf8c4c69b4cb99e71e295c521c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Routes to the repository convention rather than defining a new package requirement."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "CI verify-plugin-entry-exports.ts checks recognized src/index.ts entries, including default export collision with apply; do not extrapolate to every runtime route or ignore documented allowlist."
+        ],
+        [
+          6,
+          6,
+          "mechanically-enforceable",
+          "Optional versus declared inject access can be narrowed with typed declarations or a syntax gate; the Loader postmortem is not enforcement."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Composition tests enforce selected assembled fixtures; deciding which behavior is product-facing and deserves a new test is a separate semantic step."
+        ],
+        [
+          8,
+          12,
+          "judgment",
+          "Initiator ownership, one lifecycle owner, contract fit for all consumers, current need and evidence for defaults are architecture judgments."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "New forbidden singleton patterns are candidate AST checks, but identifying ownership leaks hidden behind helpers is not a string pattern."
+        ],
+        [
+          14,
+          15,
+          "judgment",
+          "Separate orchestration from product rules and decide what a model can act on; evidence may come from snapshots without proving the policy universally."
+        ],
+        [
+          16,
+          17,
+          "mechanically-enforceable",
+          "Targeted executor denial and commit-point observations can be exercised, but reviewing all entry points and alternate writers needs domain reasoning."
+        ],
+        [
+          18,
+          18,
+          "code-restatement",
+          "Actual search matcher is implemented by TextSearchIndex; retained contextual exception/routing belongs to packages/client/AGENTS.md search rule."
+        ],
+        [
+          19,
+          20,
+          "mechanically-enforceable",
+          "Exact and tiny output bounds, UTF-8 behavior, and disposal are behavioral test obligations. Specific tests do not prove uncovered registries."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Concurrency is configured; determining ownership of each port, path and process is an author obligation, not proved by runner selection."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Navigation to role naming conventions."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "TS config and project graph checks can validate manifest paths and references; independently selecting multiple compiler faces remains a design decision."
+        ],
+        [
+          26,
+          27,
+          "mechanically-enforceable",
+          "Type-only content and package test locations are statically enforceable; no exact universal checker established here."
+        ],
+        [
+          28,
+          30,
+          "mechanically-enforceable",
+          "The existing subsystem-page, model-experience and limitations gates check explicit sections/ownership; prose accuracy and which limitations matter still need review."
+        ]
+      ]
+    },
+    {
+      "path": ".github/AGENTS.md",
+      "blob": "c4e46b20ed64db389620b59a48f3445c18bb7c72",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Workflow YAML source is the locator for triggers, shells, labels and platform jobs: ci.yml, ci-windows.yml, ci-python.yml and ci-master.yml; tag or environment values likewise belong to the platform configuration."
+        ],
+        [
+          3,
+          3,
+          "judgment",
+          "Keeping independent reruns, supported release targets and safe failover is a policy decision; required checks in remote branch rules cannot be inferred from checked-in YAML."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Dedicated runner ownership is an operational requirement; the exact label and shell come from windows-package.yml."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Workflow job IDs, dependency order and merge mode defaults come from the Policy workflows and scripts/pre-merge-check.ts, rather than hand-maintained mirrors."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Renaming checks without checking branch protection can cause incompatibility. Coordinate script/build changes and operational modes with workflow owners."
+        ],
+        [
+          9,
+          11,
+          "mechanically-enforceable",
+          "Original-attempt routing, credential-free preparation, approval environments and isolated preflights are traceable to publication workflows and preference for executable preflight checks; remote environment protection is outside this tree."
+        ]
+      ]
+    },
+    {
+      "path": "scripts/AGENTS.md",
+      "blob": "d7ec185e341003faaf5fcb7a203ed4f8c466baf5",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Shell-free pnpm calls, normalized path boundaries and corpus non-emptiness are checkable per gate; portability and legitimate corpus expansion require review."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The forked execution model is documented/configured, but test owners must select stable resource scopes and teardown."
+        ]
+      ]
+    },
+    {
+      "path": "packages/client/AGENTS.md",
+      "blob": "d004cfd831d908b6939b9570dca6bae18746a137",
+      "claims": [
+        [
+          3,
+          4,
+          "judgment",
+          "Routing only, not an additional executable requirement."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Client naming pattern is in manifests and package path/meta gates; verify exceptions in executable policy rather than repeating names."
+        ],
+        [
+          9,
+          11,
+          "judgment",
+          "Reusable Factory applicability and whether a parent or shell should own a position are design judgments."
+        ],
+        [
+          12,
+          13,
+          "mechanically-enforceable",
+          "SlotMap-compatible declared children and derived props are typed API/lifecycle assertions; naming a domain responsibility is not implied by the type."
+        ],
+        [
+          14,
+          17,
+          "mechanically-enforceable",
+          "Stable framework hookups, store API, declared inject members and plain payloads can be represented by narrow API and behavior checks; do not assert a universal ban based only on prose."
+        ],
+        [
+          18,
+          19,
+          "judgment",
+          "Stable component/entity identity requires deciding when remount versus reuse is desired."
+        ],
+        [
+          23,
+          24,
+          "judgment",
+          "Transitional guidance introducing the next rules."
+        ],
+        [
+          25,
+          26,
+          "mechanically-enforceable",
+          "Direct subscription patterns admit narrow local linting, but an arbitrary custom hook or reactive read cannot be classified safely from its name."
+        ],
+        [
+          27,
+          28,
+          "judgment",
+          "Choosing owning channels and exceptions for lazy or binary values needs domain evidence; wire-vs-view intent cannot be inferred from a React type alone."
+        ],
+        [
+          29,
+          30,
+          "mechanically-enforceable",
+          "Stable snapshot identity and republishing can be covered by referential and lifecycle tests."
+        ],
+        [
+          31,
+          32,
+          "judgment",
+          "Use existing resources; when a layout measurement or injected hook is justified requires explaining the concrete behavior, not banning all effects."
+        ],
+        [
+          36,
+          40,
+          "mechanically-enforceable",
+          "Runtime export and feature import boundaries are partly checkable via verify-client-packages.ts and verify-client-domain-graph.ts; escalation and legacy exceptions must be preserved, and this is not the same corpus as Host entry exports."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Client source restrictions and types can cover selected component patterns; an arbitrary helper may still reach outside its data channel."
+        ],
+        [
+          48,
+          56,
+          "judgment",
+          "Locating business data, render integration and interaction state in their proper owners is architectural, not merely folder membership."
+        ],
+        [
+          57,
+          58,
+          "code-restatement",
+          "RpcId ownership and notification behavior belong to implementation contracts, with notifier.ts as the stated authority; do not duplicate independently in a root guide."
+        ],
+        [
+          59,
+          59,
+          "judgment",
+          "Distinguishing model-visible durable facts from presentation-only or process-local state is semantic."
+        ],
+        [
+          63,
+          68,
+          "code-restatement",
+          "verify-package-dependencies.ts and verify-client-packages.ts encode dependency selections, browser/Host/type classification and classified exports; refer to the policy instead of mirroring rules."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Dependency and build policy are executable; capture licensing and real publication contents separately."
+        ],
+        [
+          70,
+          72,
+          "code-restatement",
+          "tsdown.client.ts, publish verification and verify-package-dependencies.ts hold externality and artifact constraints, including the React types rule."
+        ],
+        [
+          73,
+          73,
+          "mechanically-enforceable",
+          "Asset extensions/bundle payload/exports are mechanically testable in the preset and published catalog; preserve actual unsupported path and runtime limitations in the owning reference."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Build-time environment behavior is testable in build helpers and artifact checks; deciding what configuration must change at runtime is a deployment judgment."
+        ],
+        [
+          81,
+          87,
+          "code-restatement",
+          "web/src/platform.ts and verify-client-packages.ts own baseline externals, missing suppliers, cycle rejection and the exceptional immediately supplier; store one source of truth."
+        ],
+        [
+          88,
+          88,
+          "mechanically-enforceable",
+          "Private chunk graph and synchronous preload are observable build behaviors; keep examples in the owning preset/contract, not a checked summary in root guidance."
+        ],
+        [
+          93,
+          95,
+          "code-restatement",
+          "Package root shape, compatibility maps and import diagnostics belong to manifests, tsconfig paths, and verify-client-packages.ts."
+        ],
+        [
+          99,
+          111,
+          "code-restatement",
+          "Module materialization, service injection and platform seeding are implementation-owned; the table is an architecture teaching summary, not independent policy."
+        ],
+        [
+          115,
+          117,
+          "mechanically-enforceable",
+          "Domain registration and packed/scalar replay need tests for each Definition. A grep for complete scans cannot establish the hot-path invariant or safe results."
+        ],
+        [
+          121,
+          121,
+          "mechanically-enforceable",
+          "Existing verify-client-domain-graph.ts checks domain import structure; it does not decide when a UI feature should split or which state is naturally shared."
+        ],
+        [
+          125,
+          129,
+          "judgment",
+          "Styling ownership and design/system-specific exceptions require review; theme source and slot usage types can replace exact repeated examples."
+        ],
+        [
+          131,
+          131,
+          "mechanically-enforceable",
+          "verify-client-ui-i18n.ts checks source ownership for its covered corpus, not translation quality or all internal matching decisions."
+        ],
+        [
+          135,
+          143,
+          "code-restatement",
+          "TextSearchIndex and its tests own rankings, normalization and matching. Scope/exception decisions for the menu, FTS and plugin market belong to their owners."
+        ],
+        [
+          147,
+          152,
+          "mechanically-enforceable",
+          "Configured coverage and JS DOM pragma are mechanical; realistic props, layer-specific assertions and unreachable reasons require review."
+        ],
+        [
+          156,
+          162,
+          "judgment",
+          "Check selection and handling an unrelated red baseline are author decisions; command definitions and CI modes live in source."
+        ],
+        [
+          166,
+          170,
+          "mechanically-enforceable",
+          "Package scaffold, manifest, build config, aggregate references and declared entries have executable inputs; the check does not prove the package design is needed."
+        ],
+        [
+          171,
+          171,
+          "code-restatement",
+          "Slots injection registration, teardown and undeclared-slot errors are runtime contracts, not independent decisions."
+        ],
+        [
+          172,
+          173,
+          "judgment",
+          "Selecting a real built probe and updating the dependency declaration needs changed-surface judgment; command and format derive from tooling."
+        ],
+        [
+          177,
+          181,
+          "judgment",
+          "Reuse, factory applicability, state ownership and meaningful component tests require design review even with a typed registration API."
+        ],
+        [
+          182,
+          184,
+          "judgment",
+          "Copy/style and focused-vs-broad evidence are judgment; note suitability is a scope decision, not mechanically implied by a changed component."
+        ]
+      ]
+    },
+    {
+      "path": "packages/web/AGENTS.md",
+      "blob": "1b9721d9cabbfd3bbfc7f0206b0fdbe27cd74078",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Scope link only."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Existing packages/web/web-deepseek-api/tests/redirect.spec.ts and packages/web/web-search-deepseek/tests/redirect.spec.ts exercise known providers. Do not remove the requirement for new providers until a closed-corpus policy covers opt-in; preserve the limitation that the configured endpoint sees the first request."
+        ]
+      ]
+    },
+    {
+      "path": "docs/architecture.md",
+      "blob": "507e76cf9c73d0fa117da84b120d603f59139855",
+      "claims": [
+        [
+          5,
+          5,
+          "judgment",
+          "Scope-specific prerequisite guidance; not runtime behavior."
+        ],
+        [
+          9,
+          11,
+          "judgment",
+          "The extension philosophy requires architecture judgment; actual plugin registration/disposal is implemented by Cordis."
+        ],
+        [
+          15,
+          25,
+          "code-restatement",
+          "Profile inventory, manifests, overlay precedence and row replacement are source behaviors of the bundled manifests and app-boot loader; architecture is a consciously human lookup, not a second contract."
+        ],
+        [
+          27,
+          29,
+          "code-restatement",
+          "Per-profile HMR and Plugin Manager defaults come from the corresponding checked-in compositions, not the overview wording."
+        ],
+        [
+          31,
+          39,
+          "code-restatement",
+          "dsh --dump-config exposes composed truth directly and generated config catalog owns supported fields; keep navigation as optional reference."
+        ],
+        [
+          43,
+          45,
+          "mechanically-enforceable",
+          "verify-application-entrypoints enforces the supported launch surface and reviewed exceptions; separating reserved names and explaining non-product drivers remains architecture scope."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Python runtime/config actual launch path is owned by Python SDK source, wheels and assembled probe tests."
+        ],
+        [
+          51,
+          53,
+          "mechanically-enforceable",
+          "Desktop startup ordering and packaged resources are testable in launcher and build probes; signed deployment state is not demonstrated by this prose."
+        ],
+        [
+          57,
+          65,
+          "code-restatement",
+          "Package and service/event inventories come from manifests and generated Cordis service references."
+        ],
+        [
+          71,
+          75,
+          "code-restatement",
+          "Exposed durable and live event classes are defined by SessionEventMap and emitted services. Deciding which change belongs to which class is semantic."
+        ],
+        [
+          77,
+          79,
+          "mechanically-enforceable",
+          "Agent membership, lifecycle rollback and await ordering are verifiable by targeted positive and negative lifecycle tests."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Reference entrypoint, not an independent operation."
+        ],
+        [
+          87,
+          112,
+          "mechanically-enforceable",
+          "Core ordering diagram and durable/live classifications can be grounded with replay and lifecycle probes. Do not infer all 20 edges are checked just because one scenario passes."
+        ],
+        [
+          114,
+          126,
+          "mechanically-enforceable",
+          "Prefix creation, inbox claims, retained retries, request series, cancellation and failed-result cleanup are concrete typed/runtime contracts; trace each changed edge to dedicated test rather than wholesale removal."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Navigation to more detailed references."
+        ],
+        [
+          132,
+          134,
+          "mechanically-enforceable",
+          "Replay reconstruction, supported generation reading and bounded header-only stat/list can be verified by source and compatibility tests; unknown generations/out-of-scope readers stay explicit."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Replay equivalence can prove specific what-model-saw paths; whether a new output is model-visible or lives only in presentation needs design review."
+        ],
+        [
+          138,
+          140,
+          "code-restatement",
+          "Projection handles, chosen snapshot API, and working-directory behavior belong to the owning services/references; details derived from implementation are not standalone policies."
+        ],
+        [
+          144,
+          148,
+          "judgment",
+          "Correct ownership of Definition/Provider/Consumer and meaning of shared execution world matter for architectural decisions. Mechanisms are tested by their implementations; examples are not universal guarantees."
+        ],
+        [
+          152,
+          152,
+          "judgment",
+          "Prefer documented hooks, require architecture review when changing core orchestration."
+        ],
+        [
+          154,
+          175,
+          "code-restatement",
+          "Lookup table is derived from service and event APIs. Do not inject exhaustive names by default; retaining this human navigation may still be useful when selecting one."
+        ],
+        [
+          177,
+          177,
+          "judgment",
+          "Read only relevant ownership guides, not a standalone invariant."
+        ]
+      ]
+    },
+    {
+      "path": "docs/testing.md",
+      "blob": "3c6051ba6b006c3563b88e56640f1792e6337bcd",
+      "claims": [
+        [
+          5,
+          5,
+          "code-restatement",
+          "Command ownership is package.json and scripts/run-gates.ts; this old introductory link wrongly implied the root still owns a duplicated command list."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Vitest determines test discovery; test whether each registry undoes contributions, rather than assume all registries have such a test."
+        ],
+        [
+          10,
+          13,
+          "code-restatement",
+          "Coverage, e2e skip, expected-output and benchmark dispatch are encoded by package.json, vitest configs and workflows. Do not infer feature correctness/coverage value from time/line thresholds alone."
+        ],
+        [
+          14,
+          17,
+          "mechanically-enforceable",
+          "Snapshot scripts, format catalogs and profile tests make generation, header and replay behavior executable. Whether a changed recorded transcript is appropriate remains review."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Fork/resource facts are published by test configuration, but deciding teardown, lock ownership and flake classification requires contextual review."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Test value and permission to use live models are separate; prior wording cannot authorize credentials or recurring API spending. A real provider tests a different surface than a fixture."
+        ],
+        [
+          29,
+          31,
+          "judgment",
+          "Which boundary is expensive/nondeterministic and how much assembly evidence a test needs are test design decisions."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Real-world evidence, unexpected file checks and shared fixture import constraints can be checked for specific harnesses. No universal resource-ownership proof from runner alone."
+        ],
+        [
+          39,
+          41,
+          "mechanically-enforceable",
+          "Run real Loader/bootstrap paths and add red negative controls for guard failures, with scoped built smoke checks. Generic duplication does not prove each product path opted in."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "Vitest project configuration and source paths map are executable plane selectors. Use built-artifact tests only when they actually invoke built output."
+        ],
+        [
+          49,
+          50,
+          "mechanically-enforceable",
+          "A lint or dual-mode API can enforce declared launcher mode; process fixtures versus product tests need distinct scope."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "The reason a test intentionally covers source-path resolution needs author judgment."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Named snapshot tree ownership, filename conventions, and paired SDK output updates can be checked for explicit surfaces. Non-trivial user-visible change and adequate evidence remain semantic."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/AGENTS.md",
+      "blob": "66997859a832bb56332e660972fcc28e2730c842",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Durable rationale and review decisions remain an editorial requirement."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Supersession is semantic; filing an archive triplet is mechanically checkable only after a reviewer identifies a qualifying note."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "verify-archived-agent-notes.ts checks archive immutability in its corpus; it cannot make historical rationale current authority."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/AGENTS.md",
+      "blob": "5a22674a96a4cd01a8d6c1c8d29e8d3a92670ebe",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "scripts/verify-agent-note-format.ts owns the executable lifecycle-specific format."
+        ],
+        [
+          7,
+          13,
+          "judgment",
+          "Deciding changed factual realization, durable value, and reversal versus implementation refinement requires review."
+        ]
+      ]
+    },
+    {
+      "path": "apps/cli/tests/profiles/AGENTS.md",
+      "blob": "ea62e746730b3b42480bda34036ff7ddfc04c387",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Direct CLI/profile selection and assembled path assertions can be controlled through the shared test launcher; Loader exception requires scope judgment."
+        ],
+        [
+          5,
+          7,
+          "judgment",
+          "Selecting owner-local tests versus platform-wide snapshots and keeping public overlays out of fixtures requires judging what the test or asset actually represents."
+        ]
+      ]
+    },
+    {
+      "path": "benchmarks/AGENTS.md",
+      "blob": "c863408a7492739021c7a7c9f5e56f240167ff53",
+      "claims": [
+        [
+          3,
+          6,
+          "judgment",
+          "Decide cross-package user-path relevance and benchmark ownership, not just naming. Individual filename conventions are enforceable once owner is known."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Workspace scripts, Vitest/tsdown configs and declared dependencies own worker builds and timed plain-Node artifact execution."
+        ],
+        [
+          8,
+          10,
+          "mechanically-enforceable",
+          "Fresh browser/process and synthetic inputs are testable isolation conditions, but what an observation proves and whether it uses user material need review."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "BenchmarkCase type and recordTimings/recordPeakMemory helpers can enforce a reporting scaffold. Choosing meaningful timing cuts and excluded waits is a measurement judgment."
+        ],
+        [
+          12,
+          14,
+          "mechanically-enforceable",
+          "Existing profiles and retry orchestration encode configured scale, endpoint record, and CI rerun shape; forbid unsafe overrides by verification. Validity of a time/memory budget is not established by registration."
+        ],
+        [
+          15,
+          16,
+          "judgment",
+          "Extract only shared behavior and prefer the production entry point to substitute measurements."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "benchmarks/tsdown.config.ts holds actual /client source-bundling and external import policy."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Workload rationale and omitted cases belong in the measured behavior's record."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "run-memory-pressure-bench.ts owns the 4g/8g cgroup command and selected cases; per-case budget usefulness remains empirical."
+        ]
+      ]
+    },
+    {
+      "path": "native/system/AGENTS.md",
+      "blob": "8234f941fdba6229fa57686f7a6ee1dad96ae460",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Package manifests and native release workflow are ownership and version authority."
+        ],
+        [
+          7,
+          13,
+          "mechanically-enforceable",
+          "Capability interface, supported payload format, fail-closed behavior and lazy loading belong in maintained contracts and installation/behavior tests. Do not infer intact platform enforcement solely from text."
+        ],
+        [
+          17,
+          19,
+          "code-restatement",
+          "Package scripts/workspace wiring and ignored outputs are sourced from configuration. Maintaining native host build requirements is not an independent prose inventory."
+        ],
+        [
+          23,
+          27,
+          "mechanically-enforceable",
+          "prebuilds.json, package metadata, pack/payload checks and packed-install functional verification carry platform/executable facts; preserve tests that cover real consumers."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Bilingual docs and release-boundary coordination are editorial/release policy."
+        ]
+      ]
+    },
+    {
+      "path": "packages/experimental/AGENTS.md",
+      "blob": "bbc71ba6636d89a64686b51e81062f8b23720929",
+      "claims": [
+        [
+          3,
+          5,
+          "judgment",
+          "Selecting an experimental owner is a product-contract decision."
+        ],
+        [
+          6,
+          8,
+          "mechanically-enforceable",
+          "Experimental naming and allowlists from experimental-package-policy.ts and constraints can replace repeated manifest spellings. Check actual runtime/ship scope before removing prohibition on unintended dependence."
+        ],
+        [
+          9,
+          10,
+          "judgment",
+          "Evidence required to promote a product capability or grant stability requires a maintainer."
+        ]
+      ]
+    },
+    {
+      "path": "packages/schedule/AGENTS.md",
+      "blob": "5f00a7b14cc27e10b1a73a9f3fc415603788ad3d",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Scope only."
+        ],
+        [
+          5,
+          6,
+          "mechanically-enforceable",
+          "Schedule version acceptance/current writes and normalized timing kinds can be exercised through store, recurrence and compatibility tests; responsibility of util-time versus service is a design seam."
+        ],
+        [
+          7,
+          9,
+          "mechanically-enforceable",
+          "Read/delete without wake, commit-gated notices, fallback target resolution and pending-delivery ordering are behavioral lifecycle obligations; inspect delivery/management tests per clause."
+        ],
+        [
+          10,
+          11,
+          "mechanically-enforceable",
+          "Persistence-before-advance and failure retention can be proven for particular operations. Cross-store atomicity is explicitly not promised; shutdown and bounds remain separate checks."
+        ],
+        [
+          12,
+          13,
+          "mechanically-enforceable",
+          "Historical read/no interpreter and pure recurrence can be guarded by compatibility/layer tests; retaining a past-format event is not a live workflow."
+        ]
+      ]
+    },
+    {
+      "path": "website/AGENTS.md",
+      "blob": "68919ce1438f23f5f9fc2edf64e025eae93be1d4",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Navigation only."
+        ],
+        [
+          7,
+          11,
+          "mechanically-enforceable",
+          "docs:check catches additional maintained Markdown; docs.ts, projector and ignored output paths encode ownership and route structure; preserving canonical authoring tier is editorial."
+        ],
+        [
+          13,
+          15,
+          "code-restatement",
+          "Projector/build code and raw-markdown.spec.ts are authoritative for the generated output policy. Do not copy generated Markdown into this directory."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "package.json docs:check is the executable gate for this tree."
+        ],
+        [
+          19,
+          21,
+          "mechanically-enforceable",
+          "Clipboard/viewer route-dependent behavior belongs to the existing source, focused lifecycle tests and browser evidence. Input eligibility and preserving source content are concrete observable conditions."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "code-groups.ts and code-groups.spec.ts own native-radio separation and no-switch rendering."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "table-filter.ts and table-filter.spec.ts cover filter and lifecycle behavior; cold navigation alignment requires production browser evidence, not just the focused suite."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2464 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-20-client-session-conversation-ownership.md",
+      "blob": "b3286623c4fbad5061f7073102abde9122fbf9f2",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The ownership note declares implemented status."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The language switch targets the paired Chinese ownership note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "The former Runtime made transport, projections and React interdependent, so a local change could ripple through the frontend."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Session snapshot pollution with events and concrete views made adding a target depend on unrelated owners."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Explicit lifetimes replace ad hoc callbacks and one effective pending request prevents composer and sidebar disagreement."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "The design needs one-way dependencies while preserving behavior, rather than another aggregate façade."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "React-free controller sources go through domain adapters and renderer-created selector hooks into Slot props."
+        ],
+        [
+          21,
+          35,
+          "code-restatement",
+          "The diagram separates bare source publication, standard registration and binding before UI consumption."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Session/Workspace controllers own their objects; Conversation owns shared assembly, while Chat and Trajectory own their targets."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Domain adapters, React-free Store and generic Renderer own distinct hook, state and binding concerns."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Reject an aggregate replacement Runtime; transport continuity and exact reference lifetimes remain in their separate decisions."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Keep only owned facts and Host/object mutations in Controllers, without React contexts, hooks or Slot props."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Navigation may combine controllers' readings, but must not persist the combined view into either model or reproduce its commands."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Choose the standard hook owner by proximity to the underlying data semantics."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "The standard-hook table labels hook, owner and source."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "The hook table delimiter has three cells."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "ui-session useSessions reads the Controller's global list."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "ui-session useSession reads a bound Session snapshot."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "ui-session useProjection reads bound Session keyed projection data."
+        ],
+        [
+          60,
+          60,
+          "code-restatement",
+          "ui-session-status useSessionStatus supplies running, pending and unread facts."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "useSessionRetainInfo reads diagnostic source counts from the Session controller."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "ui-workspace useWorkspaces reads the Workspace list."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "ui-conversation useConversation reads the binding snapshot."
+        ],
+        [
+          64,
+          64,
+          "code-restatement",
+          "ui-chat useChat binds the Chat target source."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "ui-trajectory useTrajectory binds its independent target source."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Dependency checks can keep domain types and values out of generic ui-renderer."
+        ],
+        [
+          71,
+          71,
+          "code-restatement",
+          "ui-slots declares root/session/optional scopes and mergeable props, leaving hook installation to adapters."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Renderer materializes generic scope sources, ui-session supplies core binding and other domains register only their own facts."
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "New targets should not change the renderer or Session, because data, hook and presentation each have local owners."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "The package table separates owner, owned surface and responsibility explicitly excluded."
+        ],
+        [
+          80,
+          80,
+          "mechanically-enforceable",
+          "The package ownership divider has three cells."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Session Controller owns lifetimes, stable objects, windows and commands but not navigation or presentation."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Workspace Controller owns object ordering/archive commands, not navigation or directory UI."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "ui-session owns scope, standard sources and effective pending registration, not transport or interaction results."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "ui-session-status owns unified status and read acknowledgment, not pending registration or transport."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "ui-workspace owns navigation/main reference and hooks without copying Session data or Workspace transport."
+        ],
+        [
+          86,
+          86,
+          "judgment",
+          "ui-conversation owns shell, input/queue and target-neutral binding, not transport or target snapshots."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "ui-chat owns Chat data and rendering, not Session lifecycle, Trajectory or shared navigation."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Trajectory owns its own event projection and inspection, not Chat or Session snapshots."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Approval owns its pending request, listener and presentation, not generic composer election."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "User Questions owns its pending/Remote/composer UI, not Session controls or shared election."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Store must stay React-free and not absorb domain objects or Slot lifetimes."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Renderer owns registry, binding, outlets and React root but not application business semantics."
+        ],
+        [
+          96,
+          96,
+          "code-restatement",
+          "The following path separates Session data transport and view consumption."
+        ],
+        [
+          98,
+          120,
+          "code-restatement",
+          "The diagram routes Controller lists/snapshots/projections to ui-session, event sources to Conversation and target snapshots to Chat and Trajectory."
+        ],
+        [
+          122,
+          122,
+          "judgment",
+          "Workspace adapter owns explicit cross-domain navigation and main reference without turning them into ambient business Context."
+        ],
+        [
+          124,
+          124,
+          "code-restatement",
+          "Approval and Question each publish Pending, but common ui-session status supplies the same effective request to sidebar and composer."
+        ],
+        [
+          130,
+          130,
+          "code-restatement",
+          "SessionSnapshot holds only control/lifecycle data such as identity, running, open/history phase, errors and queue."
+        ],
+        [
+          132,
+          132,
+          "judgment",
+          "The following exclusions keep presentation and event interpretation out of Session."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "The SessionSnapshot shape must not expose a raw event array."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "Conversation Views do not belong in SessionSnapshot."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Chat Nodes must remain outside SessionSnapshot."
+        ],
+        [
+          137,
+          137,
+          "mechanically-enforceable",
+          "Trajectory rows must remain outside SessionSnapshot."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Pending Approval/Question objects must stay out of SessionSnapshot."
+        ],
+        [
+          139,
+          139,
+          "judgment",
+          "Do not require ordinary SessionSnapshot consumers to traverse event history for presentation."
+        ],
+        [
+          141,
+          141,
+          "judgment",
+          "Choose owners by consumption semantics: composerPhase combines lifecycle and target activity under Conversation, regardless of where underlying facts originate."
+        ],
+        [
+          145,
+          145,
+          "code-restatement",
+          "The Controller separates catalog ownership, per-Session bindings and the specialized event source."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "Catalog and local retain facts are exposed for useSessions and read-only reference diagnostics."
+        ],
+        [
+          148,
+          148,
+          "code-restatement",
+          "Per-Session binding carries sessionId, snapshot and projection sources, and commands."
+        ],
+        [
+          149,
+          149,
+          "code-restatement",
+          "Only Conversation assembly consumes the event source face."
+        ],
+        [
+          151,
+          151,
+          "mechanically-enforceable",
+          "Dependency checks can prevent plain UI/adapter event-window reads and protect assembly core from React and Slots."
+        ],
+        [
+          155,
+          155,
+          "code-restatement",
+          "The event source delivers a materialized logical view, not the physical transport."
+        ],
+        [
+          157,
+          157,
+          "code-restatement",
+          "Window has ordered entries, hasMore, revision and change kind; appends link immutable segments and lazily memoize the materialized array."
+        ],
+        [
+          159,
+          159,
+          "code-restatement",
+          "Reconnect and repair publish replace, older page publishes prepend, and proven live continuity permits append."
+        ],
+        [
+          161,
+          161,
+          "mechanically-enforceable",
+          "MutableSessionEventSource remains Controller-private; consumers receive only its readonly interface."
+        ],
+        [
+          165,
+          165,
+          "code-restatement",
+          "Every live generation owns a Context/Fiber, created on acquisition and retired with final reference or root disposal."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "Binding-owned effects must clean Conversation/UI/Slot Store resources at generation retirement without bespoke callbacks."
+        ],
+        [
+          169,
+          169,
+          "judgment",
+          "Resource ownership must not require the Controller to enumerate higher-layer consumers."
+        ],
+        [
+          175,
+          175,
+          "judgment",
+          "ui-session is the sole React/Slot adapter for Session facts and provides ctx.uiSession."
+        ],
+        [
+          177,
+          177,
+          "code-restatement",
+          "The adapter observes catalog, local reference metadata and supplied bindings."
+        ],
+        [
+          178,
+          178,
+          "code-restatement",
+          "The adapter installs both strict and optional Session scope adapters."
+        ],
+        [
+          179,
+          179,
+          "code-restatement",
+          "The adapter defines SessionProvider rendering semantics."
+        ],
+        [
+          180,
+          180,
+          "code-restatement",
+          "Its own builtins include Session snapshot, projections and id sources."
+        ],
+        [
+          181,
+          181,
+          "code-restatement",
+          "Other domain packages contribute additional Session-scoped sources through it."
+        ],
+        [
+          182,
+          182,
+          "code-restatement",
+          "It elects the domain-owned effective request and exposes it readonly."
+        ],
+        [
+          184,
+          184,
+          "judgment",
+          "Keep transport, folding and concrete responses out of the scope adapter; status joins pending, running and completion facts separately."
+        ],
+        [
+          188,
+          188,
+          "code-restatement",
+          "Provide descriptors declare rosters; resolve must supply only the current binding values, such as Conversation snapshot."
+        ],
+        [
+          190,
+          190,
+          "code-restatement",
+          "Renderer maps ordinary sources to useName, dynamic key spaces to keyed resolvers and stable values to props."
+        ],
+        [
+          192,
+          192,
+          "mechanically-enforceable",
+          "Reject unknown, missing and duplicate standard props, exercising built-ins through the same generic materialization route."
+        ],
+        [
+          196,
+          196,
+          "code-restatement",
+          "Strict and optional Session scope share an adapter but differ in absent-binding behavior."
+        ],
+        [
+          198,
+          198,
+          "mechanically-enforceable",
+          "An unbound strict session scope must not render."
+        ],
+        [
+          199,
+          199,
+          "mechanically-enforceable",
+          "An absent optional Session must keep stable binding shape and React hook order."
+        ],
+        [
+          200,
+          200,
+          "mechanically-enforceable",
+          "Changing precise Context generation, even at same Session id, must remount the bound subtree."
+        ],
+        [
+          201,
+          201,
+          "mechanically-enforceable",
+          "First optional binding should preserve its mounted subtree; root has no Session binding."
+        ],
+        [
+          203,
+          203,
+          "code-restatement",
+          "Materialized UI borrows rather than retains the Controller binding and removes its cache/publishes absence via Context effect."
+        ],
+        [
+          205,
+          205,
+          "code-restatement",
+          "Roster edits rematerialize and publish source sets, with source identities stable within the binding."
+        ],
+        [
+          209,
+          209,
+          "code-restatement",
+          "SessionProvider is a derived slot renderer prop, not a business-imported React Context."
+        ],
+        [
+          211,
+          211,
+          "needs-review",
+          "This ownership note says session is mandatory; the pinned Slots contract documents omitted session as inheritance, so verify omission separately from explicit undefined."
+        ],
+        [
+          213,
+          213,
+          "mechanically-enforceable",
+          "Explicit binding controls sessionId; an unbound scope must not silently pick the main Session."
+        ],
+        [
+          217,
+          217,
+          "code-restatement",
+          "Pending kinds merge into a common key/kind/sessionId shape without importing concrete Approval or Question in ui-session."
+        ],
+        [
+          219,
+          219,
+          "code-restatement",
+          "Domain registers precedence once; per-request disposer removes the exact object and unload drains delegation after withdrawing pending objects."
+        ],
+        [
+          221,
+          221,
+          "mechanically-enforceable",
+          "Reject duplicate live pending keys; a replacement needs a fresh key while separate ones coexist."
+        ],
+        [
+          223,
+          223,
+          "mechanically-enforceable",
+          "Check higher precedence and later traversal entry as the exact equal-rank tie-break rule."
+        ],
+        [
+          225,
+          225,
+          "code-restatement",
+          "Pending aggregate remains private; effective read faces expose the same object through pendingInteractions and Session status."
+        ],
+        [
+          227,
+          227,
+          "mechanically-enforceable",
+          "Composer election and UI navigation must agree on the same effective pending request."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "Workspace snapshot owns authoritative rows/order/archive and follow facts; sessionIds is association, not copied Session objects."
+        ],
+        [
+          235,
+          235,
+          "judgment",
+          "Cross-controller calculations stay outside authoritative Workspace snapshot."
+        ],
+        [
+          237,
+          237,
+          "judgment",
+          "Combined readiness is a navigation/UI decision, not one controller's fact."
+        ],
+        [
+          238,
+          238,
+          "judgment",
+          "Most recent Workspace computed from Session timestamps does not belong on Workspace snapshot."
+        ],
+        [
+          239,
+          239,
+          "judgment",
+          "Clearing selection after archival belongs to navigation, not the data model."
+        ],
+        [
+          240,
+          240,
+          "judgment",
+          "New Session's choice of reusable blank is UI policy."
+        ],
+        [
+          241,
+          241,
+          "judgment",
+          "Startup Session selection is not authoritative Workspace data."
+        ],
+        [
+          245,
+          245,
+          "code-restatement",
+          "ui-workspace registers a root workspaces source that renderer binds as useWorkspaces."
+        ],
+        [
+          247,
+          247,
+          "judgment",
+          "Cross-controller navigation owns main target/reference and coalescing policy without storing that selection in either controller."
+        ],
+        [
+          249,
+          249,
+          "judgment",
+          "Directory picking, browsing and opening are separate from Workspace Controller ownership."
+        ],
+        [
+          255,
+          255,
+          "code-restatement",
+          "The Conversation package houses both React-free assembly and its corresponding React adapter."
+        ],
+        [
+          257,
+          257,
+          "code-restatement",
+          "Core retains registries, assembler, locations, bindings, target sources and activity."
+        ],
+        [
+          259,
+          259,
+          "code-restatement",
+          "Continuous append/prepend is incremental; replacement or revision mismatch rebuilds from the whole event source."
+        ],
+        [
+          261,
+          261,
+          "mechanically-enforceable",
+          "Changing Definition/View roster can rebuild assembly without reopening Session/Remote, and non-React tests can cover the fold."
+        ],
+        [
+          263,
+          263,
+          "mechanically-enforceable",
+          "ConversationSnapshot exposes only roster/activity/source lookup, not raw events or copied Session state."
+        ],
+        [
+          265,
+          265,
+          "judgment",
+          "Compute from the current snapshots independently; adjacent React notification order does not establish causal business ordering."
+        ],
+        [
+          269,
+          269,
+          "code-restatement",
+          "UiConversation.events owns Definitions and views owns target builder registry."
+        ],
+        [
+          271,
+          271,
+          "mechanically-enforceable",
+          "Regression can require unique registry keys, stable order, idempotent disposal and one rebuild for same-turn changes."
+        ],
+        [
+          273,
+          273,
+          "code-restatement",
+          "Target packages extend typed snapshot/Location maps and register definitions/builders/views as Cordis effects."
+        ],
+        [
+          275,
+          275,
+          "mechanically-enforceable",
+          "Core dependency checks can prevent imports of concrete Chat/Trajectory targets."
+        ],
+        [
+          279,
+          279,
+          "code-restatement",
+          "The conversation binding snapshot becomes the standard source for useConversation."
+        ],
+        [
+          281,
+          281,
+          "judgment",
+          "Keep shell/input/composer/drafts/navigation in the adapter package but don't read component state from assembly core."
+        ],
+        [
+          283,
+          283,
+          "mechanically-enforceable",
+          "Select valid persisted View, then Chat, then none without rewriting invalid preference or choosing first registry item."
+        ],
+        [
+          285,
+          285,
+          "mechanically-enforceable",
+          "Without Chat, shell still mounts but does not implicitly switch to Trajectory."
+        ],
+        [
+          287,
+          287,
+          "code-restatement",
+          "Pure shell phase combines active Session or visible target content; failed initial prompt keeps engaging state."
+        ],
+        [
+          291,
+          291,
+          "code-restatement",
+          "Bound Session status supplies the composer chain with one effective pending interaction; concrete takeover remains business-owned."
+        ],
+        [
+          293,
+          293,
+          "code-restatement",
+          "Selector returns a pure match from current owner facts, with default and stable entry mounted together as presentation is selected."
+        ],
+        [
+          295,
+          295,
+          "judgment",
+          "Draft state belongs to Conversation UI and queue command addressing must not stash UI or drafts in Session or assembly core."
+        ],
+        [
+          301,
+          301,
+          "code-restatement",
+          "Chat registers target id chat and owns snapshot, definitions, renderers, interactions, statistics and locale."
+        ],
+        [
+          303,
+          303,
+          "code-restatement",
+          "Aggregate useChat is for order/navigation; each keyed Seat stays subscribed to its own Node and Turn-process sources."
+        ],
+        [
+          305,
+          305,
+          "mechanically-enforceable",
+          "Semantic activity tests should distinguish ordinary command-only Hero from a /goal command-input activating a blank Conversation."
+        ],
+        [
+          307,
+          307,
+          "code-restatement",
+          "Historical attachments share one authorized image URL/read in ui-conversation per Session attachment; composer drafts retain separately."
+        ],
+        [
+          311,
+          311,
+          "code-restatement",
+          "Trajectory registers a target and owns its timeline, virtual records, selection and inspection via useTrajectory."
+        ],
+        [
+          313,
+          313,
+          "mechanically-enforceable",
+          "A dependency test can verify Trajectory uses Session only for lifecycle, never reads its data from Session or Chat snapshots."
+        ],
+        [
+          315,
+          315,
+          "judgment",
+          "Target installation uses the standard registration route and must not add infrastructure branches."
+        ],
+        [
+          321,
+          321,
+          "mechanically-enforceable",
+          "Stable domain and composer registrations should happen once at apply, not on every pending request."
+        ],
+        [
+          323,
+          323,
+          "mechanically-enforceable",
+          "Concurrent requests must not multiply composer entries or redeclare Approval's child slots; plugin effect disposal owns them."
+        ],
+        [
+          327,
+          327,
+          "code-restatement",
+          "A Remote listener uses its Agent Context Session, and delegates outward if no binding exists."
+        ],
+        [
+          329,
+          329,
+          "mechanically-enforceable",
+          "Pending request must unregister the exact published object in finally on answer, user cancel or signal abort."
+        ],
+        [
+          331,
+          331,
+          "mechanically-enforceable",
+          "Publishing one request must not register Slots, add lifecycle effects or mutate Session snapshot."
+        ],
+        [
+          333,
+          333,
+          "mechanically-enforceable",
+          "Regression should distinguish user ASK_CANCELLED from carrier cancellation normalized as ASK_ABORTED."
+        ],
+        [
+          335,
+          335,
+          "judgment",
+          "Gateway validates JSON transport shape, leaving domain-specific Question option rules to the question owner."
+        ],
+        [
+          339,
+          339,
+          "code-restatement",
+          "Sidebar status and composer selectors observe one pending object; navigation uses kind and composer uses request identity."
+        ],
+        [
+          341,
+          341,
+          "mechanically-enforceable",
+          "Replacement of the same domain request needs a fresh key so both projections and selectors see identity change."
+        ],
+        [
+          343,
+          343,
+          "judgment",
+          "ui-session chooses between domains by precedence but never interprets their payload fields."
+        ],
+        [
+          349,
+          349,
+          "code-restatement",
+          "ui-renderer owns SlotRegistry and generic React rendering."
+        ],
+        [
+          351,
+          351,
+          "code-restatement",
+          "Renderer manages register/inject/renderSlot and declarer lifetimes."
+        ],
+        [
+          352,
+          352,
+          "code-restatement",
+          "Renderer supports generic root, session and session-maybe binding adapters."
+        ],
+        [
+          353,
+          353,
+          "code-restatement",
+          "Renderer binds standard observable sources to React selectors."
+        ],
+        [
+          354,
+          354,
+          "code-restatement",
+          "Renderer owns outlets, root mount/hydration and error boundaries."
+        ],
+        [
+          355,
+          355,
+          "code-restatement",
+          "Renderer manages slot store instance lifetime by stable scope key."
+        ],
+        [
+          357,
+          357,
+          "mechanically-enforceable",
+          "Missing Session scope adapter must fail immediately, without a renderer fallback importing domain services."
+        ],
+        [
+          361,
+          361,
+          "code-restatement",
+          "Store package provides React-free snapshot/definition/creation and equality primitives."
+        ],
+        [
+          363,
+          363,
+          "code-restatement",
+          "ui-slots references the Store contract while renderer manages instances and binds useStore."
+        ],
+        [
+          365,
+          365,
+          "judgment",
+          "Keep drafts, selection and panel sizing in stores but domain entities, transport streams and generation state with their owners."
+        ],
+        [
+          369,
+          369,
+          "mechanically-enforceable",
+          "Register shared source before the consuming slot so reverse effect disposal removes the slot before withdrawing its required hook."
+        ],
+        [
+          371,
+          371,
+          "code-restatement",
+          "Final reference release drains Session binding-owned materialization/stores independently of plugin-owned sources/listeners/entries."
+        ],
+        [
+          373,
+          373,
+          "mechanically-enforceable",
+          "Disposers must be idempotent and depend only on explicit lifecycle ownership."
+        ],
+        [
+          377,
+          377,
+          "judgment",
+          "Composition declares required plugins; each apply contributes only its own service/listeners/registrations."
+        ],
+        [
+          379,
+          379,
+          "code-restatement",
+          "Session, Workspace and Store have directional consumers; pending domains depend only on ui-session's public registration."
+        ],
+        [
+          381,
+          381,
+          "mechanically-enforceable",
+          "Dependency checks can ignore type-only merges but reject reverse runtime links and concrete target imports in assembly."
+        ],
+        [
+          383,
+          383,
+          "judgment",
+          "Use scoped services, sources or Slots for collaboration instead of giving ctx to UI or creating a central Runtime."
+        ],
+        [
+          389,
+          389,
+          "judgment",
+          "Assign state by consumption: authoritative domain at controllers, target-neutral derivation in Conversation, single-target projection there, and UI interaction locally."
+        ],
+        [
+          391,
+          391,
+          "judgment",
+          "Compose navigation/status from their owned sources without storing copies of the same fact or erasing request identity."
+        ],
+        [
+          393,
+          393,
+          "judgment",
+          "React in controllers, domain switches in renderer, UI history scans and target-related controller edits are ownership warning signs."
+        ],
+        [
+          397,
+          397,
+          "judgment",
+          "Publish a React-free observable in the domain owner before defining a hook."
+        ],
+        [
+          398,
+          398,
+          "code-restatement",
+          "The owning UI adapter declaration-merges the standard prop type."
+        ],
+        [
+          399,
+          399,
+          "mechanically-enforceable",
+          "Declare a fixed provide roster and verify its resolved inputs follow the actual Session binding."
+        ],
+        [
+          400,
+          400,
+          "mechanically-enforceable",
+          "Slot props derive the generated hook through PropsRuntime; component signature must not accept ctx."
+        ],
+        [
+          401,
+          401,
+          "code-restatement",
+          "Binding effect owns bound resource cleanup; plugin fiber owns registration teardown."
+        ],
+        [
+          402,
+          402,
+          "mechanically-enforceable",
+          "Tests should include missing/duplicate sources, roster replacement, binding change and cleanup."
+        ],
+        [
+          404,
+          404,
+          "judgment",
+          "Choose keyed hooks only for open key spaces, ordinary hooks for fixed sources and props for immutable values."
+        ],
+        [
+          408,
+          408,
+          "code-restatement",
+          "A target extends its own snapshot or Location-data type map."
+        ],
+        [
+          409,
+          409,
+          "code-restatement",
+          "Target Definition contributions belong in the events registry."
+        ],
+        [
+          410,
+          410,
+          "code-restatement",
+          "Target ID, builder, View and its activity rule go to the views registry."
+        ],
+        [
+          411,
+          411,
+          "code-restatement",
+          "The target exposes its selector hook via the Session source contribution."
+        ],
+        [
+          412,
+          412,
+          "judgment",
+          "Keep target UI rendering, locales and Slot contributions in the same owning package."
+        ],
+        [
+          413,
+          413,
+          "mechanically-enforceable",
+          "Unloading a target should rebuild Conversation only without restarting Session or Remote transport or altering unrelated targets."
+        ],
+        [
+          415,
+          415,
+          "judgment",
+          "Share through narrow ports/Slots where needed, not another target's snapshot or guessed fallback selection."
+        ],
+        [
+          419,
+          419,
+          "judgment",
+          "Concrete pending completion, cancellation and interruption semantics belong to the business domain."
+        ],
+        [
+          420,
+          420,
+          "code-restatement",
+          "Contribute the new pending object kind through declaration merging."
+        ],
+        [
+          421,
+          421,
+          "mechanically-enforceable",
+          "Per-domain registration and one stable composer entry are apply-time, not per request."
+        ],
+        [
+          422,
+          422,
+          "mechanically-enforceable",
+          "Resolve Session from exact Agent Context and call next when the listener cannot handle it."
+        ],
+        [
+          423,
+          423,
+          "code-restatement",
+          "Publish one object, await its result and dispose that exact object in finally."
+        ],
+        [
+          424,
+          424,
+          "mechanically-enforceable",
+          "Test concurrent keys, precedence, user cancellation, transport abort, teardown and no-Session delegation."
+        ],
+        [
+          426,
+          426,
+          "mechanically-enforceable",
+          "One pending request must not allocate new slots/state indexes or mutate Session; composer and sidebar observe the elected object."
+        ],
+        [
+          430,
+          430,
+          "judgment",
+          "Each source, contribution, listener and cache needs a named plugin or Session lifetime owner."
+        ],
+        [
+          431,
+          431,
+          "judgment",
+          "A hook should bind one React-free source rather than repeating selector forwarding through layers."
+        ],
+        [
+          432,
+          432,
+          "mechanically-enforceable",
+          "Components receive data/actions from standard or owned injection props, not hidden service handles."
+        ],
+        [
+          433,
+          433,
+          "mechanically-enforceable",
+          "Target lifecycle coverage should include absence, dynamic installation and removal."
+        ],
+        [
+          434,
+          434,
+          "mechanically-enforceable",
+          "Runtime imports should follow the controller-to-adapter-to-renderer-to-component ownership direction."
+        ],
+        [
+          435,
+          435,
+          "judgment",
+          "The earliest owner that understands a failure classifies it instead of passing carrier errors directly to business UI."
+        ],
+        [
+          439,
+          439,
+          "mechanically-enforceable",
+          "Layer-owned verification should include non-React objects/replay, UI scopes/precedence, target projections and complete or targetless application composition."
+        ],
+        [
+          443,
+          443,
+          "judgment",
+          "Retaining a Runtime compatibility façade would perpetuate bypass of domain boundaries."
+        ],
+        [
+          444,
+          444,
+          "judgment",
+          "Putting every state in Controllers would couple React and view policy to protocol ownership."
+        ],
+        [
+          445,
+          445,
+          "judgment",
+          "Exposing React hooks directly from Controllers would make observable objects unusable by non-React consumers and conflate lifecycles."
+        ],
+        [
+          446,
+          446,
+          "judgment",
+          "Embedding Conversation in SessionSnapshot burdens ordinary consumers with event folding and target rosters."
+        ],
+        [
+          447,
+          447,
+          "judgment",
+          "Independent Chat/Trajectory replay would duplicate ordering, Location and rebuild machinery."
+        ],
+        [
+          448,
+          448,
+          "judgment",
+          "Directory layering keeps core React-free without extracting a package that presently has no separate consumer."
+        ],
+        [
+          449,
+          449,
+          "judgment",
+          "Combining Workspace/Session snapshots would invent a new authority instead of composing immediate navigation decisions."
+        ],
+        [
+          450,
+          450,
+          "judgment",
+          "Data-driven standard registration prevents renderer from having to recognize all business hook names."
+        ],
+        [
+          451,
+          451,
+          "judgment",
+          "Per-request composer entries would race by registration order and redeclare slot structure."
+        ],
+        [
+          452,
+          452,
+          "judgment",
+          "Unanswered waterfall state is not durable Session business data; Remote replay restores it to domain-owned UI."
+        ],
+        [
+          453,
+          453,
+          "judgment",
+          "Context effects already give binding consumers teardown; an extra release callback would duplicate ownership."
+        ],
+        [
+          454,
+          454,
+          "judgment",
+          "Prefer ordinary children and standard sessionId props to another render-function injection channel."
+        ],
+        [
+          455,
+          455,
+          "judgment",
+          "React-free Store serves objects/tests independently; renderer owns only bound instance scope."
+        ],
+        [
+          459,
+          459,
+          "judgment",
+          "Separate state owners allow non-React reuse, locally installed targets and stable composer domains."
+        ],
+        [
+          461,
+          461,
+          "judgment",
+          "Explicit binding and fiber teardown layer independently; Session/Conversation notifications do not provide ordering guarantees to UI."
+        ],
+        [
+          463,
+          463,
+          "judgment",
+          "The tradeoff is more explicit composition work, while a targetless shell still boots and ownership and failure scope stay local."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-20-client-session-conversation-ownership.zh.md",
+      "blob": "6a604e52cb56d897b209ac0d7eb8cc5ba2dc3a65",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The ownership note declares implemented status."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The Chinese locale switch points to the matching English ownership note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "The former Runtime made transport, projections and React interdependent, so a local change could ripple through the frontend."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Session snapshot pollution with events and concrete views made adding a target depend on unrelated owners."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Explicit lifetimes replace ad hoc callbacks and one effective pending request prevents composer and sidebar disagreement."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "The design needs one-way dependencies while preserving behavior, rather than another aggregate façade."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "React-free controller sources go through domain adapters and renderer-created selector hooks into Slot props."
+        ],
+        [
+          21,
+          35,
+          "code-restatement",
+          "The diagram separates bare source publication, standard registration and binding before UI consumption."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Session/Workspace controllers own their objects; Conversation owns shared assembly, while Chat and Trajectory own their targets."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Domain adapters, React-free Store and generic Renderer own distinct hook, state and binding concerns."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "No aggregate Runtime replaces the old one; the localized history and reference notes remain the owners of continuity and exact-generation lifetime."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Keep only owned facts and Host/object mutations in Controllers, without React contexts, hooks or Slot props."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Navigation may combine controllers' readings, but must not persist the combined view into either model or reproduce its commands."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Choose the standard hook owner by proximity to the underlying data semantics."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "The standard-hook table labels hook, owner and source."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "The hook table delimiter has three cells."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "ui-session useSessions reads the Controller's global list."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "ui-session useSession reads a bound Session snapshot."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "ui-session useProjection reads bound Session keyed projection data."
+        ],
+        [
+          60,
+          60,
+          "code-restatement",
+          "ui-session-status useSessionStatus supplies running, pending and unread facts."
+        ],
+        [
+          61,
+          61,
+          "code-restatement",
+          "useSessionRetainInfo reads diagnostic source counts from the Session controller."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "ui-workspace useWorkspaces reads the Workspace list."
+        ],
+        [
+          63,
+          63,
+          "code-restatement",
+          "ui-conversation useConversation reads the binding snapshot."
+        ],
+        [
+          64,
+          64,
+          "code-restatement",
+          "ui-chat useChat binds the Chat target source."
+        ],
+        [
+          65,
+          65,
+          "code-restatement",
+          "ui-trajectory useTrajectory binds its independent target source."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Dependency checks can keep domain types and values out of generic ui-renderer."
+        ],
+        [
+          71,
+          71,
+          "code-restatement",
+          "ui-slots declares root/session/optional scopes and mergeable props, leaving hook installation to adapters."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Renderer materializes generic scope sources, ui-session supplies core binding and other domains register only their own facts."
+        ],
+        [
+          75,
+          75,
+          "judgment",
+          "New targets should not change the renderer or Session, because data, hook and presentation each have local owners."
+        ],
+        [
+          79,
+          79,
+          "mechanically-enforceable",
+          "The package table separates owner, owned surface and responsibility explicitly excluded."
+        ],
+        [
+          80,
+          80,
+          "mechanically-enforceable",
+          "The package ownership divider has three cells."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Session Controller owns lifetimes, stable objects, windows and commands but not navigation or presentation."
+        ],
+        [
+          82,
+          82,
+          "judgment",
+          "Workspace Controller owns object ordering/archive commands, not navigation or directory UI."
+        ],
+        [
+          83,
+          83,
+          "judgment",
+          "ui-session owns scope, standard sources and effective pending registration, not transport or interaction results."
+        ],
+        [
+          84,
+          84,
+          "judgment",
+          "ui-session-status owns unified status and read acknowledgment, not pending registration or transport."
+        ],
+        [
+          85,
+          85,
+          "judgment",
+          "ui-workspace owns navigation/main reference and hooks without copying Session data or Workspace transport."
+        ],
+        [
+          86,
+          86,
+          "judgment",
+          "ui-conversation owns shell, input/queue and target-neutral binding, not transport or target snapshots."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "ui-chat owns Chat data and rendering, not Session lifecycle, Trajectory or shared navigation."
+        ],
+        [
+          88,
+          88,
+          "judgment",
+          "Trajectory owns its own event projection and inspection, not Chat or Session snapshots."
+        ],
+        [
+          89,
+          89,
+          "judgment",
+          "Approval owns its pending request, listener and presentation, not generic composer election."
+        ],
+        [
+          90,
+          90,
+          "judgment",
+          "User Questions owns its pending/Remote/composer UI, not Session controls or shared election."
+        ],
+        [
+          91,
+          91,
+          "judgment",
+          "Store must stay React-free and not absorb domain objects or Slot lifetimes."
+        ],
+        [
+          92,
+          92,
+          "judgment",
+          "Renderer owns registry, binding, outlets and React root but not application business semantics."
+        ],
+        [
+          96,
+          96,
+          "code-restatement",
+          "The following path separates Session data transport and view consumption."
+        ],
+        [
+          98,
+          120,
+          "code-restatement",
+          "The diagram routes Controller lists/snapshots/projections to ui-session, event sources to Conversation and target snapshots to Chat and Trajectory."
+        ],
+        [
+          122,
+          122,
+          "judgment",
+          "Workspace adapter owns explicit cross-domain navigation and main reference without turning them into ambient business Context."
+        ],
+        [
+          124,
+          124,
+          "code-restatement",
+          "Approval and Question each publish Pending, but common ui-session status supplies the same effective request to sidebar and composer."
+        ],
+        [
+          130,
+          130,
+          "code-restatement",
+          "SessionSnapshot holds only control/lifecycle data such as identity, running, open/history phase, errors and queue."
+        ],
+        [
+          132,
+          132,
+          "judgment",
+          "The following exclusions keep presentation and event interpretation out of Session."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "The SessionSnapshot shape must not expose a raw event array."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "Conversation Views do not belong in SessionSnapshot."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Chat Nodes must remain outside SessionSnapshot."
+        ],
+        [
+          137,
+          137,
+          "mechanically-enforceable",
+          "Trajectory rows must remain outside SessionSnapshot."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Pending Approval/Question objects must stay out of SessionSnapshot."
+        ],
+        [
+          139,
+          139,
+          "judgment",
+          "Do not require ordinary SessionSnapshot consumers to traverse event history for presentation."
+        ],
+        [
+          141,
+          141,
+          "judgment",
+          "Choose owners by consumption semantics: composerPhase combines lifecycle and target activity under Conversation, regardless of where underlying facts originate."
+        ],
+        [
+          145,
+          145,
+          "code-restatement",
+          "The Controller separates catalog ownership, per-Session bindings and the specialized event source."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "Catalog and local retain facts are exposed for useSessions and read-only reference diagnostics."
+        ],
+        [
+          148,
+          148,
+          "code-restatement",
+          "Per-Session binding carries sessionId, snapshot and projection sources, and commands."
+        ],
+        [
+          149,
+          149,
+          "code-restatement",
+          "Only Conversation assembly consumes the event source face."
+        ],
+        [
+          151,
+          151,
+          "mechanically-enforceable",
+          "Dependency checks can prevent plain UI/adapter event-window reads and protect assembly core from React and Slots."
+        ],
+        [
+          155,
+          155,
+          "code-restatement",
+          "The event source delivers a materialized logical view, not the physical transport."
+        ],
+        [
+          157,
+          157,
+          "code-restatement",
+          "Window has ordered entries, hasMore, revision and change kind; appends link immutable segments and lazily memoize the materialized array."
+        ],
+        [
+          159,
+          159,
+          "code-restatement",
+          "Reconnect and repair publish replace, older page publishes prepend, and proven live continuity permits append."
+        ],
+        [
+          161,
+          161,
+          "mechanically-enforceable",
+          "MutableSessionEventSource remains Controller-private; consumers receive only its readonly interface."
+        ],
+        [
+          165,
+          165,
+          "code-restatement",
+          "Every live generation owns a Context/Fiber, created on acquisition and retired with final reference or root disposal."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "Binding-owned effects must clean Conversation/UI/Slot Store resources at generation retirement without bespoke callbacks."
+        ],
+        [
+          169,
+          169,
+          "judgment",
+          "Resource ownership must not require the Controller to enumerate higher-layer consumers."
+        ],
+        [
+          175,
+          175,
+          "judgment",
+          "ui-session is the sole React/Slot adapter for Session facts and provides ctx.uiSession."
+        ],
+        [
+          177,
+          177,
+          "code-restatement",
+          "The adapter observes catalog, local reference metadata and supplied bindings."
+        ],
+        [
+          178,
+          178,
+          "code-restatement",
+          "The adapter installs both strict and optional Session scope adapters."
+        ],
+        [
+          179,
+          179,
+          "code-restatement",
+          "The adapter defines SessionProvider rendering semantics."
+        ],
+        [
+          180,
+          180,
+          "code-restatement",
+          "Its own builtins include Session snapshot, projections and id sources."
+        ],
+        [
+          181,
+          181,
+          "code-restatement",
+          "Other domain packages contribute additional Session-scoped sources through it."
+        ],
+        [
+          182,
+          182,
+          "code-restatement",
+          "It elects the domain-owned effective request and exposes it readonly."
+        ],
+        [
+          184,
+          184,
+          "judgment",
+          "Keep transport, folding and concrete responses out of the scope adapter; status joins pending, running and completion facts separately."
+        ],
+        [
+          188,
+          188,
+          "code-restatement",
+          "Provide descriptors declare rosters; resolve must supply only the current binding values, such as Conversation snapshot."
+        ],
+        [
+          190,
+          190,
+          "code-restatement",
+          "Renderer maps ordinary sources to useName, dynamic key spaces to keyed resolvers and stable values to props."
+        ],
+        [
+          192,
+          192,
+          "mechanically-enforceable",
+          "Reject unknown, missing and duplicate standard props, exercising built-ins through the same generic materialization route."
+        ],
+        [
+          196,
+          196,
+          "code-restatement",
+          "Strict and optional Session scope share an adapter but differ in absent-binding behavior."
+        ],
+        [
+          198,
+          198,
+          "mechanically-enforceable",
+          "An unbound strict session scope must not render."
+        ],
+        [
+          199,
+          199,
+          "mechanically-enforceable",
+          "An absent optional Session must keep stable binding shape and React hook order."
+        ],
+        [
+          200,
+          200,
+          "mechanically-enforceable",
+          "Changing precise Context generation, even at same Session id, must remount the bound subtree."
+        ],
+        [
+          201,
+          201,
+          "mechanically-enforceable",
+          "First optional binding should preserve its mounted subtree; root has no Session binding."
+        ],
+        [
+          203,
+          203,
+          "code-restatement",
+          "Materialized UI borrows rather than retains the Controller binding and removes its cache/publishes absence via Context effect."
+        ],
+        [
+          205,
+          205,
+          "code-restatement",
+          "Roster edits rematerialize and publish source sets, with source identities stable within the binding."
+        ],
+        [
+          209,
+          209,
+          "code-restatement",
+          "SessionProvider is a derived slot renderer prop, not a business-imported React Context."
+        ],
+        [
+          211,
+          211,
+          "needs-review",
+          "This ownership note says session is mandatory; the pinned Slots contract documents omitted session as inheritance, so verify omission separately from explicit undefined."
+        ],
+        [
+          213,
+          213,
+          "mechanically-enforceable",
+          "Explicit binding controls sessionId; an unbound scope must not silently pick the main Session."
+        ],
+        [
+          217,
+          217,
+          "code-restatement",
+          "Pending kinds merge into a common key/kind/sessionId shape without importing concrete Approval or Question in ui-session."
+        ],
+        [
+          219,
+          219,
+          "code-restatement",
+          "Domain registers precedence once; per-request disposer removes the exact object and unload drains delegation after withdrawing pending objects."
+        ],
+        [
+          221,
+          221,
+          "mechanically-enforceable",
+          "Reject duplicate live pending keys; a replacement needs a fresh key while separate ones coexist."
+        ],
+        [
+          223,
+          223,
+          "mechanically-enforceable",
+          "Check higher precedence and later traversal entry as the exact equal-rank tie-break rule."
+        ],
+        [
+          225,
+          225,
+          "code-restatement",
+          "Pending aggregate remains private; effective read faces expose the same object through pendingInteractions and Session status."
+        ],
+        [
+          227,
+          227,
+          "mechanically-enforceable",
+          "Composer election and UI navigation must agree on the same effective pending request."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "Workspace snapshot owns authoritative rows/order/archive and follow facts; sessionIds is association, not copied Session objects."
+        ],
+        [
+          235,
+          235,
+          "judgment",
+          "Cross-controller calculations stay outside authoritative Workspace snapshot."
+        ],
+        [
+          237,
+          237,
+          "judgment",
+          "Combined readiness is a navigation/UI decision, not one controller's fact."
+        ],
+        [
+          238,
+          238,
+          "judgment",
+          "Most recent Workspace computed from Session timestamps does not belong on Workspace snapshot."
+        ],
+        [
+          239,
+          239,
+          "judgment",
+          "Clearing selection after archival belongs to navigation, not the data model."
+        ],
+        [
+          240,
+          240,
+          "judgment",
+          "New Session's choice of reusable blank is UI policy."
+        ],
+        [
+          241,
+          241,
+          "judgment",
+          "Startup Session selection is not authoritative Workspace data."
+        ],
+        [
+          245,
+          245,
+          "code-restatement",
+          "ui-workspace registers a root workspaces source that renderer binds as useWorkspaces."
+        ],
+        [
+          247,
+          247,
+          "judgment",
+          "Cross-controller navigation owns main target/reference and coalescing policy without storing that selection in either controller."
+        ],
+        [
+          249,
+          249,
+          "judgment",
+          "Directory picking, browsing and opening are separate from Workspace Controller ownership."
+        ],
+        [
+          255,
+          255,
+          "code-restatement",
+          "The Conversation package houses both React-free assembly and its corresponding React adapter."
+        ],
+        [
+          257,
+          257,
+          "code-restatement",
+          "Core retains registries, assembler, locations, bindings, target sources and activity."
+        ],
+        [
+          259,
+          259,
+          "code-restatement",
+          "Continuous append/prepend is incremental; replacement or revision mismatch rebuilds from the whole event source."
+        ],
+        [
+          261,
+          261,
+          "mechanically-enforceable",
+          "Changing Definition/View roster can rebuild assembly without reopening Session/Remote, and non-React tests can cover the fold."
+        ],
+        [
+          263,
+          263,
+          "mechanically-enforceable",
+          "ConversationSnapshot exposes only roster/activity/source lookup, not raw events or copied Session state."
+        ],
+        [
+          265,
+          265,
+          "judgment",
+          "Compute from the current snapshots independently; adjacent React notification order does not establish causal business ordering."
+        ],
+        [
+          269,
+          269,
+          "code-restatement",
+          "UiConversation.events owns Definitions and views owns target builder registry."
+        ],
+        [
+          271,
+          271,
+          "mechanically-enforceable",
+          "Regression can require unique registry keys, stable order, idempotent disposal and one rebuild for same-turn changes."
+        ],
+        [
+          273,
+          273,
+          "code-restatement",
+          "Target packages extend typed snapshot/Location maps and register definitions/builders/views as Cordis effects."
+        ],
+        [
+          275,
+          275,
+          "mechanically-enforceable",
+          "Core dependency checks can prevent imports of concrete Chat/Trajectory targets."
+        ],
+        [
+          279,
+          279,
+          "code-restatement",
+          "The conversation binding snapshot becomes the standard source for useConversation."
+        ],
+        [
+          281,
+          281,
+          "judgment",
+          "Keep shell/input/composer/drafts/navigation in the adapter package but don't read component state from assembly core."
+        ],
+        [
+          283,
+          283,
+          "mechanically-enforceable",
+          "Select valid persisted View, then Chat, then none without rewriting invalid preference or choosing first registry item."
+        ],
+        [
+          285,
+          285,
+          "mechanically-enforceable",
+          "Without Chat, shell still mounts but does not implicitly switch to Trajectory."
+        ],
+        [
+          287,
+          287,
+          "code-restatement",
+          "Pure shell phase combines active Session or visible target content; failed initial prompt keeps engaging state."
+        ],
+        [
+          291,
+          291,
+          "code-restatement",
+          "Bound Session status supplies the composer chain with one effective pending interaction; concrete takeover remains business-owned."
+        ],
+        [
+          293,
+          293,
+          "code-restatement",
+          "Selector returns a pure match from current owner facts, with default and stable entry mounted together as presentation is selected."
+        ],
+        [
+          295,
+          295,
+          "judgment",
+          "Draft state belongs to Conversation UI and queue command addressing must not stash UI or drafts in Session or assembly core."
+        ],
+        [
+          301,
+          301,
+          "code-restatement",
+          "Chat registers target id chat and owns snapshot, definitions, renderers, interactions, statistics and locale."
+        ],
+        [
+          303,
+          303,
+          "code-restatement",
+          "Aggregate useChat is for order/navigation; each keyed Seat stays subscribed to its own Node and Turn-process sources."
+        ],
+        [
+          305,
+          305,
+          "mechanically-enforceable",
+          "Semantic activity tests should distinguish ordinary command-only Hero from a /goal command-input activating a blank Conversation."
+        ],
+        [
+          307,
+          307,
+          "code-restatement",
+          "Historical attachments share one authorized image URL/read in ui-conversation per Session attachment; composer drafts retain separately."
+        ],
+        [
+          311,
+          311,
+          "code-restatement",
+          "Trajectory registers a target and owns its timeline, virtual records, selection and inspection via useTrajectory."
+        ],
+        [
+          313,
+          313,
+          "mechanically-enforceable",
+          "A dependency test can verify Trajectory uses Session only for lifecycle, never reads its data from Session or Chat snapshots."
+        ],
+        [
+          315,
+          315,
+          "judgment",
+          "Target installation uses the standard registration route and must not add infrastructure branches."
+        ],
+        [
+          321,
+          321,
+          "mechanically-enforceable",
+          "Stable domain and composer registrations should happen once at apply, not on every pending request."
+        ],
+        [
+          323,
+          323,
+          "mechanically-enforceable",
+          "Concurrent requests must not multiply composer entries or redeclare Approval's child slots; plugin effect disposal owns them."
+        ],
+        [
+          327,
+          327,
+          "code-restatement",
+          "A Remote listener uses its Agent Context Session, and delegates outward if no binding exists."
+        ],
+        [
+          329,
+          329,
+          "mechanically-enforceable",
+          "Pending request must unregister the exact published object in finally on answer, user cancel or signal abort."
+        ],
+        [
+          331,
+          331,
+          "mechanically-enforceable",
+          "Publishing one request must not register Slots, add lifecycle effects or mutate Session snapshot."
+        ],
+        [
+          333,
+          333,
+          "mechanically-enforceable",
+          "Regression should distinguish user ASK_CANCELLED from carrier cancellation normalized as ASK_ABORTED."
+        ],
+        [
+          335,
+          335,
+          "judgment",
+          "Gateway validates JSON transport shape, leaving domain-specific Question option rules to the question owner."
+        ],
+        [
+          339,
+          339,
+          "code-restatement",
+          "Sidebar status and composer selectors observe one pending object; navigation uses kind and composer uses request identity."
+        ],
+        [
+          341,
+          341,
+          "mechanically-enforceable",
+          "Replacement of the same domain request needs a fresh key so both projections and selectors see identity change."
+        ],
+        [
+          343,
+          343,
+          "judgment",
+          "ui-session chooses between domains by precedence but never interprets their payload fields."
+        ],
+        [
+          349,
+          349,
+          "code-restatement",
+          "ui-renderer owns SlotRegistry and generic React rendering."
+        ],
+        [
+          351,
+          351,
+          "code-restatement",
+          "Renderer manages register/inject/renderSlot and declarer lifetimes."
+        ],
+        [
+          352,
+          352,
+          "code-restatement",
+          "Renderer supports generic root, session and session-maybe binding adapters."
+        ],
+        [
+          353,
+          353,
+          "code-restatement",
+          "Renderer binds standard observable sources to React selectors."
+        ],
+        [
+          354,
+          354,
+          "code-restatement",
+          "Renderer owns outlets, root mount/hydration and error boundaries."
+        ],
+        [
+          355,
+          355,
+          "code-restatement",
+          "Renderer manages slot store instance lifetime by stable scope key."
+        ],
+        [
+          357,
+          357,
+          "mechanically-enforceable",
+          "Missing Session scope adapter must fail immediately, without a renderer fallback importing domain services."
+        ],
+        [
+          361,
+          361,
+          "code-restatement",
+          "Store package provides React-free snapshot/definition/creation and equality primitives."
+        ],
+        [
+          363,
+          363,
+          "code-restatement",
+          "ui-slots references the Store contract while renderer manages instances and binds useStore."
+        ],
+        [
+          365,
+          365,
+          "judgment",
+          "Keep drafts, selection and panel sizing in stores but domain entities, transport streams and generation state with their owners."
+        ],
+        [
+          369,
+          369,
+          "mechanically-enforceable",
+          "Register shared source before the consuming slot so reverse effect disposal removes the slot before withdrawing its required hook."
+        ],
+        [
+          371,
+          371,
+          "code-restatement",
+          "Final reference release drains Session binding-owned materialization/stores independently of plugin-owned sources/listeners/entries."
+        ],
+        [
+          373,
+          373,
+          "mechanically-enforceable",
+          "Disposers must be idempotent and depend only on explicit lifecycle ownership."
+        ],
+        [
+          377,
+          377,
+          "judgment",
+          "Composition declares required plugins; each apply contributes only its own service/listeners/registrations."
+        ],
+        [
+          379,
+          379,
+          "code-restatement",
+          "Session, Workspace and Store have directional consumers; pending domains depend only on ui-session's public registration."
+        ],
+        [
+          381,
+          381,
+          "mechanically-enforceable",
+          "Dependency checks can ignore type-only merges but reject reverse runtime links and concrete target imports in assembly."
+        ],
+        [
+          383,
+          383,
+          "judgment",
+          "Use scoped services, sources or Slots for collaboration instead of giving ctx to UI or creating a central Runtime."
+        ],
+        [
+          389,
+          389,
+          "judgment",
+          "Assign state by consumption: authoritative domain at controllers, target-neutral derivation in Conversation, single-target projection there, and UI interaction locally."
+        ],
+        [
+          391,
+          391,
+          "judgment",
+          "Compose navigation/status from their owned sources without storing copies of the same fact or erasing request identity."
+        ],
+        [
+          393,
+          393,
+          "judgment",
+          "React in controllers, domain switches in renderer, UI history scans and target-related controller edits are ownership warning signs."
+        ],
+        [
+          397,
+          397,
+          "judgment",
+          "Publish a React-free observable in the domain owner before defining a hook."
+        ],
+        [
+          398,
+          398,
+          "code-restatement",
+          "The owning UI adapter declaration-merges the standard prop type."
+        ],
+        [
+          399,
+          399,
+          "mechanically-enforceable",
+          "Declare a fixed provide roster and verify its resolved inputs follow the actual Session binding."
+        ],
+        [
+          400,
+          400,
+          "mechanically-enforceable",
+          "Slot props derive the generated hook through PropsRuntime; component signature must not accept ctx."
+        ],
+        [
+          401,
+          401,
+          "code-restatement",
+          "Binding effect owns bound resource cleanup; plugin fiber owns registration teardown."
+        ],
+        [
+          402,
+          402,
+          "mechanically-enforceable",
+          "Tests should include missing/duplicate sources, roster replacement, binding change and cleanup."
+        ],
+        [
+          404,
+          404,
+          "judgment",
+          "Choose keyed hooks only for open key spaces, ordinary hooks for fixed sources and props for immutable values."
+        ],
+        [
+          408,
+          408,
+          "code-restatement",
+          "A target extends its own snapshot or Location-data type map."
+        ],
+        [
+          409,
+          409,
+          "code-restatement",
+          "Target Definition contributions belong in the events registry."
+        ],
+        [
+          410,
+          410,
+          "code-restatement",
+          "Target ID, builder, View and its activity rule go to the views registry."
+        ],
+        [
+          411,
+          411,
+          "code-restatement",
+          "The target exposes its selector hook via the Session source contribution."
+        ],
+        [
+          412,
+          412,
+          "judgment",
+          "Keep target UI rendering, locales and Slot contributions in the same owning package."
+        ],
+        [
+          413,
+          413,
+          "mechanically-enforceable",
+          "Unloading a target should rebuild Conversation only without restarting Session or Remote transport or altering unrelated targets."
+        ],
+        [
+          415,
+          415,
+          "judgment",
+          "Share through narrow ports/Slots where needed, not another target's snapshot or guessed fallback selection."
+        ],
+        [
+          419,
+          419,
+          "judgment",
+          "Concrete pending completion, cancellation and interruption semantics belong to the business domain."
+        ],
+        [
+          420,
+          420,
+          "code-restatement",
+          "Contribute the new pending object kind through declaration merging."
+        ],
+        [
+          421,
+          421,
+          "mechanically-enforceable",
+          "Per-domain registration and one stable composer entry are apply-time, not per request."
+        ],
+        [
+          422,
+          422,
+          "mechanically-enforceable",
+          "Resolve Session from exact Agent Context and call next when the listener cannot handle it."
+        ],
+        [
+          423,
+          423,
+          "code-restatement",
+          "Publish one object, await its result and dispose that exact object in finally."
+        ],
+        [
+          424,
+          424,
+          "mechanically-enforceable",
+          "Test concurrent keys, precedence, user cancellation, transport abort, teardown and no-Session delegation."
+        ],
+        [
+          426,
+          426,
+          "mechanically-enforceable",
+          "One pending request must not allocate new slots/state indexes or mutate Session; composer and sidebar observe the elected object."
+        ],
+        [
+          430,
+          430,
+          "judgment",
+          "Each source, contribution, listener and cache needs a named plugin or Session lifetime owner."
+        ],
+        [
+          431,
+          431,
+          "judgment",
+          "A hook should bind one React-free source rather than repeating selector forwarding through layers."
+        ],
+        [
+          432,
+          432,
+          "mechanically-enforceable",
+          "Components receive data/actions from standard or owned injection props, not hidden service handles."
+        ],
+        [
+          433,
+          433,
+          "mechanically-enforceable",
+          "Target lifecycle coverage should include absence, dynamic installation and removal."
+        ],
+        [
+          434,
+          434,
+          "mechanically-enforceable",
+          "Runtime imports should follow the controller-to-adapter-to-renderer-to-component ownership direction."
+        ],
+        [
+          435,
+          435,
+          "judgment",
+          "The earliest owner that understands a failure classifies it instead of passing carrier errors directly to business UI."
+        ],
+        [
+          439,
+          439,
+          "mechanically-enforceable",
+          "Layer-owned verification should include non-React objects/replay, UI scopes/precedence, target projections and complete or targetless application composition."
+        ],
+        [
+          443,
+          443,
+          "judgment",
+          "Retaining a Runtime compatibility façade would perpetuate bypass of domain boundaries."
+        ],
+        [
+          444,
+          444,
+          "judgment",
+          "Putting every state in Controllers would couple React and view policy to protocol ownership."
+        ],
+        [
+          445,
+          445,
+          "judgment",
+          "Exposing React hooks directly from Controllers would make observable objects unusable by non-React consumers and conflate lifecycles."
+        ],
+        [
+          446,
+          446,
+          "judgment",
+          "Embedding Conversation in SessionSnapshot burdens ordinary consumers with event folding and target rosters."
+        ],
+        [
+          447,
+          447,
+          "judgment",
+          "Independent Chat/Trajectory replay would duplicate ordering, Location and rebuild machinery."
+        ],
+        [
+          448,
+          448,
+          "judgment",
+          "Directory layering keeps core React-free without extracting a package that presently has no separate consumer."
+        ],
+        [
+          449,
+          449,
+          "judgment",
+          "Combining Workspace/Session snapshots would invent a new authority instead of composing immediate navigation decisions."
+        ],
+        [
+          450,
+          450,
+          "judgment",
+          "Data-driven standard registration prevents renderer from having to recognize all business hook names."
+        ],
+        [
+          451,
+          451,
+          "judgment",
+          "Per-request composer entries would race by registration order and redeclare slot structure."
+        ],
+        [
+          452,
+          452,
+          "judgment",
+          "Unanswered waterfall state is not durable Session business data; Remote replay restores it to domain-owned UI."
+        ],
+        [
+          453,
+          453,
+          "judgment",
+          "Context effects already give binding consumers teardown; an extra release callback would duplicate ownership."
+        ],
+        [
+          454,
+          454,
+          "judgment",
+          "Prefer ordinary children and standard sessionId props to another render-function injection channel."
+        ],
+        [
+          455,
+          455,
+          "judgment",
+          "React-free Store serves objects/tests independently; renderer owns only bound instance scope."
+        ],
+        [
+          459,
+          459,
+          "judgment",
+          "Separate state owners allow non-React reuse, locally installed targets and stable composer domains."
+        ],
+        [
+          461,
+          461,
+          "judgment",
+          "Explicit binding and fiber teardown layer independently; Session/Conversation notifications do not provide ordering guarantees to UI."
+        ],
+        [
+          463,
+          463,
+          "judgment",
+          "The tradeoff is more explicit composition work, while a targetless shell still boots and ownership and failure scope stay local."
+        ]
+      ]
+    }
+  ]
+}

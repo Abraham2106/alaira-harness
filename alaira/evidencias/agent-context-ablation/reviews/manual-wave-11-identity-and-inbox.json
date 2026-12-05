@@ -1,0 +1,448 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/simplification/2026-06-20-unify-agent-and-session-id.md",
+      "blob": "cbf88d7d7d991fc234e294172ab58f27137b9d45",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented status recorded by note tree."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Translation navigation link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "One lifecycle identity avoids impossible pairings; rationale for refusing unsupported independent IDs."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Verify ACP wire and StdIO routing to one live object and reject duplicate live ownership in fixtures."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "One creation transaction and collision behavior are owned by AgentLoop."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Session.header and derived getter are typed source."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Test single final registry identity and separate remote lifecycle namespace; preserve exact detach checks."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Test configured label differs from routing ID, exact resume-or-create, and mutually exclusive ID options."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Lifecycle event registration and paired emission are observable; separately evaluate retired subscribers."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "A stable label need not become a second live lifecycle identity."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Agent factory and Session getter own the single identity shape."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Cancellation/collision fixtures can preserve transaction ordering and exact detach semantics."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Local/fake ACP and scoped event tests distinguish child server IDs from local live ownership."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "Existing restart fixture is evidence, not the exit summary claim."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Whether listeners still exist requires current repository assessment before dropping publication."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "A multi-session actor would need a different lifecycle, not arbitrary separate IDs."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/simplification/2026-06-20-unify-agent-and-session-id.zh.md",
+      "blob": "cb3eb40da4129768897309f9a3328221f5710717",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implemented status recorded by note tree."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Translation navigation link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "One lifecycle identity avoids impossible pairings; rationale for refusing unsupported independent IDs."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Verify ACP wire and StdIO routing to one live object and reject duplicate live ownership in fixtures."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "One creation transaction and collision behavior are owned by AgentLoop."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Session.header and derived getter are typed source."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Test single final registry identity and separate remote lifecycle namespace; preserve exact detach checks."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Test configured label differs from routing ID, exact resume-or-create, and mutually exclusive ID options."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Lifecycle event registration and paired emission are observable; separately evaluate retired subscribers."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "A stable label need not become a second live lifecycle identity."
+        ],
+        [
+          31,
+          31,
+          "code-restatement",
+          "Agent factory and Session getter own the single identity shape."
+        ],
+        [
+          32,
+          32,
+          "mechanically-enforceable",
+          "Cancellation/collision fixtures can preserve transaction ordering and exact detach semantics."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Local/fake ACP and scoped event tests distinguish child server IDs from local live ownership."
+        ],
+        [
+          34,
+          34,
+          "code-restatement",
+          "Existing restart fixture is evidence, not the exit summary claim."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Whether listeners still exist requires current repository assessment before dropping publication."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "A multi-session actor would need a different lifecycle, not arbitrary separate IDs."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/simplification/2026-07-17-one-send-one-turn.md",
+      "blob": "a2e89a7af1b372ab836ee4c7092f4f804192527d",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Note tree implementation marker."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Translation navigation link."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Simultaneous two-send fixture can reproduce and reject silent batching."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Property test groupings independent of call stack and microtask ordering."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Replay test checks one claim, balanced boundaries and visibility of prior result."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test at most one ordinary turn per send and that pre-start cancellation can skip one."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Event fixture verifies deep-frozen message identity survives splicing and addressability ends at claim."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Delayed/rejected checkpoint fixture verifies release ordering but does not mark failed persistence durable."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Test blocked pre-step closes a balanced no-step turn without entering rejected messages."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Differentiate idle versus active steering and assign post-claim arrivals to next boundary."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Test inject alone does not wake; cancel clears own unstarted queues and status remains agent-wide."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Predictability versus fewer model calls is a design tradeoff; any batching should be opt-in with evidence."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Actual concurrency tests supersede this coverage inventory."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Built stdio test is authoritative evidence, not coverage prose."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Existing failing and delayed checkpoint probes express ordering quantitatively."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Existing failure cases document transition coverage better than summaries."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Steering/injection tests are authoritative for those mode distinctions."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Exercise separate handles and queue cancellation through observable inbox state and ordered turns."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Whether extra calls and backlog are acceptable depends on deployment load and chosen latency tradeoff."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/simplification/2026-07-17-one-send-one-turn.zh.md",
+      "blob": "e9cf36b825e835fc5b991177c60f5ae7e541e64b",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Note tree implementation marker."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Translation navigation link."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Simultaneous two-send fixture can reproduce and reject silent batching."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Property test groupings independent of call stack and microtask ordering."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Replay test checks one claim, balanced boundaries and visibility of prior result."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Test at most one ordinary turn per send and that pre-start cancellation can skip one."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Event fixture verifies deep-frozen message identity survives splicing and addressability ends at claim."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Delayed/rejected checkpoint fixture verifies release ordering but does not mark failed persistence durable."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Test blocked pre-step closes a balanced no-step turn without entering rejected messages."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Differentiate idle versus active steering and assign post-claim arrivals to next boundary."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Test inject alone does not wake; cancel clears own unstarted queues and status remains agent-wide."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Predictability versus fewer model calls is a design tradeoff; any batching should be opt-in with evidence."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Actual concurrency tests supersede this coverage inventory."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Built stdio test is authoritative evidence, not coverage prose."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Existing failing and delayed checkpoint probes express ordering quantitatively."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Existing failure cases document transition coverage better than summaries."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Steering/injection tests are authoritative for those mode distinctions."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Exercise separate handles and queue cancellation through observable inbox state and ordered turns."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Whether extra calls and backlog are acceptable depends on deployment load and chosen latency tradeoff."
+        ]
+      ]
+    }
+  ]
+}

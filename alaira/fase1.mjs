@@ -6,6 +6,19 @@ import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 
 const nodeVersion = '24.22.1'
+const modes = ['validate', 'run', 'report']
+const usage = 'Uso: node alaira/fase1.mjs <' + modes.join('|') + '> [--probe] [--run-id ID]'
+function printHelp() {
+  console.log([
+    usage,
+    'Node requerido para la ejecución: ' + nodeVersion,
+    'validate  Comprueba la configuración sin arrancar el modelo.',
+    'run --probe  Ejecuta con el proveedor sintético sin clave.',
+    'run  Ejecuta únicamente con autorización y OPENROUTER_API_KEY en el entorno.',
+    'report  Regenera los informes a partir de evidencia guardada.',
+    '--run-id ID  Usa otra identidad si cambia la configuración, el catálogo o el runtime.',
+  ].join('\n'))
+}
 const location = import.meta.dirname
 const root = resolve(process.env.ALAIRA_ROOT || join(location, '..'))
 const core = join(root, 'alaira-core')
@@ -59,12 +72,13 @@ async function prepareNative(env) {
 }
 
 async function main() {
+  if (process.argv.length === 3 && process.argv[2] === '--help') return printHelp()
   const { values, positionals } = parseArgs({
     options: { 'run-id': { type: 'string' }, probe: { type: 'boolean' } }, allowPositionals: true,
   })
   const [mode = 'validate', ...extra] = positionals
-  if (extra.length || !['validate', 'run', 'report'].includes(mode)) {
-    throw new Error('Uso: node alaira/fase1.mjs <validate|run|report> [--probe] [--run-id ID]')
+  if (extra.length || !modes.includes(mode)) {
+    throw new Error(usage)
   }
   if (process.versions.node !== nodeVersion) {
     throw new Error('Usá Node ' + nodeVersion + '; la terminal está usando ' + process.versions.node + '.')

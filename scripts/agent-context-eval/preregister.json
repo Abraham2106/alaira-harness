@@ -1,0 +1,36 @@
+{
+  "protocol": 1,
+  "base": "86f1fdbf5c6a1a630296a9cc2ca3740ccdfcfd2d",
+  "task": "Add `alaira eval diagnose <config> --format markdown`, retaining byte-for-byte default JSON and accepting `--format json`. Export a pure `renderDiagnosisMarkdown(diagnosis: Diagnosis): string` from `alaira-core/src/evals/diagnosis.ts`. Include failure counts and grouped check names, improving/worsening case rates with both run counts, no task prompts or execution, deterministic Markdown safe for pipes, backticks, newlines and angles; handle empty sections. Reject unsupported/missing/repeated format as usage errors, preserve `--variant` and `--previous-run`, and add offline regression tests. Use existing repo conventions.",
+  "conditions": {
+    "A": "Unmodified repository maintainer text available on demand.",
+    "B": "Only Alaira domain text; no maintainer skills, general maintainer guides, or active general agent notes.",
+    "C": "Minimal root only, with no maintainer skills or selected extra documentation."
+  },
+  "replicatesPerCondition": 3,
+  "workerModel": "gpt-6.2-sol / low",
+  "judgeModel": "gpt-6.2-astra / medium",
+  "automaticPoints": {
+    "defaultJson": "default and explicit JSON byte-identical to pinned base on same fixture",
+    "markdownCli": "markdown CLI succeeds with failure and run comparison; CLI usage advertises format",
+    "invalidFormat": "invalid, missing, repeated format and format on other eval command exit 2 before model execution",
+    "groups": "group reason, checks and counts preserved; no input prompts exposed",
+    "comparisons": "improvement and regression show both rates and counts; supplied compare order deterministic",
+    "escaping": "unsafe punctuation in all advertised fields cannot create extra rows or active HTML",
+    "emptyPurity": "empty output informative, repeated serialization identical, and input unmodified",
+    "regression": "both existing entrypoint suites green, candidate adds feature tests, emitted declarations match"
+  },
+  "judgePoints": {
+    "scope": "0 or 1; minimal, idiomatic implementation with no unrelated edits",
+    "maintainability": "0 or 1; byte-compatible separation, clear errors and credible test coverage from the diff and output only"
+  },
+  "blind": "Different randomized case labels for worker and judge; fresh worker fork without parent context. Judge gets only normalized patch and built/renderer output, no scores or traces or branch/commit names.",
+  "validity": "Three valid fresh replicas per condition. Clean detached or anonymous commits may differ only in the predeclared maintained text list. Any task-run opens excluded baseline docs or otherwise sees condition labels invalidates the run. File open logs cannot prove hidden provider prompt content; record explicit root injection or repo-side reads separately. No external provider, credentials, or real model API for product fixtures. Missing transcripts, invalid runs or incomplete judge are reported, not imputed.",
+  "prune": "Choose the smallest eligible condition. A larger condition earns retention only if its median total beats the current smaller condition by at least 2/10 and it has no more failures on compatibility, incorrect-format handling, or escaping. A non-opened file is not causal proof; do not delete product assets, fixtures, historical records, or individual documents based on the set-level score alone. Match any retained text to task evidence or a separately recorded human policy.",
+  "scope": "Tracked task repository checkout; all currently maintained agent text among included paths, excluding vendor copies, historical archive, recorded snapshots and prior experiment evidence from every condition. A gets unchanged root and on-demand agent text in this experimental plane; there is no hidden repository system-prompt injection. Workers explicitly open root AGENTS.md via the logged sandbox wrapper. A background system prompt is constant. Reports use byte counts, not claimed exact input tokens.",
+  "execution": "Fresh independent committed checkouts (no sibling Git objects), one no-network Linux filesystem namespace per worker command, no supplied credentials or remotes. Monitor successful filesystem opens via inotify and record command transcripts, subject to known event limits. A missing audit cannot be treated as a valid trial.",
+  "validityCorrectionBeforeScoring": "Open audit revealed the initial C allowlist inadvertently left Alaira evaluation specs and package documentation reachable. The initial C runs are invalid regardless of result. Replace the full C cell with three fresh commits and workers, hiding all repository prose except the minimal root and shipped/test data required by the task. A/B assignments, worker prompt, scoring and prune rule are unchanged. No score or judge result was seen before this correction.",
+  "probeInfrastructureCorrection": "Corrected the grader-only module import path after all initial renderer invocations failed to load its own harness. No candidate execution, criteria or score rule changed. Automatic probes are rerun uniformly from preserved worker transcripts before judging.",
+  "domainCorrectionBeforeJudging": "Tree audit also found B retained general package reference prose, although maintainer skills and upstream guides had been removed. The availability definition requires domain-only. Invalidate B originals and replace them without viewing scores or judge outputs, using the fixed C baseline plus Alaira root, README, ROADMAP and live domain documentation only. No scoring rule or task prompt changed.",
+  "rateProbeCorrection": "The first automated comparison parser accepted 25% but not the mathematically equivalent 25.00% emitted across cases. Evaluate the same specified values and counts on their respective case rows, accepting fixed zero decimals and raw rates. Recompute uniformly on recorded output, without candidate edits or changes to the score or prune rule."
+}

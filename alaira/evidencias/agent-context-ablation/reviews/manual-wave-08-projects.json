@@ -1,0 +1,2260 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/forge.md",
+      "blob": "9899a67cd2a6ff0c886cb79847c90680f7f7ec68",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Verify the Simplified Chinese counterpart link."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The distinction between cross-host change request access and provider-specific implementations guides placement; type and auth contracts can be checked separately."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Register overlapping hosts and verify atomic refusal and deterministic repository/reference resolution."
+        ],
+        [
+          11,
+          23,
+          "code-restatement",
+          "ForgeRepository's provider, host and namespace fields are source types."
+        ],
+        [
+          25,
+          33,
+          "code-restatement",
+          "ChangeRequestRef pairs repository and host number in source."
+        ],
+        [
+          35,
+          38,
+          "code-restatement",
+          "ChangeRequestKey brand mirrors canonical identity type."
+        ],
+        [
+          40,
+          204,
+          "code-restatement",
+          "ForgeProvider method inventory mirrors source; implement fake providers to verify behavioral and cancellation contracts separately."
+        ],
+        [
+          206,
+          206,
+          "mechanically-enforceable",
+          "Probe replacement preserving family identity, changed host list, and in-flight disposal."
+        ],
+        [
+          208,
+          226,
+          "code-restatement",
+          "Registration handle's dispose and replace methods mirror source shape."
+        ],
+        [
+          228,
+          242,
+          "code-restatement",
+          "ForgeCommit mirrors revision, parent and display metadata from source."
+        ],
+        [
+          244,
+          254,
+          "code-restatement",
+          "The head-bound commit list and truncation marker are source-defined."
+        ],
+        [
+          256,
+          256,
+          "mechanically-enforceable",
+          "Test commit picker only when both provider commit and comparison operations exist."
+        ],
+        [
+          258,
+          268,
+          "code-restatement",
+          "ForgeReadiness's three named cases and message are typed in source."
+        ],
+        [
+          270,
+          270,
+          "mechanically-enforceable",
+          "Verify label/noun reflect registered provider metadata after replacement."
+        ],
+        [
+          272,
+          275,
+          "code-restatement",
+          "Pull/merge request nouns are source enum values."
+        ],
+        [
+          277,
+          287,
+          "code-restatement",
+          "ForgeDescription reproduces family identity and reader labels."
+        ],
+        [
+          291,
+          291,
+          "mechanically-enforceable",
+          "Use fake timers to assert shared polling, snapshot precedence and in-flight request bounds."
+        ],
+        [
+          293,
+          296,
+          "code-restatement",
+          "ChangeRequestState copies lifecycle literals from source."
+        ],
+        [
+          298,
+          301,
+          "code-restatement",
+          "CheckState copies normalized outcome union."
+        ],
+        [
+          303,
+          324,
+          "code-restatement",
+          "Status check metadata and grouping fields already belong to ChangeRequestCheck."
+        ],
+        [
+          326,
+          329,
+          "code-restatement",
+          "ChecksRollup is source-defined."
+        ],
+        [
+          331,
+          334,
+          "code-restatement",
+          "Mergeability's conflict and unknown distinctions already appear in the type."
+        ],
+        [
+          336,
+          339,
+          "code-restatement",
+          "ReviewDecision aggregate outcomes restate the source union."
+        ],
+        [
+          341,
+          420,
+          "code-restatement",
+          "The snapshot field inventory mirrors the source, including lifecycle, head and merge readiness."
+        ],
+        [
+          422,
+          437,
+          "code-restatement",
+          "ForgeFailure mixes stable read classifications and diagnostic fields in the source contract."
+        ],
+        [
+          439,
+          453,
+          "code-restatement",
+          "ChangeRequestUpdate mirrors canonical key/time and payload versus failure."
+        ],
+        [
+          455,
+          461,
+          "code-restatement",
+          "Snapshot polling callback shape repeats the source type."
+        ],
+        [
+          463,
+          471,
+          "code-restatement",
+          "Brief is a source type selection of snapshot fields."
+        ],
+        [
+          473,
+          487,
+          "code-restatement",
+          "Brief polling update mirrors key/time and brief/failure cases."
+        ],
+        [
+          489,
+          495,
+          "code-restatement",
+          "Brief update listener's single callback argument is source-defined."
+        ],
+        [
+          497,
+          509,
+          "code-restatement",
+          "Watch options age threshold mirrors typed API; timing should come from tests."
+        ],
+        [
+          511,
+          520,
+          "code-restatement",
+          "Known brief state fields are already declared; merged suppression needs tests."
+        ],
+        [
+          524,
+          524,
+          "mechanically-enforceable",
+          "Assert exact authorized head, host refusal outcome and refresh; advertised readiness or credentials never substitutes for approval."
+        ],
+        [
+          526,
+          534,
+          "code-restatement",
+          "MergeRequest shape already requires method and expected head."
+        ],
+        [
+          536,
+          536,
+          "mechanically-enforceable",
+          "Test enabling requires offered method and expected head and disabling is separate; authorization to schedule auto-merge is its own decision."
+        ],
+        [
+          538,
+          552,
+          "code-restatement",
+          "Auto-merge snapshot enabled state and owner metadata mirror source."
+        ],
+        [
+          554,
+          560,
+          "code-restatement",
+          "AutoMergeRequest is source-defined discriminated enable/disable shape."
+        ],
+        [
+          562,
+          575,
+          "code-restatement",
+          "ForgeActionFailure codes distinguish stale, rejected and uncertain outcomes in source."
+        ],
+        [
+          577,
+          577,
+          "mechanically-enforceable",
+          "Record accepted/rejected/uncertain writes with fake host and never retry an unknown outcome without reconciliation."
+        ],
+        [
+          579,
+          588,
+          "code-restatement",
+          "Inline comment path, side/range and body mirror source."
+        ],
+        [
+          590,
+          599,
+          "code-restatement",
+          "ReviewRequest comment-versus-completed union and head match are source type fields."
+        ],
+        [
+          601,
+          606,
+          "code-restatement",
+          "ForgeReviewResult reproduces success URL versus review failure variants."
+        ],
+        [
+          610,
+          610,
+          "mechanically-enforceable",
+          "Probe head mismatch, unsupported provider and polling refresh without serving stale review data."
+        ],
+        [
+          612,
+          615,
+          "code-restatement",
+          "Thread id brand restates source identity."
+        ],
+        [
+          617,
+          620,
+          "code-restatement",
+          "Comment id brand restates source identity."
+        ],
+        [
+          622,
+          635,
+          "code-restatement",
+          "ForgeAnchor mirrors commit and old/new line coordinates."
+        ],
+        [
+          637,
+          647,
+          "code-restatement",
+          "Review comment author source shape includes login, optional avatar and bot flag."
+        ],
+        [
+          649,
+          669,
+          "code-restatement",
+          "Comment record fields are source-owned; sanitization needs its own rendering fixture."
+        ],
+        [
+          671,
+          708,
+          "code-restatement",
+          "Thread snapshot fields including original/current anchors mirror source declaration."
+        ],
+        [
+          710,
+          734,
+          "code-restatement",
+          "Review data's head, viewer and scoped threads repeat source structure."
+        ],
+        [
+          736,
+          736,
+          "mechanically-enforceable",
+          "Test permission-bound review writes against current head and pending-review isolation, including explicit unsupported outcomes."
+        ],
+        [
+          738,
+          741,
+          "code-restatement",
+          "ForgeReviewId is declared as a source brand."
+        ],
+        [
+          743,
+          751,
+          "code-restatement",
+          "Private pending review id and comment count mirror source."
+        ],
+        [
+          753,
+          756,
+          "code-restatement",
+          "Submitted review verdict union is source-owned."
+        ],
+        [
+          758,
+          779,
+          "code-restatement",
+          "Review write variants are already in the typed request; test pending/immediate semantics separately."
+        ],
+        [
+          781,
+          786,
+          "code-restatement",
+          "ForgeReviewWriteResult is the source success/failure discriminator."
+        ],
+        [
+          790,
+          790,
+          "mechanically-enforceable",
+          "Check overview projections and use stale mock head for checked writes; permission indicators are not authorization to act."
+        ],
+        [
+          792,
+          795,
+          "code-restatement",
+          "Check identifier brand is source-defined."
+        ],
+        [
+          797,
+          800,
+          "code-restatement",
+          "BranchUpdateMethod reproduces merge/rebase literals."
+        ],
+        [
+          802,
+          805,
+          "code-restatement",
+          "Latest review verdict vocabulary is typed in source."
+        ],
+        [
+          807,
+          825,
+          "code-restatement",
+          "Reviewer type owns user/bot/team and identity/display fields."
+        ],
+        [
+          827,
+          841,
+          "code-restatement",
+          "Linked closing issue's repo, number and state are typed in source."
+        ],
+        [
+          843,
+          849,
+          "code-restatement",
+          "Rerun request's exact head is source-defined."
+        ],
+        [
+          851,
+          857,
+          "code-restatement",
+          "Reviewer addition request uses declared kind/login identities."
+        ],
+        [
+          859,
+          871,
+          "code-restatement",
+          "Review candidate login, optional display name and avatar mirror source."
+        ],
+        [
+          873,
+          881,
+          "code-restatement",
+          "BranchUpdateRequest method/head shape already resides in source."
+        ],
+        [
+          883,
+          883,
+          "mechanically-enforceable",
+          "Assert viewed status only delegates with both provider methods and cannot mutate marks against stale heads."
+        ],
+        [
+          885,
+          891,
+          "code-restatement",
+          "Viewed/unviewed/dismissed state mirrors the source union."
+        ],
+        [
+          893,
+          903,
+          "code-restatement",
+          "ViewedFiles uses the source head/path-state mapping and truncation fields."
+        ],
+        [
+          905,
+          915,
+          "code-restatement",
+          "Viewed request contains the file, selected bool and expected head in source."
+        ],
+        [
+          919,
+          919,
+          "mechanically-enforceable",
+          "Test exclusivity across viewer lists, bounded most-recent order and supported provider host/filter combinations."
+        ],
+        [
+          921,
+          921,
+          "mechanically-enforceable",
+          "Use inert Markdown fixtures to verify safe rendering and expiry-triggered refresh of host-issued image references."
+        ],
+        [
+          923,
+          930,
+          "code-restatement",
+          "Viewer filter names are source-defined, not separate UI vocabulary."
+        ],
+        [
+          932,
+          942,
+          "code-restatement",
+          "Viewer capability hosts, filters and limits already belong to source."
+        ],
+        [
+          944,
+          950,
+          "code-restatement",
+          "Viewer source extends capability with the forge id in source."
+        ],
+        [
+          952,
+          964,
+          "code-restatement",
+          "Viewer query's target host, filter and limits are typed in source."
+        ],
+        [
+          966,
+          974,
+          "code-restatement",
+          "Viewer review verdict and reviewed revision mirror source shape."
+        ],
+        [
+          976,
+          1005,
+          "code-restatement",
+          "ChangeRequestSummary's list-only state fields already live in source."
+        ],
+        [
+          1007,
+          1017,
+          "code-restatement",
+          "ForgeViewerList mirrors viewer identity, ordered page and host count metadata."
+        ],
+        [
+          1019,
+          1038,
+          "code-restatement",
+          "Description body, labels and issued image references are source fields; security requires rendering tests."
+        ],
+        [
+          1040,
+          1048,
+          "code-restatement",
+          "ChangeRequestLabel's name and color are source-defined."
+        ],
+        [
+          1052,
+          1052,
+          "mechanically-enforceable",
+          "Probe chronological order, retention bounds and confirmed comment-triggered polling; no retry of ambiguous publication."
+        ],
+        [
+          1054,
+          1085,
+          "code-restatement",
+          "Activity item variants and common event metadata reproduce the source union."
+        ],
+        [
+          1087,
+          1097,
+          "code-restatement",
+          "Activity payload contains entries and truncation/host context fields declared in source."
+        ],
+        [
+          1101,
+          1101,
+          "mechanically-enforceable",
+          "Replay disposable log fixtures to verify provider rule and discovery projection without causing any shell or network side effect."
+        ],
+        [
+          1103,
+          1111,
+          "code-restatement",
+          "BindingOrigin enum derives from source projection types."
+        ],
+        [
+          1113,
+          1124,
+          "code-restatement",
+          "BindingRecord's track/dismiss/discover/reference variants and URL shape are source-defined."
+        ],
+        [
+          1126,
+          1138,
+          "code-restatement",
+          "SessionChangeRequest binding data and optional resolved reference reproduce source."
+        ],
+        [
+          1140,
+          1146,
+          "code-restatement",
+          "Session listener's complete ordered binding list is source-defined."
+        ],
+        [
+          1148,
+          1148,
+          "mechanically-enforceable",
+          "Test provider command rule registration and replay determinism; confirm delegated package link target."
+        ],
+        [
+          1150,
+          1186,
+          "code-restatement",
+          "ForgeCommandRules type owns supported command groups and deterministic selection seam."
+        ],
+        [
+          1188,
+          1201,
+          "code-restatement",
+          "ForgeCommandGroup's subcommand and option parsing tables are typed in source."
+        ],
+        [
+          1203,
+          1215,
+          "code-restatement",
+          "ForgeCommandArguments mirror group kind, subcommands and operand/options data."
+        ],
+        [
+          1217,
+          1224,
+          "mechanically-enforceable",
+          "Use stubbed lookup resolver to assert replay never executes commands and only permitted read intents can be resolved."
+        ],
+        [
+          1228,
+          1228,
+          "mechanically-enforceable",
+          "Test permission-scoped checkout inspection and readiness using fake execution-world/provider, and ensure rapid status changes leave stable panel bindings."
+        ],
+        [
+          1230,
+          1242,
+          "code-restatement",
+          "Checkout root, branch/link and revision fields already belong to ForgeCheckout."
+        ],
+        [
+          1244,
+          1255,
+          "code-restatement",
+          "Checkout inspection state reproduces pending/none/error/available variants."
+        ],
+        [
+          1257,
+          1274,
+          "code-restatement",
+          "Session worktree shape and requested base metadata mirror source."
+        ],
+        [
+          1277,
+          1293,
+          "code-restatement",
+          "WorktreeRecord is the source durable action union."
+        ],
+        [
+          1295,
+          1306,
+          "code-restatement",
+          "Open worktree request base and name fields are typed in source."
+        ],
+        [
+          1308,
+          1317,
+          "code-restatement",
+          "Worktree blocker reasons are source literals; path-write denial remains a behavioral check."
+        ],
+        [
+          1319,
+          1340,
+          "code-restatement",
+          "Creation phase and branch/base metadata mirror source shape."
+        ],
+        [
+          1342,
+          1348,
+          "code-restatement",
+          "Restoration's prepare/checkout progress union is source-owned."
+        ],
+        [
+          1350,
+          1366,
+          "code-restatement",
+          "Failure shape already captures branch/base, fetch and diagnostics."
+        ],
+        [
+          1368,
+          1375,
+          "code-restatement",
+          "Waiting state creation/restoration union is source-defined."
+        ],
+        [
+          1377,
+          1383,
+          "code-restatement",
+          "Missing worktree branch existence or unknown is source shape."
+        ],
+        [
+          1385,
+          1416,
+          "code-restatement",
+          "Panel worktree state inventory is declared in source; editability requires lifecycle tests."
+        ],
+        [
+          1418,
+          1431,
+          "code-restatement",
+          "Panel change request's provider description and retained snapshot fields repeat source."
+        ],
+        [
+          1433,
+          1454,
+          "code-restatement",
+          "Panel state fields are already covered by the typed remote contract."
+        ],
+        [
+          1456,
+          1471,
+          "code-restatement",
+          "Candidate base groups and selected/current branch are source result fields."
+        ],
+        [
+          1473,
+          1479,
+          "code-restatement",
+          "A remote default branch identifies its remote in the source type."
+        ],
+        [
+          1481,
+          1491,
+          "code-restatement",
+          "Remote branch grouping and repository display identity are source fields."
+        ],
+        [
+          1493,
+          1493,
+          "mechanically-enforceable",
+          "Assert Session list baseline and deltas stay restricted by each caller's authorized Sessions, including loaded and cached records."
+        ],
+        [
+          1495,
+          1506,
+          "code-restatement",
+          "List state mirrors selected snapshot fields plus host number."
+        ],
+        [
+          1508,
+          1517,
+          "code-restatement",
+          "Baseline/change frame discriminator already in the source type."
+        ],
+        [
+          1519,
+          1519,
+          "mechanically-enforceable",
+          "local-diff and patch-cache suites can assert selected dataset, exact comparison head, parse shape and bounds."
+        ],
+        [
+          1521,
+          1521,
+          "mechanically-enforceable",
+          "review-cache.host.spec.ts is the seam for head constraints, bounded cache and fresh unsupported/stale outcomes."
+        ],
+        [
+          1523,
+          1523,
+          "mechanically-enforceable",
+          "host-viewed and controller tests can probe bound target, current head and unsupported/read distinctions without exercising external writes."
+        ],
+        [
+          1525,
+          1525,
+          "mechanically-enforceable",
+          "Validate review write inputs and discard affected in-flight cache entries after any settled provider outcome."
+        ],
+        [
+          1527,
+          1538,
+          "code-restatement",
+          "Commit range's oldest-to-newest endpoints already appear in source."
+        ],
+        [
+          1540,
+          1540,
+          "mechanically-enforceable",
+          "local-head and local-diff-safety fixtures can verify recognized repository and canonical worktree selection fail closed."
+        ],
+        [
+          1542,
+          1542,
+          "mechanically-enforceable",
+          "Test base exclusion, original checkout versus selected head and linked worktree metadata."
+        ],
+        [
+          1544,
+          1567,
+          "code-restatement",
+          "ForgeLocalScope selector variants and optional project refs are declared in source."
+        ],
+        [
+          1569,
+          1582,
+          "code-restatement",
+          "The selectable base branch exposes full ref, display name and optional directory in source."
+        ],
+        [
+          1584,
+          1595,
+          "code-restatement",
+          "Automatic base and fork-point flag restate typed result."
+        ],
+        [
+          1597,
+          1607,
+          "code-restatement",
+          "ForgeBaseBranches includes automatic and sorted/limited lists in the source result."
+        ],
+        [
+          1609,
+          1623,
+          "code-restatement",
+          "Hunk start/count and lines are source structure fields."
+        ],
+        [
+          1625,
+          1628,
+          "code-restatement",
+          "Diff status literals mirror source union."
+        ],
+        [
+          1630,
+          1637,
+          "mechanically-enforceable",
+          "layers.host.spec.ts is the seam for attributes/heuristic precedence and unclassified implementation fallback."
+        ],
+        [
+          1639,
+          1670,
+          "code-restatement",
+          "ForgeDiffFile metadata and content representation are source-owned."
+        ],
+        [
+          1672,
+          1687,
+          "code-restatement",
+          "The local diff result file list, base and omitted counts are source fields."
+        ],
+        [
+          1689,
+          1689,
+          "mechanically-enforceable",
+          "local-write.host.spec.ts can verify exact user-approved scope, stale digests and rollback boundaries. Do not infer user consent from button visibility or broad runtime capability."
+        ],
+        [
+          1691,
+          1699,
+          "code-restatement",
+          "Local write file path and observed digest are existing source fields."
+        ],
+        [
+          1701,
+          1719,
+          "code-restatement",
+          "The whole-file write operation union is typed; actual authorization and extent require independent tests."
+        ],
+        [
+          1721,
+          1730,
+          "code-restatement",
+          "Optional undo tree identity mirrors source result."
+        ],
+        [
+          1732,
+          1747,
+          "code-restatement",
+          "Change request diff's head, ordered files and extra-commit flags are declared in source."
+        ],
+        [
+          1749,
+          1759,
+          "code-restatement",
+          "Local commit list shape repeats head, ordered entries and truncation fields."
+        ],
+        [
+          1761,
+          1773,
+          "code-restatement",
+          "Changed file stats mirror path/additions/deletions/binary source type."
+        ],
+        [
+          1775,
+          1783,
+          "code-restatement",
+          "Local changes summary's base and bounded file stats already belong to source."
+        ],
+        [
+          1787,
+          1787,
+          "mechanically-enforceable",
+          "Verify URL lookup targets the intended host/repository and read versus write authorization remains separate from Session-binding presence."
+        ],
+        [
+          1789,
+          1789,
+          "mechanically-enforceable",
+          "Model blank Session first inbox admission and assert binding arises only once the user begins work."
+        ],
+        [
+          1791,
+          1791,
+          "mechanically-enforceable",
+          "Preserve extension-api link fragment."
+        ],
+        [
+          1795,
+          1795,
+          "judgment",
+          "Compatibility commitment for an experimental extension surface requires maintainer judgment; ABI snapshots can detect concrete removed fields."
+        ],
+        [
+          1797,
+          1797,
+          "code-restatement",
+          "The extension point owner table heading is presentation."
+        ],
+        [
+          1798,
+          1798,
+          "code-restatement",
+          "Table alignment marks are formatting."
+        ],
+        [
+          1799,
+          1799,
+          "code-restatement",
+          "Review data provider/consumer structure follows ctx.forge and typed events."
+        ],
+        [
+          1800,
+          1800,
+          "code-restatement",
+          "Lens registration and changesLens consumption are source entry points."
+        ],
+        [
+          1801,
+          1801,
+          "code-restatement",
+          "ForgeChanges is the client-owned typed opening/annotation seam."
+        ],
+        [
+          1802,
+          1802,
+          "code-restatement",
+          "Named slot list can be derived from SlotMap and source registration."
+        ],
+        [
+          1803,
+          1803,
+          "code-restatement",
+          "Projection and service ownership are available in the Session bindings and panel package registrations."
+        ],
+        [
+          1805,
+          1805,
+          "mechanically-enforceable",
+          "Assert only confirmed review writes trigger revision invalidation and open readers refresh without manual reload."
+        ],
+        [
+          1807,
+          1816,
+          "code-restatement",
+          "ForgeReviewChange's kind and exact head are source-owned."
+        ],
+        [
+          1818,
+          1818,
+          "mechanically-enforceable",
+          "Lens integration should test intersection with file layers and tests visibility, fallback naming and no layer reassignment."
+        ],
+        [
+          1820,
+          1833,
+          "code-restatement",
+          "Lens setup id, version and classification callback mirror source type."
+        ],
+        [
+          1835,
+          1852,
+          "code-restatement",
+          "LensInput's view, files and bounded file readers are source fields; enforcement needs fixtures."
+        ],
+        [
+          1854,
+          1859,
+          "code-restatement",
+          "Lens result map of kept file paths is source-defined."
+        ],
+        [
+          1861,
+          1870,
+          "code-restatement",
+          "Optional old/new keep ranges already have a source shape."
+        ],
+        [
+          1872,
+          1872,
+          "mechanically-enforceable",
+          "Test annotation source lifecycle, stable placement/order, and typed address round trip with selected view and lens."
+        ],
+        [
+          1874,
+          1886,
+          "code-restatement",
+          "Annotation key and side/range-or-file location mirror source."
+        ],
+        [
+          1888,
+          1903,
+          "code-restatement",
+          "Annotation source id, order and observer source shape are already declared."
+        ],
+        [
+          1905,
+          1905,
+          "mechanically-enforceable",
+          "Verify generated Cordis region marker balance."
+        ],
+        [
+          1907,
+          1907,
+          "mechanically-enforceable",
+          "Preserve forge cordis-surface anchor."
+        ],
+        [
+          1911,
+          1911,
+          "code-restatement",
+          "Scripted Cordis generation and gate already own catalog instructions."
+        ],
+        [
+          1913,
+          1913,
+          "mechanically-enforceable",
+          "Preserve generated ctxforge service anchor."
+        ],
+        [
+          1917,
+          1917,
+          "mechanically-enforceable",
+          "Fake clocks can verify due batching, coalesced level selection and separate per-forge fetch in-flight bounds."
+        ],
+        [
+          1919,
+          2298,
+          "code-restatement",
+          "Forge registry read/watch/action API and JSDoc are generated from source; keep authorization tests external to declaration examples."
+        ],
+        [
+          2300,
+          2300,
+          "mechanically-enforceable",
+          "Verify registry implementation source path."
+        ],
+        [
+          2302,
+          2302,
+          "mechanically-enforceable",
+          "Verify generated ForgePanelController fragment."
+        ],
+        [
+          2306,
+          2306,
+          "mechanically-enforceable",
+          "Host stream fixtures can verify read scope, code-host selection, last watcher teardown and trusted worktree lifecycle without real external side effects."
+        ],
+        [
+          2308,
+          3090,
+          "code-restatement",
+          "The generated ForgePanel Remote service lists checkout, branch, worktree, diff, review and extension calls; executable interface is authoritative."
+        ],
+        [
+          3092,
+          3092,
+          "mechanically-enforceable",
+          "Verify Session, SessionId and WorktreeCleanup type links."
+        ],
+        [
+          3094,
+          3094,
+          "mechanically-enforceable",
+          "Resolve generated client-ui-forge Host implementation link."
+        ],
+        [
+          3096,
+          3096,
+          "mechanically-enforceable",
+          "Preserve forge Session registry service anchor."
+        ],
+        [
+          3100,
+          3100,
+          "mechanically-enforceable",
+          "Test deterministic binding projection and callback behavior with fake providers and nested recorded events."
+        ],
+        [
+          3102,
+          3174,
+          "code-restatement",
+          "ForgeSession registration and projection service API mirror generated signatures."
+        ],
+        [
+          3176,
+          3176,
+          "mechanically-enforceable",
+          "Verify Session type cross-link for ForgeSession."
+        ],
+        [
+          3178,
+          3178,
+          "mechanically-enforceable",
+          "Verify generated ForgeSession source link."
+        ],
+        [
+          3180,
+          3180,
+          "mechanically-enforceable",
+          "Preserve forge-events group fragment."
+        ],
+        [
+          3184,
+          3184,
+          "mechanically-enforceable",
+          "Check providers-changed parallel event fragment."
+        ],
+        [
+          3188,
+          3188,
+          "mechanically-enforceable",
+          "Test registry change committed before notification, each listener independent when another fails."
+        ],
+        [
+          3190,
+          3198,
+          "code-restatement",
+          "Provider change event signature and parallel dispatch mode are generated source."
+        ],
+        [
+          3200,
+          3200,
+          "mechanically-enforceable",
+          "Verify providers-changed event source link."
+        ],
+        [
+          3202,
+          3202,
+          "mechanically-enforceable",
+          "Preserve forge review-changed event generated fragment."
+        ],
+        [
+          3206,
+          3206,
+          "mechanically-enforceable",
+          "Probe only confirmed review changes announce; listener exceptions must not prevent other listeners."
+        ],
+        [
+          3208,
+          3218,
+          "code-restatement",
+          "Review change event carries exact ref/change and mode from the source catalog."
+        ],
+        [
+          3220,
+          3221,
+          "mechanically-enforceable",
+          "Verify final forge implementation link and closing marker."
+        ]
+      ]
+    },
+    {
+      "path": "docs/subsystems/forge.zh.md",
+      "blob": "42c6c2bc6178ce56eeb727af23271263fba59797",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Verify this locale switcher points to the English forge.md, not the Chinese document itself."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The Chinese overview names the same experimental default-off provider/consumer split and separate worktree service. It helps choose a package, but activation and authority belong to actual composition."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Contract-test canonical key case-insensitivity and overlapping host rejection together, so URL spelling differences coalesce watchers without conflating genuinely different hosts."
+        ],
+        [
+          11,
+          23,
+          "code-restatement",
+          "ForgeRepository's provider, host and namespace fields are source types."
+        ],
+        [
+          25,
+          33,
+          "code-restatement",
+          "ChangeRequestRef pairs repository and host number in source."
+        ],
+        [
+          35,
+          38,
+          "code-restatement",
+          "ChangeRequestKey brand mirrors canonical identity type."
+        ],
+        [
+          40,
+          204,
+          "code-restatement",
+          "ForgeProvider method inventory mirrors source; implement fake providers to verify behavioral and cancellation contracts separately."
+        ],
+        [
+          206,
+          206,
+          "mechanically-enforceable",
+          "Verify provider replacement accepts a changed host list for the same family and retires old calls without leaking old routing entries."
+        ],
+        [
+          208,
+          226,
+          "code-restatement",
+          "Registration handle's dispose and replace methods mirror source shape."
+        ],
+        [
+          228,
+          242,
+          "code-restatement",
+          "ForgeCommit mirrors revision, parent and display metadata from source."
+        ],
+        [
+          244,
+          254,
+          "code-restatement",
+          "The head-bound commit list and truncation marker are source-defined."
+        ],
+        [
+          256,
+          256,
+          "mechanically-enforceable",
+          "Probe a provider implementing only one of the two commit operations; Chinese text requires both before offering the picker."
+        ],
+        [
+          258,
+          268,
+          "code-restatement",
+          "ForgeReadiness's three named cases and message are typed in source."
+        ],
+        [
+          270,
+          270,
+          "mechanically-enforceable",
+          "Registration metadata should drive family label and request noun in each locale; test the registry rather than enforcing English display labels."
+        ],
+        [
+          272,
+          275,
+          "code-restatement",
+          "Pull/merge request nouns are source enum values."
+        ],
+        [
+          277,
+          287,
+          "code-restatement",
+          "ForgeDescription reproduces family identity and reader labels."
+        ],
+        [
+          291,
+          291,
+          "mechanically-enforceable",
+          "Check simultaneous brief/snapshot watchers coalesce and switch to briefs on the last full watcher leaving; cadence config can remain source-owned."
+        ],
+        [
+          293,
+          296,
+          "code-restatement",
+          "ChangeRequestState copies lifecycle literals from source."
+        ],
+        [
+          298,
+          301,
+          "code-restatement",
+          "CheckState copies normalized outcome union."
+        ],
+        [
+          303,
+          324,
+          "code-restatement",
+          "Status check metadata and grouping fields already belong to ChangeRequestCheck."
+        ],
+        [
+          326,
+          329,
+          "code-restatement",
+          "ChecksRollup is source-defined."
+        ],
+        [
+          331,
+          334,
+          "code-restatement",
+          "Mergeability's conflict and unknown distinctions already appear in the type."
+        ],
+        [
+          336,
+          339,
+          "code-restatement",
+          "ReviewDecision aggregate outcomes restate the source union."
+        ],
+        [
+          341,
+          420,
+          "code-restatement",
+          "The snapshot field inventory mirrors the source, including lifecycle, head and merge readiness."
+        ],
+        [
+          422,
+          437,
+          "code-restatement",
+          "ForgeFailure mixes stable read classifications and diagnostic fields in the source contract."
+        ],
+        [
+          439,
+          453,
+          "code-restatement",
+          "ChangeRequestUpdate mirrors canonical key/time and payload versus failure."
+        ],
+        [
+          455,
+          461,
+          "code-restatement",
+          "Snapshot polling callback shape repeats the source type."
+        ],
+        [
+          463,
+          471,
+          "code-restatement",
+          "Brief is a source type selection of snapshot fields."
+        ],
+        [
+          473,
+          487,
+          "code-restatement",
+          "Brief polling update mirrors key/time and brief/failure cases."
+        ],
+        [
+          489,
+          495,
+          "code-restatement",
+          "Brief update listener's single callback argument is source-defined."
+        ],
+        [
+          497,
+          509,
+          "code-restatement",
+          "Watch options age threshold mirrors typed API; timing should come from tests."
+        ],
+        [
+          511,
+          520,
+          "code-restatement",
+          "Known brief state fields are already declared; merged suppression needs tests."
+        ],
+        [
+          524,
+          524,
+          "mechanically-enforceable",
+          "Check draft-ready reporting and exact confirmed head for merge, typed refusal and immediate status refresh; showing a merge action does not authorize executing it."
+        ],
+        [
+          526,
+          534,
+          "code-restatement",
+          "MergeRequest shape already requires method and expected head."
+        ],
+        [
+          536,
+          536,
+          "mechanically-enforceable",
+          "Exercise available methods and expected revision on enabling, separate disabling and no provider call when the capability is absent. User approval for auto-merge is separate."
+        ],
+        [
+          538,
+          552,
+          "code-restatement",
+          "Auto-merge snapshot enabled state and owner metadata mirror source."
+        ],
+        [
+          554,
+          560,
+          "code-restatement",
+          "AutoMergeRequest is source-defined discriminated enable/disable shape."
+        ],
+        [
+          562,
+          575,
+          "code-restatement",
+          "ForgeActionFailure codes distinguish stale, rejected and uncertain outcomes in source."
+        ],
+        [
+          577,
+          577,
+          "mechanically-enforceable",
+          "Test unsupported and unknown review result handling and the distinction between published comments and pending-review writes."
+        ],
+        [
+          579,
+          588,
+          "code-restatement",
+          "Inline comment path, side/range and body mirror source."
+        ],
+        [
+          590,
+          599,
+          "code-restatement",
+          "ReviewRequest comment-versus-completed union and head match are source type fields."
+        ],
+        [
+          601,
+          606,
+          "code-restatement",
+          "ForgeReviewResult reproduces success URL versus review failure variants."
+        ],
+        [
+          610,
+          610,
+          "mechanically-enforceable",
+          "Validate exact-head reads, old anchor versus current/orphan display and refresh on stale data using fake provider responses."
+        ],
+        [
+          612,
+          615,
+          "code-restatement",
+          "Thread id brand restates source identity."
+        ],
+        [
+          617,
+          620,
+          "code-restatement",
+          "Comment id brand restates source identity."
+        ],
+        [
+          622,
+          635,
+          "code-restatement",
+          "ForgeAnchor mirrors commit and old/new line coordinates."
+        ],
+        [
+          637,
+          647,
+          "code-restatement",
+          "Review comment author source shape includes login, optional avatar and bot flag."
+        ],
+        [
+          649,
+          669,
+          "code-restatement",
+          "Comment record fields are source-owned; sanitization needs its own rendering fixture."
+        ],
+        [
+          671,
+          708,
+          "code-restatement",
+          "Thread snapshot fields including original/current anchors mirror source declaration."
+        ],
+        [
+          710,
+          734,
+          "code-restatement",
+          "Review data's head, viewer and scoped threads repeat source structure."
+        ],
+        [
+          736,
+          736,
+          "mechanically-enforceable",
+          "Test each authorized review mutation at the displayed revision, no side effect after stale response and no duplicate after an unconfirmed outcome."
+        ],
+        [
+          738,
+          741,
+          "code-restatement",
+          "ForgeReviewId is declared as a source brand."
+        ],
+        [
+          743,
+          751,
+          "code-restatement",
+          "Private pending review id and comment count mirror source."
+        ],
+        [
+          753,
+          756,
+          "code-restatement",
+          "Submitted review verdict union is source-owned."
+        ],
+        [
+          758,
+          779,
+          "code-restatement",
+          "Review write variants are already in the typed request; test pending/immediate semantics separately."
+        ],
+        [
+          781,
+          786,
+          "code-restatement",
+          "ForgeReviewWriteResult is the source success/failure discriminator."
+        ],
+        [
+          788,
+          788,
+          "mechanically-enforceable",
+          "Chinese-only overview-and-viewed-marks anchor must resolve; assess corresponding English fragment parity before trimming."
+        ],
+        [
+          792,
+          792,
+          "mechanically-enforceable",
+          "Read-only snapshot overview and action capability metadata should not grant action permission. Test confirmed head and stale handling, paired reviewer APIs and unknown-write reconciliation."
+        ],
+        [
+          794,
+          797,
+          "code-restatement",
+          "Check identifier brand is source-defined."
+        ],
+        [
+          799,
+          802,
+          "code-restatement",
+          "BranchUpdateMethod reproduces merge/rebase literals."
+        ],
+        [
+          804,
+          807,
+          "code-restatement",
+          "Latest review verdict vocabulary is typed in source."
+        ],
+        [
+          809,
+          827,
+          "code-restatement",
+          "Reviewer type owns user/bot/team and identity/display fields."
+        ],
+        [
+          829,
+          843,
+          "code-restatement",
+          "Linked closing issue's repo, number and state are typed in source."
+        ],
+        [
+          845,
+          851,
+          "code-restatement",
+          "Rerun request's exact head is source-defined."
+        ],
+        [
+          853,
+          859,
+          "code-restatement",
+          "Reviewer addition request uses declared kind/login identities."
+        ],
+        [
+          861,
+          873,
+          "code-restatement",
+          "Review candidate login, optional display name and avatar mirror source."
+        ],
+        [
+          875,
+          883,
+          "code-restatement",
+          "BranchUpdateRequest method/head shape already resides in source."
+        ],
+        [
+          885,
+          885,
+          "mechanically-enforceable",
+          "Check viewed-read/write capability is paired, marks may fall back locally, and stale host results trigger refresh instead of treating old marks as current."
+        ],
+        [
+          887,
+          893,
+          "code-restatement",
+          "Viewed/unviewed/dismissed state mirrors the source union."
+        ],
+        [
+          895,
+          905,
+          "code-restatement",
+          "ViewedFiles uses the source head/path-state mapping and truncation fields."
+        ],
+        [
+          907,
+          917,
+          "code-restatement",
+          "Viewed request contains the file, selected bool and expected head in source."
+        ],
+        [
+          919,
+          919,
+          "mechanically-enforceable",
+          "Chinese-only viewer-lists-and-descriptions anchor is referenced later from code review page and needs fragment-check coverage."
+        ],
+        [
+          923,
+          923,
+          "mechanically-enforceable",
+          "Verify disjoint viewer buckets, per-host count/rate-limit outcomes and independence of list versus individual request polling."
+        ],
+        [
+          925,
+          925,
+          "mechanically-enforceable",
+          "Exercise Markdown rendering without raw HTML and expired image mapping refresh using non-network fixtures."
+        ],
+        [
+          927,
+          934,
+          "code-restatement",
+          "Viewer filter names are source-defined, not separate UI vocabulary."
+        ],
+        [
+          936,
+          946,
+          "code-restatement",
+          "Viewer capability hosts, filters and limits already belong to source."
+        ],
+        [
+          948,
+          954,
+          "code-restatement",
+          "Viewer source extends capability with the forge id in source."
+        ],
+        [
+          956,
+          968,
+          "code-restatement",
+          "Viewer query's target host, filter and limits are typed in source."
+        ],
+        [
+          970,
+          978,
+          "code-restatement",
+          "Viewer review verdict and reviewed revision mirror source shape."
+        ],
+        [
+          980,
+          1009,
+          "code-restatement",
+          "ChangeRequestSummary's list-only state fields already live in source."
+        ],
+        [
+          1011,
+          1021,
+          "code-restatement",
+          "ForgeViewerList mirrors viewer identity, ordered page and host count metadata."
+        ],
+        [
+          1023,
+          1042,
+          "code-restatement",
+          "Description body, labels and issued image references are source fields; security requires rendering tests."
+        ],
+        [
+          1044,
+          1052,
+          "code-restatement",
+          "ChangeRequestLabel's name and color are source-defined."
+        ],
+        [
+          1056,
+          1056,
+          "mechanically-enforceable",
+          "Test activity chronology, recent-tail truncation, sanitized Markdown, distinctly optional provider operations and poll after authorized comment publication."
+        ],
+        [
+          1058,
+          1089,
+          "code-restatement",
+          "Activity item variants and common event metadata reproduce the source union."
+        ],
+        [
+          1091,
+          1101,
+          "code-restatement",
+          "Activity payload contains entries and truncation/host context fields declared in source."
+        ],
+        [
+          1105,
+          1105,
+          "mechanically-enforceable",
+          "Build a recorded-log replay fixture for creation/reference/discovery projections, sticky dismissal and absence of model-visible effects."
+        ],
+        [
+          1107,
+          1115,
+          "code-restatement",
+          "BindingOrigin enum derives from source projection types."
+        ],
+        [
+          1117,
+          1128,
+          "code-restatement",
+          "BindingRecord's track/dismiss/discover/reference variants and URL shape are source-defined."
+        ],
+        [
+          1130,
+          1142,
+          "code-restatement",
+          "SessionChangeRequest binding data and optional resolved reference reproduce source."
+        ],
+        [
+          1144,
+          1150,
+          "code-restatement",
+          "Session listener's complete ordered binding list is source-defined."
+        ],
+        [
+          1152,
+          1152,
+          "mechanically-enforceable",
+          "Check local delegated CLI-rule documentation anchor and deterministic registry/projection behavior separately."
+        ],
+        [
+          1154,
+          1190,
+          "code-restatement",
+          "ForgeCommandRules type owns supported command groups and deterministic selection seam."
+        ],
+        [
+          1192,
+          1205,
+          "code-restatement",
+          "ForgeCommandGroup's subcommand and option parsing tables are typed in source."
+        ],
+        [
+          1207,
+          1219,
+          "code-restatement",
+          "ForgeCommandArguments mirror group kind, subcommands and operand/options data."
+        ],
+        [
+          1221,
+          1228,
+          "mechanically-enforceable",
+          "Use stubbed lookup resolver to assert replay never executes commands and only permitted read intents can be resolved."
+        ],
+        [
+          1232,
+          1232,
+          "mechanically-enforceable",
+          "Verify follow stream is read-scoped and worktree maintenance gates queued work, including cancellation, retry, missing checkout and late first-turn request."
+        ],
+        [
+          1234,
+          1246,
+          "code-restatement",
+          "Checkout root, branch/link and revision fields already belong to ForgeCheckout."
+        ],
+        [
+          1248,
+          1259,
+          "code-restatement",
+          "Checkout inspection state reproduces pending/none/error/available variants."
+        ],
+        [
+          1261,
+          1278,
+          "code-restatement",
+          "Session worktree shape and requested base metadata mirror source."
+        ],
+        [
+          1281,
+          1297,
+          "code-restatement",
+          "WorktreeRecord is the source durable action union."
+        ],
+        [
+          1299,
+          1310,
+          "code-restatement",
+          "Open worktree request base and name fields are typed in source."
+        ],
+        [
+          1312,
+          1321,
+          "code-restatement",
+          "Worktree blocker reasons are source literals; path-write denial remains a behavioral check."
+        ],
+        [
+          1323,
+          1344,
+          "code-restatement",
+          "Creation phase and branch/base metadata mirror source shape."
+        ],
+        [
+          1346,
+          1352,
+          "code-restatement",
+          "Restoration's prepare/checkout progress union is source-owned."
+        ],
+        [
+          1354,
+          1370,
+          "code-restatement",
+          "Failure shape already captures branch/base, fetch and diagnostics."
+        ],
+        [
+          1372,
+          1379,
+          "code-restatement",
+          "Waiting state creation/restoration union is source-defined."
+        ],
+        [
+          1381,
+          1387,
+          "code-restatement",
+          "Missing worktree branch existence or unknown is source shape."
+        ],
+        [
+          1389,
+          1420,
+          "code-restatement",
+          "Panel worktree state inventory is declared in source; editability requires lifecycle tests."
+        ],
+        [
+          1422,
+          1435,
+          "code-restatement",
+          "Panel change request's provider description and retained snapshot fields repeat source."
+        ],
+        [
+          1437,
+          1458,
+          "code-restatement",
+          "Panel state fields are already covered by the typed remote contract."
+        ],
+        [
+          1460,
+          1475,
+          "code-restatement",
+          "Candidate base groups and selected/current branch are source result fields."
+        ],
+        [
+          1477,
+          1483,
+          "code-restatement",
+          "A remote default branch identifies its remote in the source type."
+        ],
+        [
+          1485,
+          1495,
+          "code-restatement",
+          "Remote branch grouping and repository display identity are source fields."
+        ],
+        [
+          1497,
+          1497,
+          "mechanically-enforceable",
+          "Test loaded and cache-backed Session binding streams retain per-caller visibility and restart status while leaving unopened Agents asleep."
+        ],
+        [
+          1499,
+          1510,
+          "code-restatement",
+          "List state mirrors selected snapshot fields plus host number."
+        ],
+        [
+          1512,
+          1521,
+          "code-restatement",
+          "Baseline/change frame discriminator already in the source type."
+        ],
+        [
+          1523,
+          1523,
+          "mechanically-enforceable",
+          "Verify local/host/range diff selection, exact head and no cache on stale mismatch; UI must wait for new status rather than applying annotations to a different patch."
+        ],
+        [
+          1525,
+          1525,
+          "mechanically-enforceable",
+          "Test review-cache key, time and fresh override plus distinct stale and unsupported Host responses."
+        ],
+        [
+          1527,
+          1527,
+          "mechanically-enforceable",
+          "Verify bound target and current head for viewed state, correct local fallback and typed unconfirmed actions independent of provider capability."
+        ],
+        [
+          1529,
+          1529,
+          "mechanically-enforceable",
+          "Check authorized write validates line/range and exact head, serializes client changes and invalidates in-flight or cached prior reads even for unknown outcomes."
+        ],
+        [
+          1531,
+          1542,
+          "code-restatement",
+          "Commit range's oldest-to-newest endpoints already appear in source."
+        ],
+        [
+          1544,
+          1544,
+          "mechanically-enforceable",
+          "Use repository selector fixtures to distinguish same-repository checked-out branches from committed-only refs, and enforce reader permissions independently of repository selection."
+        ],
+        [
+          1546,
+          1546,
+          "mechanically-enforceable",
+          "Test automatic base and omitted branch list entries, missing head, and that inspection selection cannot redirect an approved local write to another checkout."
+        ],
+        [
+          1548,
+          1571,
+          "code-restatement",
+          "ForgeLocalScope selector variants and optional project refs are declared in source."
+        ],
+        [
+          1573,
+          1586,
+          "code-restatement",
+          "The selectable base branch exposes full ref, display name and optional directory in source."
+        ],
+        [
+          1588,
+          1599,
+          "code-restatement",
+          "Automatic base and fork-point flag restate typed result."
+        ],
+        [
+          1601,
+          1611,
+          "code-restatement",
+          "ForgeBaseBranches includes automatic and sorted/limited lists in the source result."
+        ],
+        [
+          1613,
+          1627,
+          "code-restatement",
+          "Hunk start/count and lines are source structure fields."
+        ],
+        [
+          1629,
+          1632,
+          "code-restatement",
+          "Diff status literals mirror source union."
+        ],
+        [
+          1634,
+          1641,
+          "mechanically-enforceable",
+          "layers.host.spec.ts is the seam for attributes/heuristic precedence and unclassified implementation fallback."
+        ],
+        [
+          1643,
+          1674,
+          "code-restatement",
+          "ForgeDiffFile metadata and content representation are source-owned."
+        ],
+        [
+          1676,
+          1691,
+          "code-restatement",
+          "The local diff result file list, base and omitted counts are source fields."
+        ],
+        [
+          1693,
+          1693,
+          "mechanically-enforceable",
+          "Require a trusted, explicitly approved write target and exact digest. Test stale and replaced-path guards and scoped undo; translating the UI-action claim is not evidence of authenticated consent."
+        ],
+        [
+          1695,
+          1703,
+          "code-restatement",
+          "Local write file path and observed digest are existing source fields."
+        ],
+        [
+          1705,
+          1723,
+          "code-restatement",
+          "The whole-file write operation union is typed; actual authorization and extent require independent tests."
+        ],
+        [
+          1725,
+          1734,
+          "code-restatement",
+          "Optional undo tree identity mirrors source result."
+        ],
+        [
+          1736,
+          1751,
+          "code-restatement",
+          "Change request diff's head, ordered files and extra-commit flags are declared in source."
+        ],
+        [
+          1753,
+          1763,
+          "code-restatement",
+          "Local commit list shape repeats head, ordered entries and truncation fields."
+        ],
+        [
+          1765,
+          1777,
+          "code-restatement",
+          "Changed file stats mirror path/additions/deletions/binary source type."
+        ],
+        [
+          1779,
+          1787,
+          "code-restatement",
+          "Local changes summary's base and bounded file stats already belong to source."
+        ],
+        [
+          1791,
+          1791,
+          "mechanically-enforceable",
+          "Verify host-credential gate independently from URL parsing, and check list/count backoff isolation and cleanup against fake provider state."
+        ],
+        [
+          1793,
+          1793,
+          "mechanically-enforceable",
+          "Assert staged choice remains process-local and never binds an unused blank Session."
+        ],
+        [
+          1795,
+          1795,
+          "mechanically-enforceable",
+          "Preserve extension-api link fragment."
+        ],
+        [
+          1799,
+          1799,
+          "judgment",
+          "Choosing an upgrade guide for experimentally breaking semantics is a maintainer call; test extension disposers/model invisibility and compile explicit compatibility surfaces."
+        ],
+        [
+          1801,
+          1801,
+          "code-restatement",
+          "The translated extension ownership table header is presentational."
+        ],
+        [
+          1802,
+          1802,
+          "code-restatement",
+          "Table alignment marks are formatting."
+        ],
+        [
+          1803,
+          1803,
+          "code-restatement",
+          "Review data row repeats ctx.forge service/event ownership."
+        ],
+        [
+          1804,
+          1804,
+          "code-restatement",
+          "The lens row restates source registration and Remote stream ownership."
+        ],
+        [
+          1805,
+          1805,
+          "code-restatement",
+          "ForgeChanges row repeats declared client composition role."
+        ],
+        [
+          1806,
+          1806,
+          "code-restatement",
+          "The translated five-slot inventory comes from SlotMap and registrations."
+        ],
+        [
+          1807,
+          1807,
+          "code-restatement",
+          "Session projection names and owning services are already registered in source."
+        ],
+        [
+          1809,
+          1809,
+          "mechanically-enforceable",
+          "Assert provider-confirmed changes only and that revision invalidation refreshes open reviewers without manual reload."
+        ],
+        [
+          1811,
+          1820,
+          "code-restatement",
+          "ForgeReviewChange's kind and exact head are source-owned."
+        ],
+        [
+          1822,
+          1822,
+          "mechanically-enforceable",
+          "Probe selected lens combines with review layer, bounds reads/time/cache, rejects changed diffs and folds unmatched hunks; it must not add authority or move files into other layers."
+        ],
+        [
+          1824,
+          1837,
+          "code-restatement",
+          "Lens setup id, version and classification callback mirror source type."
+        ],
+        [
+          1839,
+          1856,
+          "code-restatement",
+          "LensInput's view, files and bounded file readers are source fields; enforcement needs fixtures."
+        ],
+        [
+          1858,
+          1863,
+          "code-restatement",
+          "Lens result map of kept file paths is source-defined."
+        ],
+        [
+          1865,
+          1874,
+          "code-restatement",
+          "Optional old/new keep ranges already have a source shape."
+        ],
+        [
+          1876,
+          1876,
+          "mechanically-enforceable",
+          "Test address round trip and annotation registration/order, digest/unmount visibility and alternate head panel exclusions."
+        ],
+        [
+          1878,
+          1890,
+          "code-restatement",
+          "Annotation key and side/range-or-file location mirror source."
+        ],
+        [
+          1892,
+          1907,
+          "code-restatement",
+          "Annotation source id, order and observer source shape are already declared."
+        ],
+        [
+          1909,
+          1909,
+          "mechanically-enforceable",
+          "Verify generated Cordis region marker balance."
+        ],
+        [
+          1911,
+          1911,
+          "mechanically-enforceable",
+          "Preserve forge cordis-surface anchor."
+        ],
+        [
+          1915,
+          1915,
+          "code-restatement",
+          "Scripted Cordis generation and gate already own catalog instructions."
+        ],
+        [
+          1917,
+          1917,
+          "mechanically-enforceable",
+          "Preserve generated ctxforge service anchor."
+        ],
+        [
+          1921,
+          1921,
+          "mechanically-enforceable",
+          "Verify batch sizes by provider and host, due-request coalescing and snapshot/brief transport bounds using fake time."
+        ],
+        [
+          1923,
+          2302,
+          "code-restatement",
+          "Forge registry read/watch/action API and JSDoc are generated from source; keep authorization tests external to declaration examples."
+        ],
+        [
+          2304,
+          2304,
+          "mechanically-enforceable",
+          "Verify registry implementation source path."
+        ],
+        [
+          2306,
+          2306,
+          "mechanically-enforceable",
+          "Verify generated ForgePanelController fragment."
+        ],
+        [
+          2310,
+          2310,
+          "mechanically-enforceable",
+          "Verify last-follow disposal and optional worktree service's Agent maintenance lifecycle without real repository mutation."
+        ],
+        [
+          2312,
+          3094,
+          "code-restatement",
+          "The generated ForgePanel Remote service lists checkout, branch, worktree, diff, review and extension calls; executable interface is authoritative."
+        ],
+        [
+          3096,
+          3096,
+          "mechanically-enforceable",
+          "Verify Session, SessionId and WorktreeCleanup type links."
+        ],
+        [
+          3098,
+          3098,
+          "mechanically-enforceable",
+          "Resolve generated client-ui-forge Host implementation link."
+        ],
+        [
+          3100,
+          3100,
+          "mechanically-enforceable",
+          "Preserve forge Session registry service anchor."
+        ],
+        [
+          3104,
+          3104,
+          "mechanically-enforceable",
+          "Probe command-result projection and branch discovery with registered fake providers, no action executed during replay."
+        ],
+        [
+          3106,
+          3178,
+          "code-restatement",
+          "ForgeSession registration and projection service API mirror generated signatures."
+        ],
+        [
+          3180,
+          3180,
+          "mechanically-enforceable",
+          "Verify Session type cross-link for ForgeSession."
+        ],
+        [
+          3182,
+          3182,
+          "mechanically-enforceable",
+          "Verify generated ForgeSession source link."
+        ],
+        [
+          3184,
+          3184,
+          "mechanically-enforceable",
+          "Preserve forge-events group fragment."
+        ],
+        [
+          3188,
+          3188,
+          "mechanically-enforceable",
+          "Check providers-changed parallel event fragment."
+        ],
+        [
+          3192,
+          3192,
+          "mechanically-enforceable",
+          "Test registry change committed before notification, each listener independent when another fails."
+        ],
+        [
+          3194,
+          3202,
+          "code-restatement",
+          "Provider change event signature and parallel dispatch mode are generated source."
+        ],
+        [
+          3204,
+          3204,
+          "mechanically-enforceable",
+          "Verify providers-changed event source link."
+        ],
+        [
+          3206,
+          3206,
+          "mechanically-enforceable",
+          "Preserve forge review-changed event generated fragment."
+        ],
+        [
+          3210,
+          3210,
+          "mechanically-enforceable",
+          "Probe only confirmed review changes announce; listener exceptions must not prevent other listeners."
+        ],
+        [
+          3212,
+          3222,
+          "code-restatement",
+          "Review change event carries exact ref/change and mode from the source catalog."
+        ],
+        [
+          3224,
+          3225,
+          "mechanically-enforceable",
+          "Verify final forge implementation link and closing marker."
+        ]
+      ]
+    }
+  ]
+}

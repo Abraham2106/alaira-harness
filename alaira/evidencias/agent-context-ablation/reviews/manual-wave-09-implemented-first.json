@@ -1,0 +1,568 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-11-dev-invariants-over-deep-readonly.md",
+      "blob": "8265c7980aef3771d2652f5f6a2327077feb3d3e",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Versioned note status or language navigation; keep as metadata, not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Versioned note status or language navigation; keep as metadata, not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Why immutable ownership belongs in production storage and not development instrumentation is design rationale."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Replay and persistence fixtures can verify immutable history and reject caller aliasing at the storage API."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Keep scope rationale: local value immutability alone cannot imply ordering and cross-record correctness."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Explains why compile-time readonly is not runtime ownership and why pervasive annotation was rejected."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "A minimal Session composition can verify that storage protections do not require a listener."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Use synthetic nested inputs and stateful getter fixtures to verify one detached admission snapshot and strict rejection."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Test seed and live symmetry, frozen append and observer values, old snapshots after append, and sequence reads separately."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "This is the placement rationale; composition-independent behavior can be covered by the Session contract."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Check deep detach of projections and stable previous history after ordinary request-side updates."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Historical rejected type-only alternative and cost to mutable consumers are useful rationale, not an instruction."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Alternative rejected because protection must be independent of runtime composition."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Explains why derived history alone cannot guarantee all storage entry/exit paths."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Assert exactly the same detach/freeze contract for seeded and live records before notifications."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "Duplicates the snapshot/eventAt and sequence APIs above; the deprecation belongs to migration metadata."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "A mutation-isolation probe on derived requests proves this claim without prose."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Instrument snapshot and cache reuse on controlled sizes; avoid inferring performance from immutability alone."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-11-dev-invariants-over-deep-readonly.zh.md",
+      "blob": "10077cc24b4761fde6a403d17fec28014e546717",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Versioned note status or language navigation; keep as metadata, not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Versioned note status or language navigation; keep as metadata, not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Why immutable ownership belongs in production storage and not development instrumentation is design rationale."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Replay and persistence fixtures can verify immutable history and reject caller aliasing at the storage API."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Keep scope rationale: local value immutability alone cannot imply ordering and cross-record correctness."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Explains why compile-time readonly is not runtime ownership and why pervasive annotation was rejected."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "A minimal Session composition can verify that storage protections do not require a listener."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Use synthetic nested inputs and stateful getter fixtures to verify one detached admission snapshot and strict rejection."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Test seed and live symmetry, frozen append and observer values, old snapshots after append, and sequence reads separately."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "This is the placement rationale; composition-independent behavior can be covered by the Session contract."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Check deep detach of projections and stable previous history after ordinary request-side updates."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Historical rejected type-only alternative and cost to mutable consumers are useful rationale, not an instruction."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Alternative rejected because protection must be independent of runtime composition."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Explains why derived history alone cannot guarantee all storage entry/exit paths."
+        ],
+        [
+          49,
+          49,
+          "mechanically-enforceable",
+          "Assert exactly the same detach/freeze contract for seeded and live records before notifications."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "Duplicates the snapshot/eventAt and sequence APIs above; the deprecation belongs to migration metadata."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "A mutation-isolation probe on derived requests proves this claim without prose."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Instrument snapshot and cache reuse on controlled sizes; avoid inferring performance from immutability alone."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-11-event-sourced-sessions.md",
+      "blob": "8d6a9371473b803559051f47d1fc2c4c7a92ae2a",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Versioned note status or language navigation; keep as metadata, not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Versioned note status or language navigation; keep as metadata, not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical MVP intent and why replay mattered contextualize concrete trace tests."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Replay and fork equivalence plus authoritative assembled-message projection can be tested with a fixed event fixture."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Pin synchronous observation and awaited drain relative to turn termination with an in-memory persistence adapter."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Existing ordering regression is executable; preserve probes for each causal transition and exact assembled request."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Rejected dual-source history design and divergence rationale are not useful as universal instructions."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Rationale is qualitative; do not interpret traceability as permission to export telemetry or as proof of complete replay."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Composition and package ownership are visible in the service implementation and wiring."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Check event extensions and compatibility of the persisted event format through approved local fixtures."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "The performance mitigation is an architectural choice; exact cost/coverage require benchmark and compaction parity."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-11-event-sourced-sessions.zh.md",
+      "blob": "028332a7cfd3b949ba4686c2e07f864df8734cc4",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Versioned note status or language navigation; keep as metadata, not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Versioned note status or language navigation; keep as metadata, not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical MVP intent and why replay mattered contextualize concrete trace tests."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Replay and fork equivalence plus authoritative assembled-message projection can be tested with a fixed event fixture."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Pin synchronous observation and awaited drain relative to turn termination with an in-memory persistence adapter."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Existing ordering regression is executable; preserve probes for each causal transition and exact assembled request."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Rejected dual-source history design and divergence rationale are not useful as universal instructions."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Rationale is qualitative; do not interpret traceability as permission to export telemetry or as proof of complete replay."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Composition and package ownership are visible in the service implementation and wiring."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Check event extensions and compatibility of the persisted event format through approved local fixtures."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "The performance mitigation is an architectural choice; exact cost/coverage require benchmark and compaction parity."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-13-capability-seams.md",
+      "blob": "a3d599be3d54c8101c3517fb9f62bf1d5c35b2b4",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Versioned note status or language navigation; keep as metadata, not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Versioned note status or language navigation; keep as metadata, not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "The independent rates of evolution motivate the design; a graph test cannot decide when to split a package."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Distinguish runtime service dependency from package placement; the former does not imply the latter."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Roles are a design taxonomy, not necessarily three separate packages."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "A manifest/type graph can require a concrete Service key and constrain definition dependencies for declared seams."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Provider design and the ownership link to protocol-specific implementation belong in scoped reference."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "A dependency lint can assert consumer imports point at declared service vocabulary, not provider implementation."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "A small term/style check can enforce the exact formal role capitalization in documentation."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Compare a fixed synthetic Consumer schema under two registered implementations to verify substitutability."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Whether two roles are genuinely one concern is judgment; do not turn this exception into a global package-count rule."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Glossary terminology and the canonical example should be referenced on demand, not code-generated unless definitions converge."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical rejected alternative captures a change-coupling rationale."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Distinguish composition from authorization; defer implementation detail to the trusted current design."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Preserve design rationale and tradeoff; do not duplicate it in every Agent prompt."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-06-13-capability-seams.zh.md",
+      "blob": "11bee6b2db59eae0121d81e7b5098fa60c4a9ef6",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Versioned note status or language navigation; keep as metadata, not default instructions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Versioned note status or language navigation; keep as metadata, not default instructions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "The independent rates of evolution motivate the design; a graph test cannot decide when to split a package."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Distinguish runtime service dependency from package placement; the former does not imply the latter."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Roles are a design taxonomy, not necessarily three separate packages."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "A manifest/type graph can require a concrete Service key and constrain definition dependencies for declared seams."
+        ],
+        [
+          18,
+          18,
+          "judgment",
+          "Provider design and the ownership link to protocol-specific implementation belong in scoped reference."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "A dependency lint can assert consumer imports point at declared service vocabulary, not provider implementation."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "A small term/style check can enforce the exact formal role capitalization in documentation."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Compare a fixed synthetic Consumer schema under two registered implementations to verify substitutability."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Whether two roles are genuinely one concern is judgment; do not turn this exception into a global package-count rule."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Glossary terminology and the canonical example should be referenced on demand, not code-generated unless definitions converge."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical rejected alternative captures a change-coupling rationale."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Distinguish composition from authorization; defer implementation detail to the trusted current design."
+        ],
+        [
+          38,
+          38,
+          "judgment",
+          "Preserve design rationale and tradeoff; do not duplicate it in every Agent prompt."
+        ]
+      ]
+    }
+  ]
+}

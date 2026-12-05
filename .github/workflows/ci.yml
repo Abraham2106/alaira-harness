@@ -422,6 +422,15 @@ jobs:
       - name: Compile package declarations
         run: pnpm run typecheck
 
+      - name: Check committed Alaira declarations against generated types
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$(mktemp -d)"
+          trap 'rm -rf -- "$output"' EXIT
+          pnpm exec tsc -p tsconfig.alaira-core.json --outDir "$output/types" --tsBuildInfoFile "$output/build.tsbuildinfo"
+          node alaira-core/scripts/sync-types.mjs --from="$output/types" --check
+
       - name: Run lint and duplication
         run: pnpm run check:ci:lint:contracts-ready
 

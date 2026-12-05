@@ -1,0 +1,280 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-13-ptc-output-truncation.md",
+      "blob": "cb9f11e50fa943c86ae3898cc2cca9dbced877a6",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Paired translation link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Presentation exhaustion is not transaction failure; blindly repeating may duplicate effects."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Synthetic execution verifies ordered bounded record, continued work, failure kind, value integrity and cancellation."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Explicit partial supersession preserves retained state, typed returns and selection ownership."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Prefer bounded presentation to interrupting already-started operations without rollback."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Lossless completion and short display log are distinct consumer contracts."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Test continuation and ordering without suggesting replay or using external actions; resource controls remain separate."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-13-ptc-output-truncation.zh.md",
+      "blob": "f38b8d0bfb20b88fda3d5f992fba3a26ae7b8ab2",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Paired translation link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Presentation exhaustion is not transaction failure; blindly repeating may duplicate effects."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Synthetic execution verifies ordered bounded record, continued work, failure kind, value integrity and cancellation."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Explicit partial supersession preserves retained state, typed returns and selection ownership."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Prefer bounded presentation to interrupting already-started operations without rollback."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Lossless completion and short display log are distinct consumer contracts."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Test continuation and ordering without suggesting replay or using external actions; resource controls remain separate."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-20-workspace-directory-links-outside-root.md",
+      "blob": "ccc4bb4a8fba0ade25e3bfa488c6d29f61410482",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Paired translation link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Distinguishing discovery from backend read permissions explains the historical usability decision."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Defensive local fixture verifies exact canonical root/name relation and rejects unapproved alternative spellings."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Validate search and read permissions independently from listing, using synthetic directories only."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Supersession concerns directory listing only, not broader write or read authority."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "UX rationale depends on caller already possessing backend read authority, not on expansion of grants."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Retain directory scoping; unrestricted host enumeration is explicitly rejected."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Which approval model provides appropriate consistent visibility is a product decision, not an automatic grant."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Test backend-specific normalization with inert paths and failures, no real host traversal."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Handing identity semantics to owner backend avoids duplicative resolution cost."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Defensive tests keep owner-only discovery and bounded watch scope with a harmless fixture."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Compatibility fixtures preserve refused outcomes on ambiguous/nonabsolute backend paths and stable search boundaries."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-20-workspace-directory-links-outside-root.zh.md",
+      "blob": "8255b49c3e433d4bf1909e8bf494c2c6663014d6",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Implementation status belongs to note index."
+        ],
+        [
+          5,
+          5,
+          "code-restatement",
+          "Paired translation link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Distinguishing discovery from backend read permissions explains the historical usability decision."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Defensive local fixture verifies exact canonical root/name relation and rejects unapproved alternative spellings."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Validate search and read permissions independently from listing, using synthetic directories only."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Supersession concerns directory listing only, not broader write or read authority."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "UX rationale depends on caller already possessing backend read authority, not on expansion of grants."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Retain directory scoping; unrestricted host enumeration is explicitly rejected."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Which approval model provides appropriate consistent visibility is a product decision, not an automatic grant."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Test backend-specific normalization with inert paths and failures, no real host traversal."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Handing identity semantics to owner backend avoids duplicative resolution cost."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Defensive tests keep owner-only discovery and bounded watch scope with a harmless fixture."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Compatibility fixtures preserve refused outcomes on ambiguous/nonabsolute backend paths and stable search boundaries."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "files": [
+    {
+      "path": "docs/subsystems/otel.md",
+      "blob": "85c642b81d9b8957072dcbade4e6c65888c85f5b",
+      "claims": [
+        [3, 3, "judgment", "Language navigation is reader-facing and should remain paired with the translated edition."],
+        [5, 5, "judgment", "Factory versus consumer ownership is a meaningful service design boundary; the type exposes the channels but does not choose policy or disposal ownership for each consumer."],
+        [7, 7, "mechanically-enforceable", "Adapter contract tests can distinguish selected product fields from redacted feedback records and assert neither channel shares batching state."],
+        [9, 9, "mechanically-enforceable", "Lifecycle tests can assert no transport on service mount alone, caller-owned disposal deadlines, and no new records after channel shutdown."],
+        [11, 11, "code-restatement", "The opening delimiter identifies a generated region controlled by the Cordis catalog generator, not a standalone instruction."],
+        [13, 13, "mechanically-enforceable", "The Cordis section anchor must remain if another Markdown document links to it; the link gate detects a missing target."],
+        [17, 17, "code-restatement", "The verification and generation commands are package scripts, and the generator itself owns language-side and fence conventions."],
+        [19, 19, "mechanically-enforceable", "The service-specific anchor can be checked against the generated service identity and inbound links."],
+        [23, 23, "mechanically-enforceable", "A mount-only test can distinguish factory registration from accidental identity, queue or network allocation."],
+        [25, 41, "code-restatement", "The generated signatures mirror OTel.createEventReporter and createSessionLogReporter with caller ownership and separate bounds; refer to the source types."],
+        [43, 44, "code-restatement", "The source footer and closing delimiter are generated source evidence for the OTel API block, not independent policy."]
+      ]
+    },
+    {
+      "path": "docs/subsystems/product-telemetry.md",
+      "blob": "14cf59985b736e70bb53e9f629907ca80d977777",
+      "claims": [
+        [3, 3, "judgment", "This is the reader's language selection link, not a telemetry behavior."],
+        [5, 5, "mechanically-enforceable", "Composition and intake tests can check the explicit fields, absence of automatic Session capture, launch policy and Web-vs-Desktop scope without requiring a live collector."],
+        [7, 7, "code-restatement", "Record and attribute shapes are defined by OTelEventRecord and OTelEventScalar; enqueue timestamp and default severity reside with the event record implementation."],
+        [9, 9, "judgment", "The absence of a delivery acknowledgement is a caller-visible contract worth stating separately from any changeable SDK batching implementation."],
+        [13, 16, "code-restatement", "The type-equivalence fence duplicates the scalar alias exposed by product-telemetry-otel."],
+        [18, 21, "code-restatement", "The alias ProductTelemetryRecord maps directly to OTelEventRecord; source declaration is authoritative."],
+        [23, 23, "code-restatement", "This footer points to the exact owner of the two aliases rather than introducing behavior."],
+        [25, 25, "code-restatement", "This marker controls regenerated API output, not exporter policy."],
+        [27, 27, "mechanically-enforceable", "The shared API anchor can be verified for stable deep links."],
+        [31, 31, "code-restatement", "The generator, verification script and primer own these rendering and dispatch conventions."],
+        [33, 33, "mechanically-enforceable", "The ProductAnalytics-specific anchor is a generated navigation target; link checks can validate it."],
+        [37, 37, "mechanically-enforceable", "A disabled-intake fixture with an identity lookup spy can establish both rejection and the absence of identity inspection."],
+        [39, 61, "code-restatement", "The generated enabled, watchPolicy and report signatures mirror ProductAnalytics; intake behavior and bounded environment discovery should derive from that service."],
+        [63, 63, "code-restatement", "The source line points to the Desktop analytics service that owns the generated intake responsibilities."],
+        [65, 65, "mechanically-enforceable", "The distinct exporter anchor preserves navigation separate from ProductAnalytics."],
+        [69, 69, "mechanically-enforceable", "Mount/disposal tests can check no unsolicited event and owner-driven draining without asserting remote delivery."],
+        [71, 78, "code-restatement", "The generated emit declaration explains enqueue only; runtime and source signature remain authoritative."],
+        [80, 81, "code-restatement", "Exporter implementation source evidence and the end-of-generation delimiter do not define a new claim."]
+      ]
+    },
+    {
+      "path": "docs/subsystems/plan.md",
+      "blob": "7d3256ed398e49ef7437c6345347185443f9bd2f",
+      "claims": [
+        [3, 3, "judgment", "The translated edition link is for reader navigation, not plan behavior."],
+        [5, 5, "judgment", "The ownership boundary soft guidance versus independent sandbox and approval enforcement must not be collapsed into a stronger claim about Plan Mode."],
+        [7, 7, "code-restatement", "This line names the source implementation rather than introducing a separate contract."],
+        [11, 11, "mechanically-enforceable", "Event replay and projection tests can check transcript exclusion, two-field client output and behavior through resume, fork and compaction."],
+        [15, 15, "mechanically-enforceable", "Plan tests verify immediate between-turn commits and deferred in-turn selections; removed this contradictory paragraph."],
+        [17, 17, "mechanically-enforceable", "Constrain the append claim to proposals made during a running turn, and test downstream acceptance, failed append, retry, one notice and process-local loss separately."],
+        [21, 27, "code-restatement", "PlanModeConfig is duplicated from the implementation's deployment guidance schema."],
+        [29, 29, "mechanically-enforceable", "Configuration fixtures can check reject-on-load and exact prompt omission versus order-50 active text."],
+        [33, 33, "mechanically-enforceable", "Tool contract tests can distinguish disclosure timing, rejected headings, review outcomes and retained guidance; an approved review need not mean an immediate state transition."],
+        [35, 35, "mechanically-enforceable", "Command tests can separate no argument, off and nonempty steering from native-only assumptions."],
+        [39, 39, "code-restatement", "This summary repeats the generated PlanModeController surface and its registration points."],
+        [41, 41, "code-restatement", "Marker is generator metadata, not an instruction for plan-mode behavior."],
+        [43, 43, "mechanically-enforceable", "The common Cordis anchor is subject to relative link checking."],
+        [47, 47, "code-restatement", "Source, generation and stale detection are owned by catalog scripts; the primer owns dispatch nomenclature."],
+        [49, 49, "mechanically-enforceable", "The PlanModeController deep link should remain live even if nearby explanatory prose is reduced."],
+        [53, 53, "code-restatement", "Generated summary derives from service JSDoc, including activation-before-read and the client projection."],
+        [55, 83, "code-restatement", "Generated get and four-result set signatures duplicate implementation JSDoc; use them to reconcile the earlier prose timing discrepancy."],
+        [85, 85, "code-restatement", "The type footer points at the Agent definition; no additional ownership rule appears here."],
+        [87, 88, "code-restatement", "These are only the generating source and end marker for the service catalog."]
+      ]
+    },
+    {
+      "path": "docs/subsystems/permission-presets.md",
+      "blob": "0d70aaa1654601436adcf8eb32ffdc8f25f3e0dc",
+      "claims": [
+        [3, 3, "judgment", "Local edition switch helps readers; it changes no permission policy."],
+        [5, 5, "judgment", "Keep the distinction among named presets, underlying enforcement and separately owned Auto admission. Combining controls for UI does not transfer authority."],
+        [7, 7, "code-restatement", "The source pointer simply identifies the service implementation owner."],
+        [11, 11, "mechanically-enforceable", "Schema tests can assert reserved names and exact defaults from the preset table without repeating configured pairs in guidance."],
+        [13, 25, "code-restatement", "PresetSpec's four properties already appear in the implementation type declaration."],
+        [27, 43, "code-restatement", "This Config fence restates table and default selection types and repeats table comments."],
+        [45, 45, "mechanically-enforceable", "A load-only fixture can assert refusal of a missing confinement capability or reserved catalog names before any action executes."],
+        [49, 49, "mechanically-enforceable", "Effect lifetime, no generic registration, fixed capability identity and denial-before-mutation are distinct checks for Auto's boundary; UI localization alone is not enforcement."],
+        [51, 51, "mechanically-enforceable", "A catalog change can be tested to notify process observers with no new durable event or Session sequence increment."],
+        [55, 55, "mechanically-enforceable", "Projection fixtures can exercise missing state, configured fallback, shared-bundle tie-breaking and derived-only custom."],
+        [57, 57, "mechanically-enforceable", "The catalog and option API let a test distinguish sorted arrival, fallback labels, unknown values and a derived current option never offered for selection."],
+        [59, 69, "code-restatement", "Generated PresetOption presentation fields belong to the typed service export."],
+        [73, 73, "mechanically-enforceable", "An event-order test can check the selection marker precedes changed knobs and reselecting appends nothing."],
+        [75, 75, "mechanically-enforceable", "The Remote boundary declares the target Session; a denied unauthorized fixture should observe no mutation."],
+        [77, 77, "mechanically-enforceable", "Persistence projection tests can check log-only intent, identical-bundle resolution and missing Auto on restore; do not treat replay or the preset label as authorization."],
+        [79, 79, "code-restatement", "The generated block fence marker belongs to the catalog generator."],
+        [81, 81, "mechanically-enforceable", "Stable API navigation can be covered by the Markdown anchor check."],
+        [85, 85, "code-restatement", "Catalog source, generate/verify commands, and localization handling are generator and package-script facts."],
+        [87, 87, "mechanically-enforceable", "The typed service heading target stays resolvable through anchor verification."],
+        [91, 91, "code-restatement", "Generated synopsis mirrors service ownership and its required dependencies."],
+        [93, 162, "code-restatement", "The generated catalog, Remote switch, Auto registration, current, resolve, option and set signatures mirror the exact implementation source and its JSDoc."],
+        [164, 164, "code-restatement", "Session type cross-reference is navigation from the generated service block, not a permission claim."],
+        [166, 166, "code-restatement", "The source reference identifies the service module used by generation."],
+        [168, 168, "mechanically-enforceable", "The event namespace anchor is reachable by links independently of event semantics."],
+        [172, 172, "mechanically-enforceable", "The generated catalog-changed event anchor can be guarded as a navigation identifier."],
+        [176, 176, "mechanically-enforceable", "Test the documented initial catalog subscription/re-read order so a payload-free signal does not miss an update."],
+        [178, 185, "code-restatement", "The event declaration fence duplicates the source payload-free emit signature."],
+        [187, 188, "code-restatement", "The event source reference and final generation marker are documentation source evidence, not another transition."]
+      ]
+    }
+  ]
+}

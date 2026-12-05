@@ -1,0 +1,808 @@
+{
+  "files": [
+    {
+      "path": "docs/alaira/README.md",
+      "blob": "da798553e4e92f067a2273910c8be39e1ff85441",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Verify Chinese README counterpart link."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The index frames product implementation and research ambition as separate claims; this expectation cannot be established by a build."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Resolve development setup link and keep its concise destination label in sync."
+        ],
+        [
+          8,
+          8,
+          "mechanically-enforceable",
+          "Check link to the current implementation status and limitations page."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Verify roadmap link is visibly distinct from current status."
+        ],
+        [
+          10,
+          10,
+          "mechanically-enforceable",
+          "Verify publication review link resolves to the correct workflow."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Maintaining upstream ancestry, licenses and extension points is a project decision; link integrity and ancestry can be probed."
+        ]
+      ]
+    },
+    {
+      "path": "docs/alaira/README.zh.md",
+      "blob": "ca8a9426f23266faf76322a0778534bbb137bbb3",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Verify English locale entry rather than a self-link."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Chinese framing likewise separates what works now and research intent; keeping that distinction clear is an editorial judgment."
+        ],
+        [
+          7,
+          7,
+          "mechanically-enforceable",
+          "Verify Chinese development link covers local startup navigation."
+        ],
+        [
+          8,
+          8,
+          "mechanically-enforceable",
+          "Verify the Chinese implementation/limitations link."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Resolve Chinese roadmap destination without redirecting to the status page."
+        ],
+        [
+          10,
+          10,
+          "mechanically-enforceable",
+          "Validate Chinese publication matrix link."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Upstream authorship/licensing/ancestry rationale applies in Chinese too; verify the localized maintenance link."
+        ]
+      ]
+    },
+    {
+      "path": "docs/alaira/development.md",
+      "blob": "f6d72da5898bf7f55e74819da79aaecb2115fef4",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Verify Chinese development peer link."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The rationale for preserving upstream layout and writing machine-independent docs is not equivalent to proving each developer literally opens AGENTS first."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Root package.json engines and packageManager are the authoritative constraints; avoid maintaining an extra manual version list."
+        ],
+        [
+          11,
+          14,
+          "mechanically-enforceable",
+          "Keep build reproducibility as an isolated frozen-lockfile install/build gate rather than relying on copied shell lines."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "A launch smoke test should use the checked-out application path and validate documented native build prerequisites against supported CI platforms."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Verify pinned setup works from repo root with an isolated home and not developer-specific state."
+        ],
+        [
+          22,
+          29,
+          "mechanically-enforceable",
+          "Smoke-test launch using a temporary home/workspace and safe config, checking local bind and disabled telemetry without exposing auth material."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Assert checked-in patch works in supported launcher, test safe startup diagnostics and help; possession of a printed token is not permission to disclose it."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Verify patch defaults, non-overwrite of a seeded home and prepared inference with no remote provider; distinct network setup should have separate controlled tests."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "local-models library/chat-residency tests are useful seams for non-destructive existing references, load/unload and opt-in automatic loading."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Compare public patch to llamaDevice auto and test engine-specific explicit device support, not mere catalog membership."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Test whole-config patch replacement with required fields and guard against tracked private artifacts using release gates; approved public fixtures need separate review."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Publish executed test status in CI and enforce no tracked build outputs; keep the tray installer check separate from browser startup."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Upstream contribution policy and what runtime limitations to disclose need maintainers; adapter dependencies and license preservation can be checked independently."
+        ]
+      ]
+    },
+    {
+      "path": "docs/alaira/development.zh.md",
+      "blob": "c0e025cdaa07ab9131bf8ae405a6d19bedee94ad",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Verify English development counterpart link."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The Chinese release audience needs portable instructions and upstream context, not process checks claiming to know what a contributor read."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "The localized install paragraph delegates version requirements directly to root package.json engines and packageManager."
+        ],
+        [
+          11,
+          14,
+          "mechanically-enforceable",
+          "Byte-identical setup example can be generated from the same clean-install build check; translated prose need not duplicate executable steps."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Validate correct fork executable in a platform build and document native prerequisites only when CI verifies them."
+        ],
+        [
+          20,
+          20,
+          "mechanically-enforceable",
+          "Probe isolated home initialization from built checkout as the precondition described in Chinese."
+        ],
+        [
+          22,
+          29,
+          "mechanically-enforceable",
+          "Verify the same PowerShell startup example in an isolated workspace and protect any generated access material."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Test launcher/patch parity for shell environments, local-only boot and development backend; no secrets belong in diagnostic evidence."
+        ],
+        [
+          33,
+          33,
+          "mechanically-enforceable",
+          "Assert approval and automatic device defaults, absence of outbound telemetry, and preservation of existing home; test prepared offline inference separately."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Verify the settings/Load/Unload flow, retention of referenced original files, and advisory status of fit estimates."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Check code/default patch for auto and test per-engine selection independently; do not copy machine names into public starting state."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Verify localized references point to actual config owners and test required settings on replacement plus rejection of private tracked files."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Capture real gate outcomes rather than repeating old tests as current proof; enforce ignores with a tracked-file check."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Upstream history, MIT notice and generic fixture policy should remain clear for Chinese readers; automate measurable import and attribution checks."
+        ]
+      ]
+    },
+    {
+      "path": "docs/alaira/publication.md",
+      "blob": "94b838f507e0415697f0304fc9d87361df28160a",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Verify Chinese publication link."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Public source/release artifact distinction is an explicit audience policy; verify expected root and allowed path categories, not authorize publication from an allowlist."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "The material/public-treatment table headings are labels, not a separate claim."
+        ],
+        [
+          8,
+          8,
+          "code-restatement",
+          "Markdown separator adds no policy."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Reject tracked homes/profile snapshots and allow only the known neutral product patch when validating publish candidates."
+        ],
+        [
+          10,
+          10,
+          "mechanically-enforceable",
+          "Detect tracked weights/download/caches via artifact allowlist and validate documented license/acquisition metadata separately."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Synthetic fixtures must be recognized as such; a scanner cannot decide from extension whether a prompt/session is approved for public use."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Sanitized release evidence requires content/context judgment even after automated path and artifact scans."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Extract durable contributor guidance instead of carrying over private transcripts; usefulness and privacy clearance require review."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Preflight tracked and outgoing contents/history with restrictive scanner and verify upstream ancestry; release approval and incident decisions still remain with owner."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Context-sensitive secret/privacy review goes beyond scan heuristics; false positives and binary/historical scope require human judgment."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Compare public patch against declared privacy/permission defaults and deny machine-specific overrides in commits; record separate network classes without declaring all network use identical."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Publishing an installer or pushing repo requires an explicit decision. Isolated build and privacy scope evidence can be recorded mechanically without giving authorization."
+        ]
+      ]
+    },
+    {
+      "path": "docs/alaira/publication.zh.md",
+      "blob": "525af5928b52783f173c6bf2ae46e887a51fb9ae",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Verify English publication counterpart."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Chinese source/artifact policy clarifies separation of repository root, parent workspace and installer release, with explicit approval still necessary."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "Local material and treatment labels are a table scaffold."
+        ],
+        [
+          8,
+          8,
+          "code-restatement",
+          "The translated table divider has no actionable content."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Scan staged content for local home/profile data; separate the checked-in generic patch as intended example."
+        ],
+        [
+          10,
+          10,
+          "mechanically-enforceable",
+          "Exclude native runtime caches and model payloads from source and validate separate licensing references."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Private sessions and prompts are not equivalent to generic synthetic fixture content even if both have the same format."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "A release-specific report needs an actual privacy review; dropping absolute paths alone cannot certify publication."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Decide which architecture rationale can be safely retained without publishing planning/handoff evidence."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Automate preflight for current and outgoing tracked data and keep inherited ancestry/authorship intact; authors must still judge scope before release."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Chinese guidance correctly distinguishes heuristic scanning from proof and requires context review of hits, binaries and history."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Check disabling telemetry/session upload and no personal config in public patch; document catalog/download distinction without overstating privacy."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Independent build evidence is not approval to publish, push or produce a separate installer; record uncovered evidence explicitly."
+        ]
+      ]
+    },
+    {
+      "path": "docs/alaira/roadmap.md",
+      "blob": "db1a542f531316aaaeccb62fb3bd26dc9b845920",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Validate Chinese research counterpart link."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Keeping unimplemented Rust and unexecuted experiment claims out of current product description is publication discipline, not a runtime check."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Independent promotion of bounded harness edits without changing model weights is a research objective, not an implemented invariant."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Qualification order and choosing local workflow before Remote Control are prioritization choices; experiment config should capture driver/model versions and measured quantities."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Future policy could validate candidate edit allowlists, size and proposer denial against enforced types and permissions. No evidence this is already deployed."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "Worktree isolation does not prove kernel immutability; retain distinction between intended authority model and current environment."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "A future runner can enforce a pinned evaluator identity and disjoint partition manifests. This is not a claim those partitions currently exist."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Define held-in proposer access in a future evaluation type/fixture and record allowed evidence visibility."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Check gate-only held-out scope with denied proposer access in a future harness."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "A future sealed evaluator must be separate and return no optimization feedback; approval and deployment are not implied."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Encode stated acceptance thresholds and failed invariant/resource cases in a simulation or unit contract, marked proposed rather than measured."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Test candidate identity and source, fixed evaluator separation, interaction regression and rollback in a future campaign harness."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Run outside active turn and default disabled as design policy; whether promotion is safe for everyday use requires observed evidence."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Experiment preregistration and limits on claims need judgment in interpreting results. Capture repetitions/thresholds/conditions in executable manifests."
+        ]
+      ]
+    },
+    {
+      "path": "docs/alaira/roadmap.zh.md",
+      "blob": "4121b16fc1fcb9eaf2802dac5a1abd789444543e",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Verify English research roadmap link."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The Chinese page marks the Rust idea and experiment as unimplemented/unreported; do not convert that caveat into a capability claim."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Distinguish intended proposal/promotion architecture from unrestricted self-editing and current product."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Qualification sequence and acceptable evidence are research scope choices; pinned versions and budget metrics can be stored mechanically."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Prototype a typed allowlist, size budget and authority boundary in a future harness. No existing guarantee follows from translation."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "The Chinese text explicitly disclaims permissions/worktree as proof of a protected kernel."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "A future split inventory can check disjointness and a fixed evaluator per run."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Verify held-in feedback visibility through the intended future policy rather than through prose alone."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "A future check should reject proposer reads of held-out evidence while allowing the isolated gate."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Sealed partition access should be checkpoint-only through an independent evaluator with output isolation, if implemented."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Encode no-regression, strict improvement and hard invariants in executable hypothetical criterion fixtures, not as past result."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Separately test candidate and combined regression plus reversible promotion/accounting in a future campaign."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Default-off/background placement and the bar for day-to-day trust are adoption decisions; test defaults when implemented."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Preregister design and report measured results without conflating task score, safety and resource behavior; novelty of claim needs scientific judgment."
+        ]
+      ]
+    },
+    {
+      "path": "docs/alaira/status.md",
+      "blob": "6c08d4960e7106b01e755ffd968e7c1b2b56d97f",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Resolve Chinese status link."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "A source overview cannot substitute for OS/model/runtime conformance; keep research separate from released capabilities."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "Status table header organizes data but does not define an invariant."
+        ],
+        [
+          10,
+          10,
+          "code-restatement",
+          "Markdown separator carries no claim."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "catalog/download-reuse/library tests supply seams for digest and existing weight behavior; native format compatibility needs its own coverage matrix."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "chat-residency and engine-scheduler tests can check per-chat selection, serialized lifecycle and explicit load/unload."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "fit-verdict tests should distinguish advisory estimate and requested/native reported context rather than asserting all requests fit."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Test preview sanitization and absence of arbitrary execution as defensive output constraints."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Use structured metric schemas and telemetry fixtures to prevent treating host first output as native start or device-wide memory as process usage."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Public config fixture should verify opt-out and workspace approvals, plus existing user settings unchanged."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Keep observed lifecycle evidence scoped to each engine and home; lack of qualification or global queue is a limitation statement, not automatically derivable from catalog."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Driver contract presence is not certification for third-party permissions, accounts or confinement; conformance claims need source evidence."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Separate unit/host verification and unfinished native Git evidence from full campaign claims; status needs updated review as scope changes."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Prioritizes evidence/recovery/UI work and defers Remote Control and automatic promotion; roadmap order is not a runtime invariant."
+        ]
+      ]
+    },
+    {
+      "path": "docs/alaira/status.zh.md",
+      "blob": "955df1489ae6c4717ca0afbc35a0888775851d4f",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "Resolve English implementation status counterpart."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "The Chinese introduction states source availability is not conformance evidence; maintain status/roadmap boundary."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "The translated area/current behavior labels only organize rows."
+        ],
+        [
+          10,
+          10,
+          "code-restatement",
+          "Table syntax is purely presentational."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Verify catalog integrity, resumption and stable GGUF references in fixtures; report format/engine coverage separately."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "Exercise independent Session residency and manual/automatic Load/Unload through serialized lifecycle probes."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "Test estimates as advice and preserve difference between requested settings and verified native result."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Use inert malicious-like fixture tokens in safe presentation tests to assert only restricted preview renders, never execution."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Type and test native/Host timing identity and device/process memory labels independently."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Assert privacy defaults do not overwrite an existing user's settings in isolated profile fixture."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Lifecycle claims must remain qualified by engine/runtime; participating owner records do not prove universal recovery or compatibility."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "An actual driver API is distinct from externally certified backend permission and containment behavior."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "This is a qualified implementation status note: distinguish deterministic CPU checks from aggregate native baseline and complete campaign evidence."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Future evaluation, recovery and promotion roadmap choices require owner prioritization, not additional current capability assertions."
+        ]
+      ]
+    }
+  ]
+}

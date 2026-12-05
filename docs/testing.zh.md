@@ -2,7 +2,7 @@
 
 [English](testing.md) | 中文
 
-本文说明本仓库的分层测试方式，以及保持绿色测试套件有意义的规则。命令见根目录 [AGENTS.md](../AGENTS.md)；相关 Agent Note 承载设计动机。
+本文说明本仓库的分层测试方式，以及保持绿色测试套件有意义的规则。命令见 [package.json](../package.json) 和 [门禁运行器](../scripts/run-gates.ts)。
 
 ## 层级
 

@@ -1,0 +1,3616 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-09-retained-ptc-scoped-repl.md",
+      "blob": "5544d9ccfd3c7b512274fb1b7bab1579d8efc12c",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The retained evaluator note records implemented status."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The language switch targets the Chinese scoped REPL note."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "The shared lexical namespace of legacy node:repl can reject repeated declarations before any statement executes."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Flattening all declarations to var avoids syntax collisions but couples previous closures to later rebinding."
+        ],
+        [
+          13,
+          21,
+          "code-restatement",
+          "The toy example shows one mutable legacy binding changing what an earlier closure observes."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "The evaluator must satisfy the five listed compatibility and isolation-of-binding goals together."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Regression can verify later calls accept each declaration form for an existing name."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Redeclaration tests must check that earlier closures retain what they captured while current and later calls see the replacement."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Syntax compatibility tests cover top-level await, optional expression result and forbidden top-level return."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Async callback error fixtures can check retained variables and process survival under the documented contract."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Use a top-level declaration/last statement scan rather than analyzing or rewriting model-owned reference scopes."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "The implementation divides scope kernel logic and execution adapter integration."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "The implementation inventory table has file and contents columns."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "The file inventory divider has two cells."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "ScopedReplScopes owns binding copies/redeclaration and compilation, alongside scanning, syntax layout and generated source assembly."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "The evaluator implements ProgramEvaluator and integrates context/options, import, scheduling/completion and domain handling."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Kernel tests independently cover scan, generated layout and consecutive layering in a plain context."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Integration fixtures cover completions, runtime context, import and errors with each option enabled and disabled."
+        ],
+        [
+          42,
+          42,
+          "code-restatement",
+          "The scoped-repl format selects this evaluator through ordinary execution integration."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Accept a sequence of statements and top-level await."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Expression completion is optional and does not await a Promise; TypeScript run_code discards completion while callers such as workflow can keep it."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "A declaration or compound final statement yields no result."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Reject returns in any top-level statement scope before evaluation; host TypeScript validation can reject earlier."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Reject static imports/exports and top-level resource declarations, preserving allowed nested syntax."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Reject a leading hashbang because generated code precedes user statements."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Output combines program printing with the final value only for completion-keeping callers."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "Each evaluation starts with copied names; object values preserve shared reference identity."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "Lexical and function declarations shadow copied names, while var-only redeclaration keeps a previously copied initializer value."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "An assignment to a copied old binding should change future calls without mutating prior closure state, including copies of earlier const."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "After redefinition, an earlier caller still invokes its captured function."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "Writes in previous timers do not update later scalar snapshots; shared object mutation is distinct."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Previously defined functions cannot resolve future names."
+        ],
+        [
+          64,
+          64,
+          "code-restatement",
+          "Ordinary lexical TDZ behavior remains; var initially gets the prior copy and a newly defined function starts available."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Partial failure retains completed declarations, restores older binding fallback and drops new uninitialized names."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "Scan treats block-level var as call-scoped but excludes declarations within nested function/class boundaries."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "A var declaration without executed initializer keeps the previous copied value."
+        ],
+        [
+          71,
+          71,
+          "code-restatement",
+          "Strict mode and string generation defaults can be configured separately."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Strict default rejects undeclared assignments; disabling forced strictness still honors the program's own directive."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "Context-local restrictions on generated code are not containment for cross-realm objects; rely on the external isolation boundary."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Dynamic imports retain the first environment cwd for relative resolution, while ordinary relative file operations use current cwd."
+        ],
+        [
+          76,
+          76,
+          "code-restatement",
+          "Top-level this differs by strictness and arguments is empty."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Top-level var/function bindings must not create global object properties."
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "The Node context exposes standard runtime globals expected by programs."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "Runtime positions preserve per-call filenames/native lines with a documented column shift on the wrapped final expression."
+        ],
+        [
+          83,
+          83,
+          "code-restatement",
+          "Acorn diagnostics use V8-like presentation and normalize illegal return and unexpected EOF wording."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "Compilation errors not found by the scan are reported by V8 natively."
+        ],
+        [
+          85,
+          85,
+          "code-restatement",
+          "TypeScript validation precedes evaluator scan under run_code; only scan-level rejections surface its own formatting."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Synchronous error presentation includes name/stack without uncaught prefix or evaluator implementation frames."
+        ],
+        [
+          90,
+          90,
+          "needs-review",
+          "Async process survival has an explicitly documented Node domain exception for non-extensible thrown values; verify current runtime behavior before relying on parity."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "Async faults are charged to their creating evaluation; active failures receive safe error formatting, while finished evaluation faults are discarded."
+        ],
+        [
+          92,
+          92,
+          "code-restatement",
+          "After-call output is discarded and interruption/reset continue to use the retained runtime policy."
+        ],
+        [
+          96,
+          96,
+          "judgment",
+          "The comparison separates nonpersistent and persistent vm-script, default/optional strictness and an expected rather than concrete implementation."
+        ],
+        [
+          98,
+          98,
+          "mechanically-enforceable",
+          "The capability matrix opens with a Syntax and results section."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "Syntax table columns identify four evaluators plus capability and notes."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "The syntax table divider matches six columns."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Top-level return is rejected by all compared evaluators, including within top-level conditionals."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Final-expression output matches peers by default, with an explicit off option."
+        ],
+        [
+          104,
+          104,
+          "mechanically-enforceable",
+          "Final Promise behavior differs from vm-script: scoped REPL does not implicitly await."
+        ],
+        [
+          105,
+          105,
+          "code-restatement",
+          "Scoped REPL does not return compound-final-statement values, unlike non-await runs on some comparison evaluators."
+        ],
+        [
+          106,
+          106,
+          "code-restatement",
+          "Top-level await is supported while only the final expression is rewritten rather than the whole program."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Static import is unsupported and the scanner reports its diagnostic."
+        ],
+        [
+          108,
+          108,
+          "mechanically-enforceable",
+          "Top-level using is unsupported, with nested scopes still available."
+        ],
+        [
+          109,
+          109,
+          "mechanically-enforceable",
+          "Scoped generated prefix makes leading hashbang unsupported unlike the compared implementations."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Repeated functions and var/function combinations in one call retain native compatibility."
+        ],
+        [
+          111,
+          111,
+          "code-restatement",
+          "Dynamic import remains supported across compared evaluators."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "The comparison's second section covers cross-call semantics."
+        ],
+        [
+          115,
+          115,
+          "mechanically-enforceable",
+          "The cross-call comparison columns include an explicitly hypothetical expected implementation."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Its delimiter has seven cells matching the comparison."
+        ],
+        [
+          117,
+          117,
+          "code-restatement",
+          "Persistent REPLs retain variables, but scoped evaluation copies per call instead of sharing scalar bindings."
+        ],
+        [
+          118,
+          118,
+          "needs-review",
+          "The quantified keyword-pair comparison and the hypothetical implementation warning are historical observations requiring independent confirmation if relied on."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "Test that a later assignment without declaration leaves earlier functions' captured values unchanged."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Copying an earlier const makes reassignment possible in later calls while the original declaration remains readonly."
+        ],
+        [
+          121,
+          121,
+          "code-restatement",
+          "Scoped var initialization sees older copied values independent of earlier declaration keyword."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "An earlier caller must keep its original function after later redefinition."
+        ],
+        [
+          123,
+          123,
+          "needs-review",
+          "The timer counts are illustrative measurements, not stable compatibility guarantees; scalar snapshots are the actual contract."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Earlier closures must not resolve names declared by future calls."
+        ],
+        [
+          125,
+          125,
+          "mechanically-enforceable",
+          "Object mutation should remain visible through shared references despite copied bindings."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "Failed initializers restore old values and no unusable binding should persist for a failed new declaration."
+        ],
+        [
+          127,
+          127,
+          "mechanically-enforceable",
+          "Declarations completed before a later throw are retained."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Unreached var initializers leave the earlier copied value in place after failure or an untaken branch."
+        ],
+        [
+          129,
+          129,
+          "mechanically-enforceable",
+          "Block-level var persists to later calls unless a nested function/class owns the declaration."
+        ],
+        [
+          130,
+          130,
+          "mechanically-enforceable",
+          "Block-level var can safely shadow an earlier lexical name in the new call's namespace."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "The third matrix section covers environment differences."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "Environment columns distinguish strict from non-strict scoped REPL behavior."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "The environment divider matches seven columns."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Strict defaults to on, and opting out of forced strictness still honors an explicit program directive."
+        ],
+        [
+          137,
+          137,
+          "code-restatement",
+          "An undeclared name is rejected in strict mode but sloppy execution can introduce a globally shared property."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Var/function do not publish global properties in either scoped mode."
+        ],
+        [
+          139,
+          139,
+          "code-restatement",
+          "Top-level this is undefined in strict mode and the global object otherwise."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "Both scoped modes expose an empty top-level arguments object."
+        ],
+        [
+          141,
+          141,
+          "judgment",
+          "Both strictness modes default to disabling in-context dynamic evaluation; that configuration is not a security isolation boundary."
+        ],
+        [
+          142,
+          142,
+          "mechanically-enforceable",
+          "WebAssembly compilation shares the code generation default independently of strictness."
+        ],
+        [
+          143,
+          143,
+          "code-restatement",
+          "Standard Node globals remain available in both scoped modes."
+        ],
+        [
+          144,
+          144,
+          "mechanically-enforceable",
+          "Absence of built-in CommonJS globals and support for dynamic import should match vm-script rather than node:repl."
+        ],
+        [
+          145,
+          145,
+          "mechanically-enforceable",
+          "Relative imports must retain first-environment cwd even after a later directory change."
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "Scoped evaluator does not expose the legacy last-value/error sentinel globals."
+        ],
+        [
+          147,
+          147,
+          "needs-review",
+          "The matrix marks node:repl as no object-literal interpretation but its note says node:repl treats it as an object and the existing wrapper forces a block; distinguish layers."
+        ],
+        [
+          149,
+          149,
+          "mechanically-enforceable",
+          "The next capability matrix covers Errors."
+        ],
+        [
+          151,
+          151,
+          "mechanically-enforceable",
+          "The diagnostic matrix names four evaluator columns plus capability and notes."
+        ],
+        [
+          152,
+          152,
+          "mechanically-enforceable",
+          "Its delimiter matches all six diagnostic columns."
+        ],
+        [
+          153,
+          153,
+          "mechanically-enforceable",
+          "Check positions for ordinary source with the documented final-expression-column exception."
+        ],
+        [
+          154,
+          154,
+          "needs-review",
+          "The specific measured column offsets are Node-version evidence, not a stable guarantee; retain the scoped mapping requirement."
+        ],
+        [
+          155,
+          155,
+          "code-restatement",
+          "Evaluator syntax errors display source/caret, but host TypeScript parsing can intercept most run_code errors first."
+        ],
+        [
+          156,
+          156,
+          "code-restatement",
+          "Parser-reported errors use Acorn messages while native compilation failures use V8 text."
+        ],
+        [
+          157,
+          157,
+          "code-restatement",
+          "Incomplete source yields an explicit diagnostic and host erasure may report before evaluation."
+        ],
+        [
+          158,
+          158,
+          "mechanically-enforceable",
+          "Error reports must carry name and stack."
+        ],
+        [
+          159,
+          159,
+          "mechanically-enforceable",
+          "Synchronous/awaited scoped failures do not use the Uncaught prefix."
+        ],
+        [
+          160,
+          160,
+          "mechanically-enforceable",
+          "A caught asynchronous callback failure uses the Uncaught prefix, unlike ordinary synchronous failure."
+        ],
+        [
+          162,
+          162,
+          "mechanically-enforceable",
+          "The following matrix groups asynchronous failure and lifecycle behavior."
+        ],
+        [
+          164,
+          164,
+          "mechanically-enforceable",
+          "The async comparison matrix distinguishes the scoped evaluator from three peers."
+        ],
+        [
+          165,
+          165,
+          "mechanically-enforceable",
+          "The async matrix divider has six cells."
+        ],
+        [
+          166,
+          166,
+          "needs-review",
+          "Late callback preservation has a documented exception and peer behavior depends on worker persistence; verify the actual runtime version."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "An active callback failure should normally fail only its own evaluation while variables remain."
+        ],
+        [
+          168,
+          168,
+          "mechanically-enforceable",
+          "Output after completion must be discarded instead of leaking into a later result."
+        ],
+        [
+          169,
+          170,
+          "needs-review",
+          "Timeout survival depends on stop acknowledgment; the comparison is explicitly tied to specific Node-version experiments and some inferred rows."
+        ],
+        [
+          174,
+          174,
+          "code-restatement",
+          "Each evaluator owns one VM context, with the codeGeneration option off and context-local restrictions active by default."
+        ],
+        [
+          176,
+          178,
+          "code-restatement",
+          "The example describes a prototype-free VM global and disables context-native code generation by default."
+        ],
+        [
+          180,
+          180,
+          "code-restatement",
+          "Missing standard Node globals are copied under the shared script-context convention, with global referring to the new context."
+        ],
+        [
+          181,
+          181,
+          "code-restatement",
+          "The child refreshes standard tool, error and process bindings before each evaluation."
+        ],
+        [
+          182,
+          182,
+          "judgment",
+          "A prototype-free context and local compiler controls are defense-in-depth, not a replacement for process isolation."
+        ],
+        [
+          183,
+          183,
+          "mechanically-enforceable",
+          "The loader contract admits dynamic imports and no default static import or CommonJS globals, while preserving explicitly supplied host bindings."
+        ],
+        [
+          184,
+          184,
+          "code-restatement",
+          "A synthetic per-call filename preserves diagnostic identity and fixes relative import resolution to the environment's initial cwd."
+        ],
+        [
+          185,
+          185,
+          "code-restatement",
+          "Cross-realm values can fail nominal instanceof checks, matching the compared VM evaluators."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "The controls are evaluator constructor options rather than general application Config fields."
+        ],
+        [
+          189,
+          198,
+          "code-restatement",
+          "ScopedReplEvaluatorOptions declares default-on strict/final expression and default-off code generation."
+        ],
+        [
+          200,
+          200,
+          "mechanically-enforceable",
+          "The options table names option, enabled, disabled and notes."
+        ],
+        [
+          201,
+          201,
+          "mechanically-enforceable",
+          "The options table divider matches four columns."
+        ],
+        [
+          202,
+          202,
+          "code-restatement",
+          "Forced strictness is default; opt-out honors source directive and can create shared sloppy globals or names not usable in later strict calls."
+        ],
+        [
+          203,
+          203,
+          "judgment",
+          "The codeGeneration control affects only in-context generation and cannot be relied on as isolation; declarations outside the scan do not persist."
+        ],
+        [
+          204,
+          204,
+          "code-restatement",
+          "Disabling finalExpression discards completion without permitting top-level return; consumers that use completions need to account for it."
+        ],
+        [
+          206,
+          206,
+          "mechanically-enforceable",
+          "Integration defaults can be verified separately from per-option evaluator tests."
+        ],
+        [
+          210,
+          210,
+          "code-restatement",
+          "A separately compiled Script implements one call against the copied binding set."
+        ],
+        [
+          212,
+          215,
+          "code-restatement",
+          "The toy source declares a local from retained values and ends with an expression completion."
+        ],
+        [
+          217,
+          217,
+          "code-restatement",
+          "The next block shows the generated form of that call."
+        ],
+        [
+          219,
+          224,
+          "code-restatement",
+          "The wrapper creates call-local copies and records read closures before evaluating unchanged statements, boxing only final output."
+        ],
+        [
+          226,
+          226,
+          "mechanically-enforceable",
+          "The generated-source table has part, contents and rationale columns."
+        ],
+        [
+          227,
+          227,
+          "mechanically-enforceable",
+          "The divider matches all three wrapper table columns."
+        ],
+        [
+          228,
+          228,
+          "code-restatement",
+          "Strict directive applies to the whole Script by default, otherwise an explicit source directive survives copy declarations."
+        ],
+        [
+          229,
+          229,
+          "code-restatement",
+          "The outer factory closes over copy values and readers without exposing them as inner program arguments or frames."
+        ],
+        [
+          230,
+          230,
+          "code-restatement",
+          "The async body makes each call local and await-capable, with empty arguments and mode-dependent this."
+        ],
+        [
+          231,
+          231,
+          "code-restatement",
+          "Only eligible old bindings are copied and indexed by position independently of name contents."
+        ],
+        [
+          232,
+          232,
+          "code-restatement",
+          "Read closures match retained binding positions and cannot read uninitialized declarations yet."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "The final expression is boxed so async return does not automatically await its result."
+        ],
+        [
+          234,
+          234,
+          "mechanically-enforceable",
+          "Prefix/line-offset tests should keep original program line numbers."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "Close wrapper on a separate line so the program's final line comment cannot absorb it."
+        ],
+        [
+          237,
+          237,
+          "code-restatement",
+          "Only undeclared names and var-only replacements get copies; new lexical/functions replace same call value."
+        ],
+        [
+          239,
+          239,
+          "mechanically-enforceable",
+          "The copy table separates case from generated keyword."
+        ],
+        [
+          240,
+          240,
+          "mechanically-enforceable",
+          "The copy table divider has two cells."
+        ],
+        [
+          241,
+          241,
+          "code-restatement",
+          "Earlier lexical or function/class values use mutable lexical copies when unshadowed."
+        ],
+        [
+          242,
+          242,
+          "code-restatement",
+          "An unchanged earlier var stays a var copy."
+        ],
+        [
+          243,
+          243,
+          "code-restatement",
+          "A later var-only redeclaration still gets a var copy."
+        ],
+        [
+          245,
+          245,
+          "judgment",
+          "Copy prior const as let to preserve the original while making later rebinding possible without new assignment analysis."
+        ],
+        [
+          247,
+          247,
+          "code-restatement",
+          "Repeated var declarations share the copied value until assignment; same-call function declaration takes precedence and suppresses copy."
+        ],
+        [
+          249,
+          249,
+          "code-restatement",
+          "Compilation and execution are separate kernel and evaluator steps."
+        ],
+        [
+          251,
+          267,
+          "code-restatement",
+          "The kernel returns a prepared function and reader state; the evaluator schedules it in the owning async domain and normalizes completion/error."
+        ],
+        [
+          269,
+          269,
+          "code-restatement",
+          "Kernel fixes source position and evaluator supplies one of the supported dynamic import loaders."
+        ],
+        [
+          270,
+          270,
+          "code-restatement",
+          "Microtask execution plus promise continuations avoids evaluator async frames in ordinary synchronous errors."
+        ],
+        [
+          271,
+          271,
+          "needs-review",
+          "The specific measurement combines stack, domain and Promise behaviors; regression should pin those rather than assuming all Node versions match."
+        ],
+        [
+          272,
+          272,
+          "mechanically-enforceable",
+          "The private binding prefix is forbidden even in comments or strings, and rejection precedes program execution."
+        ],
+        [
+          276,
+          276,
+          "mechanically-enforceable",
+          "Kernel tests should run narrowly with Acorn and VM only, without child-process or evaluator integration."
+        ],
+        [
+          278,
+          302,
+          "code-restatement",
+          "The interfaces define scope compiler, declaration kinds, ordered scan metadata and source assembly, with compile errors leaving the chain intact."
+        ],
+        [
+          304,
+          304,
+          "code-restatement",
+          "Acorn applies script grammar with top-level await, then V8 determines enforced strictness and validates the wrapped body."
+        ],
+        [
+          306,
+          306,
+          "mechanically-enforceable",
+          "Reject a leading hashbang or reserved binding prefix before parsing."
+        ],
+        [
+          308,
+          308,
+          "code-restatement",
+          "One parse produces four specific pieces of metadata."
+        ],
+        [
+          310,
+          310,
+          "code-restatement",
+          "The declaration pass records binding names that belong to the current call."
+        ],
+        [
+          312,
+          312,
+          "mechanically-enforceable",
+          "Declaration scan matrix names statement, collected names and recorded keyword."
+        ],
+        [
+          313,
+          313,
+          "mechanically-enforceable",
+          "The declaration matrix delimiter matches three columns."
+        ],
+        [
+          314,
+          314,
+          "mechanically-enforceable",
+          "Fixtures should collect all destructured bindings while preserving their declaration keyword."
+        ],
+        [
+          315,
+          315,
+          "mechanically-enforceable",
+          "Async/generator function declarations and same-name var/function pairs must record function kind."
+        ],
+        [
+          316,
+          316,
+          "code-restatement",
+          "Class declarations contribute their declared names and class kind."
+        ],
+        [
+          317,
+          317,
+          "mechanically-enforceable",
+          "Collect var-bound names from ordinary and for-in/of loop heads."
+        ],
+        [
+          318,
+          318,
+          "mechanically-enforceable",
+          "Collect function-scoped vars from nested blocks but never descend into nested functions/classes."
+        ],
+        [
+          320,
+          320,
+          "code-restatement",
+          "Acorn supplies the top-level return diagnostic and position."
+        ],
+        [
+          321,
+          321,
+          "code-restatement",
+          "Last-statement scan skips empty statements and records offsets only for final expressions."
+        ],
+        [
+          322,
+          322,
+          "code-restatement",
+          "Acorn's directive metadata identifies leading strictness."
+        ],
+        [
+          324,
+          324,
+          "judgment",
+          "Scanning is intentionally limited to carried bindings and final-expression offsets, not reference analysis or broad source rewriting."
+        ],
+        [
+          326,
+          326,
+          "code-restatement",
+          "Acorn rejection skips V8 compilation and receives native-looking source layout."
+        ],
+        [
+          328,
+          334,
+          "code-restatement",
+          "The diagnostic example shows virtual filename, source line, caret and SyntaxError heading."
+        ],
+        [
+          336,
+          336,
+          "mechanically-enforceable",
+          "Remove the parser's duplicated trailing line/column suffix from the message text."
+        ],
+        [
+          337,
+          337,
+          "mechanically-enforceable",
+          "Normalize top-level return and end-of-source failures to consistent native-style wording."
+        ],
+        [
+          338,
+          338,
+          "mechanically-enforceable",
+          "The reserved prefix error is positioned at its first occurrence."
+        ],
+        [
+          342,
+          342,
+          "code-restatement",
+          "The scope kernel keeps distinct current bindings, fallback replacements and last compilation metadata."
+        ],
+        [
+          344,
+          344,
+          "code-restatement",
+          "Each carried binding remembers semantic declaration kind and lazy read function, despite using an alternate copy keyword."
+        ],
+        [
+          345,
+          345,
+          "code-restatement",
+          "Previous values of redeclared names are captured as fallback at compile time."
+        ],
+        [
+          346,
+          346,
+          "code-restatement",
+          "Last compiled record stores ordered binding metadata, reader array and replacement values."
+        ],
+        [
+          348,
+          348,
+          "code-restatement",
+          "Compile follows adoption, scan, binding copy, source construction and prepared-function publication."
+        ],
+        [
+          350,
+          350,
+          "code-restatement",
+          "Only a compilation whose prefix initialized reader entries is adopted; overlapping child evaluations are refused."
+        ],
+        [
+          351,
+          351,
+          "mechanically-enforceable",
+          "Parser rejection must leave held scope state intact."
+        ],
+        [
+          352,
+          352,
+          "code-restatement",
+          "Read the current bindings, falling back to previous values when declarations remained uninitialized, otherwise drop the name."
+        ],
+        [
+          353,
+          353,
+          "code-restatement",
+          "Copy eligible names and capture older values plus keyword transitions for redeclarations."
+        ],
+        [
+          354,
+          354,
+          "mechanically-enforceable",
+          "Native compilation failure should preserve the old chain, strip internal compiler frames and honor explicit strict directives."
+        ],
+        [
+          355,
+          355,
+          "code-restatement",
+          "Optional callback receives the collected redeclaration set when present."
+        ],
+        [
+          356,
+          356,
+          "code-restatement",
+          "Successful compilation invokes the factory, saves reader metadata and returns the prepared function."
+        ],
+        [
+          358,
+          358,
+          "code-restatement",
+          "Each evaluate admits one numbered program and expresses settlement through finish."
+        ],
+        [
+          360,
+          360,
+          "mechanically-enforceable",
+          "Virtual submission filenames must increment even when syntax is invalid."
+        ],
+        [
+          361,
+          361,
+          "code-restatement",
+          "The evaluator reports compile failures before scheduling program execution."
+        ],
+        [
+          362,
+          362,
+          "code-restatement",
+          "A domain-bound microtask runs the prepared function and forwards the boxed value without a second await."
+        ],
+        [
+          364,
+          364,
+          "code-restatement",
+          "Values are sampled during later compilation, so old asynchronous assignments remain local to their prior scope."
+        ],
+        [
+          368,
+          368,
+          "mechanically-enforceable",
+          "The fallback example table has call number, input and result columns."
+        ],
+        [
+          369,
+          369,
+          "mechanically-enforceable",
+          "The fallback example delimiter contains three cells."
+        ],
+        [
+          370,
+          370,
+          "code-restatement",
+          "The toy first call establishes an older initialized binding."
+        ],
+        [
+          371,
+          371,
+          "code-restatement",
+          "The failed redeclaration never initializes its new binding."
+        ],
+        [
+          372,
+          372,
+          "code-restatement",
+          "A later read catches the uninitialized replacement and uses the earlier captured value."
+        ],
+        [
+          373,
+          373,
+          "code-restatement",
+          "A failed initial declaration of a different name has no fallback."
+        ],
+        [
+          374,
+          374,
+          "mechanically-enforceable",
+          "An uninitialized new name is absent on subsequent calls."
+        ],
+        [
+          376,
+          376,
+          "mechanically-enforceable",
+          "Successful declaration before a subsequent throw must remain available."
+        ],
+        [
+          377,
+          377,
+          "code-restatement",
+          "Unreached var initializers leave the copied value, while same-call function definitions are initialized at entry."
+        ],
+        [
+          381,
+          381,
+          "code-restatement",
+          "Scoped evaluator follows the legacy Node domain approach for program-owned asynchronous faults."
+        ],
+        [
+          383,
+          383,
+          "code-restatement",
+          "Running inside the program domain attributes producer-created timers, promises and emitters to that evaluation."
+        ],
+        [
+          384,
+          384,
+          "code-restatement",
+          "Async reporting safely formats stacks or thrown values and omits domain-added metadata."
+        ],
+        [
+          385,
+          385,
+          "mechanically-enforceable",
+          "Guard custom error formatting against exceptions and retain the explicit unrenderable fallback without hiding failures in the owner callback."
+        ],
+        [
+          386,
+          386,
+          "needs-review",
+          "Node domain handling has an explicitly reported frozen/non-extensible thrown-object exception that merits current-version verification."
+        ],
+        [
+          387,
+          387,
+          "code-restatement",
+          "AsyncLocalStorage keeps errors with the originating call; late errors from an already finished call are discarded."
+        ],
+        [
+          388,
+          388,
+          "judgment",
+          "Keep process-wide error handling untouched so failures in the child runtime itself remain observable."
+        ],
+        [
+          389,
+          389,
+          "needs-review",
+          "Tool-continuation callbacks may blur owner boundaries under inherited async domains; verify that runtime fault classification matches intended containment."
+        ],
+        [
+          391,
+          391,
+          "needs-review",
+          "The following verified-cases section reports historical test observations, not a universal engine guarantee."
+        ],
+        [
+          393,
+          393,
+          "needs-review",
+          "The claimed legacy REPL behavior across timer, rejection and emitter failures should be reverified against the actual Node runtime when relied on."
+        ],
+        [
+          394,
+          394,
+          "needs-review",
+          "Domain behavior was sampled in several realms and microtask paths; the claim is empirical and potentially runtime-version dependent."
+        ],
+        [
+          398,
+          398,
+          "code-restatement",
+          "Dynamic loader choice depends on presence of the host import handler and retains the established VM module loader path."
+        ],
+        [
+          399,
+          399,
+          "code-restatement",
+          "Relative import resolution is tied to initial evaluator cwd; later working-directory changes do not move the referrer."
+        ],
+        [
+          400,
+          400,
+          "judgment",
+          "A single dynamic import path avoids ambiguous legacy CommonJS cwd/cache behavior."
+        ],
+        [
+          404,
+          404,
+          "needs-review",
+          "Redeclaration reporting is deliberately a TODO and currently silent; do not assume a model-facing notice exists."
+        ],
+        [
+          408,
+          408,
+          "judgment",
+          "Surviving closures retain carried binding values, so per-call copies are a memory cost without a new reclamation policy."
+        ],
+        [
+          409,
+          409,
+          "needs-review",
+          "Dynamic import re-rooting is deferred and not part of the current contract."
+        ],
+        [
+          410,
+          410,
+          "mechanically-enforceable",
+          "Lexical redeclaration does not support reading the previous value through the same name during its initializer."
+        ],
+        [
+          411,
+          411,
+          "needs-review",
+          "Mixed sloppy/strict compatibility limitations are consciously left to future reset support."
+        ],
+        [
+          412,
+          412,
+          "needs-review",
+          "The final-expression column displacement remains unresolved by design."
+        ],
+        [
+          416,
+          416,
+          "judgment",
+          "Integration adds a format and config switch while avoiding unrelated refactors to simplify concurrent changes."
+        ],
+        [
+          418,
+          418,
+          "mechanically-enforceable",
+          "The integration table separates code/document location and change."
+        ],
+        [
+          419,
+          419,
+          "mechanically-enforceable",
+          "The integration table delimiter has two cells."
+        ],
+        [
+          420,
+          420,
+          "code-restatement",
+          "PtcProgramFormat adds scoped-repl."
+        ],
+        [
+          421,
+          421,
+          "mechanically-enforceable",
+          "The replScoped flag is valid only with persistent-in-memory; omitted values use the shared mode-derived default."
+        ],
+        [
+          422,
+          422,
+          "code-restatement",
+          "The scoped retained branch selects format, state retention, REPL erasure and matching model guidance together."
+        ],
+        [
+          423,
+          423,
+          "code-restatement",
+          "Evaluator registry selects scoped-repl with all defaults."
+        ],
+        [
+          424,
+          424,
+          "mechanically-enforceable",
+          "Protocol version must reject incompatible old bootstraps during readiness."
+        ],
+        [
+          425,
+          425,
+          "code-restatement",
+          "Workflow-PTC uses the existing REPL wrapper convention for scoped-repl."
+        ],
+        [
+          426,
+          426,
+          "code-restatement",
+          "Persistent execution configuration atomically resolves execution mode, script persistence and scoped choice, replacing stale mode values under one shared default."
+        ],
+        [
+          427,
+          427,
+          "mechanically-enforceable",
+          "Verify README/config catalog updates, the scoped snapshot scenario and built-artifact fixture."
+        ],
+        [
+          429,
+          429,
+          "code-restatement",
+          "Shared model guidance explains accepted output, copied scopes and module/cwd behavior without changing the tool registry; snapshots pin the resulting text."
+        ],
+        [
+          433,
+          433,
+          "judgment",
+          "Nesting live scopes would retain old state, complicate diagnostics and require a dynamic evaluator absent under default restrictions."
+        ],
+        [
+          435,
+          435,
+          "judgment",
+          "Flattening bindings would let later declarations mutate older closures and require rewriting user source."
+        ],
+        [
+          437,
+          437,
+          "judgment",
+          "Synthetic module chaining would shift diagnostics and replace simple copy-passing with a different completion model."
+        ],
+        [
+          439,
+          439,
+          "judgment",
+          "Finer-grained reclamation via reference rewriting was rejected to preserve original source and avoid scope analysis."
+        ],
+        [
+          441,
+          441,
+          "judgment",
+          "Printing-only mode cannot replace completion support for callers that depend on expression results."
+        ],
+        [
+          443,
+          443,
+          "judgment",
+          "Allowing top-level return would change existing REPL syntax and imply a different execution format."
+        ],
+        [
+          445,
+          445,
+          "judgment",
+          "Do not implicitly await final Promise values because the feature preserves REPL completion semantics, not vm-script semantics."
+        ],
+        [
+          447,
+          447,
+          "judgment",
+          "Compound statement completions would require broader rewriting than the function-body model permits."
+        ],
+        [
+          449,
+          449,
+          "needs-review",
+          "The rejected direct-wrapper description exposes internal arguments by design, but its stated length is not explained by the shown formal parameter count."
+        ],
+        [
+          451,
+          451,
+          "judgment",
+          "An arrow wrapper would inherit different this/arguments behavior than the chosen strict ordinary function."
+        ],
+        [
+          453,
+          453,
+          "judgment",
+          "Index-aligned reader storage avoids including binding name strings and a callback-invocation protocol."
+        ],
+        [
+          455,
+          455,
+          "judgment",
+          "Acorn already supplies syntax location, avoiding a repeated compile merely for matching diagnostic wording."
+        ],
+        [
+          457,
+          457,
+          "judgment",
+          "Module parsing would reject valid script-native constructs and could not represent the explicit sloppy mode."
+        ],
+        [
+          459,
+          459,
+          "judgment",
+          "Scanning the wrapper directly would complicate source positions and require stronger wrapper-boundary checks just to admit unused syntax."
+        ],
+        [
+          461,
+          461,
+          "judgment",
+          "Tracking assignment and shadowing to selectively copy const would violate the limited scan boundary."
+        ],
+        [
+          463,
+          463,
+          "judgment",
+          "Copied var values distinguish a prior initialized binding from an initializer not reached, preserving retained configuration after failure."
+        ],
+        [
+          465,
+          465,
+          "judgment",
+          "Comparing only with undefined would conflate an explicit assignment with absence of execution."
+        ],
+        [
+          467,
+          467,
+          "judgment",
+          "Marker injection could distinguish runtime initializer execution but rewrites user declarations and loop syntax."
+        ],
+        [
+          469,
+          469,
+          "needs-review",
+          "Sloppy-to-strict reserved-name recovery is deferred rather than handled by silently dropping copies."
+        ],
+        [
+          471,
+          471,
+          "judgment",
+          "A process-global catch would hide runtime defects outside programs; retain scoped async ownership."
+        ],
+        [
+          473,
+          473,
+          "judgment",
+          "Collect hoisted block-level var because treating it as absent can cause collisions against copy declarations and lose retention."
+        ],
+        [
+          475,
+          475,
+          "judgment",
+          "Keep initial cwd in the virtual filename to preserve consistent loader base and diagnostic line mapping across supported import paths."
+        ],
+        [
+          477,
+          477,
+          "judgment",
+          "Keep one import mechanism instead of maintaining inconsistent CommonJS cache/relative resolution rules."
+        ],
+        [
+          481,
+          481,
+          "judgment",
+          "The gains section states the intended benefits rather than additional mechanisms."
+        ],
+        [
+          483,
+          483,
+          "mechanically-enforceable",
+          "Verify rebindings across keywords without changing prior live captured values."
+        ],
+        [
+          484,
+          484,
+          "needs-review",
+          "The parity claim is broad; the same note lists syntax/result differences and an asynchronous survival exception."
+        ],
+        [
+          485,
+          485,
+          "mechanically-enforceable",
+          "Source generation should leave user statements unchanged except the bounded final-expression edits."
+        ],
+        [
+          487,
+          487,
+          "judgment",
+          "The costs section lists deliberate tradeoffs and unresolved limitations."
+        ],
+        [
+          489,
+          489,
+          "code-restatement",
+          "Later copies do not receive asynchronous writes made after compilation to an earlier scalar binding."
+        ],
+        [
+          490,
+          490,
+          "code-restatement",
+          "Current assignment affects later copies while older closures keep their own binding."
+        ],
+        [
+          491,
+          491,
+          "mechanically-enforceable",
+          "Default strict mode rejects undeclared assignments that legacy REPL would accept as globals."
+        ],
+        [
+          492,
+          492,
+          "code-restatement",
+          "Consumers retaining completions reject unresolved final Promise as non-JSON; run_code drops completions."
+        ],
+        [
+          493,
+          493,
+          "mechanically-enforceable",
+          "Final compound statements remain resultless even where a no-await legacy program might report a value."
+        ],
+        [
+          494,
+          494,
+          "needs-review",
+          "The fixed final-column shift is a known diagnostic limitation, not an accuracy promise."
+        ],
+        [
+          495,
+          495,
+          "code-restatement",
+          "Acorn and V8 wording may differ despite comparable source location."
+        ],
+        [
+          496,
+          496,
+          "mechanically-enforceable",
+          "Script scan rejects top-level resource-management declarations in both strictness modes."
+        ],
+        [
+          497,
+          497,
+          "mechanically-enforceable",
+          "Scoped REPL provides an empty arguments object rather than omitting it."
+        ],
+        [
+          498,
+          498,
+          "judgment",
+          "VM generation settings can affect some libraries but do not establish host containment; keep the actual process sandbox authoritative."
+        ],
+        [
+          499,
+          499,
+          "code-restatement",
+          "The default loader contract supplies no CommonJS require."
+        ],
+        [
+          500,
+          500,
+          "mechanically-enforceable",
+          "Relative import should remain anchored after later cwd changes."
+        ],
+        [
+          501,
+          501,
+          "needs-review",
+          "The design depends on deprecated Node domain behavior and should be revisited if the runtime removes or alters it."
+        ],
+        [
+          502,
+          502,
+          "needs-review",
+          "The note documents tool callback failures being attributed to the program domain, so check whether future runtime changes preserve intended diagnostic ownership."
+        ],
+        [
+          503,
+          503,
+          "mechanically-enforceable",
+          "A program beginning with a hashbang must reject before execution."
+        ],
+        [
+          504,
+          504,
+          "judgment",
+          "A textual reserved-name check is not an isolation guarantee; use independent confinement and structural validation if identifier integrity matters."
+        ],
+        [
+          505,
+          505,
+          "needs-review",
+          "Acorn/V8 grammar drift can reject newer language features; compatibility needs review when either parser advances."
+        ],
+        [
+          506,
+          506,
+          "code-restatement",
+          "Var redeclaration consumes the older copy across prior lexical keywords, intentionally extending legacy behavior."
+        ],
+        [
+          507,
+          507,
+          "mechanically-enforceable",
+          "Same-name lexical initializer observes native uninitialized semantics rather than older value."
+        ],
+        [
+          508,
+          508,
+          "code-restatement",
+          "Earlier const copies are mutable in a new call without changing the original const or logging notice."
+        ],
+        [
+          509,
+          509,
+          "needs-review",
+          "Mixing loose and strict calls can leave shared globals or block later compilation; recovery is explicitly deferred."
+        ],
+        [
+          510,
+          510,
+          "needs-review",
+          "The documented frozen/non-extensible callback exception needs runtime-version verification and can lose retained state."
+        ],
+        [
+          511,
+          511,
+          "needs-review",
+          "The approximate 1,000-name latency was a prototype benchmark, not a present performance bound."
+        ],
+        [
+          512,
+          512,
+          "code-restatement",
+          "Any surviving function can keep its copied environment alive."
+        ],
+        [
+          516,
+          516,
+          "mechanically-enforceable",
+          "Kernel coverage should include standalone parsing, strict directives with copies, block-level declarations, generated completions and cross-call fallback/closure behavior."
+        ],
+        [
+          517,
+          517,
+          "mechanically-enforceable",
+          "Evaluator integration tests should distinguish local VM restrictions from actual isolation and verify reserved host binding ownership."
+        ],
+        [
+          518,
+          518,
+          "mechanically-enforceable",
+          "Exercise all three options in both states."
+        ],
+        [
+          519,
+          519,
+          "mechanically-enforceable",
+          "Assert strict this, empty arguments and absence of evaluator frames in ordinary synchronous program errors."
+        ],
+        [
+          520,
+          520,
+          "mechanically-enforceable",
+          "Exercise same-call and late async errors plus robust formatting, scoped attribution, process survival and domain metadata omission."
+        ],
+        [
+          521,
+          521,
+          "mechanically-enforceable",
+          "Verify both import loaders and initial-directory behavior after cwd changes."
+        ],
+        [
+          522,
+          522,
+          "mechanically-enforceable",
+          "The built-artifact fixture should exercise the explicit scoped mode flag."
+        ],
+        [
+          523,
+          523,
+          "mechanically-enforceable",
+          "Retained execution tests set each mode deliberately and separately test its omitted default."
+        ],
+        [
+          524,
+          524,
+          "needs-review",
+          "The reported 100 percent coverage is historical and should not substitute for a fresh coverage run when assessing changes."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-11-09-retained-ptc-scoped-repl.zh.md",
+      "blob": "18a7ca2c42fb846caa06fb42144838a69c5fed66",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The retained evaluator note records implemented status."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The Chinese locale switch points back to the English scoped evaluator note."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "The localized legacy PTC note is cited for a shared lexical namespace that rejects duplicate declarations before evaluation."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Flattening all declarations to var avoids syntax collisions but couples previous closures to later rebinding."
+        ],
+        [
+          13,
+          21,
+          "code-restatement",
+          "The toy example shows one mutable legacy binding changing what an earlier closure observes."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "The evaluator must satisfy the five listed compatibility and isolation-of-binding goals together."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Regression can verify later calls accept each declaration form for an existing name."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "Redeclaration tests must check that earlier closures retain what they captured while current and later calls see the replacement."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Syntax compatibility tests cover top-level await, optional expression result and forbidden top-level return."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Async callback error fixtures can check retained variables and process survival under the documented contract."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Use a top-level declaration/last statement scan rather than analyzing or rewriting model-owned reference scopes."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "The implementation divides scope kernel logic and execution adapter integration."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "The implementation inventory table has file and contents columns."
+        ],
+        [
+          36,
+          36,
+          "mechanically-enforceable",
+          "The file inventory divider has two cells."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "ScopedReplScopes owns binding copies/redeclaration and compilation, alongside scanning, syntax layout and generated source assembly."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "The evaluator implements ProgramEvaluator and integrates context/options, import, scheduling/completion and domain handling."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Kernel tests independently cover scan, generated layout and consecutive layering in a plain context."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Integration fixtures cover completions, runtime context, import and errors with each option enabled and disabled."
+        ],
+        [
+          42,
+          42,
+          "code-restatement",
+          "The scoped-repl format selects this evaluator through ordinary execution integration."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "Accept a sequence of statements and top-level await."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Expression completion is optional and does not await a Promise; TypeScript run_code discards completion while callers such as workflow can keep it."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "A declaration or compound final statement yields no result."
+        ],
+        [
+          51,
+          51,
+          "mechanically-enforceable",
+          "Reject returns in any top-level statement scope before evaluation; host TypeScript validation can reject earlier."
+        ],
+        [
+          52,
+          52,
+          "mechanically-enforceable",
+          "Reject static imports/exports and top-level resource declarations, preserving allowed nested syntax."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Reject a leading hashbang because generated code precedes user statements."
+        ],
+        [
+          54,
+          54,
+          "code-restatement",
+          "Output combines program printing with the final value only for completion-keeping callers."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "Each evaluation starts with copied names; object values preserve shared reference identity."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "Lexical and function declarations shadow copied names, while var-only redeclaration keeps a previously copied initializer value."
+        ],
+        [
+          60,
+          60,
+          "mechanically-enforceable",
+          "An assignment to a copied old binding should change future calls without mutating prior closure state, including copies of earlier const."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "After redefinition, an earlier caller still invokes its captured function."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "Writes in previous timers do not update later scalar snapshots; shared object mutation is distinct."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Previously defined functions cannot resolve future names."
+        ],
+        [
+          64,
+          64,
+          "code-restatement",
+          "Ordinary lexical TDZ behavior remains; var initially gets the prior copy and a newly defined function starts available."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Partial failure retains completed declarations, restores older binding fallback and drops new uninitialized names."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "Scan treats block-level var as call-scoped but excludes declarations within nested function/class boundaries."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "A var declaration without executed initializer keeps the previous copied value."
+        ],
+        [
+          71,
+          71,
+          "code-restatement",
+          "Strict mode and string generation defaults can be configured separately."
+        ],
+        [
+          73,
+          73,
+          "code-restatement",
+          "Strict default rejects undeclared assignments; disabling forced strictness still honors the program's own directive."
+        ],
+        [
+          74,
+          74,
+          "judgment",
+          "Context-local restrictions on generated code are not containment for cross-realm objects; rely on the external isolation boundary."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Dynamic imports retain the first environment cwd for relative resolution, while ordinary relative file operations use current cwd."
+        ],
+        [
+          76,
+          76,
+          "code-restatement",
+          "Top-level this differs by strictness and arguments is empty."
+        ],
+        [
+          77,
+          77,
+          "mechanically-enforceable",
+          "Top-level var/function bindings must not create global object properties."
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "The Node context exposes standard runtime globals expected by programs."
+        ],
+        [
+          82,
+          82,
+          "code-restatement",
+          "Runtime positions preserve per-call filenames/native lines with a documented column shift on the wrapped final expression."
+        ],
+        [
+          83,
+          83,
+          "code-restatement",
+          "Acorn diagnostics use V8-like presentation and normalize illegal return and unexpected EOF wording."
+        ],
+        [
+          84,
+          84,
+          "code-restatement",
+          "Compilation errors not found by the scan are reported by V8 natively."
+        ],
+        [
+          85,
+          85,
+          "code-restatement",
+          "TypeScript validation precedes evaluator scan under run_code; only scan-level rejections surface its own formatting."
+        ],
+        [
+          86,
+          86,
+          "mechanically-enforceable",
+          "Synchronous error presentation includes name/stack without uncaught prefix or evaluator implementation frames."
+        ],
+        [
+          90,
+          90,
+          "needs-review",
+          "Async process survival has an explicitly documented Node domain exception for non-extensible thrown values; verify current runtime behavior before relying on parity."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "Async faults are charged to their creating evaluation; active failures receive safe error formatting, while finished evaluation faults are discarded."
+        ],
+        [
+          92,
+          92,
+          "code-restatement",
+          "The localized interruption decision owns timeout/reset behavior; ignore output after the original evaluation has ended."
+        ],
+        [
+          96,
+          96,
+          "judgment",
+          "The comparison separates nonpersistent and persistent vm-script, default/optional strictness and an expected rather than concrete implementation."
+        ],
+        [
+          98,
+          98,
+          "mechanically-enforceable",
+          "The capability matrix opens with a Syntax and results section."
+        ],
+        [
+          100,
+          100,
+          "mechanically-enforceable",
+          "Syntax table columns identify four evaluators plus capability and notes."
+        ],
+        [
+          101,
+          101,
+          "mechanically-enforceable",
+          "The syntax table divider matches six columns."
+        ],
+        [
+          102,
+          102,
+          "mechanically-enforceable",
+          "Top-level return is rejected by all compared evaluators, including within top-level conditionals."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Final-expression output matches peers by default, with an explicit off option."
+        ],
+        [
+          104,
+          104,
+          "mechanically-enforceable",
+          "Final Promise behavior differs from vm-script: scoped REPL does not implicitly await."
+        ],
+        [
+          105,
+          105,
+          "code-restatement",
+          "Scoped REPL does not return compound-final-statement values, unlike non-await runs on some comparison evaluators."
+        ],
+        [
+          106,
+          106,
+          "code-restatement",
+          "Top-level await is supported while only the final expression is rewritten rather than the whole program."
+        ],
+        [
+          107,
+          107,
+          "mechanically-enforceable",
+          "Static import is unsupported and the scanner reports its diagnostic."
+        ],
+        [
+          108,
+          108,
+          "mechanically-enforceable",
+          "Top-level using is unsupported, with nested scopes still available."
+        ],
+        [
+          109,
+          109,
+          "mechanically-enforceable",
+          "Scoped generated prefix makes leading hashbang unsupported unlike the compared implementations."
+        ],
+        [
+          110,
+          110,
+          "mechanically-enforceable",
+          "Repeated functions and var/function combinations in one call retain native compatibility."
+        ],
+        [
+          111,
+          111,
+          "code-restatement",
+          "Dynamic import remains supported across compared evaluators."
+        ],
+        [
+          113,
+          113,
+          "mechanically-enforceable",
+          "The comparison's second section covers cross-call semantics."
+        ],
+        [
+          115,
+          115,
+          "mechanically-enforceable",
+          "The cross-call comparison columns include an explicitly hypothetical expected implementation."
+        ],
+        [
+          116,
+          116,
+          "mechanically-enforceable",
+          "Its delimiter has seven cells matching the comparison."
+        ],
+        [
+          117,
+          117,
+          "code-restatement",
+          "Persistent REPLs retain variables, but scoped evaluation copies per call instead of sharing scalar bindings."
+        ],
+        [
+          118,
+          118,
+          "needs-review",
+          "The quantified keyword-pair comparison and the hypothetical implementation warning are historical observations requiring independent confirmation if relied on."
+        ],
+        [
+          119,
+          119,
+          "mechanically-enforceable",
+          "Test that a later assignment without declaration leaves earlier functions' captured values unchanged."
+        ],
+        [
+          120,
+          120,
+          "mechanically-enforceable",
+          "Copying an earlier const makes reassignment possible in later calls while the original declaration remains readonly."
+        ],
+        [
+          121,
+          121,
+          "code-restatement",
+          "Scoped var initialization sees older copied values independent of earlier declaration keyword."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "An earlier caller must keep its original function after later redefinition."
+        ],
+        [
+          123,
+          123,
+          "needs-review",
+          "The timer counts are illustrative measurements, not stable compatibility guarantees; scalar snapshots are the actual contract."
+        ],
+        [
+          124,
+          124,
+          "mechanically-enforceable",
+          "Earlier closures must not resolve names declared by future calls."
+        ],
+        [
+          125,
+          125,
+          "mechanically-enforceable",
+          "Object mutation should remain visible through shared references despite copied bindings."
+        ],
+        [
+          126,
+          126,
+          "mechanically-enforceable",
+          "Failed initializers restore old values and no unusable binding should persist for a failed new declaration."
+        ],
+        [
+          127,
+          127,
+          "mechanically-enforceable",
+          "Declarations completed before a later throw are retained."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Unreached var initializers leave the earlier copied value in place after failure or an untaken branch."
+        ],
+        [
+          129,
+          129,
+          "mechanically-enforceable",
+          "Block-level var persists to later calls unless a nested function/class owns the declaration."
+        ],
+        [
+          130,
+          130,
+          "mechanically-enforceable",
+          "Block-level var can safely shadow an earlier lexical name in the new call's namespace."
+        ],
+        [
+          132,
+          132,
+          "mechanically-enforceable",
+          "The third matrix section covers environment differences."
+        ],
+        [
+          134,
+          134,
+          "mechanically-enforceable",
+          "Environment columns distinguish strict from non-strict scoped REPL behavior."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "The environment divider matches seven columns."
+        ],
+        [
+          136,
+          136,
+          "mechanically-enforceable",
+          "Strict defaults to on, and opting out of forced strictness still honors an explicit program directive."
+        ],
+        [
+          137,
+          137,
+          "code-restatement",
+          "An undeclared name is rejected in strict mode but sloppy execution can introduce a globally shared property."
+        ],
+        [
+          138,
+          138,
+          "mechanically-enforceable",
+          "Var/function do not publish global properties in either scoped mode."
+        ],
+        [
+          139,
+          139,
+          "code-restatement",
+          "Top-level this is undefined in strict mode and the global object otherwise."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "Both scoped modes expose an empty top-level arguments object."
+        ],
+        [
+          141,
+          141,
+          "judgment",
+          "Both strictness modes default to disabling in-context dynamic evaluation; that configuration is not a security isolation boundary."
+        ],
+        [
+          142,
+          142,
+          "mechanically-enforceable",
+          "WebAssembly compilation shares the code generation default independently of strictness."
+        ],
+        [
+          143,
+          143,
+          "code-restatement",
+          "Standard Node globals remain available in both scoped modes."
+        ],
+        [
+          144,
+          144,
+          "mechanically-enforceable",
+          "Absence of built-in CommonJS globals and support for dynamic import should match vm-script rather than node:repl."
+        ],
+        [
+          145,
+          145,
+          "mechanically-enforceable",
+          "Relative imports must retain first-environment cwd even after a later directory change."
+        ],
+        [
+          146,
+          146,
+          "mechanically-enforceable",
+          "Scoped evaluator does not expose the legacy last-value/error sentinel globals."
+        ],
+        [
+          147,
+          147,
+          "needs-review",
+          "The matrix marks node:repl as no object-literal interpretation but its note says node:repl treats it as an object and the existing wrapper forces a block; distinguish layers."
+        ],
+        [
+          149,
+          149,
+          "mechanically-enforceable",
+          "The next capability matrix covers Errors."
+        ],
+        [
+          151,
+          151,
+          "mechanically-enforceable",
+          "The diagnostic matrix names four evaluator columns plus capability and notes."
+        ],
+        [
+          152,
+          152,
+          "mechanically-enforceable",
+          "Its delimiter matches all six diagnostic columns."
+        ],
+        [
+          153,
+          153,
+          "mechanically-enforceable",
+          "Check positions for ordinary source with the documented final-expression-column exception."
+        ],
+        [
+          154,
+          154,
+          "needs-review",
+          "The specific measured column offsets are Node-version evidence, not a stable guarantee; retain the scoped mapping requirement."
+        ],
+        [
+          155,
+          155,
+          "code-restatement",
+          "Evaluator syntax errors display source/caret, but host TypeScript parsing can intercept most run_code errors first."
+        ],
+        [
+          156,
+          156,
+          "code-restatement",
+          "Parser-reported errors use Acorn messages while native compilation failures use V8 text."
+        ],
+        [
+          157,
+          157,
+          "code-restatement",
+          "Incomplete source yields an explicit diagnostic and host erasure may report before evaluation."
+        ],
+        [
+          158,
+          158,
+          "mechanically-enforceable",
+          "Error reports must carry name and stack."
+        ],
+        [
+          159,
+          159,
+          "mechanically-enforceable",
+          "Synchronous/awaited scoped failures do not use the Uncaught prefix."
+        ],
+        [
+          160,
+          160,
+          "mechanically-enforceable",
+          "A caught asynchronous callback failure uses the Uncaught prefix, unlike ordinary synchronous failure."
+        ],
+        [
+          162,
+          162,
+          "mechanically-enforceable",
+          "The following matrix groups asynchronous failure and lifecycle behavior."
+        ],
+        [
+          164,
+          164,
+          "mechanically-enforceable",
+          "The async comparison matrix distinguishes the scoped evaluator from three peers."
+        ],
+        [
+          165,
+          165,
+          "mechanically-enforceable",
+          "The async matrix divider has six cells."
+        ],
+        [
+          166,
+          166,
+          "needs-review",
+          "Late callback preservation has a documented exception and peer behavior depends on worker persistence; verify the actual runtime version."
+        ],
+        [
+          167,
+          167,
+          "mechanically-enforceable",
+          "An active callback failure should normally fail only its own evaluation while variables remain."
+        ],
+        [
+          168,
+          168,
+          "mechanically-enforceable",
+          "Output after completion must be discarded instead of leaking into a later result."
+        ],
+        [
+          169,
+          170,
+          "needs-review",
+          "Timeout survival depends on stop acknowledgment; the comparison is explicitly tied to specific Node-version experiments and some inferred rows."
+        ],
+        [
+          174,
+          174,
+          "code-restatement",
+          "Each evaluator owns one VM context, with the codeGeneration option off and context-local restrictions active by default."
+        ],
+        [
+          176,
+          178,
+          "code-restatement",
+          "The example describes a prototype-free VM global and disables context-native code generation by default."
+        ],
+        [
+          180,
+          180,
+          "code-restatement",
+          "Missing standard Node globals are copied under the shared script-context convention, with global referring to the new context."
+        ],
+        [
+          181,
+          181,
+          "code-restatement",
+          "The child refreshes standard tool, error and process bindings before each evaluation."
+        ],
+        [
+          182,
+          182,
+          "judgment",
+          "A prototype-free context and local compiler controls are defense-in-depth, not a replacement for process isolation."
+        ],
+        [
+          183,
+          183,
+          "mechanically-enforceable",
+          "The loader contract admits dynamic imports and no default static import or CommonJS globals, while preserving explicitly supplied host bindings."
+        ],
+        [
+          184,
+          184,
+          "code-restatement",
+          "A synthetic per-call filename preserves diagnostic identity and fixes relative import resolution to the environment's initial cwd."
+        ],
+        [
+          185,
+          185,
+          "code-restatement",
+          "Cross-realm values can fail nominal instanceof checks, matching the compared VM evaluators."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "The controls are evaluator constructor options rather than general application Config fields."
+        ],
+        [
+          189,
+          198,
+          "code-restatement",
+          "ScopedReplEvaluatorOptions declares default-on strict/final expression and default-off code generation."
+        ],
+        [
+          200,
+          200,
+          "mechanically-enforceable",
+          "The options table names option, enabled, disabled and notes."
+        ],
+        [
+          201,
+          201,
+          "mechanically-enforceable",
+          "The options table divider matches four columns."
+        ],
+        [
+          202,
+          202,
+          "code-restatement",
+          "Forced strictness is default; opt-out honors source directive and can create shared sloppy globals or names not usable in later strict calls."
+        ],
+        [
+          203,
+          203,
+          "judgment",
+          "The codeGeneration control affects only in-context generation and cannot be relied on as isolation; declarations outside the scan do not persist."
+        ],
+        [
+          204,
+          204,
+          "code-restatement",
+          "Disabling finalExpression discards completion without permitting top-level return; consumers that use completions need to account for it."
+        ],
+        [
+          206,
+          206,
+          "mechanically-enforceable",
+          "Integration defaults can be verified separately from per-option evaluator tests."
+        ],
+        [
+          210,
+          210,
+          "code-restatement",
+          "A separately compiled Script implements one call against the copied binding set."
+        ],
+        [
+          212,
+          215,
+          "code-restatement",
+          "The toy source declares a local from retained values and ends with an expression completion."
+        ],
+        [
+          217,
+          217,
+          "code-restatement",
+          "The next block shows the generated form of that call."
+        ],
+        [
+          219,
+          224,
+          "code-restatement",
+          "The wrapper creates call-local copies and records read closures before evaluating unchanged statements, boxing only final output."
+        ],
+        [
+          226,
+          226,
+          "mechanically-enforceable",
+          "The generated-source table has part, contents and rationale columns."
+        ],
+        [
+          227,
+          227,
+          "mechanically-enforceable",
+          "The divider matches all three wrapper table columns."
+        ],
+        [
+          228,
+          228,
+          "code-restatement",
+          "Strict directive applies to the whole Script by default, otherwise an explicit source directive survives copy declarations."
+        ],
+        [
+          229,
+          229,
+          "code-restatement",
+          "The outer factory closes over copy values and readers without exposing them as inner program arguments or frames."
+        ],
+        [
+          230,
+          230,
+          "code-restatement",
+          "The async body makes each call local and await-capable, with empty arguments and mode-dependent this."
+        ],
+        [
+          231,
+          231,
+          "code-restatement",
+          "Only eligible old bindings are copied and indexed by position independently of name contents."
+        ],
+        [
+          232,
+          232,
+          "code-restatement",
+          "Read closures match retained binding positions and cannot read uninitialized declarations yet."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "The final expression is boxed so async return does not automatically await its result."
+        ],
+        [
+          234,
+          234,
+          "mechanically-enforceable",
+          "Prefix/line-offset tests should keep original program line numbers."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "Close wrapper on a separate line so the program's final line comment cannot absorb it."
+        ],
+        [
+          237,
+          237,
+          "code-restatement",
+          "Only undeclared names and var-only replacements get copies; new lexical/functions replace same call value."
+        ],
+        [
+          239,
+          239,
+          "mechanically-enforceable",
+          "The copy table separates case from generated keyword."
+        ],
+        [
+          240,
+          240,
+          "mechanically-enforceable",
+          "The copy table divider has two cells."
+        ],
+        [
+          241,
+          241,
+          "code-restatement",
+          "Earlier lexical or function/class values use mutable lexical copies when unshadowed."
+        ],
+        [
+          242,
+          242,
+          "code-restatement",
+          "An unchanged earlier var stays a var copy."
+        ],
+        [
+          243,
+          243,
+          "code-restatement",
+          "A later var-only redeclaration still gets a var copy."
+        ],
+        [
+          245,
+          245,
+          "judgment",
+          "Copy prior const as let to preserve the original while making later rebinding possible without new assignment analysis."
+        ],
+        [
+          247,
+          247,
+          "code-restatement",
+          "Repeated var declarations share the copied value until assignment; same-call function declaration takes precedence and suppresses copy."
+        ],
+        [
+          249,
+          249,
+          "code-restatement",
+          "Compilation and execution are separate kernel and evaluator steps."
+        ],
+        [
+          251,
+          267,
+          "code-restatement",
+          "The kernel returns a prepared function and reader state; the evaluator schedules it in the owning async domain and normalizes completion/error."
+        ],
+        [
+          269,
+          269,
+          "code-restatement",
+          "Kernel fixes source position and evaluator supplies one of the supported dynamic import loaders."
+        ],
+        [
+          270,
+          270,
+          "code-restatement",
+          "Microtask execution plus promise continuations avoids evaluator async frames in ordinary synchronous errors."
+        ],
+        [
+          271,
+          271,
+          "needs-review",
+          "The specific measurement combines stack, domain and Promise behaviors; regression should pin those rather than assuming all Node versions match."
+        ],
+        [
+          272,
+          272,
+          "mechanically-enforceable",
+          "The private binding prefix is forbidden even in comments or strings, and rejection precedes program execution."
+        ],
+        [
+          276,
+          276,
+          "mechanically-enforceable",
+          "Kernel tests should run narrowly with Acorn and VM only, without child-process or evaluator integration."
+        ],
+        [
+          278,
+          302,
+          "code-restatement",
+          "The interfaces define scope compiler, declaration kinds, ordered scan metadata and source assembly, with compile errors leaving the chain intact."
+        ],
+        [
+          304,
+          304,
+          "code-restatement",
+          "Acorn applies script grammar with top-level await, then V8 determines enforced strictness and validates the wrapped body."
+        ],
+        [
+          306,
+          306,
+          "mechanically-enforceable",
+          "Reject a leading hashbang or reserved binding prefix before parsing."
+        ],
+        [
+          308,
+          308,
+          "code-restatement",
+          "One parse produces four specific pieces of metadata."
+        ],
+        [
+          310,
+          310,
+          "code-restatement",
+          "The declaration pass records binding names that belong to the current call."
+        ],
+        [
+          312,
+          312,
+          "mechanically-enforceable",
+          "Declaration scan matrix names statement, collected names and recorded keyword."
+        ],
+        [
+          313,
+          313,
+          "mechanically-enforceable",
+          "The declaration matrix delimiter matches three columns."
+        ],
+        [
+          314,
+          314,
+          "mechanically-enforceable",
+          "Fixtures should collect all destructured bindings while preserving their declaration keyword."
+        ],
+        [
+          315,
+          315,
+          "mechanically-enforceable",
+          "Async/generator function declarations and same-name var/function pairs must record function kind."
+        ],
+        [
+          316,
+          316,
+          "code-restatement",
+          "Class declarations contribute their declared names and class kind."
+        ],
+        [
+          317,
+          317,
+          "mechanically-enforceable",
+          "Collect var-bound names from ordinary and for-in/of loop heads."
+        ],
+        [
+          318,
+          318,
+          "mechanically-enforceable",
+          "Collect function-scoped vars from nested blocks but never descend into nested functions/classes."
+        ],
+        [
+          320,
+          320,
+          "code-restatement",
+          "Acorn supplies the top-level return diagnostic and position."
+        ],
+        [
+          321,
+          321,
+          "code-restatement",
+          "Last-statement scan skips empty statements and records offsets only for final expressions."
+        ],
+        [
+          322,
+          322,
+          "code-restatement",
+          "Acorn's directive metadata identifies leading strictness."
+        ],
+        [
+          324,
+          324,
+          "judgment",
+          "Scanning is intentionally limited to carried bindings and final-expression offsets, not reference analysis or broad source rewriting."
+        ],
+        [
+          326,
+          326,
+          "code-restatement",
+          "Acorn rejection skips V8 compilation and receives native-looking source layout."
+        ],
+        [
+          328,
+          334,
+          "code-restatement",
+          "The diagnostic example shows virtual filename, source line, caret and SyntaxError heading."
+        ],
+        [
+          336,
+          336,
+          "mechanically-enforceable",
+          "Remove the parser's duplicated trailing line/column suffix from the message text."
+        ],
+        [
+          337,
+          337,
+          "mechanically-enforceable",
+          "Normalize top-level return and end-of-source failures to consistent native-style wording."
+        ],
+        [
+          338,
+          338,
+          "mechanically-enforceable",
+          "The reserved prefix error is positioned at its first occurrence."
+        ],
+        [
+          342,
+          342,
+          "code-restatement",
+          "The scope kernel keeps distinct current bindings, fallback replacements and last compilation metadata."
+        ],
+        [
+          344,
+          344,
+          "code-restatement",
+          "Each carried binding remembers semantic declaration kind and lazy read function, despite using an alternate copy keyword."
+        ],
+        [
+          345,
+          345,
+          "code-restatement",
+          "Previous values of redeclared names are captured as fallback at compile time."
+        ],
+        [
+          346,
+          346,
+          "code-restatement",
+          "Last compiled record stores ordered binding metadata, reader array and replacement values."
+        ],
+        [
+          348,
+          348,
+          "code-restatement",
+          "Compile follows adoption, scan, binding copy, source construction and prepared-function publication."
+        ],
+        [
+          350,
+          350,
+          "code-restatement",
+          "Only a compilation whose prefix initialized reader entries is adopted; overlapping child evaluations are refused."
+        ],
+        [
+          351,
+          351,
+          "mechanically-enforceable",
+          "Parser rejection must leave held scope state intact."
+        ],
+        [
+          352,
+          352,
+          "code-restatement",
+          "Read the current bindings, falling back to previous values when declarations remained uninitialized, otherwise drop the name."
+        ],
+        [
+          353,
+          353,
+          "code-restatement",
+          "Copy eligible names and capture older values plus keyword transitions for redeclarations."
+        ],
+        [
+          354,
+          354,
+          "mechanically-enforceable",
+          "Native compilation failure should preserve the old chain, strip internal compiler frames and honor explicit strict directives."
+        ],
+        [
+          355,
+          355,
+          "code-restatement",
+          "Optional callback receives the collected redeclaration set when present."
+        ],
+        [
+          356,
+          356,
+          "code-restatement",
+          "Successful compilation invokes the factory, saves reader metadata and returns the prepared function."
+        ],
+        [
+          358,
+          358,
+          "code-restatement",
+          "Each evaluate admits one numbered program and expresses settlement through finish."
+        ],
+        [
+          360,
+          360,
+          "mechanically-enforceable",
+          "Virtual submission filenames must increment even when syntax is invalid."
+        ],
+        [
+          361,
+          361,
+          "code-restatement",
+          "The evaluator reports compile failures before scheduling program execution."
+        ],
+        [
+          362,
+          362,
+          "code-restatement",
+          "A domain-bound microtask runs the prepared function and forwards the boxed value without a second await."
+        ],
+        [
+          364,
+          364,
+          "code-restatement",
+          "Values are sampled during later compilation, so old asynchronous assignments remain local to their prior scope."
+        ],
+        [
+          368,
+          368,
+          "mechanically-enforceable",
+          "The fallback example table has call number, input and result columns."
+        ],
+        [
+          369,
+          369,
+          "mechanically-enforceable",
+          "The fallback example delimiter contains three cells."
+        ],
+        [
+          370,
+          370,
+          "code-restatement",
+          "The toy first call establishes an older initialized binding."
+        ],
+        [
+          371,
+          371,
+          "code-restatement",
+          "The failed redeclaration never initializes its new binding."
+        ],
+        [
+          372,
+          372,
+          "code-restatement",
+          "A later read catches the uninitialized replacement and uses the earlier captured value."
+        ],
+        [
+          373,
+          373,
+          "code-restatement",
+          "A failed initial declaration of a different name has no fallback."
+        ],
+        [
+          374,
+          374,
+          "mechanically-enforceable",
+          "An uninitialized new name is absent on subsequent calls."
+        ],
+        [
+          376,
+          376,
+          "mechanically-enforceable",
+          "Successful declaration before a subsequent throw must remain available."
+        ],
+        [
+          377,
+          377,
+          "code-restatement",
+          "Unreached var initializers leave the copied value, while same-call function definitions are initialized at entry."
+        ],
+        [
+          381,
+          381,
+          "code-restatement",
+          "Scoped evaluator follows the legacy Node domain approach for program-owned asynchronous faults."
+        ],
+        [
+          383,
+          383,
+          "code-restatement",
+          "Running inside the program domain attributes producer-created timers, promises and emitters to that evaluation."
+        ],
+        [
+          384,
+          384,
+          "code-restatement",
+          "Async reporting safely formats stacks or thrown values and omits domain-added metadata."
+        ],
+        [
+          385,
+          385,
+          "mechanically-enforceable",
+          "Guard custom error formatting against exceptions and retain the explicit unrenderable fallback without hiding failures in the owner callback."
+        ],
+        [
+          386,
+          386,
+          "needs-review",
+          "Node domain handling has an explicitly reported frozen/non-extensible thrown-object exception that merits current-version verification."
+        ],
+        [
+          387,
+          387,
+          "code-restatement",
+          "AsyncLocalStorage keeps errors with the originating call; late errors from an already finished call are discarded."
+        ],
+        [
+          388,
+          388,
+          "judgment",
+          "Keep process-wide error handling untouched so failures in the child runtime itself remain observable."
+        ],
+        [
+          389,
+          389,
+          "needs-review",
+          "Tool-continuation callbacks may blur owner boundaries under inherited async domains; verify that runtime fault classification matches intended containment."
+        ],
+        [
+          391,
+          391,
+          "needs-review",
+          "The following verified-cases section reports historical test observations, not a universal engine guarantee."
+        ],
+        [
+          393,
+          393,
+          "needs-review",
+          "The claimed legacy REPL behavior across timer, rejection and emitter failures should be reverified against the actual Node runtime when relied on."
+        ],
+        [
+          394,
+          394,
+          "needs-review",
+          "Domain behavior was sampled in several realms and microtask paths; the claim is empirical and potentially runtime-version dependent."
+        ],
+        [
+          398,
+          398,
+          "code-restatement",
+          "Dynamic loader choice depends on presence of the host import handler and retains the established VM module loader path."
+        ],
+        [
+          399,
+          399,
+          "code-restatement",
+          "Relative import resolution is tied to initial evaluator cwd; later working-directory changes do not move the referrer."
+        ],
+        [
+          400,
+          400,
+          "judgment",
+          "A single dynamic import path avoids ambiguous legacy CommonJS cwd/cache behavior."
+        ],
+        [
+          404,
+          404,
+          "needs-review",
+          "Redeclaration reporting is deliberately a TODO and currently silent; do not assume a model-facing notice exists."
+        ],
+        [
+          408,
+          408,
+          "judgment",
+          "Surviving closures retain carried binding values, so per-call copies are a memory cost without a new reclamation policy."
+        ],
+        [
+          409,
+          409,
+          "needs-review",
+          "Dynamic import re-rooting is deferred and not part of the current contract."
+        ],
+        [
+          410,
+          410,
+          "mechanically-enforceable",
+          "Lexical redeclaration does not support reading the previous value through the same name during its initializer."
+        ],
+        [
+          411,
+          411,
+          "needs-review",
+          "Mixed sloppy/strict compatibility limitations are consciously left to future reset support."
+        ],
+        [
+          412,
+          412,
+          "needs-review",
+          "The final-expression column displacement remains unresolved by design."
+        ],
+        [
+          416,
+          416,
+          "judgment",
+          "Integration adds a format and config switch while avoiding unrelated refactors to simplify concurrent changes."
+        ],
+        [
+          418,
+          418,
+          "mechanically-enforceable",
+          "The integration table separates code/document location and change."
+        ],
+        [
+          419,
+          419,
+          "mechanically-enforceable",
+          "The integration table delimiter has two cells."
+        ],
+        [
+          420,
+          420,
+          "code-restatement",
+          "PtcProgramFormat adds scoped-repl."
+        ],
+        [
+          421,
+          421,
+          "mechanically-enforceable",
+          "The replScoped flag is valid only with persistent-in-memory; omitted values use the shared mode-derived default."
+        ],
+        [
+          422,
+          422,
+          "code-restatement",
+          "The scoped retained branch selects format, state retention, REPL erasure and matching model guidance together."
+        ],
+        [
+          423,
+          423,
+          "code-restatement",
+          "Evaluator registry selects scoped-repl with all defaults."
+        ],
+        [
+          424,
+          424,
+          "mechanically-enforceable",
+          "Protocol version must reject incompatible old bootstraps during readiness."
+        ],
+        [
+          425,
+          425,
+          "code-restatement",
+          "Workflow-PTC uses the existing REPL wrapper convention for scoped-repl."
+        ],
+        [
+          426,
+          426,
+          "code-restatement",
+          "Persistent execution configuration atomically resolves execution mode, script persistence and scoped choice, replacing stale mode values under one shared default."
+        ],
+        [
+          427,
+          427,
+          "mechanically-enforceable",
+          "Verify README/config catalog updates, the scoped snapshot scenario and built-artifact fixture."
+        ],
+        [
+          429,
+          429,
+          "code-restatement",
+          "Shared model guidance explains accepted output, copied scopes and module/cwd behavior without changing the tool registry; snapshots pin the resulting text."
+        ],
+        [
+          433,
+          433,
+          "judgment",
+          "Nesting live scopes would retain old state, complicate diagnostics and require a dynamic evaluator absent under default restrictions."
+        ],
+        [
+          435,
+          435,
+          "judgment",
+          "Flattening bindings would let later declarations mutate older closures and require rewriting user source."
+        ],
+        [
+          437,
+          437,
+          "judgment",
+          "Synthetic module chaining would shift diagnostics and replace simple copy-passing with a different completion model."
+        ],
+        [
+          439,
+          439,
+          "judgment",
+          "Finer-grained reclamation via reference rewriting was rejected to preserve original source and avoid scope analysis."
+        ],
+        [
+          441,
+          441,
+          "judgment",
+          "Printing-only mode cannot replace completion support for callers that depend on expression results."
+        ],
+        [
+          443,
+          443,
+          "judgment",
+          "Allowing top-level return would change existing REPL syntax and imply a different execution format."
+        ],
+        [
+          445,
+          445,
+          "judgment",
+          "Do not implicitly await final Promise values because the feature preserves REPL completion semantics, not vm-script semantics."
+        ],
+        [
+          447,
+          447,
+          "judgment",
+          "Compound statement completions would require broader rewriting than the function-body model permits."
+        ],
+        [
+          449,
+          449,
+          "needs-review",
+          "The rejected direct-wrapper description exposes internal arguments by design, but its stated length is not explained by the shown formal parameter count."
+        ],
+        [
+          451,
+          451,
+          "judgment",
+          "An arrow wrapper would inherit different this/arguments behavior than the chosen strict ordinary function."
+        ],
+        [
+          453,
+          453,
+          "judgment",
+          "Index-aligned reader storage avoids including binding name strings and a callback-invocation protocol."
+        ],
+        [
+          455,
+          455,
+          "judgment",
+          "Acorn already supplies syntax location, avoiding a repeated compile merely for matching diagnostic wording."
+        ],
+        [
+          457,
+          457,
+          "judgment",
+          "Module parsing would reject valid script-native constructs and could not represent the explicit sloppy mode."
+        ],
+        [
+          459,
+          459,
+          "judgment",
+          "Scanning the wrapper directly would complicate source positions and require stronger wrapper-boundary checks just to admit unused syntax."
+        ],
+        [
+          461,
+          461,
+          "judgment",
+          "Tracking assignment and shadowing to selectively copy const would violate the limited scan boundary."
+        ],
+        [
+          463,
+          463,
+          "judgment",
+          "Copied var values distinguish a prior initialized binding from an initializer not reached, preserving retained configuration after failure."
+        ],
+        [
+          465,
+          465,
+          "judgment",
+          "Comparing only with undefined would conflate an explicit assignment with absence of execution."
+        ],
+        [
+          467,
+          467,
+          "judgment",
+          "Marker injection could distinguish runtime initializer execution but rewrites user declarations and loop syntax."
+        ],
+        [
+          469,
+          469,
+          "needs-review",
+          "Sloppy-to-strict reserved-name recovery is deferred rather than handled by silently dropping copies."
+        ],
+        [
+          471,
+          471,
+          "judgment",
+          "A process-global catch would hide runtime defects outside programs; retain scoped async ownership."
+        ],
+        [
+          473,
+          473,
+          "judgment",
+          "Collect hoisted block-level var because treating it as absent can cause collisions against copy declarations and lose retention."
+        ],
+        [
+          475,
+          475,
+          "judgment",
+          "Keep initial cwd in the virtual filename to preserve consistent loader base and diagnostic line mapping across supported import paths."
+        ],
+        [
+          477,
+          477,
+          "judgment",
+          "Keep one import mechanism instead of maintaining inconsistent CommonJS cache/relative resolution rules."
+        ],
+        [
+          481,
+          481,
+          "judgment",
+          "The gains section states the intended benefits rather than additional mechanisms."
+        ],
+        [
+          483,
+          483,
+          "mechanically-enforceable",
+          "Verify rebindings across keywords without changing prior live captured values."
+        ],
+        [
+          484,
+          484,
+          "needs-review",
+          "The parity claim is broad; the same note lists syntax/result differences and an asynchronous survival exception."
+        ],
+        [
+          485,
+          485,
+          "mechanically-enforceable",
+          "Source generation should leave user statements unchanged except the bounded final-expression edits."
+        ],
+        [
+          487,
+          487,
+          "judgment",
+          "The costs section lists deliberate tradeoffs and unresolved limitations."
+        ],
+        [
+          489,
+          489,
+          "code-restatement",
+          "Later copies do not receive asynchronous writes made after compilation to an earlier scalar binding."
+        ],
+        [
+          490,
+          490,
+          "code-restatement",
+          "Current assignment affects later copies while older closures keep their own binding."
+        ],
+        [
+          491,
+          491,
+          "mechanically-enforceable",
+          "Default strict mode rejects undeclared assignments that legacy REPL would accept as globals."
+        ],
+        [
+          492,
+          492,
+          "code-restatement",
+          "Consumers retaining completions reject unresolved final Promise as non-JSON; run_code drops completions."
+        ],
+        [
+          493,
+          493,
+          "mechanically-enforceable",
+          "Final compound statements remain resultless even where a no-await legacy program might report a value."
+        ],
+        [
+          494,
+          494,
+          "needs-review",
+          "The fixed final-column shift is a known diagnostic limitation, not an accuracy promise."
+        ],
+        [
+          495,
+          495,
+          "code-restatement",
+          "Acorn and V8 wording may differ despite comparable source location."
+        ],
+        [
+          496,
+          496,
+          "mechanically-enforceable",
+          "Script scan rejects top-level resource-management declarations in both strictness modes."
+        ],
+        [
+          497,
+          497,
+          "mechanically-enforceable",
+          "Scoped REPL provides an empty arguments object rather than omitting it."
+        ],
+        [
+          498,
+          498,
+          "judgment",
+          "VM generation settings can affect some libraries but do not establish host containment; keep the actual process sandbox authoritative."
+        ],
+        [
+          499,
+          499,
+          "code-restatement",
+          "The default loader contract supplies no CommonJS require."
+        ],
+        [
+          500,
+          500,
+          "mechanically-enforceable",
+          "Relative import should remain anchored after later cwd changes."
+        ],
+        [
+          501,
+          501,
+          "needs-review",
+          "The design depends on deprecated Node domain behavior and should be revisited if the runtime removes or alters it."
+        ],
+        [
+          502,
+          502,
+          "needs-review",
+          "The note documents tool callback failures being attributed to the program domain, so check whether future runtime changes preserve intended diagnostic ownership."
+        ],
+        [
+          503,
+          503,
+          "mechanically-enforceable",
+          "A program beginning with a hashbang must reject before execution."
+        ],
+        [
+          504,
+          504,
+          "judgment",
+          "A textual reserved-name check is not an isolation guarantee; use independent confinement and structural validation if identifier integrity matters."
+        ],
+        [
+          505,
+          505,
+          "needs-review",
+          "Acorn/V8 grammar drift can reject newer language features; compatibility needs review when either parser advances."
+        ],
+        [
+          506,
+          506,
+          "code-restatement",
+          "Var redeclaration consumes the older copy across prior lexical keywords, intentionally extending legacy behavior."
+        ],
+        [
+          507,
+          507,
+          "mechanically-enforceable",
+          "Same-name lexical initializer observes native uninitialized semantics rather than older value."
+        ],
+        [
+          508,
+          508,
+          "code-restatement",
+          "Earlier const copies are mutable in a new call without changing the original const or logging notice."
+        ],
+        [
+          509,
+          509,
+          "needs-review",
+          "Mixing loose and strict calls can leave shared globals or block later compilation; recovery is explicitly deferred."
+        ],
+        [
+          510,
+          510,
+          "needs-review",
+          "The documented frozen/non-extensible callback exception needs runtime-version verification and can lose retained state."
+        ],
+        [
+          511,
+          511,
+          "needs-review",
+          "The approximate 1,000-name latency was a prototype benchmark, not a present performance bound."
+        ],
+        [
+          512,
+          512,
+          "code-restatement",
+          "Any surviving function can keep its copied environment alive."
+        ],
+        [
+          516,
+          516,
+          "mechanically-enforceable",
+          "Kernel coverage should include standalone parsing, strict directives with copies, block-level declarations, generated completions and cross-call fallback/closure behavior."
+        ],
+        [
+          517,
+          517,
+          "mechanically-enforceable",
+          "Evaluator integration tests should distinguish local VM restrictions from actual isolation and verify reserved host binding ownership."
+        ],
+        [
+          518,
+          518,
+          "mechanically-enforceable",
+          "Exercise all three options in both states."
+        ],
+        [
+          519,
+          519,
+          "mechanically-enforceable",
+          "Assert strict this, empty arguments and absence of evaluator frames in ordinary synchronous program errors."
+        ],
+        [
+          520,
+          520,
+          "mechanically-enforceable",
+          "Exercise same-call and late async errors plus robust formatting, scoped attribution, process survival and domain metadata omission."
+        ],
+        [
+          521,
+          521,
+          "mechanically-enforceable",
+          "Verify both import loaders and initial-directory behavior after cwd changes."
+        ],
+        [
+          522,
+          522,
+          "mechanically-enforceable",
+          "The built-artifact fixture should exercise the explicit scoped mode flag."
+        ],
+        [
+          523,
+          523,
+          "mechanically-enforceable",
+          "Retained execution tests set each mode deliberately and separately test its omitted default."
+        ],
+        [
+          524,
+          524,
+          "needs-review",
+          "The reported 100 percent coverage is historical and should not substitute for a fresh coverage run when assessing changes."
+        ]
+      ]
+    }
+  ]
+}

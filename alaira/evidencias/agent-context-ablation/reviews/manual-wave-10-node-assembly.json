@@ -1,0 +1,2656 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-09-client-conversation-node-assembly.md",
+      "blob": "c8773b77fe761c3a566e02f0bd6aeb18f26e0a89",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The note explicitly records implemented rather than proposed status."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The English language switch targets the matching Chinese note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Central transcript folding mixed transport with business interpretation and left changes without independent lifecycle or presentation ownership."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Changing React parents at settlement remounts a live node despite a stable key; target-neutral assembly also unifies otherwise disconnected history/caching paths."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Tool, Assistant, Compaction and Inbox have different identity models; a global fold creates unnecessary coupling and unrelated invalidation."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "The later three-stage Tool lifecycle overrides transient initialization and repeated starts, but not the remaining assembler responsibilities."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Session publishes a contiguous event window to a target-neutral assembly engine; plugins contribute event definitions and target builders."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "The historical note retains validation and design rationale after implementation rather than becoming the current type reference."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Chat interprets only next-step Inbox splices, stores immutable ID links and replaces claimed membership at each accepted batch to keep linear historical state."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "The ownership table separates layer, durable responsibility and prohibited ownership."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "The responsibility table divider has three cells."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Session owns transport window mutation/notification, not tool or Assistant semantics."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Event Registry owns definition names and fallback lifetime, not per-Session objects."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Assembler owns matches, Contexts and dependencies without interpreting domain fields or target order."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Node Definition owns one business identity and transition and cannot mutate unrelated Context state."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "View Builder incrementally organizes final Nodes rather than interpreting raw events anew."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Renderer consumes final kind and Location data without reconstructing business lifecycle or scanning global timeline."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Definition effect removal rebuilds affected Session registries; ordinary event ingestion does not churn the registry."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Definitions each have unique kind, which namespaces business IDs and owns event-to-node transformation."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Dispatch should permit several ordinary matches and consult fallback only when every ordinary Definition declines."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Keep per-Session state and view builders isolated; definitions cannot share mutable business values across Sessions."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "Match IDs are stable only within a Definition, allowing call IDs, turn-step pairs or splice sequence."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Use engine-computed kind/id key for node identity, never seq or render position."
+        ],
+        [
+          52,
+          52,
+          "needs-review",
+          "The older strict one-start wording must be reconciled with the explicit later Tool override for repeated starts at line 17."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Match is current-event only; reject transient starts and require durable events for start initialization."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "Routing cost scales with registered definitions rather than scanning historical Contexts."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Ambiguous event correlation is solved by adding source identity, not inferring the nearest unfinished object."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "Role represents state lifecycle rather than visibility, permitting immediate terminal starts or pending updates."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "Assembler wraps a matched scalar or packed item into one readonly Match, retaining packed fragments and timestamp gaps."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "A result loaded before its start still reorders by first seq, never pagination arrival; journal already validates overlaps."
+        ],
+        [
+          70,
+          70,
+          "code-restatement",
+          "Changed boundaries replace Match Locations and replay the Context rather than trusting stale copies."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "The Context table names field, owner and semantics as three columns."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "The three delimiter cells match the Context table."
+        ],
+        [
+          76,
+          76,
+          "code-restatement",
+          "Assembler owns the stable kind-plus-id key."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "Definition and Assembler cooperate on kind and business id."
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "Matches are engine-owned scalar or packed evidence sorted by first seq."
+        ],
+        [
+          79,
+          79,
+          "code-restatement",
+          "Start is the unique scalar lifecycle origin, or absent until loaded."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "State is the most recent explicit returned transition value and can be absent before initialization."
+        ],
+        [
+          81,
+          81,
+          "code-restatement",
+          "Current records the most recently materialized node per target, or null."
+        ],
+        [
+          83,
+          83,
+          "code-restatement",
+          "Readonly Context metadata does not prevent a Definition returning its mutated State reference."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Both start and update must explicitly return non-undefined State, even when retaining the same reference."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "A Definition can inspect Matches but cannot replace Context fields, mutate another Context or edit the match ledger."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "The engine initializes State only through start when the first durable origin appears."
+        ],
+        [
+          93,
+          93,
+          "code-restatement",
+          "Prepend changes affecting order, predecessor or Location trigger replay rather than a reverse patch."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "After start, fold every post-start Match in log order regardless of when it arrived."
+        ],
+        [
+          97,
+          97,
+          "mechanically-enforceable",
+          "Only start receives a predecessor reader, which cannot enumerate internal engine maps."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "A replay must replace old dependency edges rather than retaining reads from a no-longer-taken branch."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Previous lookup excludes same-seq, future and State-less pending candidates."
+        ],
+        [
+          105,
+          105,
+          "code-restatement",
+          "Predecessor results expose identity, start seq, readonly state and matches without a specialized business query registry."
+        ],
+        [
+          107,
+          107,
+          "code-restatement",
+          "Reader dependencies track key and revision or a history-gap miss so changes can trigger replay."
+        ],
+        [
+          109,
+          109,
+          "code-restatement",
+          "A miss is identical to the Definition but internally marked provisional when hasMore is true."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Strict earlier-to-later edges prevent dependency cycles across Inbox and Message recomputation."
+        ],
+        [
+          115,
+          115,
+          "code-restatement",
+          "Update consumes an already routed post-start Match; Assistant handles an individual live chunk or replays embedded durable stream fragments."
+        ],
+        [
+          117,
+          117,
+          "code-restatement",
+          "Tail updates are incremental, while non-tail insertion, newly discovered start or dependency invalidation forces replay."
+        ],
+        [
+          119,
+          119,
+          "code-restatement",
+          "Unchanged updates return the existing State; changes may mutate or return a replacement."
+        ],
+        [
+          121,
+          121,
+          "mechanically-enforceable",
+          "Test revision and dirty propagation even when update returns the identical object."
+        ],
+        [
+          125,
+          125,
+          "code-restatement",
+          "Publication controls materialization scheduling, not when match/start/update execute."
+        ],
+        [
+          127,
+          127,
+          "mechanically-enforceable",
+          "The publication table lists return value and behavior."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "The publication table delimiter has two cells."
+        ],
+        [
+          129,
+          129,
+          "code-restatement",
+          "Immediate requests a current-microtask flush and notification."
+        ],
+        [
+          130,
+          130,
+          "code-restatement",
+          "Animation-frame coalesces materialization after three requestAnimationFrame turns."
+        ],
+        [
+          131,
+          131,
+          "code-restatement",
+          "None leaves dirty State but schedules no independent flush for the match."
+        ],
+        [
+          133,
+          133,
+          "code-restatement",
+          "Default is immediate; Assistant deltas defer by frame and invisible Inbox suppresses, but finals, dependency replay and boundaries flush promptly."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "A coalescing test should preserve every delta and flush the latest State immediately when a higher-priority publication interrupts pending frames."
+        ],
+        [
+          139,
+          139,
+          "code-restatement",
+          "Location data publishes readonly values and reuses unchanged references; Step precedes Turn so aggregation sees the same-flush Step update."
+        ],
+        [
+          141,
+          141,
+          "mechanically-enforceable",
+          "Validate exact Location coordinates and definition-kind key, rejecting duplicate claims by another Context."
+        ],
+        [
+          143,
+          143,
+          "code-restatement",
+          "Declaration-merged Step/Turn data maps expose a stable keyed reader, not mutable provider state."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "BuildViewNode projects current State into the final named target without an extra generic layout layer."
+        ],
+        [
+          149,
+          149,
+          "mechanically-enforceable",
+          "On incremental publication a non-null node cannot withdraw to null; temporary hiding retains identity and target visibility state."
+        ],
+        [
+          151,
+          151,
+          "mechanically-enforceable",
+          "Verify built nodes keep Context key and declared target even when anchor, visibility or Location changes."
+        ],
+        [
+          153,
+          153,
+          "code-restatement",
+          "Current distinguishes never-materialized from hidden existing nodes, enabling Assistant retry suppression without withdrawal."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Share engine mechanics, but keep each Definition to one target or State-only and let Chat/Trajectory interpret common events independently."
+        ],
+        [
+          159,
+          159,
+          "code-restatement",
+          "No universal end hook exists: completion can occur at start, on business update or via successive standalone event Contexts."
+        ],
+        [
+          161,
+          161,
+          "code-restatement",
+          "Boundary closure stays in Location, so each business derives interruption without mutating its State."
+        ],
+        [
+          163,
+          163,
+          "mechanically-enforceable",
+          "A completed Context must remain available within the window for identity and predecessor reads; business IDs are not recycled."
+        ],
+        [
+          167,
+          167,
+          "code-restatement",
+          "LocationIndex maps starts, ends and explicit coordinates; one entry suffices for a packed row's shared coordinates."
+        ],
+        [
+          169,
+          169,
+          "code-restatement",
+          "Location distinguishes session, turn, step and unresolved with open/closed/unknown boundary status."
+        ],
+        [
+          171,
+          171,
+          "code-restatement",
+          "Reference-stable Location stores let publishers replace their own keys while consumers avoid node scans."
+        ],
+        [
+          173,
+          173,
+          "mechanically-enforceable",
+          "An unresolved row must not become session-level; prepending missing boundaries replays only Contexts associated with corrected seqs."
+        ],
+        [
+          175,
+          175,
+          "code-restatement",
+          "Nonboundary append inherits coordinates, boundary append affects its Turn, and prepend retains unchanged hierarchy objects."
+        ],
+        [
+          177,
+          177,
+          "code-restatement",
+          "Builders consume an authoritative stable timeline rather than maintaining competing turn/step indexes."
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "Newest-first page ingestion must still route and fold ascending logical seq after journal range validation."
+        ],
+        [
+          183,
+          183,
+          "mechanically-enforceable",
+          "The ingestion table separates scenario, range, state handling and builder."
+        ],
+        [
+          184,
+          184,
+          "mechanically-enforceable",
+          "The ingest scenario table divider has four cells."
+        ],
+        [
+          185,
+          185,
+          "code-restatement",
+          "Initial/resync rebuilds the full logical window and calls replace."
+        ],
+        [
+          186,
+          186,
+          "code-restatement",
+          "Older-page prepend preserves identities and sends upserts after local replay."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "Live append routes one contiguous tail event and updates only matching identities and the owning boundary."
+        ],
+        [
+          191,
+          191,
+          "code-restatement",
+          "Opening passes its latest contiguous tail and hasMore into replaceWindow."
+        ],
+        [
+          192,
+          192,
+          "code-restatement",
+          "Full replacement clears contexts, start/reverse indexes, input map and Reader dependencies."
+        ],
+        [
+          193,
+          193,
+          "code-restatement",
+          "New window sorts records by first logical sequence."
+        ],
+        [
+          194,
+          194,
+          "code-restatement",
+          "LocationIndex rebuilds turn/step boundary facts over the full replacement window."
+        ],
+        [
+          195,
+          195,
+          "code-restatement",
+          "Every ordinary matcher is called over each accepted scalar or packed record in ascending order."
+        ],
+        [
+          196,
+          196,
+          "code-restatement",
+          "Match returns the namespaced Context identity and enters the ordered match ledger."
+        ],
+        [
+          197,
+          197,
+          "code-restatement",
+          "Start initializes and initialized tail update applies directly."
+        ],
+        [
+          198,
+          198,
+          "code-restatement",
+          "Result-only or resource-only evidence creates an uninitialized pending Context."
+        ],
+        [
+          199,
+          199,
+          "code-restatement",
+          "Post-match Reader checking stabilizes preceding instantaneous State before later consumers."
+        ],
+        [
+          200,
+          200,
+          "code-restatement",
+          "Full replacement dirties all Contexts and publishes Step before Turn before target Nodes."
+        ],
+        [
+          201,
+          201,
+          "judgment",
+          "A definition decides whether standalone evidence is enough for a fallback; Compaction, Command, Tool and Turn Error have such paths."
+        ],
+        [
+          202,
+          202,
+          "code-restatement",
+          "Each active Builder replaces from the complete node set and timeline."
+        ],
+        [
+          204,
+          204,
+          "mechanically-enforceable",
+          "Equal windows must fold the same regardless of backward pagination direction."
+        ],
+        [
+          206,
+          206,
+          "code-restatement",
+          "A missing start is valid pending aggregation; buildViewNode owns visibility based on available evidence."
+        ],
+        [
+          208,
+          208,
+          "mechanically-enforceable",
+          "Reject genuinely pre-start updates when origin arrives; earlier arrival alone is allowed."
+        ],
+        [
+          212,
+          212,
+          "code-restatement",
+          "LoadOlder requests the preceding page by baseSeq and verifies a contiguous join."
+        ],
+        [
+          213,
+          213,
+          "code-restatement",
+          "Session keeps the larger window but passes only the accepted new page to prepend."
+        ],
+        [
+          214,
+          214,
+          "mechanically-enforceable",
+          "Filter whole duplicate ranges and reject partial overlap before sorting fresh page records."
+        ],
+        [
+          215,
+          215,
+          "code-restatement",
+          "Prepend retains Contexts, their State/current nodes and builder instances."
+        ],
+        [
+          216,
+          216,
+          "code-restatement",
+          "Location rebuild reports sequences with truly changed Location identity."
+        ],
+        [
+          217,
+          217,
+          "code-restatement",
+          "Only owners of changed Locations replay from start on that correction."
+        ],
+        [
+          218,
+          218,
+          "code-restatement",
+          "Fresh page events and packed runs use the ordinary stable-id matching path."
+        ],
+        [
+          219,
+          219,
+          "code-restatement",
+          "A pending Context initializes once its start appears and folds already collected updates forward."
+        ],
+        [
+          220,
+          220,
+          "code-restatement",
+          "Nearer predecessor, revised predecessor or resolved window gap restarts the consumer's fold."
+        ],
+        [
+          221,
+          221,
+          "mechanically-enforceable",
+          "Dependency replay propagates toward later starts and never applies an event in reverse."
+        ],
+        [
+          222,
+          222,
+          "mechanically-enforceable",
+          "An empty page ending hasMore must recheck provisional dependencies too."
+        ],
+        [
+          223,
+          223,
+          "code-restatement",
+          "Dirty-only flush publishes Step/Turn and target nodes then upserts non-null results."
+        ],
+        [
+          225,
+          225,
+          "mechanically-enforceable",
+          "Older-page insertion may correct anchor/data/visibility without replacing Context keys or unrelated Contexts."
+        ],
+        [
+          227,
+          227,
+          "code-restatement",
+          "Chat recomputes order and Location index on structural changes without rerunning all domain definitions."
+        ],
+        [
+          229,
+          229,
+          "judgment",
+          "Prepend differs principally in gap repair because past Inbox state can reclassify later Message nodes."
+        ],
+        [
+          233,
+          233,
+          "mechanically-enforceable",
+          "Live input must follow the logical tail; deduplicate overlaps and repair gaps before accepting."
+        ],
+        [
+          234,
+          234,
+          "code-restatement",
+          "Ordinary events inherit current coordinates; boundary events update only their Turn."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "One match call per Definition with no Context scan is the append routing contract."
+        ],
+        [
+          236,
+          236,
+          "code-restatement",
+          "Successful routing resolves directly by kind/id."
+        ],
+        [
+          237,
+          237,
+          "code-restatement",
+          "New identity creates a Context; initialized tail update invokes the reducer once."
+        ],
+        [
+          238,
+          238,
+          "code-restatement",
+          "Start or pre-tail evidence replays the same forward fold."
+        ],
+        [
+          239,
+          239,
+          "code-restatement",
+          "Only recorded Reader consumers replay after a revision change."
+        ],
+        [
+          240,
+          240,
+          "code-restatement",
+          "Closed Locations replay their affected Turn Contexts so unfinished domain states render appropriately."
+        ],
+        [
+          241,
+          241,
+          "mechanically-enforceable",
+          "Combined urgency order is immediate, then RAF, then none."
+        ],
+        [
+          242,
+          242,
+          "code-restatement",
+          "Session sends immediate and frame work through separate notifier schedules."
+        ],
+        [
+          243,
+          243,
+          "code-restatement",
+          "Flush writes dirty Location data before building target-specific upserts with the current timeline."
+        ],
+        [
+          244,
+          244,
+          "mechanically-enforceable",
+          "A running-to-final node must retain both key and parent, not merely key."
+        ],
+        [
+          246,
+          246,
+          "code-restatement",
+          "Append cost follows Definition count and touched Contexts, plus actual predecessor and owning-Turn repairs."
+        ],
+        [
+          248,
+          248,
+          "judgment",
+          "The guarantee is targeted refolding and stable values, not constant complexity of structural view reordering."
+        ],
+        [
+          252,
+          252,
+          "needs-review",
+          "The shared forward-order/key/Location invariants stand; the one-start wording needs reading with the later Tool lifecycle override."
+        ],
+        [
+          254,
+          254,
+          "code-restatement",
+          "Replace is for full window changes; ordinary prepend/append preserve builder and Context identity."
+        ],
+        [
+          256,
+          256,
+          "mechanically-enforceable",
+          "Equal logical evidence must converge despite page size, packing or frame scheduling."
+        ],
+        [
+          262,
+          262,
+          "mechanically-enforceable",
+          "The business matrix names kind, id, start, updates and State dependencies."
+        ],
+        [
+          263,
+          263,
+          "mechanically-enforceable",
+          "The input matrix separator has five cells."
+        ],
+        [
+          264,
+          264,
+          "code-restatement",
+          "Next-step Inbox matches splice seq and keeps a shared latest claimed ID batch."
+        ],
+        [
+          265,
+          265,
+          "code-restatement",
+          "Input Message starts by message ID and uses source or preceding Inbox to classify steering."
+        ],
+        [
+          266,
+          266,
+          "code-restatement",
+          "Request Prompt uses each header seq and predecessor header to classify system/tool changes."
+        ],
+        [
+          267,
+          267,
+          "code-restatement",
+          "Assistant correlates by turn-step with start, live chunks, durable settlements and retry updates to publish Step facts."
+        ],
+        [
+          268,
+          268,
+          "code-restatement",
+          "Tool uses root call identity and exact dispatch rootCallId to aggregate children and results."
+        ],
+        [
+          269,
+          269,
+          "code-restatement",
+          "Command pairs run/done by command ID and merges manual compaction lifecycle/checkpoint evidence."
+        ],
+        [
+          270,
+          270,
+          "code-restatement",
+          "Automatic Compaction excludes command-owned starts and can use summary/terminal checkpoints as fallback."
+        ],
+        [
+          271,
+          271,
+          "code-restatement",
+          "Retry keys attempts by RetryId, starts at first retry and folds later schedule/start evidence."
+        ],
+        [
+          272,
+          272,
+          "code-restatement",
+          "Turn Error anchors on turn id and only terminal failure, independent of Retry display."
+        ],
+        [
+          273,
+          273,
+          "code-restatement",
+          "Turn Tail combines Assistant/Retry/end evidence and Step facts to choose a footer anchor."
+        ],
+        [
+          274,
+          274,
+          "code-restatement",
+          "Deliverables aggregates successful mutation data for the Turn without a separate view Node."
+        ],
+        [
+          275,
+          275,
+          "code-restatement",
+          "Fallback uses append-surface seq and stores raw JSON only if ordinary matchers all decline."
+        ],
+        [
+          279,
+          279,
+          "mechanically-enforceable",
+          "The output matrix separates business, publication, Chat output and replay behavior."
+        ],
+        [
+          280,
+          280,
+          "mechanically-enforceable",
+          "The output matrix delimiter has four cells."
+        ],
+        [
+          281,
+          281,
+          "code-restatement",
+          "Inbox produces no Node and only next-step state participates in predecessor repair."
+        ],
+        [
+          282,
+          282,
+          "code-restatement",
+          "Message publishes user/steering/context under a stable key even if prepend reclassifies it."
+        ],
+        [
+          283,
+          283,
+          "needs-review",
+          "The table's suggestion an unchanged resume may hide conflicts with the detailed paragraph retaining resume cards; verify the renderer contract."
+        ],
+        [
+          284,
+          284,
+          "code-restatement",
+          "Assistant coalesces fragments, publishes finals and uses Location close for interrupted fallback without changing key."
+        ],
+        [
+          285,
+          285,
+          "code-restatement",
+          "Tool shows one recursive root and can render result-only history with a stable settlement key."
+        ],
+        [
+          286,
+          286,
+          "code-restatement",
+          "Command immediate fallback can integrate a manual compaction checkpoint and adjust only the anchor."
+        ],
+        [
+          287,
+          287,
+          "code-restatement",
+          "Compaction can render from a checkpoint before its start is loaded."
+        ],
+        [
+          288,
+          288,
+          "code-restatement",
+          "Retry keeps one node for multiple attempts and presents the final pending one as cancelled on Location close."
+        ],
+        [
+          289,
+          289,
+          "code-restatement",
+          "Terminal Turn Error can render without a start and does not hide settled Retry."
+        ],
+        [
+          290,
+          290,
+          "code-restatement",
+          "Turn Tail requests flush for turn end, composing its own footer from Step facts."
+        ],
+        [
+          291,
+          291,
+          "code-restatement",
+          "Deliverables updates Turn data on successful Tool settlement, consumed through a footer extension."
+        ],
+        [
+          292,
+          292,
+          "code-restatement",
+          "Unknown JSON fallback does not duplicate an event already claimed by a currently invisible business."
+        ],
+        [
+          294,
+          294,
+          "code-restatement",
+          "Inbox uses an instantaneous-state predecessor chain, persistent splice pointers and one claimed batch, leaving unconsumed next-turn input outside Conversation."
+        ],
+        [
+          296,
+          296,
+          "code-restatement",
+          "Target-owned Request Prompt definitions share pure inspection; Chat anchors first headers before messages and treats partial-window uncertainty differently from known unchanged changes."
+        ],
+        [
+          298,
+          298,
+          "code-restatement",
+          "Retry, Assistant and Tail independently claim the same event and update only their own state."
+        ],
+        [
+          300,
+          300,
+          "code-restatement",
+          "Step Assistant data feeds Turn Tail, with Deliverables independently publishing its own Turn key without reading provider Contexts."
+        ],
+        [
+          302,
+          302,
+          "judgment",
+          "Root tool tree/command-checkpoint aggregation belongs inside business definitions with explicit IDs, not the target Builder."
+        ],
+        [
+          304,
+          304,
+          "judgment",
+          "Missing initialization evidence need not suppress rendering when a business can confidently construct a fallback result."
+        ],
+        [
+          306,
+          306,
+          "code-restatement",
+          "Retry schedule/start are its State; cancellation presentation also consults engine-owned closure."
+        ],
+        [
+          308,
+          308,
+          "mechanically-enforceable",
+          "Fallback should remain invisible after any normal claim, even if that claim produces null."
+        ],
+        [
+          312,
+          312,
+          "code-restatement",
+          "ConversationViewRegistry retains one independent builder factory per target, without storing Session ordering."
+        ],
+        [
+          314,
+          314,
+          "code-restatement",
+          "First target demand drains pending work and creates one snapshot from that target's existing Contexts."
+        ],
+        [
+          316,
+          316,
+          "code-restatement",
+          "Shell activates the resolved registered or Chat fallback target before selection; blank Sessions do not mount it."
+        ],
+        [
+          318,
+          318,
+          "code-restatement",
+          "Only active targets receive replace/apply, and losing subscribers does not discard a previously active builder."
+        ],
+        [
+          320,
+          320,
+          "code-restatement",
+          "Chat Builder holds ordered keys, stable Node and Turn-process sources, Location index, timeline and legacy StatsPill data."
+        ],
+        [
+          322,
+          322,
+          "code-restatement",
+          "Anchor, visibility, Location or key changes are structural; data updates only emit their key and impacted Turn process."
+        ],
+        [
+          324,
+          324,
+          "code-restatement",
+          "Structural rebuild reuses unchanged index arrays while order changes keep existing namespaced keys."
+        ],
+        [
+          326,
+          326,
+          "code-restatement",
+          "ChatView walks keys and each stable Seat subscribes to its node/process pair then dispatches by node.kind."
+        ],
+        [
+          328,
+          328,
+          "code-restatement",
+          "Declaration-merged ChatNodeDataMap lets each business register payload and renderer without a central closed switch."
+        ],
+        [
+          330,
+          330,
+          "code-restatement",
+          "The Chat slot's type-safe Turn reader binds directly to the current Node's stable Turn store via hookContext."
+        ],
+        [
+          332,
+          332,
+          "code-restatement",
+          "Slot and registration hooks are independent; keyed Turn data subscribers are not notified by unrelated keys or Session changes."
+        ],
+        [
+          334,
+          334,
+          "judgment",
+          "Prefer narrow useTurnData but do not treat it as a permission boundary; genuine global observations may use the explicit Session snapshot."
+        ],
+        [
+          336,
+          336,
+          "mechanically-enforceable",
+          "Assistant and Tool settlement should not reset component State by moving seats to another parent."
+        ],
+        [
+          338,
+          338,
+          "code-restatement",
+          "Intentional visibility withdrawal leaves order and remounts when shown, unlike ordinary settlement."
+        ],
+        [
+          340,
+          340,
+          "code-restatement",
+          "Definition owns recursive root/subcall data while ui-tool owns concrete Tool-name rendering."
+        ],
+        [
+          342,
+          342,
+          "code-restatement",
+          "Trajectory shares input and assembler with Chat but owns a stage model, definitions and streaming reducers independently."
+        ],
+        [
+          344,
+          344,
+          "mechanically-enforceable",
+          "The trajectory design link directs stage-specific complexity and presentation to its separate decision."
+        ],
+        [
+          348,
+          359,
+          "code-restatement",
+          "The diagram traces shared Window→Assembler→Context/Location→active target Node, then independent Chat and Trajectory builders."
+        ],
+        [
+          363,
+          363,
+          "mechanically-enforceable",
+          "Runtime verification exercises definitions, replay/dependencies, Location phase order, publication and per-target activation."
+        ],
+        [
+          365,
+          365,
+          "mechanically-enforceable",
+          "Chat and Trajectory fixtures should cover their independent business definitions and stable running-to-settled identity, including nested PTC and interruption."
+        ],
+        [
+          367,
+          367,
+          "mechanically-enforceable",
+          "Slot tests validate typed contextual injection, stable hook identities and isolation from unrelated Session publications."
+        ],
+        [
+          369,
+          369,
+          "needs-review",
+          "The note reports a browser comparison against master layout; the actual artifacts and assertions are not established by this claim alone."
+        ],
+        [
+          371,
+          371,
+          "mechanically-enforceable",
+          "Validate replacement, prepend, overlap/hasMore and append plus scalar-vs-packed equivalent results and retained one-run/one-Match identity."
+        ],
+        [
+          375,
+          375,
+          "judgment",
+          "Helper extraction would leave business identity and cache invalidation in one closed centralized switch."
+        ],
+        [
+          377,
+          377,
+          "judgment",
+          "Renderer-side scanning would duplicate lifecycle authority and recompute unrelated components during paging and streaming."
+        ],
+        [
+          379,
+          379,
+          "judgment",
+          "Current-node Location gives narrow subscribed facts without exposing global lists for each business to scan."
+        ],
+        [
+          381,
+          381,
+          "judgment",
+          "Matching an ID before update avoids append growing with historical Context count."
+        ],
+        [
+          383,
+          383,
+          "judgment",
+          "A history-reading matcher could not give the same ownership when loading a result before its start."
+        ],
+        [
+          385,
+          385,
+          "judgment",
+          "A reverse fold is hard to keep equivalent for deletions and noninvertible state, so replay ascending Matches."
+        ],
+        [
+          387,
+          387,
+          "judgment",
+          "Live chunks and durable settlements share matching and update lifecycle instead of duplicating engine APIs."
+        ],
+        [
+          389,
+          389,
+          "judgment",
+          "Inbox-specific behavior belongs in ordinary definitions and strictly prior reads, not a generic engine primitive or whole-window snapshot."
+        ],
+        [
+          391,
+          391,
+          "judgment",
+          "Generic prior-kind reads avoid central query interfaces for every cross-business relationship."
+        ],
+        [
+          393,
+          393,
+          "judgment",
+          "Publishing selected readonly facts avoids coupling consumers to provider mutable Context shape or unclear Location coordinates."
+        ],
+        [
+          395,
+          395,
+          "judgment",
+          "State identity is insufficient for Location caches because mutation, boundary correction and other derived values can change without replacement."
+        ],
+        [
+          397,
+          397,
+          "judgment",
+          "Business-defined completion and Reader gap repair are independent; a generic end/reset lifecycle conflates them."
+        ],
+        [
+          399,
+          399,
+          "judgment",
+          "Separate Chat and Trajectory Definitions keep target-specific intermediate state local while sharing ingestion/replay mechanics."
+        ],
+        [
+          401,
+          401,
+          "judgment",
+          "Monotonic target activation trades lifetime retention for incremental return to already viewed snapshots."
+        ],
+        [
+          403,
+          403,
+          "judgment",
+          "A universal layout model would push Chat activity and tail semantics back into the engine."
+        ],
+        [
+          405,
+          405,
+          "judgment",
+          "Current Turn data is a shared slot capability, not an Assistant renderer privilege."
+        ],
+        [
+          407,
+          407,
+          "judgment",
+          "A separate running tail parent would remount settled nodes despite stable keys."
+        ],
+        [
+          411,
+          411,
+          "judgment",
+          "A business can register views and data locally if its producer supplies correlation identifiable from each event."
+        ],
+        [
+          413,
+          413,
+          "mechanically-enforceable",
+          "Check host event augmentation targets the declaring types module and Client imports only corresponding type subpaths, not Host runtime."
+        ],
+        [
+          415,
+          415,
+          "code-restatement",
+          "All ingestion modes share explicit missing-start, window-gap, unknown-location and packed-run states rather than specialized caches."
+        ],
+        [
+          417,
+          417,
+          "code-restatement",
+          "Append avoids history scans and prepend limits replay to changed evidence; structural view reindexing can still be wider."
+        ],
+        [
+          419,
+          419,
+          "code-restatement",
+          "Every fragment folds before cadence-controlled publication; Turn Process reuses continuing output and Tail scans its full matches only at turn end."
+        ],
+        [
+          421,
+          421,
+          "code-restatement",
+          "An inactive target stores definition/index state only; first use materializes and later unsubscription keeps it incremental."
+        ],
+        [
+          423,
+          423,
+          "code-restatement",
+          "Stable Step and Turn stores publish aggregates to keyed subscribers without global Node scans."
+        ],
+        [
+          425,
+          425,
+          "code-restatement",
+          "Inbox state grows by splice and claimed ID count, not cumulative copies; the durable history/content is not deduplicated or bounded by this feature."
+        ],
+        [
+          427,
+          427,
+          "judgment",
+          "Costs include new engine and Slot contracts, dual Assistant reducer representations and constraints on Definition authors."
+        ],
+        [
+          429,
+          429,
+          "judgment",
+          "Narrow useTurnData is guidance rather than capability isolation; registry rebuild and Chat compatibility fields remain deliberate compromises."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-08-09-client-conversation-node-assembly.zh.md",
+      "blob": "076ad35178996e01eae26b3909feae8d967414c1",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "The note explicitly records implemented rather than proposed status."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "The Chinese language switch targets the matching English note."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Central transcript folding mixed transport with business interpretation and left changes without independent lifecycle or presentation ownership."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Changing React parents at settlement remounts a live node despite a stable key; target-neutral assembly also unifies otherwise disconnected history/caching paths."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Tool, Assistant, Compaction and Inbox have different identity models; a global fold creates unnecessary coupling and unrelated invalidation."
+        ],
+        [
+          17,
+          17,
+          "judgment",
+          "This Chinese note explicitly defers transient creation, repeated starts and preparation to the localized three-phase Tool note."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Session publishes a contiguous event window to a target-neutral assembly engine; plugins contribute event definitions and target builders."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "The historical note retains validation and design rationale after implementation rather than becoming the current type reference."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Chat interprets only next-step Inbox splices, stores immutable ID links and replaces claimed membership at each accepted batch to keep linear historical state."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "The ownership table separates layer, durable responsibility and prohibited ownership."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "The responsibility table divider has three cells."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Session owns transport window mutation/notification, not tool or Assistant semantics."
+        ],
+        [
+          30,
+          30,
+          "judgment",
+          "Event Registry owns definition names and fallback lifetime, not per-Session objects."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Assembler owns matches, Contexts and dependencies without interpreting domain fields or target order."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Node Definition owns one business identity and transition and cannot mutate unrelated Context state."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "View Builder incrementally organizes final Nodes rather than interpreting raw events anew."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Renderer consumes final kind and Location data without reconstructing business lifecycle or scanning global timeline."
+        ],
+        [
+          36,
+          36,
+          "code-restatement",
+          "Definition effect removal rebuilds affected Session registries; ordinary event ingestion does not churn the registry."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Definitions each have unique kind, which namespaces business IDs and owns event-to-node transformation."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Dispatch should permit several ordinary matches and consult fallback only when every ordinary Definition declines."
+        ],
+        [
+          44,
+          44,
+          "mechanically-enforceable",
+          "Keep per-Session state and view builders isolated; definitions cannot share mutable business values across Sessions."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "Match IDs are stable only within a Definition, allowing call IDs, turn-step pairs or splice sequence."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "Use engine-computed kind/id key for node identity, never seq or render position."
+        ],
+        [
+          52,
+          52,
+          "needs-review",
+          "The older strict one-start wording must be reconciled with the explicit later Tool override for repeated starts at line 17."
+        ],
+        [
+          56,
+          56,
+          "mechanically-enforceable",
+          "Match is current-event only; reject transient starts and require durable events for start initialization."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "Routing cost scales with registered definitions rather than scanning historical Contexts."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Ambiguous event correlation is solved by adding source identity, not inferring the nearest unfinished object."
+        ],
+        [
+          62,
+          62,
+          "code-restatement",
+          "Role represents state lifecycle rather than visibility, permitting immediate terminal starts or pending updates."
+        ],
+        [
+          66,
+          66,
+          "code-restatement",
+          "Assembler wraps a matched scalar or packed item into one readonly Match, retaining packed fragments and timestamp gaps."
+        ],
+        [
+          68,
+          68,
+          "mechanically-enforceable",
+          "A result loaded before its start still reorders by first seq, never pagination arrival; journal already validates overlaps."
+        ],
+        [
+          70,
+          70,
+          "code-restatement",
+          "Changed boundaries replace Match Locations and replay the Context rather than trusting stale copies."
+        ],
+        [
+          74,
+          74,
+          "mechanically-enforceable",
+          "The Context table names field, owner and semantics as three columns."
+        ],
+        [
+          75,
+          75,
+          "mechanically-enforceable",
+          "The three delimiter cells match the Context table."
+        ],
+        [
+          76,
+          76,
+          "code-restatement",
+          "Assembler owns the stable kind-plus-id key."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "Definition and Assembler cooperate on kind and business id."
+        ],
+        [
+          78,
+          78,
+          "code-restatement",
+          "Matches are engine-owned scalar or packed evidence sorted by first seq."
+        ],
+        [
+          79,
+          79,
+          "code-restatement",
+          "Start is the unique scalar lifecycle origin, or absent until loaded."
+        ],
+        [
+          80,
+          80,
+          "code-restatement",
+          "State is the most recent explicit returned transition value and can be absent before initialization."
+        ],
+        [
+          81,
+          81,
+          "code-restatement",
+          "Current records the most recently materialized node per target, or null."
+        ],
+        [
+          83,
+          83,
+          "code-restatement",
+          "Readonly Context metadata does not prevent a Definition returning its mutated State reference."
+        ],
+        [
+          85,
+          85,
+          "mechanically-enforceable",
+          "Both start and update must explicitly return non-undefined State, even when retaining the same reference."
+        ],
+        [
+          87,
+          87,
+          "mechanically-enforceable",
+          "A Definition can inspect Matches but cannot replace Context fields, mutate another Context or edit the match ledger."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "The engine initializes State only through start when the first durable origin appears."
+        ],
+        [
+          93,
+          93,
+          "code-restatement",
+          "Prepend changes affecting order, predecessor or Location trigger replay rather than a reverse patch."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "After start, fold every post-start Match in log order regardless of when it arrived."
+        ],
+        [
+          97,
+          97,
+          "mechanically-enforceable",
+          "Only start receives a predecessor reader, which cannot enumerate internal engine maps."
+        ],
+        [
+          99,
+          99,
+          "mechanically-enforceable",
+          "A replay must replace old dependency edges rather than retaining reads from a no-longer-taken branch."
+        ],
+        [
+          103,
+          103,
+          "mechanically-enforceable",
+          "Previous lookup excludes same-seq, future and State-less pending candidates."
+        ],
+        [
+          105,
+          105,
+          "code-restatement",
+          "Predecessor results expose identity, start seq, readonly state and matches without a specialized business query registry."
+        ],
+        [
+          107,
+          107,
+          "code-restatement",
+          "Reader dependencies track key and revision or a history-gap miss so changes can trigger replay."
+        ],
+        [
+          109,
+          109,
+          "code-restatement",
+          "A miss is identical to the Definition but internally marked provisional when hasMore is true."
+        ],
+        [
+          111,
+          111,
+          "mechanically-enforceable",
+          "Strict earlier-to-later edges prevent dependency cycles across Inbox and Message recomputation."
+        ],
+        [
+          115,
+          115,
+          "code-restatement",
+          "Update consumes an already routed post-start Match; Assistant handles an individual live chunk or replays embedded durable stream fragments."
+        ],
+        [
+          117,
+          117,
+          "code-restatement",
+          "Tail updates are incremental, while non-tail insertion, newly discovered start or dependency invalidation forces replay."
+        ],
+        [
+          119,
+          119,
+          "code-restatement",
+          "Unchanged updates return the existing State; changes may mutate or return a replacement."
+        ],
+        [
+          121,
+          121,
+          "mechanically-enforceable",
+          "Test revision and dirty propagation even when update returns the identical object."
+        ],
+        [
+          125,
+          125,
+          "code-restatement",
+          "Publication controls materialization scheduling, not when match/start/update execute."
+        ],
+        [
+          127,
+          127,
+          "mechanically-enforceable",
+          "The publication table lists return value and behavior."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "The publication table delimiter has two cells."
+        ],
+        [
+          129,
+          129,
+          "code-restatement",
+          "Immediate requests a current-microtask flush and notification."
+        ],
+        [
+          130,
+          130,
+          "code-restatement",
+          "Animation-frame coalesces materialization after three requestAnimationFrame turns."
+        ],
+        [
+          131,
+          131,
+          "code-restatement",
+          "None leaves dirty State but schedules no independent flush for the match."
+        ],
+        [
+          133,
+          133,
+          "code-restatement",
+          "Default is immediate; Assistant deltas defer by frame and invisible Inbox suppresses, but finals, dependency replay and boundaries flush promptly."
+        ],
+        [
+          135,
+          135,
+          "mechanically-enforceable",
+          "A coalescing test should preserve every delta and flush the latest State immediately when a higher-priority publication interrupts pending frames."
+        ],
+        [
+          139,
+          139,
+          "code-restatement",
+          "Location data publishes readonly values and reuses unchanged references; Step precedes Turn so aggregation sees the same-flush Step update."
+        ],
+        [
+          141,
+          141,
+          "mechanically-enforceable",
+          "Validate exact Location coordinates and definition-kind key, rejecting duplicate claims by another Context."
+        ],
+        [
+          143,
+          143,
+          "code-restatement",
+          "Declaration-merged Step/Turn data maps expose a stable keyed reader, not mutable provider state."
+        ],
+        [
+          147,
+          147,
+          "code-restatement",
+          "BuildViewNode projects current State into the final named target without an extra generic layout layer."
+        ],
+        [
+          149,
+          149,
+          "mechanically-enforceable",
+          "On incremental publication a non-null node cannot withdraw to null; temporary hiding retains identity and target visibility state."
+        ],
+        [
+          151,
+          151,
+          "mechanically-enforceable",
+          "Verify built nodes keep Context key and declared target even when anchor, visibility or Location changes."
+        ],
+        [
+          153,
+          153,
+          "code-restatement",
+          "Current distinguishes never-materialized from hidden existing nodes, enabling Assistant retry suppression without withdrawal."
+        ],
+        [
+          155,
+          155,
+          "judgment",
+          "Share engine mechanics, but keep each Definition to one target or State-only and let Chat/Trajectory interpret common events independently."
+        ],
+        [
+          159,
+          159,
+          "code-restatement",
+          "No universal end hook exists: completion can occur at start, on business update or via successive standalone event Contexts."
+        ],
+        [
+          161,
+          161,
+          "code-restatement",
+          "Boundary closure stays in Location, so each business derives interruption without mutating its State."
+        ],
+        [
+          163,
+          163,
+          "mechanically-enforceable",
+          "A completed Context must remain available within the window for identity and predecessor reads; business IDs are not recycled."
+        ],
+        [
+          167,
+          167,
+          "code-restatement",
+          "LocationIndex maps starts, ends and explicit coordinates; one entry suffices for a packed row's shared coordinates."
+        ],
+        [
+          169,
+          169,
+          "code-restatement",
+          "Location distinguishes session, turn, step and unresolved with open/closed/unknown boundary status."
+        ],
+        [
+          171,
+          171,
+          "code-restatement",
+          "Reference-stable Location stores let publishers replace their own keys while consumers avoid node scans."
+        ],
+        [
+          173,
+          173,
+          "mechanically-enforceable",
+          "An unresolved row must not become session-level; prepending missing boundaries replays only Contexts associated with corrected seqs."
+        ],
+        [
+          175,
+          175,
+          "code-restatement",
+          "Nonboundary append inherits coordinates, boundary append affects its Turn, and prepend retains unchanged hierarchy objects."
+        ],
+        [
+          177,
+          177,
+          "code-restatement",
+          "Builders consume an authoritative stable timeline rather than maintaining competing turn/step indexes."
+        ],
+        [
+          181,
+          181,
+          "mechanically-enforceable",
+          "Newest-first page ingestion must still route and fold ascending logical seq after journal range validation."
+        ],
+        [
+          183,
+          183,
+          "mechanically-enforceable",
+          "The ingestion table separates scenario, range, state handling and builder."
+        ],
+        [
+          184,
+          184,
+          "mechanically-enforceable",
+          "The ingest scenario table divider has four cells."
+        ],
+        [
+          185,
+          185,
+          "code-restatement",
+          "Initial/resync rebuilds the full logical window and calls replace."
+        ],
+        [
+          186,
+          186,
+          "code-restatement",
+          "Older-page prepend preserves identities and sends upserts after local replay."
+        ],
+        [
+          187,
+          187,
+          "code-restatement",
+          "Live append routes one contiguous tail event and updates only matching identities and the owning boundary."
+        ],
+        [
+          191,
+          191,
+          "code-restatement",
+          "Opening passes its latest contiguous tail and hasMore into replaceWindow."
+        ],
+        [
+          192,
+          192,
+          "code-restatement",
+          "Full replacement clears contexts, start/reverse indexes, input map and Reader dependencies."
+        ],
+        [
+          193,
+          193,
+          "code-restatement",
+          "New window sorts records by first logical sequence."
+        ],
+        [
+          194,
+          194,
+          "code-restatement",
+          "LocationIndex rebuilds turn/step boundary facts over the full replacement window."
+        ],
+        [
+          195,
+          195,
+          "code-restatement",
+          "Every ordinary matcher is called over each accepted scalar or packed record in ascending order."
+        ],
+        [
+          196,
+          196,
+          "code-restatement",
+          "Match returns the namespaced Context identity and enters the ordered match ledger."
+        ],
+        [
+          197,
+          197,
+          "code-restatement",
+          "Start initializes and initialized tail update applies directly."
+        ],
+        [
+          198,
+          198,
+          "code-restatement",
+          "Result-only or resource-only evidence creates an uninitialized pending Context."
+        ],
+        [
+          199,
+          199,
+          "code-restatement",
+          "Post-match Reader checking stabilizes preceding instantaneous State before later consumers."
+        ],
+        [
+          200,
+          200,
+          "code-restatement",
+          "Full replacement dirties all Contexts and publishes Step before Turn before target Nodes."
+        ],
+        [
+          201,
+          201,
+          "judgment",
+          "A definition decides whether standalone evidence is enough for a fallback; Compaction, Command, Tool and Turn Error have such paths."
+        ],
+        [
+          202,
+          202,
+          "code-restatement",
+          "Each active Builder replaces from the complete node set and timeline."
+        ],
+        [
+          204,
+          204,
+          "mechanically-enforceable",
+          "Equal windows must fold the same regardless of backward pagination direction."
+        ],
+        [
+          206,
+          206,
+          "code-restatement",
+          "A missing start is valid pending aggregation; buildViewNode owns visibility based on available evidence."
+        ],
+        [
+          208,
+          208,
+          "mechanically-enforceable",
+          "Reject genuinely pre-start updates when origin arrives; earlier arrival alone is allowed."
+        ],
+        [
+          212,
+          212,
+          "code-restatement",
+          "LoadOlder requests the preceding page by baseSeq and verifies a contiguous join."
+        ],
+        [
+          213,
+          213,
+          "code-restatement",
+          "Session keeps the larger window but passes only the accepted new page to prepend."
+        ],
+        [
+          214,
+          214,
+          "mechanically-enforceable",
+          "Filter whole duplicate ranges and reject partial overlap before sorting fresh page records."
+        ],
+        [
+          215,
+          215,
+          "code-restatement",
+          "Prepend retains Contexts, their State/current nodes and builder instances."
+        ],
+        [
+          216,
+          216,
+          "code-restatement",
+          "Location rebuild reports sequences with truly changed Location identity."
+        ],
+        [
+          217,
+          217,
+          "code-restatement",
+          "Only owners of changed Locations replay from start on that correction."
+        ],
+        [
+          218,
+          218,
+          "code-restatement",
+          "Fresh page events and packed runs use the ordinary stable-id matching path."
+        ],
+        [
+          219,
+          219,
+          "code-restatement",
+          "A pending Context initializes once its start appears and folds already collected updates forward."
+        ],
+        [
+          220,
+          220,
+          "code-restatement",
+          "Nearer predecessor, revised predecessor or resolved window gap restarts the consumer's fold."
+        ],
+        [
+          221,
+          221,
+          "mechanically-enforceable",
+          "Dependency replay propagates toward later starts and never applies an event in reverse."
+        ],
+        [
+          222,
+          222,
+          "mechanically-enforceable",
+          "An empty page ending hasMore must recheck provisional dependencies too."
+        ],
+        [
+          223,
+          223,
+          "code-restatement",
+          "Dirty-only flush publishes Step/Turn and target nodes then upserts non-null results."
+        ],
+        [
+          225,
+          225,
+          "mechanically-enforceable",
+          "Older-page insertion may correct anchor/data/visibility without replacing Context keys or unrelated Contexts."
+        ],
+        [
+          227,
+          227,
+          "code-restatement",
+          "Chat recomputes order and Location index on structural changes without rerunning all domain definitions."
+        ],
+        [
+          229,
+          229,
+          "judgment",
+          "Prepend differs principally in gap repair because past Inbox state can reclassify later Message nodes."
+        ],
+        [
+          233,
+          233,
+          "mechanically-enforceable",
+          "Live input must follow the logical tail; deduplicate overlaps and repair gaps before accepting."
+        ],
+        [
+          234,
+          234,
+          "code-restatement",
+          "Ordinary events inherit current coordinates; boundary events update only their Turn."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "One match call per Definition with no Context scan is the append routing contract."
+        ],
+        [
+          236,
+          236,
+          "code-restatement",
+          "Successful routing resolves directly by kind/id."
+        ],
+        [
+          237,
+          237,
+          "code-restatement",
+          "New identity creates a Context; initialized tail update invokes the reducer once."
+        ],
+        [
+          238,
+          238,
+          "code-restatement",
+          "Start or pre-tail evidence replays the same forward fold."
+        ],
+        [
+          239,
+          239,
+          "code-restatement",
+          "Only recorded Reader consumers replay after a revision change."
+        ],
+        [
+          240,
+          240,
+          "code-restatement",
+          "Closed Locations replay their affected Turn Contexts so unfinished domain states render appropriately."
+        ],
+        [
+          241,
+          241,
+          "mechanically-enforceable",
+          "Combined urgency order is immediate, then RAF, then none."
+        ],
+        [
+          242,
+          242,
+          "code-restatement",
+          "Session sends immediate and frame work through separate notifier schedules."
+        ],
+        [
+          243,
+          243,
+          "code-restatement",
+          "Flush writes dirty Location data before building target-specific upserts with the current timeline."
+        ],
+        [
+          244,
+          244,
+          "mechanically-enforceable",
+          "A running-to-final node must retain both key and parent, not merely key."
+        ],
+        [
+          246,
+          246,
+          "code-restatement",
+          "Append cost follows Definition count and touched Contexts, plus actual predecessor and owning-Turn repairs."
+        ],
+        [
+          248,
+          248,
+          "judgment",
+          "The guarantee is targeted refolding and stable values, not constant complexity of structural view reordering."
+        ],
+        [
+          252,
+          252,
+          "needs-review",
+          "The shared forward-order/key/Location invariants stand; the one-start wording needs reading with the later Tool lifecycle override."
+        ],
+        [
+          254,
+          254,
+          "code-restatement",
+          "Replace is for full window changes; ordinary prepend/append preserve builder and Context identity."
+        ],
+        [
+          256,
+          256,
+          "mechanically-enforceable",
+          "Equal logical evidence must converge despite page size, packing or frame scheduling."
+        ],
+        [
+          262,
+          262,
+          "mechanically-enforceable",
+          "The business matrix names kind, id, start, updates and State dependencies."
+        ],
+        [
+          263,
+          263,
+          "mechanically-enforceable",
+          "The input matrix separator has five cells."
+        ],
+        [
+          264,
+          264,
+          "code-restatement",
+          "Next-step Inbox matches splice seq and keeps a shared latest claimed ID batch."
+        ],
+        [
+          265,
+          265,
+          "code-restatement",
+          "Input Message starts by message ID and uses source or preceding Inbox to classify steering."
+        ],
+        [
+          266,
+          266,
+          "code-restatement",
+          "Request Prompt uses each header seq and predecessor header to classify system/tool changes."
+        ],
+        [
+          267,
+          267,
+          "code-restatement",
+          "Assistant correlates by turn-step with start, live chunks, durable settlements and retry updates to publish Step facts."
+        ],
+        [
+          268,
+          268,
+          "code-restatement",
+          "Tool uses root call identity and exact dispatch rootCallId to aggregate children and results."
+        ],
+        [
+          269,
+          269,
+          "code-restatement",
+          "Command pairs run/done by command ID and merges manual compaction lifecycle/checkpoint evidence."
+        ],
+        [
+          270,
+          270,
+          "code-restatement",
+          "Automatic Compaction excludes command-owned starts and can use summary/terminal checkpoints as fallback."
+        ],
+        [
+          271,
+          271,
+          "code-restatement",
+          "Retry keys attempts by RetryId, starts at first retry and folds later schedule/start evidence."
+        ],
+        [
+          272,
+          272,
+          "code-restatement",
+          "Turn Error anchors on turn id and only terminal failure, independent of Retry display."
+        ],
+        [
+          273,
+          273,
+          "code-restatement",
+          "Turn Tail combines Assistant/Retry/end evidence and Step facts to choose a footer anchor."
+        ],
+        [
+          274,
+          274,
+          "code-restatement",
+          "Deliverables aggregates successful mutation data for the Turn without a separate view Node."
+        ],
+        [
+          275,
+          275,
+          "code-restatement",
+          "Fallback uses append-surface seq and stores raw JSON only if ordinary matchers all decline."
+        ],
+        [
+          279,
+          279,
+          "mechanically-enforceable",
+          "The output matrix separates business, publication, Chat output and replay behavior."
+        ],
+        [
+          280,
+          280,
+          "mechanically-enforceable",
+          "The output matrix delimiter has four cells."
+        ],
+        [
+          281,
+          281,
+          "code-restatement",
+          "Inbox produces no Node and only next-step state participates in predecessor repair."
+        ],
+        [
+          282,
+          282,
+          "code-restatement",
+          "Message publishes user/steering/context under a stable key even if prepend reclassifies it."
+        ],
+        [
+          283,
+          283,
+          "needs-review",
+          "The table's suggestion an unchanged resume may hide conflicts with the detailed paragraph retaining resume cards; verify the renderer contract."
+        ],
+        [
+          284,
+          284,
+          "code-restatement",
+          "Assistant coalesces fragments, publishes finals and uses Location close for interrupted fallback without changing key."
+        ],
+        [
+          285,
+          285,
+          "code-restatement",
+          "Tool shows one recursive root and can render result-only history with a stable settlement key."
+        ],
+        [
+          286,
+          286,
+          "code-restatement",
+          "Command immediate fallback can integrate a manual compaction checkpoint and adjust only the anchor."
+        ],
+        [
+          287,
+          287,
+          "code-restatement",
+          "Compaction can render from a checkpoint before its start is loaded."
+        ],
+        [
+          288,
+          288,
+          "code-restatement",
+          "Retry keeps one node for multiple attempts and presents the final pending one as cancelled on Location close."
+        ],
+        [
+          289,
+          289,
+          "code-restatement",
+          "Terminal Turn Error can render without a start and does not hide settled Retry."
+        ],
+        [
+          290,
+          290,
+          "code-restatement",
+          "Turn Tail requests flush for turn end, composing its own footer from Step facts."
+        ],
+        [
+          291,
+          291,
+          "code-restatement",
+          "Deliverables updates Turn data on successful Tool settlement, consumed through a footer extension."
+        ],
+        [
+          292,
+          292,
+          "code-restatement",
+          "Unknown JSON fallback does not duplicate an event already claimed by a currently invisible business."
+        ],
+        [
+          294,
+          294,
+          "code-restatement",
+          "Inbox uses an instantaneous-state predecessor chain, persistent splice pointers and one claimed batch, leaving unconsumed next-turn input outside Conversation."
+        ],
+        [
+          296,
+          296,
+          "code-restatement",
+          "Target-owned Request Prompt definitions share pure inspection; Chat anchors first headers before messages and treats partial-window uncertainty differently from known unchanged changes."
+        ],
+        [
+          298,
+          298,
+          "code-restatement",
+          "Retry, Assistant and Tail independently claim the same event and update only their own state."
+        ],
+        [
+          300,
+          300,
+          "code-restatement",
+          "Step Assistant data feeds Turn Tail, with Deliverables independently publishing its own Turn key without reading provider Contexts."
+        ],
+        [
+          302,
+          302,
+          "judgment",
+          "Root tool tree/command-checkpoint aggregation belongs inside business definitions with explicit IDs, not the target Builder."
+        ],
+        [
+          304,
+          304,
+          "judgment",
+          "Missing initialization evidence need not suppress rendering when a business can confidently construct a fallback result."
+        ],
+        [
+          306,
+          306,
+          "code-restatement",
+          "Retry schedule/start are its State; cancellation presentation also consults engine-owned closure."
+        ],
+        [
+          308,
+          308,
+          "mechanically-enforceable",
+          "Fallback should remain invisible after any normal claim, even if that claim produces null."
+        ],
+        [
+          312,
+          312,
+          "code-restatement",
+          "ConversationViewRegistry retains one independent builder factory per target, without storing Session ordering."
+        ],
+        [
+          314,
+          314,
+          "code-restatement",
+          "First target demand drains pending work and creates one snapshot from that target's existing Contexts."
+        ],
+        [
+          316,
+          316,
+          "code-restatement",
+          "Shell activates the resolved registered or Chat fallback target before selection; blank Sessions do not mount it."
+        ],
+        [
+          318,
+          318,
+          "code-restatement",
+          "Only active targets receive replace/apply, and losing subscribers does not discard a previously active builder."
+        ],
+        [
+          320,
+          320,
+          "code-restatement",
+          "Chat Builder holds ordered keys, stable Node and Turn-process sources, Location index, timeline and legacy StatsPill data."
+        ],
+        [
+          322,
+          322,
+          "code-restatement",
+          "Anchor, visibility, Location or key changes are structural; data updates only emit their key and impacted Turn process."
+        ],
+        [
+          324,
+          324,
+          "code-restatement",
+          "Structural rebuild reuses unchanged index arrays while order changes keep existing namespaced keys."
+        ],
+        [
+          326,
+          326,
+          "code-restatement",
+          "ChatView walks keys and each stable Seat subscribes to its node/process pair then dispatches by node.kind."
+        ],
+        [
+          328,
+          328,
+          "code-restatement",
+          "Declaration-merged ChatNodeDataMap lets each business register payload and renderer without a central closed switch."
+        ],
+        [
+          330,
+          330,
+          "code-restatement",
+          "The Chat slot's type-safe Turn reader binds directly to the current Node's stable Turn store via hookContext."
+        ],
+        [
+          332,
+          332,
+          "code-restatement",
+          "Slot and registration hooks are independent; keyed Turn data subscribers are not notified by unrelated keys or Session changes."
+        ],
+        [
+          334,
+          334,
+          "judgment",
+          "Prefer narrow useTurnData but do not treat it as a permission boundary; genuine global observations may use the explicit Session snapshot."
+        ],
+        [
+          336,
+          336,
+          "mechanically-enforceable",
+          "Assistant and Tool settlement should not reset component State by moving seats to another parent."
+        ],
+        [
+          338,
+          338,
+          "code-restatement",
+          "Intentional visibility withdrawal leaves order and remounts when shown, unlike ordinary settlement."
+        ],
+        [
+          340,
+          340,
+          "code-restatement",
+          "Definition owns recursive root/subcall data while ui-tool owns concrete Tool-name rendering."
+        ],
+        [
+          342,
+          342,
+          "code-restatement",
+          "Trajectory shares input and assembler with Chat but owns a stage model, definitions and streaming reducers independently."
+        ],
+        [
+          344,
+          344,
+          "mechanically-enforceable",
+          "The trajectory design link directs stage-specific complexity and presentation to its separate decision."
+        ],
+        [
+          348,
+          359,
+          "code-restatement",
+          "The diagram traces shared Window→Assembler→Context/Location→active target Node, then independent Chat and Trajectory builders."
+        ],
+        [
+          363,
+          363,
+          "mechanically-enforceable",
+          "Runtime verification exercises definitions, replay/dependencies, Location phase order, publication and per-target activation."
+        ],
+        [
+          365,
+          365,
+          "mechanically-enforceable",
+          "Chat and Trajectory fixtures should cover their independent business definitions and stable running-to-settled identity, including nested PTC and interruption."
+        ],
+        [
+          367,
+          367,
+          "mechanically-enforceable",
+          "Slot tests validate typed contextual injection, stable hook identities and isolation from unrelated Session publications."
+        ],
+        [
+          369,
+          369,
+          "needs-review",
+          "The note reports a browser comparison against master layout; the actual artifacts and assertions are not established by this claim alone."
+        ],
+        [
+          371,
+          371,
+          "mechanically-enforceable",
+          "Validate replacement, prepend, overlap/hasMore and append plus scalar-vs-packed equivalent results and retained one-run/one-Match identity."
+        ],
+        [
+          375,
+          375,
+          "judgment",
+          "Helper extraction would leave business identity and cache invalidation in one closed centralized switch."
+        ],
+        [
+          377,
+          377,
+          "judgment",
+          "Renderer-side scanning would duplicate lifecycle authority and recompute unrelated components during paging and streaming."
+        ],
+        [
+          379,
+          379,
+          "judgment",
+          "Current-node Location gives narrow subscribed facts without exposing global lists for each business to scan."
+        ],
+        [
+          381,
+          381,
+          "judgment",
+          "Matching an ID before update avoids append growing with historical Context count."
+        ],
+        [
+          383,
+          383,
+          "judgment",
+          "A history-reading matcher could not give the same ownership when loading a result before its start."
+        ],
+        [
+          385,
+          385,
+          "judgment",
+          "A reverse fold is hard to keep equivalent for deletions and noninvertible state, so replay ascending Matches."
+        ],
+        [
+          387,
+          387,
+          "judgment",
+          "Live chunks and durable settlements share matching and update lifecycle instead of duplicating engine APIs."
+        ],
+        [
+          389,
+          389,
+          "judgment",
+          "Inbox-specific behavior belongs in ordinary definitions and strictly prior reads, not a generic engine primitive or whole-window snapshot."
+        ],
+        [
+          391,
+          391,
+          "judgment",
+          "Generic prior-kind reads avoid central query interfaces for every cross-business relationship."
+        ],
+        [
+          393,
+          393,
+          "judgment",
+          "Publishing selected readonly facts avoids coupling consumers to provider mutable Context shape or unclear Location coordinates."
+        ],
+        [
+          395,
+          395,
+          "judgment",
+          "State identity is insufficient for Location caches because mutation, boundary correction and other derived values can change without replacement."
+        ],
+        [
+          397,
+          397,
+          "judgment",
+          "Business-defined completion and Reader gap repair are independent; a generic end/reset lifecycle conflates them."
+        ],
+        [
+          399,
+          399,
+          "judgment",
+          "Separate Chat and Trajectory Definitions keep target-specific intermediate state local while sharing ingestion/replay mechanics."
+        ],
+        [
+          401,
+          401,
+          "judgment",
+          "Monotonic target activation trades lifetime retention for incremental return to already viewed snapshots."
+        ],
+        [
+          403,
+          403,
+          "judgment",
+          "A universal layout model would push Chat activity and tail semantics back into the engine."
+        ],
+        [
+          405,
+          405,
+          "judgment",
+          "Current Turn data is a shared slot capability, not an Assistant renderer privilege."
+        ],
+        [
+          407,
+          407,
+          "judgment",
+          "A separate running tail parent would remount settled nodes despite stable keys."
+        ],
+        [
+          411,
+          411,
+          "judgment",
+          "A business can register views and data locally if its producer supplies correlation identifiable from each event."
+        ],
+        [
+          413,
+          413,
+          "mechanically-enforceable",
+          "Check host event augmentation targets the declaring types module and Client imports only corresponding type subpaths, not Host runtime."
+        ],
+        [
+          415,
+          415,
+          "code-restatement",
+          "All ingestion modes share explicit missing-start, window-gap, unknown-location and packed-run states rather than specialized caches."
+        ],
+        [
+          417,
+          417,
+          "code-restatement",
+          "Append avoids history scans and prepend limits replay to changed evidence; structural view reindexing can still be wider."
+        ],
+        [
+          419,
+          419,
+          "code-restatement",
+          "Every fragment folds before cadence-controlled publication; Turn Process reuses continuing output and Tail scans its full matches only at turn end."
+        ],
+        [
+          421,
+          421,
+          "code-restatement",
+          "An inactive target stores definition/index state only; first use materializes and later unsubscription keeps it incremental."
+        ],
+        [
+          423,
+          423,
+          "code-restatement",
+          "Stable Step and Turn stores publish aggregates to keyed subscribers without global Node scans."
+        ],
+        [
+          425,
+          425,
+          "code-restatement",
+          "Inbox state grows by splice and claimed ID count, not cumulative copies; the durable history/content is not deduplicated or bounded by this feature."
+        ],
+        [
+          427,
+          427,
+          "judgment",
+          "Costs include new engine and Slot contracts, dual Assistant reducer representations and constraints on Definition authors."
+        ],
+        [
+          429,
+          429,
+          "judgment",
+          "Narrow useTurnData is guidance rather than capability isolation; registry rebuild and Chat compatibility fields remain deliberate compromises."
+        ]
+      ]
+    }
+  ]
+}

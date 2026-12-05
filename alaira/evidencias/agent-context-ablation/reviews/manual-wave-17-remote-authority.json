@@ -1,0 +1,3484 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-12-peer-principal-and-remote-access.md",
+      "blob": "7c13d393f376565bfdedc333556b45ceee60d2ef",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Note status is document metadata, not runtime verification."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "Verify localized sibling link."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical context distinguishes trusted call identity from endpoint authority; current behavior belongs to code."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Original cross-audience problem motivates least privilege; no need to retain reproducible failure detail."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "This lead-in introduces criteria rather than another contract."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Assert only server-owned Peer identity controls decisions, independent of request data."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Compile all ingress interfaces with mandatory Peer and no default."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Compare Host decisions with UI projection while requiring execution-time authority independently."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Verify persisted caller origin from admitted scope without exposing credentials."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Component summary heading is presentation."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Table separator asserts nothing."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Peer identity shape and replacement class/API already live in protocol and Connection code."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Verify typed resource readers and required dispatch decision run before side-effecting resolution."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Terminology and review guidance are governance tasks; their material value needs review."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Identity-cardinality table columns are presentation."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Markdown separator carries no claim."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Stable principal versus transient Peer is useful authorization design reasoning; secret-free shape can be tested."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "One Peer per connection conflicts with shared-browser compatibility; scope the statement to intended carriers."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Layer mapping table header introduces examples."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Table delimiter has no runtime content."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Method decisions and snapshot identity originate in the typed Principal service boundary."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Verify source.principal matches admitted caller and ordinary owner representation remains compatible."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Test streams/subscriptions cleanup on Peer disposal independently from principal revocation."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Revoke synthetic grant and verify both denied future decisions and closure of owned peers."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Tracking peers by grant belongs to the grant-owning provider rather than a generic Gateway."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "One Peer implementation and absence of historic Operator are discoverable from exports."
+        ],
+        [
+          50,
+          87,
+          "needs-review",
+          "Historical pseudocode for Peer and registration should be regenerated from actual declarations before relying on API and permission fields."
+        ],
+        [
+          89,
+          89,
+          "code-restatement",
+          "Peer-rule table header labels the columns."
+        ],
+        [
+          90,
+          90,
+          "code-restatement",
+          "Table separator has no policy."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Compile explicit Peer propagation at each carrier seam; assert absence fails closed."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Test browser admission binding for intended Host and explicitly scoped in-process worker carrier."
+        ],
+        [
+          93,
+          93,
+          "needs-review",
+          "Historical count of production callers needs current source inventory; never infer permission defaults."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "Verify synthetic parallel Peer scopes of one principal remain distinct and teardown stays scoped."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "Probe event interaction disabled for every principal when disabled in the test Peer, separately from business permissions."
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Check local exact route denies principals outside its authorizations; re-audit broad historical claim against current route-specific ownership."
+        ],
+        [
+          100,
+          119,
+          "code-restatement",
+          "PrincipalMap and branded/live types derive from source declarations; closed authority requires behavioral tests."
+        ],
+        [
+          121,
+          121,
+          "mechanically-enforceable",
+          "Assert unknown identity kind denies owner-only path and typed extensions keep data credential-free."
+        ],
+        [
+          125,
+          125,
+          "code-restatement",
+          "Lifecycle table header only labels behavior rows."
+        ],
+        [
+          126,
+          126,
+          "code-restatement",
+          "Markdown separator carries no behavior."
+        ],
+        [
+          127,
+          127,
+          "mechanically-enforceable",
+          "Test disposed synthetic Peer refused for every carrier, even when ordinary requests would fail shape validation."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Guest/test streams stop on bound Peer disposal; separate all-stream carrier close from single-Peer lifecycle."
+        ],
+        [
+          129,
+          129,
+          "mechanically-enforceable",
+          "Probe existing unary outcome remains separate from denial of later requests."
+        ],
+        [
+          130,
+          130,
+          "mechanically-enforceable",
+          "Model revocation, policy invalidation and provider-owned cleanup through stubs."
+        ],
+        [
+          134,
+          134,
+          "code-restatement",
+          "Resource kinds/readers and registry ownership are described by protocol declarations and registry API."
+        ],
+        [
+          138,
+          138,
+          "code-restatement",
+          "IAM analogy table labels are representational."
+        ],
+        [
+          139,
+          139,
+          "code-restatement",
+          "Separator line contributes no authority."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "Principal is the caller identity union defined by PrincipalMap."
+        ],
+        [
+          141,
+          141,
+          "judgment",
+          "The Peer/session analogy describes lifetime, not role inheritance."
+        ],
+        [
+          142,
+          142,
+          "needs-review",
+          "'Skips every check' is unsafe overstatement; owner paths still have admission, validation and explicit product checks."
+        ],
+        [
+          143,
+          143,
+          "code-restatement",
+          "Action vocabulary is the source typed Remote access action union."
+        ],
+        [
+          144,
+          144,
+          "code-restatement",
+          "Resource discriminator is already defined in protocol types."
+        ],
+        [
+          145,
+          145,
+          "code-restatement",
+          "Role action set structure is source-owned."
+        ],
+        [
+          146,
+          146,
+          "code-restatement",
+          "Binding shape adds resource and optional predicate in source types."
+        ],
+        [
+          147,
+          147,
+          "mechanically-enforceable",
+          "Verify condition denial/allow behavior and missing argument handling in test policies."
+        ],
+        [
+          148,
+          148,
+          "code-restatement",
+          "Policy registration interface already gives bindings and optional explain."
+        ],
+        [
+          149,
+          149,
+          "mechanically-enforceable",
+          "Assert denial explanation cannot alter the authorization result."
+        ],
+        [
+          150,
+          150,
+          "judgment",
+          "Enforcement-point placement is design ownership; runtime order can be probed separately."
+        ],
+        [
+          151,
+          151,
+          "code-restatement",
+          "Decision service API already exposes evaluation/filtering/snapshot."
+        ],
+        [
+          153,
+          153,
+          "code-restatement",
+          "Rule table labels create no extra conditions."
+        ],
+        [
+          154,
+          154,
+          "code-restatement",
+          "Markdown divider line has no statement."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "Assert an unlisted action, missing policy and mismatched resource each deny independently."
+        ],
+        [
+          156,
+          156,
+          "mechanically-enforceable",
+          "Test explicit absence of cross-resource inheritance for arbitrary fake resource kinds."
+        ],
+        [
+          157,
+          157,
+          "judgment",
+          "A global binding requires deliberate policy review; no-resource semantics can be tested, but acceptable exposure depends on product."
+        ],
+        [
+          161,
+          212,
+          "needs-review",
+          "Historical resource schema/module augmentation should be compared to current declarations, not copied into an executable outside its tests."
+        ],
+        [
+          214,
+          214,
+          "code-restatement",
+          "Resource rule table labels are presentation."
+        ],
+        [
+          215,
+          215,
+          "code-restatement",
+          "Markdown divider adds no rule."
+        ],
+        [
+          216,
+          216,
+          "mechanically-enforceable",
+          "Verify generic resource reader binding overrides default only for the declared kind; use a synthetic test method."
+        ],
+        [
+          217,
+          217,
+          "code-restatement",
+          "Resource-kind augmentation names and owners derive from public type entries."
+        ],
+        [
+          218,
+          218,
+          "mechanically-enforceable",
+          "Test one field-or-resolver registration per kind, duplicates and invalid options rejected."
+        ],
+        [
+          219,
+          219,
+          "mechanically-enforceable",
+          "Test explicit precedence among reader, lookup/context and default without allowing authority from unvalidated args."
+        ],
+        [
+          220,
+          220,
+          "mechanically-enforceable",
+          "Test resource resolution and invocation see the same normalized values in strict/SRC variants; do not use production request examples."
+        ],
+        [
+          221,
+          221,
+          "mechanically-enforceable",
+          "Assert no-resource maps to global while specific resources do not acquire a global grant."
+        ],
+        [
+          222,
+          222,
+          "mechanically-enforceable",
+          "Verify typed positional mapping and identity representation with fake resolvers before materializing actual objects."
+        ],
+        [
+          223,
+          223,
+          "mechanically-enforceable",
+          "Local property cases should all fail closed when resource resolution is invalid or throws."
+        ],
+        [
+          224,
+          224,
+          "judgment",
+          "Identifying all resources touched by an endpoint requires owner review; tests can cover the declared effects and omissions without enabling unsafe paths."
+        ],
+        [
+          225,
+          225,
+          "mechanically-enforceable",
+          "Compile inference checks for reader parameters aligned to decorated method and wire-domain identity types."
+        ],
+        [
+          226,
+          226,
+          "code-restatement",
+          "Metadata placement and canonical marker are implementation details, authoritative in decorators."
+        ],
+        [
+          227,
+          227,
+          "mechanically-enforceable",
+          "Test scoped method naming/resources and declared scope identity without widening authority."
+        ],
+        [
+          231,
+          231,
+          "judgment",
+          "Inventory is historically motivated; an authorization matrix needs current source checks and structured tests before reuse."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "Endpoint/resource/filtering table labels are presentation."
+        ],
+        [
+          234,
+          234,
+          "code-restatement",
+          "Markdown separator doesn't grant access."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "Verify workspace stream visibility is checked per Workspace and Session, regardless of subscription-level permission."
+        ],
+        [
+          236,
+          236,
+          "mechanically-enforceable",
+          "Check control baseline and updates contain only caller-permitted synthetic Sessions."
+        ],
+        [
+          237,
+          237,
+          "mechanically-enforceable",
+          "Validate list admission and per-row filtering independently."
+        ],
+        [
+          238,
+          238,
+          "mechanically-enforceable",
+          "Test model catalog authorization at its actual declared resource in fake Host."
+        ],
+        [
+          239,
+          239,
+          "mechanically-enforceable",
+          "Verify Workspace path capability check uses required scope without returning another user's path."
+        ],
+        [
+          240,
+          240,
+          "mechanically-enforceable",
+          "Probe configurable provider listing policy with dummy provider facts and no credentials."
+        ],
+        [
+          241,
+          241,
+          "mechanically-enforceable",
+          "Verify provider listing is allowed only by expected permission."
+        ],
+        [
+          242,
+          242,
+          "mechanically-enforceable",
+          "Test command catalog uses declared Session identity from synthetic lookup source evidence."
+        ],
+        [
+          243,
+          243,
+          "mechanically-enforceable",
+          "Verify Goal read requires authority on addressed Session independent of knowing goal id."
+        ],
+        [
+          244,
+          244,
+          "needs-review",
+          "Historical attachment access scope is risky and may drift; verify current owner tests and explicit per-object authorization before regurgitating behavior."
+        ],
+        [
+          245,
+          245,
+          "mechanically-enforceable",
+          "Check skill listing uses addressed Session decisions rather than Host-global permission."
+        ],
+        [
+          246,
+          246,
+          "mechanically-enforceable",
+          "Verify fork admission tied to explicitly authorized source and separate child ownership in fixture."
+        ],
+        [
+          247,
+          247,
+          "mechanically-enforceable",
+          "Assert no prompt delivered without current authorization even after earlier lookup."
+        ],
+        [
+          248,
+          248,
+          "mechanically-enforceable",
+          "Verify cancellation addressed to an authorized Session and preserves independent policy checks."
+        ],
+        [
+          249,
+          249,
+          "mechanically-enforceable",
+          "Assert projection read filters authorized Session resource."
+        ],
+        [
+          250,
+          250,
+          "mechanically-enforceable",
+          "Test history page uses selected transcript's own resource in anonymous synthetic fixtures."
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "Check follow subscription evaluates transcript authority and closes after withdrawal."
+        ],
+        [
+          252,
+          252,
+          "mechanically-enforceable",
+          "Verify permission snapshot read applies only to requesting Peer and does not grant other global actions."
+        ],
+        [
+          254,
+          254,
+          "needs-review",
+          "Historical attachment exception needs direct current-code and privacy verification; not an instruction or a defensible broad permission."
+        ],
+        [
+          256,
+          256,
+          "mechanically-enforceable",
+          "Test separate access checks for parent and child projections during reconnect."
+        ],
+        [
+          258,
+          258,
+          "judgment",
+          "Undeclared non-owner actions are deliberately outside policy; do not turn historical resource examples into current granted scope."
+        ],
+        [
+          262,
+          325,
+          "code-restatement",
+          "The protocol's role/binding/decision types are source-owned; current runtime behavior and drift need independent tests."
+        ],
+        [
+          327,
+          327,
+          "code-restatement",
+          "Core policy table heading organizes later rows."
+        ],
+        [
+          328,
+          328,
+          "code-restatement",
+          "The separator adds no access guarantee."
+        ],
+        [
+          329,
+          329,
+          "mechanically-enforceable",
+          "Test intended owner-specific policy path while preserving unaffected common validation."
+        ],
+        [
+          330,
+          330,
+          "mechanically-enforceable",
+          "Reject duplicate policy and unregister on effect disposal under isolated composition."
+        ],
+        [
+          331,
+          331,
+          "mechanically-enforceable",
+          "Check each admitted Peer reads only its corresponding access snapshot."
+        ],
+        [
+          332,
+          332,
+          "mechanically-enforceable",
+          "Probe require matching binding for all requested resources and default denial when policy is absent."
+        ],
+        [
+          333,
+          333,
+          "mechanically-enforceable",
+          "Verify refusal reasons are stable without altering the underlying decision."
+        ],
+        [
+          334,
+          334,
+          "mechanically-enforceable",
+          "Exercise throwing policy functions and verify contained fail-closed outcomes."
+        ],
+        [
+          335,
+          335,
+          "mechanically-enforceable",
+          "Type-test synchronous policy contract and use bounded provider-preload fixture."
+        ],
+        [
+          336,
+          336,
+          "mechanically-enforceable",
+          "Fake clock change must be recognized by next decision without stale cache; a stream uses its own filtering schedule."
+        ],
+        [
+          337,
+          337,
+          "mechanically-enforceable",
+          "Verify invalidation recomputes only relevant grants and emits correct updates after state change."
+        ],
+        [
+          338,
+          338,
+          "mechanically-enforceable",
+          "Check stable refusal code and safe details separate from internal exception."
+        ],
+        [
+          339,
+          339,
+          "mechanically-enforceable",
+          "Composition test should fail clearly if Gateway dependency is missing and pass with normal base bundle."
+        ],
+        [
+          343,
+          343,
+          "judgment",
+          "Grant-to-binding ownership belongs to business state; use test doubles, not actual share operation."
+        ],
+        [
+          345,
+          379,
+          "mechanically-enforceable",
+          "Use dummy roles/resources to test conditional binding shape without reproducing site-specific authorization details."
+        ],
+        [
+          381,
+          381,
+          "code-restatement",
+          "Ownership table labels merely organize design."
+        ],
+        [
+          382,
+          382,
+          "code-restatement",
+          "Markdown delimiter is formatting."
+        ],
+        [
+          383,
+          383,
+          "judgment",
+          "Business ownership includes deciding requested data, scope and refusal rationale; avoid encoding application policy in shared glue."
+        ],
+        [
+          384,
+          384,
+          "mechanically-enforceable",
+          "Test generic evaluator behavior across toy resource sets and ensure no business state is hardcoded."
+        ],
+        [
+          386,
+          386,
+          "mechanically-enforceable",
+          "Verify snapshot grants equal allowed projected resources for a scoped fake viewer, with no independent listing escalation."
+        ],
+        [
+          390,
+          390,
+          "mechanically-enforceable",
+          "Test local carrier parity for defensive decision order and no production calls."
+        ],
+        [
+          392,
+          392,
+          "code-restatement",
+          "Sequence table header organizes behavioral steps."
+        ],
+        [
+          393,
+          393,
+          "code-restatement",
+          "Markdown delimiter not a claim."
+        ],
+        [
+          394,
+          394,
+          "mechanically-enforceable",
+          "Test Peer admission and disposal are checked before payload processing under synthetic transports."
+        ],
+        [
+          395,
+          395,
+          "mechanically-enforceable",
+          "Verify endpoint existence, named field validation and exactly-once decoding."
+        ],
+        [
+          396,
+          396,
+          "mechanically-enforceable",
+          "Verify owner policy branch still observes common validation and receiver constraints."
+        ],
+        [
+          397,
+          397,
+          "mechanically-enforceable",
+          "Assert non-owner resource inference observes validated identity and fail-closed decision before object activation."
+        ],
+        [
+          398,
+          398,
+          "mechanically-enforceable",
+          "Trace authorized dispatch to intended Context/receiver with validated arguments in local fixture."
+        ],
+        [
+          400,
+          400,
+          "mechanically-enforceable",
+          "Test denied operation leaves all lookup/activation counters zero."
+        ],
+        [
+          402,
+          402,
+          "mechanically-enforceable",
+          "Check non-owner notification lifecycle cannot produce owner-only interaction answers."
+        ],
+        [
+          406,
+          406,
+          "mechanically-enforceable",
+          "Compile forwarded event reader types against actual event parameters and declared resource kinds."
+        ],
+        [
+          408,
+          408,
+          "code-restatement",
+          "Forwarding rule labels are presentation."
+        ],
+        [
+          409,
+          409,
+          "code-restatement",
+          "Markdown divider has no independent rule."
+        ],
+        [
+          410,
+          410,
+          "mechanically-enforceable",
+          "Verify Session-scoped forwarded event registrations using controlled payloads and current inventory."
+        ],
+        [
+          411,
+          411,
+          "mechanically-enforceable",
+          "Test resource-less events require explicit global event policy and no implicit change to method actions."
+        ],
+        [
+          412,
+          412,
+          "mechanically-enforceable",
+          "Test missing declared resource denies delivery, distinct from behavior of a legitimately resource-less event."
+        ],
+        [
+          413,
+          413,
+          "mechanically-enforceable",
+          "Compare allowed notification to published payload and verify denied event is absent."
+        ],
+        [
+          414,
+          414,
+          "mechanically-enforceable",
+          "Ensure collection updates are scoped independently per member, not all accepted based on carrier permission."
+        ],
+        [
+          415,
+          415,
+          "mechanically-enforceable",
+          "Test an admitted non-owner cannot receive owner-only waterfall frames."
+        ],
+        [
+          416,
+          416,
+          "needs-review",
+          "Opening capabilities and potentially sensitive Host facts need current data-minimization review; online peers counted for interactions are distinct from nominal stream visibility."
+        ],
+        [
+          418,
+          418,
+          "mechanically-enforceable",
+          "Preserve list-and-aggregate-methods anchor or fix incoming fragments."
+        ],
+        [
+          421,
+          421,
+          "mechanically-enforceable",
+          "Test caller targeting and row filtering are separate for authorized aggregate calls."
+        ],
+        [
+          423,
+          423,
+          "code-restatement",
+          "Aggregate-method table header is formatting."
+        ],
+        [
+          424,
+          424,
+          "code-restatement",
+          "Divider adds no contract."
+        ],
+        [
+          425,
+          425,
+          "mechanically-enforceable",
+          "Assert list omits synthetic Sessions not allowed for that action."
+        ],
+        [
+          426,
+          426,
+          "mechanically-enforceable",
+          "Assert search filters hits against scope independently of match results."
+        ],
+        [
+          427,
+          427,
+          "mechanically-enforceable",
+          "Check control baseline and later projections apply same per-resource policy."
+        ],
+        [
+          428,
+          428,
+          "mechanically-enforceable",
+          "Exercise Workspace and nested Session scopes, denied/revoked items and ordered updates."
+        ],
+        [
+          432,
+          447,
+          "code-restatement",
+          "Access frame shapes mirror source discriminated types; projection authority needs tests."
+        ],
+        [
+          449,
+          449,
+          "code-restatement",
+          "Snapshot behavior table labels are presentation."
+        ],
+        [
+          450,
+          450,
+          "code-restatement",
+          "Markdown delimiter adds no rule."
+        ],
+        [
+          451,
+          451,
+          "mechanically-enforceable",
+          "Test injected opening baseline scopes to that page's actual admitted Peer and contains no unrelated grants."
+        ],
+        [
+          452,
+          452,
+          "mechanically-enforceable",
+          "Ensure first subscribed baseline replaces injected one rather than unioning."
+        ],
+        [
+          453,
+          453,
+          "mechanically-enforceable",
+          "Compare projected endpoint actions against exact Host per-resource decisions for synthetic inputs."
+        ],
+        [
+          454,
+          454,
+          "mechanically-enforceable",
+          "Assert event-only permissions do not appear as callable endpoint actions."
+        ],
+        [
+          455,
+          455,
+          "mechanically-enforceable",
+          "Test grant updates, owner removal or registration changes, and no emit for unchanged capabilities."
+        ],
+        [
+          456,
+          456,
+          "mechanically-enforceable",
+          "Test service disposal ends generation and Client uses fresh baseline after controlled reconnection."
+        ],
+        [
+          457,
+          457,
+          "mechanically-enforceable",
+          "Test owner projection short form only, without granting authority to a non-owner page."
+        ],
+        [
+          458,
+          458,
+          "code-restatement",
+          "Wire actions array type and generator limitations belong to current protocol source split."
+        ],
+        [
+          460,
+          460,
+          "judgment",
+          "A visibility hint without args never replaces detailed Host permission decision."
+        ],
+        [
+          464,
+          464,
+          "mechanically-enforceable",
+          "Lint feature dependencies and test hooks delivered through typed props instead of an independent context."
+        ],
+        [
+          466,
+          482,
+          "code-restatement",
+          "Client service/standard-hook surface is specified by actual client declarations; examples could be generated."
+        ],
+        [
+          484,
+          484,
+          "code-restatement",
+          "Client projection table labels have no policy."
+        ],
+        [
+          485,
+          485,
+          "code-restatement",
+          "Markdown delimiter formatting only."
+        ],
+        [
+          486,
+          486,
+          "mechanically-enforceable",
+          "Verify strict baseline validation, bounded update handling and service readiness before consumption."
+        ],
+        [
+          487,
+          487,
+          "mechanically-enforceable",
+          "Check Session scoped/root keyed hooks answer the intended resource and survive scope change without prior grant leakage."
+        ],
+        [
+          488,
+          488,
+          "code-restatement",
+          "Workspace root hook provider wiring is in ui-workspace registration."
+        ],
+        [
+          489,
+          489,
+          "mechanically-enforceable",
+          "Test no-session scope yields no grant and global versus Session hooks do not substitute."
+        ],
+        [
+          490,
+          490,
+          "mechanically-enforceable",
+          "Compile and run keyed-hook tests for string member as second arg alongside selector mode."
+        ],
+        [
+          491,
+          491,
+          "code-restatement",
+          "Boolean answer and action key types already come from typed service and namespaces."
+        ],
+        [
+          492,
+          492,
+          "mechanically-enforceable",
+          "Explicitly assert no global fallback for resource-scoped requests."
+        ],
+        [
+          493,
+          493,
+          "mechanically-enforceable",
+          "Verify absent/terminal baseline fails closed for non-owner and compare owner compatibility in dedicated fixture."
+        ],
+        [
+          494,
+          494,
+          "mechanically-enforceable",
+          "Check representative UI action surfaces hide without authority, but no UI gating is presumed to enforce the Host policy."
+        ],
+        [
+          495,
+          495,
+          "mechanically-enforceable",
+          "Verify allow-all test setup never enters production bundle or counts as an authorization test."
+        ],
+        [
+          499,
+          499,
+          "code-restatement",
+          "Invariant table heading is formatting."
+        ],
+        [
+          500,
+          500,
+          "code-restatement",
+          "Markdown separator has no security content."
+        ],
+        [
+          501,
+          501,
+          "mechanically-enforceable",
+          "Test principal remains immutable in scoped Host-owned Peer and generic transport neither synthesizes nor changes it."
+        ],
+        [
+          502,
+          502,
+          "mechanically-enforceable",
+          "Sweep synthetic non-authoritative data boundaries and verify only admitted Peer controls authority; no production attempts."
+        ],
+        [
+          503,
+          503,
+          "mechanically-enforceable",
+          "Test documented browser owner mapping in isolated admission fixture."
+        ],
+        [
+          504,
+          504,
+          "mechanically-enforceable",
+          "Compile absence of conveniently implicit Peer at ingress."
+        ],
+        [
+          505,
+          505,
+          "mechanically-enforceable",
+          "Verify terminal Peer rejects new dispatch with typed disposition."
+        ],
+        [
+          506,
+          506,
+          "mechanically-enforceable",
+          "Test every non-owner action requires complete explicit scope plus live policy, default deny otherwise."
+        ],
+        [
+          507,
+          507,
+          "mechanically-enforceable",
+          "Check a global list grant never implies row-level resource grant."
+        ],
+        [
+          508,
+          508,
+          "mechanically-enforceable",
+          "Unknown principal kind should fail owner test and default-deny."
+        ],
+        [
+          509,
+          509,
+          "mechanically-enforceable",
+          "Ensure no owner-only waterfall reaches non-owner interactions."
+        ],
+        [
+          510,
+          510,
+          "mechanically-enforceable",
+          "Verify event permissions and resource visibility in forwarded notifications independently."
+        ],
+        [
+          514,
+          514,
+          "code-restatement",
+          "The MessageSourceMap augmentation is already in typed Session source."
+        ],
+        [
+          516,
+          524,
+          "code-restatement",
+          "user-rpc payload with optional principal repeats public type shape."
+        ],
+        [
+          526,
+          526,
+          "mechanically-enforceable",
+          "Compare only authorized invocation source evidence is attached at both producers."
+        ],
+        [
+          528,
+          528,
+          "code-restatement",
+          "Source producer table labels are presentation."
+        ],
+        [
+          529,
+          529,
+          "code-restatement",
+          "Markdown separator has no new source evidence claim."
+        ],
+        [
+          530,
+          530,
+          "mechanically-enforceable",
+          "Test producer creates source once and downstream delivery cannot substitute a principal."
+        ],
+        [
+          531,
+          531,
+          "mechanically-enforceable",
+          "Verify synthetic subagent prompt scope separately from in-process trusted transport; absence of external grant must deny."
+        ],
+        [
+          533,
+          533,
+          "mechanically-enforceable",
+          "Check nested call chain carries built source consistently to appended user message, without a second caller-controlled identity."
+        ],
+        [
+          535,
+          535,
+          "code-restatement",
+          "source evidence fact table headings announce description."
+        ],
+        [
+          536,
+          536,
+          "code-restatement",
+          "Markdown divider has no data behavior."
+        ],
+        [
+          537,
+          537,
+          "code-restatement",
+          "User source discriminator is unchanged in actual type definition."
+        ],
+        [
+          538,
+          538,
+          "mechanically-enforceable",
+          "Snapshot owner record shape remains compatible; don't infer historical actor identity beyond represented data."
+        ],
+        [
+          539,
+          539,
+          "mechanically-enforceable",
+          "Verify source evidence metadata is not included in model-visible request."
+        ],
+        [
+          540,
+          540,
+          "mechanically-enforceable",
+          "Verify persistence schema change acknowledgment and version against actual catalog/tooling."
+        ],
+        [
+          542,
+          542,
+          "judgment",
+          "Deciding how mixed-author turns should be enforced belongs to Session policy, not an implicit privilege promotion."
+        ],
+        [
+          546,
+          546,
+          "judgment",
+          "Resource completeness requires defensible domain review of all touched data/actions; automation can detect known declared cases."
+        ],
+        [
+          548,
+          548,
+          "code-restatement",
+          "Documentation mapping headings only organize links."
+        ],
+        [
+          549,
+          549,
+          "code-restatement",
+          "Markdown divider adds no documentation requirement."
+        ],
+        [
+          550,
+          550,
+          "mechanically-enforceable",
+          "Verify current docs owners and source-derived type links."
+        ],
+        [
+          551,
+          551,
+          "code-restatement",
+          "Inventory of related README ownership duplicates current repository structure."
+        ],
+        [
+          555,
+          555,
+          "mechanically-enforceable",
+          "Verify referenced API handshake decision and preserve distinction from browser lifetimes."
+        ],
+        [
+          556,
+          556,
+          "judgment",
+          "Shared browser Peer limitation is a lifecycle tradeoff; validate only intended compatibility."
+        ],
+        [
+          557,
+          557,
+          "mechanically-enforceable",
+          "Test separate interaction vs method-authorization dimensions; absence of scoped approval must not be mistaken for permission."
+        ],
+        [
+          558,
+          558,
+          "needs-review",
+          "PR-relative forwarded event inventory needs current source checks before publication as operative scope."
+        ],
+        [
+          559,
+          559,
+          "needs-review",
+          "Issue-relative historical integration plan is not verification of current Liveshare behavior."
+        ],
+        [
+          560,
+          560,
+          "needs-review",
+          "Claims of unchanged ownership/fields require comparison between current versions to be useful."
+        ],
+        [
+          561,
+          561,
+          "judgment",
+          "Choosing typed resource discovery or explicit reader is an evolution decision, not a future behavior promise."
+        ],
+        [
+          562,
+          562,
+          "judgment",
+          "Replacing broad exact-route policy with explicit per-route authorities is a design decision; verify current access with owned tests meanwhile."
+        ],
+        [
+          563,
+          563,
+          "needs-review",
+          "Historic subagent prompt scope may have progressed; verify current effect and access boundary before documenting it."
+        ],
+        [
+          564,
+          564,
+          "judgment",
+          "Aggregate roles and multiple principal families are possible next designs, not current grants."
+        ],
+        [
+          568,
+          568,
+          "judgment",
+          "Supersession rationale clarifies why older Peer wording no longer governs."
+        ],
+        [
+          569,
+          569,
+          "judgment",
+          "Connection authentication is different from endpoint permissions; preserve owner versus non-owner distinction."
+        ],
+        [
+          570,
+          570,
+          "mechanically-enforceable",
+          "Compile optional resources readers in both decorators and verify older referenced note is marked historical where contradictory."
+        ],
+        [
+          571,
+          571,
+          "mechanically-enforceable",
+          "Verify source link is producer-owned and referenced note's location valid."
+        ],
+        [
+          575,
+          575,
+          "judgment",
+          "A separate origin event would complicate compatibility/attribution; current source evidence encoding needs direct persistence tests."
+        ],
+        [
+          577,
+          577,
+          "judgment",
+          "One identity source avoids mismatched trust paths; structure can be enforced by typed ingress."
+        ],
+        [
+          579,
+          579,
+          "judgment",
+          "Rejecting ad hoc identity attachment is architecture rationale for uniform admitted source evidence."
+        ],
+        [
+          581,
+          581,
+          "judgment",
+          "Mandatory explicit Peer avoids implicit broad identity; compile and runtime checks are separate."
+        ],
+        [
+          583,
+          583,
+          "judgment",
+          "Keeping kind user avoids losing downstream behavior; compatibility needs migration/golden tests."
+        ],
+        [
+          585,
+          585,
+          "judgment",
+          "Request data is not an authority source; preserve this design reason without illustrating manipulation."
+        ],
+        [
+          587,
+          587,
+          "judgment",
+          "Prop injection aligns with existing renderer ownership; enforce actual import boundaries independently."
+        ],
+        [
+          589,
+          589,
+          "judgment",
+          "Central authorization and data filtering ownership avoids duplicate policies; this is architecture rationale, not an alternate operating workflow."
+        ],
+        [
+          591,
+          591,
+          "judgment",
+          "Central evaluator keeps per-resource rules and snapshots consistent; test decisions rather than text."
+        ],
+        [
+          593,
+          593,
+          "judgment",
+          "Explicit role/resource authorization suffices without a second marker; review exceptions intentionally."
+        ],
+        [
+          595,
+          595,
+          "judgment",
+          "Naming global without implying parent is useful semantics, check actual noninheritance."
+        ],
+        [
+          597,
+          597,
+          "judgment",
+          "No inheritance preserves independent row visibility; do not infer nested grants."
+        ],
+        [
+          599,
+          599,
+          "judgment",
+          "Launch scope favored ordinary roles and no default aggregate role; adding more principal kinds needs renewed design."
+        ],
+        [
+          601,
+          601,
+          "judgment",
+          "Context-specific restrictions belong to binding, not the reusable role; public types enforce that structural choice."
+        ],
+        [
+          603,
+          603,
+          "judgment",
+          "Explain-after-deny improves presentation without changing authority; typed decisions can be tested."
+        ],
+        [
+          605,
+          605,
+          "judgment",
+          "Avoiding weakly global field heuristics is resource ownership reasoning; probe actual resolver granularity."
+        ],
+        [
+          607,
+          607,
+          "judgment",
+          "Typed readers are favored over brittle string traversal; compile fixture can enforce common typos."
+        ],
+        [
+          609,
+          609,
+          "judgment",
+          "Future branded-id discovery tradeoffs depend on generator/schema evolution; not an implemented recognizer."
+        ],
+        [
+          611,
+          611,
+          "mechanically-enforceable",
+          "Check TS project reference graph avoids the documented cycle using actual import rules."
+        ],
+        [
+          613,
+          613,
+          "judgment",
+          "Gateway enforcing a separately computed decision keeps policy logic reusable and role-owning code out of transport."
+        ],
+        [
+          615,
+          615,
+          "judgment",
+          "Synchronous policy checks trade preloading coordination for bounded list operations."
+        ],
+        [
+          617,
+          617,
+          "judgment",
+          "Pushed projection rather than per-entry RPC is a product/performance choice; Host decision remains authoritative."
+        ],
+        [
+          619,
+          619,
+          "mechanically-enforceable",
+          "Assert denied request never runs lookup/activation, no matter which carrier façade supplies it."
+        ],
+        [
+          621,
+          621,
+          "judgment",
+          "Keep resource schema next to typed lookup/context owners; not a rule to infer access from names."
+        ],
+        [
+          623,
+          623,
+          "judgment",
+          "One-resource notification versus bundle filtering is a deliberate ownership boundary and privacy decision."
+        ],
+        [
+          625,
+          625,
+          "mechanically-enforceable",
+          "Verify guest UI remains closed while without trusted baseline; subsequent correct snapshot can reveal allowed controls."
+        ],
+        [
+          631,
+          631,
+          "code-restatement",
+          "Test matrix column labels only organize reference."
+        ],
+        [
+          632,
+          632,
+          "code-restatement",
+          "Markdown delimiter adds no coverage."
+        ],
+        [
+          633,
+          633,
+          "mechanically-enforceable",
+          "Use benign synthetic identities and assert request content cannot affect admitted authority."
+        ],
+        [
+          634,
+          634,
+          "mechanically-enforceable",
+          "Compile explicit Peer requirement across all named carriers and verify routing uses admitted scope."
+        ],
+        [
+          635,
+          635,
+          "mechanically-enforceable",
+          "Verify test browser mapping, independent custom scopes and exact-route refusal."
+        ],
+        [
+          636,
+          636,
+          "mechanically-enforceable",
+          "Assert disposed scope denies new service and ends scoped streams without affecting unrelated Peers."
+        ],
+        [
+          637,
+          637,
+          "mechanically-enforceable",
+          "Test pre-lookup/default-deny and ordinary owner path still enforces common validation."
+        ],
+        [
+          638,
+          638,
+          "mechanically-enforceable",
+          "Policy lifecycle tests should cover duplicate kind, disposal and refused unregistered state."
+        ],
+        [
+          639,
+          639,
+          "mechanically-enforceable",
+          "Confirm AND across resources, deny reason precedence and no authority from explain."
+        ],
+        [
+          640,
+          640,
+          "mechanically-enforceable",
+          "Verify resource resolution precedence and invalid default/Context cases using synthetic scopes."
+        ],
+        [
+          641,
+          641,
+          "mechanically-enforceable",
+          "Test registry duplicate/global refusal, configured resolver identity preservation, and disposal."
+        ],
+        [
+          642,
+          642,
+          "mechanically-enforceable",
+          "Verify notification payload visibility under explicit event and resource ownership, including missing required fields."
+        ],
+        [
+          643,
+          643,
+          "mechanically-enforceable",
+          "Test first Host-owned and current Peer baseline as well as malformed Client baseline rejection."
+        ],
+        [
+          644,
+          644,
+          "mechanically-enforceable",
+          "Compile valid reader inference and reject invalid kind, arity or returned identity."
+        ],
+        [
+          645,
+          645,
+          "mechanically-enforceable",
+          "Test per-item filtering across list/search/control/workspace APIs and supported revocation refresh semantics."
+        ],
+        [
+          646,
+          646,
+          "mechanically-enforceable",
+          "Compare snapshot with decision without args; empty resources disappear and event grants remain absent."
+        ],
+        [
+          647,
+          647,
+          "mechanically-enforceable",
+          "Verify hook distinctions remain after resource switch and absent/failed stream."
+        ],
+        [
+          648,
+          648,
+          "mechanically-enforceable",
+          "Probe backward-compatible two-argument member selection in keyed hook renderer."
+        ],
+        [
+          649,
+          649,
+          "mechanically-enforceable",
+          "Record a synthetic principal on one allowed Session prompt and verify cold persistence roundtrip."
+        ],
+        [
+          650,
+          650,
+          "mechanically-enforceable",
+          "Use an authorized test-owned in-process child and verify user message source evidence stays attached independently of carrier."
+        ],
+        [
+          651,
+          651,
+          "mechanically-enforceable",
+          "Compare deterministic recorded owner events before/after and require current snapshot evidence before claiming equality."
+        ],
+        [
+          652,
+          652,
+          "mechanically-enforceable",
+          "Verify persistence-change command result for audited commit rather than relying on prose."
+        ],
+        [
+          654,
+          654,
+          "mechanically-enforceable",
+          "Compare SDK’s independent input source and projection using source/contract tests; don't imply Gateway claims magically apply to SDK."
+        ],
+        [
+          658,
+          658,
+          "needs-review",
+          "Historical conflict/PR claim needs merge source evidence, not reusable operating instruction."
+        ],
+        [
+          659,
+          659,
+          "mechanically-enforceable",
+          "Boot composition should verify required policy service before first admitted Gateway method."
+        ],
+        [
+          660,
+          660,
+          "judgment",
+          "Data lifecycle and consent mean persistent principals must be publication-safe; validate known schema properties but do not assume absence of all sensitive data."
+        ],
+        [
+          661,
+          661,
+          "judgment",
+          "Shared-browser scope leaves limited tab-specific teardown; articulate compatibility not a universal identity model."
+        ],
+        [
+          662,
+          662,
+          "judgment",
+          "Shared field conventions risk semantic drift; use explicit domain review and typed probes rather than adding unscoped inference."
+        ],
+        [
+          663,
+          663,
+          "judgment",
+          "Complete effect/resource inventory is essential but can't be inferred from type syntax alone; avoid reproducing unsafe concrete omissions."
+        ],
+        [
+          664,
+          664,
+          "mechanically-enforceable",
+          "Compare role actions to generated registry inventory and flag unregistered references while preserving deliberate dynamic cases."
+        ],
+        [
+          665,
+          665,
+          "needs-review",
+          "Review visibility of related Session attributes at current allowed payload boundary; don't assume acceptable disclosure from historical behavior."
+        ],
+        [
+          666,
+          666,
+          "needs-review",
+          "Audit Host path disclosure with security owner and minimized fixtures; existing exposure never justifies broader publication."
+        ],
+        [
+          667,
+          667,
+          "mechanically-enforceable",
+          "Use controlled changes to distinguish access snapshot invalidation from membership stream replacement trigger."
+        ],
+        [
+          671,
+          671,
+          "code-restatement",
+          "File migration table headings add no operational rule."
+        ],
+        [
+          672,
+          672,
+          "code-restatement",
+          "Markdown separator is presentation."
+        ],
+        [
+          673,
+          673,
+          "needs-review",
+          "Historical rename description ambiguously mentions OperatorPeer constructor; check current Peer export and remove stale migration directions."
+        ],
+        [
+          674,
+          674,
+          "code-restatement",
+          "Current class/owner wiring is already source; historic field name only migration history."
+        ],
+        [
+          675,
+          675,
+          "code-restatement",
+          "Host handle shape is discoverable from current rpc types."
+        ],
+        [
+          676,
+          676,
+          "mechanically-enforceable",
+          "Compile explicit Peer in event stream entrypoints and test disposed behavior."
+        ],
+        [
+          677,
+          677,
+          "needs-review",
+          "Historical docs migration status/broad API Peer statement should be checked against current API scope and language parity."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-10-12-peer-principal-and-remote-access.zh.md",
+      "blob": "9503b430aa34f2bb34a8cb738400535c89f772dc",
+      "claims": [
+        [
+          3,
+          3,
+          "code-restatement",
+          "Note status is document metadata, not runtime verification."
+        ],
+        [
+          5,
+          5,
+          "mechanically-enforceable",
+          "验证中文页面返回英文版本的链接。"
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical context distinguishes trusted call identity from endpoint authority; current behavior belongs to code."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "中文保留了最小权限的历史动机，不需要复制可复现的越权细节。"
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "This lead-in introduces criteria rather than another contract."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Assert only server-owned Peer identity controls decisions, independent of request data."
+        ],
+        [
+          16,
+          16,
+          "mechanically-enforceable",
+          "Compile all ingress interfaces with mandatory Peer and no default."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Compare Host decisions with UI projection while requiring execution-time authority independently."
+        ],
+        [
+          18,
+          18,
+          "mechanically-enforceable",
+          "Verify persisted caller origin from admitted scope without exposing credentials."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Component summary heading is presentation."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Table separator asserts nothing."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Peer identity shape and replacement class/API already live in protocol and Connection code."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Verify typed resource readers and required dispatch decision run before side-effecting resolution."
+        ],
+        [
+          28,
+          28,
+          "judgment",
+          "Terminology and review guidance are governance tasks; their material value needs review."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "Identity-cardinality table columns are presentation."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Markdown separator carries no claim."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Stable principal versus transient Peer is useful authorization design reasoning; secret-free shape can be tested."
+        ],
+        [
+          35,
+          35,
+          "needs-review",
+          "“每条连接一个 Peer”与浏览器共享 Peer 的后文有范围差异，需限定载体。"
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Layer mapping table header introduces examples."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Table delimiter has no runtime content."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Method decisions and snapshot identity originate in the typed Principal service boundary."
+        ],
+        [
+          40,
+          40,
+          "mechanically-enforceable",
+          "Verify source.principal matches admitted caller and ordinary owner representation remains compatible."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Test streams/subscriptions cleanup on Peer disposal independently from principal revocation."
+        ],
+        [
+          42,
+          42,
+          "mechanically-enforceable",
+          "Revoke synthetic grant and verify both denied future decisions and closure of owned peers."
+        ],
+        [
+          44,
+          44,
+          "judgment",
+          "Tracking peers by grant belongs to the grant-owning provider rather than a generic Gateway."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "当前 Peer 类型和实现是命名的规范来源；旧 Operator 仅作为历史背景。"
+        ],
+        [
+          50,
+          87,
+          "needs-review",
+          "Historical pseudocode for Peer and registration should be regenerated from actual declarations before relying on API and permission fields."
+        ],
+        [
+          89,
+          89,
+          "code-restatement",
+          "Peer-rule table header labels the columns."
+        ],
+        [
+          90,
+          90,
+          "code-restatement",
+          "Table separator has no policy."
+        ],
+        [
+          91,
+          91,
+          "mechanically-enforceable",
+          "Compile explicit Peer propagation at each carrier seam; assert absence fails closed."
+        ],
+        [
+          92,
+          92,
+          "mechanically-enforceable",
+          "Test browser admission binding for intended Host and explicitly scoped in-process worker carrier."
+        ],
+        [
+          93,
+          93,
+          "needs-review",
+          "Historical count of production callers needs current source inventory; never infer permission defaults."
+        ],
+        [
+          94,
+          94,
+          "mechanically-enforceable",
+          "Verify synthetic parallel Peer scopes of one principal remain distinct and teardown stays scoped."
+        ],
+        [
+          95,
+          95,
+          "mechanically-enforceable",
+          "在本地夹具区分 Peer 的交互资格与方法授权，不因其中一项成立就推定另一项。"
+        ],
+        [
+          96,
+          96,
+          "mechanically-enforceable",
+          "Check local exact route denies principals outside its authorizations; re-audit broad historical claim against current route-specific ownership."
+        ],
+        [
+          100,
+          119,
+          "code-restatement",
+          "PrincipalMap and branded/live types derive from source declarations; closed authority requires behavioral tests."
+        ],
+        [
+          121,
+          121,
+          "mechanically-enforceable",
+          "Assert unknown identity kind denies owner-only path and typed extensions keep data credential-free."
+        ],
+        [
+          125,
+          125,
+          "code-restatement",
+          "Lifecycle table header only labels behavior rows."
+        ],
+        [
+          126,
+          126,
+          "code-restatement",
+          "Markdown separator carries no behavior."
+        ],
+        [
+          127,
+          127,
+          "mechanically-enforceable",
+          "Test disposed synthetic Peer refused for every carrier, even when ordinary requests would fail shape validation."
+        ],
+        [
+          128,
+          128,
+          "mechanically-enforceable",
+          "Guest/test streams stop on bound Peer disposal; separate all-stream carrier close from single-Peer lifecycle."
+        ],
+        [
+          129,
+          129,
+          "mechanically-enforceable",
+          "Probe existing unary outcome remains separate from denial of later requests."
+        ],
+        [
+          130,
+          130,
+          "mechanically-enforceable",
+          "Model revocation, policy invalidation and provider-owned cleanup through stubs."
+        ],
+        [
+          134,
+          134,
+          "code-restatement",
+          "Resource kinds/readers and registry ownership are described by protocol declarations and registry API."
+        ],
+        [
+          138,
+          138,
+          "code-restatement",
+          "IAM analogy table labels are representational."
+        ],
+        [
+          139,
+          139,
+          "code-restatement",
+          "Separator line contributes no authority."
+        ],
+        [
+          140,
+          140,
+          "code-restatement",
+          "Principal is the caller identity union defined by PrincipalMap."
+        ],
+        [
+          141,
+          141,
+          "judgment",
+          "The Peer/session analogy describes lifetime, not role inheritance."
+        ],
+        [
+          142,
+          142,
+          "needs-review",
+          "“跳过全部检查”表述过宽；owner 仍受准入、参数校验和业务检查约束。"
+        ],
+        [
+          143,
+          143,
+          "code-restatement",
+          "Action vocabulary is the source typed Remote access action union."
+        ],
+        [
+          144,
+          144,
+          "code-restatement",
+          "Resource discriminator is already defined in protocol types."
+        ],
+        [
+          145,
+          145,
+          "code-restatement",
+          "Role action set structure is source-owned."
+        ],
+        [
+          146,
+          146,
+          "code-restatement",
+          "Binding shape adds resource and optional predicate in source types."
+        ],
+        [
+          147,
+          147,
+          "mechanically-enforceable",
+          "Verify condition denial/allow behavior and missing argument handling in test policies."
+        ],
+        [
+          148,
+          148,
+          "code-restatement",
+          "Policy registration interface already gives bindings and optional explain."
+        ],
+        [
+          149,
+          149,
+          "mechanically-enforceable",
+          "Assert denial explanation cannot alter the authorization result."
+        ],
+        [
+          150,
+          150,
+          "judgment",
+          "Enforcement-point placement is design ownership; runtime order can be probed separately."
+        ],
+        [
+          151,
+          151,
+          "code-restatement",
+          "Decision service API already exposes evaluation/filtering/snapshot."
+        ],
+        [
+          153,
+          153,
+          "code-restatement",
+          "Rule table labels create no extra conditions."
+        ],
+        [
+          154,
+          154,
+          "code-restatement",
+          "Markdown divider line has no statement."
+        ],
+        [
+          155,
+          155,
+          "mechanically-enforceable",
+          "验证显式 action、匹配资源及政策都不可缺少，其他情况默认拒绝。"
+        ],
+        [
+          156,
+          156,
+          "mechanically-enforceable",
+          "Test explicit absence of cross-resource inheritance for arbitrary fake resource kinds."
+        ],
+        [
+          157,
+          157,
+          "judgment",
+          "全局授权的适用范围由产品与数据所有者决定；不能由无资源自动获得。"
+        ],
+        [
+          161,
+          212,
+          "needs-review",
+          "Historical resource schema/module augmentation should be compared to current declarations, not copied into an executable outside its tests."
+        ],
+        [
+          214,
+          214,
+          "code-restatement",
+          "Resource rule table labels are presentation."
+        ],
+        [
+          215,
+          215,
+          "code-restatement",
+          "Markdown divider adds no rule."
+        ],
+        [
+          216,
+          216,
+          "mechanically-enforceable",
+          "Verify generic resource reader binding overrides default only for the declared kind; use a synthetic test method."
+        ],
+        [
+          217,
+          217,
+          "code-restatement",
+          "Resource-kind augmentation names and owners derive from public type entries."
+        ],
+        [
+          218,
+          218,
+          "mechanically-enforceable",
+          "Test one field-or-resolver registration per kind, duplicates and invalid options rejected."
+        ],
+        [
+          219,
+          219,
+          "mechanically-enforceable",
+          "测试显式 reader、lookup/context 与默认 resolver 的优先级，并使用已校验的本地虚拟数据。"
+        ],
+        [
+          220,
+          220,
+          "mechanically-enforceable",
+          "Test resource resolution and invocation see the same normalized values in strict/SRC variants; do not use production request examples."
+        ],
+        [
+          221,
+          221,
+          "mechanically-enforceable",
+          "Assert no-resource maps to global while specific resources do not acquire a global grant."
+        ],
+        [
+          222,
+          222,
+          "mechanically-enforceable",
+          "Verify typed positional mapping and identity representation with fake resolvers before materializing actual objects."
+        ],
+        [
+          223,
+          223,
+          "mechanically-enforceable",
+          "Local property cases should all fail closed when resource resolution is invalid or throws."
+        ],
+        [
+          224,
+          224,
+          "judgment",
+          "所有受影响资源的完整性需要领域审查。对已声明影响做拒绝测试，不复制缺陷细节。"
+        ],
+        [
+          225,
+          225,
+          "mechanically-enforceable",
+          "Compile inference checks for reader parameters aligned to decorated method and wire-domain identity types."
+        ],
+        [
+          226,
+          226,
+          "code-restatement",
+          "Metadata placement and canonical marker are implementation details, authoritative in decorators."
+        ],
+        [
+          227,
+          227,
+          "mechanically-enforceable",
+          "Test scoped method naming/resources and declared scope identity without widening authority."
+        ],
+        [
+          231,
+          231,
+          "judgment",
+          "Inventory is historically motivated; an authorization matrix needs current source checks and structured tests before reuse."
+        ],
+        [
+          233,
+          233,
+          "code-restatement",
+          "Endpoint/resource/filtering table labels are presentation."
+        ],
+        [
+          234,
+          234,
+          "code-restatement",
+          "Markdown separator doesn't grant access."
+        ],
+        [
+          235,
+          235,
+          "mechanically-enforceable",
+          "Verify workspace stream visibility is checked per Workspace and Session, regardless of subscription-level permission."
+        ],
+        [
+          236,
+          236,
+          "mechanically-enforceable",
+          "Check control baseline and updates contain only caller-permitted synthetic Sessions."
+        ],
+        [
+          237,
+          237,
+          "mechanically-enforceable",
+          "Validate list admission and per-row filtering independently."
+        ],
+        [
+          238,
+          238,
+          "mechanically-enforceable",
+          "Test model catalog authorization at its actual declared resource in fake Host."
+        ],
+        [
+          239,
+          239,
+          "mechanically-enforceable",
+          "Verify Workspace path capability check uses required scope without returning another user's path."
+        ],
+        [
+          240,
+          240,
+          "mechanically-enforceable",
+          "Probe configurable provider listing policy with dummy provider facts and no credentials."
+        ],
+        [
+          241,
+          241,
+          "mechanically-enforceable",
+          "Verify provider listing is allowed only by expected permission."
+        ],
+        [
+          242,
+          242,
+          "mechanically-enforceable",
+          "Test command catalog uses declared Session identity from synthetic lookup source evidence."
+        ],
+        [
+          243,
+          243,
+          "mechanically-enforceable",
+          "Verify Goal read requires authority on addressed Session independent of knowing goal id."
+        ],
+        [
+          244,
+          244,
+          "needs-review",
+          "历史附件说明需要复核现行逐对象授权及数据边界，不把旧范围当可操作许可。"
+        ],
+        [
+          245,
+          245,
+          "mechanically-enforceable",
+          "Check skill listing uses addressed Session decisions rather than Host-global permission."
+        ],
+        [
+          246,
+          246,
+          "mechanically-enforceable",
+          "Verify fork admission tied to explicitly authorized source and separate child ownership in fixture."
+        ],
+        [
+          247,
+          247,
+          "mechanically-enforceable",
+          "Assert no prompt delivered without current authorization even after earlier lookup."
+        ],
+        [
+          248,
+          248,
+          "mechanically-enforceable",
+          "Verify cancellation addressed to an authorized Session and preserves independent policy checks."
+        ],
+        [
+          249,
+          249,
+          "mechanically-enforceable",
+          "Assert projection read filters authorized Session resource."
+        ],
+        [
+          250,
+          250,
+          "mechanically-enforceable",
+          "Test history page uses selected transcript's own resource in anonymous synthetic fixtures."
+        ],
+        [
+          251,
+          251,
+          "mechanically-enforceable",
+          "Check follow subscription evaluates transcript authority and closes after withdrawal."
+        ],
+        [
+          252,
+          252,
+          "mechanically-enforceable",
+          "Verify permission snapshot read applies only to requesting Peer and does not grant other global actions."
+        ],
+        [
+          254,
+          254,
+          "needs-review",
+          "中文历史附件例外不是允许操作的指示；需所有者核实当前对象授权和隐私政策。"
+        ],
+        [
+          256,
+          256,
+          "mechanically-enforceable",
+          "Test separate access checks for parent and child projections during reconnect."
+        ],
+        [
+          258,
+          258,
+          "judgment",
+          "Undeclared non-owner actions are deliberately outside policy; do not turn historical resource examples into current granted scope."
+        ],
+        [
+          262,
+          325,
+          "code-restatement",
+          "The protocol's role/binding/decision types are source-owned; current runtime behavior and drift need independent tests."
+        ],
+        [
+          327,
+          327,
+          "code-restatement",
+          "Core policy table heading organizes later rows."
+        ],
+        [
+          328,
+          328,
+          "code-restatement",
+          "The separator adds no access guarantee."
+        ],
+        [
+          329,
+          329,
+          "mechanically-enforceable",
+          "测试 owner 分支只略过该资源政策判断，而非共同校验。"
+        ],
+        [
+          330,
+          330,
+          "mechanically-enforceable",
+          "Reject duplicate policy and unregister on effect disposal under isolated composition."
+        ],
+        [
+          331,
+          331,
+          "mechanically-enforceable",
+          "Check each admitted Peer reads only its corresponding access snapshot."
+        ],
+        [
+          332,
+          332,
+          "mechanically-enforceable",
+          "Probe require matching binding for all requested resources and default denial when policy is absent."
+        ],
+        [
+          333,
+          333,
+          "mechanically-enforceable",
+          "Verify refusal reasons are stable without altering the underlying decision."
+        ],
+        [
+          334,
+          334,
+          "mechanically-enforceable",
+          "Exercise throwing policy functions and verify contained fail-closed outcomes."
+        ],
+        [
+          335,
+          335,
+          "mechanically-enforceable",
+          "Type-test synchronous policy contract and use bounded provider-preload fixture."
+        ],
+        [
+          336,
+          336,
+          "mechanically-enforceable",
+          "用假时钟确认下一次判定读取现状；长流可见性依其独立过滤规则。"
+        ],
+        [
+          337,
+          337,
+          "mechanically-enforceable",
+          "Verify invalidation recomputes only relevant grants and emits correct updates after state change."
+        ],
+        [
+          338,
+          338,
+          "mechanically-enforceable",
+          "Check stable refusal code and safe details separate from internal exception."
+        ],
+        [
+          339,
+          339,
+          "mechanically-enforceable",
+          "Composition test should fail clearly if Gateway dependency is missing and pass with normal base bundle."
+        ],
+        [
+          343,
+          343,
+          "judgment",
+          "Grant-to-binding ownership belongs to business state; use test doubles, not actual share operation."
+        ],
+        [
+          345,
+          379,
+          "mechanically-enforceable",
+          "Use dummy roles/resources to test conditional binding shape without reproducing site-specific authorization details."
+        ],
+        [
+          381,
+          381,
+          "code-restatement",
+          "Ownership table labels merely organize design."
+        ],
+        [
+          382,
+          382,
+          "code-restatement",
+          "Markdown delimiter is formatting."
+        ],
+        [
+          383,
+          383,
+          "judgment",
+          "Business ownership includes deciding requested data, scope and refusal rationale; avoid encoding application policy in shared glue."
+        ],
+        [
+          384,
+          384,
+          "mechanically-enforceable",
+          "Test generic evaluator behavior across toy resource sets and ensure no business state is hardcoded."
+        ],
+        [
+          386,
+          386,
+          "mechanically-enforceable",
+          "Verify snapshot grants equal allowed projected resources for a scoped fake viewer, with no independent listing escalation."
+        ],
+        [
+          390,
+          390,
+          "mechanically-enforceable",
+          "Test local carrier parity for defensive decision order and no production calls."
+        ],
+        [
+          392,
+          392,
+          "code-restatement",
+          "Sequence table header organizes behavioral steps."
+        ],
+        [
+          393,
+          393,
+          "code-restatement",
+          "Markdown delimiter not a claim."
+        ],
+        [
+          394,
+          394,
+          "mechanically-enforceable",
+          "Test Peer admission and disposal are checked before payload processing under synthetic transports."
+        ],
+        [
+          395,
+          395,
+          "mechanically-enforceable",
+          "Verify endpoint existence, named field validation and exactly-once decoding."
+        ],
+        [
+          396,
+          396,
+          "mechanically-enforceable",
+          "即使 owner 路径不走非 owner 的判定，也要测试它遵守共同准入和解析步骤。"
+        ],
+        [
+          397,
+          397,
+          "mechanically-enforceable",
+          "Assert non-owner resource inference observes validated identity and fail-closed decision before object activation."
+        ],
+        [
+          398,
+          398,
+          "mechanically-enforceable",
+          "Trace authorized dispatch to intended Context/receiver with validated arguments in local fixture."
+        ],
+        [
+          400,
+          400,
+          "mechanically-enforceable",
+          "Test denied operation leaves all lookup/activation counters zero."
+        ],
+        [
+          402,
+          402,
+          "mechanically-enforceable",
+          "Check non-owner notification lifecycle cannot produce owner-only interaction answers."
+        ],
+        [
+          406,
+          406,
+          "mechanically-enforceable",
+          "Compile forwarded event reader types against actual event parameters and declared resource kinds."
+        ],
+        [
+          408,
+          408,
+          "code-restatement",
+          "Forwarding rule labels are presentation."
+        ],
+        [
+          409,
+          409,
+          "code-restatement",
+          "Markdown divider has no independent rule."
+        ],
+        [
+          410,
+          410,
+          "mechanically-enforceable",
+          "Verify Session-scoped forwarded event registrations using controlled payloads and current inventory."
+        ],
+        [
+          411,
+          411,
+          "mechanically-enforceable",
+          "Test resource-less events require explicit global event policy and no implicit change to method actions."
+        ],
+        [
+          412,
+          412,
+          "mechanically-enforceable",
+          "Test missing declared resource denies delivery, distinct from behavior of a legitimately resource-less event."
+        ],
+        [
+          413,
+          413,
+          "mechanically-enforceable",
+          "Compare allowed notification to published payload and verify denied event is absent."
+        ],
+        [
+          414,
+          414,
+          "mechanically-enforceable",
+          "Ensure collection updates are scoped independently per member, not all accepted based on carrier permission."
+        ],
+        [
+          415,
+          415,
+          "mechanically-enforceable",
+          "Test an admitted non-owner cannot receive owner-only waterfall frames."
+        ],
+        [
+          416,
+          416,
+          "needs-review",
+          "比较当前事件流元数据与最少披露原则，不假定历史 Host 信息公开是安全或获准的。"
+        ],
+        [
+          418,
+          418,
+          "mechanically-enforceable",
+          "Preserve list-and-aggregate-methods anchor or fix incoming fragments."
+        ],
+        [
+          421,
+          421,
+          "mechanically-enforceable",
+          "Test caller targeting and row filtering are separate for authorized aggregate calls."
+        ],
+        [
+          423,
+          423,
+          "code-restatement",
+          "Aggregate-method table header is formatting."
+        ],
+        [
+          424,
+          424,
+          "code-restatement",
+          "Divider adds no contract."
+        ],
+        [
+          425,
+          425,
+          "mechanically-enforceable",
+          "Assert list omits synthetic Sessions not allowed for that action."
+        ],
+        [
+          426,
+          426,
+          "mechanically-enforceable",
+          "Assert search filters hits against scope independently of match results."
+        ],
+        [
+          427,
+          427,
+          "mechanically-enforceable",
+          "Check control baseline and later projections apply same per-resource policy."
+        ],
+        [
+          428,
+          428,
+          "mechanically-enforceable",
+          "Exercise Workspace and nested Session scopes, denied/revoked items and ordered updates."
+        ],
+        [
+          432,
+          447,
+          "code-restatement",
+          "Access frame shapes mirror source discriminated types; projection authority needs tests."
+        ],
+        [
+          449,
+          449,
+          "code-restatement",
+          "Snapshot behavior table labels are presentation."
+        ],
+        [
+          450,
+          450,
+          "code-restatement",
+          "Markdown delimiter adds no rule."
+        ],
+        [
+          451,
+          451,
+          "mechanically-enforceable",
+          "Test injected opening baseline scopes to that page's actual admitted Peer and contains no unrelated grants."
+        ],
+        [
+          452,
+          452,
+          "mechanically-enforceable",
+          "Ensure first subscribed baseline replaces injected one rather than unioning."
+        ],
+        [
+          453,
+          453,
+          "mechanically-enforceable",
+          "用虚拟 principal 比较快照的 endpoint action 与当前 Host 判定，不包含不同 Peer 的资源。"
+        ],
+        [
+          454,
+          454,
+          "mechanically-enforceable",
+          "Assert event-only permissions do not appear as callable endpoint actions."
+        ],
+        [
+          455,
+          455,
+          "mechanically-enforceable",
+          "Test grant updates, owner removal or registration changes, and no emit for unchanged capabilities."
+        ],
+        [
+          456,
+          456,
+          "mechanically-enforceable",
+          "Test service disposal ends generation and Client uses fresh baseline after controlled reconnection."
+        ],
+        [
+          457,
+          457,
+          "mechanically-enforceable",
+          "Test owner projection short form only, without granting authority to a non-owner page."
+        ],
+        [
+          458,
+          458,
+          "code-restatement",
+          "Wire actions array type and generator limitations belong to current protocol source split."
+        ],
+        [
+          460,
+          460,
+          "judgment",
+          "前端可见性提示不看参数，不能代替 Host 执行时的权限判定。"
+        ],
+        [
+          464,
+          464,
+          "mechanically-enforceable",
+          "Lint feature dependencies and test hooks delivered through typed props instead of an independent context."
+        ],
+        [
+          466,
+          482,
+          "code-restatement",
+          "Client service/standard-hook surface is specified by actual client declarations; examples could be generated."
+        ],
+        [
+          484,
+          484,
+          "code-restatement",
+          "Client projection table labels have no policy."
+        ],
+        [
+          485,
+          485,
+          "code-restatement",
+          "Markdown delimiter formatting only."
+        ],
+        [
+          486,
+          486,
+          "mechanically-enforceable",
+          "Verify strict baseline validation, bounded update handling and service readiness before consumption."
+        ],
+        [
+          487,
+          487,
+          "mechanically-enforceable",
+          "Check Session scoped/root keyed hooks answer the intended resource and survive scope change without prior grant leakage."
+        ],
+        [
+          488,
+          488,
+          "code-restatement",
+          "Workspace root hook provider wiring is in ui-workspace registration."
+        ],
+        [
+          489,
+          489,
+          "mechanically-enforceable",
+          "Test no-session scope yields no grant and global versus Session hooks do not substitute."
+        ],
+        [
+          490,
+          490,
+          "mechanically-enforceable",
+          "Compile and run keyed-hook tests for string member as second arg alongside selector mode."
+        ],
+        [
+          491,
+          491,
+          "code-restatement",
+          "Boolean answer and action key types already come from typed service and namespaces."
+        ],
+        [
+          492,
+          492,
+          "mechanically-enforceable",
+          "Explicitly assert no global fallback for resource-scoped requests."
+        ],
+        [
+          493,
+          493,
+          "mechanically-enforceable",
+          "模拟没有可信快照或流终止；非 owner 控件应保持关闭。"
+        ],
+        [
+          494,
+          494,
+          "mechanically-enforceable",
+          "Check representative UI action surfaces hide without authority, but no UI gating is presumed to enforce the Host policy."
+        ],
+        [
+          495,
+          495,
+          "mechanically-enforceable",
+          "Verify allow-all test setup never enters production bundle or counts as an authorization test."
+        ],
+        [
+          499,
+          499,
+          "code-restatement",
+          "Invariant table heading is formatting."
+        ],
+        [
+          500,
+          500,
+          "code-restatement",
+          "Markdown separator has no security content."
+        ],
+        [
+          501,
+          501,
+          "mechanically-enforceable",
+          "Test principal remains immutable in scoped Host-owned Peer and generic transport neither synthesizes nor changes it."
+        ],
+        [
+          502,
+          502,
+          "mechanically-enforceable",
+          "仅用无害数据夹具验证线上参数不会重写 Host 已准入的身份。"
+        ],
+        [
+          503,
+          503,
+          "mechanically-enforceable",
+          "Test documented browser owner mapping in isolated admission fixture."
+        ],
+        [
+          504,
+          504,
+          "mechanically-enforceable",
+          "Compile absence of conveniently implicit Peer at ingress."
+        ],
+        [
+          505,
+          505,
+          "mechanically-enforceable",
+          "Verify terminal Peer rejects new dispatch with typed disposition."
+        ],
+        [
+          506,
+          506,
+          "mechanically-enforceable",
+          "Test every non-owner action requires complete explicit scope plus live policy, default deny otherwise."
+        ],
+        [
+          507,
+          507,
+          "mechanically-enforceable",
+          "Check a global list grant never implies row-level resource grant."
+        ],
+        [
+          508,
+          508,
+          "mechanically-enforceable",
+          "Unknown principal kind should fail owner test and default-deny."
+        ],
+        [
+          509,
+          509,
+          "mechanically-enforceable",
+          "Ensure no owner-only waterfall reaches non-owner interactions."
+        ],
+        [
+          510,
+          510,
+          "mechanically-enforceable",
+          "Verify event permissions and resource visibility in forwarded notifications independently."
+        ],
+        [
+          514,
+          514,
+          "code-restatement",
+          "The MessageSourceMap augmentation is already in typed Session source."
+        ],
+        [
+          516,
+          524,
+          "code-restatement",
+          "user-rpc payload with optional principal repeats public type shape."
+        ],
+        [
+          526,
+          526,
+          "mechanically-enforceable",
+          "Compare only authorized invocation source evidence is attached at both producers."
+        ],
+        [
+          528,
+          528,
+          "code-restatement",
+          "Source producer table labels are presentation."
+        ],
+        [
+          529,
+          529,
+          "code-restatement",
+          "Markdown separator has no new source evidence claim."
+        ],
+        [
+          530,
+          530,
+          "mechanically-enforceable",
+          "Test producer creates source once and downstream delivery cannot substitute a principal."
+        ],
+        [
+          531,
+          531,
+          "mechanically-enforceable",
+          "Verify synthetic subagent prompt scope separately from in-process trusted transport; absence of external grant must deny."
+        ],
+        [
+          533,
+          533,
+          "mechanically-enforceable",
+          "Check nested call chain carries built source consistently to appended user message, without a second caller-controlled identity."
+        ],
+        [
+          535,
+          535,
+          "code-restatement",
+          "source evidence fact table headings announce description."
+        ],
+        [
+          536,
+          536,
+          "code-restatement",
+          "Markdown divider has no data behavior."
+        ],
+        [
+          537,
+          537,
+          "code-restatement",
+          "User source discriminator is unchanged in actual type definition."
+        ],
+        [
+          538,
+          538,
+          "mechanically-enforceable",
+          "对比 owner 记录形状与过往快照；不从历史标记缺失推导未经证明的用户身份。"
+        ],
+        [
+          539,
+          539,
+          "mechanically-enforceable",
+          "Verify source evidence metadata is not included in model-visible request."
+        ],
+        [
+          540,
+          540,
+          "mechanically-enforceable",
+          "Verify persistence schema change acknowledgment and version against actual catalog/tooling."
+        ],
+        [
+          542,
+          542,
+          "judgment",
+          "混合发起者轮次如何处理是 Session policy 的设计责任；记录身份不等于授予权限。"
+        ],
+        [
+          546,
+          546,
+          "judgment",
+          "Resource completeness requires defensible domain review of all touched data/actions; automation can detect known declared cases."
+        ],
+        [
+          548,
+          548,
+          "code-restatement",
+          "Documentation mapping headings only organize links."
+        ],
+        [
+          549,
+          549,
+          "code-restatement",
+          "Markdown divider adds no documentation requirement."
+        ],
+        [
+          550,
+          550,
+          "mechanically-enforceable",
+          "Verify current docs owners and source-derived type links."
+        ],
+        [
+          551,
+          551,
+          "code-restatement",
+          "Inventory of related README ownership duplicates current repository structure."
+        ],
+        [
+          555,
+          555,
+          "mechanically-enforceable",
+          "Verify referenced API handshake decision and preserve distinction from browser lifetimes."
+        ],
+        [
+          556,
+          556,
+          "judgment",
+          "Shared browser Peer limitation is a lifecycle tradeoff; validate only intended compatibility."
+        ],
+        [
+          557,
+          557,
+          "mechanically-enforceable",
+          "Test separate interaction vs method-authorization dimensions; absence of scoped approval must not be mistaken for permission."
+        ],
+        [
+          558,
+          558,
+          "needs-review",
+          "PR 相对表述并非当前转发清单；需按现有源代码重新生成范围。"
+        ],
+        [
+          559,
+          559,
+          "needs-review",
+          "Issue-relative historical integration plan is not verification of current Liveshare behavior."
+        ],
+        [
+          560,
+          560,
+          "needs-review",
+          "Claims of unchanged ownership/fields require comparison between current versions to be useful."
+        ],
+        [
+          561,
+          561,
+          "judgment",
+          "Choosing typed resource discovery or explicit reader is an evolution decision, not a future behavior promise."
+        ],
+        [
+          562,
+          562,
+          "judgment",
+          "Replacing broad exact-route policy with explicit per-route authorities is a design decision; verify current access with owned tests meanwhile."
+        ],
+        [
+          563,
+          563,
+          "needs-review",
+          "Historic subagent prompt scope may have progressed; verify current effect and access boundary before documenting it."
+        ],
+        [
+          564,
+          564,
+          "judgment",
+          "Aggregate roles and multiple principal families are possible next designs, not current grants."
+        ],
+        [
+          568,
+          568,
+          "judgment",
+          "中文保留了对旧 Peer 责任范围的 supersede 历史，而非新使用规则。"
+        ],
+        [
+          569,
+          569,
+          "judgment",
+          "Connection authentication is different from endpoint permissions; preserve owner versus non-owner distinction."
+        ],
+        [
+          570,
+          570,
+          "mechanically-enforceable",
+          "Compile optional resources readers in both decorators and verify older referenced note is marked historical where contradictory."
+        ],
+        [
+          571,
+          571,
+          "mechanically-enforceable",
+          "Verify source link is producer-owned and referenced note's location valid."
+        ],
+        [
+          575,
+          575,
+          "judgment",
+          "A separate origin event would complicate compatibility/attribution; current source evidence encoding needs direct persistence tests."
+        ],
+        [
+          577,
+          577,
+          "judgment",
+          "One identity source avoids mismatched trust paths; structure can be enforced by typed ingress."
+        ],
+        [
+          579,
+          579,
+          "judgment",
+          "Rejecting ad hoc identity attachment is architecture rationale for uniform admitted source evidence."
+        ],
+        [
+          581,
+          581,
+          "judgment",
+          "Mandatory explicit Peer avoids implicit broad identity; compile and runtime checks are separate."
+        ],
+        [
+          583,
+          583,
+          "judgment",
+          "Keeping kind user avoids losing downstream behavior; compatibility needs migration/golden tests."
+        ],
+        [
+          585,
+          585,
+          "judgment",
+          "请求内容不是授权来源；保留安全理由，但不提供操纵该边界的示例。"
+        ],
+        [
+          587,
+          587,
+          "judgment",
+          "Prop injection aligns with existing renderer ownership; enforce actual import boundaries independently."
+        ],
+        [
+          589,
+          589,
+          "judgment",
+          "Central authorization and data filtering ownership avoids duplicate policies; this is architecture rationale, not an alternate operating workflow."
+        ],
+        [
+          591,
+          591,
+          "judgment",
+          "Central evaluator keeps per-resource rules and snapshots consistent; test decisions rather than text."
+        ],
+        [
+          593,
+          593,
+          "judgment",
+          "Explicit role/resource authorization suffices without a second marker; review exceptions intentionally."
+        ],
+        [
+          595,
+          595,
+          "judgment",
+          "Naming global without implying parent is useful semantics, check actual noninheritance."
+        ],
+        [
+          597,
+          597,
+          "judgment",
+          "No inheritance preserves independent row visibility; do not infer nested grants."
+        ],
+        [
+          599,
+          599,
+          "judgment",
+          "Launch scope favored ordinary roles and no default aggregate role; adding more principal kinds needs renewed design."
+        ],
+        [
+          601,
+          601,
+          "judgment",
+          "Context-specific restrictions belong to binding, not the reusable role; public types enforce that structural choice."
+        ],
+        [
+          603,
+          603,
+          "judgment",
+          "Explain-after-deny improves presentation without changing authority; typed decisions can be tested."
+        ],
+        [
+          605,
+          605,
+          "judgment",
+          "Avoiding weakly global field heuristics is resource ownership reasoning; probe actual resolver granularity."
+        ],
+        [
+          607,
+          607,
+          "judgment",
+          "Typed readers are favored over brittle string traversal; compile fixture can enforce common typos."
+        ],
+        [
+          609,
+          609,
+          "judgment",
+          "Future branded-id discovery tradeoffs depend on generator/schema evolution; not an implemented recognizer."
+        ],
+        [
+          611,
+          611,
+          "mechanically-enforceable",
+          "Check TS project reference graph avoids the documented cycle using actual import rules."
+        ],
+        [
+          613,
+          613,
+          "judgment",
+          "Gateway enforcing a separately computed decision keeps policy logic reusable and role-owning code out of transport."
+        ],
+        [
+          615,
+          615,
+          "judgment",
+          "Synchronous policy checks trade preloading coordination for bounded list operations."
+        ],
+        [
+          617,
+          617,
+          "judgment",
+          "Pushed projection rather than per-entry RPC is a product/performance choice; Host decision remains authoritative."
+        ],
+        [
+          619,
+          619,
+          "mechanically-enforceable",
+          "Assert denied request never runs lookup/activation, no matter which carrier façade supplies it."
+        ],
+        [
+          621,
+          621,
+          "judgment",
+          "Keep resource schema next to typed lookup/context owners; not a rule to infer access from names."
+        ],
+        [
+          623,
+          623,
+          "judgment",
+          "One-resource notification versus bundle filtering is a deliberate ownership boundary and privacy decision."
+        ],
+        [
+          625,
+          625,
+          "mechanically-enforceable",
+          "Verify guest UI remains closed while without trusted baseline; subsequent correct snapshot can reveal allowed controls."
+        ],
+        [
+          631,
+          631,
+          "code-restatement",
+          "Test matrix column labels only organize reference."
+        ],
+        [
+          632,
+          632,
+          "code-restatement",
+          "Markdown delimiter adds no coverage."
+        ],
+        [
+          633,
+          633,
+          "mechanically-enforceable",
+          "使用本地合成身份测试传输数据不可覆盖权威 Peer，不使用真实请求。"
+        ],
+        [
+          634,
+          634,
+          "mechanically-enforceable",
+          "Compile explicit Peer requirement across all named carriers and verify routing uses admitted scope."
+        ],
+        [
+          635,
+          635,
+          "mechanically-enforceable",
+          "Verify test browser mapping, independent custom scopes and exact-route refusal."
+        ],
+        [
+          636,
+          636,
+          "mechanically-enforceable",
+          "Assert disposed scope denies new service and ends scoped streams without affecting unrelated Peers."
+        ],
+        [
+          637,
+          637,
+          "mechanically-enforceable",
+          "Test pre-lookup/default-deny and ordinary owner path still enforces common validation."
+        ],
+        [
+          638,
+          638,
+          "mechanically-enforceable",
+          "Policy lifecycle tests should cover duplicate kind, disposal and refused unregistered state."
+        ],
+        [
+          639,
+          639,
+          "mechanically-enforceable",
+          "Confirm AND across resources, deny reason precedence and no authority from explain."
+        ],
+        [
+          640,
+          640,
+          "mechanically-enforceable",
+          "Verify resource resolution precedence and invalid default/Context cases using synthetic scopes."
+        ],
+        [
+          641,
+          641,
+          "mechanically-enforceable",
+          "Test registry duplicate/global refusal, configured resolver identity preservation, and disposal."
+        ],
+        [
+          642,
+          642,
+          "mechanically-enforceable",
+          "Verify notification payload visibility under explicit event and resource ownership, including missing required fields."
+        ],
+        [
+          643,
+          643,
+          "mechanically-enforceable",
+          "Test first Host-owned and current Peer baseline as well as malformed Client baseline rejection."
+        ],
+        [
+          644,
+          644,
+          "mechanically-enforceable",
+          "Compile valid reader inference and reject invalid kind, arity or returned identity."
+        ],
+        [
+          645,
+          645,
+          "mechanically-enforceable",
+          "Test per-item filtering across list/search/control/workspace APIs and supported revocation refresh semantics."
+        ],
+        [
+          646,
+          646,
+          "mechanically-enforceable",
+          "Compare snapshot with decision without args; empty resources disappear and event grants remain absent."
+        ],
+        [
+          647,
+          647,
+          "mechanically-enforceable",
+          "Verify hook distinctions remain after resource switch and absent/failed stream."
+        ],
+        [
+          648,
+          648,
+          "mechanically-enforceable",
+          "Probe backward-compatible two-argument member selection in keyed hook renderer."
+        ],
+        [
+          649,
+          649,
+          "mechanically-enforceable",
+          "以获准的虚拟主体测试 source evidence 持久化再读取，不接触真实会话。"
+        ],
+        [
+          650,
+          650,
+          "mechanically-enforceable",
+          "Use an authorized test-owned in-process child and verify user message source evidence stays attached independently of carrier."
+        ],
+        [
+          651,
+          651,
+          "mechanically-enforceable",
+          "Compare deterministic recorded owner events before/after and require current snapshot evidence before claiming equality."
+        ],
+        [
+          652,
+          652,
+          "mechanically-enforceable",
+          "Verify persistence-change command result for audited commit rather than relying on prose."
+        ],
+        [
+          654,
+          654,
+          "mechanically-enforceable",
+          "Compare SDK’s independent input source and projection using source/contract tests; don't imply Gateway claims magically apply to SDK."
+        ],
+        [
+          658,
+          658,
+          "needs-review",
+          "具体旧 PR 冲突是历史事件，应有合入证据而不是长期指令。"
+        ],
+        [
+          659,
+          659,
+          "mechanically-enforceable",
+          "Boot composition should verify required policy service before first admitted Gateway method."
+        ],
+        [
+          660,
+          660,
+          "judgment",
+          "Data lifecycle and consent mean persistent principals must be publication-safe; validate known schema properties but do not assume absence of all sensitive data."
+        ],
+        [
+          661,
+          661,
+          "judgment",
+          "Shared-browser scope leaves limited tab-specific teardown; articulate compatibility not a universal identity model."
+        ],
+        [
+          662,
+          662,
+          "judgment",
+          "Shared field conventions risk semantic drift; use explicit domain review and typed probes rather than adding unscoped inference."
+        ],
+        [
+          663,
+          663,
+          "judgment",
+          "局部资源标注不足以证明边界完整；需所有者审查全部效果，不复制可滥用细节。"
+        ],
+        [
+          664,
+          664,
+          "mechanically-enforceable",
+          "Compare role actions to generated registry inventory and flag unregistered references while preserving deliberate dynamic cases."
+        ],
+        [
+          665,
+          665,
+          "needs-review",
+          "核实现行通知的最少字段投影与受众策略；历史字段范围不等于现行批准。"
+        ],
+        [
+          666,
+          666,
+          "needs-review",
+          "历史路径披露既非必要证明，也非继续披露的许可；使用匿名测试数据审阅最少披露。"
+        ],
+        [
+          667,
+          667,
+          "mechanically-enforceable",
+          "Use controlled changes to distinguish access snapshot invalidation from membership stream replacement trigger."
+        ],
+        [
+          671,
+          671,
+          "code-restatement",
+          "File migration table headings add no operational rule."
+        ],
+        [
+          672,
+          672,
+          "code-restatement",
+          "Markdown separator is presentation."
+        ],
+        [
+          673,
+          673,
+          "needs-review",
+          "Historical rename description ambiguously mentions OperatorPeer constructor; check current Peer export and remove stale migration directions."
+        ],
+        [
+          674,
+          674,
+          "code-restatement",
+          "Current class/owner wiring is already source; historic field name only migration history."
+        ],
+        [
+          675,
+          675,
+          "code-restatement",
+          "Host handle shape is discoverable from current rpc types."
+        ],
+        [
+          676,
+          676,
+          "mechanically-enforceable",
+          "Compile explicit Peer in event stream entrypoints and test disposed behavior."
+        ],
+        [
+          677,
+          677,
+          "needs-review",
+          "文档迁移行须按当前 API scope 和双语文档重新审阅。"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4264 @@
+{
+  "files": [
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-11-sandboxed-node-ptc-runtime.md",
+      "blob": "6110df08867c1688eb755c899ecf1dab269e5c26",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Runtime mode, request and result types and configured elapsed bounds already define the supported API."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Synthetic local child fixtures can pin clean bootstrap environment, separated protocol and output, and cancellation cleanup."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Runtime mode, request and result types and configured elapsed bounds already define the supported API."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Runtime mode, request and result types and configured elapsed bounds already define the supported API."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Synthetic local child fixtures can pin clean bootstrap environment, separated protocol and output, and cancellation cleanup."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Synthetic local child fixtures can pin clean bootstrap environment, separated protocol and output, and cancellation cleanup."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Runtime mode, request and result types and configured elapsed bounds already define the supported API."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "Runtime mode, request and result types and configured elapsed bounds already define the supported API."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-11-sandboxed-node-ptc-runtime.zh.md",
+      "blob": "5b1800012141e02c870595b60147cb0832f2de33",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Runtime mode, request and result types and configured elapsed bounds already define the supported API."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Synthetic local child fixtures can pin clean bootstrap environment, separated protocol and output, and cancellation cleanup."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Runtime mode, request and result types and configured elapsed bounds already define the supported API."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Runtime mode, request and result types and configured elapsed bounds already define the supported API."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Synthetic local child fixtures can pin clean bootstrap environment, separated protocol and output, and cancellation cleanup."
+        ],
+        [
+          29,
+          29,
+          "mechanically-enforceable",
+          "Synthetic local child fixtures can pin clean bootstrap environment, separated protocol and output, and cancellation cleanup."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Runtime mode, request and result types and configured elapsed bounds already define the supported API."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          49,
+          49,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "Runtime mode, request and result types and configured elapsed bounds already define the supported API."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          56,
+          56,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ],
+        [
+          58,
+          58,
+          "judgment",
+          "Isolation rationale, rejected mechanisms, and future timeout scope explain why worker state is not OS confinement."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-11-subprocess-control-pipe.md",
+      "blob": "438f840958cb2f7f576b899335602ecff1e8a5ef",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Subprocess and launcher APIs define the actual pipe and supported dispositions."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Subprocess and launcher APIs define the actual pipe and supported dispositions."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Subprocess and launcher APIs define the actual pipe and supported dispositions."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "An isolated child fixture can pin supervisor completion and protocol separation."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-11-subprocess-control-pipe.zh.md",
+      "blob": "f4305d279342bb6c91162db5748ed49743d352c6",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Subprocess and launcher APIs define the actual pipe and supported dispositions."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Subprocess and launcher APIs define the actual pipe and supported dispositions."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Subprocess and launcher APIs define the actual pipe and supported dispositions."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "An isolated child fixture can pin supervisor completion and protocol separation."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Cross-platform transport constraints and rejected mechanisms explain the dedicated pipe."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-12-browser-use-provider-registration.md",
+      "blob": "a0d3cfdbd798dadee6a9514dffdc619d95811c4d",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Service registry and backend configuration describe names, ownership and model settings."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Service registry and backend configuration describe names, ownership and model settings."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Fake providers can verify Agent/Session isolation, cleanup on partial startup, and discovery readiness without connecting a real browser."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Service registry and backend configuration describe names, ownership and model settings."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Fake providers can verify Agent/Session isolation, cleanup on partial startup, and discovery readiness without connecting a real browser."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Service registry and backend configuration describe names, ownership and model settings."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Fake providers can verify Agent/Session isolation, cleanup on partial startup, and discovery readiness without connecting a real browser."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Fake providers can verify Agent/Session isolation, cleanup on partial startup, and discovery readiness without connecting a real browser."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-12-browser-use-provider-registration.zh.md",
+      "blob": "b0016b6655292ccb5259adcb5a07decedda2e21e",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Service registry and backend configuration describe names, ownership and model settings."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Service registry and backend configuration describe names, ownership and model settings."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Fake providers can verify Agent/Session isolation, cleanup on partial startup, and discovery readiness without connecting a real browser."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Service registry and backend configuration describe names, ownership and model settings."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Fake providers can verify Agent/Session isolation, cleanup on partial startup, and discovery readiness without connecting a real browser."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Service registry and backend configuration describe names, ownership and model settings."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Fake providers can verify Agent/Session isolation, cleanup on partial startup, and discovery readiness without connecting a real browser."
+        ],
+        [
+          27,
+          27,
+          "mechanically-enforceable",
+          "Fake providers can verify Agent/Session isolation, cleanup on partial startup, and discovery readiness without connecting a real browser."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          47,
+          47,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ],
+        [
+          53,
+          53,
+          "judgment",
+          "Provider comparison and reservation scope explain why observations and actions are not normalized."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-12-computer-use-provider-registration.md",
+      "blob": "52e51ac9c4f89b6ad730e647280ba3f0c04ea3c9",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Capability naming, service definitions and release metadata describe current supported registration."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Capability naming, service definitions and release metadata describe current supported registration."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Capability naming, service definitions and release metadata describe current supported registration."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Fake teardown can verify that admission closes and application-owned work settles before removal."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Capability naming, service definitions and release metadata describe current supported registration."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-12-computer-use-provider-registration.zh.md",
+      "blob": "2d8802e1d8cb3c5262cbc2ba6185262f949bca01",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Capability naming, service definitions and release metadata describe current supported registration."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Capability naming, service definitions and release metadata describe current supported registration."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Capability naming, service definitions and release metadata describe current supported registration."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Fake teardown can verify that admission closes and application-owned work settles before removal."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Capability naming, service definitions and release metadata describe current supported registration."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Provider tradeoffs and host permission constraints remain design context."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-13-session-working-directory.md",
+      "blob": "0ceb45fd868bb73600541e5a41d6889e03c34908",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Synthetic directory-backed sessions can pin durable snapshots, child initialization, isolation, and cancellation."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Synthetic directory-backed sessions can pin durable snapshots, child initialization, isolation, and cancellation."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Synthetic directory-backed sessions can pin durable snapshots, child initialization, isolation, and cancellation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-13-session-working-directory.zh.md",
+      "blob": "2ae4e33fdbbed03e783c18a63ddb9df2037c7a92",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Synthetic directory-backed sessions can pin durable snapshots, child initialization, isolation, and cancellation."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Synthetic directory-backed sessions can pin durable snapshots, child initialization, isolation, and cancellation."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          37,
+          37,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          43,
+          43,
+          "code-restatement",
+          "Directory APIs, Host producers and recorded metadata give the current model."
+        ],
+        [
+          45,
+          45,
+          "judgment",
+          "Historical compatibility and alternative scopes explain the decision to log effective directory changes."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Synthetic directory-backed sessions can pin durable snapshots, child initialization, isolation, and cancellation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-13-workflow-ptc-sandbox-reuse.md",
+      "blob": "297ff20f3e4a86e3cd67a4fdfc26cd93ff215ea3",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Runtime, lifecycle configuration and engine APIs encode supported execution."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Runtime, lifecycle configuration and engine APIs encode supported execution."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Runtime, lifecycle configuration and engine APIs encode supported execution."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Keyless local runner tests can pin cancellation, bounded progress and terminal settlement without using document snippets."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Keyless local runner tests can pin cancellation, bounded progress and terminal settlement without using document snippets."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Keyless local runner tests can pin cancellation, bounded progress and terminal settlement without using document snippets."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Runtime, lifecycle configuration and engine APIs encode supported execution."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Keyless local runner tests can pin cancellation, bounded progress and terminal settlement without using document snippets."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-13-workflow-ptc-sandbox-reuse.zh.md",
+      "blob": "48dd4e4262210aa4f772c19d50c470f3c955eb33",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Runtime, lifecycle configuration and engine APIs encode supported execution."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Runtime, lifecycle configuration and engine APIs encode supported execution."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Runtime, lifecycle configuration and engine APIs encode supported execution."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Keyless local runner tests can pin cancellation, bounded progress and terminal settlement without using document snippets."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Keyless local runner tests can pin cancellation, bounded progress and terminal settlement without using document snippets."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Keyless local runner tests can pin cancellation, bounded progress and terminal settlement without using document snippets."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Historical security and timeout tradeoffs explain selecting the shared process runtime."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Runtime, lifecycle configuration and engine APIs encode supported execution."
+        ],
+        [
+          41,
+          41,
+          "mechanically-enforceable",
+          "Keyless local runner tests can pin cancellation, bounded progress and terminal settlement without using document snippets."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-14-current-profile-plugin-management.md",
+      "blob": "c9d522d4e7f3ce25c0ed221c04a437b853f07bd0",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Shared manager interfaces, manifest and CLI/service wiring define current configuration changes."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Controlled watch fixture can test write stabilization and receipt timing."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Shared manager interfaces, manifest and CLI/service wiring define current configuration changes."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Shared manager interfaces, manifest and CLI/service wiring define current configuration changes."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Shared manager interfaces, manifest and CLI/service wiring define current configuration changes."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-14-current-profile-plugin-management.zh.md",
+      "blob": "de2b99504772ef809096cd635c88029c58f55444",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Shared manager interfaces, manifest and CLI/service wiring define current configuration changes."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Controlled watch fixture can test write stabilization and receipt timing."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Shared manager interfaces, manifest and CLI/service wiring define current configuration changes."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Shared manager interfaces, manifest and CLI/service wiring define current configuration changes."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Shared manager interfaces, manifest and CLI/service wiring define current configuration changes."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Package transaction and hot-reload choices explain the profile owner boundary."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-14-deepseek-account-login.md",
+      "blob": "2e08d3660608b90ad9fc73b27ad375dd8b5dbe89",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-14-deepseek-account-login.zh.md",
+      "blob": "235fcba9201f048d509eaab423c4182d53516b93",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          31,
+          31,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          33,
+          33,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          35,
+          35,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          37,
+          37,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          39,
+          39,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          45,
+          45,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          51,
+          51,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ],
+        [
+          53,
+          53,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          55,
+          55,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          57,
+          57,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          59,
+          59,
+          "code-restatement",
+          "Provider interfaces, consumer UI registrations, and typed deployment configuration define the current surfaces."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Synthetic loopback authorization, fake account data and controlled child views can pin origin/authority, cancellation, signout order, narrow headers and provider-lifetime cleanup."
+        ],
+        [
+          71,
+          71,
+          "judgment",
+          "Product context, development caveats, and linked authorization decisions need design interpretation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-14-independent-libreoffice-kit.md",
+      "blob": "efaf8848ea1d11445c3f8e974b552487a9f58a93",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Package manifests and release workflows identify the current kit owner, independent versioning and platform engine selection."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Package manifests and release workflows identify the current kit owner, independent versioning and platform engine selection."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Package manifests and release workflows identify the current kit owner, independent versioning and platform engine selection."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-14-independent-libreoffice-kit.zh.md",
+      "blob": "ffe59ccce775ac147b57f14e1a5e10b48a8a5990",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Package manifests and release workflows identify the current kit owner, independent versioning and platform engine selection."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Package manifests and release workflows identify the current kit owner, independent versioning and platform engine selection."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Package manifests and release workflows identify the current kit owner, independent versioning and platform engine selection."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Release ownership, licensing and rejected integration options remain human decisions."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-14-session-log-upload-default.md",
+      "blob": "42327124fd56a2cdb6761c2306ea00bdc54ba469",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          8,
+          8,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          12,
+          12,
+          "code-restatement",
+          "Provider configuration and request-extension policy state the current default and size bound."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Use synthetic nonpersonal events and a transport double for disabled opt-out and preference-change checks."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Provider configuration and request-extension policy state the current default and size bound."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Use synthetic nonpersonal events and a transport double for disabled opt-out and preference-change checks."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-14-session-log-upload-default.zh.md",
+      "blob": "74bce2350d5ddfce9236f9f1996d3215ba35c417",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          8,
+          8,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          12,
+          12,
+          "code-restatement",
+          "Provider configuration and request-extension policy state the current default and size bound."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "Use synthetic nonpersonal events and a transport double for disabled opt-out and preference-change checks."
+        ],
+        [
+          16,
+          16,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Historical collection default and rejected alternatives inform policy but do not authorize access to private logs."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Provider configuration and request-extension policy state the current default and size bound."
+        ],
+        [
+          30,
+          30,
+          "mechanically-enforceable",
+          "Use synthetic nonpersonal events and a transport double for disabled opt-out and preference-change checks."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-14-web-document-relative-app-routes.md",
+      "blob": "fbf30253bbfcc23eb09847f93c1b1f047459d31b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Local mount tests can verify the single base element and asset/API navigation."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Route producers and launch/document APIs define relative references and origin-specific consumers."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Route producers and launch/document APIs define relative references and origin-specific consumers."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Route producers and launch/document APIs define relative references and origin-specific consumers."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Route producers and launch/document APIs define relative references and origin-specific consumers."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Route producers and launch/document APIs define relative references and origin-specific consumers."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Local mount tests can verify the single base element and asset/API navigation."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Local mount tests can verify the single base element and asset/API navigation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-14-web-document-relative-app-routes.zh.md",
+      "blob": "c302ec88a4205239148132513d1ff2a4385033e8",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Local mount tests can verify the single base element and asset/API navigation."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Route producers and launch/document APIs define relative references and origin-specific consumers."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Route producers and launch/document APIs define relative references and origin-specific consumers."
+        ],
+        [
+          21,
+          21,
+          "code-restatement",
+          "Route producers and launch/document APIs define relative references and origin-specific consumers."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Route producers and launch/document APIs define relative references and origin-specific consumers."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Route producers and launch/document APIs define relative references and origin-specific consumers."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          33,
+          33,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          35,
+          35,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          41,
+          41,
+          "judgment",
+          "Document base ownership and rejected proxy schemes explain mount flexibility."
+        ],
+        [
+          45,
+          45,
+          "mechanically-enforceable",
+          "Local mount tests can verify the single base element and asset/API navigation."
+        ],
+        [
+          47,
+          47,
+          "mechanically-enforceable",
+          "Local mount tests can verify the single base element and asset/API navigation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-15-bounded-office-conversion.md",
+      "blob": "fb610a276db87eb77f937ebd4426531513cd40ee",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Office service and cache pipeline types give source identity and result boundaries."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Office service and cache pipeline types give source identity and result boundaries."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Office service and cache pipeline types give source identity and result boundaries."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Office service and cache pipeline types give source identity and result boundaries."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Fake sources and engines can verify prior authorization, joining, bounded work and cancellation with independent readers."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Office service and cache pipeline types give source identity and result boundaries."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Fake sources and engines can verify prior authorization, joining, bounded work and cancellation with independent readers."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-15-bounded-office-conversion.zh.md",
+      "blob": "764e2d2724957b08d54dfacad5266884a9982a92",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Office service and cache pipeline types give source identity and result boundaries."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Office service and cache pipeline types give source identity and result boundaries."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Office service and cache pipeline types give source identity and result boundaries."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Office service and cache pipeline types give source identity and result boundaries."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          31,
+          31,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ],
+        [
+          35,
+          35,
+          "mechanically-enforceable",
+          "Fake sources and engines can verify prior authorization, joining, bounded work and cancellation with independent readers."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "Office service and cache pipeline types give source identity and result boundaries."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "Fake sources and engines can verify prior authorization, joining, bounded work and cancellation with independent readers."
+        ],
+        [
+          43,
+          43,
+          "judgment",
+          "Cache tradeoffs and scheduling constraints explain ownership and priority choices."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-15-client-session-references.md",
+      "blob": "85e4c5401c80aeb3736aaf015fa98e8bb9f01ff7",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          42,
+          42,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          44,
+          44,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          46,
+          46,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          79,
+          79,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          85,
+          85,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          89,
+          89,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          95,
+          95,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          97,
+          97,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          98,
+          98,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          99,
+          99,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          101,
+          101,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          106,
+          106,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          108,
+          108,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          110,
+          110,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          112,
+          112,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          116,
+          116,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          120,
+          120,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          124,
+          124,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          126,
+          126,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          129,
+          129,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          130,
+          130,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          131,
+          131,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          132,
+          132,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          133,
+          133,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          135,
+          135,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          137,
+          137,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          141,
+          141,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          143,
+          143,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          145,
+          145,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          148,
+          148,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          149,
+          149,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          150,
+          150,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          151,
+          151,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          152,
+          152,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          153,
+          153,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          154,
+          154,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          156,
+          156,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          158,
+          158,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          160,
+          160,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          164,
+          164,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          166,
+          166,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          170,
+          170,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          172,
+          172,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          174,
+          174,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          178,
+          178,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          180,
+          180,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          182,
+          182,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          184,
+          184,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          186,
+          186,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          188,
+          188,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          190,
+          190,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          192,
+          192,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          194,
+          194,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          196,
+          196,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          198,
+          198,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          200,
+          200,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          202,
+          202,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          206,
+          206,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          207,
+          207,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          208,
+          208,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          209,
+          209,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          210,
+          210,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          211,
+          211,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          212,
+          212,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          213,
+          213,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          217,
+          217,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          219,
+          219,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          221,
+          221,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          223,
+          223,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-15-client-session-references.zh.md",
+      "blob": "fa38ddcef77e2a0f8d9742e508d0eb38feb9e9f0",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          11,
+          11,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          13,
+          13,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          19,
+          19,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          24,
+          24,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          28,
+          28,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          29,
+          29,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          32,
+          32,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          34,
+          34,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          40,
+          40,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          42,
+          42,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          44,
+          44,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          46,
+          46,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          47,
+          47,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          48,
+          48,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          49,
+          49,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          50,
+          50,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          51,
+          51,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          53,
+          53,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          55,
+          55,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          57,
+          57,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          61,
+          61,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          63,
+          63,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          65,
+          65,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          67,
+          67,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          69,
+          69,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          71,
+          71,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          75,
+          75,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          77,
+          77,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          79,
+          79,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          81,
+          81,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          83,
+          83,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          85,
+          85,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          87,
+          87,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          89,
+          89,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          91,
+          91,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          95,
+          95,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          97,
+          97,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          98,
+          98,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          99,
+          99,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          100,
+          100,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          101,
+          101,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          102,
+          102,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          104,
+          104,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          106,
+          106,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          108,
+          108,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          110,
+          110,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          112,
+          112,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          116,
+          116,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          118,
+          118,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          120,
+          120,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          122,
+          122,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          124,
+          124,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          126,
+          126,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          128,
+          128,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          129,
+          129,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          130,
+          130,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          131,
+          131,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          132,
+          132,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          133,
+          133,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          135,
+          135,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          137,
+          137,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          141,
+          141,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          143,
+          143,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          145,
+          145,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          147,
+          147,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          148,
+          148,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          149,
+          149,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          150,
+          150,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          151,
+          151,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          152,
+          152,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          153,
+          153,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          154,
+          154,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          156,
+          156,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          158,
+          158,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          160,
+          160,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          164,
+          164,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          166,
+          166,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          170,
+          170,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          172,
+          172,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          174,
+          174,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          178,
+          178,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          180,
+          180,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          182,
+          182,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          184,
+          184,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          186,
+          186,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          188,
+          188,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          190,
+          190,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          192,
+          192,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          194,
+          194,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          196,
+          196,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          198,
+          198,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          200,
+          200,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          202,
+          202,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          206,
+          206,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          207,
+          207,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          208,
+          208,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          209,
+          209,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          210,
+          210,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          211,
+          211,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          212,
+          212,
+          "mechanically-enforceable",
+          "Synthetic sessions and browser fixture can verify acquire/release generation isolation, derived source counts, lifecycle through async requests and explicit Provider ownership."
+        ],
+        [
+          213,
+          213,
+          "code-restatement",
+          "Public retain/binding types, UI and gateway services and generated contracts define the interface and consumer wiring."
+        ],
+        [
+          217,
+          217,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          219,
+          219,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          221,
+          221,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ],
+        [
+          223,
+          223,
+          "judgment",
+          "Ownership tables, consumer decisions, failure tradeoffs and rejected lifetime models describe why catalog, Agent and view state remain independent."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-15-desktop-native-fatal-recovery.md",
+      "blob": "75364ae8ee22f44808c728a3de32648053edbe73",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Desktop entrypoint and carrier callback express the native dialog and Web document boundaries."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Controlled callback timing can pin first-report presentation and later-report logging."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Desktop entrypoint and carrier callback express the native dialog and Web document boundaries."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-15-desktop-native-fatal-recovery.zh.md",
+      "blob": "f5c17752784409f202518b93a9d71f89c82af873",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Desktop entrypoint and carrier callback express the native dialog and Web document boundaries."
+        ],
+        [
+          15,
+          15,
+          "mechanically-enforceable",
+          "Controlled callback timing can pin first-report presentation and later-report logging."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "Desktop entrypoint and carrier callback express the native dialog and Web document boundaries."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "Recovery rationale and unavailable crash modes explain why Electron, not client UI, owns presentation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-15-first-class-tool-role-messages.md",
+      "blob": "3749ad698890073634b1753d3370f9c9dc9a2e18",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Current tool message types and namespace metadata encode the distinct role and extension owners."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Current tool message types and namespace metadata encode the distinct role and extension owners."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Compile-time probes and frozen migration fixtures can pin role admission, nesting, and identity preservation."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Compile-time probes and frozen migration fixtures can pin role admission, nesting, and identity preservation."
+        ]
+      ]
+    },
+    {
+      "path": ".agents/notes/implemented/architecture/2026-09-15-first-class-tool-role-messages.zh.md",
+      "blob": "c97d84a7b3ceaee17ebb6fe828bd739dba5fb0ea",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "Current tool message types and namespace metadata encode the distinct role and extension owners."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Current tool message types and namespace metadata encode the distinct role and extension owners."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Compile-time probes and frozen migration fixtures can pin role admission, nesting, and identity preservation."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          22,
+          22,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          23,
+          23,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          24,
+          24,
+          "judgment",
+          "Historical wrapper and rejected mixed roles explain the closed representation choices."
+        ],
+        [
+          28,
+          28,
+          "mechanically-enforceable",
+          "Compile-time probes and frozen migration fixtures can pin role admission, nesting, and identity preservation."
+        ]
+      ]
+    }
+  ]
+}

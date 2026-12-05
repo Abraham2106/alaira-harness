@@ -1,0 +1,682 @@
+{
+  "files": [
+    {
+      "path": "alaira/ROADMAP.md",
+      "blob": "15014020d578c9f7399d8404c77319c0a06b459f",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Provider priority is a dated decision, not current permission or an executable condition. Preserve outside CI; do not infer authorization."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Product goal and navigation. PLAN.md expands this decision; code does not select the project goal."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Live DSH trial and evidence policy need current human authorization; fase1.mjs validates mode/API-key presence, not permission or acceptance."
+        ],
+        [
+          8,
+          8,
+          "mechanically-enforceable",
+          "R3 checks complete known token cost in alaira-core/src/gate/rules.ts; provider reconciliation still requires authorized measured evidence."
+        ],
+        [
+          9,
+          9,
+          "judgment",
+          "Choice of a challenging agent-v1 benchmark and model/case selection is evaluation design, not a current catalog guarantee."
+        ],
+        [
+          10,
+          11,
+          "judgment",
+          "Selecting a first campaign and deciding when skills become an editable surface are roadmap choices. compose.ts limits the present DSH path to prompt artifacts."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "RTX selection and sealed trial priority are decisions; local-model.mjs enforces preflight checks only when called. No live GPU run is authorized by this line."
+        ]
+      ]
+    },
+    {
+      "path": "alaira/docs/decisiones.md",
+      "blob": "8ea5f0970a1b6f6d06acddddb71d72575de167ea",
+      "claims": [
+        [
+          3,
+          3,
+          "mechanically-enforceable",
+          "One decision per row could be validated as a dated Markdown table or replaced with structured decision records; the choice to avoid long ADRs is editorial."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "alaira-core/scripts/check-imports.mjs enforces the repository import boundary; package manifests enumerate dependencies. The motivation is decision history."
+        ],
+        [
+          8,
+          8,
+          "code-restatement",
+          "alaira-core/src/gate/rules.ts defines R1–R5. The frozen-source/rule policy can be checked, but the comparison rationale is historical."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "alaira-core/hosts-patches/evaluation-no-delegation.cordis.patch.yml and test/hosts/dsh-sdk-delegation.test.ts cover the overlay in the tested runtime routes."
+        ],
+        [
+          10,
+          12,
+          "judgment",
+          "Dated policy changes, including consecutive local-first/API-first decisions. Historical record, not current agent instructions or authority."
+        ],
+        [
+          13,
+          13,
+          "mechanically-enforceable",
+          "The verifier and checks are executable evidence for their own scope; the assertion does not establish that all former prose was converted."
+        ],
+        [
+          14,
+          14,
+          "judgment",
+          "Project direction and why it changed belong to decision history, not a runtime check."
+        ]
+      ]
+    },
+    {
+      "path": "alaira/docs/PLAN.md",
+      "blob": "2b56b204adca8e1d6b7dfa31e823e94d829d59e2",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Product goal and model rollout order are choices. The acceptance part is implemented in alaira-core/src/gate/rules.ts."
+        ],
+        [
+          5,
+          5,
+          "judgment",
+          "Navigation to a visual explanation. A link checker can verify the relative path, not whether the drawing is accurate."
+        ],
+        [
+          11,
+          11,
+          "needs-review",
+          "alaira-core/src/launcher/config.ts supports both host kinds; source does not say which configuration real campaigns used. Do not infer this status from enum values."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Benchmark evolution is a dataset selection decision, and the description of saturation is empirical, not a code contract."
+        ],
+        [
+          13,
+          13,
+          "code-restatement",
+          "alaira-core/src/launcher/compose.ts rejects non-prompt profile artifacts for the current DSH path; skills are a proposed extension, not supported here."
+        ],
+        [
+          14,
+          14,
+          "mechanically-enforceable",
+          "The gate tests known complete tokens; source capability is not confirmation from a provider. Distinguish this from reported/estimated billing."
+        ],
+        [
+          15,
+          17,
+          "judgment",
+          "Rollout and exclusion of tools/guards/verifiers from this plan are scope choices."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "A receipt schema/manifest can check expected artifacts per recorded phase; plan prose is not proof that all phases ran."
+        ],
+        [
+          25,
+          25,
+          "code-restatement",
+          "alaira/fase1.mjs parses modes, pins Node 24.22.1 and resolves ALAIRA_ROOT. The listed Windows executable is a convenience path, not guaranteed installed."
+        ],
+        [
+          26,
+          26,
+          "code-restatement",
+          "fase1.mjs chooseDsh/prepareNative choose compiled or source entrypoints and enforce permission environment; compilation tool requirements are error branches there."
+        ],
+        [
+          27,
+          28,
+          "code-restatement",
+          "fase1.mjs separates probe/real roots and modes, requires a real API key outside --probe, validates run-id and uses --phase execute. The count is data-dependent; release guards are in launcher/eval-smoke.ts."
+        ],
+        [
+          29,
+          29,
+          "judgment",
+          "A human must decide what may be shared and what constitutes real evidence. Do not automatically copy private outputs or publish."
+        ],
+        [
+          31,
+          33,
+          "judgment",
+          "Risk history and the human acceptance condition for a live model; source tests do not prove a live result."
+        ],
+        [
+          37,
+          37,
+          "code-restatement",
+          "The no-delegation patch and alaira-core/src/hosts/dsh-sdk/runtime.ts define the route; retry/missing usage tests are in test/hosts/dsh-sdk.test.ts."
+        ],
+        [
+          39,
+          39,
+          "mechanically-enforceable",
+          "complete:true can be checked by the report verifier for a specific receipt; live provider completeness also needs appropriate evidence."
+        ],
+        [
+          43,
+          46,
+          "judgment",
+          "Catalog size, deterministic tests, and choosing an informative failure rate are experimental design choices."
+        ],
+        [
+          50,
+          50,
+          "mechanically-enforceable",
+          "launcher/config.ts defines args and no SDK patches in the campaign schema; launcher/compose.ts does not use that args field. Changes to the accepted config deserve tests."
+        ],
+        [
+          51,
+          54,
+          "judgment",
+          "Planned config, rounds and demonstration are experiment decisions. Source/config existence alone cannot satisfy the acceptance receipt."
+        ],
+        [
+          58,
+          58,
+          "code-restatement",
+          "Current prompt-only behavior is explicit in compose.ts; allowing skills is a future change."
+        ],
+        [
+          59,
+          61,
+          "judgment",
+          "The three live controls are causal acceptance criteria; synthetic test coverage cannot substitute for real-model evidence."
+        ],
+        [
+          65,
+          69,
+          "judgment",
+          "Roadmap pause and study order are user priorities. local-model.mjs provides preflight/serve mechanics only."
+        ],
+        [
+          73,
+          73,
+          "judgment",
+          "Project work intentionally deferred. This is planning state, not a universal prohibition."
+        ]
+      ]
+    },
+    {
+      "path": "alaira/docs/decisiones/001-dsh-receipt-cost.md",
+      "blob": "f0273bb3d6e99f7876ad06d8427c16dbeefe3005",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Dated implementation/acceptance and distinction between reports and release receipts; acceptance status must be backed by evidence, not code existence."
+        ],
+        [
+          7,
+          7,
+          "code-restatement",
+          "runtime.ts metering and test/evals/smoke-execution-report.test.ts distinguish complete buckets and synthetic transport from billing."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "R3, dsh-sdk/runtime.ts, evals/smoke-execution-report.ts and tests cover token completeness, split amount basis and no double counting. Review authorization/privacy outside these code predicates."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Rationale for tokens rather than USD and cost of collecting metadata; human choice, not an executable guarantee."
+        ],
+        [
+          19,
+          19,
+          "judgment",
+          "Selecting authorized measurements and preserving anomaly evidence before adoption is judgment. Key availability does not grant authorization."
+        ],
+        [
+          21,
+          21,
+          "judgment",
+          "The numeric claim describes a dated receipt and is not deterministic source behavior; preserve as evidence pointer, not an agent instruction."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Optional external context plus authoritative gate reference, not required runtime input."
+        ]
+      ]
+    },
+    {
+      "path": "alaira/docs/decisiones/005-context-handoff.md",
+      "blob": "fbc143ebc19af0bf375785883b5e11971ee88d11",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Dated experiment/adoption scope. A synthetic replay cannot establish the real-model comparison."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "Causal motivation for handoff. Applicability to a specific agent/context needs judgment."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Known references, verified facts vs hypotheses and residual budget are checked by protocolos/fixtures/context-handoff/handoff.test.mjs and restart.test.mjs (fixture only). Keep comparison design and permission policy outside a mechanical claim."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Comparison tradeoffs and the threshold for when a handoff is worthwhile are research decisions."
+        ],
+        [
+          19,
+          21,
+          "judgment",
+          "Scope depends on a future paired test and separate authorization; prerecorded protocol supplies the criterion, not a current production feature."
+        ],
+        [
+          25,
+          25,
+          "judgment",
+          "Background reading, not controlling repository instructions."
+        ]
+      ]
+    },
+    {
+      "path": "alaira/docs/decisiones/008-hooks-latency.md",
+      "blob": "692005e06a141dc2cb5908886c5dcabccbcd9b6b",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposal status and approval boundary, not a runnable guarantee or publication authorization."
+        ],
+        [
+          7,
+          7,
+          "judgment",
+          "General performance rationale; do not turn illustrative external timings into local evidence."
+        ],
+        [
+          11,
+          11,
+          "mechanically-enforceable",
+          "Comparison parity can be checked by measure-hook.test.mjs and measure-hook-wire.test.mjs within synthetic scope; choosing a language or adoption threshold remains judgment."
+        ],
+        [
+          15,
+          15,
+          "judgment",
+          "Maintenance and lifecycle tradeoffs are design judgments; prohibit interpreting synthetic timing as production speed."
+        ],
+        [
+          19,
+          19,
+          "mechanically-enforceable",
+          "alaira/scripts/experiments/measure-linux-guard.mjs and .github/workflows/alaira-linux-guard.yml encode opt-in Linux measurement; other platforms and overall adoption remain separate."
+        ],
+        [
+          21,
+          25,
+          "judgment",
+          "Reproduction link and external schema background. Keep out of default agent context."
+        ]
+      ]
+    },
+    {
+      "path": "alaira/docs/protocolos/001-dsh-receipt-cost.md",
+      "blob": "3ec33c65c744ddd94948b36991f021e4e32e534c",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Protocol scope and separate report treatment for synthetic versus live evidence, not authorization."
+        ],
+        [
+          6,
+          6,
+          "mechanically-enforceable",
+          "alaira-core/test/hosts/dsh-sdk.test.ts and test/evals/smoke-execution-report.test.ts cover the local cases; real-provider reconciliation is independent."
+        ],
+        [
+          9,
+          9,
+          "code-restatement",
+          "alaira-core/src/hosts/dsh-sdk/runtime.ts metering events and SDK tests handle retries, lower bounds and usage samples; the synthetic tests do not certify invoices."
+        ],
+        [
+          12,
+          12,
+          "mechanically-enforceable",
+          "alaira-core/src/evals/smoke-execution-report.ts reconciles execution categories and usage. Secret review and explanations for real-provider absence are not fully inferred by that validator."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "Typed outcome/usage handling in src/evals/smoke-execution-report.ts and test/evals/smoke-execution-report.test.ts; subject cost and billing are separate."
+        ],
+        [
+          17,
+          17,
+          "code-restatement",
+          "scripts/check-smoke-execution-report.mjs exposes this interface and the verifier is local/structural, not attestation."
+        ],
+        [
+          20,
+          20,
+          "judgment",
+          "Revert/retain records is an ownership and recovery decision, not something validation should trigger irreversibly."
+        ],
+        [
+          23,
+          23,
+          "code-restatement",
+          "Usage/attempt/retry facts are represented in src/hosts/dsh-sdk/runtime.ts and smoke-execution-report.ts. Provider identifier absence is not a claim about all providers."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Component identities are validated/reconciled locally by smoke-execution-report.ts; they are not a full runtime identity attestation."
+        ],
+        [
+          27,
+          27,
+          "code-restatement",
+          "Smoke report parser/verifier and compare tests enforce reconstructed estimates separately from provider-reported USD."
+        ],
+        [
+          31,
+          37,
+          "code-restatement",
+          "scripts/probe-dsh-smoke-report.mjs is executable authority for revision, fixture, command, environment and temporary directory behavior; pin refers to an explicitly scoped probe."
+        ],
+        [
+          39,
+          39,
+          "judgment",
+          "Observed result and its limits are evidence, not a default or universally expected output."
+        ],
+        [
+          43,
+          43,
+          "mechanically-enforceable",
+          "Separate amount/basis/judge reconciliation is covered by test/evals/smoke-execution-report.test.ts (v3 tests). Historic numeric figures are separate evidence, not current authorization."
+        ]
+      ]
+    },
+    {
+      "path": "alaira/docs/protocolos/005-context-handoff.md",
+      "blob": "a6e59a10158b934b238298dfc812255bdc873fb4",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Proposed trial scope and evidence policy; no production change or authorization."
+        ],
+        [
+          6,
+          6,
+          "judgment",
+          "Choosing valid context-stress tasks and a brief control requires human study design; never open private sessions."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Fixture replay checks completed-step non-repetition and verifier ownership; broader latency and real-model measurements still need experiment code/evidence."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Rollback criteria require a decision maker distinguishing operational errors from permitted changes."
+        ],
+        [
+          16,
+          22,
+          "code-restatement",
+          "handoff.mjs and handoff.test.mjs implement the v1 synthetic contract and the CLI snippet is a direct Node test invocation."
+        ],
+        [
+          24,
+          24,
+          "mechanically-enforceable",
+          "Fixture tests check disclosure by schema, reject extra fields and keep errors generic. These claims do not prove real-world privacy or token savings; limitation should stay with evidence."
+        ],
+        [
+          28,
+          34,
+          "code-restatement",
+          "restart.test.mjs and restart-worker.mjs implement independent child process, SHA-256, existing authorization/charges and atomic record update evidence; no physical durability or external effects guaranteed."
+        ],
+        [
+          38,
+          38,
+          "code-restatement",
+          "restart.test.mjs exercises controlled partial/complete-write boundaries; missing auto-recovery and real effects are implementation scope, not future rejection."
+        ],
+        [
+          42,
+          48,
+          "code-restatement",
+          "The two named headless expected tests specify the local synthetic controls; recorded observations are not a comparison of handoff strategies."
+        ],
+        [
+          50,
+          50,
+          "judgment",
+          "Dated machine/environment/results are evidence source and date; do not read sessions or infer new runs from historical counts."
+        ],
+        [
+          54,
+          58,
+          "mechanically-enforceable",
+          "alaira-handoff.expected.e2e.ts contains opt-in and synthetic Loader behavior. Production adoption and predictive quality are unproven."
+        ],
+        [
+          60,
+          60,
+          "judgment",
+          "Dated measurements are experiment evidence, not a runtime contract."
+        ],
+        [
+          64,
+          64,
+          "judgment",
+          "Study boundary and link to prerequisites are policy/navigation."
+        ]
+      ]
+    },
+    {
+      "path": "alaira/docs/protocolos/005-prerregistro.md",
+      "blob": "2a79a817d685f9c81178f68997aa53447f8b3dc7",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Approval and adoption scope is a human decision. A test passing does not permit live inference."
+        ],
+        [
+          7,
+          13,
+          "code-restatement",
+          "verify-linux.sh, replay-inputs.sha256 and git archive behavior define the fixture prerequisites and exact input checks; do not re-pin based on current HEAD."
+        ],
+        [
+          15,
+          15,
+          "code-restatement",
+          "The synthetic A/B behavior is encoded by the verify-linux.sh harness and headless alaira-handoff.expected.e2e.ts; quota claims refer only to fixture state."
+        ],
+        [
+          17,
+          17,
+          "mechanically-enforceable",
+          "Fixture restart.test.mjs and headless expected trial enforce adversarial predicates, not production budget, power-loss durability or recovery."
+        ],
+        [
+          21,
+          21,
+          "mechanically-enforceable",
+          "Freezing baseline identity, configurations and cases is an executable manifest predicate when the future experiment exists; no evidence here that the live manifest exists."
+        ],
+        [
+          23,
+          23,
+          "mechanically-enforceable",
+          "Counts, ordering, matched checkpoints, failure accounting and exported fields can be checked with a paired-run schema. Choosing tasks and interpreting outcomes remain judgment."
+        ],
+        [
+          25,
+          25,
+          "mechanically-enforceable",
+          "Discordant counts, exact binomial, medians and zero-violation thresholds can be executable once inputs are present. Choice of these pre-registered criteria and action on mismatch remains a study decision."
+        ],
+        [
+          27,
+          27,
+          "judgment",
+          "Open prerequisites and authorization boundary; input availability is not permission."
+        ]
+      ]
+    },
+    {
+      "path": "alaira/docs/protocolos/008-hooks-latency.md",
+      "blob": "eafbbcd8b6c1845963cada23e1907ac4c6c29b42",
+      "claims": [
+        [
+          3,
+          3,
+          "judgment",
+          "Experimental scope and separation from production and live-model claims."
+        ],
+        [
+          6,
+          6,
+          "mechanically-enforceable",
+          "Fixtures and p50/p95 reporting can be schema-verified; defining production-representative workloads and start boundaries remains judgment."
+        ],
+        [
+          9,
+          9,
+          "mechanically-enforceable",
+          "Exit, timeout and failure parity are machine properties if checked across the same cases; project adopts only after end-to-end comparison and human maintenance judgment."
+        ],
+        [
+          12,
+          12,
+          "judgment",
+          "Rollback/history ownership should be decided by maintainers. A check can report a difference, not authorize reverting someone else’s code."
+        ],
+        [
+          16,
+          16,
+          "code-restatement",
+          "measure-hook.mjs plus measure-hook.test.mjs define Python/Node comparison, fixture matrix and warm path limitations."
+        ],
+        [
+          20,
+          22,
+          "code-restatement",
+          "measure-hook-wire.mjs and measure-hook-wire.test.mjs define the exact synthetic C/Python protocol and validation; not the production hook contract."
+        ],
+        [
+          26,
+          26,
+          "mechanically-enforceable",
+          "packages/experimental/hook-protocol/src/runner.ts defines DSH behavior. Distinct Alaira fail-closed scope must not be inferred from that runner."
+        ],
+        [
+          30,
+          30,
+          "code-restatement",
+          "packages/alaira/self-improving/src/host-start.ts and alaira-core/src/userland/evaluation-overlays.ts provide executable authority for the guard path."
+        ],
+        [
+          32,
+          32,
+          "code-restatement",
+          "strictLinuxGuards configuration and evaluation-overlays.test.ts cover strict result verification, isolation prerequisites and legacy default; migration advice is task-specific."
+        ],
+        [
+          36,
+          44,
+          "code-restatement",
+          "measure-linux-guard.mjs and .github/workflows/alaira-linux-guard.yml define runtime requirements and strict local Docker fixture behavior. Do not run/pull without appropriate context."
+        ],
+        [
+          46,
+          46,
+          "code-restatement",
+          "measure-linux-guard.mjs reports first sample separately, median and p95; simulation is not a model run."
+        ],
+        [
+          48,
+          48,
+          "mechanically-enforceable",
+          "guard-route.test.mjs, measure-linux-guard.test.mjs and test/userland/evaluation-overlays.test.ts cover fixture/preflight checks; host capability nonavailability is dated evidence."
+        ],
+        [
+          52,
+          52,
+          "code-restatement",
+          ".github/workflows/alaira-linux-guard.yml encodes trigger/ref/path filtering and opt-in scope."
+        ],
+        [
+          54,
+          70,
+          "code-restatement",
+          "The associated workflow and measure-linux-guard.mjs own the reproducible command and preflight. Previous execution status is time-bound and should not be treated as CI policy."
+        ]
+      ]
+    }
+  ]
+}
