@@ -1,0 +1,54 @@
+name: Alaira Linux guard (opt-in)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/alaira-linux-guard.yml'
+      - 'alaira/scripts/experiments/measure-linux-guard*.mjs'
+      - 'alaira-core/src/tasks/isolation.ts'
+      - 'alaira-core/src/tasks/runs.ts'
+      - 'alaira-core/src/tasks/userland-executor.ts'
+      - 'alaira-core/src/userland/evaluation-overlays.ts'
+      - 'alaira-core/src/userland/guards.ts'
+      - 'alaira-core/src/userland/isolated-execution.ts'
+      - 'packages/alaira/self-improving/src/host-start.ts'
+
+permissions:
+  contents: read
+
+jobs:
+  confined-guard:
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || (github.event.pull_request.head.repo.full_name == github.repository
+          && startsWith(github.head_ref, 'verify/linux-guard-'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DSH_TELEMETRY_DISABLED: '1'
+      # Same public base artifact as packages/alaira/sdk-conformance/fixtures/dsh-0.2.2/Dockerfile.
+      ALAIRA_NODE_BASE: node@sha256:0468540aa58203ff9e40c2aab3907c52644ab818af6176b1c70a026137dc92a2
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: 24
+
+      - name: Run the protected guard matrix in the local Linux daemon
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ALAIRA_EVAL_DOCKER="$(command -v docker)"
+          endpoint='unix:///var/run/docker.sock'
+          "$ALAIRA_EVAL_DOCKER" --host "$endpoint" info --format '{{.OSType}}' | grep -Fx linux
+          "$ALAIRA_EVAL_DOCKER" --host "$endpoint" pull --platform linux/amd64 "$ALAIRA_NODE_BASE"
+          image_info="$("$ALAIRA_EVAL_DOCKER" --host "$endpoint" image inspect --format '{{.Os}}/{{.Architecture}} {{.Id}}' "$ALAIRA_NODE_BASE")"
+          read -r platform ALAIRA_EVAL_IMAGE <<< "$image_info"
+          [[ "$platform" == linux/amd64 && "$ALAIRA_EVAL_IMAGE" =~ ^sha256:[a-f0-9]{64}$ ]]
+          export ALAIRA_EVAL_IMAGE
+          node --experimental-transform-types alaira/scripts/experiments/measure-linux-guard.mjs 1

@@ -22,6 +22,7 @@ import {
   ModelTaskEvaluator,
   SealedCheckpointRunner,
   SealedSuiteError,
+  createDockerUserlandExecutor,
   driverFingerprint,
   driverVersionLabel,
   loadTaskCatalog,
@@ -84,6 +85,8 @@ export interface SelfImprovingHarnessHostConfig {
     readonly executable: string
     readonly image: string
   }
+  /** Opt in to explicit, complete pre-step decisions on Linux. Requires evaluationDocker. */
+  readonly strictLinuxGuards?: boolean
   /** Absolute git executable for git-snapshot catalog tasks during live evaluation. */
   readonly evaluationGitExecutable?: string
   /** Protocol condition ablation (e.g. C1); fixed before the campaign starts. */
@@ -222,6 +225,9 @@ export async function buildSelfImprovingCampaignDeps(
   config: SelfImprovingHarnessHostConfig,
   seam: SelfImprovingHostSeam = {},
 ): Promise<BuiltSelfImprovingHost> {
+  if (config.strictLinuxGuards && (process.platform !== 'linux' || !config.evaluationDocker)) {
+    throw new Error('self-improving-config: strictLinuxGuards requires Linux and evaluationDocker')
+  }
   const admission = ctx.get('alairaHarnessProfile')
   if (config.evaluationSessionId !== undefined && !/^[A-Za-z0-9_-]{1,200}$/.test(config.evaluationSessionId)) throw new Error('Invalid evaluation session identity')
   if (!admission) {
@@ -375,23 +381,7 @@ export async function buildSelfImprovingCampaignDeps(
       driver = modelDriver
       evaluationAuthorityAbort = new AbortController()
       const controller = evaluationAuthorityAbort
-      userlandExecutor = async ({ kind, script, timeoutMs, signal }) => {
-        const runs = evaluationRuns
-        if (!runs) throw new Error('self-improving-host: evaluation runs are closed')
-        const intent = runs.enqueue(`alaira-userland-${kind}@1`, script, 'user')
-        const lease = runs.claim(intent.id)
-        if (!lease) {
-          runs.cancelQueued(intent.id)
-          return { status: 'unsupported', stdout: '', exitCode: null, cleanupConfirmed: true }
-        }
-        return await runs.execute(
-          lease,
-          script,
-          runner,
-          signal ?? controller.signal,
-          timeoutMs,
-        )
-      }
+      userlandExecutor = createDockerUserlandExecutor(() => evaluationRuns, runner, controller.signal)
       const authority = {
         actor: brandString<AuditActorId>(config.markActor),
         policy: manifest.id,
@@ -425,6 +415,7 @@ export async function buildSelfImprovingCampaignDeps(
           workspaceRoot: root,
           profile,
           policyClasses: { run_isolated: 'process' },
+          ...(config.strictLinuxGuards ? { strictLinuxGuards: true } : {}),
           ...(userlandExecutor === undefined ? {} : { executor: userlandExecutor }),
           signal: controller.signal,
         })

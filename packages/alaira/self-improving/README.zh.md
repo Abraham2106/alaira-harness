@@ -11,6 +11,8 @@ kind: "package"
 
 Loader schema 接受 `evaluationDocker`（绝对可执行文件路径和不可变镜像 ID）、`evaluationGitExecutable`（绝对可执行文件路径）及主机固定的 `gateAblation` 标志。服务将完整的已验证主机配置传入活动构建。随附的 Web bundle 从 `ALAIRA_EVAL_DOCKER` 和 `ALAIRA_EVAL_IMAGE` 读取 `evaluationDocker`；请同时设置两者来配置 runner。只设置其中一个会导致 schema 验证失败。这不会启用自改进服务：随附的行仍为禁用状态，且 `enabled: false`。省略可选的 `gitRoot`、`profilesDirectory` 和 `campaignId`，由所属实现解析默认值；空字符串不是默认值标记。参见 [Loader 迁移指南](../../../docs/upgrade-guide/v0.2.1-rc.3/self-improving-loader/guide.zh.md)。
 
+在 Linux 上，设置 `strictLinuxGuards: true` 可为评估前的守卫启用严格决策协议，且必须配置 `evaluationDocker`。守卫只能返回 `{ kind: "allow" }` 或 `{ kind: "deny", reason: "…" }`；未返回决策、输出损坏或不完整、进程失败或无法确认清理时，评估均不会继续。不启用该选项时保留原有协议。
+
 Cordis 服务默认禁用。`enabled` 为 false 时，`start()` 拒绝执行。本地 UI 在标志开启时可 GET `/api/alaira/self-improving/campaign/status` 并 POST `/api/alaira/self-improving/campaign/start`；关闭时两者 404。sealed 主机或重叠启动返回 409。该启动路径不是 G4 协议战役。启用的主机提供驱动注册、精确模型标识、任务目录、固定分区种子、重复次数、候选数量、限制以及由主机拥有的 journal 和 ledger 位置。直接评估器要求绝对任务目录路径、`identityDriverId` 与 `driverId` 相同，以及非占位模型 ID。启动会先检查直接评估器和 audit/driver 服务，或两项主机评估 hook 是否齐备，再打开活动存储。驱动可用不等于已通过能力符合性验证。
 
 若要从 Web profile 启用，请在 `$DSH_HOME/cordis.patch.yml` 添加 overlay。patch 会替换该行的完整配置，因此要同时提供 journal 和 ledger 路径及评估器身份。将 `ALAIRA_MODEL_DRIVER_ID` 设为已注册的本地驱动，例如 `alaira-qvac` 或 `alaira-llamacpp`；将 `ALAIRA_MODEL_ID` 设为准确模型 ID；将 `ALAIRA_TASK_CATALOG` 设为绝对目录路径。包含进程任务的目录还需要绝对 Docker 可执行文件路径和不可变镜像 ID。
