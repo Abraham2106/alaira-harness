@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
+import { test } from 'node:test'
+import { DockerEvaluationSession } from '../../src/tasks/isolation.ts'
+import { RpcProcess } from '../../src/hosts/dsh-sdk/jsonrpc.ts'
+import { DshSdkRuntime } from '../../src/hosts/dsh-sdk/runtime.ts'
+import { modelFixtureLease, modelFixtureMethod } from './private-model-keyless-fixture.ts'
+
+const request = { ordinal: 1 }
+const denied = /keyless model fixture unavailable/
+
+test('requires owner lifetime and a fixed request shape; only one dispatch', async () => {
+  const lease = modelFixtureLease(async () => 'fixture')
+  await assert.rejects(lease.receive(modelFixtureMethod, request), denied)
+  lease.arm(new AbortController().signal)
+  for (const params of [null, [1], { ordinal: 2 }, { model: 'fixture', ordinal: 1 }]) {
+    await assert.rejects(lease.receive(modelFixtureMethod, params), denied)
+  }
+  await assert.rejects(lease.receive('other', request), denied)
+  assert.equal(lease.dispatches(), 0)
+  assert.deepEqual(await lease.receive(modelFixtureMethod, request), { text: 'fixture' })
+  await assert.rejects(lease.receive(modelFixtureMethod, request), denied)
+  assert.equal(lease.dispatches(), 1)
+  lease.revoke()
+})
+
+test('rejects concurrent duplicates and a late result; does not affect another owner', async () => {
+  const owner = new AbortController()
+  const unrelated = new AbortController()
+  const pending = Promise.withResolvers<string>()
+  const a = modelFixtureLease(signal => {
+    assert.equal(signal.aborted, false)
+    return pending.promise
+  })
+  const b = modelFixtureLease(async () => 'other fixture')
+  a.arm(owner.signal)
+  b.arm(unrelated.signal)
+  const outcome = a.receive(modelFixtureMethod, request)
+  await assert.rejects(a.receive(modelFixtureMethod, request), denied)
+  owner.abort()
+  pending.resolve('must not be accepted')
+  await assert.rejects(outcome, denied)
+  assert.equal(a.dispatches(), 1)
+  assert.deepEqual(await b.receive(modelFixtureMethod, request), { text: 'other fixture' })
+  b.revoke()
+})
+
+test('a provider error does not leak or reopen the dispatch budget', async () => {
+  const lease = modelFixtureLease(async () => { throw new Error('provider internals') })
+  lease.arm(new AbortController().signal)
+  await assert.rejects(lease.receive(modelFixtureMethod, request), { message: 'keyless model fixture unavailable' })
+  await assert.rejects(lease.receive(modelFixtureMethod, request), denied)
+  assert.equal(lease.dispatches(), 1)
+  lease.revoke()
+})
+
+const executable = process.env.ALAIRA_EVAL_DOCKER
+const image = process.env.ALAIRA_PRIVATE_MODEL_FIXTURE_IMAGE
+const artifacts = ['/opt/alaira/dsh/bin.mjs', '/opt/alaira/dsh/private-model-fixture.patch.yml', '/opt/alaira/dsh/audit.patch.yml'] as const
+test('runs two assigned keyless model fixtures through real pinned audited SDK images',
+  { skip: !(executable && image), timeout: 240_000 }, async () => {
+    assert.match(image!, /^sha256:[a-f0-9]{64}$/)
+    const results = await Promise.allSettled([randomUUID(), randomUUID()].map(async marker => {
+      const signal = AbortSignal.timeout(120_000)
+      const lease = modelFixtureLease(async () => marker)
+      const session = await DockerEvaluationSession.open({ executable: executable!, image: image! }, {}, signal)
+      let runtime: DshSdkRuntime | undefined
+      try {
+        for (const file of artifacts) {
+          const resolved = await session.exec(`test -f ${file} && readlink -f ${file}\n`, signal, 10_000)
+          assert.equal(resolved.status, 'completed')
+          assert.equal(resolved.stdout.trim(), file)
+        }
+        const spec = session.sdkStdioProcess('/usr/local/bin/node', [
+          artifacts[0], '--profile', 'sdk', '--patch', artifacts[1], '--patch', artifacts[2],
+        ])
+        runtime = await DshSdkRuntime.connect(new RpcProcess({ ...spec, onRequest: lease.receive }), '/work',
+          { provider: 'alaira-keyless-fixture', model: 'fixture', maxTokens: 128 }, { initializeMs: 90_000 }, signal)
+        assert.equal(lease.dispatches(), 0)
+        lease.arm(signal)
+        const turn = await runtime.prompt('Return the synthetic model response.', signal)
+        lease.revoke()
+        assert.equal(turn.finishReason, 'completed')
+        assert.equal(turn.finalResponse, marker)
+        assert.equal(turn.modelCalls, 1)
+        assert.equal(lease.dispatches(), 1)
+        assert.deepEqual(await runtime.readEvaluationAudit(turn.sessionId, signal), { state: 'complete', violations: 0 })
+      } finally {
+        lease.revoke()
+        try { await runtime?.close() } finally {
+          assert.equal((await session.close()).cleanupConfirmed, true)
+        }
+      }
+    }))
+    const failures = results.filter(result => result.status === 'rejected')
+    if (failures.length) throw new AggregateError(failures.map(result => result.reason), 'Fixture matrix failed')
+  },
+)
