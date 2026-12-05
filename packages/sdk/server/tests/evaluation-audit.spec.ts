@@ -15,7 +15,7 @@ import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent
 import { JsonRpcLineTransport } from '@deepseek-ai/dsh-sdk-protocol'
 import * as stdio from '../src/index.ts'
 
-it.each(['clean', 'denied', 'audit-unavailable'] as const)(
+it.each(['clean', 'denied', 'audit-unavailable', 'owner-disposed'] as const)(
   'reconciles %s through the real SDK AgentLoop and local audit ledger, with a fixture model',
   async (scenario) => {
     const ctx = new Context()
@@ -48,6 +48,15 @@ it.each(['clean', 'denied', 'audit-unavailable'] as const)(
         alive: () => !signal.aborted, authorize: async () => false,
       }),
     })
+    let disposeOwner: (() => Promise<void>) | undefined
+    if (scenario === 'owner-disposed') {
+      const create = ctx.agents.create.bind(ctx.agents)
+      vi.spyOn(ctx.agents, 'create').mockImplementation(async options => {
+        const handle = await create(options)
+        disposeOwner = () => handle.dispose()
+        return handle
+      })
+    }
     const input = new PassThrough(), output = new PassThrough()
     const client = new JsonRpcLineTransport(output, input)
     onTestFinished(() => client.close())
@@ -68,6 +77,18 @@ it.each(['clean', 'denied', 'audit-unavailable'] as const)(
     if (scenario === 'audit-unavailable') {
       vi.spyOn(ctx.alairaAudit, 'read').mockRejectedValueOnce(new Error('fixture read error'))
     }
+    if (scenario === 'owner-disposed') {
+      const read = ctx.alairaAudit.read.bind(ctx.alairaAudit)
+      vi.spyOn(ctx.alairaAudit, 'read').mockImplementationOnce(async () => {
+        const observations = await read()
+        expect(disposeOwner).toBeDefined()
+        await disposeOwner!()
+        return observations
+      })
+      await expect(request('session/audit', { sessionId: 'eval' })).rejects.toThrow('session agent was disposed')
+      expect(toolBody).not.toHaveBeenCalled()
+      return
+    }
     expect(await request('session/audit', { sessionId: 'eval' })).toEqual(
       scenario === 'audit-unavailable' ? { state: 'incomplete', violations: 0 }
         : { state: 'complete', violations: scenario === 'denied' ? 1 : 0 },
@@ -81,4 +102,33 @@ it('does not start required audited stdio without a host policy provider', async
   onTestFinished(() => ctx.fiber.dispose())
   await mountAgentLoopTestDependencies(ctx, { workingDirectory: true })
   expect(() => stdio.apply(ctx, { requireEvaluationPolicy: true })).toThrow('Required SDK evaluation policy')
+})
+
+it.each([
+  [false, 'flush', 0], [true, 'flush', 1], [true, 'dispose', 1], [true, 'none', 0],
+] as const)('completes shutdown with audited=%s, failure=%s and exit=%s', async (audited, failure, status) => {
+  const ctx = new Context()
+  const exit = Promise.withResolvers<number>()
+  await mountAgentLoopTestDependencies(ctx, { workingDirectory: true })
+  if (audited) ctx.provide('sdkEvaluationPolicy', {
+    admit: async () => { throw new Error('no prompt expected') },
+  })
+  const input = new PassThrough(), output = new PassThrough()
+  const client = new JsonRpcLineTransport(output, input)
+  const flush = failure === 'flush'
+    ? vi.spyOn(JsonRpcLineTransport.prototype, 'flush').mockRejectedValueOnce(new Error('fixture output failure'))
+    : undefined
+  const dispose = failure === 'dispose'
+    ? vi.spyOn(ctx.fiber, 'dispose').mockRejectedValueOnce(new Error('fixture disposal failure'))
+    : undefined
+  onTestFinished(async () => {
+    flush?.mockRestore()
+    dispose?.mockRestore()
+    client.close()
+    await ctx.fiber.dispose()
+  })
+  await ctx.plugin(stdio, { input, output, exit: exit.resolve, requireEvaluationPolicy: audited })
+  client.start()
+  await expect(client.request('shutdown', {}, AbortSignal.timeout(3000))).resolves.toEqual({})
+  expect(await exit.promise).toBe(status)
 })

@@ -2,7 +2,7 @@
  * SDK-facing JSON-RPC plugin over stdio. The selected dsh profile decides
  * whether to load it; see the single-launch Agent Note and package README.
  * Stdout is reserved for protocol frames, so the tree must not load a stdout logger.
- * This plugin answers `shutdown`, disposes the complete root runtime, and exits 0; the app bin
+ * This plugin answers `shutdown`, disposes the root runtime, and exits. The app bin
  * owns EOF and signal exits. Keep named plugin exports with no default export so
  * Loader `unwrapExports` preserves `name`, `inject`, `Config`, and `apply`.
  *
@@ -57,8 +57,8 @@ export const Config: Schema<JsonRpcConfig> = Schema.object({
 /**
  * Serve SDK requests over the configured streams. Effect disposal shuts down
  * SDK-created agents and closes the transport. A `shutdown` response is flushed
- * before the root runtime is disposed and the process exits 0; the app bin
- * owns root-context disposal for EOF and signals.
+ * before root runtime disposal. Audited deployments exit nonzero on a detected
+ * flush or root disposal failure. The app bin owns disposal for EOF and signals.
  */
 export function apply(ctx: Context, config: JsonRpcConfig): void {
   // Cordis applies the schema default before invoking the plugin.
@@ -93,9 +93,10 @@ export function apply(ctx: Context, config: JsonRpcConfig): void {
   let exitTask: Promise<void> | undefined
   const disposeAndExit = (): Promise<void> => {
     exitTask ??= (async () => {
-      await Promise.allSettled([Promise.resolve().then(() => transport.flush())])
-      await Promise.allSettled([Promise.resolve().then(() => rootFiber.dispose())])
-      exit(0)
+      const [flushed] = await Promise.allSettled([Promise.resolve().then(() => transport.flush())])
+      const [disposed] = await Promise.allSettled([Promise.resolve().then(() => rootFiber.dispose())])
+      const failed = flushed.status === 'rejected' || disposed.status === 'rejected'
+      exit(evaluationPolicy !== undefined && failed ? 1 : 0)
     })()
     return exitTask
   }
