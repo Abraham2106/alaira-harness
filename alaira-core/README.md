@@ -27,6 +27,8 @@ The SDK evaluator is experimental. A temporary home and working directory do not
 
 The built-in DSH SDK path in `alaira run` still lacks a trusted audit source for evaluator-policy decisions. It records `gate.r2AuditCoverage: "unavailable"` in the run manifest and rejects promotion with `R2` and `r2-audit-unavailable` even if every observed counter is zero. SDK notifications and candidate patches cannot supply that coverage. Standalone `alaira eval` remains available for measuring task scores and token use; it does not promote profiles. This guard does not itself instrument SDK policy or certify isolation.
 
+Embedding code can provide an explicitly audited DSH evaluator through `CampaignRunSeams.auditedDshEvaluator`. This is not a CLI setting. The embedding host must own and verify the runtime, policy, overlays, and isolation: a process claiming to support `session/audit` is not trusted by default. The scoped mode requires an audit receipt for every held-in and held-out execution. A missing or incomplete receipt fails R2, and any recorded violation fails R2 even when the audit is complete. The manifest records `gate.r2AuditCoverage: "required"` and the candidate journal records whether coverage was complete.
+
 ## Experimental policy descriptions
 
 `describeConditionGate({ conditionId: "C1" })` describes the configured promotion policy. Adapted C1 applies R1, R4 and R5 and has no sealed checkpoints. It is not a literal reproduction of Self-Harness. C4 shares the effective rules but retains sealed checkpoints, while C0 and C7 have no loop gate. C6 descriptions require an explicit lineage scope.

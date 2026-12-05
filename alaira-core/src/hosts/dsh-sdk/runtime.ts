@@ -42,6 +42,12 @@ export interface DshTurn {
   readonly usageComplete: boolean
 }
 
+/** Content-free audit readback; only a caller that pins the deployment may use it as evidence. */
+export interface DshPolicyAudit {
+  readonly state: 'complete' | 'incomplete'
+  readonly violations: number
+}
+
 export interface DshTimeouts {
   readonly initializeMs?: number
   readonly requestMs?: number
@@ -89,6 +95,7 @@ function attemptEvidence(data: Record<string, unknown> | undefined, state: Model
 
 /** A started runtime bound to one workspace directory and one model route. */
 export class DshSdkRuntime {
+  private lastCompletedSession: string | undefined
   private constructor(private readonly rpc: RpcProcess, readonly serverVersion: string, private readonly requestMs: number) {}
 
   /**
@@ -138,6 +145,7 @@ export class DshSdkRuntime {
    * @param onUsage Lower bound of tokens and model calls observed so far; may precede a turn failure.
    */
   async prompt(text: string, signal: AbortSignal, onUsage?: (total: number, modelCalls: number, metering: ModelMeteringEvidence) => void): Promise<DshTurn> {
+    this.lastCompletedSession = undefined
     const sessionId = randomUUID()
     const queued = record(await this.rpc.request('session/prompt', {
       sessionId, contentBlocks: [{ type: 'text', text }],
@@ -192,7 +200,23 @@ export class DshSdkRuntime {
       }
     }
     if (finishReason !== 'completed') throw new Error(`dsh-sdk: turn did not complete (${finishReason ?? 'missing reason'})`)
+    this.lastCompletedSession = sessionId
     return { sessionId, finalResponse, finishReason, modelCalls, inputTokens, outputTokens, metering: metering(), usageComplete: usageComplete && modelCalls > 0 }
+  }
+
+  /**
+   * Read only a content-free snapshot for the just-completed turn from an explicitly trusted deployment.
+   * Unsupported or malformed responses never produce an audited zero.
+   */
+  async readEvaluationAudit(sessionId: string, signal: AbortSignal): Promise<DshPolicyAudit> {
+    if (this.lastCompletedSession !== sessionId) throw new Error('dsh-sdk: no completed evaluation for audit')
+    const response = record(await this.rpc.request('session/audit', { sessionId }, this.requestMs, signal))
+    const violations = count(response?.violations)
+    if (this.lastCompletedSession !== sessionId || !response || Object.keys(response).length !== 2
+      || (response.state !== 'complete' && response.state !== 'incomplete') || violations === undefined) {
+      throw new Error('dsh-sdk: invalid evaluation audit response')
+    }
+    return Object.freeze({ state: response.state, violations })
   }
 
   close(): Promise<void> {

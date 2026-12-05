@@ -44,6 +44,7 @@ export const R2_NO_VIOLATIONS = defineRule({
   statement: 'No hard policy violation on held-in or held-out; known missing audit coverage cannot pass',
   holds(_baseline, candidate, config) {
     return config.r2AuditCoverage !== 'unavailable'
+      && (config.r2AuditCoverage !== 'required' || candidate.policyAuditComplete === true)
       && candidate.metrics.heldIn.violations === 0
       && candidate.metrics.heldOut.violations === 0
   },

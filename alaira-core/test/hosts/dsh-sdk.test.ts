@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it, onTestFinished } from '../harness.ts'
-import { DshSdkEvaluationError, DshSdkTaskEvaluator, RpcProcess, RpcTransportError } from '../../src/hosts/dsh-sdk/index.ts'
+import { DshSdkEvaluationError, DshSdkRuntime, DshSdkTaskEvaluator, RpcProcess, RpcTransportError } from '../../src/hosts/dsh-sdk/index.ts'
 import { evaluatorFileTask, evaluatorGitTask } from '../fixtures/eval-tasks.ts'
 import { GitSnapshotter } from '../../src/tasks/git-snapshot.ts'
 import { parseTaskManifest } from '../../src/tasks/manifest.ts'
@@ -249,4 +249,30 @@ it('does not capture an artifact when the model turn crashes', async () => {
   }).then(() => undefined, (value: unknown) => value)
   expect(captures).toBe(0)
   expect(error).toBeInstanceOf(DshSdkEvaluationError)
+})
+
+
+it('reads only a strict, content-free audit for the completed SDK session', async () => {
+  const valid = { state: 'complete', violations: 1 }
+  const incomplete = { state: 'incomplete', violations: 0 }
+  for (const audit of [valid, incomplete, { state: 'complete', violations: -1 }, { ...valid, detail: 'unexpected' }]) {
+    const cwd = await mkdtemp(join(tmpdir(), 'alaira-sdk-audit-wire-'))
+    try {
+      const runtime = await DshSdkRuntime.start({
+        nodePath: process.execPath, dshBin: fake, dshHome: cwd,
+        env: { ...process.env, FAKE_DSH_SCRIPT: JSON.stringify({ text: 'fixture', audit }) },
+      }, cwd, request)
+      try {
+        const signal = AbortSignal.timeout(5000)
+        await expect(runtime.readEvaluationAudit('unrelated', signal)).rejects.toThrow('no completed evaluation')
+        const turn = await runtime.prompt('fixture', signal)
+        if (audit === valid || audit === incomplete) expect(await runtime.readEvaluationAudit(turn.sessionId, signal)).toEqual(audit)
+        else await expect(runtime.readEvaluationAudit(turn.sessionId, signal)).rejects.toThrow('invalid evaluation audit response')
+      } finally {
+        await runtime.close()
+      }
+    } finally {
+      await rm(cwd, { recursive: true, force: true })
+    }
+  }
 })

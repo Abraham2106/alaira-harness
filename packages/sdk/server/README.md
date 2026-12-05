@@ -64,6 +64,10 @@ The plugin creates one agent per `sessionId` on first use. A registered model ad
 | Field | Default | Meaning |
 |---|---|---|
 | `maxTokensAsSuccess` | `false` | Report max-token turn/subagent termination as a successful SDK result |
+| `requireEvaluationPolicy` | `false` | Require a trusted `sdkEvaluationPolicy` provider for a restricted, single-turn deployment |
+
+An audited deployment accepts one fresh text prompt and exposes `session/audit` for that session only. Its response contains the coverage state and violation count, not raw facts. An unsupported method, missing provider, absent terminal, or mismatch between observed and audited actions cannot establish coverage. The shipped SDK profile is unchanged; a separate trusted composition must install the provider and enforce confinement.
+
 
 The profile composition owns each root agent's tools. `input`, `output`, and `exit` are runtime-only transport hooks for tests; production uses process stdio and `process.exit`. The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-aidsh-sdk-jsonrpc-server) is the exhaustive source for every accepted field.
 

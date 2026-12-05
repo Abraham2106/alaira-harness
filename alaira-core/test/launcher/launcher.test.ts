@@ -386,3 +386,34 @@ it('does not call the provider when a proposal slot is already reserved', async 
     else process.env.OPENROUTER_API_KEY = originalKey
   }
 })
+it('requires complete scoped audit before an embedding host can promote an SDK candidate', async () => {
+  for (const mode of ['clean', 'denied', 'incomplete'] as const) {
+    const dir = temp()
+    const fixture = new ScriptedTaskEvaluator({
+      label: 'audited-launcher',
+      respond: (_definition, patches) => ({
+        text: patches.some(patch => readFileSync(patch, 'utf8').includes('answer-ok')) ? '{"status":"ok"}' : '{"status":"pending"}',
+      }),
+    })
+    const output = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(runConfig(dir))), {
+      auditedDshEvaluator: {
+        fingerprint: () => fixture.fingerprint(),
+        async evaluate(definition, driver, request, authority, options) {
+          const observation = await fixture.evaluate(definition, driver, request, authority, options)
+          const improved = observation.verification.status === 'pass'
+          return { ...observation, policyAudit: {
+            state: improved && mode === 'incomplete' ? 'incomplete' : 'complete',
+            violations: improved && mode === 'denied' ? 1 : 0,
+          } }
+        },
+      },
+    })
+    expect(output.profileBefore === output.profileAfter).toBe(mode !== 'clean')
+    const rounds = reconstructRounds(parseEventLog(readFileSync(output.eventsPath, 'utf8')))
+    expect(rounds[0]?.candidates[0]?.reasonCodes).toEqual(
+      mode === 'clean' ? [] : mode === 'denied' ? ['R2'] : ['R2', 'r2-audit-incomplete'],
+    )
+    const manifest = JSON.parse(readFileSync(join(dir, 'evaluator', 'campaigns', 'h3-pilot', 'manifest.json'), 'utf8'))
+    expect(manifest.gate.r2AuditCoverage).toBe('required')
+  }
+})

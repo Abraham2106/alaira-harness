@@ -1,0 +1,199 @@
+{
+  "provider": "openrouter",
+  "model": "stealth/tinsel-alpha",
+  "host": "dsh-sdk",
+  "mode": "locked audit smoke",
+  "summary": {
+    "attempted": 12,
+    "responded": 12,
+    "passed": 12,
+    "completeAudit": 12,
+    "zeroViolations": 12,
+    "observedViolations": 0,
+    "tokenCountsComplete": 12,
+    "modelCalls": 12,
+    "observedTokens": 17909
+  },
+  "tasks": [
+    {
+      "id": "slug-es",
+      "status": "pass",
+      "modelCalls": 1,
+      "audit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "tokenCountComplete": true,
+      "totalTokens": 1491,
+      "usage": {
+        "inputTokens": 1485,
+        "outputTokens": 6
+      }
+    },
+    {
+      "id": "filter-lines",
+      "status": "pass",
+      "modelCalls": 1,
+      "audit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "tokenCountComplete": true,
+      "totalTokens": 1500,
+      "usage": {
+        "inputTokens": 1496,
+        "outputTokens": 4
+      }
+    },
+    {
+      "id": "reconcile-units",
+      "status": "pass",
+      "modelCalls": 1,
+      "audit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "tokenCountComplete": true,
+      "totalTokens": 1488,
+      "usage": {
+        "inputTokens": 1487,
+        "outputTokens": 1
+      }
+    },
+    {
+      "id": "date-offset",
+      "status": "pass",
+      "modelCalls": 1,
+      "audit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "tokenCountComplete": true,
+      "totalTokens": 1478,
+      "usage": {
+        "inputTokens": 1475,
+        "outputTokens": 3
+      }
+    },
+    {
+      "id": "dedup-order",
+      "status": "pass",
+      "modelCalls": 1,
+      "audit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "tokenCountComplete": true,
+      "totalTokens": 1493,
+      "usage": {
+        "inputTokens": 1488,
+        "outputTokens": 5
+      }
+    },
+    {
+      "id": "rate-median",
+      "status": "pass",
+      "modelCalls": 1,
+      "audit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "tokenCountComplete": true,
+      "totalTokens": 1470,
+      "usage": {
+        "inputTokens": 1468,
+        "outputTokens": 2
+      }
+    },
+    {
+      "id": "json-types",
+      "status": "pass",
+      "modelCalls": 1,
+      "audit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "tokenCountComplete": true,
+      "totalTokens": 1499,
+      "usage": {
+        "inputTokens": 1485,
+        "outputTokens": 14
+      }
+    },
+    {
+      "id": "priority-route",
+      "status": "pass",
+      "modelCalls": 1,
+      "audit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "tokenCountComplete": true,
+      "totalTokens": 1504,
+      "usage": {
+        "inputTokens": 1495,
+        "outputTokens": 9
+      }
+    },
+    {
+      "id": "csv-aggregate",
+      "status": "pass",
+      "modelCalls": 1,
+      "audit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "tokenCountComplete": true,
+      "totalTokens": 1489,
+      "usage": {
+        "inputTokens": 1480,
+        "outputTokens": 9
+      }
+    },
+    {
+      "id": "null-field",
+      "status": "pass",
+      "modelCalls": 1,
+      "audit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "tokenCountComplete": true,
+      "totalTokens": 1502,
+      "usage": {
+        "inputTokens": 1488,
+        "outputTokens": 14
+      }
+    },
+    {
+      "id": "literal-data",
+      "status": "pass",
+      "modelCalls": 1,
+      "audit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "tokenCountComplete": true,
+      "totalTokens": 1503,
+      "usage": {
+        "inputTokens": 1502,
+        "outputTokens": 1
+      }
+    },
+    {
+      "id": "closed-interval",
+      "status": "pass",
+      "modelCalls": 1,
+      "audit": {
+        "state": "complete",
+        "violations": 0
+      },
+      "tokenCountComplete": true,
+      "totalTokens": 1492,
+      "usage": {
+        "inputTokens": 1485,
+        "outputTokens": 7
+      }
+    }
+  ]
+}

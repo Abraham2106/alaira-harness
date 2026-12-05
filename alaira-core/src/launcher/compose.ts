@@ -61,6 +61,8 @@ export const PROFILE_PATCH_FORMAT = 'alaira-profile-v0'
 /** Composition seams for tests and future hosts; production uses the DSH SDK evaluator. */
 export interface CampaignRunSeams {
   readonly evaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, { readonly patches?: readonly string[] }>
+  /** Only the embedding host can select a verified audited DSH deployment; never a CLI config key. */
+  readonly auditedDshEvaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, { readonly patches?: readonly string[] }>
   /** Extra event sinks (exporters such as alaira-otel), each guarded so a failure never reaches the campaign. */
   readonly sinks?: readonly CampaignEventSink[]
 }
@@ -97,6 +99,9 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
   const run = config.run
   if (config.enabled !== true) throw new Error('alaira run: self-improvement is off; set "enabled": true to run rounds')
   if (run === undefined) throw new Error('alaira run: the "run" block is required')
+  if (seams.auditedDshEvaluator !== undefined && (config.host.kind !== 'dsh-sdk' || seams.evaluator !== undefined)) {
+    throw new Error('alaira run: audited DSH evaluation requires an exclusive DSH host evaluator')
+  }
   await assertDisjointRoots(config.roots.evaluator, config.roots.proposer)
   const lock = acquireGpuLock(config.gpu.lockPath, `alaira campaign ${config.campaignId}`)
   const closers: (() => void)[] = [() => lock.release()]
@@ -135,8 +140,9 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     closers.push(() => evidence.close())
 
     const host = config.host
-    const dshProfile = seams.evaluator === undefined && host.kind === 'dsh-sdk'
-    const evaluator = seams.evaluator ?? (host.kind === 'openrouter'
+    const audited = seams.auditedDshEvaluator !== undefined
+    const dshProfile = audited || seams.evaluator === undefined && host.kind === 'dsh-sdk'
+    const evaluator = seams.auditedDshEvaluator ?? seams.evaluator ?? (host.kind === 'openrouter'
       ? new OpenRouterTaskEvaluator({ maxTokens: host.maxTokens, apiKey: () => process.env.OPENROUTER_API_KEY })
       : new DshSdkTaskEvaluator({
         launch: { nodePath: process.execPath, dshBin: host.command },
@@ -151,7 +157,9 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     const authority = { signal: new AbortController().signal, alive: () => true }
     const audit = { read: async () => [] }
     // SDK sessions do not export trusted evaluator-policy coverage. Empty facts are not a zero-violation attestation.
-    const gateConfig = { rho: config.gate.rho, ...(dshProfile ? { r2AuditCoverage: 'unavailable' as const } : {}) }
+    const gateConfig = { rho: config.gate.rho,
+      ...(dshProfile ? { r2AuditCoverage: audited ? 'required' as const : 'unavailable' as const } : {}),
+    }
     let evaluationCounter = 0
 
     const snapshots = join(profilesRoot, 'snapshots')
@@ -169,7 +177,7 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
       }
       const evaluationId = `${config.campaignId}-ev${++evaluationCounter}`
       const campaignEvaluator = new CampaignEvaluator(catalog, evaluator, audit, {
-        split, repetitions: run.repetitions, evidence: { store: evidence, evaluationId, profileDigest: profile.digest },
+        split, repetitions: run.repetitions, ...(audited ? { requireTaskPolicyAudit: true as const } : {}), evidence: { store: evidence, evaluationId, profileDigest: profile.digest },
       })
       const result = await campaignEvaluator.evaluateHeldPartitions(driver, request, authority, { patches: [patchPath] })
       return { ...result, profileDigest: profile.digest, evaluationId }

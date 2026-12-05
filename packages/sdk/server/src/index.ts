@@ -13,17 +13,27 @@ import { Context } from '@deepseek-ai/cordis'
 import type { Readable, Writable } from 'node:stream'
 import Schema from '@deepseek-ai/schemastery'
 import { JsonRpcLineTransport } from '@deepseek-ai/dsh-sdk-protocol'
-import { HarnessSdkJsonRpcServer } from './server.ts'
+import { HarnessSdkJsonRpcServer, type SdkEvaluationPolicy } from './server.ts'
 
 export * from './server.ts'
 
 export const name = 'sdk-jsonrpc-server'
 export const inject = ['agents', 'workingDirectory']
 
+declare module '@deepseek-ai/cordis' {
+  interface Context {
+    /** Opt-in trusted provider for the single-turn evaluation deployment. */
+    sdkEvaluationPolicy: SdkEvaluationPolicy
+  }
+}
+
+
 /** JSON-RPC deployment config plus runtime-only test hooks. */
 export interface JsonRpcConfig {
   /** Report max-token turn/subagent termination as a successful SDK result. */
   maxTokensAsSuccess?: boolean
+  /** Require the host evaluation policy at startup and disable interactive RPCs. */
+  requireEvaluationPolicy?: boolean
   /** Transport input override; production uses `process.stdin`. */
   input?: Readable
   /** Transport output override; production uses `process.stdout`. */
@@ -34,6 +44,7 @@ export interface JsonRpcConfig {
 
 export const Config: Schema<JsonRpcConfig> = Schema.object({
   maxTokensAsSuccess: Schema.boolean().default(false),
+  requireEvaluationPolicy: Schema.boolean().default(false),
 })
 
 /**
@@ -55,9 +66,12 @@ export function apply(ctx: Context, config: JsonRpcConfig): void {
   /* v8 ignore next -- production exit wiring; tests always inject the runtime hooks */
   const exit = config.exit ?? ((code: number): void => { process.exit(code) })
 
+  const evaluationPolicy = config.requireEvaluationPolicy ? ctx.get('sdkEvaluationPolicy') : undefined
+  if (config.requireEvaluationPolicy && !evaluationPolicy) throw new Error('Required SDK evaluation policy is unavailable')
   const transport = new JsonRpcLineTransport(input, output)
   const server = new HarnessSdkJsonRpcServer(ctx, transport, {
     maxTokensAsSuccess: resolvedConfig.maxTokensAsSuccess,
+    ...evaluationPolicy === undefined ? {} : { evaluationPolicy },
   })
   // Compositions can order Schedule after its activation handler is installed.
   // Like the app startup marker, this carries readiness, not another control API.

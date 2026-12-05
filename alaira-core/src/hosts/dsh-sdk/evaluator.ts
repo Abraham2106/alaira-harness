@@ -30,6 +30,8 @@ export interface DshSdkEvaluatorOptions {
   readonly timeouts?: DshTimeouts
   /** Required for `git-snapshot` tasks; without it they are reported unsupported. */
   readonly git?: GitSnapshotter
+  /** Host-only: the caller has pinned a restricted SDK deployment. Never set by the candidate. */
+  readonly readPolicyAudit?: true
   /**
    * Evaluation overlay that disables every delegation path (H2.4), applied last so no candidate patch can re-enable
    * it. Only with it can the root session's usage be the complete cost; without it cost stays marked incomplete.
@@ -99,6 +101,7 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
   constructor(private readonly options: DshSdkEvaluatorOptions) {
     if (!isAbsolute(options.workRoot)) throw new Error('dsh-sdk: workRoot must be absolute')
     if (options.noDelegationPatch !== undefined && !isAbsolute(options.noDelegationPatch)) throw new Error('dsh-sdk: noDelegationPatch must be absolute')
+    if (options.readPolicyAudit && options.noDelegationPatch === undefined) throw new Error('dsh-sdk: audited mode requires no delegation')
     this.noDelegationDigest = options.noDelegationPatch === undefined ? undefined
       : createHash('sha256').update(readFileSync(options.noDelegationPatch)).digest('hex')
   }
@@ -115,6 +118,7 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       noDelegation: this.noDelegationDigest ?? null,
       turnTimeoutMs: turnTimeoutMs ?? null,
       git: git?.executionIdentity ?? null,
+      ...(this.options.readPolicyAudit ? { readPolicyAudit: true } : {}),
     })
   }
 
@@ -136,6 +140,7 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       || !['text', 'files', 'git-snapshot'].includes(manifest.modality)) {
       throw new Error('dsh-sdk: task is unsupported or has no executor instructions')
     }
+    if (this.options.readPolicyAudit && manifest.modality !== 'text') throw new Error('dsh-sdk: audited mode supports only text tasks')
     authority.signal.throwIfAborted()
     if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority is unavailable')
     const git = manifest.modality === 'git-snapshot' ? this.options.git : undefined
@@ -177,6 +182,8 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       // when delegation is disabled by the evaluation overlay and every model call reported usage.
       cost = { unit: 'tokens', total, modelCalls: turn.modelCalls, complete: this.options.noDelegationPatch !== undefined && turn.usageComplete }
       if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority was revoked')
+      const policyAudit = this.options.readPolicyAudit ? await runtime.readEvaluationAudit(turn.sessionId, signal) : undefined
+      if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority was revoked')
       await runtime.close()
       runtime = undefined
       let artifact: CandidateArtifact
@@ -192,7 +199,7 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       options?.onArtifact?.(structuredClone(artifact))
       const verification = await evaluateTaskInVerifierChild(definition, artifact)
       // Report a token split only when every model call reported it; otherwise the zeros would be invented.
-      return { cost, metering: turn.metering, verification, ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
+      return { cost, metering: turn.metering, verification, ...(policyAudit ? { policyAudit } : {}), ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
     } catch (error) {
       throw new DshSdkEvaluationError(error, cost, metering)
     } finally {
