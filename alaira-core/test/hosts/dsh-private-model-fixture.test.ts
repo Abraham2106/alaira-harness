@@ -54,6 +54,33 @@ test('a provider error does not leak or reopen the dispatch budget', async () =>
   lease.revoke()
 })
 
+// Report only diagnostic categories, never SDK event content.
+class FixtureRpc extends RpcProcess {
+  failureClass = 'unreported'
+
+  override async next(signal: AbortSignal) {
+    const notification = await super.next(signal)
+    const params = notification.params as { event?: { type?: string; data?: { reason?: { error?: { code?: unknown; message?: unknown } } } } } | undefined
+    const failure = notification.method === 'session.event' && params?.event?.type === 'turn/end'
+      ? params.event.data?.reason?.error : undefined
+    if (failure) {
+      const message = typeof failure.message === 'string' ? failure.message : ''
+      const category = /ENOSPC|database or disk is full/i.test(message) ? 'space'
+        : /EACCES|EPERM|EROFS|read.only|permission denied/i.test(message) ? 'permissions'
+        : /SQLITE|sqlite|database/i.test(message) ? 'database'
+        : /keyless model fixture unavailable|Invalid keyless fixture/i.test(message) ? 'fixture-contract'
+        : /could not connect|transport|IPC|network|EAI_AGAIN/i.test(message) ? 'transport'
+        : /no adapter|model.*route/i.test(message) ? 'model-route'
+        : /module|not found|ENOENT/i.test(message) ? 'dependency'
+        : /not a function|undefined|null/i.test(message) ? 'runtime-shape' : 'other'
+      const code = typeof failure.code === 'string' && /^(UNKNOWN|TRANSPORT|AUTH|RATE_LIMIT|TIMEOUT|CONTEXT_LENGTH|INVALID_REQUEST)$/.test(failure.code)
+        ? failure.code : 'OTHER'
+      this.failureClass = code + '/' + category
+    }
+    return notification
+  }
+}
+
 const executable = process.env.ALAIRA_EVAL_DOCKER
 const image = process.env.ALAIRA_PRIVATE_MODEL_FIXTURE_IMAGE
 const artifacts = ['/opt/alaira/dsh/bin.mjs', '/opt/alaira/dsh/private-model-fixture.patch.yml', '/opt/alaira/dsh/audit.patch.yml'] as const
@@ -65,6 +92,7 @@ test('runs two assigned keyless model fixtures through real pinned audited SDK i
       const lease = modelFixtureLease(async () => marker)
       const session = await DockerEvaluationSession.open({ executable: executable!, image: image! }, {}, signal)
       let runtime: DshSdkRuntime | undefined
+      let completed = false
       try {
         for (const file of artifacts) {
           const resolved = await session.exec(`test -f ${file} && readlink -f ${file}\n`, signal, 10_000)
@@ -74,20 +102,24 @@ test('runs two assigned keyless model fixtures through real pinned audited SDK i
         const spec = session.sdkStdioProcess('/usr/local/bin/node', [
           artifacts[0], '--profile', 'sdk', '--patch', artifacts[1], '--patch', artifacts[2],
         ])
-        runtime = await DshSdkRuntime.connect(new RpcProcess({ ...spec, onRequest: lease.receive }), '/work',
+        const rpc = new FixtureRpc({ ...spec, onRequest: lease.receive })
+        runtime = await DshSdkRuntime.connect(rpc, '/work',
           { provider: 'alaira-keyless-fixture', model: 'fixture', maxTokens: 128 }, { initializeMs: 90_000 }, signal)
         assert.equal(lease.dispatches(), 0)
         lease.arm(signal)
-        const turn = await runtime.prompt('Return the synthetic model response.', signal)
+        const turn = await runtime.prompt('Return the synthetic model response.', signal).catch(() => {
+          throw new Error('Audited SDK fixture failed: ' + rpc.failureClass + ', dispatches=' + lease.dispatches())
+        })
         lease.revoke()
         assert.equal(turn.finishReason, 'completed')
         assert.equal(turn.finalResponse, marker)
         assert.equal(turn.modelCalls, 1)
         assert.equal(lease.dispatches(), 1)
         assert.deepEqual(await runtime.readEvaluationAudit(turn.sessionId, signal), { state: 'complete', violations: 0 })
+        completed = true
       } finally {
         lease.revoke()
-        try { await runtime?.close() } finally {
+        try { await runtime?.close(completed) } finally {
           assert.equal((await session.close()).cleanupConfirmed, true)
         }
       }
