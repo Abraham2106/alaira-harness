@@ -8,6 +8,14 @@ export declare function prepareEvaluation(config: EvalConfig): Promise<{
     context: RunContext;
     profile: string;
     fingerprints: [string, ...string[]];
+    dshEvidence: {
+        entrySha256: string;
+        nodeSha256: string;
+        basePatchSha256: string[];
+        noDelegationPatchSha256: string;
+        profilePatchSha256: string | null;
+        verifierSha256: string[];
+    } | null;
     judge: import("../hosts/judge-loopback/judge.ts").LoopbackJudge | undefined;
     calibration: {
         calibrated: boolean;

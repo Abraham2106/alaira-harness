@@ -11,14 +11,14 @@ import { hashValue } from '../../tasks/canonical.ts'
 import type { GitSnapshotter } from '../../tasks/git-snapshot.ts'
 import { normalizeTaskPath } from '../../tasks/path.ts'
 import type {
-  EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, ModelTokenCost, TaskEvaluationResultPort, TaskEvaluatorPort,
+  EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, ModelMeteringEvidence, ModelTokenCost, TaskEvaluationResultPort, TaskEvaluatorPort,
 } from '../../tasks/ports.ts'
 import type { CandidateArtifact, TaskDefinition } from '../../tasks/types.ts'
 import { evaluateTaskInVerifierChild } from '../../tasks/verifier-child-runner.ts'
 import { DshSdkRuntime, type DshLaunch, type DshTimeouts } from './runtime.ts'
 
 /** Version of this evaluator's observable behaviour; bump it when prompts, capture or accounting change. */
-export const DSH_SDK_EVALUATOR_VERSION = 'dsh-sdk-evaluator-v2'
+export const DSH_SDK_EVALUATOR_VERSION = 'dsh-sdk-evaluator-v4'
 
 export interface DshSdkEvaluatorOptions {
   /** Runtime launch without a home; each evaluation gets its own empty home. */
@@ -48,10 +48,12 @@ export interface DshSdkEvaluateOptions {
 /** An evaluation failure that keeps the tokens already consumed. */
 export class DshSdkEvaluationError extends Error {
   readonly cost: ModelTokenCost
-  constructor(cause: unknown, cost: ModelTokenCost) {
+  readonly metering?: ModelMeteringEvidence
+  constructor(cause: unknown, cost: ModelTokenCost, metering?: ModelMeteringEvidence) {
     super(cause instanceof Error ? cause.message : 'DSH SDK evaluation failed', { cause })
     this.name = 'DshSdkEvaluationError'
     this.cost = cost
+    if (metering !== undefined) this.metering = metering
   }
 }
 
@@ -139,6 +141,7 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
     const root = await mkdtemp(join(this.options.workRoot, 'eval-'))
     const workspace = join(root, 'workspace'), home = join(root, 'home')
     let cost: ModelTokenCost = { unit: 'tokens', total: 0, modelCalls: 0, complete: false }
+    let metering: ModelMeteringEvidence | undefined
     let runtime: DshSdkRuntime | undefined
     const timeout = AbortSignal.timeout(this.options.turnTimeoutMs ?? 600_000)
     const signal = AbortSignal.any([authority.signal, timeout])
@@ -159,7 +162,10 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
         { provider: request.provider, model: request.model, ...(request.maxTokens === undefined ? {} : { maxTokens: request.maxTokens }) },
         this.options.timeouts,
       )
-      const turn = await runtime.prompt(instructions, signal)
+      const turn = await runtime.prompt(instructions, signal, (total, modelCalls, observed) => {
+        metering = observed
+        cost = { unit: 'tokens', total, modelCalls, complete: false }
+      })
       const total = turn.inputTokens + turn.outputTokens
       // Root-session usage excludes delegated work, which the SDK does not fully report; it is the whole cost only
       // when delegation is disabled by the evaluation overlay and every model call reported usage.
@@ -176,9 +182,9 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       options?.onArtifact?.(structuredClone(artifact))
       const verification = await evaluateTaskInVerifierChild(definition, artifact)
       // Report a token split only when every model call reported it; otherwise the zeros would be invented.
-      return { cost, verification, ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
+      return { cost, metering: turn.metering, verification, ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
     } catch (error) {
-      throw new DshSdkEvaluationError(error, cost)
+      throw new DshSdkEvaluationError(error, cost, metering)
     } finally {
       await runtime?.close().catch(() => undefined)
       await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })

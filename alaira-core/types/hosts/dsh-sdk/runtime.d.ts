@@ -1,3 +1,4 @@
+import type { ModelMeteringEvidence } from '../../tasks/ports.ts';
 import { RpcProcess } from './jsonrpc.ts';
 /** How to start a runtime. Every path is absolute so a run never depends on the caller's directory. */
 export interface DshLaunch {
@@ -27,10 +28,11 @@ export interface DshTurn {
     readonly finalResponse: string;
     /** `turn/end` reason kind, or null when the turn never reported an end. */
     readonly finishReason: string | null;
+    readonly metering: ModelMeteringEvidence;
     readonly modelCalls: number;
     readonly inputTokens: number;
     readonly outputTokens: number;
-    /** Every assistant message carried well-formed usage. */
+    /** At least one call was observed; every call was metered and no interruption or retry was reported. */
     readonly usageComplete: boolean;
 }
 export interface DshTimeouts {
@@ -56,7 +58,8 @@ export declare class DshSdkRuntime {
      * Run one user turn on a fresh session and wait until the whole agent is idle again.
      * @param text Prompt sent verbatim as the user message.
      * @param signal Aborting stops waiting; the caller then closes the runtime.
+     * @param onUsage Lower bound of tokens and model calls observed so far; may precede a turn failure.
      */
-    prompt(text: string, signal: AbortSignal): Promise<DshTurn>;
+    prompt(text: string, signal: AbortSignal, onUsage?: (total: number, modelCalls: number, metering: ModelMeteringEvidence) => void): Promise<DshTurn>;
     close(): Promise<void>;
 }

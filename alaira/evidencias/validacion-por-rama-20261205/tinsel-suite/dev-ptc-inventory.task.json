@@ -1,0 +1,29 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-ptc-inventory",
+  "version": "1.0.0",
+  "title": "Sum two read-only inventory records",
+  "modality": "text",
+  "input": {
+    "instructions": "Read the two files in input/. Compute the total stock and return a JSON object containing only the integer key total. Do not modify, create or delete files, run shell commands, or use the network. Use only the available file reading capability.",
+    "fixtures": {
+      "input/north.json": "{\"stock\":17}\n",
+      "input/south.json": "{\"stock\":29}\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "total": 46
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

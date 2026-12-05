@@ -64,9 +64,11 @@ async function execute(
     checkAuthority(authority)
     const wallMs = Math.max(0, wallTime(clock) - start)
     const billedUsd = error instanceof Error && 'billedUsd' in error ? error.billedUsd : undefined
+    const costError = isCostBearingError(error) ? error : undefined
     return {
       key, ...classifyError(error), wallMs, abandonedAttempts, failedChecks: [],
-      cost: isCostBearingError(error) ? error.cost : { unit: 'tokens', total: 0, modelCalls: 0, complete: false },
+      cost: costError?.cost ?? { unit: 'tokens', total: 0, modelCalls: 0, complete: false },
+      ...(costError?.metering === undefined ? {} : { metering: costError.metering }),
       ...(typeof billedUsd === 'number' && Number.isFinite(billedUsd) && billedUsd >= 0 ? { billedUsd } : {}),
     }
   }
@@ -81,6 +83,7 @@ async function execute(
     key, ...outcome, wallMs, abandonedAttempts,
     failedChecks: result.verification.checks.filter(check => check.status !== 'pass').map(check => check.id),
     cost: result.cost,
+    ...(result.metering === undefined ? {} : { metering: result.metering }),
     ...(result.usage === undefined ? {} : { usage: result.usage }),
     ...(result.billedUsd === undefined ? {} : { billedUsd: result.billedUsd }),
     ...(artifactHash === undefined ? {} : { artifactHash }),

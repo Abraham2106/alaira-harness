@@ -66,6 +66,33 @@ it('cost is complete only with the no-delegation overlay and full usage, and the
   expect(unmetered.cost.complete).toBe(false)
 })
 
+it.each([
+  ['a missing final usage after a metered step', { toolStep: true, usage: false }, 14, 2],
+  ['an invalid cache counter', { invalidCache: true }, 16, 1],
+  ['an unmetered settled attempt', { failedAttempt: true }, 18, 2],
+  ['an interrupted message', { interrupted: true }, 18, 1],
+  ['an inconsistent provider total', { badTotal: true }, 18, 1],
+  ['a retry notification', { retry: true }, 18, 1],
+  ['no assistant event', { noAnswer: true }, 0, 0],
+] as const)('reports only observed cost for %s even with delegation disabled', async ([, script, total, modelCalls]) => {
+  const result = await evaluator({ text: '{"status":"ok"}', ...script }, noDelegation).sut.evaluate(task, driver, request, authority())
+  expect(result.cost).toEqual({ unit: 'tokens', total, modelCalls, complete: false })
+  expect(result.usage).toBe(undefined)
+})
+
+it('keeps the last usage snapshot from an uncommitted attempt, without leaking stream content', async () => {
+  const result = await evaluator({ text: '{"status":"ok"}', meteredAttempt: true }, noDelegation).sut.evaluate(task, driver, request, authority())
+  expect(result.cost).toEqual({ unit: 'tokens', total: 32, modelCalls: 2, complete: false })
+  expect(result.metering?.retryEvents).toBe(1)
+  expect(result.metering?.retriesStarted).toBe(1)
+  expect(result.metering?.attempts[0]).toEqual({
+    state: 'uncommitted', turn: 1, step: 1, finishReason: 'error', generationId: null,
+    uncachedInputTokens: 3, outputTokens: 4, cacheReadTokens: 2, cacheWriteTokens: 5, reportedTotalTokens: 14,
+  })
+  expect(result.metering?.attempts[1]?.cacheWriteTokens).toBe(null)
+  expect(JSON.stringify(result.metering).includes('not-for-receipt')).toBe(false)
+})
+
 it('the overlay content enters the evaluator fingerprint', () => {
   const dir = temp('alaira-h24-fp-')
   const copy = join(dir, 'overlay.yml')

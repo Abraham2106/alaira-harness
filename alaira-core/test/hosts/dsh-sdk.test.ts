@@ -128,15 +128,16 @@ it('ignores events before the prompt receipt', async () => {
   expect(result.cost).toEqual({ unit: 'tokens', total: 18, modelCalls: 1, complete: false })
 })
 
-it.each([{ invalidCache: true }, { retry: true }])('marks uncertain usage incomplete', async (script) => {
-  const { evaluator: sut } = await evaluator(script)
-  expect((await sut.evaluate(textTask, driver, request, authority())).cost.complete).toBe(false)
-})
-
-it.each([{ finishReason: 'error' }, { missingEnd: true }])('rejects a turn without successful completion', async (script) => {
-  const { evaluator: sut } = await evaluator(script)
+it.each([
+  ['an unsuccessful terminal reason', { finishReason: 'error' }, undefined],
+  ['missing terminal reason', { missingEnd: true }, undefined],
+  ['timeout after usage was received', { hangAfterUsage: true }, 1_500],
+] as const)('keeps observed usage as incomplete on %s', async ([, script, timeout]) => {
+  const { evaluator: sut } = await evaluator(script, timeout)
   const error = await sut.evaluate(textTask, driver, request, authority()).then(() => undefined, (value: unknown) => value)
   expect(error).toBeInstanceOf(DshSdkEvaluationError)
+  expect((error as DshSdkEvaluationError).cost).toEqual({ unit: 'tokens', total: 18, modelCalls: 1, complete: false })
+  expect((error as DshSdkEvaluationError).metering?.attempts[0]?.cacheReadTokens).toBe(2)
 })
 
 it('rejects a seed that the SDK cannot enforce', async () => {

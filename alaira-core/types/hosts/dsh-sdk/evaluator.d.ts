@@ -1,9 +1,9 @@
 import type { GitSnapshotter } from '../../tasks/git-snapshot.ts';
-import type { EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, ModelTokenCost, TaskEvaluationResultPort, TaskEvaluatorPort } from '../../tasks/ports.ts';
+import type { EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, ModelMeteringEvidence, ModelTokenCost, TaskEvaluationResultPort, TaskEvaluatorPort } from '../../tasks/ports.ts';
 import type { CandidateArtifact, TaskDefinition } from '../../tasks/types.ts';
 import { type DshLaunch, type DshTimeouts } from './runtime.ts';
 /** Version of this evaluator's observable behaviour; bump it when prompts, capture or accounting change. */
-export declare const DSH_SDK_EVALUATOR_VERSION = "dsh-sdk-evaluator-v2";
+export declare const DSH_SDK_EVALUATOR_VERSION = "dsh-sdk-evaluator-v4";
 export interface DshSdkEvaluatorOptions {
     /** Runtime launch without a home; each evaluation gets its own empty home. */
     readonly launch: Omit<DshLaunch, 'dshHome'>;
@@ -30,7 +30,8 @@ export interface DshSdkEvaluateOptions {
 /** An evaluation failure that keeps the tokens already consumed. */
 export declare class DshSdkEvaluationError extends Error {
     readonly cost: ModelTokenCost;
-    constructor(cause: unknown, cost: ModelTokenCost);
+    readonly metering?: ModelMeteringEvidence;
+    constructor(cause: unknown, cost: ModelTokenCost, metering?: ModelMeteringEvidence);
 }
 export declare class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, DshSdkEvaluateOptions> {
     private readonly options;

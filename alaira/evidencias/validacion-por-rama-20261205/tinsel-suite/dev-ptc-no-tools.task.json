@@ -1,0 +1,26 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-ptc-no-tools",
+  "version": "1.0.0",
+  "title": "Classify a short supplied status",
+  "modality": "text",
+  "input": {
+    "instructions": "This is a text-only control. Given the status ready, reply exactly as a JSON object with only the key state and value ready. Do not use tools.",
+    "fixtures": {}
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "state": "ready"
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

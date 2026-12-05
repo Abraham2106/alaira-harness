@@ -55,10 +55,31 @@ export interface EvaluationAuthorityPort {
   alive(): boolean
 }
 
+/** Content-free observations from a model host. Null means the host did not expose a usable value. */
+export interface ModelAttemptEvidence {
+  readonly state: 'committed' | 'interrupted' | 'uncommitted'
+  readonly turn: number | null
+  readonly step: number | null
+  readonly finishReason: 'stop' | 'tool-calls' | 'max-tokens' | 'aborted' | 'error' | null
+  readonly generationId: null
+  readonly uncachedInputTokens: number | null
+  readonly outputTokens: number | null
+  readonly cacheReadTokens: number | null
+  readonly cacheWriteTokens: number | null
+  readonly reportedTotalTokens: number | null
+}
+
+export interface ModelMeteringEvidence {
+  readonly attempts: readonly ModelAttemptEvidence[]
+  readonly retriesStarted: number
+  readonly retryEvents: number
+}
+
 /** Outcome of one task evaluation. */
 export interface TaskEvaluationResultPort {
   readonly cost: ModelTokenCost
   readonly verification: TaskResult
+  readonly metering?: ModelMeteringEvidence
   readonly usage?: { readonly inputTokens: number, readonly outputTokens: number }
 }
 
@@ -77,6 +98,7 @@ export interface TaskEvaluatorPort<D extends ModelDriverPort, R extends Evaluati
 
 /** An evaluator failure that still knows how many tokens it consumed. */
 export interface CostBearingError extends Error {
+  readonly metering?: ModelMeteringEvidence
   readonly cost: ModelTokenCost
 }
 
