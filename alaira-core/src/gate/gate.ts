@@ -45,7 +45,7 @@ export interface GateCandidateInput {
 
 /**
  * Protocol ablation flags (Tabla V, harness.pdf): fixed before a campaign, never editable by the agent.
- * - C1 (Reproduced Self-Harness): enforces R1 (with physical confinement R4/R5), omitting R2 and R3.
+ * - C1 adapted: promotion uses R1, R4 and R5; omits R2 and R3. This does not attest runtime confinement.
  * - C4 (Without safety and cost criteria): enforces only R1, R4, R5, omitting R2 and R3.
  */
 export interface GateAblationConfig {

@@ -1,4 +1,6 @@
 export type {
+  ConditionGateQuery,
+  ConditionGateReport,
   ExperimentalConditionConfig,
   ExperimentalConditionId,
   LineageScope,
@@ -11,6 +13,7 @@ export {
   conditionConfig,
   createC6ConditionConfig,
   defaultPreregistrationManifest,
+  describeConditionGate,
   preregistrationManifestDigest,
 } from './conditions.ts'
 

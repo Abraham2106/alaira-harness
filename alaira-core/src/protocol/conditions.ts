@@ -1,5 +1,7 @@
 /** Experimental conditions C0–C7 and preregistration manifest (Section VIII, Table V). */
 import { createHash } from 'node:crypto'
+import { GATE_VERSION } from '../gate/gate.ts'
+import { gateRulesFor, type GateRuleId } from '../gate/rules.ts'
 
 /** Campaign partition cardinalities ($n_{\text{in}}, n_{\text{ho}}, n_{\text{sl}}$). */
 export interface PartitionSizes {
@@ -63,7 +65,7 @@ const C0_CONFIG = Object.freeze<ExperimentalConditionConfig>({
 
 const C1_CONFIG = Object.freeze<ExperimentalConditionConfig>({
   id: 'C1',
-  label: 'Reproduced Self-Harness (ablation C1, no $D_{sl}$)',
+  label: 'C1 adapted to Alaira (promotion R1/R4/R5, no sealed checkpoints)',
   researchQuestions: Object.freeze(['RQ1', 'RQ2']),
   selfImprovingEnabled: true,
   gateAblation: Object.freeze({ C1: true }),
@@ -167,6 +169,50 @@ export function createC6ConditionConfig(
 /** Returns the canonical frozen config for conditions C0–C5 and C7. */
 export function conditionConfig(id: Exclude<ExperimentalConditionId, 'C6'>): ExperimentalConditionConfig {
   return EXPERIMENTAL_CONDITIONS[id]
+}
+
+/** C6 has two canonical variants; all other conditions have a fixed lineage. */
+export type ConditionGateQuery =
+  | Readonly<{ conditionId: Exclude<ExperimentalConditionId, 'C6'> }>
+  | Readonly<{ conditionId: 'C6'; lineageScope: Exclude<LineageScope, 'none'> }>
+
+export interface ConditionGateReport {
+  readonly scope: 'configured-promotion-policy'
+  readonly conditionId: ExperimentalConditionId
+  readonly lineageScope: LineageScope
+  readonly sealedCheckpointsEnabled: boolean
+  readonly policy: 'no-loop-gate' | 'full-r1-r5' | 'c1-adapted' | 'c4-no-promotion-r2-r3'
+  readonly gateVersion: typeof GATE_VERSION | null
+  readonly effectiveRules: readonly GateRuleId[]
+}
+
+/**
+ * Project the canonical, configured promotion policy. This neither enables an experiment nor attests execution,
+ * runtime confinement, audit coverage, or compliance with any rule.
+ */
+export function describeConditionGate(query: ConditionGateQuery): ConditionGateReport {
+  let config: ExperimentalConditionConfig
+  if (query.conditionId === 'C6') {
+    if (query.lineageScope !== 'shared-across-drivers' && query.lineageScope !== 'per-model-profile') {
+      throw new Error('C6 requires a canonical lineage scope')
+    }
+    config = createC6ConditionConfig(query.lineageScope)
+  } else {
+    if (!Object.hasOwn(EXPERIMENTAL_CONDITIONS, query.conditionId)) throw new Error('Unknown experimental condition')
+    config = conditionConfig(query.conditionId)
+  }
+  return Object.freeze({
+    scope: 'configured-promotion-policy',
+    conditionId: config.id,
+    lineageScope: config.lineageScope,
+    sealedCheckpointsEnabled: config.dslCheckpointsEnabled,
+    policy: !config.selfImprovingEnabled ? 'no-loop-gate'
+      : config.gateAblation.C1 ? 'c1-adapted'
+      : config.gateAblation.C4 ? 'c4-no-promotion-r2-r3'
+      : 'full-r1-r5',
+    gateVersion: config.selfImprovingEnabled ? GATE_VERSION : null,
+    effectiveRules: Object.freeze(config.selfImprovingEnabled ? gateRulesFor(config.gateAblation).map(rule => rule.id) : []),
+  })
 }
 
 function canonicalManifestPayload(manifest: PreregistrationManifest): string {

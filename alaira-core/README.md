@@ -23,6 +23,12 @@ The SDK evaluator is experimental. A temporary home and working directory do not
 
 `DockerDshSdkRuntime` instead launches the SDK inside a verified, network-disabled Docker session with a pinned image, read-only root and no host mounts. `DockerDshSdkTextEvaluator` uses that transport for text tasks and verifies the response after confirming container removal. Its host must durably record each container name in the required `reserve` callback before creation; the evaluator does not provide crash recovery or storage itself. The SDK entry and patches must resolve to regular files under `/opt/alaira/` in the trusted image. It does not yet admit candidate patches, run file or Git tasks, connect a real model, attest the Docker engine, enforce generation seeds, or measure delegated costs. Its observed token cost is always marked incomplete; it is not ready for the preregistered campaign.
 
+## Experimental policy descriptions
+
+`describeConditionGate({ conditionId: "C1" })` describes the configured promotion policy. Adapted C1 applies R1, R4 and R5 and has no sealed checkpoints. It is not a literal reproduction of Self-Harness. C4 shares the effective rules but retains sealed checkpoints, while C0 and C7 have no loop gate. C6 descriptions require an explicit lineage scope.
+
+This read-only API does not enable a condition in the launcher, change any gate rule, or provide evidence of execution, runtime confinement, or R2 audit coverage.
+
 ## Checks
 
 ```sh
