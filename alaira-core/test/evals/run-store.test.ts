@@ -106,6 +106,15 @@ test('artifact storage checks the content, reads repeat writes, and detects tamp
   assert.throws(() => store.get(hash), /does not match/)
 })
 
+test('artifact storage retains a deleted fixture and requires accompanying files', context => {
+  const store = new FileArtifactStore(fixture(context))
+  const artifact = { files: { 'result.txt': 'ok' }, deletedFiles: ['starter.txt'] }
+  const hash = hashValue(artifact)
+  store.put(hash, artifact)
+  assert.deepEqual(store.get(hash), artifact)
+  assert.throws(() => store.put(hash, { deletedFiles: ['starter.txt'] }))
+})
+
 test('database refuses a symbolic link', context => {
   const root = fixture(context)
   const regular = join(root, 'db')

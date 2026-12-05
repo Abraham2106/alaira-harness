@@ -18,7 +18,7 @@ import { evaluateTaskInVerifierChild } from '../../tasks/verifier-child-runner.t
 import { DshSdkRuntime, type DshLaunch, type DshTimeouts } from './runtime.ts'
 
 /** Version of this evaluator's observable behaviour; bump it when prompts, capture or accounting change. */
-export const DSH_SDK_EVALUATOR_VERSION = 'dsh-sdk-evaluator-v4'
+export const DSH_SDK_EVALUATOR_VERSION = 'dsh-sdk-evaluator-v6'
 
 export interface DshSdkEvaluatorOptions {
   /** Runtime launch without a home; each evaluation gets its own empty home. */
@@ -60,31 +60,37 @@ export class DshSdkEvaluationError extends Error {
 const MAX_CAPTURE_FILES = 256
 const MAX_CAPTURE_BYTES = 4 * 1024 * 1024
 
-/** Files the agent created or changed, as workspace-relative POSIX paths; unchanged fixtures are excluded. */
-async function changedFiles(workspace: string, fixtures: Readonly<Record<string, string>>): Promise<Record<string, string>> {
+/** Final workspace delta, excluding Git metadata and root Harness-private state. */
+async function workspaceDelta(workspace: string, fixtures: Readonly<Record<string, string>>): Promise<{ files: Record<string, string>; deletedFiles: string[] }> {
   const original = new Map(Object.entries(fixtures).map(([path, text]) => [normalizeTaskPath(path), text]))
-  const changed: Record<string, string> = {}
+  const seen = new Set<string>()
+  const changed: Record<string, string> = Object.create(null)
   let files = 0, bytes = 0
   const walk = async (directory: string): Promise<void> => {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
+      if (entry.name === '.git' || (directory === workspace && (entry.name === '.dsh' || entry.name === '.dsh-home'))) continue
       const absolute = join(directory, entry.name)
       if (entry.isSymbolicLink()) throw new Error('Workspace contains a symbolic link')
       if (entry.isDirectory()) {
-        if (entry.name !== '.git') await walk(absolute)
+        await walk(absolute)
         continue
       }
       if (!entry.isFile()) continue
       const path = relative(workspace, absolute).split(sep).join('/')
+      if (normalizeTaskPath(path) !== path) throw new Error('Workspace contains a non-portable file path')
       const buffer = await readFile(absolute)
       if (++files > MAX_CAPTURE_FILES || (bytes += buffer.byteLength) > MAX_CAPTURE_BYTES) {
         throw new Error('Workspace output exceeds the capture limit')
       }
-      const text = buffer.toString('utf8')
-      if (original.get(path) !== text) changed[path] = text
+      seen.add(path)
+      const before = original.get(path)
+      if (before === undefined || !buffer.equals(Buffer.from(before, 'utf8'))) {
+        changed[path] = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buffer)
+      }
     }
   }
   await walk(workspace)
-  return changed
+  return { files: changed, deletedFiles: [...original.keys()].filter(path => !seen.has(path)).sort() }
 }
 
 export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, DshSdkEvaluateOptions> {
@@ -176,8 +182,12 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       let artifact: CandidateArtifact
       if (manifest.modality === 'text') artifact = { text: turn.finalResponse }
       else {
-        const files = await changedFiles(workspace, manifest.input.fixtures)
-        artifact = git ? { git: await git.capture(manifest.input.fixtures, files, manifest.limits, authority.signal) } : { files }
+        const { files, deletedFiles } = await workspaceDelta(workspace, manifest.input.fixtures)
+        // The snapshotter overlays writes on the original fixtures; a deletion must
+        // not be silently restored into a snapshot that can pass verification.
+        if (git && deletedFiles.length) throw new Error('dsh-sdk: git-snapshot removed a fixture')
+        artifact = git ? { git: await git.capture(manifest.input.fixtures, files, manifest.limits, authority.signal) }
+          : { files, ...(deletedFiles.length ? { deletedFiles } : {}) }
       }
       options?.onArtifact?.(structuredClone(artifact))
       const verification = await evaluateTaskInVerifierChild(definition, artifact)

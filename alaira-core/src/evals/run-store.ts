@@ -242,8 +242,10 @@ function isTextMap(value: unknown): value is Record<string, string> {
 const artifactSchema = s.strictObject({
   text: s.string().optional(),
   files: s.custom(isTextMap).optional(),
+  deletedFiles: s.array(s.string()).optional(),
   git: s.strictObject({ status: s.string().optional(), diff: s.string().optional() }).optional(),
-}).refine(value => value.text !== undefined || value.files !== undefined || value.git !== undefined, {
+}).refine(value => value.deletedFiles !== undefined ? value.files !== undefined
+  : value.text !== undefined || value.files !== undefined || value.git !== undefined, {
   message: 'expected candidate artifact',
 })
 

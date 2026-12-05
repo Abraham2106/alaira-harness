@@ -209,6 +209,8 @@ export interface CandidateArtifact {
   readonly text?: string
   /** Candidate files keyed by relative path. */
   readonly files?: Readonly<Record<string, string>>
+  /** Fixture paths no longer present in a captured file workspace. */
+  readonly deletedFiles?: readonly string[]
   /** Captured Git output. */
   readonly git?: CandidateGitArtifact
 }
