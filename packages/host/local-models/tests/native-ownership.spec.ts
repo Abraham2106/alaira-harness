@@ -1,8 +1,8 @@
-import { mkdtemp, rm } from 'node:fs/promises'
+import { access, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it } from 'vitest'
 import { NativeModelOwnership } from '../src/native-ownership.ts'
@@ -15,6 +15,22 @@ afterEach(async () => {
   for (const owner of owners.splice(0)) owner.close()
   for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true })
 })
+
+it('keeps SQLite unopened when no native ownership is requested', async () => {
+  const path = await storage()
+  const module = new URL('../src/native-ownership.ts', import.meta.url).href
+  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/KEY|SECRET|TOKEN|PASSWORD|CREDENTIAL/i.test(name)))
+  delete env.NODE_OPTIONS
+  delete env.NODE_NO_WARNINGS
+  const run = spawnSync(process.execPath, ['--import', 'tsx/esm', '--input-type=module', '--eval', `
+    const { NativeModelOwnership } = await import(process.argv[1])
+    new NativeModelOwnership(process.argv[2]).close()
+  `, module, path], { env, encoding: 'utf8', timeout: 12000, windowsHide: true })
+  expect(run.error).toBeUndefined()
+  expect(run.status, run.stderr).toBe(0)
+  expect(run.stderr).not.toMatch(/ExperimentalWarning: SQLite/u)
+  await expect(access(path)).rejects.toMatchObject({ code: 'ENOENT' })
+}, 15000)
 
 it('excludes another boot until native cleanup releases the exact claim and increments epoch', async () => {
   const path = await storage(), first = open(path), second = open(path)
