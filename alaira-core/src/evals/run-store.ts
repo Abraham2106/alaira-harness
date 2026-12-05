@@ -6,6 +6,7 @@ import { s } from '../schema.ts'
 import { hashValue } from '../tasks/canonical.ts'
 import type { CandidateArtifact } from '../tasks/types.ts'
 import { deepFreeze } from '../util.ts'
+import { meteringEvidenceSchema, reconcilesMetering } from './metering-evidence.ts'
 import type { ArtifactStore, EvalRunStore } from './ports.ts'
 import type { ExecutionKey, ExecutionRecord } from './types.ts'
 
@@ -29,6 +30,7 @@ const recordSchema = s.strictObject({
   failedChecks: s.array(s.string()),
   wallMs: s.number().nonnegative(),
   cost: tokenCost,
+  metering: meteringEvidenceSchema.optional(),
   usage: s.strictObject({ inputTokens: natural, outputTokens: natural }).optional(),
   billedUsd: s.number().nonnegative().refine(Number.isFinite, { message: 'expected finite billed USD' }).optional(),
   artifactHash: s.string().regex(sha256).optional(),
@@ -41,7 +43,9 @@ const recordSchema = s.strictObject({
   if (!value.usage) return true
   const tokens = value.usage.inputTokens + value.usage.outputTokens
   return Number.isSafeInteger(tokens) && (!value.cost.complete || value.cost.total === tokens)
-}, { message: 'usage inconsistent with cost' }).refine(value => {
+}, { message: 'usage inconsistent with cost' }).refine(value => value.metering === undefined ||
+  reconcilesMetering(value.metering, value.cost.modelCalls, value.cost.total, value.cost.complete, value.usage),
+{ message: 'metering inconsistent with cost' }).refine(value => {
   if (value.judgeBilledUsd !== undefined && (!value.judgeCost || value.judgeCost.modelCalls === 0)) return false
   return value.judgeBillingComplete !== true || !value.judgeCost || value.judgeCost.modelCalls === 0 ||
     value.judgeBilledUsd !== undefined

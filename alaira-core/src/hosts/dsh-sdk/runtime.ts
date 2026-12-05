@@ -1,6 +1,7 @@
 /** One DeepSeek Harness SDK runtime: launch, handshake and a single prompt turn folded into text, usage and outcome. */
 import { randomUUID } from 'node:crypto'
 import { isAbsolute } from 'node:path'
+import type { ModelAttemptEvidence, ModelMeteringEvidence } from '../../tasks/ports.ts'
 import { RpcProcess } from './jsonrpc.ts'
 
 /** How to start a runtime. Every path is absolute so a run never depends on the caller's directory. */
@@ -33,10 +34,11 @@ export interface DshTurn {
   readonly finalResponse: string
   /** `turn/end` reason kind, or null when the turn never reported an end. */
   readonly finishReason: string | null
+  readonly metering: ModelMeteringEvidence
   readonly modelCalls: number
   readonly inputTokens: number
   readonly outputTokens: number
-  /** Every assistant message carried well-formed usage. */
+  /** At least one call was observed; every call was metered and no interruption or retry was reported. */
   readonly usageComplete: boolean
 }
 
@@ -51,6 +53,38 @@ function record(value: unknown): Record<string, unknown> | undefined {
 
 function count(value: unknown): number | undefined {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : undefined
+}
+
+function lastStreamChunk(stream: unknown, type: string): Record<string, unknown> | undefined {
+  if (!Array.isArray(stream)) return undefined
+  for (let index = stream.length - 1; index >= 0; index--) {
+    const item = record(stream[index])
+    const chunk = item?.type === 'chunk' ? record(item.chunk) : undefined
+    if (chunk?.type === type) return chunk
+  }
+  return undefined
+}
+
+function attemptEvidence(data: Record<string, unknown> | undefined, state: ModelAttemptEvidence['state']) {
+  // SDK usage records are snapshots. Prefer the assembled usage, else use only the last sample.
+  const usage = record(data?.usage) ?? record(lastStreamChunk(data?.stream, 'usage')?.usage)
+  const finish = record(lastStreamChunk(data?.stream, 'finish')?.reason)?.kind
+  const sample: ModelAttemptEvidence = {
+    state, turn: count(data?.turn) ?? null, step: count(data?.step) ?? null,
+    finishReason: finish === 'stop' || finish === 'tool-calls' || finish === 'max-tokens' ||
+      finish === 'aborted' || finish === 'error' ? finish : null,
+    generationId: null,
+    uncachedInputTokens: count(usage?.inputTokens) ?? null, outputTokens: count(usage?.outputTokens) ?? null,
+    cacheReadTokens: count(usage?.cacheReadTokens) ?? null, cacheWriteTokens: count(usage?.cacheWriteTokens) ?? null,
+    reportedTotalTokens: count(usage?.totalTokens) ?? null,
+  }
+  const input = (sample.uncachedInputTokens ?? 0) + (sample.cacheReadTokens ?? 0) + (sample.cacheWriteTokens ?? 0)
+  const output = sample.outputTokens ?? 0
+  const complete = state === 'committed' && finish !== 'aborted' && finish !== 'error' && finish !== 'max-tokens' && sample.uncachedInputTokens !== null && sample.outputTokens !== null &&
+    (usage?.cacheReadTokens === undefined || sample.cacheReadTokens !== null) &&
+    (usage?.cacheWriteTokens === undefined || sample.cacheWriteTokens !== null) &&
+    (usage?.totalTokens === undefined || sample.reportedTotalTokens === input + output)
+  return { sample, input, output, complete }
 }
 
 /** A started runtime bound to one workspace directory and one model route. */
@@ -101,8 +135,9 @@ export class DshSdkRuntime {
    * Run one user turn on a fresh session and wait until the whole agent is idle again.
    * @param text Prompt sent verbatim as the user message.
    * @param signal Aborting stops waiting; the caller then closes the runtime.
+   * @param onUsage Lower bound of tokens and model calls observed so far; may precede a turn failure.
    */
-  async prompt(text: string, signal: AbortSignal): Promise<DshTurn> {
+  async prompt(text: string, signal: AbortSignal, onUsage?: (total: number, modelCalls: number, metering: ModelMeteringEvidence) => void): Promise<DshTurn> {
     const sessionId = randomUUID()
     const queued = record(await this.rpc.request('session/prompt', {
       sessionId, contentBlocks: [{ type: 'text', text }],
@@ -111,6 +146,9 @@ export class DshSdkRuntime {
     if (typeof messageId !== 'string') throw new Error('dsh-sdk: session/prompt returned no message id')
     let accepted = false, finalResponse = '', finishReason: string | null = null
     let modelCalls = 0, inputTokens = 0, outputTokens = 0, usageComplete = true
+    const attempts: ModelAttemptEvidence[] = []
+    let retryEvents = 0, retriesStarted = 0
+    const metering = () => ({ attempts, retryEvents, retriesStarted })
     while (true) {
       const { method, params } = await this.rpc.next(signal)
       const body = record(params)
@@ -125,30 +163,36 @@ export class DshSdkRuntime {
       if (event?.type === 'agent/inbox/spliced') {
         const inserted = data?.inserted
         if (Array.isArray(inserted) && inserted.some(message => record(message)?.id === messageId)) accepted = true
-      } else if (event?.type === 'assistant/message') {
-        modelCalls++
-        const content = record(data?.message)?.content
-        finalResponse = Array.isArray(content)
-          ? content.map(block => record(block)).filter(block => block?.type === 'text').map(block => String(block?.text ?? '')).join('')
-          : ''
-        const usage = record(data?.usage)
-        const input = count(usage?.inputTokens), output = count(usage?.outputTokens)
-        const cacheRead = usage?.cacheReadTokens === undefined ? 0 : count(usage.cacheReadTokens)
-        const cacheWrite = usage?.cacheWriteTokens === undefined ? 0 : count(usage.cacheWriteTokens)
-        if (input === undefined || output === undefined || cacheRead === undefined || cacheWrite === undefined) usageComplete = false
-        else {
-          inputTokens += input + cacheRead + cacheWrite
-          outputTokens += output
+      } else if (event?.type === 'assistant/message' || event?.type === 'assistant/attempt') {
+        if (event.type === 'assistant/message') {
+          const content = record(data?.message)?.content
+          finalResponse = Array.isArray(content)
+            ? content.map(block => record(block)).filter(block => block?.type === 'text').map(block => String(block?.text ?? '')).join('')
+            : ''
         }
-      } else if (event?.type === 'llm/retry-started') {
+        const state = event.type === 'assistant/attempt' ? 'uncommitted' : data?.interrupted === true ? 'interrupted' : 'committed'
+        const observed = attemptEvidence(data, state)
+        if (!Number.isSafeInteger(inputTokens + outputTokens + observed.input + observed.output)) {
+          throw new Error('dsh-sdk: model usage exceeds safe token range')
+        }
+        modelCalls++
+        attempts.push(observed.sample)
+        inputTokens += observed.input
+        outputTokens += observed.output
+        usageComplete &&= observed.complete
+        onUsage?.(inputTokens + outputTokens, modelCalls, metering())
+      } else if (event?.type === 'llm/retry-started' || event?.type === 'llm/retry') {
+        if (event.type === 'llm/retry-started') retriesStarted++
+        else retryEvents++
         usageComplete = false
+        onUsage?.(inputTokens + outputTokens, modelCalls, metering())
       } else if (event?.type === 'turn/end') {
         const kind = record(data?.reason)?.kind
         finishReason = typeof kind === 'string' ? kind : null
       }
     }
     if (finishReason !== 'completed') throw new Error(`dsh-sdk: turn did not complete (${finishReason ?? 'missing reason'})`)
-    return { sessionId, finalResponse, finishReason, modelCalls, inputTokens, outputTokens, usageComplete }
+    return { sessionId, finalResponse, finishReason, modelCalls, inputTokens, outputTokens, metering: metering(), usageComplete: usageComplete && modelCalls > 0 }
   }
 
   close(): Promise<void> {

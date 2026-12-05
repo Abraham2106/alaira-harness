@@ -7,6 +7,29 @@ export declare function smokeEvidence(prepared: PreparedEvaluation, variant: Var
     result: import("../evals/smoke.ts").SmokeResult;
     digest: string;
 };
+/** Report the draft dev transport check without issuing a release-gate receipt. */
+export declare function writeSmokeExecutionReport(config: EvalConfig, prepared: PreparedEvaluation, includeText: boolean): {
+    summary: {
+        cost: import("../evals/types.ts").CostSummary;
+        planned: number;
+        attempted: number;
+        turnsCompleted: number;
+        responded: number;
+        passed: number;
+        failed: number;
+        judgePending: number;
+        infraErrors: number;
+        unknown: number;
+        modelCalls: number;
+        tokens: number;
+        tokenCostComplete: boolean;
+        variant: string;
+        provider: string;
+        model: string;
+    }[];
+    json: string;
+    markdown: string;
+};
 export declare function issueSmokeReceipt(config: EvalConfig, prepared: PreparedEvaluation, requested?: string, confirmation?: string): {
     receipt: {
         required: number;

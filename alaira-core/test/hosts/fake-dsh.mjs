@@ -40,11 +40,25 @@ createInterface({ input: process.stdin }).on('line', (line) => {
     mkdirSync(dirname(target), { recursive: true })
     writeFileSync(target, text)
   }
-  event(sessionId, 'assistant/message', {
-    message: { content: [{ type: 'text', text: prompt === 'fixture-env' ? (process.env.ALAIRA_TEST_HOST_SECRET ?? 'absent') : (script.text ?? '') }] },
-    ...(script.usage === false ? {} : { usage: { inputTokens: 11, outputTokens: 5, cacheReadTokens: script.invalidCache ? -1 : 2 } }),
+  if (script.failedAttempt || script.meteredAttempt) event(sessionId, 'assistant/attempt', {
+    turn: 1, step: 1,
+    stream: script.meteredAttempt ? [
+      { type: 'chunk', time: 1, chunk: { type: 'usage', usage: { inputTokens: 1, outputTokens: 1 } } },
+      { type: 'chunk', time: 2, chunk: { type: 'usage', usage: { inputTokens: 3, outputTokens: 4, cacheReadTokens: 2, cacheWriteTokens: 5, totalTokens: 14 } } },
+      { type: 'chunk', time: 3, chunk: { type: 'finish', reason: { kind: 'error', failure: { detail: 'not-for-receipt' } } } },
+    ] : [],
   })
-  if (script.retry) event(sessionId, 'llm/retry-started', {})
+  if (script.meteredAttempt) event(sessionId, 'llm/retry', { turn: 1, step: 1, retry: 1, retryId: 'not-for-receipt' })
+  if (script.toolStep) event(sessionId, 'assistant/message', {
+    message: { content: [{ type: 'text', text: 'tool step' }] }, usage: { inputTokens: 8, outputTokens: 3, cacheWriteTokens: 3 },
+  })
+  if (!script.noAnswer) event(sessionId, 'assistant/message', {
+    ...(script.interrupted ? { interrupted: true } : {}),
+    message: { content: [{ type: 'text', text: prompt === 'fixture-env' ? (process.env.ALAIRA_TEST_HOST_SECRET ?? 'absent') : (script.text ?? '') }] },
+    ...(script.usage === false ? {} : { usage: { inputTokens: 11, outputTokens: 5, cacheReadTokens: script.invalidCache ? -1 : 2, ...(script.badTotal ? { totalTokens: 20 } : {}) } }),
+  })
+  if (script.hangAfterUsage) return
+  if (script.retry || script.meteredAttempt) event(sessionId, 'llm/retry-started', {})
   if (!script.missingEnd) event(sessionId, 'turn/end', { turn: 1, reason: { kind: script.finishReason ?? 'completed' } })
   send({ method: 'session.status', params: { sessionId, status: 'idle' } })
 })

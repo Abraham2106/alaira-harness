@@ -100,6 +100,17 @@ export async function prepareEvaluation(config: EvalConfig) {
       : config.host.routes.map(route => sha256File(route.weights))),
     ...(config.judge?.weights ? [sha256File(config.judge.weights)] : []),
   ])
+  const dshEvidence = config.host.kind === 'dsh-sdk' ? {
+    entrySha256: fingerprints[0]!,
+    nodeSha256: fingerprints[(config.host.patches?.length ?? 0) + 1]!,
+    basePatchSha256: fingerprints.slice(1, (config.host.patches?.length ?? 0) + 1),
+    noDelegationPatchSha256: await sha256File(noDelegation),
+    profilePatchSha256: profile ? createHash('sha256').update(profilePatchText(profile)).digest('hex') : null,
+    verifierSha256: await Promise.all(
+      ['verifier-child-runner.ts', 'verifier-child.ts', 'verifiers.ts'].map(name =>
+        sha256File(fileURLToPath(new URL('../tasks/' + name, import.meta.url)))),
+    ),
+  } : null
   if (config.host.kind === 'llama.cpp' && config.judge?.weights && fingerprints.slice(1, -1).includes(fingerprints.at(-1)!)) {
     throw new Error('SELF_JUDGE: model and judge weights are identical')
   }
@@ -113,11 +124,11 @@ export async function prepareEvaluation(config: EvalConfig) {
     hostDigest: hashValue({ host: config.host, variants: config.variants, judge: config.judge ? {
       provider: config.judge.provider, model: config.judge.model, baseUrl: config.judge.baseUrl,
       gpuLayers: config.judge.gpuLayers ?? null,
-    } : null, fingerprints }),
+    } : null, fingerprints, ...(dshEvidence === null ? {} : { dshEvidence }) }),
     ...(judge ? { judgeFingerprint: judge.fingerprint() } : {}),
     judgeCalibrated: calibration.calibrated,
   }
-  return { root, directory, suite, context, profile, fingerprints, judge, calibration, subject }
+  return { root, directory, suite, context, profile, fingerprints, dshEvidence, judge, calibration, subject }
 }
 
 export type PreparedEvaluation = Awaited<ReturnType<typeof prepareEvaluation>>

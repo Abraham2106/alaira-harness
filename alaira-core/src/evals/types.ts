@@ -1,4 +1,4 @@
-import type { ModelTokenCost } from '../tasks/ports.ts'
+import type { ModelMeteringEvidence, ModelTokenCost } from '../tasks/ports.ts'
 import type { TaskDefinition } from '../tasks/types.ts'
 
 export const FAMILIES = Object.freeze(['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8'] as const)
@@ -112,6 +112,7 @@ export interface ExecutionRecord {
   readonly failedChecks: readonly string[]
   readonly wallMs: number
   readonly cost: ModelTokenCost
+  readonly metering?: ModelMeteringEvidence
   readonly usage?: { readonly inputTokens: number, readonly outputTokens: number }
   /** Provider-reported USD billed for this execution, when available. */
   readonly billedUsd?: number

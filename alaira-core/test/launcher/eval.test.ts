@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test, type TestContext } from 'node:test'
+import { verifySmokeExecutionReport } from '../../src/evals/smoke-execution-report.ts'
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 const bin = join(repoRoot, 'bin', 'alaira.ts')
@@ -163,6 +164,29 @@ test('draft smoke transport reports the actual subset without issuing a release 
   assert.ok(summary[0].tokens > 0)
   const result = () => JSON.parse(readFileSync(json, 'utf8'))
   assert.equal(result().format, 'alaira-smoke-execution-report')
+  assert.equal(result().version, 3)
+  assert.deepEqual(verifySmokeExecutionReport(result()), [{
+    planned: 1, attempted: 1, turnsCompleted: 1, responded: 1, passed: 1, failed: 0, judgePending: 0,
+    infraErrors: 0, unknown: 0, modelCalls: 1, tokens: 18, tokenCostComplete: true,
+  }])
+  assert.equal(result().results[0].details[0].costComplete, true)
+  assert.equal(result().results[0].details[0].status, 'passed')
+  assert.equal(result().results[0].details[0].modelCalls, 1)
+  assert.equal(result().results[0].summary.cost.basis, 'estimated')
+  assert.deepEqual(result().results[0].details[0].billing, {
+    providerReportedUsd: null, estimated: { currency: 'USD', amount: 13 / 1_000_000 + 5 / 1_000_000 * 2 },
+  })
+  assert.equal(result().results[0].tariff.asOf, '2026-11-24')
+  assert.equal(result().results[0].details[0].metering.attempts[0].uncachedInputTokens, 11)
+  assert.equal(result().results[0].details[0].metering.attempts[0].cacheReadTokens, 2)
+  assert.equal(result().results[0].details[0].metering.attempts[0].cacheWriteTokens, null)
+  assert.match(result().provenance.dsh.entrySha256, /^[a-f0-9]{64}$/)
+  const tampered = result()
+  tampered.results[0].details[0].metering.attempts[0].cacheReadTokens++
+  assert.throws(() => verifySmokeExecutionReport(tampered), /REPORT_ATTEMPTS/)
+  const falseEstimate = result()
+  falseEstimate.results[0].details[0].billing.estimated.amount++
+  assert.throws(() => verifySmokeExecutionReport(falseEstimate), /REPORT_ESTIMATION/)
   assert.equal('response' in result().results[0].details[0], false)
   assert.match(readFileSync(markdown, 'utf8'), /no aprueba el modelo/)
   assert.equal(existsSync(join(fixture.evaluatorRoot, 'receipts')), false)
@@ -171,6 +195,27 @@ test('draft smoke transport reports the actual subset without issuing a release 
   assert.equal(fullReport.status, 0, fullReport.stderr || fullReport.stdout)
   assert.equal(result().results[0].details[0].response, response)
   assert.equal(result().results[0].details[0].task, 'Return the exact fixture answer as text.')
+})
+
+test('failed draft smoke exports persisted attempt buckets without inventing a bill or response', context => {
+  const fixture = makeFixture(context, 'fixture-draft-smoke-failed', true)
+  const script = { text: response, meteredAttempt: true, finishReason: 'error' }
+  const selection = ['--split', 'dev', '--smoke']
+  const run = invoke(['eval', 'run', fixture.configPath, ...selection, '--phase', 'execute'], script)
+  assert.equal(run.status, 0, run.stderr || run.stdout)
+  const report = invoke(['eval', 'report', fixture.configPath, ...selection], script)
+  assert.equal(report.status, 3, report.stderr || report.stdout)
+  const json = join(fixture.evaluatorRoot, 'reports', 'fixture-draft-smoke-failed-dev-smoke.json')
+  const exported = JSON.parse(readFileSync(json, 'utf8'))
+  assert.deepEqual(verifySmokeExecutionReport(exported), [{
+    planned: 1, attempted: 1, turnsCompleted: 0, responded: 0, passed: 0, failed: 1, judgePending: 0,
+    infraErrors: 0, unknown: 0, modelCalls: 2, tokens: 32, tokenCostComplete: false,
+  }])
+  const [detail] = exported.results[0].details
+  assert.deepEqual(detail.billing, { providerReportedUsd: null, estimated: null })
+  assert.equal(detail.metering.attempts[0].cacheWriteTokens, 5)
+  assert.equal(detail.metering.attempts[0].finishReason, 'error')
+  assert.equal(JSON.stringify(exported).includes('not-for-receipt'), false)
 })
 
 test('ordinary campaign validate remains available through the eval CLI entry point', context => {

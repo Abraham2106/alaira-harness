@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { evaluateSmoke } from '../evals/smoke.ts'
+import { smokeCaseStatus, summarizeSmokeDetails } from '../evals/smoke-execution-report.ts'
 import { summarizeCost } from '../evals/cost.ts'
 import { makeReceipt, verifyReceipt } from '../evals/receipt.ts'
 import { runContextDigest } from '../evals/runner.ts'
@@ -59,35 +60,59 @@ export function writeSmokeExecutionReport(config: EvalConfig, prepared: Prepared
           turnCompleted: artifact !== null && (row?.cost.modelCalls ?? 0) > 0,
           responded: Boolean(artifact?.text?.trim() || Object.keys(artifact?.files ?? {}).length || artifact?.git?.diff),
           outcome: row?.outcome ?? null, reason: row?.reason ?? null,
-          tokens: row?.cost.total ?? null, usage: row?.usage ?? null, artifactHash: row?.artifactHash ?? null,
+          status: smokeCaseStatus(row?.outcome ?? null, row?.reason ?? null),
+          tokens: row?.cost.total ?? null, modelCalls: row?.cost.modelCalls ?? null,
+          costComplete: row == null ? null : row.cost.complete && row.abandonedAttempts === 0,
+          metering: row?.metering ?? null,
+          billing: {
+            providerReportedUsd: row?.billedUsd ?? null,
+            estimated: variant.pricing.kind === 'api' && row?.usage !== undefined ? {
+              currency: variant.pricing.currency,
+              amount: row.usage.inputTokens / 1_000_000 * variant.pricing.inputPerMTok +
+                row.usage.outputTokens / 1_000_000 * variant.pricing.outputPerMTok,
+            } : null,
+          },
+          ...(row?.judgeCost === undefined ? {} : { judgeBilling: {
+            modelCalls: row.judgeCost.modelCalls,
+            tokenCostComplete: row.judgeCost.complete,
+            providerReportedUsd: row.judgeBilledUsd ?? null,
+            billingComplete: row.judgeBillingComplete === true,
+          } }),
+          usage: row?.usage ?? null, artifactHash: row?.artifactHash ?? null,
           ...(includeText ? { task: task.manifest.input.instructions ?? null, response: artifact?.text ?? null,
             ...(artifact?.files ? { files: artifact.files } : {}) } : {}),
         }
       })
       const summary = {
-        variant: variant.key, provider: variant.provider, model: variant.model, planned: cases.length,
-        attempted: rows.length, turnsCompleted: details.filter(entry => entry.turnCompleted).length,
-        responded: details.filter(entry => entry.responded).length,
-        passed: rows.filter(row => row.outcome === 'pass').length,
-        modelCalls: rows.reduce((sum, row) => sum + row.cost.modelCalls, 0),
-        tokens: rows.reduce((sum, row) => sum + row.cost.total, 0),
+        variant: variant.key, provider: variant.provider, model: variant.model,
+        ...summarizeSmokeDetails(details),
         cost: summarizeCost(rows, keys, variant.pricing),
       }
-      return { summary, details }
+      const tariff = variant.pricing.kind === 'api' ? {
+        currency: variant.pricing.currency, asOf: variant.pricing.asOf,
+        inputPerMTok: variant.pricing.inputPerMTok, outputPerMTok: variant.pricing.outputPerMTok,
+        sourceDigest: hashValue(variant.pricing.source),
+      } : null
+      return { summary, details, tariff }
     })
     const summary = results.map(result => result.summary)
     const base = join(prepared.root, 'reports', config.runId + '-dev-smoke')
     const json = base + '.json', markdown = base + '.md'
     atomicallyWrite(json, JSON.stringify({
-      format: 'alaira-smoke-execution-report', version: 1, identity: prepared.context,
-      host: config.host.kind, results,
+      format: 'alaira-smoke-execution-report', version: 3, identity: prepared.context,
+      host: config.host.kind,
+      provenance: { configDigest: hashValue(config), dsh: prepared.dshEvidence },
+      results,
     }, null, 2) + '\n')
     atomicallyWrite(markdown, ['# Comprobación de ejecución dev smoke', '',
       'Este informe no aprueba el modelo ni sustituye el comprobante de lanzamiento.', '',
       ...summary.map(item => '- ' + item.variant + ': ' + item.attempted + '/' + item.planned + ' intentadas, '
         + item.turnsCompleted + '/' + item.planned + ' turnos terminados, '
         + item.responded + '/' + item.planned + ' con respuesta o archivos, ' + item.passed + '/' + item.planned
-        + ' aprobadas por el verificador, ' + item.tokens + ' tokens; costo complete: ' + item.cost.complete + '.'),
+        + ' aprobadas, ' + item.failed + ' fallidas, ' + item.judgePending + ' pendientes de juez, '
+        + item.infraErrors + ' errores de infraestructura, ' + item.unknown + ' desconocidas; '
+        + item.modelCalls + ' llamadas y ' + item.tokens + ' tokens observados; contabilidad de tokens completa: '
+        + item.tokenCostComplete + '.'),
       '', 'El JSON contiene el detalle por tarea. Las tarifas estimadas no equivalen a la factura del proveedor.', '',
     ].join('\n'))
     return { summary, json, markdown }
