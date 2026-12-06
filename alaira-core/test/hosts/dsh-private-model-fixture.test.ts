@@ -54,6 +54,31 @@ test('a provider error does not leak or reopen the dispatch budget', async () =>
   lease.revoke()
 })
 
+/** Only names of public dependencies and fixture image paths, never provider/session text. */
+function missingFixtureDependency(message: string): string {
+  const module = message.match(/Cannot find (?:package|module) ['"]([^'"\r\n]+)['"]/i)?.[1]
+  if (module && /^@deepseek-ai\/dsh-[a-z0-9-]{1,80}$/.test(module)) return 'module:' + module
+  const path = module ?? message.match(/ENOENT[^'\r\n]+['"]([^'"\r\n]+)['"]/i)?.[1]
+  if (path && /^\/opt\/alaira\/dsh\/(?:apps|packages|vendor|native|node_modules)\/[A-Za-z0-9@_./-]{1,280}$/.test(path)) {
+    return 'image:' + path.slice('/opt/alaira/dsh/'.length)
+  }
+  const command = message.match(/\bspawn (git|rg|bash|sh|node|env|python3) ENOENT\b/i)?.[1]
+  if (command) return 'executable:' + command
+  if (/node-addon-require-builtin/i.test(message)) return 'native:require-builtin'
+  if (/\b(?:ripgrep|rg binary)\b/i.test(message)) return 'executable:rg'
+  if (/ENOENT/i.test(message)) return 'file-not-found'
+  if (/Cannot find (?:package|module)/i.test(message)) return 'module-not-found'
+  if (/not found/i.test(message)) return 'named-resource-not-found'
+  return 'dependency-other'
+}
+
+test('fixture dependency diagnostics do not include session paths or provider text', () => {
+  assert.equal(missingFixtureDependency("Cannot find package '@deepseek-ai/dsh-example'"), 'module:@deepseek-ai/dsh-example')
+  assert.equal(missingFixtureDependency("ENOENT: no such file or directory, open '/tmp/session-123.private'"), 'file-not-found')
+  assert.equal(missingFixtureDependency("Cannot find module 'synthetic private response'"), 'module-not-found')
+  assert.equal(missingFixtureDependency('spawn rg ENOENT'), 'executable:rg')
+})
+
 // Report only diagnostic categories, never SDK event content.
 class FixtureRpc extends RpcProcess {
   failureClass = 'unreported'
@@ -75,7 +100,7 @@ class FixtureRpc extends RpcProcess {
         : /not a function|undefined|null/i.test(message) ? 'runtime-shape' : 'other'
       const code = typeof failure.code === 'string' && /^(UNKNOWN|TRANSPORT|AUTH|RATE_LIMIT|TIMEOUT|CONTEXT_LENGTH|INVALID_REQUEST)$/.test(failure.code)
         ? failure.code : 'OTHER'
-      this.failureClass = code + '/' + category
+      this.failureClass = code + '/' + (category === 'dependency' ? category + '/' + missingFixtureDependency(message) : category)
     }
     return notification
   }
