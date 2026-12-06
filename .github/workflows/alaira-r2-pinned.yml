@@ -54,3 +54,46 @@ jobs:
           export ALAIRA_AUDITED_SDK_DOCKER_IMAGE="$("$ALAIRA_EVAL_DOCKER" --host "$endpoint" image inspect --format '{{.Id}}' "$tag")"
           [[ "$ALAIRA_AUDITED_SDK_DOCKER_IMAGE" =~ ^sha256:[a-f0-9]{64}$ ]]
           node --experimental-transform-types --no-warnings --test --test-name-pattern 'reads the scoped R2 result' alaira-core/test/hosts/dsh-sdk-docker.test.ts
+
+  keyless-private-model:
+    if: >-
+      github.event_name == 'pull_request'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.head_ref == 'verify/r2-pin-private-model'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DSH_TELEMETRY_DISABLED: '1'
+      # Match the glibc native addons installed by the Ubuntu runner (Node 24.22.3 Bookworm).
+      ALAIRA_NODE_BASE: node@sha256:2f6533894e81c654764273b03a065aa3265fa50db292ba8348b6c4bb77233e98
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v5.0.0
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '^24.22.3'
+          cache: pnpm
+      - name: Install locked workspace and build host libraries
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec tsx scripts/compile-referenced-projects.ts host-libraries
+          pnpm run build:native-system
+          node -e 'process.dlopen({ exports: {} }, process.argv[1])' "$PWD/native/system/packages/linux-x64/bin/glibc/system.node"
+      - name: Build disposable audited SDK image and test the private fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ALAIRA_EVAL_DOCKER="$(command -v docker)"
+          endpoint='unix:///var/run/docker.sock'
+          "$ALAIRA_EVAL_DOCKER" --host "$endpoint" info --format '{{.OSType}}' | grep -Fx linux
+          root="$(mktemp -d)"
+          tag="alaira-r2-private-ci:${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          trap 'rm -rf -- "$root"; "$ALAIRA_EVAL_DOCKER" --host "$endpoint" image rm "$tag" >/dev/null 2>&1 || true' EXIT
+          bash alaira-core/test/hosts/stage-audited-private-model-image.sh "$root/context"
+          "$ALAIRA_EVAL_DOCKER" --host "$endpoint" build --network=none --platform linux/amd64 \
+            --build-arg "BASE_IMAGE=$ALAIRA_NODE_BASE" -t "$tag" "$root/context"
+          export ALAIRA_PRIVATE_MODEL_FIXTURE_IMAGE="$("$ALAIRA_EVAL_DOCKER" --host "$endpoint" image inspect --format '{{.Id}}' "$tag")"
+          [[ "$ALAIRA_PRIVATE_MODEL_FIXTURE_IMAGE" =~ ^sha256:[a-f0-9]{64}$ ]]
+          node --experimental-transform-types --no-warnings --test alaira-core/test/hosts/dsh-private-model-fixture.test.ts alaira-core/test/hosts/private-model-keyless-adapter.test.mjs alaira-core/test/launcher/keyless-shadow-admission.test.ts alaira-core/test/launcher/keyless-shadow-docker.test.ts
