@@ -41,8 +41,8 @@ const evaluator = new DshSdkTaskEvaluator({
     env: { ...env, TSX_TSCONFIG_PATH: join(root, 'apps/cli/tsconfig.json') },
   },
   workRoot: join(config.roots.evaluator, 'work'),
-  timeouts: { initializeMs: 60_000, requestMs: 120_000 },
-  turnTimeoutMs: 600_000,
+  timeouts: { initializeMs: 60_000, requestMs: 300_000 },
+  turnTimeoutMs: 1_800_000,
   isolatedAudit: {
     auditModule: join(root, 'packages/alaira/audit/src/index.ts'),
     policyModule: join(root, 'packages/alaira/tool-policy/src/index.ts'),

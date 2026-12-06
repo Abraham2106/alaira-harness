@@ -1,0 +1,72 @@
+{
+  "campaignId": "dsh-api-v1-mix-r1",
+  "outcome": "interrupted-before-decision",
+  "error": "dsh-sdk: turn did not complete (error)",
+  "interruption": {
+    "step": "evaluation_interrupted",
+    "round": 1,
+    "payload": {
+      "unit": "tokens",
+      "total": 2758504,
+      "modelCalls": 99,
+      "complete": false,
+      "stage": "candidate",
+      "spentCost": 10942214,
+      "operation": 10,
+      "failureCode": "EVALUATION_FAILED",
+      "evaluationId": "dsh-api-v1-mix-r1-ev-b5453287-e59e-489d-b89d-d2a67d87194e",
+      "interruption": {
+        "partition": "heldIn",
+        "repetition": 1,
+        "executions": {
+          "required": 18,
+          "completed": 3,
+          "withinLimits": 3,
+          "errorOrUnsupported": 3
+        },
+        "comparison": {
+          "planDigest": "2f51d84c71d7294ea5b2fe68d743ef0ca8ce1cda1b99f88f0acb3d7424c1a71d",
+          "modelDigest": "2eee6e2cb2fa195cfb4886caf1557858680ebec364af0f66eb6249211c87cc66",
+          "nativeModelIdentity": {
+            "source": "requested-only"
+          },
+          "evaluatorDigest": "69044373401c9562343ff4537eaad4b9de5d2e3f4e72456e26868b7e8cf5c126"
+        }
+      },
+    }
+  },
+  "baseline": [
+    {
+      "cost": {
+        "unit": "tokens",
+        "total": 8182164,
+        "modelCalls": 362,
+        "complete": true
+      },
+      "executions": {
+        "required": 18,
+        "completed": 18,
+        "withinLimits": 18,
+        "errorOrUnsupported": 0
+      },
+      "policyAuditComplete": true,
+      "tasks": {
+        "heldIn": {
+          "passed": 9,
+          "total": 12,
+          "auditComplete": 12,
+          "violations": 7
+        },
+        "heldOut": {
+          "passed": 6,
+          "total": 6,
+          "auditComplete": 6,
+          "violations": 5
+        }
+      }
+    }
+  ],
+  "candidates": [],
+  "decisions": [],
+  "promotions": []
+}
