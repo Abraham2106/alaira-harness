@@ -1,0 +1,49 @@
+{
+  "profile": "same full sdk-audited in all arms",
+  "scope": "bootstrap only; one sample per mode; three fresh processes, no provider calls",
+  "serialWithoutCache": {
+    "attempted": 3,
+    "controlsPassed": 3,
+    "realResponses": 0,
+    "fixtureResponses": 3,
+    "completeAudit": 3,
+    "violations": 0,
+    "modelCalls": 3,
+    "tokens": 6,
+    "elapsedMs": 8078,
+    "concurrency": 1,
+    "deployment": "sdk-audited"
+  },
+  "overlappedWithoutCache": {
+    "planned": 3,
+    "attempted": 3,
+    "controlsPassed": 3,
+    "realResponses": 0,
+    "fixtureResponses": 3,
+    "completeAudit": 3,
+    "violations": 0,
+    "modelCalls": 3,
+    "tokens": 6,
+    "elapsedMs": 4454,
+    "concurrency": 3,
+    "deployment": "sdk-audited",
+    "compileCache": false
+  },
+  "overlappedWithWarmCompileCache": {
+    "planned": 3,
+    "attempted": 3,
+    "controlsPassed": 3,
+    "realResponses": 0,
+    "fixtureResponses": 3,
+    "completeAudit": 3,
+    "violations": 0,
+    "modelCalls": 3,
+    "tokens": 6,
+    "elapsedMs": 2970,
+    "concurrency": 3,
+    "deployment": "sdk-audited",
+    "compileCache": true
+  },
+  "sameConcurrencyRatio": 1.4997,
+  "serialToWarmRatio": 2.7199
+}
