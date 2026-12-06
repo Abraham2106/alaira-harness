@@ -96,4 +96,4 @@ jobs:
             --build-arg "BASE_IMAGE=$ALAIRA_NODE_BASE" -t "$tag" "$root/context"
           export ALAIRA_PRIVATE_MODEL_FIXTURE_IMAGE="$("$ALAIRA_EVAL_DOCKER" --host "$endpoint" image inspect --format '{{.Id}}' "$tag")"
           [[ "$ALAIRA_PRIVATE_MODEL_FIXTURE_IMAGE" =~ ^sha256:[a-f0-9]{64}$ ]]
-          node --experimental-transform-types --no-warnings --test alaira-core/test/hosts/dsh-private-model-fixture.test.ts alaira-core/test/hosts/private-model-keyless-adapter.test.mjs
+          node --experimental-transform-types --no-warnings --test alaira-core/test/hosts/dsh-private-model-fixture.test.ts alaira-core/test/hosts/private-model-keyless-adapter.test.mjs alaira-core/test/launcher/keyless-shadow-admission.test.ts alaira-core/test/launcher/keyless-shadow-docker.test.ts
