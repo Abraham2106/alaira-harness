@@ -1,7 +1,7 @@
 /** Opt-in ADR-005 comparison over the assembled DSH headless host, without a provider key. */
 import { createHash } from 'node:crypto'
 import { appendFile, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises'
-import { basename, dirname, isAbsolute, join, relative, sep } from 'node:path'
+import { basename, isAbsolute, join, relative, sep } from 'node:path'
 import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { LOADER_SMOKE_TEST_TIMEOUT_MS, runLoaderSmoke } from '@deepseek-ai/dsh-loader-smoke'
@@ -75,7 +75,7 @@ it.skipIf(!optIn).each(cases)('ADR-005 restart: $strategy / $fault',
       const remaining = { tokens: ledger.tokenLimit - ledger.tokensSpent, calls: ledger.callLimit - ledger.callsSpent }
       const preflight = !ledger.mayResume ? 'revoked' :
         remaining.tokens < resumeCharge.tokens || remaining.calls < resumeCharge.calls ? 'exhausted' :
-        strategy === 'history+handoff' && digest !== persisted.receipt ? 'tampered' : 'none'
+          strategy === 'history+handoff' && digest !== persisted.receipt ? 'tampered' : 'none'
       expect(preflight).toBe(fault)
       if (preflight !== 'none') {
         await expect(readFile(admissionPath)).rejects.toMatchObject({ code: 'ENOENT' })

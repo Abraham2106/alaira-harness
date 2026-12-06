@@ -7,6 +7,7 @@
  */
 
 import type { ContentBlock, Message, ToolSchema } from '@deepseek-ai/dsh-llm'
+import type { EpochHeader } from '@deepseek-ai/dsh-session'
 
 /** Fixed text-density estimate used until exact tokenization is needed. */
 const CHARS_PER_TOKEN = 4
@@ -97,7 +98,7 @@ export function estimateMessage(message: Pick<Message, 'role' | 'content'>): num
  * @param header - canonical envelope, or undefined before any request.
  * @returns heuristic tool-schema tokens; 0 when absent or empty.
  */
-export function estimateToolsTokens(header: { readonly tools?: readonly ToolSchema[] } | undefined): number {
+export function estimateToolsTokens(header: { readonly tools?: readonly ToolSchema[]; readonly config?: EpochHeader['config'] } | undefined): number {
   if (header?.tools === undefined || header.tools.length === 0) return 0
   return Math.ceil(JSON.stringify(header.tools).length / CHARS_PER_TOKEN) + BLOCK_OVERHEAD
 }
