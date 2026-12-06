@@ -22,6 +22,7 @@ export function analyze(id) {
     const sum = k => rs.reduce((a, r) => a + (k === 'total' ? r.cost.total : r.usage[k]), 0)
     const total = sum('total')
     return { verified, of: pairs.length, calls: rs.reduce((a, r) => a + r.cost.modelCalls, 0), violations: rs.reduce((a, r) => a + r.policyAudit.violations, 0),
+      toolCalls: rs.reduce((a, r) => a + (r.toolObservation?.calls ?? 0), 0), failedToolCalls: rs.reduce((a, r) => a + (r.toolObservation?.errors ?? 0), 0),
       tokens: { input: sum('inputTokens'), output: sum('outputTokens'), total },
       perVerified: verified ? { input: Math.round(sum('inputTokens') / verified), output: Math.round(sum('outputTokens') / verified), total: Math.round(total / verified) } : null,
       wallMs: { p50: q(pairs.map(t => pick(t).reduce((a, r) => a + (r?.wallMs ?? 0), 0)), 0.5), p95: q(pairs.map(t => pick(t).reduce((a, r) => a + (r?.wallMs ?? 0), 0)), 0.95) } }
@@ -37,19 +38,34 @@ export function analyze(id) {
     zeroViolations: candidate.violations === 0,
     saving20: (tokenSaving ?? 0) >= 20 || (timeSaving ?? 0) >= 20,
   }
-  return { round: id, partition: plan.partition, change: plan.change, baseComponents: plan.baseComponents, planDigest: plan.planDigest,
+  const preflightPath = join(dir, 'preflight.json')
+  let mockBytes = null
+  try { const p = JSON.parse(readFileSync(preflightPath, 'utf8')); if (p.planDigest === plan.planDigest) mockBytes = { checks: p.checks,
+    base: { totalBytes: p.shapes.base.totalBytes, otherBytes: p.shapes.base.otherBytes, tools: p.shapes.base.tools.length },
+    candidate: { totalBytes: p.shapes.candidate.totalBytes, otherBytes: p.shapes.candidate.otherBytes, tools: p.shapes.candidate.tools.length } } } catch {}
+  const infraRows = readFileSync(join(dir, 'receipts.jsonl'), 'utf8').trim().split(/\r?\n/).map(l => JSON.parse(l)).filter(r => r.planDigest === plan.planDigest && r.status === 'infra')
+  return { round: id, partition: plan.partition, coverage: { completePairs: pairs.length, tasks: plan.tasks.length,
+      infraRows: infraRows.length, infraByCategory: infraRows.reduce((a, r) => (a[r.category] = (a[r.category] ?? 0) + 1, a), {}) },
+    sections: { mockRequestBytes: mockBytes, realTinsel: 'base / control / candidate below (tokens, time, success, violations, tool calls)',
+      officialGate: 'none: an efficiency round is not an R1–R5 decision; quality = binary verification only (evaluator unchanged)' }, change: plan.change, baseComponents: plan.baseComponents, planDigest: plan.planDigest,
     pairs: `${pairs.length}/${plan.tasks.length}`, base, control, candidate, tokenSavingPct: tokenSaving, timeSavingP50Pct: timeSaving, checks,
     screen: Object.values(checks).every(Boolean) ? 'passes-screen' : 'does-not-pass' }
 }
 
-const [a, b] = process.argv.slice(2)
-if (a && process.argv[1] === fileURLToPath(import.meta.url)) {
-  const first = analyze(a)
-  const out = { first }
-  if (b) {
-    out.repeat = analyze(b)
-    out.verdict = first.screen === 'passes-screen' && out.repeat.screen === 'passes-screen'
-      ? 'verified-efficiency-not-promoted' : 'not-attributed'
-  }
-  console.log(JSON.stringify(out, null, 2))
+/** Verdict: verified only if the round, its repeat (held-in) and the held-out confirmation all pass the screen with a
+ * byte-identical candidate arm (frozen). Anything less is 'not-attributed' or 'pending'. Never promotes. */
+export function verdict(ids) {
+  const rounds = ids.map(analyze)
+  const plans = ids.map(id => JSON.parse(readFileSync(join(root, '.runtime/efficiency', id, 'plan.json'), 'utf8')))
+  const frozen = plans.every(p => p.arms.candidate === plans[0].arms.candidate && p.arms.base === plans[0].arms.base)
+  const shape = rounds.length === 3 && rounds[0].partition === 'heldIn' && rounds[1].partition === 'heldIn' && rounds[2].partition === 'heldOut'
+  const complete = rounds.every(r => r.checks.allPairs)
+  const result = !complete ? 'pending-coverage' : !shape || !frozen ? 'pending-design'
+    : rounds.every(r => r.screen === 'passes-screen') ? 'verified-efficiency-not-promoted' : 'not-attributed'
+  return { rounds, frozenCandidate: frozen, verdict: result }
+}
+
+const args = process.argv.slice(2)
+if (args.length && process.argv[1] === fileURLToPath(import.meta.url)) {
+  console.log(JSON.stringify(args.length === 1 ? { first: analyze(args[0]) } : verdict(args), null, 2))
 }

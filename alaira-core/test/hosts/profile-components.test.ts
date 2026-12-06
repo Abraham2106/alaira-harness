@@ -40,3 +40,10 @@ test('validator refuses an injected plugin row, a forged header, or a widened to
   await assert.rejects(write(tools.replace('allow: ["read"]', 'allow: ["read","bash"]')), /canonical prompt profile/)
   await assert.rejects(write(text.replace('# components: {"contextBoundary":true}\n', '')), /canonical prompt profile/)
 })
+
+test('contextBoundary removes inherited context only and leaves the tool list alone', () => {
+  const text = profilePatchText('p', { contextBoundary: true })
+  assert.match(text, /- id: agent-instructions\n  disabled: true/)
+  assert.match(text, /- id: skill-filesystem\n  disabled: true/)
+  assert.doesNotMatch(text, /tool-skill|alaira-tool-surface/)
+})

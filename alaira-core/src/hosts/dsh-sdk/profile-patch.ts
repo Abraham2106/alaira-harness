@@ -13,7 +13,8 @@ import { fileURLToPath } from 'node:url'
  * Declarative harness components a profile may carry beside its prompts, in `userland/harness/components.json`.
  * The list is closed: each component can only remove context or narrow the tool surface the model sees, never add a
  * plugin, a tool or an authority. The audit, the tool policy and the locked bridge are outside the profile.
- *   contextBoundary: drop inherited workspace instructions (AGENTS.md) and the skill catalog and skill tool.
+ *   contextBoundary: drop context inherited from the workspace: instructions (AGENTS.md) and skills found on disk.
+ *     The tool list is untouched (the `skill` tool and skills bundled with DSH stay); narrowing tools is `tools`.
  *   tools: the only model-visible tools, a non-empty subset of read/glob/grep.
  */
 export const HARNESS_COMPONENTS_PATH = 'userland/harness/components.json'
@@ -46,7 +47,7 @@ const componentsKey = (c: HarnessComponents) => JSON.stringify({ ...(c.contextBo
 function componentRows(c: HarnessComponents): string[] {
   const rows: string[] = []
   if (c.contextBoundary) {
-    for (const id of ['agent-instructions', 'tool-skill', 'skill-filesystem']) rows.push(`- id: ${id}`, '  disabled: true')
+    for (const id of ['agent-instructions', 'skill-filesystem']) rows.push(`- id: ${id}`, '  disabled: true')
   }
   if (c.tools) {
     rows.push('- insert:', '    - id: alaira-tool-surface', `      name: ${JSON.stringify(TOOL_SURFACE_PLUGIN)}`, '      inject: [tools]',

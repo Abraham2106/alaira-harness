@@ -39,6 +39,7 @@ const mock = createServer(async (req, res) => {
   const tools = Array.isArray(payload.tools) ? payload.tools : []
   const messages = Array.isArray(payload.messages) ? payload.messages : []
   const bytes = (x: unknown) => Buffer.byteLength(JSON.stringify(x))
+  if (process.env.XRAY_DUMP) writeFileSync(join(runRoot, 'body-' + current.length + '-' + Date.now() + '.json'), body)
   current.push({
     tools: Object.fromEntries(tools.map((t: any) => [t?.function?.name ?? t?.name ?? '?', bytes(t)])),
     toolSchemaBytes: bytes(tools),
@@ -68,6 +69,7 @@ writeFileSync(routePatch, [
 const overlay = (name: string, lines: string[]) => { const p = join(runRoot, name); writeFileSync(p, lines.join('\n') + '\n'); return p }
 const boundary = overlay('boundary.yml', ['- id: agent-instructions', '  disabled: true',
   '- id: tool-skill', '  disabled: true', '- id: skill-filesystem', '  disabled: true'])
+const inherited = overlay('inherited-off.yml', ['- id: agent-instructions', '  disabled: true', '- id: skill-filesystem', '  disabled: true'])
 const lean = overlay('lean.yml', ['- insert:', '    - id: scout-read-surface',
   '      name: ' + JSON.stringify(join(root, 'alaira/recipes/scout-read-surface.mjs')), '      inject: [tools]'])
 const campaign = [join(root, 'apps/cli/src/sdk-source.cordis.patch.yml'), routePatch,
@@ -75,6 +77,7 @@ const campaign = [join(root, 'apps/cli/src/sdk-source.cordis.patch.yml'), routeP
 const arms: Record<string, string[]> = {
   campaign, 'campaign+boundary': [...campaign, boundary], 'campaign+boundary+lean': [...campaign, boundary, lean],
   'campaign+profile-components': campaign,
+  'campaign+inherited-off': [...campaign, inherited],
 }
 // The last arm carries the same narrowing as profile components (userland/harness/components.json), not as overlays.
 const componentsFor: Record<string, object> = { 'campaign+profile-components': { contextBoundary: true, tools: ['read', 'glob', 'grep'] } }
@@ -82,6 +85,9 @@ const only = process.env.XRAY_ARMS?.split(',')
 const env: Record<string, string> = { DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED', OPENROUTER_API_KEY: 'xray-local',
   TSX_TSCONFIG_PATH: join(root, 'apps/cli/tsconfig.json') }
 for (const k of ['PATH', 'Path', 'SystemRoot', 'TEMP', 'TMP', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA']) if (process.env[k]) env[k] = process.env[k]!
+// XRAY_NEUTRAL_HOME=1: the evaluated process gets an empty home, so nothing from the operator's profile is inherited.
+if (process.env.XRAY_NEUTRAL_HOME) { const h = join(runRoot, 'neutral-home'); mkdirSync(join(h, 'AppData', 'Roaming'), { recursive: true }); mkdirSync(join(h, 'AppData', 'Local'), { recursive: true })
+  Object.assign(env, { USERPROFILE: h, HOME: h, APPDATA: join(h, 'AppData', 'Roaming'), LOCALAPPDATA: join(h, 'AppData', 'Local') }) }
 const persona = profilePersonaSuffix(join(root, 'alaira/campanas/dsh-api-v1/base'), [{ path: 'userland/prompts/base.txt' }])
 const driver = { metadata: { apiVersion: 1, id: 'openrouter', kind: 'openrouter', tools: 'native', implementation: { name: 'dsh-sdk', version: '1' } } }
 const out: Record<string, Shape[]> = {}
