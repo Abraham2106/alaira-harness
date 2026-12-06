@@ -1,0 +1,28 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f1-02-missing-phone",
+  "version": "1.0.1-inline",
+  "title": "Use null for details that are not in the form",
+  "modality": "text",
+  "input": {
+    "instructions": "Extract the contact details from the support form in form.txt. If a detail is not in the form, use null for it. Never invent a detail.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- name (string)\n- email (string or null)\n- phone (string or null)\nFormat example (different data, shape only): {\"name\":\"Sam Lee\",\"email\":null,\"phone\":\"555-0100\"}\n\nContents of form.txt (provided inline; there is no file to open):\n<<<\nName: Priya Nair\nEmail: priya.nair@example.com\nIssue: cannot reset password\n>>>",
+    "fixtures": {}
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "name": "Priya Nair",
+      "email": "priya.nair@example.com",
+      "phone": null
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

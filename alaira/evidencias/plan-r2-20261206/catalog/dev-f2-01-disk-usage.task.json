@@ -1,0 +1,42 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f2-01-disk-usage",
+  "version": "1.0.1",
+  "title": "Convert sizes to megabytes and total them",
+  "modality": "text",
+  "input": {
+    "instructions": "Convert each size in usage.txt to megabytes and add them up. Use 1 GB = 1024 MB and 1 MB = 1024 KB. Keep the order of the file.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- items (array of objects with name (string) and mb (number))\n- total_mb (number)\nFormat example (different data, shape only): {\"items\":[{\"name\":\"x\",\"mb\":1},{\"name\":\"y\",\"mb\":2}],\"total_mb\":3}",
+    "fixtures": {
+      "usage.txt": "api-logs 1.5 GB\ncache 512 MB\ntmp 2048 KB\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "items": [
+        {
+          "name": "api-logs",
+          "mb": 1536
+        },
+        {
+          "name": "cache",
+          "mb": 512
+        },
+        {
+          "name": "tmp",
+          "mb": 2
+        }
+      ],
+      "total_mb": 2050
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

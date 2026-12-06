@@ -1,0 +1,51 @@
+${ALAIRA_ROOT}\alaira-core\src\tasks\campaign-evaluator.ts:382
+      throw new CampaignEvaluationError(cause, { unit: 'tokens', total, modelCalls, complete }, interruption, this.options.evidence?.evaluationId)
+            ^
+
+CampaignEvaluationError: dsh-sdk: turn did not complete (max-tokens)
+    ... 2 lines matching cause stack trace ...
+  cost: { unit: 'tokens', total: 5097, modelCalls: 1, complete: false },
+  interruption: {
+    partition: 'heldIn',
+    repetition: 1,
+    executions: {
+      required: 6,
+      completed: 0,
+      withinLimits: 0,
+      errorOrUnsupported: 1
+    },
+    comparison: {
+      planDigest: 'be4875ed092661cb1e0c11c8aab4edbb3e79ad4691f66d890e0ca4af21a50bea',
+      modelDigest: '2eee6e2cb2fa195cfb4886caf1557858680ebec364af0f66eb6249211c87cc66',
+      nativeModelIdentity: { source: 'requested-only' },
+      evaluatorDigest: '5312ccfafcfceef72d61af185e3d0c5959d4d31ebf6cc23e7e1e1d7d5b240d89'
+    }
+  },
+  evaluationId: 'e3-audited-ev-74af2733-cf4d-4490-9fa5-a7a29c28053d',
+  code: 'EVALUATION_FAILED',
+  [cause]: DshSdkEvaluationError: dsh-sdk: turn did not complete (max-tokens)
+      ... 5 lines matching cause stack trace ...
+    cost: { unit: 'tokens', total: 5097, modelCalls: 1, complete: false },
+    metering: {
+      attempts: [
+        {
+          state: 'committed',
+          turn: 1,
+          step: 1,
+          finishReason: 'max-tokens',
+          generationId: null,
+          uncachedInputTokens: 5097,
+          outputTokens: 0,
+          cacheReadTokens: null,
+          cacheWriteTokens: null,
+          reportedTotalTokens: 5097
+        }
+      ],
+      retryEvents: 0,
+      retriesStarted: 0
+    },
+    [cause]: Error: dsh-sdk: turn did not complete (max-tokens)
+  }
+}
+
+Node.js v24.22.3

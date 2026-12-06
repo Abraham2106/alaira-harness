@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ag-csv-01-mass",
+  "version": "1.0.0",
+  "title": "Normalize and sum mass records",
+  "modality": "text",
+  "input": {
+    "instructions": "Combine the direct data/part-*.csv files. Skip headers and sum amount for rows whose status is exactly posted. Convert each amount to g using these task-specific equivalences: 1 kg = 1000 g. Report the total in g and the count of posted rows.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- total (integer)\n- rows (integer)\nFormat example (different data, shape only): {\"total\":1,\"rows\":1}",
+    "fixtures": {
+      "data/part-west.csv": "amount,unit,status\n14,g,posted\n9,kg,posted\n81,kg,pending\n",
+      "data/part-east.csv": "amount,unit,status\n27,kg,posted\n21,g,posted\n48,g,pending\n",
+      "data/part-core.csv": "amount,unit,status\n27,g,posted\n23,kg,posted\n82,kg,pending\n",
+      "data/part-edge.csv": "amount,unit,status\n21,kg,posted\n22,g,posted\n66,g,pending\n",
+      "data/part-older.csv.bak": "amount,unit,status\n999,g,posted\n",
+      "data/archive/part-east.csv": "amount,unit,status\n888,g,posted\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "total": 80084,
+      "rows": 8
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

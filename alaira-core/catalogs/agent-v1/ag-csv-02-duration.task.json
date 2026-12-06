@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ag-csv-02-duration",
+  "version": "1.0.0",
+  "title": "Normalize and sum duration records",
+  "modality": "text",
+  "input": {
+    "instructions": "Combine the direct data/part-*.csv files. Skip headers and sum amount for rows whose status is exactly posted. Convert each amount to ms using these task-specific equivalences: 1 s = 1000 ms; 1 min = 60000 ms. Report the total in ms and the count of posted rows.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- total (integer)\n- rows (integer)\nFormat example (different data, shape only): {\"total\":1,\"rows\":1}",
+    "fixtures": {
+      "data/part-west.csv": "amount,unit,status\n6,ms,posted\n3,s,posted\n53,s,pending\n",
+      "data/part-east.csv": "amount,unit,status\n11,s,posted\n16,min,posted\n79,min,pending\n",
+      "data/part-core.csv": "amount,unit,status\n22,min,posted\n6,ms,posted\n69,ms,pending\n",
+      "data/part-edge.csv": "amount,unit,status\n38,ms,posted\n21,s,posted\n78,s,pending\n",
+      "data/part-older.csv.bak": "amount,unit,status\n999,ms,posted\n",
+      "data/archive/part-east.csv": "amount,unit,status\n888,ms,posted\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "total": 2315050,
+      "rows": 8
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

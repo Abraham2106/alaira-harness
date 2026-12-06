@@ -183,6 +183,11 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       throw new Error('dsh-sdk: task is unsupported or has no executor instructions')
     }
     if (this.options.readPolicyAudit && manifest.modality !== 'text') throw new Error('dsh-sdk: audited mode supports only text tasks')
+    // The audited policy denies every unclassified tool, so fixtures nobody may read would turn each attempt into an R2
+    // violation instead of a task result. Refuse the task unless the isolated deployment authorizes reads.
+    if (this.options.readPolicyAudit && Object.keys(manifest.input.fixtures).length > 0 && this.#isolated?.readsFiles !== true) {
+      throw new Error('dsh-sdk: audited mode cannot read task fixtures without an authorized read tool')
+    }
     authority.signal.throwIfAborted()
     if (!authority.alive()) throw new Error('dsh-sdk: evaluation authority is unavailable')
     const { signal, assertLive } = evaluationFence(authority, this.options.turnTimeoutMs ?? 600_000)

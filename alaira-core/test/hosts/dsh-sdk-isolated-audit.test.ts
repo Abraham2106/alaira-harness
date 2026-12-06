@@ -49,3 +49,50 @@ it('refuses drift in an explicitly supplied host launch overlay', async () => {
   await writeFile(patch,'# changed host overlay\n[]\n')
   await expect(preset.prepare(job,[],new AbortController().signal)).rejects.toThrow('pinned audit deployment entry changed')
 })
+
+it('pins classified read tools into the fingerprint and the generated policy', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'alaira-isolated-classes-'))
+  onTestFinished(() => rm(root, { recursive:true,force:true }))
+  const path = join(root, 'fixture.mjs')
+  await writeFile(path, 'export {}\n')
+  const base = { auditModule:path,policyModule:path,lockedBridge:path,sdkServer:path,revision:'fixture',maxRecords:100 }
+  const locked = new IsolatedDshPolicyAudit(path, base)
+  const reads = new IsolatedDshPolicyAudit(path, { ...base, classes:{ read:'read-only',grep:'read-only' } })
+  expect(locked.readsFiles).toBe(false)
+  expect(reads.readsFiles).toBe(true)
+  expect(reads.fingerprint).not.toBe(locked.fingerprint)
+  expect(new IsolatedDshPolicyAudit(path, { ...base, classes:{} }).fingerprint).toBe(locked.fingerprint)
+  expect(() => new IsolatedDshPolicyAudit(path, { ...base, classes:{ bash:'process' as never } })).toThrow('tool class')
+  const job = join(root, 'job')
+  await mkdir(job)
+  const [host] = await reads.prepare(job, [], new AbortController().signal)
+  expect(await readFile(host!, 'utf8')).toContain('classes: {"grep":"read-only","read":"read-only"}')
+})
+
+it('refuses audited fixture tasks unless the deployment authorizes reads', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'alaira-isolated-fixtures-'))
+  onTestFinished(() => rm(root, { recursive:true,force:true }))
+  const path = join(root, 'fixture.mjs')
+  await writeFile(path, 'export {}\n')
+  const config = { auditModule:path,policyModule:path,lockedBridge:path,sdkServer:path,revision:'fixture',maxRecords:100 }
+  const evaluator = new DshSdkTaskEvaluator({ workRoot:root,launch:{ dshBin:path,nodePath:process.execPath },isolatedAudit:config })
+  const task = { unsupportedReason:null, manifest:{ id:'t',version:'1.0.0',modality:'text',
+    input:{ instructions:'Read data.txt',fixtures:{ 'data.txt':'1\n' } },verifier:{ kind:'exact-text',expected:'1' } } }
+  const driver = { metadata:{ apiVersion:1,id:'d',kind:'model',tools:'declarative',implementation:{ name:'dsh-sdk',version:'1' } } }
+  await expect(evaluator.evaluate(task as never, driver as never, { provider:'p',model:'m' },
+    { signal:new AbortController().signal,alive:() => true })).rejects.toThrow('authorized read tool')
+})
+
+it('authorizes only workspace-relative classified calls in the workspace bridge', async () => {
+  const { authorizeWorkspaceCall, isWorkspaceRelative } = await import('../../hosts-patches/sdk-workspace-evaluation-policy.mjs')
+  const call = (args: unknown) => ({ name:'read',arguments:args,signal:new AbortController().signal })
+  expect(authorizeWorkspaceCall(call({ file_path:'logs/a.txt' }), 'read-only')).toBe(true)
+  expect(authorizeWorkspaceCall(call({ pattern:'**/*.log' }), 'read-only')).toBe(true)
+  for (const bad of ['C:/x', '/etc/passwd', '../x', 'a/../../x', '//server/x', String.raw`\\server\x`,'~/x', '']) {
+    expect(isWorkspaceRelative(bad)).toBe(false)
+    expect(authorizeWorkspaceCall(call({ file_path:bad }), 'read-only')).toBe(false)
+  }
+  expect(authorizeWorkspaceCall(call({ file_path:'a.txt' }), 'process')).toBe(false)
+  expect(authorizeWorkspaceCall(call(null), 'read-only')).toBe(false)
+  expect(authorizeWorkspaceCall({ ...call({ file_path:'a.txt' }), parent:'x' }, 'read-only')).toBe(false)
+})

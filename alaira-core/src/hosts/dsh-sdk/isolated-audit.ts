@@ -13,6 +13,11 @@ export interface DshIsolatedAuditDeployment {
   readonly sdkServer: string
   readonly revision: string
   readonly maxRecords: number
+  /**
+   * Exact tool names the bridge may authorize, by effect class. Absent means none: every tool call is denied.
+   * Evaluation origin forbids `process` and `network` in tool-policy, so only these two classes are accepted here.
+   */
+  readonly classes?: Readonly<Record<string, 'read-only' | 'workspace-write'>>
 }
 const flags = constants.O_RDONLY | (constants.O_NONBLOCK ?? 0) | (constants.O_NOFOLLOW ?? 0)
 const moduleLimit = 16 * 1024 * 1024
@@ -59,6 +64,7 @@ export class IsolatedDshPolicyAudit {
   readonly #launchPatches: readonly ReturnType<typeof pin>[]
   readonly #revision: string
   readonly #maxRecords: number
+  readonly #classes: Readonly<Record<string, 'read-only' | 'workspace-write'>>
   readonly fingerprint: string
 
   constructor(entry: string, config: DshIsolatedAuditDeployment, launchPatches: readonly string[] = []) {
@@ -66,14 +72,25 @@ export class IsolatedDshPolicyAudit {
       || !Number.isSafeInteger(config.maxRecords) || config.maxRecords < 8 || config.maxRecords > 100_000) {
       throw new Error('dsh-sdk: invalid isolated audit limits')
     }
+    const classes = config.classes ?? {}
+    for (const [tool, effect] of Object.entries(classes)) {
+      if (!/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$/.test(tool) || (effect !== 'read-only' && effect !== 'workspace-write')) {
+        throw new Error('dsh-sdk: invalid isolated audit tool class')
+      }
+    }
+    this.#classes = Object.freeze(Object.fromEntries(Object.entries(classes).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)))
     this.#entry = pin(entry)
     this.#modules = Object.freeze([pin(config.auditModule), pin(config.policyModule), pin(config.lockedBridge), pin(config.sdkServer)] as const)
     this.#launchPatches = Object.freeze(launchPatches.map(pin))
     this.#revision = config.revision
     this.#maxRecords = config.maxRecords
     this.fingerprint = hashValue({ version: 1, entry: this.#entry, modules: this.#modules, launchPatches: this.#launchPatches,
-      revision: this.#revision, maxRecords: this.#maxRecords })
+      revision: this.#revision, maxRecords: this.#maxRecords,
+      ...(Object.keys(this.#classes).length === 0 ? {} : { classes: this.#classes }) })
   }
+
+  /** Whether the deployment classifies at least one read-only tool, so task fixtures can be read without a violation. */
+  get readsFiles(): boolean { return Object.values(this.#classes).includes('read-only') }
 
   async prepare(root: string, candidate: readonly string[], signal: AbortSignal, canonicalProfile?: string): Promise<readonly string[]> {
     if (candidate.length > 1 || candidate.length > 0 && canonicalProfile !== undefined) {
@@ -98,7 +115,7 @@ export class IsolatedDshPolicyAudit {
       name: ${JSON.stringify(policy.path)}
       config:
         revision: ${JSON.stringify(this.#revision)}
-        classes: {}
+        classes: ${JSON.stringify(this.#classes)}
     - id: alaira-sdk-locked-evaluation-policy
       name: ${JSON.stringify(bridge.path)}
     - id: alaira-audited-sdk-server

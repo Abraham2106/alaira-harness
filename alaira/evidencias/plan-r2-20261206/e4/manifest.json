@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "campaignId": "e4-inline",
+  "createdAt": "2026-12-06T07:26:48.024Z",
+  "core": {
+    "commit": "42e61cd50108",
+    "version": "0.1.0",
+    "sourceDigest": "99c62ad2089f71162f7440ae75218c8de9d6a1b0562e368f944f8c98f64f26f9"
+  },
+  "host": {
+    "name": "dsh-sdk",
+    "version": "sdk"
+  },
+  "model": {
+    "provider": "openrouter",
+    "model": "stealth/tinsel-alpha",
+    "identitySource": "requested-only"
+  },
+  "evaluator": {
+    "version": "1",
+    "fingerprint": "5312ccfafcfceef72d61af185e3d0c5959d4d31ebf6cc23e7e1e1d7d5b240d89"
+  },
+  "tasks": {
+    "catalogHash": "2ac37f0e1dc7b215cef7b4dcdc36d3a51a598487447af18ed7b285da84bb4222",
+    "splitsHash": "87bdcc5c26a8542d1f9a5c2a3ea69e1710fe0a4fd149db17ccc18765f59ccc91",
+    "partitionSeed": "r2-e1"
+  },
+  "plan": {
+    "planDigest": "0e942c3d0cc8392af89023825c506aa886dd7c730a12d27ec31d3372861e79b9",
+    "repetitions": 1
+  },
+  "profile": {
+    "baseDigest": "ed90b3ea5489b570a948f58b8a615fc7c09c8e11772324452cc5907b54df3a6c"
+  },
+  "proposer": {
+    "kind": "openrouter",
+    "temperature": 0,
+    "model": "stealth/tinsel-alpha",
+    "maxTokens": 100000
+  },
+  "loop": {
+    "maxRounds": 1,
+    "candidateCount": 1,
+    "tauPar": 1
+  },
+  "goal": "Fix the base prompt so strict JSON tasks pass",
+  "markActor": "alaira-launcher",
+  "gate": {
+    "version": "D10",
+    "rules": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "rho": 0.1,
+    "r2AuditCoverage": "required"
+  },
+  "exporters": [
+    "jsonl"
+  ]
+}

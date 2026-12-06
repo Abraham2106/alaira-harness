@@ -1,0 +1,18 @@
+{
+  "version": 1, "campaignId": "e1-dsh", "enabled": true,
+  "roots": { "evaluator": "${SCRATCH}/r2/run/e1/evaluator", "proposer": "${SCRATCH}/r2/run/e1/proposer" },
+  "host": { "kind": "dsh-sdk", "command": "${ALAIRA_ROOT}/apps/cli/lib/bin.js" },
+  "model": { "provider": "openrouter", "model": "stealth/tinsel-alpha" },
+  "gpu": { "vendor": "nvidia", "allowFallback": false, "lockPath": "${SCRATCH}/r2/run/e1/campaign.lock" },
+  "loop": { "maxRounds": 1, "candidateCount": 1, "tauPar": 1 },
+  "gate": { "rho": 0.1 },
+  "events": { "jsonl": true },
+  "run": {
+    "goal": "Fix the base prompt so strict JSON tasks pass",
+    "catalogDirectory": "${SCRATCH}/r2/catalog", "partitionSeed": "r2-e1", "repetitions": 1, "maxTokens": 1024,
+    "harnessProfile": "${SCRATCH}/r2/harness-profile.json", "baseProfileDirectory": "${SCRATCH}/r2/base",
+    "identity": { "driverId": "openrouter", "modelId": "stealth/tinsel-alpha" },
+    "markActor": "alaira-launcher",
+    "proposer": { "kind": "openrouter", "model": "stealth/tinsel-alpha", "maxTokens": 2048 }
+  }
+}

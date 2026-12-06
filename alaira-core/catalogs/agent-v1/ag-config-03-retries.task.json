@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ag-config-03-retries",
+  "version": "1.0.0",
+  "title": "Resolve the effective retries setting",
+  "modality": "text",
+  "input": {
+    "instructions": "Read the layers in settings/ in this order from lowest to highest precedence: settings/base.conf, settings/local.conf, settings/region.conf, settings/service.conf. Later assignments override earlier ones, including within a file. Ignore lines starting with #, every other file, and keys other than retries. Report the effective value, the path that supplies it and the total number of active retries assignments across those layers.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- value (integer)\n- source (relative file path)\n- assignments (integer)\nFormat example (different data, shape only): {\"value\":2,\"source\":\"settings/base.conf\",\"assignments\":1}",
+    "fixtures": {
+      "settings/base.conf": "# retries=99\nretries_preview=198\nretries=2\n",
+      "settings/local.conf": "# retries=99\nretries_preview=177\nretries=21\n",
+      "settings/region.conf": "# retries=99\nretries_preview=148\nretries=41\nretries=52\n",
+      "settings/service.conf": "# retries=99\nretries_preview=116\n",
+      "settings/local.conf.bak": "retries=900\n",
+      "settings/archive/base.conf": "retries=800\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "value": 52,
+      "source": "settings/region.conf",
+      "assignments": 4
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

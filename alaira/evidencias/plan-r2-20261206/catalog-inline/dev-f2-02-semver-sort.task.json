@@ -1,0 +1,30 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f2-02-semver-sort",
+  "version": "1.0.1-inline",
+  "title": "Sort versions numerically and remove duplicates",
+  "modality": "text",
+  "input": {
+    "instructions": "Sort the versions in versions.txt in ascending semantic-version order (compare major, then minor, then patch, each as a number) and remove duplicates.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- versions (array of strings)\nFormat example (different data, shape only): {\"versions\":[\"0.1.0\",\"0.2.0\"]}\n\nContents of versions.txt (provided inline; there is no file to open):\n<<<\n1.10.0\n1.2.0\n1.9.5\n1.2.0\n>>>",
+    "fixtures": {}
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "versions": [
+        "1.2.0",
+        "1.9.5",
+        "1.10.0"
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

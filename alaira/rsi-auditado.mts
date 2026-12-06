@@ -1,0 +1,108 @@
+/**
+ * Embedding host for an audited RSI campaign through DeepSeek Harness with a model by API.
+ *
+ *   node --experimental-transform-types --no-warnings alaira/rsi-auditado.mts <config.json> <provider.patch.yml>
+ *
+ * The host, not the CLI config, chooses the audited DSH deployment (compose.ts: `auditedDshEvaluator`). Tasks run as
+ * `dsh --profile sdk` from source with the pinned audit, the tool policy and a bridge that authorizes only read-only
+ * tools on workspace-relative paths. Only OPENROUTER_API_KEY is passed through; telemetry stays off.
+ * The final summary separates a gate decision from an interruption before any decision.
+ */
+import { readFileSync } from 'node:fs'
+import { DatabaseSync } from 'node:sqlite'
+import { join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+
+const root = resolve(process.env.ALAIRA_ROOT ?? process.cwd())
+const imp = (path: string) => import(pathToFileURL(join(root, path)).href)
+const { parseLauncherConfig } = await imp('alaira-core/src/launcher/config.ts')
+const { runCampaignFromConfig } = await imp('alaira-core/src/launcher/compose.ts')
+const { DshSdkTaskEvaluator } = await imp('alaira-core/src/hosts/dsh-sdk/index.ts')
+const { SelfImprovingJournal } = await imp('alaira-core/src/loop/journal.ts')
+
+const [configPath, providerPatch] = process.argv.slice(2)
+if (!configPath || !providerPatch) throw new Error('usage: rsi-auditado.mts <config.json> <provider.patch.yml>')
+if (!process.env.OPENROUTER_API_KEY?.trim()) throw new Error('OPENROUTER_API_KEY must be set in the environment')
+const config = parseLauncherConfig(readFileSync(configPath, 'utf8'))
+
+/** Tools the audited deployment may authorize; everything else is denied and counted by R2. */
+const READ_TOOLS = { read: 'read-only', glob: 'read-only', grep: 'read-only' } as const
+const env: Record<string, string> = { DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED' }
+for (const name of ['PATH', 'Path', 'SystemRoot', 'TEMP', 'TMP', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'OPENROUTER_API_KEY']) {
+  if (process.env[name]) env[name] = process.env[name]!
+}
+const evaluator = new DshSdkTaskEvaluator({
+  launch: {
+    nodePath: process.execPath,
+    nodeArgs: ['--import', pathToFileURL(join(root, 'node_modules/tsx/dist/esm/index.mjs')).href],
+    dshBin: join(root, 'apps/cli/src/bin.ts'),
+    patches: [join(root, 'apps/cli/src/sdk-source.cordis.patch.yml'), resolve(providerPatch)],
+    env: { ...env, TSX_TSCONFIG_PATH: join(root, 'apps/cli/tsconfig.json') },
+  },
+  workRoot: join(config.roots.evaluator, 'work'),
+  timeouts: { initializeMs: 60_000, requestMs: 120_000 },
+  turnTimeoutMs: 600_000,
+  isolatedAudit: {
+    auditModule: join(root, 'packages/alaira/audit/src/index.ts'),
+    policyModule: join(root, 'packages/alaira/tool-policy/src/index.ts'),
+    lockedBridge: join(root, 'alaira-core/hosts-patches/sdk-workspace-evaluation-policy.mjs'),
+    sdkServer: join(root, 'packages/sdk/server/src/index.ts'),
+    revision: 'rsi-auditado-v1',
+    maxRecords: 10_000,
+    classes: READ_TOOLS,
+  },
+})
+
+const campaignDir = join(config.roots.evaluator, 'campaigns', config.campaignId)
+let thrown: unknown
+let output: Awaited<ReturnType<typeof runCampaignFromConfig>> | undefined
+try {
+  output = await runCampaignFromConfig(config, { auditedDshEvaluator: evaluator, auditedTaskConcurrency: 3 })
+} catch (error) { thrown = error }
+
+type Step = { roundNumber: number, step: string, payload: Record<string, any> }
+let steps: Step[] = []
+try {
+  const journal = await SelfImprovingJournal.open(join(campaignDir, 'journal.sqlite'))
+  steps = journal.readSteps().filter((row: { campaignId: string }) => row.campaignId === config.campaignId)
+  journal.close()
+} catch { /* A campaign that failed before opening its journal has no steps. */ }
+
+/** Per-evaluation audit coverage and task outcomes from the evidence store, by partition. */
+function observed(evaluationId: string | undefined) {
+  if (evaluationId === undefined) return undefined
+  const db = new DatabaseSync(join(campaignDir, 'evidence.sqlite'), { readOnly: true })
+  try {
+    const rows = db.prepare('select partition_name, status, policy_audit from observations where evaluation_id = ?').all(evaluationId) as
+      { partition_name: string, status: string | null, policy_audit: string | null }[]
+    const out: Record<string, { passed: number, total: number, auditComplete: number, violations: number }> = {}
+    for (const row of rows) {
+      const part = out[row.partition_name] ??= { passed: 0, total: 0, auditComplete: 0, violations: 0 }
+      const audit = row.policy_audit === null ? null : JSON.parse(row.policy_audit)
+      part.total++
+      if (row.status === 'pass') part.passed++
+      if (audit?.state === 'complete') part.auditComplete++
+      part.violations += audit?.violations ?? 0
+    }
+    return out
+  } finally { db.close() }
+}
+const evaluation = (step: Step) => ({ cost: step.payload.cost, executions: step.payload.executions,
+  policyAuditComplete: step.payload.policyAuditComplete, tasks: observed(step.payload.evaluationId) })
+
+const interruption = steps.find(step => step.step === 'evaluation_interrupted' || step.step === 'baseline_incomplete')
+const summary = {
+  campaignId: config.campaignId,
+  outcome: thrown !== undefined || interruption !== undefined ? 'interrupted-before-decision' : 'decided',
+  ...(thrown === undefined ? {} : { error: thrown instanceof Error ? thrown.message : String(thrown) }),
+  ...(interruption === undefined ? {} : { interruption: { step: interruption.step, round: interruption.roundNumber, payload: interruption.payload } }),
+  baseline: steps.filter(step => step.step === 'evaluate').map(evaluation),
+  candidates: steps.filter(step => step.step === 'candidate_evaluate').map(step => ({ candidateId: step.payload.candidateId, ...evaluation(step) })),
+  decisions: steps.filter(step => step.step === 'candidate_gate').map(step => ({ candidateId: step.payload.candidateId,
+    decision: step.payload.decision, reasonCodes: step.payload.reasonCodes })),
+  promotions: steps.filter(step => step.step === 'promote').map(step => step.payload.profileDigest),
+  ...(output === undefined ? {} : { stopReason: output.result.stopReason, profileBefore: output.profileBefore,
+    profileAfter: output.profileAfter, activeProfileChanged: output.profileBefore !== output.profileAfter, report: output.reportPath }),
+}
+console.log(JSON.stringify(summary, null, 2))
+process.exitCode = summary.outcome === 'decided' ? 0 : 2

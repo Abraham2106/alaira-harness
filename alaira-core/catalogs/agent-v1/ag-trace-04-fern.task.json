@@ -1,0 +1,38 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ag-trace-04-fern",
+  "version": "1.0.0",
+  "title": "Trace the fern handler registration",
+  "modality": "text",
+  "input": {
+    "instructions": "Start from the \"fern\" alias in app/routes.json. Find the direct app/*.mjs file that registers the exact handler ID mapped to that alias with register(\"ID\"). Find the direct app/*.mjs files that use the same exact ID with invoke(\"ID\"). Ignore comments and longer IDs. List each caller path once in ascending lexicographic order.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- definedIn (relative file path)\n- usedBy (array of relative file paths)\nFormat example (different data, shape only): {\"definedIn\":\"app/a.mjs\",\"usedBy\":[\"app/b.mjs\"]}",
+    "fixtures": {
+      "app/routes.json": "{\n  \"fern\": \"fern-681\",\n  \"fern-test\": \"fern-681-preview\"\n}\n",
+      "app/edge.mjs": "register(\"fern-681\");\n",
+      "app/west.mjs": "invoke(\"fern-681\");\ninvoke(\"fern-681\");\n",
+      "app/east.mjs": "invoke(\"fern-681-preview\");\ninvoke(\"fern-681\");\n",
+      "app/core.mjs": "// invoke(\"fern-681\");\ninvoke(\"fern-681-preview\");\n",
+      "app/preview.mjs": "register(\"fern-681-preview\");\n",
+      "app/archive/old.mjs": "invoke(\"fern-681\");\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "definedIn": "app/edge.mjs",
+      "usedBy": [
+        "app/east.mjs",
+        "app/west.mjs"
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

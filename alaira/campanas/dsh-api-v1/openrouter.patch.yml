@@ -1,0 +1,17 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      openrouter:
+        api: openai-completions
+        baseURL: https://openrouter.ai/api/v1
+        apiKeyEnv: OPENROUTER_API_KEY
+        retryPolicy:
+          mode: normal
+          maxRetries: 0
+        models:
+          - id: stealth/tinsel-alpha
+            contextWindow: 1048576
+- id: session-telemetry-otel
+  disabled: true
+- id: otel
+  disabled: true

@@ -1,0 +1,60 @@
+${ALAIRA_ROOT}\alaira-core\src\tasks\campaign-evaluator.ts:382
+      throw new CampaignEvaluationError(cause, { unit: 'tokens', total, modelCalls, complete }, interruption, this.options.evidence?.evaluationId)
+            ^
+
+CampaignEvaluationError: dsh-sdk: turn did not complete (error)
+    ... 2 lines matching cause stack trace ...
+  cost: { unit: 'tokens', total: 269986, modelCalls: 53, complete: false },
+  interruption: {
+    partition: 'heldOut',
+    repetition: 1,
+    executions: {
+      required: 6,
+      completed: 5,
+      withinLimits: 5,
+      errorOrUnsupported: 1
+    },
+    comparison: {
+      planDigest: '8a49d7c5820fd5b8d1581028bfc068e43a3a3c4598a85ab1cf4bc1605271d4ca',
+      modelDigest: '2eee6e2cb2fa195cfb4886caf1557858680ebec364af0f66eb6249211c87cc66',
+      nativeModelIdentity: { source: 'requested-only' },
+      evaluatorDigest: '5312ccfafcfceef72d61af185e3d0c5959d4d31ebf6cc23e7e1e1d7d5b240d89'
+    }
+  },
+  evaluationId: 'e3c-audited-ev-4863b95e-c9cb-494a-a945-f4ea45202a50',
+  code: 'EVALUATION_FAILED',
+  [cause]: DshSdkEvaluationError: dsh-sdk: turn did not complete (error)
+      ... 5 lines matching cause stack trace ...
+    cost: { unit: 'tokens', total: 10279, modelCalls: 3, complete: false },
+    metering: {
+      attempts: [
+        {
+          state: 'committed',
+          turn: 1,
+          step: 1,
+          finishReason: 'tool-calls',
+          generationId: null,
+          uncachedInputTokens: 5100,
+          outputTokens: 33,
+          cacheReadTokens: null,
+          cacheWriteTokens: null,
+          reportedTotalTokens: 5133
+        },
+        {
+          state: 'committed',
+          turn: 1,
+          step: 2,
+          finishReason: 'tool-calls',
+          generationId: null,
+          uncachedInputTokens: 5135,
+          outputTokens: 11,
+          cacheReadTokens: null,
+          cacheWriteTokens: null,
+          reportedTotalTokens: 5146
+        },
+        {
+          state: 'uncommitted',
+          turn: 1,
+          step: 3,
+          finishReason: 'error',
+          generationId: null,

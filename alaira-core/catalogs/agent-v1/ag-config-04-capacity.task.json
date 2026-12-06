@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ag-config-04-capacity",
+  "version": "1.0.0",
+  "title": "Resolve the effective capacity setting",
+  "modality": "text",
+  "input": {
+    "instructions": "Read the layers in settings/ in this order from lowest to highest precedence: settings/base.conf, settings/region.conf, settings/local.conf, settings/service.conf. Later assignments override earlier ones, including within a file. Ignore lines starting with #, every other file, and keys other than capacity. Report the effective value, the path that supplies it and the total number of active capacity assignments across those layers.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- value (integer)\n- source (relative file path)\n- assignments (integer)\nFormat example (different data, shape only): {\"value\":2,\"source\":\"settings/base.conf\",\"assignments\":1}",
+    "fixtures": {
+      "settings/base.conf": "# capacity=99\ncapacity_preview=116\ncapacity=3\n",
+      "settings/region.conf": "# capacity=99\ncapacity_preview=187\ncapacity=29\n",
+      "settings/local.conf": "# capacity=99\ncapacity_preview=114\ncapacity=42\ncapacity=57\n",
+      "settings/service.conf": "# capacity=99\ncapacity_preview=128\ncapacity=62\ncapacity=70\n",
+      "settings/local.conf.bak": "capacity=900\n",
+      "settings/archive/base.conf": "capacity=800\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "value": 70,
+      "source": "settings/service.conf",
+      "assignments": 6
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

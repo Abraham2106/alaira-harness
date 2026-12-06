@@ -1,0 +1,47 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ag-index-03-labels",
+  "version": "1.0.0",
+  "title": "Reconcile the labels index with its records",
+  "modality": "text",
+  "input": {
+    "instructions": "Compare labels/index.csv (id,revision) with the direct labels/records/*.rec files. The filename without .rec is the ID, and the revision is on the revision= line. Report indexed IDs without a file as missing, file IDs absent from the index as unindexed, and IDs present on both sides with unequal revisions as mismatched. Ignore nested and backup files. Sort each array in ascending lexicographic order by ID.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- missing (array of IDs)\n- unindexed (array of IDs)\n- mismatched (array of IDs)\nFormat example (different data, shape only): {\"missing\":[\"agate\"],\"unindexed\":[\"birch\"],\"mismatched\":[\"chalk\"]}",
+    "fixtures": {
+      "labels/index.csv": "id,revision\nmoss,9\nplume,31\nreed,12\nsedge,6\nrill,24\nflint,33\n",
+      "labels/records/moss.rec": "# revision=99\nrevision=9\n",
+      "labels/records/tarn.rec": "# revision=99\nrevision=1\n",
+      "labels/records/reed.rec": "# revision=99\nrevision=13\n",
+      "labels/records/sedge.rec": "# revision=99\nrevision=6\n",
+      "labels/records/dune.rec": "# revision=99\nrevision=6\n",
+      "labels/records/flint.rec": "# revision=99\nrevision=34\n",
+      "labels/records/archive/plume.rec": "revision=31\n",
+      "labels/records/rill.rec.bak": "revision=24\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "missing": [
+        "plume",
+        "rill"
+      ],
+      "unindexed": [
+        "dune",
+        "tarn"
+      ],
+      "mismatched": [
+        "flint",
+        "reed"
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

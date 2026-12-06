@@ -1,0 +1,41 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ag-filter-02-jobs",
+  "version": "1.0.0",
+  "title": "List ready jobs after exclusions",
+  "modality": "text",
+  "input": {
+    "instructions": "Search recursively under jobs/ for filenames ending in .item. Ignore any archive/ or drafts/ directory and files with the .tmp.item suffix. Include a file only when it has a full line equal to state=ready. Report the count and the relative paths sorted in ascending lexicographic order.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- count (integer)\n- paths (array of relative file paths)\nFormat example (different data, shape only): {\"count\":1,\"paths\":[\"items/a.item\"]}",
+    "fixtures": {
+      "jobs/west/ridge.item": "state=ready\n# state=ready\nrevision=8\n",
+      "jobs/east/cove.item": "state=queued\n# state=ready\nrevision=27\n",
+      "jobs/core/mist.item": "state=ready\n# state=ready\nrevision=12\n",
+      "jobs/edge/fern.item": "state=ready\n# state=ready\nrevision=10\n",
+      "jobs/east/silt.item": "state=ready-soon\n# state=ready\nrevision=13\n",
+      "jobs/west/archive/spur.item": "state=ready\n# state=ready\nrevision=31\n",
+      "jobs/drafts/mesa.item": "state=ready\n# state=ready\nrevision=2\n",
+      "jobs/east/cove.tmp.item": "state=ready\n# state=ready\nrevision=32\n",
+      "jobs/west/ridge.item.bak": "state=ready\n# state=ready\nrevision=18\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "count": 3,
+      "paths": [
+        "jobs/core/mist.item",
+        "jobs/edge/fern.item",
+        "jobs/west/ridge.item"
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

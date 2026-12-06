@@ -1,0 +1,47 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ag-index-01-samples",
+  "version": "1.0.0",
+  "title": "Reconcile the samples index with its records",
+  "modality": "text",
+  "input": {
+    "instructions": "Compare samples/index.csv (id,revision) with the direct samples/records/*.rec files. The filename without .rec is the ID, and the revision is on the revision= line. Report indexed IDs without a file as missing, file IDs absent from the index as unindexed, and IDs present on both sides with unequal revisions as mismatched. Ignore nested and backup files. Sort each array in ascending lexicographic order by ID.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- missing (array of IDs)\n- unindexed (array of IDs)\n- mismatched (array of IDs)\nFormat example (different data, shape only): {\"missing\":[\"agate\"],\"unindexed\":[\"birch\"],\"mismatched\":[\"chalk\"]}",
+    "fixtures": {
+      "samples/index.csv": "id,revision\nflint,29\ndune,19\nmoss,26\nreed,13\ntarn,6\nsedge,35\n",
+      "samples/records/flint.rec": "# revision=99\nrevision=29\n",
+      "samples/records/plume.rec": "# revision=99\nrevision=36\n",
+      "samples/records/moss.rec": "# revision=99\nrevision=27\n",
+      "samples/records/reed.rec": "# revision=99\nrevision=13\n",
+      "samples/records/rill.rec": "# revision=99\nrevision=36\n",
+      "samples/records/sedge.rec": "# revision=99\nrevision=36\n",
+      "samples/records/archive/dune.rec": "revision=19\n",
+      "samples/records/tarn.rec.bak": "revision=6\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "missing": [
+        "dune",
+        "tarn"
+      ],
+      "unindexed": [
+        "plume",
+        "rill"
+      ],
+      "mismatched": [
+        "moss",
+        "sedge"
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

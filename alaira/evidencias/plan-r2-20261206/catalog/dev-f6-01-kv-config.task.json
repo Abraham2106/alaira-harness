@@ -1,0 +1,31 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "dev-f6-01-kv-config",
+  "version": "1.0.1",
+  "title": "Parse key-value lines with comments and duplicates",
+  "modality": "text",
+  "input": {
+    "instructions": "Parse config.txt into settings. Ignore blank lines and lines starting with #. Trim spaces around keys and values. If a key appears more than once, the last value wins. Keep all values as strings.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- settings (object mapping each key to its string value)\nFormat example (different data, shape only): {\"settings\":{\"a\":\"1\"}}",
+    "fixtures": {
+      "config.txt": "# service settings\nname = api\n\nregion =  eu-west-1\nname = api-v2\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "settings": {
+        "name": "api-v2",
+        "region": "eu-west-1"
+      }
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

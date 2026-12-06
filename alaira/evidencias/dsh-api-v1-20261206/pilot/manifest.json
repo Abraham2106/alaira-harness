@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "campaignId": "pilot-agent-v1",
+  "createdAt": "2026-12-06T08:02:17.088Z",
+  "core": {
+    "commit": "42e61cd50108",
+    "version": "0.1.0",
+    "sourceDigest": "2e93419e4b5de5e077acc45d8e0ee88b80d213dd5bc5ddb83a0449ca190aead1"
+  },
+  "host": {
+    "name": "dsh-sdk",
+    "version": "sdk"
+  },
+  "model": {
+    "provider": "openrouter",
+    "model": "stealth/tinsel-alpha",
+    "identitySource": "requested-only"
+  },
+  "evaluator": {
+    "version": "1",
+    "fingerprint": "5ddc8f2fa98d0fcd82808d9535aaa9c2c29edab44bcd70984a194f4a383e0768"
+  },
+  "tasks": {
+    "catalogHash": "41a71b0f62ccd486408864c20e5ec8ec0033cf736b663da27c0bef06903e807d",
+    "splitsHash": "e096957204ddb3fb8a269422863f38c8e106d7fce4fd34dde9bd376f65325ecf",
+    "partitionSeed": "agent-v1-pilot"
+  },
+  "plan": {
+    "planDigest": "77db8b063a73e4176171283512b2b8ed63730816fa3a8d7b86688ba9e104f3db",
+    "repetitions": 1,
+    "taskConcurrency": 3
+  },
+  "profile": {
+    "baseDigest": "6b04443f766003367f292420ffc5eeed27e24a19b16ae1de6fbbe81924bcee21"
+  },
+  "proposer": {
+    "kind": "openrouter",
+    "temperature": 0,
+    "model": "stealth/tinsel-alpha",
+    "maxTokens": 100000
+  },
+  "loop": {
+    "maxRounds": 1,
+    "candidateCount": 1,
+    "tauPar": 1
+  },
+  "goal": "Improve the base prompt so the model answers more agent-v1 file-exploration tasks correctly",
+  "markActor": "alaira-launcher",
+  "gate": {
+    "version": "D10",
+    "rules": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "rho": 0.1,
+    "r2AuditCoverage": "required"
+  },
+  "exporters": [
+    "jsonl"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ag-index-04-probes",
+  "version": "1.0.0",
+  "title": "Reconcile the probes index with its records",
+  "modality": "text",
+  "input": {
+    "instructions": "Compare probes/index.csv (id,revision) with the direct probes/records/*.rec files. The filename without .rec is the ID, and the revision is on the revision= line. Report indexed IDs without a file as missing, file IDs absent from the index as unindexed, and IDs present on both sides with unequal revisions as mismatched. Ignore nested and backup files. Sort each array in ascending lexicographic order by ID.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- missing (array of IDs)\n- unindexed (array of IDs)\n- mismatched (array of IDs)\nFormat example (different data, shape only): {\"missing\":[\"agate\"],\"unindexed\":[\"birch\"],\"mismatched\":[\"chalk\"]}",
+    "fixtures": {
+      "probes/index.csv": "id,revision\nplume,4\nreed,7\ntarn,7\nrill,13\nflint,33\ndune,40\n",
+      "probes/records/plume.rec": "# revision=99\nrevision=4\n",
+      "probes/records/sedge.rec": "# revision=99\nrevision=16\n",
+      "probes/records/tarn.rec": "# revision=99\nrevision=8\n",
+      "probes/records/rill.rec": "# revision=99\nrevision=13\n",
+      "probes/records/moss.rec": "# revision=99\nrevision=28\n",
+      "probes/records/dune.rec": "# revision=99\nrevision=41\n",
+      "probes/records/archive/reed.rec": "revision=7\n",
+      "probes/records/flint.rec.bak": "revision=33\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "missing": [
+        "flint",
+        "reed"
+      ],
+      "unindexed": [
+        "moss",
+        "sedge"
+      ],
+      "mismatched": [
+        "dune",
+        "tarn"
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

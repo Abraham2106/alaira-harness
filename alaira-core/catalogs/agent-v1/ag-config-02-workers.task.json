@@ -1,0 +1,35 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ag-config-02-workers",
+  "version": "1.0.0",
+  "title": "Resolve the effective workers setting",
+  "modality": "text",
+  "input": {
+    "instructions": "Read the layers in settings/ in this order from lowest to highest precedence: settings/base.conf, settings/service.conf, settings/region.conf, settings/local.conf. Later assignments override earlier ones, including within a file. Ignore lines starting with #, every other file, and keys other than workers. Report the effective value, the path that supplies it and the total number of active workers assignments across those layers.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- value (integer)\n- source (relative file path)\n- assignments (integer)\nFormat example (different data, shape only): {\"value\":2,\"source\":\"settings/base.conf\",\"assignments\":1}",
+    "fixtures": {
+      "settings/base.conf": "# workers=99\nworkers_preview=112\nworkers=4\n",
+      "settings/service.conf": "# workers=99\nworkers_preview=100\nworkers=23\n",
+      "settings/region.conf": "# workers=99\nworkers_preview=199\nworkers=44\nworkers=50\n",
+      "settings/local.conf": "# workers=99\nworkers_preview=133\nworkers=65\nworkers=77\n",
+      "settings/local.conf.bak": "workers=900\n",
+      "settings/archive/base.conf": "workers=800\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "value": 77,
+      "source": "settings/local.conf",
+      "assignments": 6
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

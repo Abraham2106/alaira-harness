@@ -1,0 +1,38 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ag-trace-03-silt",
+  "version": "1.0.0",
+  "title": "Trace the silt handler registration",
+  "modality": "text",
+  "input": {
+    "instructions": "Start from the \"silt\" alias in app/routes.json. Find the direct app/*.mjs file that registers the exact handler ID mapped to that alias with register(\"ID\"). Find the direct app/*.mjs files that use the same exact ID with invoke(\"ID\"). Ignore comments and longer IDs. List each caller path once in ascending lexicographic order.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- definedIn (relative file path)\n- usedBy (array of relative file paths)\nFormat example (different data, shape only): {\"definedIn\":\"app/a.mjs\",\"usedBy\":[\"app/b.mjs\"]}",
+    "fixtures": {
+      "app/routes.json": "{\n  \"silt\": \"silt-260\",\n  \"silt-test\": \"silt-260-preview\"\n}\n",
+      "app/core.mjs": "register(\"silt-260\");\n",
+      "app/edge.mjs": "invoke(\"silt-260\");\ninvoke(\"silt-260\");\n",
+      "app/west.mjs": "invoke(\"silt-260-preview\");\ninvoke(\"silt-260\");\n",
+      "app/east.mjs": "// invoke(\"silt-260\");\ninvoke(\"silt-260-preview\");\n",
+      "app/preview.mjs": "register(\"silt-260-preview\");\n",
+      "app/archive/old.mjs": "invoke(\"silt-260\");\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "definedIn": "app/core.mjs",
+      "usedBy": [
+        "app/edge.mjs",
+        "app/west.mjs"
+      ]
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ag-logs-02-render",
+  "version": "1.0.0",
+  "title": "Total successful render batches",
+  "modality": "text",
+  "input": {
+    "instructions": "Read all direct logs/shard-*.log files. Sum units and count rows for op=render with status=ok. Count only rows starting with \"batch \".\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- total (integer)\n- batches (integer)\nFormat example (different data, shape only): {\"total\":2,\"batches\":1}",
+    "fixtures": {
+      "logs/shard-west.log": "# batch op=render status=ok units=900\nbatch op=render status=ok units=41\nbatch op=render status=retry units=32\nbatch op=render-preview status=ok units=21\n",
+      "logs/shard-east.log": "# batch op=render status=ok units=900\nbatch op=render status=ok units=8\nbatch op=render status=retry units=32\nbatch op=render-preview status=ok units=28\n",
+      "logs/shard-core.log": "# batch op=render status=ok units=900\nbatch op=render status=ok units=31\nbatch op=render status=retry units=6\nbatch op=render-preview status=ok units=45\n",
+      "logs/shard-edge.log": "# batch op=render status=ok units=900\nbatch op=render status=ok units=43\nbatch op=render status=retry units=28\nbatch op=render-preview status=ok units=40\n",
+      "logs/shard-old.log.bak": "batch op=render status=ok units=500\n",
+      "logs/archive/shard-core.log": "batch op=render status=ok units=600\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "total": 123,
+      "batches": 4
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}
