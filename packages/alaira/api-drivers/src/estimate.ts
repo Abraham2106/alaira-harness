@@ -1,4 +1,5 @@
 import { LlmError, type GenerateOptions } from '@deepseek-ai/dsh-llm'
+import { estimateMessage, estimateSystemMessage, estimateToolsTokens } from '@deepseek-ai/dsh-token-meter/estimate'
 import type { RequestEstimate, RequestPolicy } from './types.ts'
 
 /**
@@ -38,12 +39,18 @@ export function estimateRequest(
   if(request.messages.some(message=>message.content.some(block=>!['text','reasoning','tool-call'].includes(block.type)))){
     throw new LlmError('This API cost estimator supports text and tool calls; media requires a separate pricing policy','UNSUPPORTED_CONTENT')
   }
-  const bytes=Buffer.byteLength(JSON.stringify({
-    system:request.system,messages:request.messages,tools:request.tools,toolHistory:request.toolHistory,
-  }))
-  const input=bytes+policy.overheadTokens
+  const messageTokens=request.messages.reduce((total,message)=>total+estimateMessage(message),0)
+  const systemTokens=estimateSystemMessage({ content:[{ type:'text',text:request.system??'' }] })
+  const toolTokens=estimateToolsTokens(request.tools===undefined?undefined:{ tools:request.tools })
+  const history=request.toolHistory
+  const historyTokens=history===undefined?0:estimateToolsTokens(history)
+    +history.updates.reduce((total,update)=>total+estimateToolsTokens({ tools:update.additions }),0)
+  const input=messageTokens+systemTokens+toolTokens+historyTokens+policy.overheadTokens
   if(contextWindow===undefined||!Number.isSafeInteger(contextWindow)||!Number.isSafeInteger(input+output)||input+output>contextWindow){
-    throw new LlmError('The estimated API input and output exceed the adapter-declared model context','INVALID_REQUEST')
+    throw new LlmError(
+      `Estimated API input: ${input} tokens, reserved output: ${output} tokens, adapter-declared context window: ${contextWindow??'missing'} tokens`,
+      'INVALID_REQUEST',
+    )
   }
   const units=BigInt(input)*BigInt(policy.inputMicroUsdPerMillion)+BigInt(output)*BigInt(policy.outputMicroUsdPerMillion)
   const microUsd=(units+999999n)/1000000n

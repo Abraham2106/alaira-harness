@@ -2704,6 +2704,9 @@ importers:
 
   packages/alaira/api-drivers:
     dependencies:
+      '@deepseek-ai/dsh-token-meter':
+        specifier: workspace:*
+        version: link:../../llm/token-meter
       '@deepseek-ai/schemastery':
         specifier: link:../../../vendor/schemastery
         version: link:../../../vendor/schemastery

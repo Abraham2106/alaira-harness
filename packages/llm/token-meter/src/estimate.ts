@@ -6,8 +6,7 @@
  * @module @deepseek-ai/dsh-token-meter/estimate
  */
 
-import type { ContentBlock, Message } from '@deepseek-ai/dsh-llm'
-import type { EpochHeader } from '@deepseek-ai/dsh-session'
+import type { ContentBlock, Message, ToolSchema } from '@deepseek-ai/dsh-llm'
 
 /** Fixed text-density estimate used until exact tokenization is needed. */
 const CHARS_PER_TOKEN = 4
@@ -70,7 +69,7 @@ export function estimateContent(blocks: readonly ContentBlock[]): number {
  * @param message - system-role message to price without mutation.
  * @returns heuristic system-prompt tokens; 0 for empty content ("no system prompt").
  */
-export function estimateSystemMessage(message: Message): number {
+export function estimateSystemMessage(message: Pick<Message, 'content'>): number {
   let characters = 0
   for (const block of message.content) {
     const text = block.type === 'text' ? block.text.trim() : JSON.stringify(block)
@@ -87,7 +86,7 @@ export function estimateSystemMessage(message: Message): number {
  * @returns content and role-framing tokens under the fixed heuristic; a
  *   system-role message prices as {@link estimateSystemMessage}.
  */
-export function estimateMessage(message: Message): number {
+export function estimateMessage(message: Pick<Message, 'role' | 'content'>): number {
   if (message.role === 'system') return estimateSystemMessage(message)
   return estimateContent(message.content) + ROLE_OVERHEAD
 }
@@ -98,7 +97,7 @@ export function estimateMessage(message: Message): number {
  * @param header - canonical envelope, or undefined before any request.
  * @returns heuristic tool-schema tokens; 0 when absent or empty.
  */
-export function estimateToolsTokens(header: EpochHeader | undefined): number {
+export function estimateToolsTokens(header: { readonly tools?: readonly ToolSchema[] } | undefined): number {
   if (header?.tools === undefined || header.tools.length === 0) return 0
   return Math.ceil(JSON.stringify(header.tools).length / CHARS_PER_TOKEN) + BLOCK_OVERHEAD
 }

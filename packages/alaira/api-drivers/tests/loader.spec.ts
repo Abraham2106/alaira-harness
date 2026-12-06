@@ -31,7 +31,7 @@ const request:GenerateOptions={
 
 async function setup(
   price:RequestPolicy|null=policy,provider:'openrouter'|'deepseek-official'='openrouter',
-  options:{ hold?:boolean;bare?:boolean }={},
+  options:{ hold?:boolean;bare?:boolean;contextWindow?:number }={},
 ){
   const prefix=join(tmpdir(),'alaira-api-loader-'),root=await mkdtemp(prefix),ctx=new Context()
   const requests:unknown[]=[]
@@ -79,7 +79,7 @@ async function setup(
   vi.stubEnv('DSH_HOME',root)
   const profile={
     api:'openai-completions',baseURL:`http://127.0.0.1:${address.port}/v1`,apiKeyEnv:'ALAIRA_API_FIXTURE_KEY',
-    models:[{ id:request.model,contextWindow:4096,maxTokens:32,input:['text'],reasoningEfforts:false }],
+    models:[{ id:request.model,contextWindow:options.contextWindow??4096,maxTokens:price?.maxOutputTokens??32,input:['text'],reasoningEfforts:false }],
     compat:{ supportsStore:false,supportsDeveloperRole:false,supportsReasoningEffort:false,maxTokensField:'max_tokens' },
   }
   const rows=[
@@ -143,6 +143,32 @@ it.each([
 ])('blocks $label before an HTTP request, including ordinary Harness calls',async({ price })=>{
   const { ctx,requests }=await setup(price)
   await expect(collect(ctx.llm.stream(request))).rejects.toThrow()
+  expect(requests).toHaveLength(0)
+})
+
+const longContext=1_048_576
+const longOutput=262_144
+const longPolicy={ ...policy,maxOutputTokens:longOutput,maxEstimatedMicroUsd:2_000 }
+
+it('dispatches a roughly 280K-token history with 262K output reserved',async()=>{
+  const { ctx,requests }=await setup(longPolicy,'openrouter',{ contextWindow:longContext })
+  const messages=Array.from({ length:20 },()=>({
+    role:'user' as const,content:[{ type:'text' as const,text:'abcd'.repeat(14_000) }],
+  }))
+  await expect(collect(ctx.llm.stream({ ...request,messages,maxTokens:longOutput }))).resolves.toContainEqual(
+    expect.objectContaining({ type:'text-delta',text:'OK' }),
+  )
+  expect(requests).toHaveLength(1)
+})
+
+it('rejects estimated input that exceeds the remaining context before dispatch',async()=>{
+  const { ctx,requests }=await setup(longPolicy,'openrouter',{ contextWindow:longContext })
+  const messages=[{ role:'user' as const,content:[{ type:'text' as const,text:'abcd'.repeat(longContext-longOutput) }] }]
+  await expect(collect(ctx.llm.stream({ ...request,messages,maxTokens:longOutput }))).rejects.toMatchObject({
+    code:'INVALID_REQUEST',message:expect.stringContaining(
+      '786472 tokens, reserved output: 262144 tokens, adapter-declared context window: 1048576 tokens',
+    ),
+  })
   expect(requests).toHaveLength(0)
 })
 
