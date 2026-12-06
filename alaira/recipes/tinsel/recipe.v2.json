@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "model": "stealth/tinsel-alpha",
+  "note": "Components are inactive until a round verifies them; none is promoted. Evidence ids name efficiency rounds (alaira/eficiencia).",
+  "components": [
+    {
+      "id": "context-boundary",
+      "component": { "contextBoundary": true },
+      "hypothesis": "Inherited AGENTS.md and the skill catalog are resent on every request (~68% of hard-campaign tokens, estimated).",
+      "when": { "inputTokensPerCall": { "min": 4000 } },
+      "evidence": { "status": "pending", "rounds": ["eff-r1-boundary", "eff-r1-boundary-rep", "eff-r1-boundary-out"],
+        "verifiedOn": [], "gainPct": { "tinsel": null, "nemotron": null }, "classification": null }
+    },
+    {
+      "id": "read-tool-surface",
+      "component": { "tools": ["glob", "grep", "read"] },
+      "hypothesis": "17 unused tool schemas are resent on every request; small token effect (~140 per call measured on one pair).",
+      "when": { "callsPerTask": { "min": 3 } },
+      "evidence": { "status": "pending", "rounds": ["eff-r2-tools"],
+        "verifiedOn": [], "gainPct": { "tinsel": null, "nemotron": null }, "classification": null }
+    }
+  ],
+  "rejected": [
+    { "id": "read-batch", "reason": "development screen +81.3% tokens (RSI-READ-BATCH.md)" },
+    { "id": "read-path-label", "reason": "25.4% then 17.2% on replication; below the 20% criterion (RSI-READ-REPLICA.md)" }
+  ],
+  "infrastructure": [
+    { "id": "bridge-v2", "reason": "grep regex false positive fixed outside the RSI loop (PUENTE-V2-2026-12-06.md); not a recipe component" }
+  ]
+}

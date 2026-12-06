@@ -3,6 +3,7 @@
 // Uses only complete pairs (base attempt 1 and candidate attempt 1, complete cost and audit, same plan digest).
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const root = process.env.ALAIRA_ROOT ?? process.cwd()
 const pct = (a, b) => b ? +((1 - a / b) * 100).toFixed(1) : null
@@ -42,7 +43,7 @@ export function analyze(id) {
 }
 
 const [a, b] = process.argv.slice(2)
-if (a) {
+if (a && process.argv[1] === fileURLToPath(import.meta.url)) {
   const first = analyze(a)
   const out = { first }
   if (b) {
