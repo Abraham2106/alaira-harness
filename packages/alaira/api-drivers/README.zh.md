@@ -19,7 +19,7 @@ Cordis 服务 `alairaApiDrivers` 通过 `alairaDrivers` 发布已有 LLM 路由�
 
 每个模型策略必须包含 `inputMicroUsdPerMillion`、`outputMicroUsdPerMillion`、`maxEstimatedMicroUsd`、`maxOutputTokens`、`overheadTokens`、`validUntil` 和 `source`。金额字段为非负安全整数，单位为微美元；费率以每百万 token 计。没有默认费率或金额上限。`validUntil` 是规范的 UTC ISO 时间戳，`source` 是部署所有者声明的 HTTPS 参考地址，不会自动获取。输入应使用适用的输入/缓存费率中的最高值。
 
-请求必须显式提供不超过策略上限的正整数 `maxTokens`。输入估算为序列化 system/messages/tools/history 的字节数加配置的封装预留值，并非分词器。输入估算加输出上限必须适配声明的上下文。费用采用整数运算并向上取整。未知或过期费率、未知上下文、不支持的媒体及超限估算都会在生成前失败。Harness 冻结请求保持不变。
+请求必须显式提供不超过策略上限的正整数 `maxTokens`。对于发往有策略的受保护路由的 agent 请求，服务会用策略的 `maxOutputTokens` 补齐缺失的 `maxTokens`，并将更大的值降到该上限；直接的 `llm.stream` 调用不作改动。输入估算为序列化 system/messages/tools/history 的字节数加配置的封装预留值，并非分词器。输入估算加输出上限必须适配声明的上下文。费用采用整数运算并向上取整。未知或过期费率、未知上下文、不支持的媒体及超限估算都会在生成前失败。Harness 冻结请求保持不变。
 
 普通 `llm.stream` 调用和已发布驱动调用使用同一检查。驱动保留上游工具和 chunk。释放桥接时只取消并关闭自身迭代器；原提供方继续拥有适配器及凭据。
 

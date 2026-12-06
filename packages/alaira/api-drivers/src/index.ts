@@ -4,7 +4,8 @@ import z from '@deepseek-ai/schemastery'
 import { brandString } from '@deepseek-ai/dsh-brand'
 import type { DriverId } from '@deepseek-ai/dsh-alaira-kernel-contracts'
 import { DriverError } from '@deepseek-ai/dsh-alaira-kernel-contracts'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
+import type {} from '@deepseek-ai/dsh-agent'
+import type { GenerateOptions, LlmCallConfig, StreamChunk } from '@deepseek-ai/dsh-llm'
 import { LlmError } from '@deepseek-ai/dsh-llm'
 import { estimateRequest, validatePolicy } from './estimate.ts'
 import { ApiModelDriver } from './bridge.ts'
@@ -71,6 +72,14 @@ export class ApiDrivers extends Service {
       owner.effect(()=>owner.alairaDrivers.registerModel(driver))
     }
     owner.on('llm/stream',(request,next)=>this.guard(request,next))
+    // Agent sessions may name no output cap; the owner's tariff supplies one before admission.
+    owner.on('agent/request',async(_payload,next)=>this.limitOutput(await next()))
+  }
+
+  private limitOutput(proposed:LlmCallConfig):LlmCallConfig{
+    if(!this.providers.has(proposed.provider))return proposed
+    const cap=this.config.policies.get()[proposed.provider]?.[proposed.model]?.maxOutputTokens
+    return cap===undefined?proposed:{ ...proposed,maxTokens:Math.min(proposed.maxTokens??cap,cap) }
   }
 
   /** Inspect declarations without resolving credentials, loading catalogs or making network requests.

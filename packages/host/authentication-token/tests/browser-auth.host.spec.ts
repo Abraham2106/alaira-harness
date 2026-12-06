@@ -78,18 +78,20 @@ function request(url: string, authority = '127.0.0.1:3080', init?: {
   }
 }
 
-it('serves the index on the launch token when the response can hold the cookie', async () => {
+it('answers a browser launch with a finished page that keeps the cookie and drops the token', async () => {
   const auth = await createAuth(new RecordCredentials())
-  const launchUrl = auth.authenticatedUrl('https://100.102.125.115:3080/')
-  const target = new URL(launchUrl)
-  const headers = new Map<string, string>()
-  const res: ConnectionIndexResponse & { setHeader: (name: string, value: string) => void } = {
-    setHeader: (name, value) => { headers.set(name, value) },
-    writeHead() { throw new Error('launch token should not finish the response') },
-    end() { throw new Error('launch token should not finish the response') },
-  }
-  expect(auth.authorizeIndex(request(`${target.pathname}${target.search}`, '100.102.125.115:3080'), res, true)).toBe(true)
-  expect(headers.get('set-cookie')).toContain('SameSite=Strict; Secure')
+  const target = new URL(auth.authenticatedUrl('https://100.102.125.115:3080/'))
+  const res = response()
+  const launch = request(`${target.pathname}${target.search}`, '100.102.125.115:3080')
+  const browser = { ...launch, headers: { ...launch.headers, accept: 'text/html,application/xhtml+xml' } }
+  const ended: (string | undefined)[] = []
+  const end = res.value.end.bind(res.value)
+  res.value.end = (body) => { ended.push(body); return end(body) }
+  expect(auth.authorizeIndex(browser, res.value, true)).toBe(false)
+  expect(setCookies(res.state)[0]).toContain('SameSite=Strict; Secure')
+  expect(ended).toHaveLength(1)
+  expect(ended[0]).toContain('content="0;url=./"')
+  expect(ended[0]).not.toContain(target.searchParams.get('token'))
 })
 
 function exchange(

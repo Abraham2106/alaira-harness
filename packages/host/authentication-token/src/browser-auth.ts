@@ -119,6 +119,9 @@ function storedSecret(record: CredentialRecord | undefined): Buffer | undefined 
   return secret
 }
 
+/** Same-origin follow-up to the clean `./`; it carries no token and runs no script. */
+const SIGNED_IN_PAGE = '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./"><a href="./">Continue</a>'
+
 function tokenMatches(actual: string, expected: string): boolean {
   const actualBytes = Buffer.from(actual, 'utf8')
   const expectedBytes = Buffer.from(expected, 'utf8')
@@ -304,7 +307,8 @@ export class BrowserAuth {
 
   /**
    * Authenticate an index request. A valid root query token mints the cookie
-   * and redirects to the directory-relative clean `./`; a valid cookie lets
+   * and sends the caller to the directory-relative clean `./`, by a page that
+   * refreshes when the request accepts HTML and by a 303 otherwise; a valid cookie lets
    * the caller serve the index; every other request receives the same minimal
    * 401 response. The minting response also expires the other authorities'
    * generated-name cookies its request carries, except the
@@ -338,14 +342,18 @@ export class BrowserAuth {
         const minted = sessionCookie(name, value, expiresAt, Math.floor(this.maxAgeMilliseconds / 1000), secure)
         const superseded = supersededCookieNames(header(req.headers, 'cookie'), name)
           .map(other => sessionCookie(other, '', 0, 0, secure))
-        // A 303 drops SameSite=Strict on the follow-up, so the phone only ever
-        // saw the 401. A real response can carry the cookie on the page itself.
-        const writable = res as ConnectionIndexResponse & { setHeader?: (name: string, value: string | string[]) => void }
-        if (typeof writable.setHeader === 'function') {
-          writable.setHeader('set-cookie', superseded.length === 0 ? minted : [minted, ...superseded])
-          writable.setHeader('cache-control', 'no-store')
-          writable.setHeader('referrer-policy', 'no-referrer')
-          return true
+        // A sign-in opened from another app is a cross-site navigation, so a
+        // browser withholds the new SameSite=Strict cookie across a redirect.
+        // Documents get a page that stores it and then navigates by itself.
+        if (header(req.headers, 'accept')?.includes('text/html') === true) {
+          res.writeHead(200, {
+            'cache-control': 'no-store',
+            'content-type': 'text/html; charset=utf-8',
+            'referrer-policy': 'no-referrer',
+            'set-cookie': superseded.length === 0 ? minted : [minted, ...superseded],
+          })
+          res.end(SIGNED_IN_PAGE)
+          return false
         }
         res.writeHead(303, {
           'cache-control': 'no-store',

@@ -6,7 +6,8 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Context,resolveConfig } from '@deepseek-ai/cordis'
 import Loader,{ type ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
-import LlmRuntime,{ type GenerateOptions, type StreamChunk } from '@deepseek-ai/dsh-llm'
+import type { Agent } from '@deepseek-ai/dsh-agent'
+import LlmRuntime,{ type GenerateOptions, type LlmCallConfig, type StreamChunk } from '@deepseek-ai/dsh-llm'
 import * as PiAi from '@deepseek-ai/dsh-llm-pi-ai'
 import * as DeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
 import DriverRegistry,{ type DriverId } from '@deepseek-ai/dsh-alaira-kernel-contracts'
@@ -150,6 +151,20 @@ it('rejects absent or excessive output limits before dispatch',async()=>{
   const { maxTokens:_max,...withoutLimit }=request
   await expect(collect(ctx.llm.stream(withoutLimit))).rejects.toThrow('explicit maxTokens')
   await expect(collect(ctx.llm.stream({ ...request,maxTokens:33 }))).rejects.toThrow('explicit maxTokens')
+  expect(requests).toHaveLength(0)
+})
+
+it('supplies the tariff output cap to agent requests of protected routes only',async()=>{
+  const { ctx,requests }=await setup()
+  const propose=(config:LlmCallConfig)=>ctx.waterfall(
+    'agent/request',{ agent:{} as Agent,turn:1,step:1,signal:new AbortController().signal },()=>Promise.resolve(config),
+  )
+  const route={ provider:request.provider,model:request.model }
+  await expect(propose(route)).resolves.toEqual({ ...route,maxTokens:32 })
+  await expect(propose({ ...route,maxTokens:8 })).resolves.toEqual({ ...route,maxTokens:8 })
+  await expect(propose({ ...route,maxTokens:4000 })).resolves.toEqual({ ...route,maxTokens:32 })
+  await expect(propose({ ...route,model:'unpriced' })).resolves.toEqual({ ...route,model:'unpriced' })
+  await expect(propose({ ...route,provider:'local' })).resolves.toEqual({ ...route,provider:'local' })
   expect(requests).toHaveLength(0)
 })
 
