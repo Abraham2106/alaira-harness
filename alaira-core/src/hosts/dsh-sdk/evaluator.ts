@@ -19,6 +19,7 @@ import type { CandidateArtifact, TaskDefinition } from '../../tasks/types.ts'
 import { evaluateTaskInVerifierChild } from '../../tasks/verifier-child-runner.ts'
 import { IsolatedDshPolicyAudit, type DshIsolatedAuditDeployment } from './isolated-audit.ts'
 import { writeCanonicalProfilePatch } from './profile-patch.ts'
+import { ReplayJournal, replayKey } from './replay-journal.ts'
 import { DshSdkRuntime, type DshLaunch, type DshTimeouts } from './runtime.ts'
 
 /** Version of this evaluator's observable behaviour; bump it when prompts, capture or accounting change. */
@@ -44,6 +45,12 @@ export interface DshSdkEvaluatorOptions {
    * It must be a self-contained host overlay. Its exact bytes are captured once and enter the fingerprint. See `hosts-patches/evaluation-no-delegation.cordis.patch.yml`.
    */
   readonly noDelegationPatch?: string
+  /**
+   * Host-only resume across quota windows: absolute path of a replay journal (see replay-journal.ts). A result whose
+   * identity (task, exact profile bytes, fingerprint, model, limits) matches a recorded complete result is returned
+   * without inference. It does not enter the fingerprint: a replayed result is this evaluator's own earlier output.
+   */
+  readonly replayJournal?: string
 }
 
 /** Per-evaluation options: the candidate harness as patch files applied above the launch's own patches. */
@@ -106,6 +113,7 @@ async function workspaceDelta(workspace: string, fixtures: Readonly<Record<strin
 export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, DshSdkEvaluateOptions> {
   readonly #noDelegation: { readonly bytes: Buffer; readonly digest: string } | undefined
   readonly #isolated: IsolatedDshPolicyAudit | undefined
+  readonly #journal: ReplayJournal | undefined
   readonly concurrentSessionIsolation?: true
   private readonly options: DshSdkEvaluatorOptions
 
@@ -125,6 +133,7 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       : fileURLToPath(new URL('../../../hosts-patches/evaluation-no-delegation.cordis.patch.yml', import.meta.url))
     const bytes = pinnedOverlay === undefined ? undefined : readFileSync(pinnedOverlay)
     this.#noDelegation = bytes === undefined ? undefined : { bytes, digest: createHash('sha256').update(bytes).digest('hex') }
+    this.#journal = options.replayJournal === undefined ? undefined : new ReplayJournal(options.replayJournal)
     const { launch, timeouts } = options
     const env = this.#isolated === undefined ? launch.env
       : { ...launch.env, DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED' }
@@ -198,6 +207,14 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       assertLive()
       return { cost: zero, verification }
     }
+
+    const journalKey = this.#journal === undefined ? undefined : replayKey({
+      taskId: manifest.id, taskVersion: manifest.version, manifestHash: definition.manifestHash,
+      profile: canonical ?? JSON.stringify(await Promise.all(candidatePatches.map(path => readFile(path, 'utf8')))),
+      evaluatorFingerprint: this.fingerprint(), provider: request.provider, model: request.model, maxTokens: request.maxTokens ?? null,
+    })
+    const replayed = journalKey === undefined ? undefined : this.#journal!.take(journalKey)
+    if (replayed !== undefined) { assertLive(); return replayed }
 
     await mkdir(this.options.workRoot, { recursive: true })
     const root = await mkdtemp(join(this.options.workRoot, 'eval-'))
@@ -281,6 +298,7 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       }
     }
     try { assertLive() } catch (error) { throw new DshSdkEvaluationError(error, cost, metering) }
+    if (journalKey !== undefined) this.#journal!.append(journalKey, result, this.options.readPolicyAudit === true)
     return result
   }
 }

@@ -46,6 +46,8 @@ const evaluator = new DshSdkTaskEvaluator({
   },
   workRoot: join(config.roots.evaluator, 'work'),
   timeouts: { initializeMs: 60_000, requestMs: 300_000 },
+  // Resume across quota windows: replay complete results of identical evaluations (see replay-journal.ts).
+  ...(process.env.ALAIRA_REPLAY_JOURNAL ? { replayJournal: resolve(process.env.ALAIRA_REPLAY_JOURNAL) } : {}),
   turnTimeoutMs: 1_800_000,
   isolatedAudit: {
     auditModule: join(root, 'packages/alaira/audit/src/index.ts'),
