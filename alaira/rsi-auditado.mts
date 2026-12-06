@@ -24,6 +24,10 @@ const [configPath, providerPatch] = process.argv.slice(2)
 if (!configPath || !providerPatch) throw new Error('usage: rsi-auditado.mts <config.json> <provider.patch.yml>')
 if (!process.env.OPENROUTER_API_KEY?.trim()) throw new Error('OPENROUTER_API_KEY must be set in the environment')
 const config = parseLauncherConfig(readFileSync(configPath, 'utf8'))
+/** Locked bridge revision. v2 (default since 2026-12-06) stops path-checking grep's regex `pattern`; v1 reproduces
+ * receipts recorded before that fix. Never mix receipts of both revisions in one comparison. */
+const BRIDGE = process.env.ALAIRA_BRIDGE ?? 'v2'
+if (BRIDGE !== 'v1' && BRIDGE !== 'v2') throw new Error('ALAIRA_BRIDGE must be v1 or v2')
 
 /** Tools the audited deployment may authorize; everything else is denied and counted by R2. */
 const READ_TOOLS = { read: 'read-only', glob: 'read-only', grep: 'read-only' } as const
@@ -46,9 +50,10 @@ const evaluator = new DshSdkTaskEvaluator({
   isolatedAudit: {
     auditModule: join(root, 'packages/alaira/audit/src/index.ts'),
     policyModule: join(root, 'packages/alaira/tool-policy/src/index.ts'),
-    lockedBridge: join(root, 'alaira-core/hosts-patches/sdk-workspace-evaluation-policy.mjs'),
+    lockedBridge: join(root, 'alaira-core/hosts-patches', BRIDGE === 'v1' ? 'sdk-workspace-evaluation-policy.mjs' : 'sdk-workspace-evaluation-policy-v2.mjs'),
     sdkServer: join(root, 'packages/sdk/server/src/index.ts'),
-    revision: 'rsi-auditado-v1',
+    // The bridge revision is part of the evaluator identity: one campaign (base and candidate) uses one revision.
+    revision: BRIDGE === 'v1' ? 'rsi-auditado-v1' : 'rsi-auditado-v2',
     maxRecords: 10_000,
     classes: READ_TOOLS,
   },
