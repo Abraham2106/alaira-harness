@@ -10,7 +10,8 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { analyze } from '../efficiency-report.mjs'
+import { analyze, verdict } from '../efficiency-report.mjs'
+import { loadRound } from '../eficiencia/round/evidence.mjs'
 
 const root = process.env.ALAIRA_ROOT ?? fileURLToPath(new URL('../../', import.meta.url))
 const MODELS = { tinsel: 'stealth/tinsel-alpha', nemotron: 'nvidia/nemotron-3.5-lightning:free' }
@@ -38,8 +39,8 @@ const holds = (when, traits) => traits !== null && Object.entries(when).every(([
   typeof traits[k] === 'number' && (rule.min === undefined || traits[k] >= rule.min) && (rule.max === undefined || traits[k] <= rule.max))
 
 /** Pure: frozen transfer selection. Only components verified on at least one model are eligible. */
-export function selectTransfer(recipe, profile) {
-  const chosen = recipe.components.filter(c => c.evidence.verifiedOn.length > 0 && holds(c.when, profile.traits))
+export function selectTransfer(recipe, profile, supports = () => false) {
+  const chosen = recipe.components.filter(c => c.evidence.verifiedOn.length > 0 && supports(c) && holds(c.when, profile.traits))
   const components = Object.assign({}, ...chosen.map(c => c.component))
   const body = { recipe: sha(JSON.stringify(recipe)), profile: sha(JSON.stringify(profile)), components, chosen: chosen.map(c => c.id) }
   return { ...body, digest: sha(JSON.stringify(body)), active: false }
@@ -58,11 +59,22 @@ function receiptsFor(model) {
   const dir = join(root, '.runtime/efficiency')
   if (!existsSync(dir)) return []
   return readdirSync(dir).filter(id => existsSync(join(dir, id, 'plan.json'))).flatMap(id => {
-    const plan = JSON.parse(readFileSync(join(dir, id, 'plan.json'), 'utf8'))
-    if (plan.model !== model || plan.partition !== 'heldIn' || plan.rehearsal) return []
-    return readFileSync(join(dir, id, 'receipts.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l))
-      .filter(r => r.planDigest === plan.planDigest && r.task)
+    const identity = JSON.parse(readFileSync(join(dir, id, 'plan.json'), 'utf8'))
+    // Scan metadata only until the partition and origin are allowed.
+    if (identity.model !== model || identity.partition !== 'heldIn' || identity.rehearsal) return []
+    return [...loadRound(join(dir, id), id).complete.values()]
   })
+}
+
+export function componentSupport(component, at = root) {
+  const ids = component.evidence.rounds
+  if (!Array.isArray(ids) || ids.length !== 3 || !ids.every(id => typeof id === 'string' && /^[a-z0-9-]{1,40}$/.test(id) && existsSync(join(at, '.runtime/efficiency', id, 'plan.json')))) return null
+  const proof = verdict(ids, at)
+  if (proof.verdict !== 'verified-efficiency-not-promoted' ||
+      !proof.rounds.every(r => JSON.stringify(r.change) === JSON.stringify(component.component))) return null
+  const model = loadRound(join(at, '.runtime/efficiency', ids[0]), ids[0]).plan.model
+  if (!component.evidence.verifiedOn.includes(model)) return null
+  return { model, planDigests: proof.rounds.map(r => r.planDigest) }
 }
 
 export function run([cmd, flag, alias]) {
@@ -78,9 +90,16 @@ export function run([cmd, flag, alias]) {
   }
   if (cmd === 'apply') {
     if (!existsSync(join(root, profilePath))) return { code: 1, result: { error: 'run profile first' } }
-    const selection = selectTransfer(recipe, readJson(profilePath))
-    writeFileSync(join(root, `alaira/recipes/${alias}/transfer-candidate.json`), JSON.stringify(selection, null, 2) + '\n')
-    return { code: 0, result: selection }
+    const source = new Map(recipe.components.map(c => [c.id, componentSupport(c)]))
+    const selection = selectTransfer(recipe, readJson(profilePath), c => {
+      const evidence = source.get(c.id)
+      return evidence !== null && evidence.model !== model
+    })
+    const provenance = Object.fromEntries(selection.chosen.map(id => [id, source.get(id)]))
+    const { digest: _selectionDigest, ...body } = selection
+    const frozen = { ...body, provenance, digest: sha(JSON.stringify({ ...body, provenance })) }
+    writeFileSync(join(root, `alaira/recipes/${alias}/transfer-candidate.json`), JSON.stringify(frozen, null, 2) + '\n')
+    return { code: 0, result: frozen }
   }
   if (cmd === 'verify') {
     const arms = Object.fromEntries(['base-vs-transfer', 'base-vs-reoptimized'].map(a => {

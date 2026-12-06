@@ -22,8 +22,9 @@ test('apply never selects a component without verified evidence, even if its con
 
 test('apply selects verified components whose trait condition holds, and only those', () => {
   const verified = { ...recipe, components: recipe.components.map(c => ({ ...c, evidence: { ...c.evidence, verifiedOn: ['stealth/tinsel-alpha'] } })) }
-  assert.deepEqual(selectTransfer(verified, profileFrom([row('pass', 60000, 6)], 'm')).chosen, ['context-boundary', 'read-tool-surface'])
-  assert.deepEqual(selectTransfer(verified, profileFrom([row('pass', 6000, 2)], 'm')).chosen, [])
+  assert.deepEqual(selectTransfer(verified, profileFrom([row('pass', 60000, 6)], 'm')).chosen, [], 'a declaration is not evidence')
+  assert.deepEqual(selectTransfer(verified, profileFrom([row('pass', 60000, 6)], 'm'), () => true).chosen, ['context-boundary', 'read-tool-surface'])
+  assert.deepEqual(selectTransfer(verified, profileFrom([row('pass', 6000, 2)], 'm'), () => true).chosen, [])
 })
 
 test('classification comes from the interaction of measured gains', () => {

@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url'
 export const HARNESS_COMPONENTS_PATH = 'userland/harness/components.json'
 export interface HarnessComponents { readonly contextBoundary?: true, readonly tools?: readonly string[] }
 const TOOL_SURFACE = ['glob', 'grep', 'read']
+const SDK_BUNDLED_SKILLS = fileURLToPath(new URL('../../../../packages/preset/agent-preset/skills', import.meta.url))
 const TOOL_SURFACE_PLUGIN = fileURLToPath(new URL('../../../hosts-patches/tool-surface.mjs', import.meta.url))
 
 /** Parse and canonicalize a components file. Throws on any unknown key or value. */
@@ -44,10 +45,13 @@ export function parseHarnessComponents(value: unknown): HarnessComponents {
 
 const componentsKey = (c: HarnessComponents) => JSON.stringify({ ...(c.contextBoundary ? { contextBoundary: true } : {}), ...(c.tools ? { tools: c.tools } : {}) })
 
-function componentRows(c: HarnessComponents): string[] {
+function componentRows(c: HarnessComponents, legacyBoundary = false): string[] {
   const rows: string[] = []
   if (c.contextBoundary) {
-    for (const id of ['agent-instructions', 'skill-filesystem']) rows.push(`- id: ${id}`, '  disabled: true')
+    rows.push('- id: agent-instructions', '  disabled: true')
+    if (legacyBoundary) rows.push('- id: skill-filesystem', '  disabled: true')
+    else rows.push('- id: skill-filesystem', '  config:', '    includeDefaultRoots: false',
+      '    customSkillDirs:', '      - ' + JSON.stringify(SDK_BUNDLED_SKILLS))
   }
   if (c.tools) {
     rows.push('- insert:', '    - id: alaira-tool-surface', `      name: ${JSON.stringify(TOOL_SURFACE_PLUGIN)}`, '      inject: [tools]',
@@ -108,6 +112,10 @@ export function collectProfilePersonaSuffix(): { add(path: string, bytes: Buffer
 
 /** Cordis patch text (YAML; scalars written as JSON strings, which YAML accepts). */
 export function profilePatchText(personaSuffix: string, raw: HarnessComponents = {}): string {
+  return renderProfilePatch(personaSuffix, raw, false)
+}
+
+function renderProfilePatch(personaSuffix: string, raw: HarnessComponents, legacyBoundary: boolean): string {
   const components = parseHarnessComponents(raw)
   const key = componentsKey(components)
   return [
@@ -118,7 +126,7 @@ export function profilePatchText(personaSuffix: string, raw: HarnessComponents =
     '  config:',
     `    personaPrefix: ${JSON.stringify(SDK_PERSONA_PREFIX)}`,
     `    personaSuffix: ${JSON.stringify(personaSuffix)}`,
-    ...componentRows(components),
+    ...componentRows(components, legacyBoundary),
     '',
   ].join('\n')
 }
@@ -147,7 +155,8 @@ export async function writeCanonicalProfilePatch(root: string, text: string, sig
   }
   // Equality with the regenerated text proves the patch holds nothing but the prompt and closed-list components.
   if (typeof suffix !== 'string' || suffix.includes('{{') || Buffer.byteLength(suffix) > MAX_SUFFIX_BYTES
-    || profilePatchText(suffix, components) !== text) reject()
+    || (renderProfilePatch(suffix, components, false) !== text &&
+      (!components.contextBoundary || renderProfilePatch(suffix, components, true) !== text))) reject()
   const target = join(root, 'profile.cordis.patch.yml')
   await writeFile(target, text, { flag: 'wx', mode: 0o400, signal })
   return target

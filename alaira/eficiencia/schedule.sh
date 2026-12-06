@@ -1,28 +1,28 @@
 #!/bin/sh
-# Run one efficiency round across quota windows with the configured key only. Waits for the next 00:01 UTC reset,
-# runs, and on a 429 pause (exit 75) retries once after 15 minutes; if that pauses again without new complete rows,
-# waits for the next reset. Stops when the round is complete or after 7 windows. Log: .runtime/efficiency/<id>.schedule.log
+# Preserve reset and retry windows. Nothing runs unless this script is explicitly started.
 id="$1"; [ -n "$id" ] || { echo "usage: schedule.sh <round-id>"; exit 2; }
 cd /c/ah/wt/mono || exit 2
 log=".runtime/efficiency/$id.schedule.log"; mkdir -p .runtime/efficiency
-rows() { n=$(grep -c '"status":"\(pass\|fail\)"' ".runtime/efficiency/$id/receipts.jsonl" 2>/dev/null); echo "${n:-0}"; }
-next_reset() { echo $(( $(date -u -d "tomorrow 00:01" +%s) - $(date -u +%s) )); }
+receipts=".runtime/efficiency/$id/receipts.jsonl"
+next_reset() { now=$(date -u +%s); reset=$(date -u -d 'today 00:01' +%s); [ "$now" -lt "$reset" ] || reset=$(date -u -d 'tomorrow 00:01' +%s); echo $((reset - now)); }
+retry_hint() { tail -1 "$receipts" 2>/dev/null | sed -n 's/.*"retryAfterSeconds":\([0-9][0-9]*\).*/\1/p'; }
+wait_for() {
+  seconds="$1"; hint=$(retry_hint)
+  if [ -n "$hint" ] && [ "$hint" -gt "$seconds" ]; then seconds="$hint"; fi
+  echo "$(date -u +%FT%TZ) wait $seconds seconds ($2)" >> "$log"
+  sleep "$seconds"
+}
+[ "${NOW:-0}" = 1 ] || wait_for "$(next_reset)" "daily reset"
 w=0
-[ "${NOW:-0}" = 1 ] || { s=$(next_reset); echo "$(date -u +%FT%TZ) wait ${s}s for reset" >> "$log"; sleep "$s"; }
-while [ $w -lt 7 ]; do
-  w=$((w+1)); before=$(rows)
-  echo "$(date -u +%FT%TZ) window $w start rows=$before" >> "$log"
+while [ "$w" -lt 7 ]; do
+  w=$((w+1))
   sh alaira/eficiencia/run-window.sh "$id" >> "$log" 2>&1; code=$?
-  echo "$(date -u +%FT%TZ) window $w exit=$code rows=$(rows)" >> "$log"
-  tail -1 ".runtime/efficiency/$id/receipts.jsonl" | grep -q '"terminal":"complete"' && { echo "round complete" >> "$log"; exit 0; }
-  if [ $code -eq 75 ] || [ $code -eq 0 ]; then
-    sleep "${RETRY_SECONDS:-900}"; before2=$(rows)
-    sh alaira/eficiencia/run-window.sh "$id" >> "$log" 2>&1; code=$?
-    echo "$(date -u +%FT%TZ) retry exit=$code rows=$(rows)" >> "$log"
-    tail -1 ".runtime/efficiency/$id/receipts.jsonl" | grep -q '"terminal":"complete"' && { echo "round complete" >> "$log"; exit 0; }
-    s=$(next_reset); echo "$(date -u +%FT%TZ) paused; wait ${s}s for reset" >> "$log"; sleep "$s"
-  else
-    echo "unexpected exit $code; stopping" >> "$log"; exit $code
-  fi
+  echo "$(date -u +%FT%TZ) invocation $w exit=$code" >> "$log"
+  case "$code" in
+    0) exit 0 ;;
+    74) wait_for 900 'transient limit' ;;
+    75) wait_for "$(next_reset)" 'daily limit' ;;
+    *) exit "$code" ;;
+  esac
 done
-echo "not complete after 7 windows" >> "$log"; exit 3
+exit 3

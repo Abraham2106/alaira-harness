@@ -44,6 +44,16 @@ test('validator refuses an injected plugin row, a forged header, or a widened to
 test('contextBoundary removes inherited context only and leaves the tool list alone', () => {
   const text = profilePatchText('p', { contextBoundary: true })
   assert.match(text, /- id: agent-instructions\n  disabled: true/)
-  assert.match(text, /- id: skill-filesystem\n  disabled: true/)
+  assert.match(text, /- id: skill-filesystem\n  config:\n    includeDefaultRoots: false/)
+  assert.match(text, /agent-preset(?:\/|\\\\)skills/)
+  assert.doesNotMatch(text, /- id: skill-filesystem\n  disabled: true/)
   assert.doesNotMatch(text, /tool-skill|alaira-tool-surface/)
+})
+
+test('canonical validator preserves the archived fully disabled boundary without generating it again', async () => {
+  const current = profilePatchText('p', { contextBoundary: true })
+  const archived = current.replace(/- id: skill-filesystem\n  config:\n    includeDefaultRoots: false\n    customSkillDirs:\n      - [^\n]+\n/,
+    '- id: skill-filesystem\n  disabled: true\n')
+  assert.notEqual(archived, current)
+  assert.equal(await readFile(await write(archived), 'utf8'), archived)
 })
