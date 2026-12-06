@@ -16,6 +16,10 @@ interface HostShadowApproval extends ShadowImageIdentity {
   readonly maxExecutions: number
 }
 
+export const KEYLESS_SHADOW_REQUEST = Object.freeze({
+  provider: 'alaira-keyless-fixture', model: 'fixture', maxTokens: 128,
+} as const)
+
 type Evaluator = TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort>
 const digest = /^[a-f0-9]{64}$/
 const imagePath = /^\/opt\/alaira\/[a-zA-Z0-9_@./-]+$/
@@ -47,9 +51,7 @@ export async function runKeylessShadow(
   const campaign = new CampaignEvaluator(catalog, evaluator, {
     read: async () => { throw new Error('keyless shadow: aggregate audit is not an authority') },
   }, { split, repetitions: 1, requireTaskPolicyAudit: true })
-  const result = await campaign.evaluateHeldPartitions(driver, {
-    provider: 'alaira-keyless-fixture', model: 'fixture', maxTokens: 128,
-  }, authority)
+  const result = await campaign.evaluateHeldPartitions(driver, KEYLESS_SHADOW_REQUEST, authority)
   if (result.policyAuditComplete !== true || result.totalViolations !== 0 || result.executions.required !== expected
     || result.executions.completed !== expected || result.executions.withinLimits !== expected
     || result.executions.errorOrUnsupported !== 0) {

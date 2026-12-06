@@ -59,7 +59,7 @@ jobs:
     if: >-
       github.event_name == 'pull_request'
       && github.event.pull_request.head.repo.full_name == github.repository
-      && github.head_ref == 'verify/r2-pin-private-model'
+      && (github.head_ref == 'verify/r2-pin-private-model' || github.head_ref == 'verify/r2-shadow-host-approval')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -92,8 +92,10 @@ jobs:
           tag="alaira-r2-private-ci:${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           trap 'rm -rf -- "$root"; "$ALAIRA_EVAL_DOCKER" --host "$endpoint" image rm "$tag" >/dev/null 2>&1 || true' EXIT
           bash alaira-core/test/hosts/stage-audited-private-model-image.sh "$root/context"
+          export ALAIRA_PRIVATE_MODEL_FIXTURE_POLICY_DIGEST="$(sha256sum "$root/context/sdk/audit.patch.yml" | cut -d' ' -f1)"
+          [[ "$ALAIRA_PRIVATE_MODEL_FIXTURE_POLICY_DIGEST" =~ ^[a-f0-9]{64}$ ]]
           "$ALAIRA_EVAL_DOCKER" --host "$endpoint" build --network=none --platform linux/amd64 \
             --build-arg "BASE_IMAGE=$ALAIRA_NODE_BASE" -t "$tag" "$root/context"
           export ALAIRA_PRIVATE_MODEL_FIXTURE_IMAGE="$("$ALAIRA_EVAL_DOCKER" --host "$endpoint" image inspect --format '{{.Id}}' "$tag")"
           [[ "$ALAIRA_PRIVATE_MODEL_FIXTURE_IMAGE" =~ ^sha256:[a-f0-9]{64}$ ]]
-          node --experimental-transform-types --no-warnings --test alaira-core/test/hosts/dsh-private-model-fixture.test.ts alaira-core/test/hosts/private-model-keyless-adapter.test.mjs alaira-core/test/launcher/keyless-shadow-admission.test.ts alaira-core/test/launcher/keyless-shadow-docker.test.ts
+          node --experimental-transform-types --no-warnings --test alaira-core/test/hosts/dsh-private-model-fixture.test.ts alaira-core/test/hosts/private-model-keyless-adapter.test.mjs alaira-core/test/launcher/keyless-shadow-admission.test.ts alaira-core/test/launcher/keyless-shadow-process.test.ts alaira-core/test/launcher/keyless-shadow-docker.test.ts
