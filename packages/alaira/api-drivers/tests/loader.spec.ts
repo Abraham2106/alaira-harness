@@ -10,6 +10,7 @@ import type { Agent } from '@deepseek-ai/dsh-agent'
 import LlmRuntime,{ type GenerateOptions, type LlmCallConfig, type StreamChunk } from '@deepseek-ai/dsh-llm'
 import * as PiAi from '@deepseek-ai/dsh-llm-pi-ai'
 import * as DeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
+import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
 import DriverRegistry,{ type DriverId } from '@deepseek-ai/dsh-alaira-kernel-contracts'
 import { DriverError } from '@deepseek-ai/dsh-alaira-kernel-contracts'
 import { deadline } from '@deepseek-ai/dsh-timeout'
@@ -84,6 +85,7 @@ async function setup(
   }
   const rows=[
     { id:'llm',name:'fixture-llm' },{ id:'drivers',name:'fixture-drivers' },
+    { id:'deepseek-auth',name:'fixture-deepseek-auth' },
     provider==='openrouter'?{ id:'pi-ai',name:'fixture-pi-ai',config:{ providers:{ openrouter:profile } } }
       :{ id:'deepseek',name:'fixture-deepseek',config:{ baseURL:profile.baseURL,apiKeyEnv:'ALAIRA_API_FIXTURE_KEY',
         models:[{ id:request.model,contextWindow:4096,maxTokens:32 }] } },
@@ -97,7 +99,7 @@ async function setup(
   await ctx.plugin(Loader)
   const modules=new Map<string,unknown>([
     ['fixture-llm',LlmRuntime],['fixture-drivers',DriverRegistry],['fixture-pi-ai',PiAi],['fixture-api',ApiDrivers],
-    ['fixture-deepseek',DeepSeek],
+    ['fixture-deepseek',DeepSeek],['fixture-deepseek-auth',DeepSeekAuth],
   ])
   const importer:ModuleLoaderV2={
     version:'v2',loadCache:new Map(),import:async(name)=>{
