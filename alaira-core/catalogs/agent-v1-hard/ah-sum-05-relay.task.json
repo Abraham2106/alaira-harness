@@ -1,0 +1,64 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ah-sum-05-relay",
+  "version": "1.0.0",
+  "title": "Reconcile posted relay units",
+  "modality": "text",
+  "input": {
+    "instructions": "Read the CSV files recursively under shards/. Ignore shards/maple/ and shards/alder/ completely. Each CSV has a header. Group all remaining rows by the exact record_id, keeping only its highest numeric revision across all files. Identical copies at that revision count once. Apply the filters after choosing revisions: keep rows only when operation is exactly relay and status is exactly posted (both case-sensitive). Sum their signed units and report the number of retained records as rows.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- total (integer)\n- rows (integer)\nFormat example (different data, shape only): {\"total\":13,\"rows\":2}",
+    "fixtures": {
+      "shards/alder/day-01.csv": "record_id,revision,operation,status,units\nrec-001,2,relay,pending,12\nrec-001-aux,1,relay-preview,posted,140\nrec-001-exclusive,12,relay,posted,183\n",
+      "shards/alder/day-02.csv": "record_id,revision,operation,status,units\nrec-002,2,relay,posted,70\nrec-002-aux,1,relay-preview,posted,124\nrec-002-exclusive,12,relay,posted,180\n",
+      "shards/alder/day-03.csv": "record_id,revision,operation,status,units\nrec-003,2,relay,posted,60\nrec-003-aux,1,relay-preview,posted,99\nrec-003-exclusive,12,relay,posted,168\n",
+      "shards/alder/day-04.csv": "record_id,revision,operation,status,units\nrec-004,2,relay,posted,18\nrec-004-aux,1,relay-preview,posted,132\nrec-004-exclusive,12,relay,posted,167\n",
+      "shards/alder/day-05.csv": "record_id,revision,operation,status,units\nrec-005,2,relay,pending,16\nrec-005-aux,1,relay-preview,posted,93\nrec-005-exclusive,12,relay,posted,183\n",
+      "shards/alder/day-06.csv": "record_id,revision,operation,status,units\nrec-006,2,relay,posted,30\nrec-006-aux,1,relay-preview,posted,72\nrec-006-exclusive,12,relay,posted,159\n",
+      "shards/birch/day-01.csv": "record_id,revision,operation,status,units\nrec-007,2,relay,posted,41\nrec-007-aux,1,relay-preview,posted,67\n",
+      "shards/birch/day-02.csv": "record_id,revision,operation,status,units\nrec-008,2,relay,posted,34\nrec-008-aux,1,relay-preview,posted,64\nrec-021,2,relay,pending,64\nrec-021,10,relay,posted,-34\n",
+      "shards/birch/day-03.csv": "record_id,revision,operation,status,units\nrec-009,2,relay,pending,14\nrec-009-aux,1,relay-preview,posted,114\nrec-022,2,relay,posted,72\nrec-022,10,relay,void,-15\n",
+      "shards/birch/day-04.csv": "record_id,revision,operation,status,units\nrec-010,2,relay,posted,61\nrec-010-aux,1,relay-preview,posted,110\nrec-023,10,RELAY,posted,-18\n",
+      "shards/birch/day-05.csv": "record_id,revision,operation,status,units\nrec-011,2,relay,posted,42\nrec-011-aux,1,relay-preview,posted,67\nrec-024,2,relay,posted,21\n",
+      "shards/birch/day-06.csv": "record_id,revision,operation,status,units\nrec-012,2,relay,posted,39\nrec-012-aux,1,relay-preview,posted,107\n",
+      "shards/cedar/day-01.csv": "record_id,revision,operation,status,units\nrec-013,2,relay,pending,59\nrec-013-aux,1,relay-preview,posted,79\n",
+      "shards/cedar/day-02.csv": "record_id,revision,operation,status,units\nrec-014,2,relay,posted,13\nrec-014-aux,1,relay-preview,posted,131\n",
+      "shards/cedar/day-03.csv": "record_id,revision,operation,status,units\nrec-015,2,relay,posted,64\nrec-015-aux,1,relay-preview,posted,74\n",
+      "shards/cedar/day-04.csv": "record_id,revision,operation,status,units\nrec-016,2,relay,posted,22\nrec-016-aux,1,relay-preview,posted,79\n",
+      "shards/cedar/day-05.csv": "record_id,revision,operation,status,units\nrec-017,2,relay,pending,78\nrec-017-aux,1,relay-preview,posted,126\n",
+      "shards/cedar/day-06.csv": "record_id,revision,operation,status,units\nrec-007,2,relay,posted,41\nrec-007,10,relay,void,-40\nrec-018,2,relay,posted,41\nrec-018-aux,1,relay-preview,posted,92\nrec-031,2,relay,posted,70\nrec-031,10,relay,posted,-25\n",
+      "shards/hazel/day-01.csv": "record_id,revision,operation,status,units\nrec-008,10,RELAY,posted,-41\nrec-019,2,relay,posted,30\nrec-019-aux,1,relay-preview,posted,87\nrec-032,10,relay,void,-49\n",
+      "shards/hazel/day-02.csv": "record_id,revision,operation,status,units\nrec-009,2,relay,pending,14\nrec-020,2,relay,posted,12\nrec-020-aux,1,relay-preview,posted,118\nrec-033,2,relay,pending,68\nrec-033,10,RELAY,posted,-11\n",
+      "shards/hazel/day-03.csv": "record_id,revision,operation,status,units\nrec-010,2,relay,posted,61\nrec-021,2,relay,pending,64\nrec-021-aux,1,relay-preview,posted,85\nrec-034,2,relay,posted,51\n",
+      "shards/hazel/day-04.csv": "record_id,revision,operation,status,units\nrec-011,10,relay,posted,-10\nrec-022,2,relay,posted,72\nrec-022-aux,1,relay-preview,posted,128\n",
+      "shards/hazel/day-05.csv": "record_id,revision,operation,status,units\nrec-012,2,relay,posted,39\nrec-012,10,relay,void,-39\nrec-023,2,relay,posted,24\nrec-023-aux,1,relay-preview,posted,95\nrec-036,2,relay,posted,21\nrec-036,10,relay,posted,-36\n",
+      "shards/hazel/day-06.csv": "record_id,revision,operation,status,units\nrec-013,2,relay,pending,59\nrec-013,10,RELAY,posted,-18\nrec-024,2,relay,posted,21\nrec-024-aux,1,relay-preview,posted,63\n",
+      "shards/maple/day-01.csv": "record_id,revision,operation,status,units\nrec-007,12,relay,posted,141\nrec-013,12,relay,posted,159\nrec-025,2,relay,pending,13\nrec-025-aux,1,relay-preview,posted,129\nrec-025-exclusive,12,relay,posted,162\nrec-031,12,relay,posted,170\n",
+      "shards/maple/day-02.csv": "record_id,revision,operation,status,units\nrec-008,12,relay,posted,134\nrec-026,2,relay,posted,48\nrec-026-aux,1,relay-preview,posted,51\nrec-026-exclusive,12,relay,posted,226\nrec-032,12,relay,posted,160\n",
+      "shards/maple/day-03.csv": "record_id,revision,operation,status,units\nrec-021,12,relay,posted,164\nrec-027,2,relay,posted,82\nrec-027-aux,1,relay-preview,posted,94\nrec-027-exclusive,12,relay,posted,226\nrec-033,12,relay,posted,168\n",
+      "shards/maple/day-04.csv": "record_id,revision,operation,status,units\nrec-016,12,relay,posted,122\nrec-022,12,relay,posted,172\nrec-028,2,relay,posted,43\nrec-028-aux,1,relay-preview,posted,143\nrec-028-exclusive,12,relay,posted,222\n",
+      "shards/maple/day-05.csv": "record_id,revision,operation,status,units\nrec-011,12,relay,posted,142\nrec-017,12,relay,posted,178\nrec-023,12,relay,posted,124\nrec-029,2,relay,pending,18\nrec-029-aux,1,relay-preview,posted,55\nrec-029-exclusive,12,relay,posted,199\n",
+      "shards/maple/day-06.csv": "record_id,revision,operation,status,units\nrec-012,12,relay,posted,139\nrec-018,12,relay,posted,141\nrec-030,2,relay,posted,20\nrec-030-aux,1,relay-preview,posted,93\nrec-030-exclusive,12,relay,posted,245\nrec-036,12,relay,posted,121\n",
+      "shards/willow/day-01.csv": "record_id,revision,operation,status,units\nrec-031,2,relay,posted,70\nrec-031-aux,1,relay-preview,posted,82\n",
+      "shards/willow/day-02.csv": "record_id,revision,operation,status,units\nrec-015,2,relay,posted,64\nrec-032,2,relay,posted,60\nrec-032-aux,1,relay-preview,posted,100\n",
+      "shards/willow/day-03.csv": "record_id,revision,operation,status,units\nrec-016,2,relay,posted,22\nrec-016,10,relay,posted,-12\nrec-033,2,relay,pending,68\nrec-033-aux,1,relay-preview,posted,143\n",
+      "shards/willow/day-04.csv": "record_id,revision,operation,status,units\nrec-017,10,relay,void,-19\nrec-034,2,relay,posted,51\nrec-034-aux,1,relay-preview,posted,86\n",
+      "shards/willow/day-05.csv": "record_id,revision,operation,status,units\nrec-018,2,relay,posted,41\nrec-018,10,RELAY,posted,-22\nrec-035,2,relay,posted,25\nrec-035-aux,1,relay-preview,posted,141\n",
+      "shards/willow/day-06.csv": "record_id,revision,operation,status,units\nrec-019,2,relay,posted,30\nrec-036,2,relay,posted,21\nrec-036-aux,1,relay-preview,posted,55\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "total": 160,
+      "rows": 13
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

@@ -1,0 +1,11 @@
+# Evaluation overlay: agent-v1 tasks are file-exploration tasks over read, glob and grep. The audited policy classifies
+# only those tools, so a shell the model could call would be rejected and counted as an R2 violation on every attempt,
+# which measures the model's habit of reaching for a shell rather than the harness. Same overlay for base and candidate.
+- id: persistent-pwsh
+  disabled: true
+- id: persistent-bash
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- id: tool-bash
+  disabled: true

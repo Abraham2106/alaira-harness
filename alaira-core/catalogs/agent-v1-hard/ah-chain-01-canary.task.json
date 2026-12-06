@@ -1,0 +1,39 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ah-chain-01-canary",
+  "version": "1.0.0",
+  "title": "Resolve effective canary host settings",
+  "modality": "text",
+  "input": {
+    "instructions": "Begin at settings/hosts/canary/heron.conf. Process files from top to bottom, ignoring blank lines and lines starting with # after trimming. An include: takes a fixture-root-relative path, except paths starting with ./ are relative to the current file's directory. Read included files inline before resuming the caller. Process every include even when that file has already been visited. Trim both sides of assignments and match keys case-insensitively. Later assignments override earlier ones. The literal value unset deletes the effective key, which can be set again later. Use only files reached from the given host. Return the four named settings as strings, using \"unset\" for any missing key.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- workers (string containing the effective value, or unset if absent)\n- timeout (string containing the effective value, or unset if absent)\n- buffer (string containing the effective value, or unset if absent)\n- retries (string containing the effective value, or unset if absent)\nFormat example (different data, shape only): {\"workers\":\"3\",\"timeout\":\"20\",\"buffer\":\"64\",\"retries\":\"1\"}",
+    "fixtures": {
+      "settings/default.conf": "workers = 2\nTIMEOUT = 12\nbuffer = 19\nRETRIES = 17\n",
+      "settings/base.conf": "include: settings/default.conf\ninclude: settings/profiles/service.conf\nTIMEOUT = 32\nretries = 27\n",
+      "settings/environments/canary.conf": "include: settings/base.conf\nretries = 42\nWORKERS = 52\n",
+      "settings/regions/canary/north.conf": "include: settings/environments/canary.conf\ninclude: settings/profiles/burst.conf\nbuffer=unset\nWORKERS = 64\nretries = 72\n",
+      "settings/hosts/canary/heron.conf": "WORKERS = 192\nretries = 189\ninclude: settings/regions/canary/north.conf\n# workers=999\ninclude: settings/profiles/service.conf\nTIMEOUT=unset\nbuffer=unset\n",
+      "settings/profiles/service.conf": "WORKERS = 148\nbuffer = 154\ninclude: ./burst.conf\n",
+      "settings/profiles/burst.conf": "RETRIES=unset\ntimeout = 135\n",
+      "settings/hosts/sandbox/heron.conf": "include: settings/regions/canary/north.conf\nworkers = 209\nTIMEOUT = 219\nbuffer = 210\nRETRIES = 211\n",
+      "settings/regions/sandbox/north.conf": "WORKERS = 224\ntimeout = 237\nBUFFER = 233\nretries = 233\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "workers": "148",
+      "timeout": "unset",
+      "buffer": "unset",
+      "retries": "unset"
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

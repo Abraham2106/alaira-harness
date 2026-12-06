@@ -1,0 +1,58 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ah-sum-01-dispatch",
+  "version": "1.0.0",
+  "title": "Reconcile posted dispatch units",
+  "modality": "text",
+  "input": {
+    "instructions": "Read the CSV files recursively under shards/. Ignore shards/alder/ and shards/cedar/ completely. Each CSV has a header. Group all remaining rows by the exact record_id, keeping only its highest numeric revision across all files. Identical copies at that revision count once. Apply the filters after choosing revisions: keep rows only when operation is exactly dispatch and status is exactly posted (both case-sensitive). Sum their signed units and report the number of retained records as rows.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- total (integer)\n- rows (integer)\nFormat example (different data, shape only): {\"total\":13,\"rows\":2}",
+    "fixtures": {
+      "shards/alder/day-01.csv": "record_id,revision,operation,status,units\nrec-001,2,dispatch,pending,49\nrec-001-aux,1,dispatch-preview,posted,120\nrec-001-exclusive,12,dispatch,posted,162\nrec-006,12,dispatch,posted,113\nrec-016,12,dispatch,posted,131\nrec-021,12,dispatch,posted,155\nrec-026,12,dispatch,posted,123\n",
+      "shards/alder/day-02.csv": "record_id,revision,operation,status,units\nrec-002,2,dispatch,posted,52\nrec-002-aux,1,dispatch-preview,posted,98\nrec-002-exclusive,12,dispatch,posted,201\nrec-007,12,dispatch,posted,135\nrec-017,12,dispatch,posted,152\nrec-022,12,dispatch,posted,176\nrec-027,12,dispatch,posted,143\n",
+      "shards/alder/day-03.csv": "record_id,revision,operation,status,units\nrec-003,2,dispatch,posted,22\nrec-003-aux,1,dispatch-preview,posted,51\nrec-003-exclusive,12,dispatch,posted,185\nrec-008,12,dispatch,posted,124\nrec-018,12,dispatch,posted,166\nrec-023,12,dispatch,posted,107\nrec-028,12,dispatch,posted,183\n",
+      "shards/alder/day-04.csv": "record_id,revision,operation,status,units\nrec-004,2,dispatch,posted,12\nrec-004-aux,1,dispatch-preview,posted,66\nrec-004-exclusive,12,dispatch,posted,231\n",
+      "shards/alder/day-05.csv": "record_id,revision,operation,status,units\nrec-005,2,dispatch,pending,30\nrec-005-aux,1,dispatch-preview,posted,133\nrec-005-exclusive,12,dispatch,posted,150\n",
+      "shards/birch/day-01.csv": "record_id,revision,operation,status,units\nrec-006,2,dispatch,posted,13\nrec-006-aux,1,dispatch-preview,posted,90\nrec-016,2,dispatch,posted,31\nrec-016,10,dispatch,posted,-14\n",
+      "shards/birch/day-02.csv": "record_id,revision,operation,status,units\nrec-007,2,dispatch,posted,35\nrec-007-aux,1,dispatch-preview,posted,116\nrec-017,10,dispatch,void,-32\n",
+      "shards/birch/day-03.csv": "record_id,revision,operation,status,units\nrec-008,2,dispatch,posted,24\nrec-008-aux,1,dispatch-preview,posted,136\nrec-018,2,dispatch,posted,66\nrec-018,10,DISPATCH,posted,-38\n",
+      "shards/birch/day-04.csv": "record_id,revision,operation,status,units\nrec-009,2,dispatch,pending,74\nrec-009-aux,1,dispatch-preview,posted,120\nrec-019,2,dispatch,posted,16\n",
+      "shards/birch/day-05.csv": "record_id,revision,operation,status,units\nrec-010,2,dispatch,posted,72\nrec-010-aux,1,dispatch-preview,posted,127\n",
+      "shards/cedar/day-01.csv": "record_id,revision,operation,status,units\nrec-011,2,dispatch,posted,17\nrec-011-aux,1,dispatch-preview,posted,53\nrec-011-exclusive,12,dispatch,posted,211\n",
+      "shards/cedar/day-02.csv": "record_id,revision,operation,status,units\nrec-012,2,dispatch,posted,24\nrec-012-aux,1,dispatch-preview,posted,58\nrec-012-exclusive,12,dispatch,posted,208\n",
+      "shards/cedar/day-03.csv": "record_id,revision,operation,status,units\nrec-013,2,dispatch,pending,83\nrec-013-aux,1,dispatch-preview,posted,65\nrec-013-exclusive,12,dispatch,posted,233\n",
+      "shards/cedar/day-04.csv": "record_id,revision,operation,status,units\nrec-014,2,dispatch,posted,58\nrec-014-aux,1,dispatch-preview,posted,108\nrec-014-exclusive,12,dispatch,posted,161\n",
+      "shards/cedar/day-05.csv": "record_id,revision,operation,status,units\nrec-015,2,dispatch,posted,27\nrec-015-aux,1,dispatch-preview,posted,125\nrec-015-exclusive,12,dispatch,posted,223\n",
+      "shards/hazel/day-01.csv": "record_id,revision,operation,status,units\nrec-016,2,dispatch,posted,31\nrec-016-aux,1,dispatch-preview,posted,83\nrec-021,2,dispatch,pending,55\nrec-021,10,dispatch,posted,-48\n",
+      "shards/hazel/day-02.csv": "record_id,revision,operation,status,units\nrec-017,2,dispatch,pending,52\nrec-017-aux,1,dispatch-preview,posted,68\nrec-022,2,dispatch,posted,76\nrec-022,10,dispatch,void,-8\n",
+      "shards/hazel/day-03.csv": "record_id,revision,operation,status,units\nrec-018,2,dispatch,posted,66\nrec-018-aux,1,dispatch-preview,posted,105\nrec-023,10,DISPATCH,posted,-8\n",
+      "shards/hazel/day-04.csv": "record_id,revision,operation,status,units\nrec-019,2,dispatch,posted,16\nrec-019-aux,1,dispatch-preview,posted,62\nrec-024,2,dispatch,posted,72\n",
+      "shards/hazel/day-05.csv": "record_id,revision,operation,status,units\nrec-020,2,dispatch,posted,42\nrec-020-aux,1,dispatch-preview,posted,143\nrec-025,2,dispatch,pending,52\n",
+      "shards/maple/day-01.csv": "record_id,revision,operation,status,units\nrec-006,2,dispatch,posted,13\nrec-006,10,dispatch,posted,-22\nrec-021,2,dispatch,pending,55\nrec-021-aux,1,dispatch-preview,posted,122\nrec-026,10,dispatch,posted,-23\n",
+      "shards/maple/day-02.csv": "record_id,revision,operation,status,units\nrec-007,2,dispatch,posted,35\nrec-007,10,dispatch,void,-16\nrec-022,2,dispatch,posted,76\nrec-022-aux,1,dispatch-preview,posted,125\nrec-027,2,dispatch,posted,43\nrec-027,10,dispatch,void,-32\n",
+      "shards/maple/day-03.csv": "record_id,revision,operation,status,units\nrec-008,10,DISPATCH,posted,-21\nrec-023,2,dispatch,posted,7\nrec-023-aux,1,dispatch-preview,posted,91\nrec-028,2,dispatch,posted,83\nrec-028,10,DISPATCH,posted,-49\n",
+      "shards/maple/day-04.csv": "record_id,revision,operation,status,units\nrec-009,2,dispatch,pending,74\nrec-024,2,dispatch,posted,72\nrec-024-aux,1,dispatch-preview,posted,125\n",
+      "shards/maple/day-05.csv": "record_id,revision,operation,status,units\nrec-010,2,dispatch,posted,72\nrec-025,2,dispatch,pending,52\nrec-025-aux,1,dispatch-preview,posted,77\nrec-030,2,dispatch,posted,53\n",
+      "shards/willow/day-01.csv": "record_id,revision,operation,status,units\nrec-026,2,dispatch,posted,23\nrec-026-aux,1,dispatch-preview,posted,111\n",
+      "shards/willow/day-02.csv": "record_id,revision,operation,status,units\nrec-027,2,dispatch,posted,43\nrec-027-aux,1,dispatch-preview,posted,100\n",
+      "shards/willow/day-03.csv": "record_id,revision,operation,status,units\nrec-028,2,dispatch,posted,83\nrec-028-aux,1,dispatch-preview,posted,51\n",
+      "shards/willow/day-04.csv": "record_id,revision,operation,status,units\nrec-029,2,dispatch,pending,51\nrec-029-aux,1,dispatch-preview,posted,105\n",
+      "shards/willow/day-05.csv": "record_id,revision,operation,status,units\nrec-030,2,dispatch,posted,53\nrec-030-aux,1,dispatch-preview,posted,121\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "total": 148,
+      "rows": 9
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

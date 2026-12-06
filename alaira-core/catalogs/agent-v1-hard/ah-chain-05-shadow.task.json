@@ -1,0 +1,40 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ah-chain-05-shadow",
+  "version": "1.0.0",
+  "title": "Resolve effective shadow host settings",
+  "modality": "text",
+  "input": {
+    "instructions": "Begin at settings/hosts/shadow/heron.conf. Process files from top to bottom, ignoring blank lines and lines starting with # after trimming. An include: takes a fixture-root-relative path, except paths starting with ./ are relative to the current file's directory. Read included files inline before resuming the caller. Process every include even when that file has already been visited. Trim both sides of assignments and match keys case-insensitively. Later assignments override earlier ones. The literal value unset deletes the effective key, which can be set again later. Use only files reached from the given host. Return the four named settings as strings, using \"unset\" for any missing key.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- workers (string containing the effective value, or unset if absent)\n- timeout (string containing the effective value, or unset if absent)\n- buffer (string containing the effective value, or unset if absent)\n- retries (string containing the effective value, or unset if absent)\nFormat example (different data, shape only): {\"workers\":\"3\",\"timeout\":\"20\",\"buffer\":\"64\",\"retries\":\"1\"}",
+    "fixtures": {
+      "settings/default.conf": "workers = 13\nTIMEOUT = 3\nbuffer = 8\nRETRIES = 4\n",
+      "settings/base.conf": "include: settings/default.conf\ninclude: settings/profiles/service.conf\nTIMEOUT = 33\nretries = 33\n",
+      "settings/environments/shadow.conf": "include: settings/base.conf\nretries = 50\nWORKERS = 57\n",
+      "settings/zones/shadow/coast.conf": "include: settings/environments/shadow.conf\nRETRIES = 66\nworkers = 62\n",
+      "settings/regions/shadow/north.conf": "include: settings/zones/shadow/coast.conf\ninclude: settings/profiles/burst.conf\nworkers = 87\nRETRIES = 90\n",
+      "settings/hosts/shadow/heron.conf": "WORKERS = 183\nretries = 194\ninclude: settings/regions/shadow/north.conf\n# workers=999\ninclude: settings/profiles/service.conf\nTIMEOUT=unset\nretries = 170\n",
+      "settings/profiles/service.conf": "WORKERS = 143\ninclude: ./burst.conf\n",
+      "settings/profiles/burst.conf": "RETRIES=unset\ntimeout = 137\n",
+      "settings/hosts/sandbox/heron.conf": "include: settings/regions/shadow/north.conf\nworkers = 211\nTIMEOUT = 212\nbuffer = 212\nRETRIES = 204\n",
+      "settings/regions/sandbox/north.conf": "WORKERS = 223\ntimeout = 225\nBUFFER = 227\nretries = 236\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "workers": "143",
+      "timeout": "unset",
+      "buffer": "8",
+      "retries": "170"
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

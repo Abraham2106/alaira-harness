@@ -1,0 +1,58 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ah-time-05-restore",
+  "version": "1.0.0",
+  "title": "Reconstruct completed restore runs in UTC",
+  "modality": "text",
+  "input": {
+    "instructions": "Read all .log files recursively under logs/. Every line has four pipe-separated fields in this order: timestamp, operation, event, run_id. Match operation exactly to restore and use only start and end events. Join by exact run_id across files after filtering. Ignore ids without both endpoints. Interpret the numeric offsets as written and slash-separated dates as year/month/day. Do not infer chronology from file order or local clock readings. Report the number of complete runs, the latest end among those runs in UTC at whole-second precision with a trailing Z, and the id and elapsed seconds of the longest complete run. If durations tie for longest, use the lexicographically smallest id.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- completed (integer)\n- latestEndUtc (UTC string YYYY-MM-DDTHH:mm:ssZ)\n- longestId (string)\n- longestSeconds (integer)\nFormat example (different data, shape only): {\"completed\":1,\"latestEndUtc\":\"2031-01-01T00:00:01Z\",\"longestId\":\"run-xyz\",\"longestSeconds\":1}",
+    "fixtures": {
+      "logs/relay/stream-01.log": "2030-06-01 04:35:15 +02:00|restore|end|run-22\n2030-06-01 15:55:07 +02:00|restore|heartbeat|run-01\n2030-06-01T01:25:07Z|restore|start|run-01\n",
+      "logs/store/stream-02.log": "2030/05/31 20:12:17-05:00|restore|end|run-23\n2030/06/01 07:57:45-05:00|restore|heartbeat|run-02\n2030-06-01 02:27:45 +02:00|restore|start|run-02\n",
+      "logs/worker/stream-03.log": "2030-05-31T23:53:26Z|restore|end|run-24\n2030-06-01T14:36:05Z|restore|heartbeat|run-03\n2030/05/31 21:06:05-05:00|restore|start|run-03\n",
+      "logs/relay/stream-04.log": "2030-06-01 01:29:02 +02:00|restore|end|run-25\n2030-06-01 13:59:38 +02:00|restore|heartbeat|run-04\n2030-05-31T23:29:38Z|restore|start|run-04\n",
+      "logs/store/stream-05.log": "2030/05/31 23:05:27-05:00|restore-preview|end|run-26\n2030/06/01 06:03:12-05:00|restore|heartbeat|run-05\n2030-06-01 00:33:12 +02:00|restore|start|run-05\n",
+      "logs/worker/stream-06.log": "2030-06-01T00:21:01Z|restore|end|run-27\n2030-06-01T12:41:52Z|restore|heartbeat|run-06\n2030/05/31 19:11:52-05:00|restore|start|run-06\n",
+      "logs/relay/stream-07.log": "2030-06-01 12:00:00 +02:00|restore|end|run-28\n2030-06-01 13:49:29 +02:00|restore|heartbeat|run-07\n2030-05-31T23:19:29Z|restore|start|run-07\n",
+      "logs/store/stream-08.log": "2030/06/01 08:45:31-05:00|restore|heartbeat|run-08\n2030-06-01 03:15:31 +02:00|restore|start|run-08\n2030-06-01 07:35:07 +02:00|restore-preview|end|run-01\n",
+      "logs/worker/stream-09.log": "2030-06-01T13:08:01Z|restore|heartbeat|run-09\n2030/05/31 19:38:01-05:00|restore|start|run-09\n2030/05/31 21:50:42-05:00|restore|end|run-02\n",
+      "logs/relay/stream-10.log": "2030-06-01 13:17:29 +02:00|restore|heartbeat|run-10\n2030-05-31T22:47:29Z|restore|start|run-10\n2030-06-01T02:31:05Z|restore|end|run-03\n",
+      "logs/store/stream-11.log": "2030/06/01 06:48:22-05:00|restore|heartbeat|run-11\n2030-06-01 01:18:22 +02:00|restore|start|run-11\n2030-06-01 01:34:40 +02:00|restore|end|run-04\n",
+      "logs/worker/stream-12.log": "2030-06-01T13:50:56Z|restore|heartbeat|run-12\n2030/05/31 20:20:56-05:00|restore|start|run-12\n2030/05/31 17:52:33-05:00|restore|end|run-05\n",
+      "logs/relay/stream-13.log": "2030-06-01 15:29:46 +02:00|restore|heartbeat|run-13\n2030-06-01T00:59:46Z|restore|start|run-13\n2030-06-01T04:21:52Z|restore-preview|end|run-06\n",
+      "logs/store/stream-14.log": "2030/06/01 07:57:05-05:00|restore|heartbeat|run-14\n2030-06-01 02:27:05 +02:00|restore|start|run-14\n2030-06-01 03:42:26 +02:00|restore|end|run-07\n",
+      "logs/worker/stream-15.log": "2030-06-01T12:43:34Z|restore|heartbeat|run-15\n2030/05/31 19:13:34-05:00|restore|start|run-15\n2030/05/31 21:25:21-05:00|restore|end|run-08\n",
+      "logs/relay/stream-16.log": "2030-06-01 15:42:14 +02:00|restore|heartbeat|run-16\n2030-06-01T01:12:14Z|restore|start|run-16\n2030-06-01T02:03:00Z|restore|end|run-09\n",
+      "logs/store/stream-17.log": "2030/06/01 06:43:20-05:00|restore|heartbeat|run-17\n2030-06-01 01:13:20 +02:00|restore|start|run-17\n2030-06-01 00:52:25 +02:00|restore|end|run-10\n",
+      "logs/worker/stream-18.log": "2030-06-01T13:31:02Z|restore|heartbeat|run-18\n2030/05/31 20:01:02-05:00|restore|start|run-18\n2030/05/31 22:28:22-05:00|restore-preview|end|run-11\n",
+      "logs/relay/stream-19.log": "2030-06-01 14:05:44 +02:00|restore|heartbeat|run-19\n2030-05-31T23:35:44Z|restore|start|run-19\n2030-06-01T01:22:54Z|restore|end|run-12\n",
+      "logs/store/stream-20.log": "2030/06/01 08:34:36-05:00|restore|heartbeat|run-20\n2030-06-01 03:04:36 +02:00|restore|start|run-20\n2030-06-01 03:30:03 +02:00|restore|end|run-13\n",
+      "logs/worker/stream-21.log": "2030-06-01T14:19:17Z|restore|heartbeat|run-21\n2030/05/31 20:49:17-05:00|restore|start|run-21\n2030/05/31 20:22:46-05:00|restore|end|run-14\n",
+      "logs/relay/stream-22.log": "2030-06-01 16:27:41 +02:00|restore|heartbeat|run-22\n2030-06-01T01:57:41Z|restore|start|run-22\n2030-06-01T01:02:47Z|restore|end|run-15\n",
+      "logs/store/stream-23.log": "2030/06/01 07:51:15-05:00|restore|heartbeat|run-23\n2030-06-01 02:21:15 +02:00|restore|start|run-23\n2030-06-01 07:22:14 +02:00|restore-preview|end|run-16\n",
+      "logs/worker/stream-24.log": "2030-06-01T11:39:39Z|restore|heartbeat|run-24\n2030/05/31 18:09:39-05:00|restore|start|run-24\n2030/05/31 19:16:15-05:00|restore|end|run-17\n",
+      "logs/relay/stream-25.log": "2030-06-01 13:13:40 +02:00|restore|heartbeat|run-25\n2030-05-31T22:43:40Z|restore|start|run-25\n2030-06-01T01:22:54Z|restore|end|run-18\n",
+      "logs/store/stream-26.log": "2030/06/01 07:25:27-05:00|restore|heartbeat|run-26\n2030-06-01 01:55:27 +02:00|restore|start|run-26\n2030-06-01 02:35:26 +02:00|restore|end|run-19\n",
+      "logs/worker/stream-27.log": "2030-06-01T11:39:48Z|restore|heartbeat|run-27\n2030/05/31 18:09:48-05:00|restore|start|run-27\n2030/05/31 20:18:31-05:00|restore|end|run-20\n",
+      "logs/relay/stream-28.log": "2030-06-01 15:53:10 +02:00|restore|heartbeat|run-28\n2030-06-01T05:59:17Z|restore-preview|end|run-21\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "completed": 21,
+      "latestEndUtc": "2030-06-01T02:50:42Z",
+      "longestId": "run-02",
+      "longestSeconds": 8577
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}

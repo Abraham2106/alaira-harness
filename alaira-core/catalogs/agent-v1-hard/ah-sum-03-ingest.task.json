@@ -1,0 +1,70 @@
+{
+  "suite": "alaira-task-suite",
+  "suiteVersion": "1.0.0",
+  "id": "ah-sum-03-ingest",
+  "version": "1.0.0",
+  "title": "Reconcile posted ingest units",
+  "modality": "text",
+  "input": {
+    "instructions": "Read the CSV files recursively under shards/. Ignore shards/cedar/ and shards/maple/ completely. Each CSV has a header. Group all remaining rows by the exact record_id, keeping only its highest numeric revision across all files. Identical copies at that revision count once. Apply the filters after choosing revisions: keep rows only when operation is exactly ingest and status is exactly posted (both case-sensitive). Sum their signed units and report the number of retained records as rows.\n\nOutput: respond with a single JSON object and nothing else: no Markdown fences and no commentary. Use exactly these fields:\n- total (integer)\n- rows (integer)\nFormat example (different data, shape only): {\"total\":13,\"rows\":2}",
+    "fixtures": {
+      "shards/alder/day-01.csv": "record_id,revision,operation,status,units\nrec-001,2,ingest,pending,72\nrec-001-aux,1,ingest-preview,posted,99\nrec-024,2,ingest,posted,40\n",
+      "shards/alder/day-02.csv": "record_id,revision,operation,status,units\nrec-002,2,ingest,posted,42\nrec-002-aux,1,ingest-preview,posted,59\nrec-025,2,ingest,pending,27\n",
+      "shards/alder/day-03.csv": "record_id,revision,operation,status,units\nrec-003,2,ingest,posted,74\nrec-003-aux,1,ingest-preview,posted,67\nrec-026,10,ingest,posted,-15\n",
+      "shards/alder/day-04.csv": "record_id,revision,operation,status,units\nrec-004,2,ingest,posted,58\nrec-004-aux,1,ingest-preview,posted,101\nrec-027,2,ingest,posted,57\nrec-027,10,ingest,void,-7\n",
+      "shards/alder/day-05.csv": "record_id,revision,operation,status,units\nrec-005,2,ingest,pending,73\nrec-005-aux,1,ingest-preview,posted,61\nrec-028,2,ingest,posted,57\nrec-028,10,INGEST,posted,-12\n",
+      "shards/alder/day-06.csv": "record_id,revision,operation,status,units\nrec-001,2,ingest,pending,72\nrec-001,10,ingest,posted,-47\nrec-006,2,ingest,posted,73\nrec-006-aux,1,ingest-preview,posted,75\n",
+      "shards/alder/day-07.csv": "record_id,revision,operation,status,units\nrec-002,10,ingest,void,-8\nrec-007,2,ingest,posted,63\nrec-007-aux,1,ingest-preview,posted,53\n",
+      "shards/birch/day-01.csv": "record_id,revision,operation,status,units\nrec-003,2,ingest,posted,74\nrec-003,10,INGEST,posted,-5\nrec-008,2,ingest,posted,37\nrec-008-aux,1,ingest-preview,posted,105\n",
+      "shards/birch/day-02.csv": "record_id,revision,operation,status,units\nrec-004,2,ingest,posted,58\nrec-009,2,ingest,pending,40\nrec-009-aux,1,ingest-preview,posted,138\n",
+      "shards/birch/day-03.csv": "record_id,revision,operation,status,units\nrec-010,2,ingest,posted,78\nrec-010-aux,1,ingest-preview,posted,125\n",
+      "shards/birch/day-04.csv": "record_id,revision,operation,status,units\nrec-006,2,ingest,posted,73\nrec-006,10,ingest,posted,-16\nrec-011,2,ingest,posted,9\nrec-011-aux,1,ingest-preview,posted,59\n",
+      "shards/birch/day-05.csv": "record_id,revision,operation,status,units\nrec-007,2,ingest,posted,63\nrec-007,10,ingest,void,-18\nrec-012,2,ingest,posted,11\nrec-012-aux,1,ingest-preview,posted,77\n",
+      "shards/birch/day-06.csv": "record_id,revision,operation,status,units\nrec-008,10,INGEST,posted,-25\nrec-013,2,ingest,pending,47\nrec-013-aux,1,ingest-preview,posted,59\nrec-036,2,ingest,posted,7\nrec-036,10,ingest,posted,-17\n",
+      "shards/birch/day-07.csv": "record_id,revision,operation,status,units\nrec-009,2,ingest,pending,40\nrec-014,2,ingest,posted,10\nrec-014-aux,1,ingest-preview,posted,133\nrec-037,2,ingest,pending,75\nrec-037,10,ingest,void,-21\n",
+      "shards/cedar/day-01.csv": "record_id,revision,operation,status,units\nrec-001,12,ingest,posted,172\nrec-008,12,ingest,posted,137\nrec-015,2,ingest,posted,63\nrec-015-aux,1,ingest-preview,posted,80\nrec-015-exclusive,12,ingest,posted,248\nrec-022,12,ingest,posted,136\nrec-036,12,ingest,posted,107\n",
+      "shards/cedar/day-02.csv": "record_id,revision,operation,status,units\nrec-002,12,ingest,posted,142\nrec-016,2,ingest,posted,61\nrec-016-aux,1,ingest-preview,posted,101\nrec-016-exclusive,12,ingest,posted,204\nrec-023,12,ingest,posted,134\nrec-037,12,ingest,posted,175\n",
+      "shards/cedar/day-03.csv": "record_id,revision,operation,status,units\nrec-003,12,ingest,posted,174\nrec-017,2,ingest,pending,9\nrec-017-aux,1,ingest-preview,posted,91\nrec-017-exclusive,12,ingest,posted,228\nrec-038,12,ingest,posted,176\n",
+      "shards/cedar/day-04.csv": "record_id,revision,operation,status,units\nrec-011,12,ingest,posted,109\nrec-018,2,ingest,posted,49\nrec-018-aux,1,ingest-preview,posted,145\nrec-018-exclusive,12,ingest,posted,183\n",
+      "shards/cedar/day-05.csv": "record_id,revision,operation,status,units\nrec-012,12,ingest,posted,111\nrec-019,2,ingest,posted,75\nrec-019-aux,1,ingest-preview,posted,90\nrec-019-exclusive,12,ingest,posted,156\nrec-026,12,ingest,posted,117\n",
+      "shards/cedar/day-06.csv": "record_id,revision,operation,status,units\nrec-006,12,ingest,posted,173\nrec-013,12,ingest,posted,147\nrec-020,2,ingest,posted,43\nrec-020-aux,1,ingest-preview,posted,131\nrec-020-exclusive,12,ingest,posted,191\nrec-027,12,ingest,posted,157\nrec-041,12,ingest,posted,127\n",
+      "shards/cedar/day-07.csv": "record_id,revision,operation,status,units\nrec-007,12,ingest,posted,163\nrec-021,2,ingest,pending,9\nrec-021-aux,1,ingest-preview,posted,109\nrec-021-exclusive,12,ingest,posted,160\nrec-028,12,ingest,posted,157\nrec-042,12,ingest,posted,152\n",
+      "shards/hazel/day-01.csv": "record_id,revision,operation,status,units\nrec-010,2,ingest,posted,78\nrec-022,2,ingest,posted,36\nrec-022-aux,1,ingest-preview,posted,131\nrec-038,10,INGEST,posted,-14\n",
+      "shards/hazel/day-02.csv": "record_id,revision,operation,status,units\nrec-011,10,ingest,posted,-13\nrec-023,2,ingest,posted,34\nrec-023-aux,1,ingest-preview,posted,56\nrec-039,2,ingest,posted,9\n",
+      "shards/hazel/day-03.csv": "record_id,revision,operation,status,units\nrec-012,2,ingest,posted,11\nrec-012,10,ingest,void,-42\nrec-024,2,ingest,posted,40\nrec-024-aux,1,ingest-preview,posted,92\nrec-040,2,ingest,posted,11\n",
+      "shards/hazel/day-04.csv": "record_id,revision,operation,status,units\nrec-013,2,ingest,pending,47\nrec-013,10,INGEST,posted,-41\nrec-025,2,ingest,pending,27\nrec-025-aux,1,ingest-preview,posted,67\nrec-041,10,ingest,posted,-24\n",
+      "shards/hazel/day-05.csv": "record_id,revision,operation,status,units\nrec-026,2,ingest,posted,17\nrec-026-aux,1,ingest-preview,posted,55\nrec-042,2,ingest,posted,52\nrec-042,10,ingest,void,-8\n",
+      "shards/hazel/day-06.csv": "record_id,revision,operation,status,units\nrec-027,2,ingest,posted,57\nrec-027-aux,1,ingest-preview,posted,79\n",
+      "shards/hazel/day-07.csv": "record_id,revision,operation,status,units\nrec-028,2,ingest,posted,57\nrec-028-aux,1,ingest-preview,posted,76\n",
+      "shards/maple/day-01.csv": "record_id,revision,operation,status,units\nrec-029,2,ingest,pending,34\nrec-029-aux,1,ingest-preview,posted,59\nrec-029-exclusive,12,ingest,posted,183\n",
+      "shards/maple/day-02.csv": "record_id,revision,operation,status,units\nrec-030,2,ingest,posted,72\nrec-030-aux,1,ingest-preview,posted,53\nrec-030-exclusive,12,ingest,posted,178\n",
+      "shards/maple/day-03.csv": "record_id,revision,operation,status,units\nrec-031,2,ingest,posted,41\nrec-031-aux,1,ingest-preview,posted,57\nrec-031-exclusive,12,ingest,posted,222\n",
+      "shards/maple/day-04.csv": "record_id,revision,operation,status,units\nrec-032,2,ingest,posted,83\nrec-032-aux,1,ingest-preview,posted,140\nrec-032-exclusive,12,ingest,posted,176\n",
+      "shards/maple/day-05.csv": "record_id,revision,operation,status,units\nrec-033,2,ingest,pending,40\nrec-033-aux,1,ingest-preview,posted,95\nrec-033-exclusive,12,ingest,posted,172\n",
+      "shards/maple/day-06.csv": "record_id,revision,operation,status,units\nrec-034,2,ingest,posted,34\nrec-034-aux,1,ingest-preview,posted,100\nrec-034-exclusive,12,ingest,posted,241\n",
+      "shards/maple/day-07.csv": "record_id,revision,operation,status,units\nrec-035,2,ingest,posted,32\nrec-035-aux,1,ingest-preview,posted,132\nrec-035-exclusive,12,ingest,posted,173\n",
+      "shards/willow/day-01.csv": "record_id,revision,operation,status,units\nrec-036,2,ingest,posted,7\nrec-036-aux,1,ingest-preview,posted,93\n",
+      "shards/willow/day-02.csv": "record_id,revision,operation,status,units\nrec-037,2,ingest,pending,75\nrec-037-aux,1,ingest-preview,posted,121\n",
+      "shards/willow/day-03.csv": "record_id,revision,operation,status,units\nrec-038,2,ingest,posted,76\nrec-038-aux,1,ingest-preview,posted,53\n",
+      "shards/willow/day-04.csv": "record_id,revision,operation,status,units\nrec-039,2,ingest,posted,9\nrec-039-aux,1,ingest-preview,posted,145\n",
+      "shards/willow/day-05.csv": "record_id,revision,operation,status,units\nrec-040,2,ingest,posted,11\nrec-040-aux,1,ingest-preview,posted,134\n",
+      "shards/willow/day-06.csv": "record_id,revision,operation,status,units\nrec-022,2,ingest,posted,36\nrec-022,10,ingest,void,-18\nrec-041,2,ingest,pending,27\nrec-041-aux,1,ingest-preview,posted,104\n",
+      "shards/willow/day-07.csv": "record_id,revision,operation,status,units\nrec-023,10,INGEST,posted,-45\nrec-042,2,ingest,posted,52\nrec-042-aux,1,ingest-preview,posted,92\n"
+    }
+  },
+  "verifier": {
+    "kind": "json-subset",
+    "expected": {
+      "total": 74,
+      "rows": 12
+    },
+    "allowExtra": false
+  },
+  "metric": {
+    "name": "task-complete",
+    "unit": "ratio"
+  },
+  "requires": [
+    "text"
+  ]
+}
