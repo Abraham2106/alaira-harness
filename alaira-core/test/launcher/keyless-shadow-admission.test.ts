@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict'
+import { generateKeyPairSync, sign } from 'node:crypto'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { loadTaskCatalog } from '../../src/tasks/catalog.ts'
 import { splitTaskCatalog } from '../../src/tasks/partitions.ts'
 import type { TaskPolicyAudit } from '../../src/tasks/ports.ts'
 import { ScriptedTaskEvaluator } from '../contracts/doubles.ts'
-import { runKeylessShadow } from './keyless-shadow-admission.ts'
+import { KEYLESS_SHADOW_REQUEST, runKeylessShadow } from './keyless-shadow-admission.ts'
+import { campaignPlanDigest } from '../../src/tasks/campaign-evaluator.ts'
+import { hostApprovalBytes, prepareHostShadow } from './keyless-shadow-host-approval.ts'
 
 const catalog = loadTaskCatalog(fileURLToPath(new URL('../fixtures/launcher/catalog/', import.meta.url)))
 const split = splitTaskCatalog(catalog, { seed: 'launcher-seed' })
@@ -32,7 +35,9 @@ function setup(audit: TaskPolicyAudit | undefined, abortAtLast = false) {
     policyDigest: 'b'.repeat(64), evaluatorDigest: scripted.fingerprint(), maxExecutions: 8 }
   const run = (approval: Parameters<typeof runKeylessShadow>[0], observed: Parameters<typeof runKeylessShadow>[1]) =>
     runKeylessShadow(approval, observed, evaluator, catalog, split, driver, authority)
-  return { run, approved, calls }
+  const prepare = (key: Parameters<typeof prepareHostShadow>[0], scope: Parameters<typeof prepareHostShadow>[2]) =>
+    prepareHostShadow(key, approved, scope, evaluator, catalog, split, driver, authority)
+  return { run, prepare, approved, calls, aborter }
 }
 
 test('missing or mismatched trust, overlay order or budget cannot dispatch', async () => {
@@ -74,4 +79,49 @@ test('revoking the controller on the final task prevents a successful shadow sum
   const { run, approved, calls } = setup({ state: 'complete', violations: 0 }, true)
   await assert.rejects(run(approved, approved))
   assert.ok(calls.length > 0)
+})
+
+const testScope = () => ({
+  planDigest: campaignPlanDigest(catalog.hash, split.splitsHash, 1, KEYLESS_SHADOW_REQUEST),
+  maxExecutions: 8, expiresAt: Date.now() + 60_000,
+})
+
+test('only the configured host signer permits one shadow run for the current challenge', async () => {
+  const { prepare, approved, calls } = setup({ state: 'complete', violations: 0 })
+  const host = generateKeyPairSync('ed25519')
+  const other = generateKeyPairSync('ed25519')
+  const scope = testScope()
+  const request = prepare(host.publicKey, scope)
+  const bytes = () => hostApprovalBytes(request.challenge, approved, scope)
+  const signature = sign(null, bytes(), host.privateKey).toString('hex')
+  await assert.rejects(request.run(sign(null, bytes(), other.privateKey).toString('hex')), /invalid or consumed/)
+  const second = prepare(host.publicKey, scope)
+  await assert.rejects(second.run(signature), /invalid or consumed/)
+  assert.deepEqual(calls, [])
+  const outcomes = await Promise.allSettled([request.run(signature), request.run(signature)])
+  assert.equal(outcomes[0]?.status, 'fulfilled')
+  assert.equal(outcomes[1]?.status, 'rejected')
+  assert.equal(calls.length, split.heldIn.tasks.length + split.heldOut.tasks.length)
+})
+
+test('signed approval binds ordered overlays, observed pins, plan, expiry and budget', async () => {
+  const { prepare, approved, calls, aborter } = setup({ state: 'complete', violations: 0 })
+  const host = generateKeyPairSync('ed25519')
+  const scope = testScope()
+  assert.throws(() => prepare(host.privateKey, scope), /trust anchor/)
+  assert.throws(() => prepare(host.publicKey, { ...scope, expiresAt: Date.now() - 1 }), /run scope/)
+  assert.throws(() => prepare(host.publicKey, { ...scope, planDigest: '0'.repeat(64) }), /run scope/)
+  const request = prepare(host.publicKey, scope)
+  for (const identity of [
+    { ...approved, patches: [...approved.patches].reverse() },
+    { ...approved, image: `sha256:${'0'.repeat(64)}` }, { ...approved, policyDigest: '0'.repeat(64) },
+  ]) {
+    await assert.rejects(request.run(sign(null, hostApprovalBytes(request.challenge, identity, scope), host.privateKey).toString('hex')), /invalid or consumed/)
+  }
+  for (const other of [{ ...scope, expiresAt: scope.expiresAt + 1 }, { ...scope, maxExecutions: 9 }]) {
+    await assert.rejects(request.run(sign(null, hostApprovalBytes(request.challenge, approved, other), host.privateKey).toString('hex')), /invalid or consumed/)
+  }
+  aborter.abort()
+  await assert.rejects(request.run(sign(null, hostApprovalBytes(request.challenge, approved, scope), host.privateKey).toString('hex')), /invalid or consumed/)
+  assert.deepEqual(calls, [])
 })
