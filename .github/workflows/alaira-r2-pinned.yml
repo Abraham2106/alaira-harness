@@ -79,6 +79,8 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm exec tsx scripts/compile-referenced-projects.ts host-libraries
+          pnpm run build:native-system
+          node -e 'process.dlopen({ exports: {} }, process.argv[1])' "$PWD/native/system/packages/linux-x64/bin/glibc/system.node"
       - name: Build disposable audited SDK image and test the private fixture
         shell: bash
         run: |
