@@ -24,7 +24,7 @@ import { OpenRouterDraftError, requestDraft } from '../hosts/openrouter-proposer
 import { assertDisjointRoots } from '../proposer/root.ts'
 import { DshSdkTaskEvaluator, type DshSdkEvaluateOptions } from '../hosts/dsh-sdk/index.ts'
 import { OpenRouterTaskEvaluator } from '../hosts/openrouter/evaluator.ts'
-import { collectProfilePersonaSuffix, isDshPromptArtifactPath, profilePatchText } from '../hosts/dsh-sdk/profile-patch.ts'
+import { collectProfilePersonaSuffix, HARNESS_COMPONENTS_PATH, isDshPromptArtifactPath, parseHarnessComponents, profilePatchText, type HarnessComponents } from '../hosts/dsh-sdk/profile-patch.ts'
 import { loadTaskCatalog } from '../tasks/catalog.ts'
 import { splitTaskCatalog } from '../tasks/partitions.ts'
 import { CampaignEvaluator, campaignPlanDigest, driverFingerprint, driverVersionLabel, type CampaignKernelResult } from '../tasks/campaign-evaluator.ts'
@@ -218,15 +218,17 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
       await writeFile(patchPath, JSON.stringify({ format: PROFILE_PATCH_FORMAT, profileDigest: profile.digest, files: contents }))
       return evaluatePreparedProfile(profile.digest, { patches: Object.freeze([patchPath]) })
     }
-    const emptyPromptProjection = () => ({ prompts: collectProfilePersonaSuffix(), supported: true })
+    const emptyPromptProjection = () => ({ prompts: collectProfilePersonaSuffix(), supported: true, components: {} as HarnessComponents })
     const addPrompt = (view: ReturnType<typeof emptyPromptProjection>, artifact: UserlandArtifactRef, bytes: Buffer) => {
-      if (!isDshPromptArtifactPath(artifact.path)) view.supported = false
+      if (artifact.path === HARNESS_COMPONENTS_PATH) {
+        try { view.components = parseHarnessComponents(JSON.parse(bytes.toString('utf8'))) } catch { view.supported = false }
+      } else if (!isDshPromptArtifactPath(artifact.path)) view.supported = false
       else view.prompts.add(artifact.path, bytes)
       return view
     }
     const evaluateDshPromptProjection = async (digest: string, view: ReturnType<typeof emptyPromptProjection>): Promise<CampaignKernelResult> => {
       if (!view.supported) throw new Error('profile-evaluation: DSH profile supports prompt artifacts only')
-      const text = profilePatchText(view.prompts.finish())
+      const text = profilePatchText(view.prompts.finish(), view.components)
       if (evaluator instanceof DshSdkTaskEvaluator) {
         return evaluatePreparedProfile(digest, { canonicalProfilePatch: text })
       }
