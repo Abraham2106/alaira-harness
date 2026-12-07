@@ -90,7 +90,7 @@ const auditedEvaluator = (name: 'capture' | 'live', baseURL: string) => {
     extraPatches: [overlay],
     env,
     workRoot: join(config.roots.evaluator, name === 'live' ? 'work' : 'capture-work'),
-    timeouts: { initializeMs: 60_000, requestMs: 300_000 },
+    timeouts: { initializeMs: 240_000, requestMs: 300_000 },
     // Resume across quota windows: replay complete results of identical evaluations (see replay-journal.ts).
     ...(name === 'live' && process.env.ALAIRA_REPLAY_JOURNAL ? { replayJournal: resolve(process.env.ALAIRA_REPLAY_JOURNAL) } : {}),
     turnTimeoutMs: 1_800_000,
