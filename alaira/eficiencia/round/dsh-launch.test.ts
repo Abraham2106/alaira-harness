@@ -1,0 +1,160 @@
+import assert from 'node:assert/strict'
+import { join, resolve } from 'node:path'
+import { test } from 'node:test'
+import { pathToFileURL } from 'node:url'
+import { auditedDshOptions } from './dsh-launch.ts'
+
+const root = resolve('fixture checkout')
+const inheritedEnv = {
+  PATH: join(root, 'bin'),
+  Path: join(root, 'other-bin'),
+  SystemRoot: join(root, 'system'),
+  TEMP: join(root, 'temp'),
+  TMP: join(root, 'tmp'),
+}
+
+for (const taskDeadlineMs of [undefined, 600_000]) {
+  test(`EvaluationEnvironment.bind with task deadline ${taskDeadlineMs}`, () => {
+    const dir = join(root, 'round')
+    const name = 'base'
+    const home = join(dir, 'neutral-home')
+    const route = join(dir, name + '.route.yml')
+    const overlay = join(dir, 'evaluation-context.yml')
+    const observer = join(dir, name + '.observer.yml')
+    const env = {
+      DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED', OPENROUTER_API_KEY: 'egress-local', TZ: 'UTC',
+      USERPROFILE: home, HOME: home, APPDATA: join(home, 'AppData', 'Roaming'), LOCALAPPDATA: join(home, 'AppData', 'Local'),
+      ...inheritedEnv,
+    }
+
+    assert.deepEqual(auditedDshOptions({
+      root, routePatch: route, extraPatches: [overlay, observer], env,
+      workRoot: join(dir, name + '-work'), timeouts: { initializeMs: 240_000, requestMs: 300_000 },
+      turnTimeoutMs: taskDeadlineMs, bridge: 'v2', revision: 'rsi-auditado-v2',
+    }), {
+      launch: { nodePath: process.execPath, nodeArgs: ['--import', pathToFileURL(join(root, 'node_modules/tsx/dist/esm/index.mjs')).href],
+        dshBin: join(root, 'apps/cli/src/bin.ts'), env: { ...env, TSX_TSCONFIG_PATH: join(root, 'apps/cli/tsconfig.json') },
+        patches: [join(root, 'apps/cli/src/sdk-source.cordis.patch.yml'), route,
+          join(root, 'alaira-core/hosts-patches/evaluation-no-shell.cordis.patch.yml'), overlay, observer] },
+      workRoot: join(dir, name + '-work'), timeouts: { initializeMs: 240_000, requestMs: 300_000 }, turnTimeoutMs: taskDeadlineMs,
+      isolatedAudit: { auditModule: join(root, 'packages/alaira/audit/src/index.ts'), policyModule: join(root, 'packages/alaira/tool-policy/src/index.ts'),
+        lockedBridge: join(root, 'alaira-core/hosts-patches/sdk-workspace-evaluation-policy-v2.mjs'),
+        sdkServer: join(root, 'packages/sdk/server/src/index.ts'), revision: 'rsi-auditado-v2', maxRecords: 10_000,
+        classes: { read: 'read-only', glob: 'read-only', grep: 'read-only' } },
+    })
+  })
+}
+
+for (const bridge of ['v1', 'v2'] as const) {
+  for (const [name, journal] of [['capture', 'replay.jsonl'], ['live', undefined], ['live', 'replay.jsonl']] as const) {
+    test(`rsi-auditado ${bridge} ${name} with journal setting ${journal}`, () => {
+      const evaluatorRoot = join(root, 'evaluator')
+      const gatewayDir = join(evaluatorRoot, 'campaigns', 'fixture', 'gateway')
+      const route = join(gatewayDir, name + '.route.yml')
+      const overlay = join(gatewayDir, 'evaluation-context.yml')
+      const home = join(gatewayDir, 'neutral-home')
+      const env = {
+        DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED', OPENROUTER_API_KEY: 'egress-local', TZ: 'UTC',
+        USERPROFILE: home, HOME: home, APPDATA: join(home, 'AppData', 'Roaming'), LOCALAPPDATA: join(home, 'AppData', 'Local'),
+        ...inheritedEnv,
+      }
+
+      assert.deepEqual(auditedDshOptions({
+        root, routePatch: route, extraPatches: [overlay], env,
+        workRoot: join(evaluatorRoot, name === 'live' ? 'work' : 'capture-work'),
+        timeouts: { initializeMs: 60_000, requestMs: 300_000 },
+        ...(name === 'live' && journal ? { replayJournal: resolve(journal) } : {}),
+        turnTimeoutMs: 1_800_000, bridge, revision: bridge === 'v1' ? 'rsi-auditado-v1' : 'rsi-auditado-v2',
+      }), {
+        launch: {
+          nodePath: process.execPath,
+          nodeArgs: ['--import', pathToFileURL(join(root, 'node_modules/tsx/dist/esm/index.mjs')).href],
+          dshBin: join(root, 'apps/cli/src/bin.ts'),
+          patches: [join(root, 'apps/cli/src/sdk-source.cordis.patch.yml'), route,
+            join(root, 'alaira-core/hosts-patches/evaluation-no-shell.cordis.patch.yml'), overlay],
+          env: { ...env, TSX_TSCONFIG_PATH: join(root, 'apps/cli/tsconfig.json') },
+        },
+        workRoot: join(evaluatorRoot, name === 'live' ? 'work' : 'capture-work'),
+        timeouts: { initializeMs: 60_000, requestMs: 300_000 },
+        ...(name === 'live' && journal ? { replayJournal: resolve(journal) } : {}),
+        turnTimeoutMs: 1_800_000,
+        isolatedAudit: {
+          auditModule: join(root, 'packages/alaira/audit/src/index.ts'),
+          policyModule: join(root, 'packages/alaira/tool-policy/src/index.ts'),
+          lockedBridge: join(root, 'alaira-core/hosts-patches', bridge === 'v1' ? 'sdk-workspace-evaluation-policy.mjs' : 'sdk-workspace-evaluation-policy-v2.mjs'),
+          sdkServer: join(root, 'packages/sdk/server/src/index.ts'),
+          revision: bridge === 'v1' ? 'rsi-auditado-v1' : 'rsi-auditado-v2',
+          maxRecords: 10_000,
+          classes: { read: 'read-only', glob: 'read-only', grep: 'read-only' },
+        },
+      })
+    })
+  }
+}
+
+const prefixRoot = join(root, '.runtime/xray', 'prefix-fixture')
+const prefixRoute = join(prefixRoot, 'route.yml')
+const boundary = join(prefixRoot, 'boundary.yml')
+const inherited = join(prefixRoot, 'inherited-off.yml')
+const lean = join(prefixRoot, 'lean.yml')
+const campaign = [join(root, 'apps/cli/src/sdk-source.cordis.patch.yml'), prefixRoute,
+  join(root, 'alaira-core/hosts-patches/evaluation-no-shell.cordis.patch.yml')]
+
+for (const [arm, extraPatches, patches] of [
+  ['campaign', [], campaign],
+  ['campaign+boundary', [boundary], [...campaign, boundary]],
+  ['campaign+boundary+lean', [boundary, lean], [...campaign, boundary, lean]],
+  ['campaign+profile-components', [], campaign],
+  ['campaign+inherited-off', [inherited], [...campaign, inherited]],
+] as const) {
+  test(`prefix-xray ${arm}`, () => {
+    const home = join(prefixRoot, 'neutral-home')
+    const env = {
+      DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED', OPENROUTER_API_KEY: 'xray-local',
+      ...inheritedEnv, USERPROFILE: home, HOME: home, APPDATA: join(home, 'AppData', 'Roaming'), LOCALAPPDATA: join(home, 'AppData', 'Local'),
+    }
+
+    assert.deepEqual(auditedDshOptions({
+      root, routePatch: prefixRoute, extraPatches, env, workRoot: join(prefixRoot, 'work-' + arm.replace(/\W/g, '-')),
+      timeouts: { initializeMs: 240000, requestMs: 60000 }, turnTimeoutMs: 300000,
+      bridge: 'v1', revision: 'rsi-auditado-v1', maxRecords: 1000,
+    }), {
+      launch: { nodePath: process.execPath, nodeArgs: ['--import', pathToFileURL(join(root, 'node_modules/tsx/dist/esm/index.mjs')).href],
+        dshBin: join(root, 'apps/cli/src/bin.ts'), patches, env: { ...env, TSX_TSCONFIG_PATH: join(root, 'apps/cli/tsconfig.json') } },
+      workRoot: join(prefixRoot, 'work-' + arm.replace(/\W/g, '-')),
+      timeouts: { initializeMs: 240000, requestMs: 60000 }, turnTimeoutMs: 300000,
+      isolatedAudit: { auditModule: join(root, 'packages/alaira/audit/src/index.ts'),
+        policyModule: join(root, 'packages/alaira/tool-policy/src/index.ts'),
+        lockedBridge: join(root, 'alaira-core/hosts-patches/sdk-workspace-evaluation-policy.mjs'),
+        sdkServer: join(root, 'packages/sdk/server/src/index.ts'), revision: 'rsi-auditado-v1', maxRecords: 1000,
+        classes: { read: 'read-only', glob: 'read-only', grep: 'read-only' } },
+    })
+  })
+}
+
+const bridges = { v1: 'sdk-workspace-evaluation-policy.mjs', v2: 'sdk-workspace-evaluation-policy-v2.mjs' }
+for (const revision of ['v1', 'v2'] as const) {
+  test(`bridge-repro ${revision}`, () => {
+    const runRoot = join(root, '.runtime/xray', 'bridge-fixture')
+    const routePatch = join(runRoot, 'route.yml')
+    const home = join(root, 'operator-home')
+    const env = {
+      DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED', OPENROUTER_API_KEY: 'repro-local',
+      ...inheritedEnv, USERPROFILE: home, APPDATA: join(home, 'AppData', 'Roaming'), LOCALAPPDATA: join(home, 'AppData', 'Local'),
+    }
+
+    assert.deepEqual(auditedDshOptions({
+      root, routePatch, env, workRoot: join(runRoot, 'work-' + revision),
+      timeouts: { initializeMs: 240000, requestMs: 60000 }, turnTimeoutMs: 300000,
+      bridge: revision, revision: 'bridge-repro-' + revision, maxRecords: 1000,
+    }), {
+      launch: { nodePath: process.execPath, nodeArgs: ['--import', pathToFileURL(join(root, 'node_modules/tsx/dist/esm/index.mjs')).href],
+        dshBin: join(root, 'apps/cli/src/bin.ts'), env: { ...env, TSX_TSCONFIG_PATH: join(root, 'apps/cli/tsconfig.json') },
+        patches: [join(root, 'apps/cli/src/sdk-source.cordis.patch.yml'), routePatch, join(root, 'alaira-core/hosts-patches/evaluation-no-shell.cordis.patch.yml')] },
+      workRoot: join(runRoot, 'work-' + revision), timeouts: { initializeMs: 240000, requestMs: 60000 }, turnTimeoutMs: 300000,
+      isolatedAudit: { auditModule: join(root, 'packages/alaira/audit/src/index.ts'), policyModule: join(root, 'packages/alaira/tool-policy/src/index.ts'),
+        lockedBridge: join(root, 'alaira-core/hosts-patches', bridges[revision]), sdkServer: join(root, 'packages/sdk/server/src/index.ts'),
+        revision: 'bridge-repro-' + revision, maxRecords: 1000, classes: { read: 'read-only', glob: 'read-only', grep: 'read-only' } },
+    })
+  })
+}

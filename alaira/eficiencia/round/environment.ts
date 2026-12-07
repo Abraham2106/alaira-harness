@@ -6,10 +6,10 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
 import { DshSdkTaskEvaluator } from '../../../alaira-core/src/hosts/dsh-sdk/index.ts'
 import { profilePatchText, profilePersonaSuffix, type HarnessComponents } from '../../../alaira-core/src/hosts/dsh-sdk/profile-patch.ts'
 import { digest } from '../egress/request.ts'
+import { auditedDshOptions } from './dsh-launch.ts'
 import type { Arm } from './plan.ts'
 
 export interface EnvironmentOptions {
@@ -104,20 +104,20 @@ export class EvaluationEnvironment {
     writeFileSync(observer, '- insert:\n    - id: alaira-efficiency-observer\n      name: ' + JSON.stringify(join(root, 'alaira/eficiencia/host/observer.mjs'))
       + '\n      config:\n        outputFile: ' + JSON.stringify(observations) + '\n')
     const env: Record<string, string> = { DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED', OPENROUTER_API_KEY: DUMMY_KEY, TZ: 'UTC',
-      TSX_TSCONFIG_PATH: join(root, 'apps/cli/tsconfig.json'), USERPROFILE: this.#home, HOME: this.#home,
+      USERPROFILE: this.#home, HOME: this.#home,
       APPDATA: join(this.#home, 'AppData', 'Roaming'), LOCALAPPDATA: join(this.#home, 'AppData', 'Local') }
     for (const n of ['PATH', 'Path', 'SystemRoot', 'TEMP', 'TMP']) if (process.env[n]) env[n] = process.env[n]!
-    const evaluator = new DshSdkTaskEvaluator({
-      launch: { nodePath: process.execPath, nodeArgs: ['--import', pathToFileURL(join(root, 'node_modules/tsx/dist/esm/index.mjs')).href],
-        dshBin: join(root, 'apps/cli/src/bin.ts'), env,
-        patches: [join(root, 'apps/cli/src/sdk-source.cordis.patch.yml'), route,
-          join(root, 'alaira-core/hosts-patches/evaluation-no-shell.cordis.patch.yml'), this.#overlay, observer] },
-      workRoot: join(dir, name + '-work'), timeouts: { initializeMs: 240_000, requestMs: 300_000 }, turnTimeoutMs: this.#o.taskDeadlineMs,
-      isolatedAudit: { auditModule: join(root, 'packages/alaira/audit/src/index.ts'), policyModule: join(root, 'packages/alaira/tool-policy/src/index.ts'),
-        lockedBridge: join(root, 'alaira-core/hosts-patches/sdk-workspace-evaluation-policy-v2.mjs'),
-        sdkServer: join(root, 'packages/sdk/server/src/index.ts'), revision: 'rsi-auditado-v2', maxRecords: 10_000,
-        classes: { read: 'read-only', glob: 'read-only', grep: 'read-only' } },
-    })
+    const evaluator = new DshSdkTaskEvaluator(auditedDshOptions({
+      root,
+      routePatch: route,
+      extraPatches: [this.#overlay, observer],
+      env,
+      workRoot: join(dir, name + '-work'),
+      timeouts: { initializeMs: 240_000, requestMs: 300_000 },
+      turnTimeoutMs: this.#o.taskDeadlineMs,
+      bridge: 'v2',
+      revision: 'rsi-auditado-v2',
+    }))
     const driver = { metadata: { apiVersion: 1, id: 'openrouter', kind: 'openrouter', tools: 'native', implementation: { name: 'dsh-sdk', version: '1' } } }
     const read = () => existsSync(observations) ? readFileSync(observations, 'utf8').trim().split('\n').filter(Boolean) : []
     let seen = 0

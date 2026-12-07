@@ -18,6 +18,7 @@ import { homedir, userInfo } from 'node:os'
 import { EgressProxy } from './eficiencia/egress/proxy.ts'
 import { GuardedTaskEvaluator } from './eficiencia/egress/guarded-evaluator.ts'
 import { CREDENTIAL_MARKERS, loadUpstreamKey, selectUpstream } from './eficiencia/egress/upstream.ts'
+import { auditedDshOptions } from './eficiencia/round/dsh-launch.ts'
 import { DUMMY_KEY, EvaluationEnvironment, loopbackRoutePatch } from './eficiencia/round/environment.ts'
 import { startScriptedToolModel } from './eficiencia/testing/scripted-model.mjs'
 import { DatabaseSync } from 'node:sqlite'
@@ -58,8 +59,6 @@ const key = rehearsal ? 'rehearsal-local' : loadUpstreamKey(root, upstream)
 const BRIDGE = process.env.ALAIRA_BRIDGE ?? 'v2'
 if (BRIDGE !== 'v1' && BRIDGE !== 'v2') throw new Error('ALAIRA_BRIDGE must be v1 or v2')
 
-/** Tools the audited deployment may authorize; everything else is denied and counted by R2. */
-const READ_TOOLS = { read: 'read-only', glob: 'read-only', grep: 'read-only' } as const
 const gatewayDir = join(config.roots.evaluator, 'campaigns', config.campaignId, 'gateway')
 mkdirSync(gatewayDir, { recursive: true })
 // Same pinned surroundings as the efficiency rounds: a neutral empty home, UTC, no time context, workspace-relative
@@ -81,31 +80,20 @@ const liveProxy = await new EgressProxy({ upstream: upstreamStandIn?.url ?? upst
 const auditedEvaluator = (name: 'capture' | 'live', baseURL: string) => {
   const route = join(gatewayDir, name + '.route.yml')
   writeFileSync(route, loopbackRoutePatch(baseURL, config.model.model))
-  return new DshSdkTaskEvaluator({
-  launch: {
-    nodePath: process.execPath,
-    nodeArgs: ['--import', pathToFileURL(join(root, 'node_modules/tsx/dist/esm/index.mjs')).href],
-    dshBin: join(root, 'apps/cli/src/bin.ts'),
-    patches: [join(root, 'apps/cli/src/sdk-source.cordis.patch.yml'), route,
-      join(root, 'alaira-core/hosts-patches/evaluation-no-shell.cordis.patch.yml'), overlay],
-    env: { ...env, TSX_TSCONFIG_PATH: join(root, 'apps/cli/tsconfig.json') },
-  },
-  workRoot: join(config.roots.evaluator, name === 'live' ? 'work' : 'capture-work'),
-  timeouts: { initializeMs: 60_000, requestMs: 300_000 },
-  // Resume across quota windows: replay complete results of identical evaluations (see replay-journal.ts).
-  ...(name === 'live' && process.env.ALAIRA_REPLAY_JOURNAL ? { replayJournal: resolve(process.env.ALAIRA_REPLAY_JOURNAL) } : {}),
-  turnTimeoutMs: 1_800_000,
-  isolatedAudit: {
-    auditModule: join(root, 'packages/alaira/audit/src/index.ts'),
-    policyModule: join(root, 'packages/alaira/tool-policy/src/index.ts'),
-    lockedBridge: join(root, 'alaira-core/hosts-patches', BRIDGE === 'v1' ? 'sdk-workspace-evaluation-policy.mjs' : 'sdk-workspace-evaluation-policy-v2.mjs'),
-    sdkServer: join(root, 'packages/sdk/server/src/index.ts'),
+  return new DshSdkTaskEvaluator(auditedDshOptions({
+    root,
+    routePatch: route,
+    extraPatches: [overlay],
+    env,
+    workRoot: join(config.roots.evaluator, name === 'live' ? 'work' : 'capture-work'),
+    timeouts: { initializeMs: 60_000, requestMs: 300_000 },
+    // Resume across quota windows: replay complete results of identical evaluations (see replay-journal.ts).
+    ...(name === 'live' && process.env.ALAIRA_REPLAY_JOURNAL ? { replayJournal: resolve(process.env.ALAIRA_REPLAY_JOURNAL) } : {}),
+    turnTimeoutMs: 1_800_000,
+    bridge: BRIDGE,
     // The bridge revision is part of the evaluator identity: one campaign (base and candidate) uses one revision.
     revision: BRIDGE === 'v1' ? 'rsi-auditado-v1' : 'rsi-auditado-v2',
-    maxRecords: 10_000,
-    classes: READ_TOOLS,
-  },
-  })
+  }))
 }
 const local = (path: string) => [path, path.replace(/\\/g, '/')]
 const evaluator = new GuardedTaskEvaluator({

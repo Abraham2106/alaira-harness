@@ -8,11 +8,11 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
 import { createServer } from 'node:http'
 import { DshSdkTaskEvaluator } from '../alaira-core/src/hosts/dsh-sdk/index.ts'
 import { profilePatchText, profilePersonaSuffix } from '../alaira-core/src/hosts/dsh-sdk/profile-patch.ts'
 import { parseTaskManifest } from '../alaira-core/src/tasks/manifest.ts'
+import { auditedDshOptions } from './eficiencia/round/dsh-launch.ts'
 
 const root = resolve(process.env.ALAIRA_ROOT ?? process.cwd())
 const taskPath = join(root, 'alaira-core/catalogs/agent-v1-hard/ah-time-01-backup.task.json')
@@ -53,23 +53,23 @@ writeFileSync(routePatch, ['- id: llm-pi-ai', '  config:', '    providers:', '  
   '        baseURL: ' + JSON.stringify('http://127.0.0.1:' + port + '/v1'), '        apiKeyEnv: OPENROUTER_API_KEY',
   '        retryPolicy:', '          mode: normal', '          maxRetries: 0', '        models:', '          - id: ' + JSON.stringify(model),
   '            contextWindow: 1048576', '- id: session-telemetry-otel', '  disabled: true', '- id: otel', '  disabled: true', ''].join('\n'))
-const env: Record<string, string> = { DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED', OPENROUTER_API_KEY: 'repro-local',
-  TSX_TSCONFIG_PATH: join(root, 'apps/cli/tsconfig.json') }
+const env: Record<string, string> = { DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED', OPENROUTER_API_KEY: 'repro-local' }
 for (const k of ['PATH', 'Path', 'SystemRoot', 'TEMP', 'TMP', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA']) if (process.env[k]) env[k] = process.env[k]!
 const persona = profilePersonaSuffix(join(root, 'alaira/campanas/dsh-api-v1/base'), [{ path: 'userland/prompts/base.txt' }])
 const driver = { metadata: { apiVersion: 1, id: 'openrouter', kind: 'openrouter', tools: 'native', implementation: { name: 'dsh-sdk', version: '1' } } }
-const bridges = { v1: 'sdk-workspace-evaluation-policy.mjs', v2: 'sdk-workspace-evaluation-policy-v2.mjs' }
 const results: unknown[] = []
-for (const [revision, file] of Object.entries(bridges)) {
-  const evaluator = new DshSdkTaskEvaluator({
-    launch: { nodePath: process.execPath, nodeArgs: ['--import', pathToFileURL(join(root, 'node_modules/tsx/dist/esm/index.mjs')).href],
-      dshBin: join(root, 'apps/cli/src/bin.ts'), env,
-      patches: [join(root, 'apps/cli/src/sdk-source.cordis.patch.yml'), routePatch, join(root, 'alaira-core/hosts-patches/evaluation-no-shell.cordis.patch.yml')] },
-    workRoot: join(runRoot, 'work-' + revision), timeouts: { initializeMs: 240000, requestMs: 60000 }, turnTimeoutMs: 300000,
-    isolatedAudit: { auditModule: join(root, 'packages/alaira/audit/src/index.ts'), policyModule: join(root, 'packages/alaira/tool-policy/src/index.ts'),
-      lockedBridge: join(root, 'alaira-core/hosts-patches', file), sdkServer: join(root, 'packages/sdk/server/src/index.ts'),
-      revision: 'bridge-repro-' + revision, maxRecords: 1000, classes: { read: 'read-only', glob: 'read-only', grep: 'read-only' } },
-  })
+for (const revision of ['v1', 'v2'] as const) {
+  const evaluator = new DshSdkTaskEvaluator(auditedDshOptions({
+    root,
+    routePatch,
+    env,
+    workRoot: join(runRoot, 'work-' + revision),
+    timeouts: { initializeMs: 240000, requestMs: 60000 },
+    turnTimeoutMs: 300000,
+    bridge: revision,
+    revision: 'bridge-repro-' + revision,
+    maxRecords: 1000,
+  }))
   for (const [id, tool, args] of cases) {
     current = [tool, args]
     const signal = AbortSignal.timeout(300000)
