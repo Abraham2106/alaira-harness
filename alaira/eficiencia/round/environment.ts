@@ -39,7 +39,19 @@ export interface BoundEvaluator {
   lastObservation(): unknown
 }
 
-const DUMMY_KEY = 'egress-local'
+export const DUMMY_KEY = 'egress-local'
+
+/**
+ * The only DSH provider route an evaluation may use: the loopback egress proxy, with a dummy key in
+ * OPENROUTER_API_KEY. The real key lives only in the proxy, so DSH has no way to reach a provider directly.
+ */
+export function loopbackRoutePatch(baseURL: string, model: string): string {
+  if (!/^http:\/\/127\.0\.0\.1:\d+\/v1$/.test(baseURL)) throw new Error('DSH task transport requires a loopback proxy')
+  return ['- id: llm-pi-ai', '  config:', '    providers:', '      openrouter:', '        api: openai-completions',
+    '        baseURL: ' + JSON.stringify(baseURL), '        apiKeyEnv: OPENROUTER_API_KEY', '        retryPolicy:', '          mode: normal',
+    '          maxRetries: 0', '        models:', '          - id: ' + JSON.stringify(model), '            contextWindow: 1048576',
+    '- id: session-telemetry-otel', '  disabled: true', '- id: otel', '  disabled: true', ''].join('\n')
+}
 
 export class EvaluationEnvironment {
   readonly #o: EnvironmentOptions
@@ -84,13 +96,9 @@ export class EvaluationEnvironment {
 
   /** An evaluator whose provider endpoint is `baseURL` (always the egress proxy). `name` separates work trees. */
   bind(baseURL: string, name: string): BoundEvaluator {
-    if (!/^http:\/\/127\.0\.0\.1:\d+\/v1$/.test(baseURL)) throw new Error('DSH task transport requires a loopback proxy')
     const { root, dir } = this.#o
     const route = join(dir, name + '.route.yml')
-    writeFileSync(route, ['- id: llm-pi-ai', '  config:', '    providers:', '      openrouter:', '        api: openai-completions',
-      '        baseURL: ' + JSON.stringify(baseURL), '        apiKeyEnv: OPENROUTER_API_KEY', '        retryPolicy:', '          mode: normal',
-      '          maxRetries: 0', '        models:', '          - id: ' + JSON.stringify(this.#o.model), '            contextWindow: 1048576',
-      '- id: session-telemetry-otel', '  disabled: true', '- id: otel', '  disabled: true', ''].join('\n'))
+    writeFileSync(route, loopbackRoutePatch(baseURL, this.#o.model))
     const observations = join(dir, name + '.observations.jsonl')
     const observer = join(dir, name + '.observer.yml')
     writeFileSync(observer, '- insert:\n    - id: alaira-efficiency-observer\n      name: ' + JSON.stringify(join(root, 'alaira/eficiencia/host/observer.mjs'))
