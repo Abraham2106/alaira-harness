@@ -90,6 +90,13 @@ test('profiles without systemPrompt retain their exact patch bytes', () => {
   ].join('\n'))
 })
 
+test('minimal system prompt requires an explicit read/glob/grep tool surface', () => {
+  const components = { systemPrompt: 'minimal' } as const
+  const error = /systemPrompt "minimal" disables non-read tool plugins and requires an explicit tools component.*read\/glob\/grep/
+  assert.throws(() => parseHarnessComponents(components), error)
+  assert.throws(() => profilePatchText('p', components), error)
+})
+
 test('minimal system prompt composes with existing components and validates the exact patch', async () => {
   const components = parseHarnessComponents({ systemPrompt: 'minimal', contextBoundary: true, tools: ['read'] })
   assert.deepEqual(components, { contextBoundary: true, tools: ['read'], systemPrompt: 'minimal' })

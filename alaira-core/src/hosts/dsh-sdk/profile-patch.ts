@@ -16,7 +16,8 @@ import { fileURLToPath } from 'node:url'
  *   contextBoundary: drop context inherited from the workspace: instructions (AGENTS.md) and skills found on disk.
  *     The tool list is untouched (the `skill` tool and skills bundled with DSH stay); narrowing tools is `tools`.
  *   tools: the only model-visible tools, a non-empty subset of read/glob/grep.
- *   systemPrompt: keep the deployment persona and workspace tool guidance; disable optional SDK prompt contributors.
+ *   systemPrompt: keep the deployment persona and workspace tool guidance. The minimal prompt disables optional
+ *     SDK contributors, including non-read tool plugins, so it requires an explicit read/glob/grep tool surface.
  */
 export const HARNESS_COMPONENTS_PATH = 'userland/harness/components.json'
 export interface HarnessComponents {
@@ -39,8 +40,8 @@ const MINIMAL_DISABLED_ROWS = [
   'tool-workflow',
 ]
 
-/** Parse and canonicalize a components file. Throws on any unknown key or value. */
-export function parseHarnessComponents(value: unknown): HarnessComponents {
+/** Parse and canonicalize components. For a round change, pass its validated base to check the effective tool surface. */
+export function parseHarnessComponents(value: unknown, base: HarnessComponents = {}): HarnessComponents {
   const bad = (why: string): never => { throw new Error('profile-patch: harness components ' + why) }
   if (value === null || typeof value !== 'object' || Array.isArray(value)) bad('must be an object')
   const input = value as Record<string, unknown>
@@ -60,6 +61,9 @@ export function parseHarnessComponents(value: unknown): HarnessComponents {
   }
   if (input.systemPrompt !== undefined) {
     if (input.systemPrompt !== 'minimal') bad('systemPrompt must be "minimal"')
+    if (!(out.tools ?? base.tools)) {
+      bad('systemPrompt "minimal" disables non-read tool plugins and requires an explicit tools component (a subset of read/glob/grep)')
+    }
     out.systemPrompt = 'minimal'
   }
   return out

@@ -30,7 +30,8 @@ export function parseRoundSpec(value: unknown): RoundSpec {
   if (v === null || typeof v !== 'object') throw new RoundSpecError('spec must be an object')
   if (typeof v.id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(v.id)) throw new RoundSpecError('id must match [a-z0-9-]{1,40}')
   if (v.partition !== 'heldIn' && v.partition !== 'heldOut') throw new RoundSpecError('partition must be heldIn or heldOut (sealed never runs)')
-  const change = parseHarnessComponents(v.change)
+  const baseComponents = parseHarnessComponents(v.baseComponents ?? {})
+  const change = parseHarnessComponents(v.change, baseComponents)
   if (Object.keys(change).length !== 1) throw new RoundSpecError('exactly one harness change per round')
   const repetition = v.repetition ?? 1
   if (!Number.isSafeInteger(repetition) || (repetition as number) < 1) throw new RoundSpecError('repetition must be a positive integer')
@@ -44,7 +45,7 @@ export function parseRoundSpec(value: unknown): RoundSpec {
       !dev.every(id => typeof id === 'string' && /^[a-z0-9-]{1,40}$/.test(id)))) {
     throw new RoundSpecError('held-out requires two distinct development rounds')
   }
-  return { id: v.id, partition: v.partition, change, baseComponents: parseHarnessComponents(v.baseComponents ?? {}), repetition: repetition as number,
+  return { id: v.id, partition: v.partition, change, baseComponents, repetition: repetition as number,
     ...(selection === undefined ? {} : { diagnosticTasks: selection as string[] }),
     ...(v.partition === 'heldOut' ? { developmentRounds: dev as [string, string] } : {}) }
 }

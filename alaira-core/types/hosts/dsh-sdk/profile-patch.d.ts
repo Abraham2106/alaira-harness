@@ -5,7 +5,8 @@
  *   contextBoundary: drop context inherited from the workspace: instructions (AGENTS.md) and skills found on disk.
  *     The tool list is untouched (the `skill` tool and skills bundled with DSH stay); narrowing tools is `tools`.
  *   tools: the only model-visible tools, a non-empty subset of read/glob/grep.
- *   systemPrompt: keep the deployment persona and workspace tool guidance; disable optional SDK prompt contributors.
+ *   systemPrompt: keep the deployment persona and workspace tool guidance. The minimal prompt disables optional
+ *     SDK contributors, including non-read tool plugins, so it requires an explicit read/glob/grep tool surface.
  */
 export declare const HARNESS_COMPONENTS_PATH = "userland/harness/components.json";
 export interface HarnessComponents {
@@ -13,8 +14,8 @@ export interface HarnessComponents {
     readonly tools?: readonly string[];
     readonly systemPrompt?: 'minimal';
 }
-/** Parse and canonicalize a components file. Throws on any unknown key or value. */
-export declare function parseHarnessComponents(value: unknown): HarnessComponents;
+/** Parse and canonicalize components. For a round change, pass its validated base to check the effective tool surface. */
+export declare function parseHarnessComponents(value: unknown, base?: HarnessComponents): HarnessComponents;
 /** `personaPrefix` that `@deepseek-ai/dsh-sdk-app` sets on the `system-prompt` row. */
 export declare const SDK_PERSONA_PREFIX = "You are a coding agent powered by the {{model}} model.";
 export declare const MAX_CANONICAL_PROFILE_BYTES: number;
