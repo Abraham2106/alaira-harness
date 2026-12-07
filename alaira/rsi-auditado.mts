@@ -77,7 +77,10 @@ for (const name of ['PATH', 'Path', 'SystemRoot', 'TEMP', 'TMP']) {
 const standIn = await startScriptedToolModel()
 const upstreamStandIn = rehearsal ? await startScriptedToolModel({ allowDrafts: true }) : null
 const captureProxy = await new EgressProxy({ upstream: standIn.url, key: 'loopback', log: join(gatewayDir, 'capture.jsonl'), mode: 'audit' }).start()
-const liveProxy = await new EgressProxy({ upstream: upstreamStandIn?.url ?? upstream.url, key, log: join(gatewayDir, 'egress.jsonl') }).start()
+// Spacing between live provider requests (Vercel allows about 6 per minute). ALAIRA_GAP_MS overrides the 10 s default.
+const GAP_MS = rehearsal ? 0 : Number(process.env.ALAIRA_GAP_MS ?? 10_000)
+if (!Number.isSafeInteger(GAP_MS) || GAP_MS < 0 || GAP_MS > 120_000) throw new Error('ALAIRA_GAP_MS must be an integer from 0 to 120000')
+const liveProxy = await new EgressProxy({ upstream: upstreamStandIn?.url ?? upstream.url, key, minGapMs: GAP_MS, log: join(gatewayDir, 'egress.jsonl') }).start()
 const auditedEvaluator = (name: 'capture' | 'live', baseURL: string) => {
   const route = join(gatewayDir, name + '.route.yml')
   writeFileSync(route, loopbackRoutePatch(baseURL, config.model.model))
