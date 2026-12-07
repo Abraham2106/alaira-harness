@@ -31,7 +31,10 @@ import { EXIT_CODE, runRound, type Terminal } from './eficiencia/round/runner.ts
 import { startScriptedToolModel } from './eficiencia/testing/scripted-model.mjs'
 import { CREDENTIAL_MARKERS, loadUpstreamKey, selectUpstream } from './eficiencia/egress/upstream.ts'
 
-const MODEL = 'stealth/tinsel-alpha', MAX_OUTPUT = 4096, TASK_TOKEN_BUDGET = 120_000, TASK_DEADLINE_MS = 600_000, GAP_MS = 4000
+const MODEL = 'stealth/tinsel-alpha', MAX_OUTPUT = 4096, TASK_TOKEN_BUDGET = 120_000, TASK_DEADLINE_MS = 600_000
+// Spacing between provider requests and between attempts (pinned in the plan). ALAIRA_EFF_GAP_MS overrides the 4 s default.
+const GAP_MS = Number(process.env.ALAIRA_EFF_GAP_MS ?? 4000)
+if (!Number.isSafeInteger(GAP_MS) || GAP_MS < 0 || GAP_MS > 120_000) throw new Error('ALAIRA_EFF_GAP_MS must be an integer from 0 to 120000')
 
 const root = resolve(process.env.ALAIRA_ROOT ?? process.cwd())
 const upstream = selectUpstream()
