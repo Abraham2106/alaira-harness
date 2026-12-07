@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { validateReceipts } from './evidence.mjs'
+import { validateReceipts } from './receipt-evidence.mjs'
 import type { AttemptReceipt as LegacyEfficiencyAttempt } from './receipts.ts'
 
 type EfficiencyStatus = LegacyEfficiencyAttempt['status']
@@ -82,7 +82,7 @@ interface EfficiencyAttemptReceipt extends AttemptFields<EfficiencyStatus> {
   readonly toolObservation?: unknown
 }
 
-interface MixAttemptReceipt extends AttemptFields<EfficiencyStatus | 'incomplete'> {
+export interface MixAttemptReceipt extends AttemptFields<EfficiencyStatus | 'incomplete'> {
   /** Evaluation route that produced this row. */
   readonly source: 'mix'
   /** Identity of the approved baseline evaluation window. */
@@ -223,4 +223,12 @@ export function readAttemptReceipts(path: string): AttemptReceipt[] {
     }
   }
   return receipts
+}
+
+/** Read a Mix attempt log and reject receipts from other sources. */
+export function readMixAttemptReceipts(path: string): MixAttemptReceipt[] {
+  return readAttemptReceipts(path).map(receipt => {
+    if (receipt.source !== 'mix') throw new Error(`${path}: expected a Mix attempt receipt`)
+    return receipt
+  })
 }

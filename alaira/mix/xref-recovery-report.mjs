@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto'
 import {existsSync,readFileSync,statSync} from 'node:fs'
 import {join,resolve} from 'node:path'
+import {readMixAttemptReceipts} from '../eficiencia/round/attempt-receipt.ts'
 import {summarizeReservations} from './baseline-report.mjs'
 const root=resolve(process.argv[2]??'.runtime/campaigns')
 const ids=['ax-xref-02-quarry','ax-xref-06-summit','ax-xref-07-estuary']
@@ -24,15 +25,16 @@ for(const [window,mode] of versions){
  if(!existsSync(planFile)) continue
  const plan=JSON.parse(readFileSync(planFile,'utf8'))
  if(!plan.live||JSON.stringify(plan.cohort)!==JSON.stringify(ids)||(mode==='16k'?plan.outputLimit!==16384:plan.outputLimit!==null)) throw Error('unexpected recovery plan')
- const rows=jsonl(join(dir,'attempts.jsonl'))
+ const attemptPath=join(dir,'attempts.jsonl')
+ const rows=existsSync(attemptPath)?readMixAttemptReceipts(attemptPath):[]
  if(rows.some(row=>row.identity!==plan.identity||!ids.includes(row.task))) throw Error('unexpected recovery receipt')
  for(const t of tasks){
   const row=rows.filter(x=>x.task===t.id).at(-1)
   const ledger=mode==='16k'?summarizeReservations(jsonl(join(dir,t.id+'.tokens.jsonl')),hash(plan.identity+t.id),plan.cap,{settleBeforeNext:true}):actual(dir,t.id)
   if(!row&&!ledger.reserveCount) continue
   const summary=join(dir,t.id+'.summary.txt')
-  const eligible=row?.complete===true&&['pass','fail'].includes(row.status)&&row.reportedCost?.complete===true&&row.reportedCost.total===ledger.settled&&row.requests===ledger.reserveCount&&!ledger.unsettledRequests&&!ledger.incongruent&&existsSync(summary)&&statSync(summary).size>0
-  t.attempts.push({mode,status:eligible?row.status:row?'incomplete':'running-or-interrupted',tokens:ledger.settled,calls:row?.requests??ledger.reserveCount,
+  const eligible=row?.complete===true&&['pass','fail'].includes(row.status)&&row.cost?.complete===true&&row.cost.total===ledger.settled&&row.egress?.forwarded===ledger.reserveCount&&!ledger.unsettledRequests&&!ledger.incongruent&&existsSync(summary)&&statSync(summary).size>0
+  t.attempts.push({mode,status:eligible?row.status:row?'incomplete':'running-or-interrupted',tokens:ledger.settled,calls:row?.egress?.forwarded??ledger.reserveCount,
     unsettled:ledger.unsettledRequests,violations:row?.violations??null,failure:row?.evaluatorFailure??null,rateLimit:row?.rateLimit??null,summary:eligible?join(window,t.id+'.summary.txt'):null})
  }
 }

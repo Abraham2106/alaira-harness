@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
-import { fromEfficiencyRow, fromMixAttemptRow, readAttemptReceipts } from './attempt-receipt.ts'
+import { fromEfficiencyRow, fromMixAttemptRow, readAttemptReceipts, readMixAttemptReceipts } from './attempt-receipt.ts'
 import { attemptId, completeAttempt, controlDue, observedSpend, validateReceipts } from './evidence.mjs'
 
 const at = '2026-12-06T22:02:13.000Z'
@@ -104,6 +104,13 @@ test('rejects unknown and ambiguous rows with their physical line number', t => 
     const path = fixture(t, 'attempts.jsonl', JSON.stringify(mixRow) + '\n\n' + JSON.stringify(row))
     assert.throws(() => readAttemptReceipts(path), /attempts\.jsonl:3: unknown or malformed attempt receipt/)
   }
+})
+
+test('reads Mix-only logs and rejects efficiency receipts in them', t => {
+  const mix = fixture(t, 'attempts.jsonl', JSON.stringify(mixRow))
+  const mixed = fixture(t, 'attempts.jsonl', [mixRow, closingRow].map(row => JSON.stringify(row)).join('\n'))
+  assert.deepEqual(readMixAttemptReceipts(mix), [fromMixAttemptRow(mixRow)])
+  assert.throws(() => readMixAttemptReceipts(mixed), /expected a Mix attempt receipt/)
 })
 
 test('rejects malformed JSON and malformed efficiency evidence', t => {

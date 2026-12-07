@@ -8,6 +8,7 @@ import { EgressProxy } from '../eficiencia/egress/proxy.ts'
 import { digest, parseOutboundRequest } from '../eficiencia/egress/request.ts'
 import { FixtureIndex } from '../eficiencia/egress/provenance.ts'
 import type { EgressScope } from '../eficiencia/egress/policy.ts'
+import { readMixAttemptReceipts, type MixAttemptReceipt } from '../eficiencia/round/attempt-receipt.ts'
 import { EvaluationEnvironment } from '../eficiencia/round/environment.ts'
 import { openGenerationBudget } from '../eficiencia/round/persistent-budget.mjs'
 import { acquireRoundLock } from '../eficiencia/round/receipts.ts'
@@ -19,6 +20,7 @@ const APPROVED = 'eb25df9903da45e75a451d1cfb2888b0037f1991f2ad2a9c6674ef7c434569
 const CAP = 1_180_000, CONTEXT = 1_048_576, OUTPUT = 4096
 const OPENROUTER = 'https://openrouter.ai/api/v1'
 const priorLauncherRevision = '2411e68773bd1e8c19b2336f2391a9d7459b85fb61a2e50e998e488d0e9fb0b3'
+const preCanonicalReaderRevision = 'b54bd1c681748848149b9ca15c2f2c444ee510aee2a888126e2a90167605826e'
 
 function evaluationFailure(error: unknown): string {
   const nested = (e: unknown): string[] => e instanceof Error
@@ -61,8 +63,8 @@ export async function runApprovedBaseline(root: string, config: LauncherConfig, 
   let pendingOriginal: string | null = null
   if (nextWindow) {
     if (!live) throw new Error('next-window selection is only for the approved baseline')
-    const original = readFileSync(join(rootRuns,'mix-approved-baseline-v1','attempts.jsonl'),'utf8').trim().split(/\r?\n/).map(line=>JSON.parse(line))
-    if (original.length !== 1 || original[0].complete || original[0].rateLimit !== 'daily' || original[0].requests !== 1 ||
+    const original = readMixAttemptReceipts(join(rootRuns,'mix-approved-baseline-v1','attempts.jsonl'))
+    if (original.length !== 1 || original[0].complete || original[0].rateLimit !== 'daily' || original[0].egress?.forwarded !== 1 ||
         original[0].budget?.unsettled !== 1 || original[0].task !== cases[0].task.manifest.id) {
       throw new Error('the prior window does not match the one known daily pause')
     }
@@ -73,23 +75,22 @@ export async function runApprovedBaseline(root: string, config: LauncherConfig, 
   const previousDir=join(rootRuns,'mix-approved-baseline-after-daily-v1')
   const trio=['ax-xref-02-quarry','ax-xref-06-summit','ax-xref-07-estuary']
   const selected = finishThree ? cases.filter(c=>trio.includes(c.task.manifest.id)) : cases
-  const previousAt = new Map<string,any>()
+  const previousAt = new Map<string,MixAttemptReceipt>()
   const comparisonDir=join(rootRuns,'mix-approved-xref-recovery-v1')
   const alreadyFinished = new Set<string>()
   if (finishThree) {
     if (existsSync(join(comparisonDir,'window.lock'))) throw new Error('16k experiment is still in flight; do not duplicate')
     const recovered=join(comparisonDir,'attempts.jsonl')
-    if (existsSync(recovered)) for (const line of readFileSync(recovered,'utf8').trim().split(/\r?\n/).filter(Boolean)) {
-      const row=JSON.parse(line)
+    if (existsSync(recovered)) for (const row of readMixAttemptReceipts(recovered)) {
       if (row.complete && existsSync(join(comparisonDir,row.task+'.summary.txt'))) alreadyFinished.add(row.task)
       if (row.rateLimit && Date.now()<rateLimitDeadline(row)) return row.rateLimit==='daily'?75:74
     }
     if (existsSync(join(previousDir,'window.lock'))) throw new Error('previous mix process still holds its lock')
-    for (const line of readFileSync(join(previousDir,'attempts.jsonl'),'utf8').trim().split(/\r?\n/)) {
-      const row=JSON.parse(line); previousAt.set(row.task,row)
+    for (const row of readMixAttemptReceipts(join(previousDir,'attempts.jsonl'))) {
+      previousAt.set(row.task,row)
     }
     if (selected.length!==3 || trio.some(id=>{const r=previousAt.get(id);return !r || r.complete || r.evaluatorFailure!=='turn-not-complete:max-tokens' || r.budget?.unsettled!==0})) throw new Error('three-case recovery requires settled max-tokens receipts')
-    const latestLimit=[...previousAt.values()].filter(r=>r.rateLimit).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0]
+    const latestLimit=[...previousAt.values()].filter(r=>r.rateLimit).sort((a,b)=>Date.parse(b.at ?? '')-Date.parse(a.at ?? ''))[0]
     if (latestLimit && Date.now()<rateLimitDeadline(latestLimit)) return latestLimit.rateLimit==='daily'?75:74
   }
   const dir = join(rootRuns, finishThree ? 'mix-approved-xref-measured-v2' : nextWindow ? 'mix-approved-baseline-after-daily-v1' : live ? 'mix-approved-baseline-v1' : 'mix-approved-baseline-check-v2')
@@ -110,10 +111,11 @@ export async function runApprovedBaseline(root: string, config: LauncherConfig, 
       const previousIdentity = JSON.parse(readFileSync(planPath, 'utf8')).identity
       // This revision changes only orchestration and diagnostic receipts, never task inputs, tool or verifier settings.
       if (nextWindow && previousIdentity === identityFor(priorLauncherRevision)) identity = previousIdentity
+      if (previousIdentity === identityFor(preCanonicalReaderRevision)) identity = previousIdentity
       if (previousIdentity !== identity) throw new Error('baseline plan changed: do not blend receipts')
     } else writeFileSync(planPath, JSON.stringify({ identity, digest: APPROVED, live, cap: finishThree?null:CAP, cases: selected.length, pendingOriginal, ...(finishThree?{outputLimit, cohort:trio}: {}) }), { flag: 'wx' })
     const rows = join(dir, 'attempts.jsonl')
-    const preceding = existsSync(rows) ? readFileSync(rows,'utf8').trim().split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line)) : []
+    const preceding = existsSync(rows) ? readMixAttemptReceipts(rows) : []
     if (preceding.some(r=>r.identity !== identity)) throw new Error('baseline receipt identity mismatch')
     let key = 'loopback-only'
     if (live) {

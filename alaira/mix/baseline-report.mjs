@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { readMixAttemptReceipts } from '../eficiencia/round/attempt-receipt.ts'
 
 const hash = value => createHash('sha256').update(value).digest('hex')
 const nat = value => Number.isSafeInteger(value) && value >= 0
@@ -47,7 +48,8 @@ export function baselineReport(campaigns, expectedDigest = knownDigest) {
     if (!existsSync(planPath)) continue
     const p = json(planPath)
     required(p.digest === digest && p.live === true && p.cases === 12 && p.cap === 1_180_000 && /^[0-9a-f]{64}$/.test(p.identity), 'live plan identity mismatch')
-    const attempts = jsonl(join(dir, 'attempts.jsonl'))
+    const attemptPath = join(dir, 'attempts.jsonl')
+    const attempts = existsSync(attemptPath) ? readMixAttemptReceipts(attemptPath) : []
     const egress = jsonl(join(dir, 'egress.jsonl'))
     required(egress.every(x => ids.has(x.task) && x.arm === 'base'), 'provider log contains a task outside the approved phase')
     for (const x of egress) {
@@ -68,12 +70,12 @@ export function baselineReport(campaigns, expectedDigest = knownDigest) {
       required(completed.length <= 1 && !merged.has(task), 'duplicate task across live windows')
       const last = rows.at(-1)
       required(!completed.length || (completed[0]===last && ['pass','fail'].includes(last.status) &&
-        last.reportedCost?.complete === true && nat(last.violations) && meter.unsettledRequests===0 && !meter.incongruent),
+        last.cost?.complete === true && nat(last.violations) && meter.unsettledRequests===0 && !meter.incongruent),
       'completed receipt has inconsistent settlement')
       const prior = rows.at(-2)
       const priorCharge = !prior ? 0 : prior.budget?.unsettled===0 && !prior.budget?.discrepant ? prior.budget?.charged : null
-      const sameTotal = completed.length ? nat(priorCharge) && nat(last.reportedCost.total) &&
-        meter.settled === priorCharge + last.reportedCost.total &&
+      const sameTotal = completed.length ? nat(priorCharge) && nat(last.cost.total) &&
+        meter.settled === priorCharge + last.cost.total &&
         (!last.budget || (last.budget.unsettled===0 && !last.budget.discrepant && last.budget.charged===meter.settled)) : null
       merged.set(task,{window:name, state:completed.length && sameTotal ? last.status : 'pending', at:last?.at ?? null,
         providerResponses:dispatches.filter(x=>nat(x.status)).length, rateLimit:last?.rateLimit ?? null,
