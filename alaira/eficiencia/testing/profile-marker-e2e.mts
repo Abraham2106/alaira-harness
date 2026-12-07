@@ -77,20 +77,35 @@ async function arm(name: 'base' | 'candidate') {
   const armDir = join(dir, name); mkdirSync(armDir)
   const environment = new EvaluationEnvironment({ root, dir: armDir, model: MODEL, maxOutput: 4096, taskDeadlineMs: 300_000,
     baseDirectory: profile(name, name === 'candidate'), baseComponents: { contextBoundary: true }, change: {} })
-  const model = await standIn()
-  const proxy = await new EgressProxy({ upstream: model.url, key: 'loopback', log: join(armDir, 'egress.jsonl'), mode: 'audit' }).start()
-  try {
-    const sdk = environment.bind(proxy.url, name)
-    const { result, report } = await proxy.within(seed, () => sdk.evaluate(task, 'base'))
-    assert.equal(result.status, 'fulfilled', `${name}: evaluation did not finish`)
-    return { requests: model.requests, report, observation: sdk.lastObservation() as any, value: (result as any).value }
-  } finally { proxy.close(); model.close() }
+  const run = async (tag: string, mode: 'audit' | 'enforce', scope: EgressScope) => {
+    const model = await standIn()
+    const proxy = await new EgressProxy({ upstream: model.url, key: 'loopback', log: join(armDir, tag + '.egress.jsonl'), mode }).start()
+    try {
+      const sdk = environment.bind(proxy.url, tag)
+      const { result, report } = await proxy.within(scope, () => sdk.evaluate(task, 'base'))
+      return { requests: [...model.requests], report, observation: sdk.lastObservation() as any, result }
+    } finally { proxy.close(); model.close() }
+  }
+  const audit = await run(name, 'audit', seed)
+  assert.equal(audit.result.status, 'fulfilled', `${name}: evaluation did not finish`)
+  return { ...audit, run }
+}
+
+/** The enforced scope an official route derives from an arm's own first captured request (as the preflight does). */
+function scopeFrom(raw: string, fixtureIndex: FixtureIndex): EgressScope {
+  const p1 = parseOutboundRequest(raw, instructions)
+  const reminders = (kind: string) => new Set(p1.user.filter(m => m.kind === kind).map(m => m.text))
+  return { ...seed, fixtures: fixtureIndex, toolsDigest: p1.toolsDigest, systemDigest: p1.systemDigest, staticOptionsDigest: p1.staticOptionsDigest,
+    reminders: { 'session-context': reminders('session-context'), 'inherited-instructions': reminders('inherited-instructions') },
+    skills: new Set(p1.user.flatMap(m => m.skills ?? [])), skillCatalogs: reminders('skill-catalog') }
 }
 
 const base = await arm('base')
 const candidate = await arm('candidate')
 const checks: Record<string, boolean> = {}
 const presentedPaths: Record<string, string | null> = {}
+const system = (raw: string) => JSON.parse(raw).messages.filter((m: any) => m.role === 'system').map((m: any) => JSON.stringify(m.content)).join('\n')
+const withoutSystem = (raw: string) => { const b = JSON.parse(raw); b.messages = b.messages.filter((m: any) => m.role !== 'system'); return JSON.stringify(b) }
 for (const [name, run] of Object.entries({ base, candidate })) {
   const [first, second] = run.requests.map(r => JSON.parse(r))
   checks[`${name}: two requests reached the stand-in`] = run.requests.length === 2
@@ -108,15 +123,36 @@ for (const [name, run] of Object.entries({ base, candidate })) {
     presented?.replace(/\\/g, '/').replace(/^\.\//, '') === file
   checks[`${name}: turn 2 history extends turn 1`] = JSON.stringify(second?.messages.slice(0, first.messages.length)) === JSON.stringify(first.messages)
   // Re-run the policy offline with this arm's own pinned digests: both turns must be in scope.
-  const p1 = parseOutboundRequest(run.requests[0]!, instructions)
-  const reminders = (kind: string) => new Set(p1.user.filter(m => m.kind === kind).map(m => m.text))
-  const scope: EgressScope = { ...seed, toolsDigest: p1.toolsDigest, systemDigest: p1.systemDigest, staticOptionsDigest: p1.staticOptionsDigest,
-    reminders: { 'session-context': reminders('session-context'), 'inherited-instructions': reminders('inherited-instructions') },
-    skills: new Set(p1.user.flatMap(m => m.skills ?? [])), skillCatalogs: reminders('skill-catalog') }
+  const scope = scopeFrom(run.requests[0]!, seed.fixtures)
   checks[`${name}: both turns pass the egress policy`] = run.requests.every(r => evaluatePolicy(parseOutboundRequest(r, instructions), scope).length === 0)
 }
-const system = (raw: string) => JSON.parse(raw).messages.filter((m: any) => m.role === 'system').map((m: any) => JSON.stringify(m.content)).join('\n')
-const withoutSystem = (raw: string) => { const b = JSON.parse(raw); b.messages = b.messages.filter((m: any) => m.role !== 'system'); return JSON.stringify(b) }
+
+// Enforced route: each arm under the scope derived from its own capture. Nothing leaves without passing the policy.
+const enforced: Record<string, Awaited<ReturnType<typeof base.run>>> = {}
+for (const [name, captured] of Object.entries({ base, candidate })) {
+  const scope = scopeFrom(captured.requests[0]!, seed.fixtures)
+  const run = enforced[name] = await captured.run(name + '-enforce', 'enforce', scope)
+  checks[`enforce ${name}: finished with two forwarded and none blocked`] = run.result.status === 'fulfilled' && run.report.forwarded === 2 && run.report.blocked === 0 && run.requests.length === 2
+  checks[`enforce ${name}: DSH executed read exactly once`] = run.observation?.calls === 1 && run.observation?.results === 1
+  checks[`enforce ${name}: same requests as the audited run`] = JSON.stringify(run.requests) === JSON.stringify(captured.requests)
+}
+const markerLine = new RegExp('\\\\n' + MARKER, 'g') // the appended line, as it appears JSON-escaped in the body
+for (const turn of [0, 1]) {
+  const c = enforced.candidate!.requests[turn]!, b = enforced.base!.requests[turn]!
+  checks[`enforce turn ${turn + 1}: marker only in the candidate's system message`] = system(c).includes(MARKER) && !withoutSystem(c).includes(MARKER) && !b.includes(MARKER)
+  checks[`enforce turn ${turn + 1}: removing the marker line makes the full requests identical`] = c.replace(markerLine, '') === b
+}
+
+// Block before send: the read result in turn 2 is out of scope (the scope's copy of that fixture differs).
+// The proxy must refuse turn 2, so the stand-in receives exactly one request.
+const tampered = new FixtureIndex({ ...fixtures, [file]: 'out-of-scope content ' + digest(MARKER) + '\n' })
+for (const [name, captured] of Object.entries({ base, candidate })) {
+  const run = await captured.run(name + '-tampered', 'enforce', scopeFrom(captured.requests[0]!, tampered))
+  const rules = [...new Set(run.report.violations.map(v => v.rule))]
+  checks[`tampered ${name}: the stand-in received exactly one request`] = run.requests.length === 1
+  checks[`tampered ${name}: the proxy logged the refusal as tool provenance`] = run.report.blocked === 1 && run.report.forwarded === 1 && rules.length === 1 && rules[0] === 'tool-provenance'
+  checks[`tampered ${name}: the refusal names tool and call, not content`] = run.report.violations.every(v => /tool read, call call_e2e_1, class read/.test(v.reason) && !v.reason.includes('out-of-scope'))
+}
 for (const turn of [0, 1]) {
   checks[`turn ${turn + 1}: marker in the candidate's system message`] = system(candidate.requests[turn]!).includes(MARKER)
   checks[`turn ${turn + 1}: marker absent from the base`] = !base.requests[turn]!.includes(MARKER)
