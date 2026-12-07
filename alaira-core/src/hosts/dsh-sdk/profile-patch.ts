@@ -16,20 +16,38 @@ import { fileURLToPath } from 'node:url'
  *   contextBoundary: drop context inherited from the workspace: instructions (AGENTS.md) and skills found on disk.
  *     The tool list is untouched (the `skill` tool and skills bundled with DSH stay); narrowing tools is `tools`.
  *   tools: the only model-visible tools, a non-empty subset of read/glob/grep.
+ *   systemPrompt: keep the deployment persona and workspace tool guidance; disable optional SDK prompt contributors.
  */
 export const HARNESS_COMPONENTS_PATH = 'userland/harness/components.json'
-export interface HarnessComponents { readonly contextBoundary?: true, readonly tools?: readonly string[] }
+export interface HarnessComponents {
+  readonly contextBoundary?: true
+  readonly tools?: readonly string[]
+  readonly systemPrompt?: 'minimal'
+}
 const TOOL_SURFACE = ['glob', 'grep', 'read']
 const SDK_BUNDLED_SKILLS = fileURLToPath(new URL('../../../../packages/preset/agent-preset/skills', import.meta.url))
 const TOOL_SURFACE_PLUGIN = fileURLToPath(new URL('../../../hosts-patches/tool-surface.mjs', import.meta.url))
+// These SDK rows own their section registrations and have no separate switch for prompt guidance.
+const MINIMAL_DISABLED_ROWS = [
+  'deliverable-file-references',
+  'file-reference-local',
+  'tool-bash',
+  'tool-goal',
+  'tool-jobs',
+  'tool-pwsh',
+  'tool-web',
+  'tool-workflow',
+]
 
 /** Parse and canonicalize a components file. Throws on any unknown key or value. */
 export function parseHarnessComponents(value: unknown): HarnessComponents {
   const bad = (why: string): never => { throw new Error('profile-patch: harness components ' + why) }
   if (value === null || typeof value !== 'object' || Array.isArray(value)) bad('must be an object')
   const input = value as Record<string, unknown>
-  for (const key of Object.keys(input)) if (key !== 'contextBoundary' && key !== 'tools') bad('has unknown key ' + JSON.stringify(key))
-  const out: { contextBoundary?: true, tools?: string[] } = {}
+  for (const key of Object.keys(input)) {
+    if (key !== 'contextBoundary' && key !== 'tools' && key !== 'systemPrompt') bad('has unknown key ' + JSON.stringify(key))
+  }
+  const out: { contextBoundary?: true, tools?: string[], systemPrompt?: 'minimal' } = {}
   if (input.contextBoundary !== undefined) {
     if (input.contextBoundary !== true && input.contextBoundary !== false) bad('contextBoundary must be boolean')
     if (input.contextBoundary === true) out.contextBoundary = true
@@ -40,10 +58,18 @@ export function parseHarnessComponents(value: unknown): HarnessComponents {
       || new Set(tools).size !== tools.length) bad('tools must be a non-empty subset of ' + TOOL_SURFACE.join('/'))
     out.tools = [...tools as string[]].sort()
   }
+  if (input.systemPrompt !== undefined) {
+    if (input.systemPrompt !== 'minimal') bad('systemPrompt must be "minimal"')
+    out.systemPrompt = 'minimal'
+  }
   return out
 }
 
-const componentsKey = (c: HarnessComponents) => JSON.stringify({ ...(c.contextBoundary ? { contextBoundary: true } : {}), ...(c.tools ? { tools: c.tools } : {}) })
+const componentsKey = (c: HarnessComponents) => JSON.stringify({
+  ...(c.contextBoundary ? { contextBoundary: true } : {}),
+  ...(c.tools ? { tools: c.tools } : {}),
+  ...(c.systemPrompt ? { systemPrompt: c.systemPrompt } : {}),
+})
 
 function componentRows(c: HarnessComponents, legacyBoundary = false): string[] {
   const rows: string[] = []
@@ -57,6 +83,9 @@ function componentRows(c: HarnessComponents, legacyBoundary = false): string[] {
     rows.push('- insert:', '    - id: alaira-tool-surface', `      name: ${JSON.stringify(TOOL_SURFACE_PLUGIN)}`, '      inject: [tools]',
       '      config:', `        allow: ${JSON.stringify(c.tools)}`)
   }
+  if (c.systemPrompt === 'minimal') {
+    for (const id of MINIMAL_DISABLED_ROWS) rows.push(`- id: ${id}`, '  disabled: true')
+  }
   return rows
 }
 
@@ -64,7 +93,8 @@ function componentRows(c: HarnessComponents, legacyBoundary = false): string[] {
 export const SDK_PERSONA_PREFIX = 'You are a coding agent powered by the {{model}} model.'
 const PROMPT_FILE = /^userland\/prompts\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(txt|md)$/
 const MAX_SUFFIX_BYTES = 32 * 1024
-export const MAX_CANONICAL_PROFILE_BYTES = 6 * MAX_SUFFIX_BYTES + 1024
+// JSON can expand one suffix byte to six. The remaining space covers the Cordis patch rows.
+export const MAX_CANONICAL_PROFILE_BYTES = 6 * MAX_SUFFIX_BYTES + 2048
 
 export const isDshPromptArtifactPath = (path: string): boolean => PROMPT_FILE.test(path)
 
@@ -126,6 +156,7 @@ function renderProfilePatch(personaSuffix: string, raw: HarnessComponents, legac
     '  config:',
     `    personaPrefix: ${JSON.stringify(SDK_PERSONA_PREFIX)}`,
     `    personaSuffix: ${JSON.stringify(personaSuffix)}`,
+    ...(components.systemPrompt === 'minimal' ? ['    includeHarnessIdentity: false'] : []),
     ...componentRows(components, legacyBoundary),
     '',
   ].join('\n')

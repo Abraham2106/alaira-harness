@@ -1,3 +1,20 @@
+/**
+ * Declarative harness components a profile may carry beside its prompts, in `userland/harness/components.json`.
+ * The list is closed: each component can only remove context or narrow the tool surface the model sees, never add a
+ * plugin, a tool or an authority. The audit, the tool policy and the locked bridge are outside the profile.
+ *   contextBoundary: drop context inherited from the workspace: instructions (AGENTS.md) and skills found on disk.
+ *     The tool list is untouched (the `skill` tool and skills bundled with DSH stay); narrowing tools is `tools`.
+ *   tools: the only model-visible tools, a non-empty subset of read/glob/grep.
+ *   systemPrompt: keep the deployment persona and workspace tool guidance; disable optional SDK prompt contributors.
+ */
+export declare const HARNESS_COMPONENTS_PATH = "userland/harness/components.json";
+export interface HarnessComponents {
+    readonly contextBoundary?: true;
+    readonly tools?: readonly string[];
+    readonly systemPrompt?: 'minimal';
+}
+/** Parse and canonicalize a components file. Throws on any unknown key or value. */
+export declare function parseHarnessComponents(value: unknown): HarnessComponents;
 /** `personaPrefix` that `@deepseek-ai/dsh-sdk-app` sets on the `system-prompt` row. */
 export declare const SDK_PERSONA_PREFIX = "You are a coding agent powered by the {{model}} model.";
 export declare const MAX_CANONICAL_PROFILE_BYTES: number;
@@ -16,7 +33,7 @@ export declare function collectProfilePersonaSuffix(): {
     finish(): string;
 };
 /** Cordis patch text (YAML; scalars written as JSON strings, which YAML accepts). */
-export declare function profilePatchText(personaSuffix: string): string;
+export declare function profilePatchText(personaSuffix: string, raw?: HarnessComponents): string;
 /** Write the patch for the profile materialized at `root`; returns the patch path. */
 export declare function writeProfilePatch(root: string, artifacts: readonly ProfileArtifactRef[], path: string): Promise<string>;
 /** Materialize a canonical prompt-only patch from an immutable host value inside this evaluation's root. */
