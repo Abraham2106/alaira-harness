@@ -2,6 +2,7 @@ export interface DraftRequest {
     readonly model: string;
     readonly prompt: string;
     readonly apiKey: string;
+    readonly endpoint?: string;
     readonly signal: AbortSignal;
     readonly maxTokens: number;
 }
@@ -22,5 +23,5 @@ export declare class OpenRouterDraftError extends Error {
     readonly cost: ObservedCost;
     constructor(message: string, cost?: ObservedCost);
 }
-/** Request one non-streaming, deterministic draft from the fixed OpenRouter endpoint. */
+/** Request one non-streaming, deterministic draft. The endpoint is an OpenAI-compatible base URL. */
 export declare function requestDraft(input: DraftRequest): Promise<DraftResponse>;

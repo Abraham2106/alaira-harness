@@ -6,7 +6,7 @@
 // denied read. Steps count assistant turns, so one turn may carry several tool calls.
 import { createServer } from 'node:http'
 
-export async function startScriptedToolModel({ limit, transient = false, paged = false } = {}) {
+export async function startScriptedToolModel({ limit, transient = false, paged = false, allowDrafts = false } = {}) {
   let served = 0
   const requests = []
   const server = createServer(async (req, res) => {
@@ -19,6 +19,14 @@ export async function startScriptedToolModel({ limit, transient = false, paged =
     }
     served++
     const body = JSON.parse(raw)
+    if (allowDrafts && body.stream === false) {
+      res.writeHead(200, { 'Content-Type': 'application/json' })
+      return res.end(JSON.stringify({
+        model: body.model,
+        choices: [{ message: { role: 'assistant', content: '{"patches":[]}' }, finish_reason: 'stop' }],
+        usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 },
+      }))
+    }
     const tools = (body.messages ?? []).filter(m => m.role === 'tool')
     const text = m => typeof m.content === 'string' ? m.content : (m.content ?? []).map(p => p.text ?? '').join('\n')
     const firstPath = tools[0] ? (text(tools[0]).split('\n').map(l => l.trim()).find(l => /\.[a-z0-9]{1,5}$/i.test(l) && !l.includes(' ')) ?? '') : ''

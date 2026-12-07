@@ -21,6 +21,11 @@ export interface CampaignRunSeams {
     readonly auditedDshEvaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, {
         readonly patches?: readonly string[];
     }>;
+    /** The embedding host supplies the base URL and credential for proposer requests. */
+    readonly proposerTransport?: {
+        readonly endpoint: string;
+        readonly apiKey: string;
+    };
     /** Trusted audited deployments may request bounded session concurrency; ordinary CLI config stays serial. */
     readonly auditedTaskConcurrency?: number;
     /** Extra event sinks (exporters such as alaira-otel), each guarded so a failure never reaches the campaign. */

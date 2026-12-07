@@ -418,6 +418,20 @@ it('does not call the provider when a proposal slot is already reserved', async 
     else process.env.OPENROUTER_API_KEY = originalKey
   }
 })
+it('requires proposer transport in audited campaigns before writing a campaign', async () => {
+  const dir = temp()
+  const input = runConfig(dir) as unknown as { run: Record<string, unknown> }
+  const config = parseLauncherConfig(JSON.stringify({
+    ...input, run: { ...input.run, proposer: { kind: 'openrouter', model: 'test/model', maxTokens: 512 } },
+  }))
+  const auditedDshEvaluator = new ScriptedTaskEvaluator({
+    label: 'audited-missing-proposer-transport',
+    respond: () => { throw new Error('unexpected evaluation') },
+  })
+  await expect(runCampaignFromConfig(config, { auditedDshEvaluator })).rejects.toThrow('require proposerTransport')
+  expect(existsSync(join(dir, 'evaluator', 'campaigns'))).toBe(false)
+})
+
 it('requires complete scoped audit before an embedding host can promote an SDK candidate', async () => {
   for (const mode of ['clean', 'denied', 'incomplete'] as const) {
     const dir = temp()

@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer'
 
-const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
+const ENDPOINT = 'https://openrouter.ai/api/v1'
 const REQUEST_TIMEOUT_MS = 120_000
 const MAX_RESPONSE_BYTES = 256 * 1024
 
@@ -8,6 +8,7 @@ export interface DraftRequest {
   readonly model: string
   readonly prompt: string
   readonly apiKey: string
+  readonly endpoint?: string
   readonly signal: AbortSignal
   readonly maxTokens: number
 }
@@ -84,7 +85,7 @@ async function readBoundedJson(response: Response): Promise<unknown> {
   }
 }
 
-/** Request one non-streaming, deterministic draft from the fixed OpenRouter endpoint. */
+/** Request one non-streaming, deterministic draft. The endpoint is an OpenAI-compatible base URL. */
 export async function requestDraft(input: DraftRequest): Promise<DraftResponse> {
   if (!Number.isSafeInteger(input.maxTokens) || input.maxTokens < 1) {
     throw new OpenRouterDraftError('OpenRouter request has invalid token limit', { unit: 'tokens', total: 0, modelCalls: 0, complete: true })
@@ -96,7 +97,7 @@ export async function requestDraft(input: DraftRequest): Promise<DraftResponse> 
   const signal = AbortSignal.any([input.signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)])
   let response: Response
   try {
-    response = await fetch(ENDPOINT, {
+    response = await fetch((input.endpoint ?? ENDPOINT).replace(/\/$/, '') + '/chat/completions', {
       method: 'POST',
       redirect: 'error',
       signal,

@@ -63,6 +63,8 @@ export interface CampaignRunSeams {
   readonly evaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, { readonly patches?: readonly string[] }>
   /** Only the embedding host can select a verified audited DSH deployment; never a CLI config key. */
   readonly auditedDshEvaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, { readonly patches?: readonly string[] }>
+  /** The embedding host supplies the base URL and credential for proposer requests. */
+  readonly proposerTransport?: { readonly endpoint: string, readonly apiKey: string }
   /** Trusted audited deployments may request bounded session concurrency; ordinary CLI config stays serial. */
   readonly auditedTaskConcurrency?: number
   /** Extra event sinks (exporters such as alaira-otel), each guarded so a failure never reaches the campaign. */
@@ -113,6 +115,10 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
   if (run === undefined) throw new Error('alaira run: the "run" block is required')
   if (seams.auditedDshEvaluator !== undefined && (config.host.kind !== 'dsh-sdk' || seams.evaluator !== undefined)) {
     throw new Error('alaira run: audited DSH evaluation requires an exclusive DSH host evaluator')
+  }
+  const proposerTransport = seams.proposerTransport
+  if (seams.auditedDshEvaluator !== undefined && run.proposer.kind !== 'scripted' && proposerTransport === undefined) {
+    throw new Error('alaira run: audited campaigns with a model proposer require proposerTransport')
   }
   const maxConcurrentTasks = seams.auditedTaskConcurrency ?? 1
   if (!isCampaignTaskConcurrency(maxConcurrentTasks)
@@ -285,7 +291,7 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
           if (proposerConfig.kind === 'scripted') {
             patch = scripted?.rounds[roundNumber - 1]?.[index - 1]
           } else {
-            const apiKey = process.env.OPENROUTER_API_KEY
+            const apiKey = proposerTransport === undefined ? process.env.OPENROUTER_API_KEY : proposerTransport.apiKey
             if (!apiKey) throw new ProposerAdapterError('NOT_CONFIGURED', 'OpenRouter proposer requires OPENROUTER_API_KEY')
             const observedPointer = pointer.readCurrent()
             const activeDigest = observedPointer?.profileDigest
@@ -323,6 +329,7 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
               assertCurrentBaseline()
               draft = await requestDraft({
                 model: proposerConfig.model, prompt, apiKey, maxTokens: proposerConfig.maxTokens, signal: controller.signal,
+                ...(proposerTransport === undefined ? {} : { endpoint: proposerTransport.endpoint }),
               })
               updateCost({ unit: 'tokens', total: draft.inputTokens + draft.outputTokens, modelCalls: 1, complete: true })
               await reservation.writeFile(JSON.stringify({

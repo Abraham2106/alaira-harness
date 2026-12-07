@@ -17,6 +17,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir, userInfo } from 'node:os'
 import { EgressProxy } from './eficiencia/egress/proxy.ts'
 import { GuardedTaskEvaluator } from './eficiencia/egress/guarded-evaluator.ts'
+import { startProposerGateway } from './eficiencia/egress/proposer-gateway.ts'
 import { CREDENTIAL_MARKERS, loadUpstreamKey, selectUpstream } from './eficiencia/egress/upstream.ts'
 import { auditedDshOptions } from './eficiencia/round/dsh-launch.ts'
 import { DUMMY_KEY, EvaluationEnvironment, loopbackRoutePatch } from './eficiencia/round/environment.ts'
@@ -74,7 +75,7 @@ for (const name of ['PATH', 'Path', 'SystemRoot', 'TEMP', 'TMP']) {
   if (process.env[name]) env[name] = process.env[name]!
 }
 const standIn = await startScriptedToolModel()
-const upstreamStandIn = rehearsal ? await startScriptedToolModel() : null
+const upstreamStandIn = rehearsal ? await startScriptedToolModel({ allowDrafts: true }) : null
 const captureProxy = await new EgressProxy({ upstream: standIn.url, key: 'loopback', log: join(gatewayDir, 'capture.jsonl'), mode: 'audit' }).start()
 const liveProxy = await new EgressProxy({ upstream: upstreamStandIn?.url ?? upstream.url, key, log: join(gatewayDir, 'egress.jsonl') }).start()
 const auditedEvaluator = (name: 'capture' | 'live', baseURL: string) => {
@@ -96,21 +97,34 @@ const auditedEvaluator = (name: 'capture' | 'live', baseURL: string) => {
   }))
 }
 const local = (path: string) => [path, path.replace(/\\/g, '/')]
+const forbiddenStrings = [...new Set([...CREDENTIAL_MARKERS, userInfo().username, ...local(homedir()), ...local(root), ...(rehearsal ? [] : [key])])]
+  .filter(s => s.length > 3)
 const evaluator = new GuardedTaskEvaluator({
   capture: auditedEvaluator('capture', captureProxy.url), live: auditedEvaluator('live', liveProxy.url), captureProxy, liveProxy,
   model: config.model.model, maxTokens: config.run?.maxTokens ?? null, upstreamHost: rehearsal ? 'loopback-rehearsal' : upstream.host,
-  forbidden: { strings: [...new Set([...CREDENTIAL_MARKERS, userInfo().username, ...local(homedir()), ...local(root), ...(rehearsal ? [] : [key])])]
-    .filter(s => s.length > 3), patterns: [/Time sampled/, /\btime zone\b/i] },
+  forbidden: { strings: forbiddenStrings, patterns: [/Time sampled/, /\btime zone\b/i] },
 })
 
 const campaignDir = join(config.roots.evaluator, 'campaigns', config.campaignId)
 let thrown: unknown
 let output: Awaited<ReturnType<typeof runCampaignFromConfig>> | undefined
+let proposerGateway: Awaited<ReturnType<typeof startProposerGateway>> | undefined
 try {
+  const proposer = config.run?.proposer
+  if (proposer?.kind === 'openrouter') {
+    proposerGateway = await startProposerGateway({
+      upstream: upstreamStandIn?.url ?? upstream.url, key, model: proposer.model, maxTokens: proposer.maxTokens,
+      forbidden: forbiddenStrings, log: join(gatewayDir, 'proposer-egress.jsonl'),
+    })
+  }
   // One evaluation at a time: the gateway authorizes a single scope per moment.
-  output = await runCampaignFromConfig(config, { auditedDshEvaluator: evaluator, auditedTaskConcurrency: 1 })
+  output = await runCampaignFromConfig(config, {
+    auditedDshEvaluator: evaluator, auditedTaskConcurrency: 1,
+    ...(proposerGateway === undefined ? {} : { proposerTransport: { endpoint: proposerGateway.url, apiKey: DUMMY_KEY } }),
+  })
 } catch (error) { thrown = error } finally {
   captureProxy.close(); liveProxy.close(); standIn.close(); upstreamStandIn?.close()
+  await proposerGateway?.close()
 }
 
 type Step = { roundNumber: number, step: string, payload: Record<string, any> }
