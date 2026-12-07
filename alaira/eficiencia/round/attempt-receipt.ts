@@ -70,6 +70,8 @@ interface EfficiencyAttemptReceipt extends AttemptFields<EfficiencyStatus> {
   readonly attempt: number
   /** Elapsed wall-clock time in milliseconds. */
   readonly wallMs: number
+  /** Egress timing totals, when recorded. */
+  readonly timing?: LegacyEfficiencyAttempt['timing']
   /** Infrastructure failure category, when recorded. */
   readonly category?: string
   /** Input and output token counts observed by the evaluator. */

@@ -28,12 +28,19 @@ export interface EgressOptions {
 export interface EgressReport {
   readonly forwarded: number
   readonly blocked: number
+  readonly timing: Readonly<EgressTiming>
   readonly violations: readonly Violation[]
   readonly rateLimit: RateLimitKind | null
   readonly budgetBlocked?: boolean
   readonly retryAfterSeconds?: number
   /** Raw bodies, kept in memory only in audit mode (loopback), for preflight capture. */
   readonly captured: readonly string[]
+}
+
+interface EgressTiming {
+  gapWaitMs: number
+  providerMs: number
+  requests: number
 }
 
 const LOOPBACK = /^http:\/\/127\.0\.0\.1:\d+\/v1$/
@@ -44,9 +51,9 @@ export class EgressProxy {
   readonly #options: Required<Omit<EgressOptions, 'rules'>> & { rules: readonly EgressRule[] }
   #server: Server | undefined
   #busy = false
-  #lastFinished = 0
+  #lastFinished = -Infinity
   #scope: EgressScope | null = null
-  #report: { forwarded: number, blocked: number, violations: Violation[], rateLimit: RateLimitKind | null, budgetBlocked?: boolean, retryAfterSeconds?: number, captured: string[] } | null = null
+  #report: { forwarded: number, blocked: number, timing: EgressTiming, violations: Violation[], rateLimit: RateLimitKind | null, budgetBlocked?: boolean, retryAfterSeconds?: number, captured: string[] } | null = null
 
   constructor(options: EgressOptions) {
     const mode = options.mode ?? 'enforce'
@@ -77,7 +84,7 @@ export class EgressProxy {
   async within<T>(scope: EgressScope, work: () => Promise<T>): Promise<{ result: PromiseSettledResult<T>, report: EgressReport }> {
     if (this.#scope !== null) throw new Error('egress: one evaluation at a time')
     this.#scope = scope
-    this.#report = { forwarded: 0, blocked: 0, violations: [], rateLimit: null, captured: [] }
+    this.#report = { forwarded: 0, blocked: 0, timing: { gapWaitMs: 0, providerMs: 0, requests: 0 }, violations: [], rateLimit: null, captured: [] }
     try {
       const result = await work().then(value => ({ status: 'fulfilled', value }) as const, reason => ({ status: 'rejected', reason }) as const)
       return { result, report: structuredClone(this.#report) }
@@ -95,6 +102,7 @@ export class EgressProxy {
       if (bytes > 4 * 1024 * 1024) { if (report) report.blocked++; res.writeHead(413); res.end(); return }
       chunks.push(chunk as Buffer)
     }
+    const readyAt = performance.now()
     let raw = Buffer.concat(chunks).toString('utf8')
     let settle: ((total?: number, status?: number) => void) | null = null
     let violations: readonly Violation[]
@@ -127,42 +135,58 @@ export class EgressProxy {
     if (this.#busy) { if (report) report.blocked++; res.writeHead(409); res.end(); return }
     this.#busy = true
     try {
-      const wait = this.#lastFinished + this.#options.minGapMs - Date.now()
-      if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait))
+      const deadline = this.#lastFinished + this.#options.minGapMs
+      for (let wait = deadline - performance.now(); wait > 0; wait = deadline - performance.now()) {
+        await new Promise(resolve => setTimeout(resolve, Math.ceil(wait)))
+      }
       if (scope !== this.#scope || report !== this.#report || res.destroyed) { res.end(); return }
-      await this.#forward(raw, row, res, settle)
-    } finally { this.#lastFinished = Date.now(); this.#busy = false }
+      await this.#forward(raw, row, res, settle, readyAt)
+    } finally { this.#lastFinished = performance.now(); this.#busy = false }
   }
 
-  async #forward(raw: string, row: Record<string, unknown>, res: import('node:http').ServerResponse, settle: ((total?: number, status?: number) => void) | null): Promise<void> {
+  async #forward(raw: string, row: Record<string, unknown>, res: import('node:http').ServerResponse, settle: ((total?: number, status?: number) => void) | null, readyAt: number): Promise<void> {
     const report = this.#report
+    const sentAt = performance.now()
+    const gapWaitMs = sentAt - readyAt
+    if (report) { report.timing.requests++; report.timing.gapWaitMs += gapWaitMs }
     let upstream: Response
     try {
       upstream = await fetch(this.#options.upstream + '/chat/completions', { method: 'POST', body: raw, redirect: 'error',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + this.#options.key } })
     } catch {
-      this.#log({ ...row, decision: 'forwarded', upstream: 'unreachable' })
+      this.#log({ ...row, decision: 'forwarded', upstream: 'unreachable', gapWaitMs, ttfbMs: null, streamMs: null })
       res.writeHead(502, { 'Content-Type': 'application/json' }); res.end('{}'); return
     }
+    const firstByteAt = performance.now()
+    const ttfbMs = firstByteAt - sentAt
     if (report) report.forwarded++
-    if (upstream.status === 429) {
-      const body = await upstream.text()
-      const kind = classifyRateLimit(body, Object.fromEntries(upstream.headers.entries()))
-      const retry = retryAfterSeconds(upstream.headers.get('retry-after'))
-      if (report) {
-        report.rateLimit = kind
-        if (retry !== undefined) report.retryAfterSeconds = retry
+    let rateLimit: RateLimitKind | undefined
+    let streamMs: number | null = null
+    try {
+      if (upstream.status === 429) {
+        const body = await upstream.text()
+        rateLimit = classifyRateLimit(body, Object.fromEntries(upstream.headers.entries()))
+        const retry = retryAfterSeconds(upstream.headers.get('retry-after'))
+        if (report) {
+          report.rateLimit = rateLimit
+          if (retry !== undefined) report.retryAfterSeconds = retry
+        }
+        settle?.(undefined, 429)
+        res.writeHead(429, { 'Content-Type': 'application/json' })
+        if (body) res.write(body)
+      } else {
+        res.writeHead(upstream.status, { 'Content-Type': upstream.headers.get('content-type') ?? 'text/event-stream' })
+        const usage = settle && upstream.ok && upstream.headers.get('content-type')?.startsWith('text/event-stream')
+          ? generationUsage() : null
+        if (upstream.body) for await (const chunk of upstream.body) { usage?.push(chunk); res.write(chunk) }
+        if (settle) settle(usage?.finish(), upstream.status)
       }
-      this.#log({ ...row, decision: 'forwarded', status: 429, rateLimit: kind })
-      settle?.(undefined, 429)
-      res.writeHead(429, { 'Content-Type': 'application/json' }); res.end(body); return
+      const endAt = performance.now()
+      streamMs = endAt - firstByteAt
+    } finally {
+      if (report) report.timing.providerMs += ttfbMs + (streamMs ?? 0)
+      this.#log({ ...row, decision: 'forwarded', status: upstream.status, rateLimit, gapWaitMs, ttfbMs, streamMs })
     }
-    this.#log({ ...row, decision: 'forwarded', status: upstream.status })
-    res.writeHead(upstream.status, { 'Content-Type': upstream.headers.get('content-type') ?? 'text/event-stream' })
-    const usage = settle && upstream.ok && upstream.headers.get('content-type')?.startsWith('text/event-stream')
-      ? generationUsage() : null
-    if (upstream.body) for await (const chunk of upstream.body) { usage?.push(chunk); res.write(chunk) }
-    if (settle) settle(usage?.finish(), upstream.status)
     res.end()
   }
 }

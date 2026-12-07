@@ -11,10 +11,17 @@ const summarize = arms => {
   const tokens = { input: rs.every(r => r.usage) ? sum(r => r.usage.inputTokens) : null,
     output: rs.every(r => r.usage) ? sum(r => r.usage.outputTokens) : null, total: sum(r => r.cost.total) }
   const times = arms.map(rows => rows.reduce((t, r) => t + r.wallMs, 0))
+  let timing = null
+  if (rs.length && rs.every(r => r.timing)) {
+    const totals = field => arms.map(rows => rows.reduce((t, r) => t + r.timing[field], 0))
+    const gaps = totals('gapWaitMs'), providers = totals('providerMs')
+    const local = times.map((wall, i) => wall - gaps[i] - providers[i])
+    timing = { p50: { gapWaitMs: q(gaps, .5), providerMs: q(providers, .5), localMs: q(local, .5) } }
+  }
   return { verified, of: arms.length, tokens, perVerified: verified ? Object.fromEntries(Object.entries(tokens).map(([k,v]) =>
     [k, v === null ? null : Math.round(v / verified)])) : null, calls: sum(r => r.cost.modelCalls), violations: sum(r => r.policyAudit.violations),
     toolCalls: sum(r => r.toolObservation?.calls ?? 0), failedToolCalls: sum(r => r.toolObservation?.errors ?? 0),
-    wallMs: { p50: q(times,.5), p95: q(times,.95) } }
+    wallMs: { p50: q(times,.5), p95: q(times,.95) }, timing }
 }
 const readRound = (id, at) => {
   if (typeof id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(id)) throw new Error('invalid round id')

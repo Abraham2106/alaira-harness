@@ -11,6 +11,7 @@ const planDigest = 'a'.repeat(64)
 const cost = { unit: 'tokens', total: 50_000, modelCalls: 2, complete: true } as const
 const efficiencyRow = {
   at, planDigest, task: 'dev-0', arm: 'base', attempt: 1, status: 'fail', wallMs: 100,
+  timing: { gapWaitMs: 10.25, providerMs: 65.5 },
   cost, usage: { inputTokens: 49_999, outputTokens: 1 },
   policyAudit: { state: 'complete', violations: 0 }, budget: { strict: true },
   egress: { forwarded: 2, blocked: 0 }, toolObservation: { calls: 3, errors: 1 },
@@ -117,7 +118,9 @@ test('rejects malformed JSON and malformed efficiency evidence', t => {
   const invalidJson = fixture(t, 'receipts.jsonl', '{')
   const invalidClosing = fixture(t, 'receipts.jsonl', JSON.stringify({ ...closingRow, task: 'dev-0' }))
   const invalidAttempt = fixture(t, 'receipts.jsonl', JSON.stringify({ ...efficiencyRow, egress: { forwarded: -1 } }))
+  const invalidTiming = fixture(t, 'receipts.jsonl', JSON.stringify({ ...efficiencyRow, timing: { gapWaitMs: -1, providerMs: 65 } }))
   assert.throws(() => readAttemptReceipts(invalidJson), /receipts\.jsonl:1: invalid attempt receipt JSON/)
   assert.throws(() => readAttemptReceipts(invalidClosing), /receipts\.jsonl:1: efficiency evidence: invalid window terminal/)
   assert.throws(() => readAttemptReceipts(invalidAttempt), /receipts\.jsonl:1: malformed efficiency attempt receipt/)
+  assert.throws(() => readAttemptReceipts(invalidTiming), /receipts\.jsonl:1: efficiency evidence: invalid attempt timing/)
 })

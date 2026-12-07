@@ -68,6 +68,23 @@ test('duplicate completed rows are invalid; due retries must finish and fit in r
   assert.equal(analyze('over',at).screen,'pending-design')
 })
 
+test('reports timing p50s per arm, summing control retries and requiring every receipt to have timing',()=>{
+  const at=root()
+  write(at,'timed',{planOverrides:{tasks:dev.slice(0,3)},mutateRows:(rows,attempt)=>{
+    const timed=rows.map(row=>{
+      if (row.terminal || (row.arm==='candidate' && row.task===dev[0])) return row
+      const i=dev.indexOf(row.task)
+      return {...row,timing:{gapWaitMs:[10,20,30][i],providerMs:[20,50,10][i]}}
+    })
+    const retry={...attempt(dev[0],'base','pass',50_000,2),timing:{gapWaitMs:30,providerMs:70}}
+    return [{...timed[0],status:'fail'},retry,...timed.slice(1)]
+  }})
+  const r=analyze('timed',at)
+  assert.deepEqual(r.base.timing,{p50:{gapWaitMs:20,providerMs:20,localMs:60}})
+  assert.deepEqual(r.control.timing,{p50:{gapWaitMs:30,providerMs:50,localMs:60}})
+  assert.equal(r.candidate.timing,null)
+})
+
 test('context ablation must retain bundled text; tool ablation compares full retained schemas',()=>{
   const mk=(keys,skills,toolsDigest='all')=>({toolsDigest,toolNames:keys,toolSchemas:keys.map(name=>({name,digest:name})),
     user:[{kind:'skill-catalog',text:['start','<available_skills>',...skills.map(([id,d])=>'- '+String.fromCharCode(96)+id+String.fromCharCode(96)+': '+d),'</available_skills>','end'].join('\n')}]})

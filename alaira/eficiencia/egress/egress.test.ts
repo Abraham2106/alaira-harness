@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createServer } from 'node:http'
-import { mkdtempSync, readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { classifyUserMessage, digest, parseOutboundRequest } from './request.ts'
@@ -9,6 +9,7 @@ import { FixtureIndex } from './provenance.ts'
 import { evaluatePolicy, type EgressScope } from './policy.ts'
 import { classifyRateLimit, retryAfterSeconds } from './rate-limit.ts'
 import { EgressAuditModeError, EgressProxy } from './proxy.ts'
+import { startScriptedToolModel } from '../testing/scripted-model.mjs'
 
 const instructions = 'Begin at conf/a.conf and report the totals as JSON.'
 const fixtures = { 'conf/a.conf': 'include: conf/b.conf\nalpha = 1\n', 'conf/b.conf': 'beta = 2\n' }
@@ -93,6 +94,50 @@ async function upstream(status: number, payload: string) {
   return { url: `http://127.0.0.1:${(server.address() as { port: number }).port}/v1`, seen, close: () => { server.closeAllConnections(); server.close() } }
 }
 const post = (url: string, raw: string) => fetch(url + '/chat/completions', { method: 'POST', body: raw, headers: { Authorization: 'Bearer dummy' } })
+
+test('proxy: times the request gap and response phases and sums them for the evaluation', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'egress-timing-'))
+  t.after(() => rmSync(dir, { recursive: true }))
+  const up = await startScriptedToolModel()
+  t.after(up.close)
+  const log = join(dir, 'egress.jsonl'), minGapMs = 25
+  const proxy = await new EgressProxy({ upstream: up.url, key: 'fixture', minGapMs, log }).start()
+  t.after(() => proxy.close())
+
+  // Hold the clock through the client handoff so the second request arrives with the whole gap left.
+  const now = performance.now.bind(performance)
+  const baseline = now()
+  let secondReady: number | undefined
+  const clock = t.mock.method(performance, 'now', () => secondReady === undefined ? baseline : baseline + (now() - secondReady))
+  try {
+    const { result, report } = await proxy.within({
+      ...scope, projectRequest: raw => {
+        if (up.requests.length === 1) secondReady = now()
+        return raw
+      },
+    }, async () => {
+      for (let i = 0; i < 2; i++) {
+        const response = await post(proxy.url, body())
+        assert.equal(response.status, 200)
+        assert.match(await response.text(), /data: \[DONE\]/)
+      }
+    })
+    if (result.status === 'rejected') throw result.reason
+    const rows = readFileSync(log, 'utf8').trim().split('\n').map(line => JSON.parse(line))
+    assert.equal(rows.length, 2)
+    assert.equal(rows[0].gapWaitMs, 0)
+    assert.ok(rows[1].gapWaitMs >= minGapMs)
+    for (const row of rows) {
+      assert.ok(Number.isFinite(row.ttfbMs) && row.ttfbMs >= 0)
+      assert.ok(Number.isFinite(row.streamMs) && row.streamMs >= 0)
+    }
+    assert.deepEqual(report.timing, {
+      requests: 2,
+      gapWaitMs: rows.reduce((sum, row) => sum + row.gapWaitMs, 0),
+      providerMs: rows.reduce((sum, row) => sum + (row.ttfbMs + row.streamMs), 0),
+    })
+  } finally { clock.mock.restore() }
+})
 
 test('proxy: blocked requests never reach upstream; allowed ones carry the real key; the log is content-free', async () => {
   const up = await upstream(200, '{}')

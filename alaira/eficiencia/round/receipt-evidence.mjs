@@ -1,5 +1,6 @@
 export const id = s => typeof s === 'string' && /^[a-z0-9-]{1,80}$/.test(s)
 const count = n => Number.isSafeInteger(n) && n >= 0
+const duration = n => Number.isFinite(n) && n >= 0
 export const positive = n => count(n) && n > 0
 export const date = x => typeof x === 'string' && Number.isFinite(Date.parse(x))
 export const fail = message => { throw new Error('efficiency evidence: ' + message) }
@@ -23,6 +24,8 @@ export function validateReceipts(rows, digest, tasks) {
     if (!id(row.task) || (taskSet && !taskSet.has(row.task)) || !['base', 'candidate'].includes(row.arm) ||
         ![1, 2].includes(row.attempt) || (row.arm === 'candidate' && row.attempt !== 1) ||
         !['pass', 'fail', 'infra', 'error', 'unsupported'].includes(row.status) || !count(row.wallMs)) fail('invalid attempt identity or status')
+    if (row.timing !== undefined && (!record(row.timing) ||
+        !duration(row.timing.gapWaitMs) || !duration(row.timing.providerMs))) fail('invalid attempt timing')
     if (row.cost != null && (!record(row.cost) || row.cost.unit !== 'tokens' || !count(row.cost.total) ||
         !count(row.cost.modelCalls) || typeof row.cost.complete !== 'boolean')) fail('invalid observed cost')
     if (row.policyAudit?.state === 'complete' && !count(row.policyAudit.violations)) fail('invalid audit count')

@@ -18,6 +18,7 @@ export interface AttemptReceipt extends AttemptKey {
   readonly retryAfterSeconds?: number
   readonly budget?: { readonly strict: boolean }
   readonly wallMs: number
+  readonly timing?: { readonly gapWaitMs: number, readonly providerMs: number }
   readonly toolObservation?: unknown
   readonly egress?: { readonly forwarded: number, readonly blocked: number }
 }

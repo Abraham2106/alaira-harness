@@ -12,7 +12,7 @@ import type { AttemptSignal } from './runner.ts'
 export interface AttemptFacts {
   readonly key: AttemptKey
   readonly result: PromiseSettledResult<EvaluationResult>
-  readonly egress: Pick<EgressReport, 'forwarded' | 'blocked' | 'rateLimit' | 'budgetBlocked' | 'retryAfterSeconds'>
+  readonly egress: Pick<EgressReport, 'forwarded' | 'blocked' | 'rateLimit' | 'budgetBlocked' | 'retryAfterSeconds' | 'timing'>
   readonly wallMs: number
   readonly deadlineMs: number
   readonly observation: unknown
@@ -21,7 +21,9 @@ export interface AttemptFacts {
 }
 
 export function toAttempt(f: AttemptFacts): { receipt: AttemptReceipt, signal: AttemptSignal } {
-  const common = { ...f.key, wallMs: f.wallMs, toolObservation: f.observation, egress: { forwarded: f.egress.forwarded, blocked: f.egress.blocked } }
+  const { gapWaitMs, providerMs } = f.egress.timing
+  const common = { ...f.key, wallMs: f.wallMs, toolObservation: f.observation, egress: { forwarded: f.egress.forwarded, blocked: f.egress.blocked },
+    timing: { gapWaitMs, providerMs } }
   if (f.egress.budgetBlocked) return { receipt: { ...common, status: 'infra', category: 'budget-exhausted', cost: f.failureCost ?? null }, signal: 'infra' }
   if (f.egress.blocked > 0) return { receipt: { ...common, status: 'infra', category: 'egress-blocked', cost: f.failureCost ?? null }, signal: 'egress-blocked' }
   if (f.egress.rateLimit) {
