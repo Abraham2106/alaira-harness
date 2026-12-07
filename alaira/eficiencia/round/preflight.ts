@@ -73,7 +73,8 @@ export async function runPreflight(input: {
     sameModel: B.model === plan.model && C.model === plan.model,
     sameOutputCap: B.maxTokens === plan.maxOutput && C.maxTokens === plan.maxOutput,
     ...candidateSurfaceChecks(plan.change, B, C, (id: string) => existsSync(join(root, '.agents/skills', id))),
-    sameSystemPrompt: B.systemDigest === C.systemDigest,
+    // A systemPrompt change must shorten the system prompt; every other change must leave it identical.
+    ...(plan.change.systemPrompt === 'minimal' ? { systemPromptShorter: C.systemBytes < B.systemBytes } : { sameSystemPrompt: B.systemDigest === C.systemDigest }),
     sameSessionContext: JSON.stringify(reminders(B, 'session-context')) === JSON.stringify(reminders(C, 'session-context')),
     noUnknownUserMessages: all.every(r => r.user.every(m => m.kind !== 'unknown')),
     noForbiddenContent: all.every(r => forbidden.strings.every(f => !containsForbiddenLiteral(r, f))

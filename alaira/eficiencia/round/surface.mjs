@@ -26,6 +26,11 @@ export function candidateSurfaceChecks(change, base, candidate, fromRepo) {
       inheritedInstructionsExpected: baseInstructions.length > 0 && candidateInstructions.length === 0,
       residualCatalogExpected: residual.every(x => x !== null) && same(residual, candidateSkills) }
   }
+  if (change.systemPrompt === 'minimal') {
+    // Only the system prompt may change: tools, inherited instructions and the skill catalog stay identical.
+    return { toolSchemasExpected: base.toolsDigest === candidate.toolsDigest, inheritedInstructionsExpected: same(baseInstructions,candidateInstructions),
+      residualCatalogExpected: same(baseSkills,candidateSkills) }
+  }
   const allowed = new Set(change.tools ?? [])
   return { toolSchemasExpected: allowed.size > 0 && same([...allowed].sort(), candidate.toolNames) &&
       same(base.toolSchemas.filter(schema => allowed.has(schema.name)), candidate.toolSchemas),

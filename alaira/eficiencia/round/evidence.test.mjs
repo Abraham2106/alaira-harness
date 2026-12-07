@@ -78,6 +78,10 @@ test('context ablation must retain bundled text; tool ablation compares full ret
   assert.equal(candidateSurfaceChecks({contextBoundary:true},base,mk(['a','b'],[['dsh-doc','changed'],['other','O']]),x=>x==='repo').residualCatalogExpected,false)
   const lean={...base,toolsDigest:'lean',toolNames:['a'],toolSchemas:base.toolSchemas.slice(0,1)}
   assert.deepEqual(Object.values(candidateSurfaceChecks({tools:['a']},base,lean,()=>false)),[true,true,true])
+  // systemPrompt: everything but the system prompt must stay identical.
+  assert.deepEqual(Object.values(candidateSurfaceChecks({systemPrompt:'minimal'},base,{...base,systemDigest:'short'},()=>false)),[true,true,true])
+  assert.equal(candidateSurfaceChecks({systemPrompt:'minimal'},base,lean,()=>false).toolSchemasExpected,false)
+  assert.equal(candidateSurfaceChecks({systemPrompt:'minimal'},base,mk(['a','b'],[['other','O']]),()=>false).residualCatalogExpected,false)
 })
 
 test('each dispatch reserves the conservative bound and never assumes unknown usage is free',()=>{
