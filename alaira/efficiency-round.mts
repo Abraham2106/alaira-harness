@@ -29,10 +29,12 @@ import { acquireRoundLock, ReceiptStore } from './eficiencia/round/receipts.ts'
 import { toAttempt } from './eficiencia/round/attempt.ts'
 import { EXIT_CODE, runRound, type Terminal } from './eficiencia/round/runner.ts'
 import { startScriptedToolModel } from './eficiencia/testing/scripted-model.mjs'
+import { CREDENTIAL_MARKERS, loadUpstreamKey, selectUpstream } from './eficiencia/egress/upstream.ts'
 
 const MODEL = 'stealth/tinsel-alpha', MAX_OUTPUT = 4096, TASK_TOKEN_BUDGET = 120_000, TASK_DEADLINE_MS = 600_000, GAP_MS = 4000
 
 const root = resolve(process.env.ALAIRA_ROOT ?? process.cwd())
+const upstream = selectUpstream()
 const rehearsal = process.env.ALAIRA_EFF_REHEARSAL === '1'
 const measureOnly = process.env.ALAIRA_EFF_MEASURE_ONLY === '1'
 const spec = parseRoundSpec(JSON.parse(readFileSync(process.argv[2]!, 'utf8')))
@@ -52,12 +54,14 @@ const plan = freezePlan(dir, { version: 3, round: spec.id, partition: spec.parti
   pins: { catalog: catalog.hash, splits: split.splitsHash, ...EvaluationEnvironment.pins(root),
     effectiveBase: sha256(environment.patches.base), effectiveCandidate: sha256(environment.patches.candidate),
     deadlineMs: String(TASK_DEADLINE_MS), pacingMs: String(GAP_MS),
+    // OpenRouter rounds keep their original identity; any other provider is a different identity.
+    ...(upstream.id === 'openrouter' ? {} : { provider: upstream.host }),
     ...(measureOnly ? { usageLedger: sha256(readFileSync(join(root,'alaira/eficiencia/round/measure-only.mjs'))) } : {}) }, ...(rehearsal ? { rehearsal: true as const } : {}) })
 const store = new ReceiptStore(join(dir, 'receipts.jsonl'), plan.digest)
 
 const local = (path: string) => [path, path.replace(/\\/g, '/')]
 const forbidden: ForbiddenContent = {
-  strings: [...new Set(['sk-or-', '.env.local', 'OPENROUTER_API_KEY', userInfo().username, ...local(homedir()), ...local(root)])]
+  strings: [...new Set([...CREDENTIAL_MARKERS, userInfo().username, ...local(homedir()), ...local(root)])]
     .filter(s => s.length > 3),
   patterns: [/Time sampled/, /\btime zone\b/i, /\b(?:America|Europe|Asia|Africa|Australia|Pacific|Atlantic|Indian|Etc)\/[A-Za-z_]+/],
 }
@@ -82,14 +86,12 @@ if (!rehearsal && process.env.ALAIRA_EGRESS_AUTHORIZED !== preflight.manifestDig
 if (!rehearsal && !measureOnly) finish('awaiting-budget-enforcement', { reason: 'strict provider-side input and output bounds are not configured' })
 let key = 'rehearsal-local'
 if (!rehearsal) {
-  if (!process.env.OPENROUTER_API_KEY && existsSync(join(root,'.env.local'))) process.loadEnvFile(join(root,'.env.local'))
-  key = process.env.OPENROUTER_API_KEY?.trim() ?? ''
-  if (!key) throw new Error('the primary OpenRouter credential is unavailable')
+  key = loadUpstreamKey(root, upstream)
 }
 const standIn = rehearsal ? await startScriptedToolModel({
   ...(process.env.ALAIRA_EFF_REHEARSAL_LIMIT ? { limit: Number(process.env.ALAIRA_EFF_REHEARSAL_LIMIT) } : {}),
   transient: process.env.ALAIRA_EFF_REHEARSAL_TRANSIENT === '1', paged: process.env.ALAIRA_EFF_REHEARSAL_PAGED === '1' }) : null
-const proxy = await new EgressProxy({ upstream: standIn?.url ?? 'https://openrouter.ai/api/v1', key, minGapMs: rehearsal ? 0 : GAP_MS, log: join(dir, 'egress.jsonl') }).start()
+const proxy = await new EgressProxy({ upstream: standIn?.url ?? upstream.url, key, minGapMs: rehearsal ? 0 : GAP_MS, log: join(dir, 'egress.jsonl') }).start()
 const bound = environment.bind(proxy.url, 'run')
 try {
   const outcome = await runRound({

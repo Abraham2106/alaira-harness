@@ -5,8 +5,9 @@
  *   2. live: the same DSH run, proxy in enforce mode, upstream = the gateway, key read from the environment.
  * Prints a content-free receipt. The key is never printed or written.
  *
- *   GATEWAY_URL=https://ai-gateway.vercel.sh/v1 GATEWAY_KEY_ENV=AI_GATEWAY_API_KEY GATEWAY_MODEL=stealth/tinsel-alpha \
- *     node --experimental-transform-types --no-warnings alaira/eficiencia/testing/gateway-probe.mts
+ *   node --experimental-transform-types --no-warnings alaira/eficiencia/testing/gateway-probe.mts
+ * Default: the configured provider (ALAIRA_PROVIDER, default vercel) with its key from the environment or .env.local.
+ * Override with GATEWAY_URL, GATEWAY_MODEL and GATEWAY_KEY_ENV (the name of the variable holding the key).
  */
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { homedir, userInfo } from 'node:os'
@@ -19,11 +20,13 @@ import { FixtureIndex } from '../egress/provenance.ts'
 import { parseOutboundRequest } from '../egress/request.ts'
 import { EvaluationEnvironment } from '../round/environment.ts'
 import { startScriptedToolModel } from './scripted-model.mjs'
+import { CREDENTIAL_MARKERS, loadUpstreamKey, selectUpstream } from '../egress/upstream.ts'
 
 const root = resolve(fileURLToPath(new URL('../../..', import.meta.url)))
-const upstreamURL = process.env.GATEWAY_URL ?? ''
-const model = process.env.GATEWAY_MODEL ?? ''
-const key = process.env[process.env.GATEWAY_KEY_ENV ?? '']?.trim() ?? ''
+const configured = selectUpstream()
+const upstreamURL = process.env.GATEWAY_URL ?? configured.url
+const model = process.env.GATEWAY_MODEL ?? 'stealth/tinsel-alpha'
+const key = process.env.GATEWAY_KEY_ENV ? process.env[process.env.GATEWAY_KEY_ENV]?.trim() ?? '' : loadUpstreamKey(root, configured)
 if (!/^https:\/\//.test(upstreamURL) || !model || !key) throw new Error('set GATEWAY_URL (https), GATEWAY_MODEL and GATEWAY_KEY_ENV')
 
 const dir = mkdtempSync(join(root, '.runtime/efficiency/gateway-probe-'))
@@ -39,7 +42,7 @@ const environment = new EvaluationEnvironment({ root, dir, model, maxOutput: 409
   baseComponents: { contextBoundary: true, tools: ['glob', 'grep', 'read'] }, change: {} })
 const seed: EgressScope = { task: task.manifest.id, arm: 'base', instructions, model, maxTokens: 4096, toolsDigest: '', systemDigest: '',
   reminders: {}, skills: new Set(), fixtures: new FixtureIndex(fixtures),
-  forbidden: { strings: [root, homedir(), userInfo().username, '.env.local', 'sk-or-', key].flatMap(s => [s, s.replace(/\\/g, '/')]).filter(s => s.length > 3),
+  forbidden: { strings: [root, homedir(), userInfo().username, ...CREDENTIAL_MARKERS, key].flatMap(s => [s, s.replace(/\\/g, '/')]).filter(s => s.length > 3),
     patterns: [/Time sampled/, /\btime zone\b/i] } }
 
 // 1. Capture against the loopback stand-in to pin the request shape this DSH deployment sends.

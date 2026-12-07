@@ -1,0 +1,19 @@
+# Vercel AI Gateway (OpenAI-compatible). The provider id stays "openrouter" because the launcher config and the
+# DSH model route name it; only the endpoint and the key variable change. Key: AI_GATEWAY_API_KEY in .env.local.
+- id: llm-pi-ai
+  config:
+    providers:
+      openrouter:
+        api: openai-completions
+        baseURL: https://ai-gateway.vercel.sh/v1
+        apiKeyEnv: AI_GATEWAY_API_KEY
+        retryPolicy:
+          mode: normal
+          maxRetries: 0
+        models:
+          - id: stealth/tinsel-alpha
+            contextWindow: 1048576
+- id: session-telemetry-otel
+  disabled: true
+- id: otel
+  disabled: true

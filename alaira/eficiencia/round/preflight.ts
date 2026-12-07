@@ -132,7 +132,7 @@ export async function runPreflight(input: {
   const inheritedSources = inheritedDocs(root, join(dir, 'preflight-capture-work'), reminders(B, 'inherited-instructions').join('\n'))
   const describeSkills = (r: OutboundRequest) => [...skills(r)].sort().map(s => ({ id: s, source: existsSync(join(root, '.agents/skills', s)) ? 'repo:.agents/skills' : 'bundled-with-dsh' }))
   const manifest = {
-    planDigest: plan.digest, provider: 'openrouter.ai', model: plan.model, partition: plan.partition,
+    planDigest: plan.digest, provider: plan.pins.provider ?? 'openrouter.ai', model: plan.model, partition: plan.partition,
     tasks: plan.tasks.map(id => ({ id, instructionsSha256: digest(task(id).manifest.input.instructions), fixtures: Object.entries(task(id).manifest.input.fixtures).sort(([a], [b]) => a.localeCompare(b)).map(([path, data]) => ({ path, sha256: digest(data) })) })),
     systemPrompt: { sha256: B.systemDigest, bytes: B.systemBytes },
     tools: { base: B.toolSchemas, candidate: C.toolSchemas },
