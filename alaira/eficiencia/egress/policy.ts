@@ -19,7 +19,7 @@ export interface EgressScope {
   /** The task's instructions: the only free-form user message authorized. */
   readonly instructions: string
   readonly model: string
-  readonly maxTokens: number
+  readonly maxTokens: number | null
   readonly toolsDigest: string
   readonly staticOptionsDigest?: string
   readonly systemDigest: string
@@ -31,7 +31,7 @@ export interface EgressScope {
   /** The caller may reserve a conservative upper bound before each dispatch. */
   readonly reserveGeneration?: (request: OutboundRequest) => boolean
   readonly projectRequest?: (raw: string) => string
-  readonly meterGeneration?: (request: OutboundRequest) => ((total?: number) => void) | null
+  readonly meterGeneration?: (request: OutboundRequest) => ((total?: number, status?: number) => void) | null
   readonly fixtures: FixtureIndex
   readonly forbidden: ForbiddenContent
 }
@@ -92,7 +92,8 @@ export const toolResultProvenance: EgressRule = {
   id: 'tool-provenance',
   check: (r, s) => r.toolResults.flatMap((result, index) => {
     const foreign = s.fixtures.foreignLines(result).length
-    return foreign ? [violation('tool-provenance', `tool result ${index}: ${foreign} line(s) not derived from the task's fixtures`)] : []
+    const call = r.toolResultCalls?.[index]
+    return foreign ? [violation('tool-provenance', `tool result ${index} (tool ${call?.tool ?? 'unknown'}, call ${call?.callId ?? '?'}, class ${s.fixtures.resultClass(result)}): ${foreign} line(s) not derived from the task's fixtures`)] : []
   }),
 }
 

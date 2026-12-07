@@ -89,3 +89,50 @@ test('a second launcher cannot acquire the receipt lock', () => {
   finally { release() }
   acquireRoundLock(path)()
 })
+
+test('uncapped measurement records spend and runs the due control above the legacy cap', async () => {
+  const store = storeAt().open(), attempts: string[] = []
+  const out = await runRound({ tasks: ['t1'], store, taskTokenBudget: null, attempt: async (key, remaining) => {
+    assert.equal(remaining, null)
+    attempts.push(key.arm + key.attempt)
+    return { receipt: ok(key, key.arm === 'base' && key.attempt === 1 ? 'fail' : 'pass', 252000), signal: 'ok' }
+  } })
+  assert.deepEqual(attempts, ['base1','base2','candidate1'])
+  assert.deepEqual(out, { terminal: 'complete', completePairs: 1, of: 1 })
+})
+
+test('continuous and interrupted-then-resumed rounds agree on coverage, known cost and terminal', async () => {
+  // Deterministic outcomes per attempt: t2's base fails cheaply, so its control is due.
+  const outcome = (k: AttemptKey) => ok(k, k.task === 't2' && k.arm === 'base' && k.attempt === 1 ? 'fail' : 'pass',
+    1000 + 100 * tasks.indexOf(k.task) + (k.arm === 'candidate' ? 7 : 0) + 3 * k.attempt)
+  const complete = (path: string) => readFileSync(path, 'utf8').trim().split('\n').map(l => JSON.parse(l))
+    .filter(r => r.status === 'pass' || r.status === 'fail')
+    .map(r => `${r.task}|${r.arm}|${r.attempt}|${r.status}|${r.cost.total}`).sort()
+  const run = async (cut: { at: number, signal: AttemptSignal } | null) => {
+    const s = storeAt()
+    let call = 0, windows = 0, partial = 0, last
+    do {
+      last = await runRound({ tasks, store: s.open(), taskTokenBudget: 120000, attempt: async k => {
+        if (cut && call++ === cut.at) {
+          // An interrupted attempt keeps whatever spend was observed before it stopped; it never counts as complete.
+          partial += 7
+          return { receipt: { ...k, status: 'infra', category: cut.signal, wallMs: 1, cost: { unit: 'tokens', total: 7, modelCalls: 1, complete: false } } as AttemptReceipt, signal: cut.signal }
+        }
+        return { receipt: outcome(k), signal: 'ok' }
+      } })
+      windows++
+    } while (last.terminal !== 'complete' && windows < 5)
+    return { terminal: last.terminal, complete: complete(s.path), partial }
+  }
+  const continuous = await run(null)
+  assert.equal(continuous.terminal, 'complete')
+  assert.equal(continuous.complete.length, 7, '3 pairs + 1 control')
+  for (const signal of ['rate-limit-daily', 'rate-limit-transient', 'infra'] as const) {
+    for (let at = 0; at < 7; at++) {
+      const resumed = await run({ at, signal })
+      assert.equal(resumed.terminal, 'complete', `${signal}@${at}`)
+      assert.deepEqual(resumed.complete, continuous.complete, `${signal}@${at}: same complete attempts and costs`)
+      assert.equal(resumed.partial, 7, `${signal}@${at}: the interrupted spend is kept, not lost`)
+    }
+  }
+})

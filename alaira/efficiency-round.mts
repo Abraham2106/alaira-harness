@@ -5,11 +5,13 @@
  *
  * Wires: frozen plan → receipt store → evaluation environment → loopback preflight → authorization gate →
  * enforcing egress proxy → round runner. Nothing reaches the provider unless the preflight passed and
- * ALAIRA_EGRESS_AUTHORIZED equals the manifest digest and strict metering is installed. This build is loopback-only.
+ * ALAIRA_EGRESS_AUTHORIZED equals the manifest digest and request usage is recorded. ALAIRA_EFF_MEASURE_ONLY=1 selects an uncapped plan.
  * ALAIRA_EFF_REHEARSAL=1 replaces the provider with the scripted loopback model (no key is read); optional
- * ALAIRA_EFF_REHEARSAL_LIMIT=<n> and ALAIRA_EFF_REHEARSAL_TRANSIENT=1 simulate a 429 after n requests.
+ * ALAIRA_EFF_REHEARSAL_LIMIT=<n> and ALAIRA_EFF_REHEARSAL_TRANSIENT=1 simulate a 429 after n requests;
+ * ALAIRA_EFF_REHEARSAL_PAGED=1 makes the stand-in page through READ and use several tools in one turn.
  */
-import { mkdirSync, readFileSync } from 'node:fs'
+import { openUsageLedger } from './eficiencia/round/measure-only.mjs'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { homedir, userInfo } from 'node:os'
 import { join, resolve } from 'node:path'
 import { loadTaskCatalog } from '../alaira-core/src/tasks/catalog.ts'
@@ -21,7 +23,7 @@ import { sha256 } from './eficiencia/round/evidence.mjs'
 import { EgressProxy } from './eficiencia/egress/proxy.ts'
 import type { ForbiddenContent } from './eficiencia/egress/policy.ts'
 import { EvaluationEnvironment } from './eficiencia/round/environment.ts'
-import { freezePlan, parseRoundSpec } from './eficiencia/round/plan.ts'
+import { freezePlan, parseRoundSpec, selectRoundTasks } from './eficiencia/round/plan.ts'
 import { runPreflight } from './eficiencia/round/preflight.ts'
 import { acquireRoundLock, ReceiptStore } from './eficiencia/round/receipts.ts'
 import { toAttempt } from './eficiencia/round/attempt.ts'
@@ -32,6 +34,7 @@ const MODEL = 'stealth/tinsel-alpha', MAX_OUTPUT = 4096, TASK_TOKEN_BUDGET = 120
 
 const root = resolve(process.env.ALAIRA_ROOT ?? process.cwd())
 const rehearsal = process.env.ALAIRA_EFF_REHEARSAL === '1'
+const measureOnly = process.env.ALAIRA_EFF_MEASURE_ONLY === '1'
 const spec = parseRoundSpec(JSON.parse(readFileSync(process.argv[2]!, 'utf8')))
 const dir = join(root, '.runtime/efficiency', spec.id)
 mkdirSync(dir, { recursive: true })
@@ -39,19 +42,19 @@ process.once('exit', acquireRoundLock(join(dir, 'launcher.lock')))
 
 const catalog = loadTaskCatalog(join(root, 'alaira-core/catalogs/agent-v1-hard'))
 const split = splitTaskCatalog(catalog, { seed: 'agent-v1-hard' })
-const tasks: string[] = split[spec.partition].tasks.map((t: { id: string }) => t.id)
+const tasks = selectRoundTasks(spec, split[spec.partition].tasks.map((t: { id: string }) => t.id))
 const definitions = new Map(catalog.list().map((t: any) => [t.manifest.id as string, t]))
-const environment = new EvaluationEnvironment({ root, dir, model: MODEL, maxOutput: MAX_OUTPUT, taskDeadlineMs: TASK_DEADLINE_MS,
+const environment = new EvaluationEnvironment({ root, dir, model: MODEL, ...(measureOnly ? {} : { maxOutput: MAX_OUTPUT }), taskDeadlineMs: TASK_DEADLINE_MS,
   baseComponents: spec.baseComponents, change: spec.change })
 const plan = freezePlan(dir, { version: 3, round: spec.id, partition: spec.partition, repetition: spec.repetition, tasks, model: MODEL,
-  maxOutput: MAX_OUTPUT, taskTokenBudget: TASK_TOKEN_BUDGET, change: spec.change, baseComponents: spec.baseComponents,
+  maxOutput: measureOnly ? null : MAX_OUTPUT, taskTokenBudget: measureOnly ? null : TASK_TOKEN_BUDGET, change: spec.change, baseComponents: spec.baseComponents,
   ...(spec.developmentRounds ? { developmentRounds: spec.developmentRounds } : {}),
   pins: { catalog: catalog.hash, splits: split.splitsHash, ...EvaluationEnvironment.pins(root),
     effectiveBase: sha256(environment.patches.base), effectiveCandidate: sha256(environment.patches.candidate),
-    deadlineMs: String(TASK_DEADLINE_MS), pacingMs: String(GAP_MS) }, ...(rehearsal ? { rehearsal: true as const } : {}) })
+    deadlineMs: String(TASK_DEADLINE_MS), pacingMs: String(GAP_MS),
+    ...(measureOnly ? { usageLedger: sha256(readFileSync(join(root,'alaira/eficiencia/round/measure-only.mjs'))) } : {}) }, ...(rehearsal ? { rehearsal: true as const } : {}) })
 const store = new ReceiptStore(join(dir, 'receipts.jsonl'), plan.digest)
 
-const key = 'rehearsal-local'
 const local = (path: string) => [path, path.replace(/\\/g, '/')]
 const forbidden: ForbiddenContent = {
   strings: [...new Set(['sk-or-', '.env.local', 'OPENROUTER_API_KEY', userInfo().username, ...local(homedir()), ...local(root)])]
@@ -76,24 +79,45 @@ if (!rehearsal && process.env.ALAIRA_EGRESS_AUTHORIZED !== preflight.manifestDig
   finish('awaiting-authorization', { manifestDigest: preflight.manifestDigest, manifest: join(dir, 'outbound-manifest.json') })
 }
 
-if (!rehearsal) finish('awaiting-budget-enforcement', { reason: 'strict provider-side input and output bounds are not configured' })
-const standIn = await startScriptedToolModel({
+if (!rehearsal && !measureOnly) finish('awaiting-budget-enforcement', { reason: 'strict provider-side input and output bounds are not configured' })
+let key = 'rehearsal-local'
+if (!rehearsal) {
+  if (!process.env.OPENROUTER_API_KEY && existsSync(join(root,'.env.local'))) process.loadEnvFile(join(root,'.env.local'))
+  key = process.env.OPENROUTER_API_KEY?.trim() ?? ''
+  if (!key) throw new Error('the primary OpenRouter credential is unavailable')
+}
+const standIn = rehearsal ? await startScriptedToolModel({
   ...(process.env.ALAIRA_EFF_REHEARSAL_LIMIT ? { limit: Number(process.env.ALAIRA_EFF_REHEARSAL_LIMIT) } : {}),
-  transient: process.env.ALAIRA_EFF_REHEARSAL_TRANSIENT === '1' })
-const proxy = await new EgressProxy({ upstream: standIn.url, key, log: join(dir, 'egress.jsonl') }).start()
+  transient: process.env.ALAIRA_EFF_REHEARSAL_TRANSIENT === '1', paged: process.env.ALAIRA_EFF_REHEARSAL_PAGED === '1' }) : null
+const proxy = await new EgressProxy({ upstream: standIn?.url ?? 'https://openrouter.ai/api/v1', key, minGapMs: rehearsal ? 0 : GAP_MS, log: join(dir, 'egress.jsonl') }).start()
 const bound = environment.bind(proxy.url, 'run')
 try {
   const outcome = await runRound({
-    tasks, store, taskTokenBudget: TASK_TOKEN_BUDGET, pause: () => new Promise(r => setTimeout(r, rehearsal ? 0 : GAP_MS)),
+    tasks, store, taskTokenBudget: plan.taskTokenBudget, pause: () => new Promise(r => setTimeout(r, rehearsal ? 0 : GAP_MS)),
     attempt: async (attemptKey, remainingTokens) => {
       const started = performance.now()
-      // Only the stand-in has a trusted 2-token upper bound here (including the input).
-      const envelope = createGenerationEnvelope(remainingTokens, () => 2)
-      const { result, report } = await proxy.within({ ...preflight.scopeFor(attemptKey.task, attemptKey.arm), reserveGeneration: envelope.reserve },
-        () => bound.evaluate(definitions.get(attemptKey.task), attemptKey.arm))
+      const { task, arm } = attemptKey
+      const scope = preflight.scopeFor(task, arm)
+      const ledger = measureOnly ? openUsageLedger(join(dir, task + '.' + arm + '.usage.jsonl'), plan.digest + ':' + task + ':' + arm) : null
+      const before = ledger?.snapshot()
+      const priorSpend = store.observed(task, arm).reduce((sum, r) => sum + (r.cost?.total ?? 0), 0)
+      if (before && (before.unknown || before.total !== priorSpend)) throw new Error('usage is not reconciled for ' + task + ' ' + arm)
+      const metering = ledger ? { meterGeneration: ledger.dispatch } :
+        { reserveGeneration: createGenerationEnvelope(remainingTokens!, () => 2).reserve }
+      const { result, report } = await proxy.within({ ...scope, ...metering }, () => bound.evaluate(definitions.get(task), arm))
       const failure = result.status === 'rejected' && isCostBearingError(result.reason) ? result.reason.cost : undefined
-      return toAttempt({ key: attemptKey, result, egress: report, wallMs: Math.round(performance.now() - started), deadlineMs: TASK_DEADLINE_MS,
+      const mapped = toAttempt({ key: attemptKey, result, egress: report, wallMs: Math.round(performance.now() - started), deadlineMs: TASK_DEADLINE_MS,
         observation: bound.lastObservation(), ...(failure ? { failureCost: failure } : {}) })
+      if (!ledger || !before) return mapped
+      const after = ledger.snapshot()
+      const cost = { unit: 'tokens' as const, total: after.total - before.total,
+        modelCalls: after.settled - before.settled - (report.rateLimit ? 1 : 0), complete: after.unknown === 0 }
+      if (mapped.signal === 'ok' && (!cost.complete || !mapped.receipt.cost?.complete ||
+        cost.total !== mapped.receipt.cost.total || cost.modelCalls !== mapped.receipt.cost.modelCalls)) {
+        return { signal: 'infra' as const, receipt: { ...mapped.receipt, cost: { ...cost, complete: false },
+          status: 'infra' as const, category: 'usage-not-reconciled' } }
+      }
+      return { ...mapped, receipt: { ...mapped.receipt, cost } }
     },
   })
   console.log(JSON.stringify(outcome))

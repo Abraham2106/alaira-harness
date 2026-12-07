@@ -9,6 +9,7 @@
  *  6. write the outbound manifest: exactly what a real run would send, by arm, and its digest.
  * The real run needs the user's authorization of that digest (see the composition root).
  */
+import { withoutOutputCap } from './measure-only.mjs'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { candidateSurfaceChecks } from './surface.mjs'
@@ -51,7 +52,7 @@ export async function runPreflight(input: {
     try {
       for (const arm of ARMS) {
         const scope = captureScope(firstTask, arm, task(firstTask).manifest.input.instructions, forbidden)
-        const { report } = await proxy.within(scope, () => evaluator.evaluate(task(firstTask), arm))
+        const { report } = await proxy.within({ ...scope, ...(plan.maxOutput === null ? { projectRequest: withoutOutputCap } : {}) }, () => evaluator.evaluate(task(firstTask), arm))
         capture[arm] = [...report.captured]
       }
     } finally { proxy.close(); model.close() }
@@ -86,7 +87,8 @@ export async function runPreflight(input: {
     return { task: id, arm, instructions: task(id).manifest.input.instructions, model: plan.model, maxTokens: plan.maxOutput,
       toolsDigest: r.toolsDigest, systemDigest: r.systemDigest,
       reminders: { 'session-context': new Set(reminders(r, 'session-context')), 'inherited-instructions': new Set(reminders(r, 'inherited-instructions')) },
-      skills: skills(r), skillCatalogs: new Set(reminders(r, 'skill-catalog')), fixtures: new FixtureIndex(task(id).manifest.input.fixtures), forbidden }
+      skills: skills(r), skillCatalogs: new Set(reminders(r, 'skill-catalog')), fixtures: new FixtureIndex(task(id).manifest.input.fixtures), forbidden,
+      ...(plan.maxOutput === null ? { projectRequest: withoutOutputCap } : {}) }
   }
 
   // 4. Enforcing replay on loopback.

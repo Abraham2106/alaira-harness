@@ -19,6 +19,7 @@ export interface RoundSpec {
   readonly baseComponents: HarnessComponents
   readonly partition: Partition
   readonly repetition: number
+  readonly diagnosticTasks?: readonly string[]
   readonly developmentRounds?: readonly [string, string]
 }
 
@@ -33,13 +34,30 @@ export function parseRoundSpec(value: unknown): RoundSpec {
   if (Object.keys(change).length !== 1) throw new RoundSpecError('exactly one harness change per round')
   const repetition = v.repetition ?? 1
   if (!Number.isSafeInteger(repetition) || (repetition as number) < 1) throw new RoundSpecError('repetition must be a positive integer')
+  const selection = v.diagnosticTasks
+  if (selection !== undefined && (v.partition !== 'heldIn' || !Array.isArray(selection) || selection.length === 0 ||
+      new Set(selection).size !== selection.length || !selection.every(id => typeof id === 'string' && /^[a-z0-9-]{1,80}$/.test(id)))) {
+    throw new RoundSpecError('diagnosticTasks must be a nonempty unique list of development task IDs')
+  }
   const dev = v.developmentRounds
   if (v.partition === 'heldOut' && (!Array.isArray(dev) || dev.length !== 2 || new Set(dev).size !== 2 ||
       !dev.every(id => typeof id === 'string' && /^[a-z0-9-]{1,40}$/.test(id)))) {
     throw new RoundSpecError('held-out requires two distinct development rounds')
   }
   return { id: v.id, partition: v.partition, change, baseComponents: parseHarnessComponents(v.baseComponents ?? {}), repetition: repetition as number,
+    ...(selection === undefined ? {} : { diagnosticTasks: selection as string[] }),
     ...(v.partition === 'heldOut' ? { developmentRounds: dev as [string, string] } : {}) }
+}
+
+/** Diagnostics preserve parent ordering and may never include tasks outside development. */
+export function selectRoundTasks(spec: RoundSpec, partitionTasks: readonly string[]): string[] {
+  if (spec.diagnosticTasks === undefined) return [...partitionTasks]
+  const subset = new Set(spec.diagnosticTasks)
+  const selected = partitionTasks.filter(id => subset.has(id))
+  if (spec.partition !== 'heldIn' || selected.length !== subset.size || selected.length >= partitionTasks.length) {
+    throw new RoundSpecError('diagnostics require a strict subset of held-in tasks')
+  }
+  return selected
 }
 
 /** Everything the comparison depends on. Field values are digests or literals, never secrets or bodies. */
@@ -50,8 +68,8 @@ export interface PlanBody {
   readonly repetition: number
   readonly tasks: readonly string[]
   readonly model: string
-  readonly maxOutput: number
-  readonly taskTokenBudget: number
+  readonly maxOutput: number | null
+  readonly taskTokenBudget: number | null
   readonly change: HarnessComponents
   readonly baseComponents: HarnessComponents
   readonly pins: Readonly<Record<string, string>>

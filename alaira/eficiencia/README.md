@@ -58,3 +58,7 @@ node --experimental-transform-types --no-warnings --test alaira/eficiencia/egres
 ALAIRA_EFF_REHEARSAL=1 node --experimental-transform-types --no-warnings alaira/efficiency-round.mts <spec.json>   # solo loopback
 sh alaira/eficiencia/schedule.sh <round-id>                                                                         # real: requiere autorización
 ```
+
+## Observación sin topes
+
+Con un ID nuevo y ALAIRA_EFF_MEASURE_ONLY=1, el plan fija maxOutput y taskTokenBudget en null. Se usa el mismo comando, preflight y verificador. No se reserva consumo ni se manda un límite de salida al proveedor. Se registra cada solicitud y su uso confirmado; una solicitud sin conciliar no se repite automáticamente. La comparación conserva el control de reintentos, pero no certifica igualdad de presupuesto ni habilita held-out por sí sola. Sin el digest de autorización de ese manifiesto, la ruta real termina antes de leer la credencial. ALAIRA_EFF_REHEARSAL=1 usa exclusivamente loopback, nunca una credencial.

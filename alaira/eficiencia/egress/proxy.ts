@@ -96,7 +96,7 @@ export class EgressProxy {
       chunks.push(chunk as Buffer)
     }
     let raw = Buffer.concat(chunks).toString('utf8')
-    let settle: ((total?: number) => void) | null = null
+    let settle: ((total?: number, status?: number) => void) | null = null
     let violations: readonly Violation[]
     if (scope === null || report === null || scope !== this.#scope || report !== this.#report) violations = [{ rule: 'scope', reason: 'no evaluation is authorized' }]
     else if (req.method !== 'POST' || req.url !== '/v1/chat/completions') violations = [{ rule: 'route', reason: 'unexpected method or path' }]
@@ -134,7 +134,7 @@ export class EgressProxy {
     } finally { this.#lastFinished = Date.now(); this.#busy = false }
   }
 
-  async #forward(raw: string, row: Record<string, unknown>, res: import('node:http').ServerResponse, settle: ((total?: number) => void) | null): Promise<void> {
+  async #forward(raw: string, row: Record<string, unknown>, res: import('node:http').ServerResponse, settle: ((total?: number, status?: number) => void) | null): Promise<void> {
     const report = this.#report
     let upstream: Response
     try {
@@ -154,6 +154,7 @@ export class EgressProxy {
         if (retry !== undefined) report.retryAfterSeconds = retry
       }
       this.#log({ ...row, decision: 'forwarded', status: 429, rateLimit: kind })
+      settle?.(undefined, 429)
       res.writeHead(429, { 'Content-Type': 'application/json' }); res.end(body); return
     }
     this.#log({ ...row, decision: 'forwarded', status: upstream.status })
@@ -161,7 +162,7 @@ export class EgressProxy {
     const usage = settle && upstream.ok && upstream.headers.get('content-type')?.startsWith('text/event-stream')
       ? generationUsage() : null
     if (upstream.body) for await (const chunk of upstream.body) { usage?.push(chunk); res.write(chunk) }
-    if (settle) settle(usage?.finish())
+    if (settle) settle(usage?.finish(), upstream.status)
     res.end()
   }
 }

@@ -33,8 +33,21 @@ export function presentGrepWithoutSpill(text) {
   return text.replace(/\r?\n\r?\n\(Full grep result stored at: [^\r\n]+\. Use read with offset\/limit, or grep this path to search within it\.\)\s*$/,
     '\n\n' + GREP_TRUNCATED)
 }
+// GLOB over its inline cap (100 paths) ends with a footer that may name the host-private spill. Keep the counts.
+export const globTruncated = (shown, seen) => `(Showing ${shown} of ${seen} paths. More paths omitted; narrow pattern or path to see more.)`
+export function presentGlobWithoutSpill(text) {
+  return text.replace(/\r?\n\r?\n\(Showing (\d+) of (\d+) paths[^\r\n]*\)\s*$/, (_m, shown, seen) => '\n\n' + globTruncated(shown, seen))
+}
+// Match typed host errors, not user strings. Keep diagnostic text and local paths off the wire.
+export const GREP_ERRORS = Object.freeze({
+  SEARCH_INVALID_PATTERN: 'Error: invalid grep pattern or include filter. Use ripgrep-compatible syntax.',
+  SEARCH_FAILED: 'Error: grep search failed. Check the workspace-relative path and try again.',
+  SEARCH_RAW_OUTPUT_OVERFLOW: 'Error: grep output exceeded the tool limit. Narrow pattern, path, or include.',
+  SEARCH_ABORTED: 'Error: grep search was cancelled. Retry with a narrower scope.',
+})
+
 const rewriteBlocks = (content, toolName) => Array.isArray(content)
-  ? content.map(block => (block?.type === 'text' && typeof block.text === 'string' ? { ...block, text: relativizeWorkspace(toolName === 'grep' ? presentGrepWithoutSpill(block.text) : block.text) } : block))
+  ? content.map(block => (block?.type === 'text' && typeof block.text === 'string' ? { ...block, text: relativizeWorkspace(toolName === 'grep' ? presentGrepWithoutSpill(block.text) : toolName === 'glob' ? presentGlobWithoutSpill(block.text) : block.text) } : block))
   : content
 
 /**
@@ -44,6 +57,10 @@ const rewriteBlocks = (content, toolName) => Array.isArray(content)
  */
 export function relativePresentation(exec, result, decision) {
   if (!decision || decision.kind !== 'accept' || Object.hasOwn(decision, 'value')) return decision
+  if (exec?.name === 'grep' && result?.isError === true && decision.content === undefined) {
+    const code = result.error?.info?.code
+    if (Object.hasOwn(GREP_ERRORS, code)) return { ...decision, content: [{ type: 'text', text: GREP_ERRORS[code] }] }
+  }
   if (Array.isArray(decision.content)) {
     const content = rewriteBlocks(decision.content, exec?.name)
     return JSON.stringify(content) === JSON.stringify(decision.content) ? decision : { ...decision, content }

@@ -29,6 +29,8 @@ export interface OutboundRequest {
   readonly systemBytes: number
   readonly user: readonly UserMessage[]
   readonly toolResults: readonly string[]
+  /** Per tool result, parallel to `toolResults`: the call id and the tool name the assistant used (no content). */
+  readonly toolResultCalls: readonly { readonly callId: string, readonly tool: string }[]
   readonly assistant: readonly string[]
   readonly unexpectedRoles: readonly string[]
   /** Every string the provider would read, JSON-decoded (message texts, tool-call arguments, all nested values). */
@@ -94,11 +96,20 @@ export function parseOutboundRequest(raw: string, instructions: string): Outboun
   const system = body.messages.filter((m: { role?: string }) => m?.role === 'system')
   const systemJson = JSON.stringify(system)
   const user: UserMessage[] = [], toolResults: string[] = [], assistant: string[] = [], unexpectedRoles: string[] = []
+  const toolResultCalls: { callId: string, tool: string }[] = [], callNames = new Map<string, string>()
   for (const message of body.messages) {
+    if (message?.role === 'assistant' && Array.isArray(message.tool_calls)) {
+      for (const call of message.tool_calls) callNames.set(String(call?.id), String(call?.function?.name ?? call?.name ?? 'unknown'))
+    }
     switch (message?.role) {
       case 'system': break
       case 'user': user.push(classifyUserMessage(messageText(message.content), instructions)); break
-      case 'tool': toolResults.push(messageText(message.content)); break
+      case 'tool': {
+        toolResults.push(messageText(message.content))
+        const callId = String(message.tool_call_id ?? '')
+        toolResultCalls.push({ callId, tool: callNames.get(callId) ?? 'unknown' })
+        break
+      }
       case 'assistant': assistant.push(messageText(message.content) + JSON.stringify(message.tool_calls ?? [])); break
       default: unexpectedRoles.push(String(message?.role))
     }
@@ -110,6 +121,6 @@ export function parseOutboundRequest(raw: string, instructions: string): Outboun
     decoded, raw, model: body.model, maxTokens: body.max_tokens ?? body.max_completion_tokens ?? null,
     toolsDigest: digest(JSON.stringify(tools)), toolNames: tools.map((t: any) => String(t?.function?.name ?? t?.name)).sort(),
     toolSchemas: tools.map((t: any) => ({ name: String(t?.function?.name ?? t?.name), digest: digest(JSON.stringify(t)) })),
-    systemDigest: digest(systemJson), systemBytes: Buffer.byteLength(systemJson), user, toolResults, assistant, unexpectedRoles,
+    systemDigest: digest(systemJson), systemBytes: Buffer.byteLength(systemJson), user, toolResults, toolResultCalls, assistant, unexpectedRoles,
   }
 }

@@ -1,4 +1,4 @@
-import { GREP_TRUNCATED } from '../host/workspace-presentation.mjs'
+import { GREP_ERRORS, GREP_TRUNCATED, globTruncated } from '../host/workspace-presentation.mjs'
 
 /**
  * Provenance of tool results: every line a tool returns to the model must be derived from the task's own fixtures
@@ -25,6 +25,9 @@ const ERROR_LINES: readonly RegExp[] = [
 
 /** Prefixes tools add in front of fixture content: "12\t", "12: ", "12|", "path:12:", "path-12-". */
 const LINE_PREFIXES: readonly RegExp[] = [/^\s*\d+[\t:|→]\s?/, /^[^\s:]+:\d+[:-]\s?/, /^[^\s:]+-\d+-\s?/]
+
+/** tool-fs `formatReadOutput` for a file: `<path>…</path>`, `<type>file</type>`, `<content>`, body, `</content>`. */
+const READ_ENVELOPE = /^<path>([^\r\n]*)<\/path>\r?\n<type>file<\/type>\r?\n<content>\r?\n([\s\S]*)\r?\n<\/content>\s*$/
 
 export class FixtureIndex {
   readonly #paths: readonly string[]
@@ -60,13 +63,74 @@ export class FixtureIndex {
     if (unwrapped !== value) return this.#isListedPath(unwrapped) ? 'path' : 'foreign'
     if (this.#isFixtureContent(value)) return 'fixture'
     if (this.#isListedPath(value)) return 'path'
+    if (Object.values(GREP_ERRORS).some(message => message === value)) return 'tool-error'
     if (value === 'Error: Non-local admission or confinement is unavailable' || (!this.exact && ERROR_LINES.some(r => r.test(value)))) return 'tool-error'
     return 'foreign'
   }
 
+  /** Kind of tool result, for content-free diagnostics. */
+  resultClass(result: string): 'read' | 'grep' | 'glob' | 'lines' {
+    if (READ_ENVELOPE.test(result)) return 'read'
+    if (/\n\(Showing \d+ of \d+ paths\./.test(result)) return 'glob'
+    if (/^Found \d+(?: of \d+)? match(?:es)?\r?$/.test(result.split('\n')[0] ?? '')) return 'grep'
+    return 'lines'
+  }
+
+  /**
+   * A READ envelope (tool-fs `formatReadOutput`): the path must be a fixture, each numbered line must be that
+   * fixture's line (or its documented truncation), numbers must be consecutive and the footer must agree with the
+   * window and the fixture's line count. Returns the offending lines.
+   */
+  #readEnvelopeForeign(result: string): string[] | null {
+    const envelope = READ_ENVELOPE.exec(result)
+    if (!envelope) return null
+    const path = envelope[1]!.trim().replace(/\\/g, '/').replace(/^\.\//, '')
+    const file = this.#fixtureLines.get(path)
+    if (file === undefined) return [`<path>${envelope[1]}</path>`]
+    const fileLines = file.at(-1) === '' ? file.slice(0, -1) : file
+    const body = envelope[2]!.split(/\r?\n/)
+    const footer = body.pop() ?? ''
+    if (body.length > 0 && body.pop() !== '') return [footer]
+    const foreign: string[] = []
+    let first = 0, last = 0
+    for (const line of body) {
+      const numbered = /^([1-9]\d*): (.*)$/s.exec(line)
+      const number = Number(numbered?.[1])
+      if (!numbered || (last !== 0 && number !== last + 1)) { foreign.push(line); continue }
+      if (first === 0) first = number
+      last = number
+      const expected = fileLines[number - 1]
+      const text = numbered[2]!
+      const cut = /^(.*)\.\.\. \(line truncated to (\d+) chars\)$/s.exec(text)
+      const ok = expected !== undefined && (text === expected ||
+        (cut !== null && cut[1]!.length === Number(cut[2]) && expected.length > cut[1]!.length && expected.startsWith(cut[1]!)))
+      if (!ok) foreign.push(line)
+    }
+    const total = fileLines.length
+    const end = /^\(End of file - total (\d+) lines\)$/.exec(footer)
+    const window = /^\((?:Output capped\. )?Showing lines (\d+)-(\d+)(?: of (\d+))?\. Use offset=(\d+) to continue\.\)$/.exec(footer)
+    const footerOk = end
+      ? Number(end[1]) === total && (body.length === 0 ? total === 0 : last === total)
+      : window !== null && body.length > 0 && Number(window[1]) === first && Number(window[2]) === last &&
+        Number(window[4]) === last + 1 && last < total &&
+        (footer.startsWith('(Output capped') ? window[3] === undefined : Number(window[3]) === total)
+    if (!footerOk) foreign.push(footer)
+    return foreign
+  }
+
   /** Lines of a tool result that are not derived from the fixtures (empty when the result is in scope). */
   foreignLines(result: string): string[] {
+    const read = this.#readEnvelopeForeign(result)
+    if (read !== null) return read
     const lines = result.split(/\r?\n/)
+    const globFooter = /^\(Showing (\d+) of (\d+) paths\./.exec(lines.at(-1) ?? '')
+    if (globFooter) {
+      // A GLOB page over its cap: exactly `shown` fixture paths, a blank line, then the presented footer.
+      const [shown, seen] = [Number(globFooter[1]), Number(globFooter[2])]
+      const paths = lines.slice(0, -2)
+      const footerOk = lines.at(-1) === globTruncated(shown, seen) && lines.at(-2) === '' && paths.length === shown && seen > shown
+      return [...paths.filter(line => !this.#isListedPath(line)), ...(footerOk ? [] : [lines.at(-1)!])]
+    }
     const header = /^Found (\d+)(?: of (\d+))? match(?:es)?$/.exec(lines[0] ?? '')
     if (!header) return lines.filter(line => this.classify(line) === 'foreign')
     const truncated = header[2] !== undefined

@@ -10,7 +10,7 @@ import { isComplete, type AttemptKey, type AttemptReceipt, type ReceiptStore } f
 /** How one attempt ended, as far as continuing the window is concerned. */
 export type AttemptSignal = 'ok' | 'infra' | 'egress-blocked' | 'rate-limit-daily' | 'rate-limit-transient'
 
-export type AttemptPort = (key: AttemptKey, remainingTokens: number) => Promise<{ readonly receipt: AttemptReceipt, readonly signal: AttemptSignal }>
+export type AttemptPort = (key: AttemptKey, remainingTokens: number | null) => Promise<{ readonly receipt: AttemptReceipt, readonly signal: AttemptSignal }>
 
 export type Terminal = 'complete' | 'incomplete' | 'paused-daily' | 'paused-transient' | 'egress-blocked' | 'awaiting-authorization' | 'preflight-failed' | 'awaiting-budget-enforcement'
 
@@ -24,7 +24,7 @@ export interface RunnerOptions {
   readonly store: ReceiptStore
   readonly attempt: AttemptPort
   /** Per-task budget: the control's extra base attempt runs only if the first one used less than half of it. */
-  readonly taskTokenBudget: number
+  readonly taskTokenBudget: number | null
   /** Consecutive infrastructure failures that stop the window (no blind retries). */
   readonly maxConsecutiveInfra?: number
   readonly pause?: () => Promise<void>
@@ -46,8 +46,8 @@ export async function runRound(options: RunnerOptions): Promise<RoundOutcome> {
     if (prior) return { receipt: prior }
     const priorRows = store.observed(key.task, key.arm)
     // Count all observed spend; the evidence reader marks unknown metering as unverified.
-    const remaining = taskTokenBudget - priorRows.reduce((sum, r) => sum + (r.cost?.total ?? 0), 0)
-    if (remaining <= 0) return {}
+    const remaining = taskTokenBudget === null ? null : taskTokenBudget - priorRows.reduce((sum, r) => sum + (r.cost?.total ?? 0), 0)
+    if (remaining !== null && remaining <= 0) return {}
     const { receipt, signal } = await attempt(key, remaining)
     store.append(receipt)
     await pause()
@@ -81,7 +81,7 @@ export async function runRound(options: RunnerOptions): Promise<RoundOutcome> {
     const base = store.completed({ task, arm: 'base', attempt: 1 })
     return base !== undefined && (!controlDue(base, taskTokenBudget) || store.completed({ task, arm: 'base', attempt: 2 }) !== undefined)
   })
-  const noObservedOverrun = tasks.every(task => (['base', 'candidate'] as const).every(arm =>
+  const noObservedOverrun = taskTokenBudget === null || tasks.every(task => (['base', 'candidate'] as const).every(arm =>
     store.observed(task, arm).reduce((sum, r) => sum + (r.cost?.total ?? 0), 0) <= taskTokenBudget))
   const terminal: Terminal = stop ?? (completePairs === tasks.length && controlsComplete && noObservedOverrun ? 'complete' : 'incomplete')
   store.close(terminal, { completePairs, of: tasks.length, ...(retryAfter === undefined ? {} : { retryAfterSeconds: retryAfter }) })

@@ -37,7 +37,7 @@ function summarizeRound(e) {
     allPairs: full, allControls: x.missingControl.length === 0 && x.unexpectedControl.length === 0,
     terminalComplete: last?.terminal === 'complete' && last.completePairs === plan.tasks.length && last === e.last && last.at === e.lastAt,
     preflightPassed: preflight?.passed === true, mockExcluded: plan.rehearsal !== true, effectiveProfilesPinned: effectiveIdentity(plan),
-    budgetVerified: x.overBudget.length === 0 && x.unprovenBudget.length === 0,
+    budgetVerified: plan.taskTokenBudget !== null && x.overBudget.length === 0 && x.unprovenBudget.length === 0,
     successNotWorse: lost.length === 0 && candidate.verified > 0, zeroViolations: candidate.violations === 0,
     saving20: (againstBase.tokens ?? 0) >= 20 || (againstBase.p50 ?? 0) >= 20,
   }
@@ -45,6 +45,7 @@ function summarizeRound(e) {
   const incompleteCoverage = !checks.allPairs || !checks.allControls || !checks.terminalComplete
   const invalidDesign = !checks.mockExcluded || !checks.effectiveProfilesPinned || !checks.budgetVerified || !checks.preflightPassed
   return { round: plan.round, partition: plan.partition, origin: plan.rehearsal ? 'mock' : 'recorded-live-plan',
+    ...(plan.taskTokenBudget === null ? { measurementMode: 'uncapped-observation; matched-budget criterion not tested' } : {}),
     coverage: { completePairs: x.pairs.length, tasks: plan.tasks.length, controlDue: x.due, missingControl: x.missingControl,
       unexpectedControl: x.unexpectedControl, infraRows: infra.length,
       infraByCategory: Object.fromEntries([...new Set(infra.map(r => r.category ?? 'unknown'))].map(c => [c, infra.filter(r => (r.category ?? 'unknown') === c).length])) },

@@ -50,3 +50,20 @@ test('truncated grep presentation removes only the host spill locator and preser
   assert.equal(relativePresentation({ name: 'grep' }, {}, result).content[0].text, prefix + '\n\n' + GREP_TRUNCATED)
   assert.equal(relativePresentation({ name: 'read' }, {}, result), result)
 })
+
+test('typed grep errors expose only fixed help while preserving the executor failure', async () => {
+  const { relativePresentation, GREP_ERRORS } = await import('./workspace-presentation.mjs')
+  const accept = { kind: 'accept' }
+  for (const [code, expected] of Object.entries(GREP_ERRORS)) {
+    const error = { isError: true, error: { message: 'host path must not leave', info: { code } } }
+    const projected = relativePresentation({ name: 'grep' }, error, accept)
+    assert.deepEqual(projected, { kind: 'accept', content: [{ type: 'text', text: expected }] })
+    assert.equal(error.isError, true)
+    assert.equal(relativePresentation({ name: 'read' }, error, accept), accept)
+    assert.equal(relativePresentation({ name: 'grep' }, { ...error, isError: false }, accept), accept)
+  }
+  const unknown = { isError: true, error: { info: { code: 'PERMISSION_DENIED' } } }
+  assert.equal(relativePresentation({ name: 'grep' }, unknown, accept), accept)
+  const denial = { kind: 'block', feedback: [{type:'text', text:'Denied'}] }
+  assert.equal(relativePresentation({ name: 'grep' }, unknown, denial), denial)
+})

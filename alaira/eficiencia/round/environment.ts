@@ -17,8 +17,8 @@ export interface EnvironmentOptions {
   /** Round directory: every generated overlay, home and work tree lives under it. */
   readonly dir: string
   readonly model: string
-  readonly maxOutput: number
-  readonly taskDeadlineMs: number
+  readonly maxOutput?: number
+  readonly taskDeadlineMs?: number
   readonly baseDirectory?: string
   readonly minimalPersona?: boolean
   readonly baseComponents: HarnessComponents
@@ -34,7 +34,7 @@ export interface EvaluationResult {
 
 /** One evaluator bound to an endpoint; `evaluate` runs one task in one arm. */
 export interface BoundEvaluator {
-  evaluate(task: any, arm: Arm): Promise<EvaluationResult>
+  evaluate(task: any, arm: Arm, onArtifact?: (artifact: {text?: string})=>void): Promise<EvaluationResult>
   /** Content-free observation of the last finished turn (tool calls, tool errors, provider failure codes). */
   lastObservation(): unknown
 }
@@ -114,11 +114,11 @@ export class EvaluationEnvironment {
     const read = () => existsSync(observations) ? readFileSync(observations, 'utf8').trim().split('\n').filter(Boolean) : []
     let seen = 0
     return {
-      evaluate: async (task, arm) => {
+      evaluate: async (task, arm, onArtifact) => {
         seen = read().length
-        const signal = AbortSignal.timeout(this.#o.taskDeadlineMs)
-        const answer = await evaluator.evaluate(task, driver as never, { provider: 'openrouter', model: this.#o.model, maxTokens: this.#o.maxOutput },
-          { signal, alive: () => !signal.aborted }, { canonicalProfilePatch: this.patches[arm] })
+        const signal = this.#o.taskDeadlineMs === undefined ? new AbortController().signal : AbortSignal.timeout(this.#o.taskDeadlineMs)
+        const answer = await evaluator.evaluate(task, driver as never, { provider: 'openrouter', model: this.#o.model, ...(this.#o.maxOutput === undefined ? {} : {maxTokens:this.#o.maxOutput}) },
+          { signal, alive: () => !signal.aborted }, { canonicalProfilePatch: this.patches[arm], ...(onArtifact ? {onArtifact} : {}) })
         return { status: answer.verification.status as EvaluationResult['status'], usage: answer.usage, cost: answer.cost as EvaluationResult['cost'],
           policyAudit: answer.policyAudit as EvaluationResult['policyAudit'] }
       },

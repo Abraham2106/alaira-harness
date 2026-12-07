@@ -13,7 +13,7 @@ const record = x => x !== null && typeof x === 'object' && !Array.isArray(x)
 export const attemptId = (task, arm, attempt) => JSON.stringify([task, arm, attempt])
 export const completeAttempt = r => (r.status === 'pass' || r.status === 'fail') &&
   r.cost?.complete === true && r.policyAudit?.state === 'complete'
-export const controlDue = (base, budget) => completeAttempt(base) && base.status === 'fail' && base.cost.total < budget / 2
+export const controlDue = (base, budget) => completeAttempt(base) && base.status === 'fail' && (budget === null || base.cost.total < budget / 2)
 
 export function decodePlan(raw, round) {
   if (!record(raw) || raw.version !== 3) fail('unsupported plan version; report only with a version-specific reader')
@@ -21,7 +21,7 @@ export function decodePlan(raw, round) {
   if (!hash(digest) || sha256(JSON.stringify(body)) !== digest) fail('plan digest does not match the frozen body')
   if (!id(round) || raw.round !== round || !date(frozenAt) || !['heldIn', 'heldOut'].includes(raw.partition) ||
       !Array.isArray(raw.tasks) || !raw.tasks.length || !raw.tasks.every(id) || new Set(raw.tasks).size !== raw.tasks.length ||
-      !positive(raw.repetition) || !positive(raw.taskTokenBudget) || !positive(raw.maxOutput) ||
+      !positive(raw.repetition) || !((raw.taskTokenBudget === null && raw.maxOutput === null) || (positive(raw.taskTokenBudget) && positive(raw.maxOutput))) ||
       typeof raw.model !== 'string' || !raw.model || !record(raw.change) || Object.keys(raw.change).length !== 1 ||
       !record(raw.baseComponents) || !record(raw.pins) || !hash(raw.pins.catalog) || !hash(raw.pins.splits) ||
       (raw.rehearsal !== undefined && raw.rehearsal !== true)) fail('malformed frozen plan')
@@ -93,7 +93,7 @@ export function projectAttempts(evidence) {
     // An incomplete previous attempt still consumed budget. Unknown usage cannot prove a strict matched budget.
     for (const arm of ['base', 'candidate']) {
       const rows = attempts.filter(r => r.task === task && r.arm === arm)
-      if (rows.reduce((sum, r) => sum + (r.cost?.total ?? 0), 0) > plan.taskTokenBudget) overBudget.push({ task, arm })
+      if (plan.taskTokenBudget !== null && rows.reduce((sum, r) => sum + (r.cost?.total ?? 0), 0) > plan.taskTokenBudget) overBudget.push({ task, arm })
       if (rows.some(r => r.budget?.strict !== true || r.cost?.complete !== true)) unprovenBudget.push({ task, arm })
     }
   }
