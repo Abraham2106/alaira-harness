@@ -1,0 +1,62 @@
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { homedir, userInfo } from 'node:os'
+import { join } from 'node:path'
+import { DshSdkTaskEvaluator, type DshSdkEvaluateOptions } from '../../../alaira-core/src/hosts/dsh-sdk/index.ts'
+import { auditedDshOptions } from '../round/dsh-launch.ts'
+import { DUMMY_KEY, EvaluationEnvironment, loopbackRoutePatch } from '../round/environment.ts'
+import { GuardedTaskEvaluator } from './guarded-evaluator.ts'
+import type { EgressProxy } from './proxy.ts'
+import { CREDENTIAL_MARKERS } from './upstream.ts'
+
+export function campaignForbiddenStrings(root: string, providerKey?: string): string[] {
+  const localPaths = [homedir(), root].flatMap(path => [path, path.replace(/\\/g, '/')])
+  return [...new Set([...CREDENTIAL_MARKERS, userInfo().username, ...localPaths, ...(providerKey === undefined ? [] : [providerKey])])]
+    .filter(value => value.length > 3)
+}
+
+interface GuardedDshCampaignOptions {
+  readonly root: string
+  readonly gatewayDir: string
+  readonly evaluatorRoot: string
+  readonly captureProxy: EgressProxy
+  readonly liveProxy: EgressProxy
+  readonly model: string
+  readonly maxTokens: number | null
+  readonly upstreamHost: string
+  readonly forbiddenStrings: readonly string[]
+  readonly bridge: 'v1' | 'v2'
+  readonly replayJournal?: string
+}
+
+export function createGuardedDshCampaignEvaluator(options: GuardedDshCampaignOptions) {
+  const { root, gatewayDir, evaluatorRoot, captureProxy, liveProxy, model, maxTokens, upstreamHost,
+    forbiddenStrings, bridge, replayJournal } = options
+  const home = join(gatewayDir, 'neutral-home')
+  for (const sub of ['AppData/Roaming', 'AppData/Local']) mkdirSync(join(home, sub), { recursive: true })
+  const overlay = join(gatewayDir, 'evaluation-context.yml')
+  writeFileSync(overlay, EvaluationEnvironment.overlayText(root))
+  const env: Record<string, string> = {
+    DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED', OPENROUTER_API_KEY: DUMMY_KEY, TZ: 'UTC',
+    USERPROFILE: home, HOME: home, APPDATA: join(home, 'AppData', 'Roaming'), LOCALAPPDATA: join(home, 'AppData', 'Local'),
+  }
+  for (const name of ['PATH', 'Path', 'SystemRoot', 'TEMP', 'TMP']) {
+    const value = process.env[name]
+    if (value) env[name] = value
+  }
+  const bind = (name: 'capture' | 'live', baseURL: string) => {
+    const route = join(gatewayDir, name + '.route.yml')
+    writeFileSync(route, loopbackRoutePatch(baseURL, model))
+    return new DshSdkTaskEvaluator(auditedDshOptions({
+      root, routePatch: route, extraPatches: [overlay], env,
+      workRoot: join(evaluatorRoot, name === 'live' ? 'work' : 'capture-work'),
+      timeouts: { initializeMs: 240_000, requestMs: 300_000 }, turnTimeoutMs: 1_800_000,
+      ...(name === 'live' && replayJournal !== undefined ? { replayJournal } : {}),
+      bridge, revision: bridge === 'v1' ? 'rsi-auditado-v1' : 'rsi-auditado-v2',
+    }))
+  }
+  const evaluator = new GuardedTaskEvaluator<DshSdkEvaluateOptions>({
+    capture: bind('capture', captureProxy.url), live: bind('live', liveProxy.url), captureProxy, liveProxy,
+    model, maxTokens, upstreamHost, forbidden: { strings: forbiddenStrings, patterns: [/Time sampled/, /\btime zone\b/i] },
+  })
+  return Object.assign(evaluator, { acceptsCanonicalProfilePatch: true as const })
+}

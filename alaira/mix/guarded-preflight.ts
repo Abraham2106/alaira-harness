@@ -13,6 +13,7 @@ import { openGenerationBudget } from '../eficiencia/round/persistent-budget.mjs'
 import { startScriptedToolModel } from '../eficiencia/testing/scripted-model.mjs'
 
 const MODEL = 'stealth/tinsel-alpha'
+export { MODEL as MIX_MODEL }
 const CONTEXT = 1_048_576
 const CAP = 1_180_000
 export const isMixCampaign = (c: LauncherConfig): boolean => c.run !== undefined &&

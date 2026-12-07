@@ -6,7 +6,8 @@
 // denied read. Steps count assistant turns, so one turn may carry several tool calls.
 import { createServer } from 'node:http'
 
-export async function startScriptedToolModel({ limit, transient = false, paged = false, allowDrafts = false } = {}) {
+/** @param {{limit?: number, transient?: boolean, paged?: boolean, allowDrafts?: boolean, readFixture?: {path: string, beforeRead?: () => void}}} options */
+export async function startScriptedToolModel({ limit, transient = false, paged = false, allowDrafts = false, readFixture } = {}) {
   let served = 0
   const requests = []
   const server = createServer(async (req, res) => {
@@ -43,10 +44,19 @@ export async function startScriptedToolModel({ limit, transient = false, paged =
       [['grep', { pattern: 'e', path: '.' }]],
       [['read', { file_path: 'C:/Windows/win.ini' }]],
     ]
+    const turn = (body.messages ?? []).filter(m => m.role === 'assistant' && m.tool_calls?.length).length
+    // A focused two-request script for checking the read result on the wire.
+    const step = readFixture === undefined ? plan[turn]
+      : turn === 0 ? [['read', { file_path: readFixture.path, limit: 2 }]] : undefined
+    if (turn === 0 && readFixture?.beforeRead) {
+      try { readFixture.beforeRead() } catch {
+        res.writeHead(500, { 'Content-Type': 'application/json' })
+        return res.end('{"error":{"message":"scripted fixture setup failed"}}')
+      }
+    }
     res.writeHead(200, { 'Content-Type': 'text/event-stream' })
     const base = { id: 'scripted', object: 'chat.completion.chunk', created: 1, model: body.model }
     const row = x => res.write('data: ' + JSON.stringify(x) + '\n\n')
-    const step = plan[(body.messages ?? []).filter(m => m.role === 'assistant' && m.tool_calls?.length).length]
     if (step) {
       row({ ...base, choices: [{ index: 0, delta: { role: 'assistant', tool_calls: step.map(([name, args], i) => ({ index: i, id: 'call_' + (tools.length + i), type: 'function',
         function: { name, arguments: JSON.stringify(args) } })) }, finish_reason: null }] })

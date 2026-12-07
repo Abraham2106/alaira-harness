@@ -13,26 +13,23 @@
  * tools on workspace-relative paths. No provider key reaches DSH; telemetry stays off.
  * The final summary separates a gate decision from an interruption before any decision.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { homedir, userInfo } from 'node:os'
+import { mkdirSync, readFileSync } from 'node:fs'
 import { EgressProxy } from './eficiencia/egress/proxy.ts'
-import { GuardedTaskEvaluator } from './eficiencia/egress/guarded-evaluator.ts'
+import { campaignForbiddenStrings, createGuardedDshCampaignEvaluator } from './eficiencia/egress/campaign-evaluator.ts'
 import { startProposerGateway } from './eficiencia/egress/proposer-gateway.ts'
-import { CREDENTIAL_MARKERS, loadUpstreamKey, selectUpstream } from './eficiencia/egress/upstream.ts'
-import { auditedDshOptions } from './eficiencia/round/dsh-launch.ts'
-import { DUMMY_KEY, EvaluationEnvironment, loopbackRoutePatch } from './eficiencia/round/environment.ts'
+import { loadUpstreamKey, selectUpstream } from './eficiencia/egress/upstream.ts'
+import { DUMMY_KEY } from './eficiencia/round/environment.ts'
 import { startScriptedToolModel } from './eficiencia/testing/scripted-model.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { isMixCampaign, preflightMix } from './mix/guarded-preflight.ts'
+import { isMixCampaign, MIX_MODEL, preflightMix } from './mix/guarded-preflight.ts'
 import { runApprovedBaseline } from './mix/approved-baseline.ts'
 
 const root = resolve(process.env.ALAIRA_ROOT ?? process.cwd())
 const imp = (path: string) => import(pathToFileURL(join(root, path)).href)
 const { parseLauncherConfig } = await imp('alaira-core/src/launcher/config.ts')
 const { runCampaignFromConfig } = await imp('alaira-core/src/launcher/compose.ts')
-const { DshSdkTaskEvaluator } = await imp('alaira-core/src/hosts/dsh-sdk/index.ts')
 const { SelfImprovingJournal } = await imp('alaira-core/src/loop/journal.ts')
 
 const [command, arg] = process.argv.slice(2)
@@ -50,7 +47,14 @@ if (!configPath) throw new Error('usage: rsi-auditado.mts <config.json>')
 // There is no direct route: DSH only ever talks to the loopback egress gateway, which alone holds the provider key.
 if (arg !== undefined) throw new Error('a provider patch is no longer accepted: the provider is ALAIRA_PROVIDER (egress/upstream.ts) behind the gateway')
 const config = parseLauncherConfig(readFileSync(configPath, 'utf8'))
-if (isMixCampaign(config)) throw new Error('mix: unguarded route disabled; use --mix-preflight before approving live egress')
+if (isMixCampaign(config)) {
+  if (config.model.provider !== 'openrouter' || config.model.model !== MIX_MODEL) {
+    throw new Error(`mix: guarded campaigns require model openrouter/${MIX_MODEL}`)
+  }
+  if ((config.run?.maxTokens ?? 0) < 16_384) {
+    throw new Error('mix: guarded campaigns require run.maxTokens of at least 16384')
+  }
+}
 /** ALAIRA_CAMPAIGN_REHEARSAL=1: the upstream is the scripted loopback model; no key is read and nothing leaves the machine. */
 const rehearsal = process.env.ALAIRA_CAMPAIGN_REHEARSAL === '1'
 const upstream = selectUpstream()
@@ -62,18 +66,6 @@ if (BRIDGE !== 'v1' && BRIDGE !== 'v2') throw new Error('ALAIRA_BRIDGE must be v
 
 const gatewayDir = join(config.roots.evaluator, 'campaigns', config.campaignId, 'gateway')
 mkdirSync(gatewayDir, { recursive: true })
-// Same pinned surroundings as the efficiency rounds: a neutral empty home, UTC, no time context, workspace-relative
-// presentation. Without them DSH shows the model absolute local paths, which differ per work tree and must not leave.
-const home = join(gatewayDir, 'neutral-home')
-for (const sub of ['AppData/Roaming', 'AppData/Local']) mkdirSync(join(home, sub), { recursive: true })
-const overlay = join(gatewayDir, 'evaluation-context.yml')
-writeFileSync(overlay, EvaluationEnvironment.overlayText(root))
-// DSH gets the dummy key only; the real one never enters its environment.
-const env: Record<string, string> = { DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED', OPENROUTER_API_KEY: DUMMY_KEY, TZ: 'UTC',
-  USERPROFILE: home, HOME: home, APPDATA: join(home, 'AppData', 'Roaming'), LOCALAPPDATA: join(home, 'AppData', 'Local') }
-for (const name of ['PATH', 'Path', 'SystemRoot', 'TEMP', 'TMP']) {
-  if (process.env[name]) env[name] = process.env[name]!
-}
 const standIn = await startScriptedToolModel()
 const upstreamStandIn = rehearsal ? await startScriptedToolModel({ allowDrafts: true }) : null
 const captureProxy = await new EgressProxy({ upstream: standIn.url, key: 'loopback', log: join(gatewayDir, 'capture.jsonl'), mode: 'audit' }).start()
@@ -81,31 +73,12 @@ const captureProxy = await new EgressProxy({ upstream: standIn.url, key: 'loopba
 const GAP_MS = rehearsal ? 0 : Number(process.env.ALAIRA_GAP_MS ?? 10_000)
 if (!Number.isSafeInteger(GAP_MS) || GAP_MS < 0 || GAP_MS > 120_000) throw new Error('ALAIRA_GAP_MS must be an integer from 0 to 120000')
 const liveProxy = await new EgressProxy({ upstream: upstreamStandIn?.url ?? upstream.url, key, minGapMs: GAP_MS, log: join(gatewayDir, 'egress.jsonl') }).start()
-const auditedEvaluator = (name: 'capture' | 'live', baseURL: string) => {
-  const route = join(gatewayDir, name + '.route.yml')
-  writeFileSync(route, loopbackRoutePatch(baseURL, config.model.model))
-  return new DshSdkTaskEvaluator(auditedDshOptions({
-    root,
-    routePatch: route,
-    extraPatches: [overlay],
-    env,
-    workRoot: join(config.roots.evaluator, name === 'live' ? 'work' : 'capture-work'),
-    timeouts: { initializeMs: 240_000, requestMs: 300_000 },
-    // Resume across quota windows: replay complete results of identical evaluations (see replay-journal.ts).
-    ...(name === 'live' && process.env.ALAIRA_REPLAY_JOURNAL ? { replayJournal: resolve(process.env.ALAIRA_REPLAY_JOURNAL) } : {}),
-    turnTimeoutMs: 1_800_000,
-    bridge: BRIDGE,
-    // The bridge revision is part of the evaluator identity: one campaign (base and candidate) uses one revision.
-    revision: BRIDGE === 'v1' ? 'rsi-auditado-v1' : 'rsi-auditado-v2',
-  }))
-}
-const local = (path: string) => [path, path.replace(/\\/g, '/')]
-const forbiddenStrings = [...new Set([...CREDENTIAL_MARKERS, userInfo().username, ...local(homedir()), ...local(root), ...(rehearsal ? [] : [key])])]
-  .filter(s => s.length > 3)
-const evaluator = new GuardedTaskEvaluator({
-  capture: auditedEvaluator('capture', captureProxy.url), live: auditedEvaluator('live', liveProxy.url), captureProxy, liveProxy,
+const forbiddenStrings = campaignForbiddenStrings(root, rehearsal ? undefined : key)
+const evaluator = createGuardedDshCampaignEvaluator({
+  root, gatewayDir, evaluatorRoot: config.roots.evaluator, captureProxy, liveProxy,
   model: config.model.model, maxTokens: config.run?.maxTokens ?? null, upstreamHost: rehearsal ? 'loopback-rehearsal' : upstream.host,
-  forbidden: { strings: forbiddenStrings, patterns: [/Time sampled/, /\btime zone\b/i] },
+  forbiddenStrings, bridge: BRIDGE,
+  ...(process.env.ALAIRA_REPLAY_JOURNAL ? { replayJournal: resolve(process.env.ALAIRA_REPLAY_JOURNAL) } : {}),
 })
 
 const campaignDir = join(config.roots.evaluator, 'campaigns', config.campaignId)

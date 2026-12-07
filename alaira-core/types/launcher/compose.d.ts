@@ -1,3 +1,4 @@
+import { type DshSdkEvaluateOptions } from '../hosts/dsh-sdk/index.ts';
 import { type EvaluationRequestPort, type ModelDriverPort, type TaskEvaluatorPort } from '../tasks/ports.ts';
 import { type SelfImprovingRunResult } from '../loop/loop.ts';
 import { type CampaignEventSink } from '../events/sink.ts';
@@ -18,9 +19,10 @@ export interface CampaignRunSeams {
         readonly patches?: readonly string[];
     }>;
     /** Only the embedding host can select a verified audited DSH deployment; never a CLI config key. */
-    readonly auditedDshEvaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, {
-        readonly patches?: readonly string[];
-    }>;
+    readonly auditedDshEvaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, DshSdkEvaluateOptions> & {
+        /** The host accepts the immutable prompt patch directly. Existing hosts receive a patch file. */
+        readonly acceptsCanonicalProfilePatch?: true;
+    };
     /** The embedding host supplies the base URL and credential for proposer requests. */
     readonly proposerTransport?: {
         readonly endpoint: string;

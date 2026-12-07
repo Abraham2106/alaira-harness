@@ -62,7 +62,10 @@ export const PROFILE_PATCH_FORMAT = 'alaira-profile-v0'
 export interface CampaignRunSeams {
   readonly evaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, { readonly patches?: readonly string[] }>
   /** Only the embedding host can select a verified audited DSH deployment; never a CLI config key. */
-  readonly auditedDshEvaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, { readonly patches?: readonly string[] }>
+  readonly auditedDshEvaluator?: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, DshSdkEvaluateOptions> & {
+    /** The host accepts the immutable prompt patch directly. Existing hosts receive a patch file. */
+    readonly acceptsCanonicalProfilePatch?: true
+  }
   /** The embedding host supplies the base URL and credential for proposer requests. */
   readonly proposerTransport?: { readonly endpoint: string, readonly apiKey: string }
   /** Trusted audited deployments may request bounded session concurrency; ordinary CLI config stays serial. */
@@ -235,7 +238,7 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     const evaluateDshPromptProjection = async (digest: string, view: ReturnType<typeof emptyPromptProjection>): Promise<CampaignKernelResult> => {
       if (!view.supported) throw new Error('profile-evaluation: DSH profile supports prompt artifacts only')
       const text = profilePatchText(view.prompts.finish(), view.components)
-      if (evaluator instanceof DshSdkTaskEvaluator) {
+      if (evaluator instanceof DshSdkTaskEvaluator || seams.auditedDshEvaluator?.acceptsCanonicalProfilePatch === true) {
         return evaluatePreparedProfile(digest, { canonicalProfilePatch: text })
       }
       // Existing trusted composition ports still consume paths; the concrete SDK takes an immutable string instead.
