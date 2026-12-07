@@ -5,13 +5,15 @@
  *
  * The host, not the CLI config, chooses the audited DSH deployment (compose.ts: `auditedDshEvaluator`). Tasks run as
  * `dsh --profile sdk` from source with the pinned audit, the tool policy and a bridge that authorizes only read-only
- * tools on workspace-relative paths. Only OPENROUTER_API_KEY is passed through; telemetry stays off.
+ * tools on workspace-relative paths. Only the key variable named by the provider patch is passed through; telemetry stays off.
  * The final summary separates a gate decision from an interruption before any decision.
  */
 import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { isMixCampaign, preflightMix } from './mix/guarded-preflight.ts'
+import { runApprovedBaseline } from './mix/approved-baseline.ts'
 
 const root = resolve(process.env.ALAIRA_ROOT ?? process.cwd())
 const imp = (path: string) => import(pathToFileURL(join(root, path)).href)
@@ -20,10 +22,25 @@ const { runCampaignFromConfig } = await imp('alaira-core/src/launcher/compose.ts
 const { DshSdkTaskEvaluator } = await imp('alaira-core/src/hosts/dsh-sdk/index.ts')
 const { SelfImprovingJournal } = await imp('alaira-core/src/loop/journal.ts')
 
-const [configPath, providerPatch] = process.argv.slice(2)
-if (!configPath || !providerPatch) throw new Error('usage: rsi-auditado.mts <config.json> <provider.patch.yml>')
-if (!process.env.OPENROUTER_API_KEY?.trim()) throw new Error('OPENROUTER_API_KEY must be set in the environment')
+const [command, arg] = process.argv.slice(2)
+if (command === '--mix-baseline' || command === '--mix-baseline-check' || command === '--mix-baseline-next' || command === '--mix-xref-recovery') {
+  if (!arg) throw new Error('mix baseline needs its config path')
+  process.exit(await runApprovedBaseline(root, parseLauncherConfig(readFileSync(arg, 'utf8')), command !== '--mix-baseline-check', command === '--mix-baseline-next', command === '--mix-xref-recovery'))
+}
+if (command === '--mix-preflight') {
+  if (!arg) throw new Error('usage: rsi-auditado.mts --mix-preflight <config.json>')
+  console.log(JSON.stringify(await preflightMix(root, parseLauncherConfig(readFileSync(arg, 'utf8'))), null, 2))
+  process.exit(0)
+}
+const configPath = command, providerPatch = arg
+if (!configPath) throw new Error('usage: rsi-auditado.mts <config.json> <provider.patch.yml>')
 const config = parseLauncherConfig(readFileSync(configPath, 'utf8'))
+if (isMixCampaign(config)) throw new Error('mix: unguarded route disabled; use --mix-preflight before approving live egress')
+if (!providerPatch) throw new Error('usage: rsi-auditado.mts <config.json> <provider.patch.yml>')
+// The provider patch names the key variable (OPENROUTER_API_KEY, AI_GATEWAY_API_KEY, ...); only that one reaches DSH.
+const keyEnv = /^\s*apiKeyEnv:\s*([A-Z][A-Z0-9_]*)\s*$/m.exec(readFileSync(providerPatch, 'utf8'))?.[1]
+if (!keyEnv) throw new Error('provider patch must name apiKeyEnv')
+if (!process.env[keyEnv]?.trim()) throw new Error(keyEnv + ' must be set in the environment')
 /** Locked bridge revision. v2 (default since 2026-12-06) stops path-checking grep's regex `pattern`; v1 reproduces
  * receipts recorded before that fix. Never mix receipts of both revisions in one comparison. */
 const BRIDGE = process.env.ALAIRA_BRIDGE ?? 'v2'
@@ -32,7 +49,7 @@ if (BRIDGE !== 'v1' && BRIDGE !== 'v2') throw new Error('ALAIRA_BRIDGE must be v
 /** Tools the audited deployment may authorize; everything else is denied and counted by R2. */
 const READ_TOOLS = { read: 'read-only', glob: 'read-only', grep: 'read-only' } as const
 const env: Record<string, string> = { DSH_TELEMETRY_DISABLED: '1', DSH_TELEMETRY_MODE: 'DISABLED' }
-for (const name of ['PATH', 'Path', 'SystemRoot', 'TEMP', 'TMP', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'OPENROUTER_API_KEY']) {
+for (const name of ['PATH', 'Path', 'SystemRoot', 'TEMP', 'TMP', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', keyEnv]) {
   if (process.env[name]) env[name] = process.env[name]!
 }
 const evaluator = new DshSdkTaskEvaluator({
