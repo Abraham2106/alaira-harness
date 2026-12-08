@@ -9,6 +9,7 @@ const script = JSON.parse(process.env.FAKE_DSH_SCRIPT ?? '{}')
 let cwd = process.cwd()
 const send = message => process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', ...message })}\n`)
 const event = (sessionId, type, data) => send({ method: 'session.event', params: { sessionId, event: { type, data } } })
+const finish = kind => ({ type: 'chunk', time: 4, chunk: { type: 'finish', reason: { kind } } })
 
 createInterface({ input: process.stdin }).on('line', (line) => {
   const { id, method, params } = JSON.parse(line)
@@ -66,14 +67,24 @@ createInterface({ input: process.stdin }).on('line', (line) => {
   })
   if (script.meteredAttempt) event(sessionId, 'llm/retry', { turn: 1, step: 1, retry: 1, retryId: 'not-for-receipt' })
   if (script.toolStep) event(sessionId, 'assistant/message', {
-    message: { content: [{ type: 'text', text: 'tool step' }] }, usage: { inputTokens: 8, outputTokens: 3, cacheWriteTokens: 3 },
+    message: { content: [{ type: 'text', text: 'tool step' }, { type: 'tool-call', id: 'tool-1', name: 'read', arguments: '{}' }] },
+    stream: [finish('tool-calls')], usage: { inputTokens: 8, outputTokens: 3, cacheWriteTokens: 3 },
   })
   if (!script.noAnswer) event(sessionId, 'assistant/message', {
     ...(script.interrupted ? { interrupted: true } : {}),
     message: { content: [{ type: 'text', text: prompt === 'fixture-env' ? (process.env.ALAIRA_TEST_HOST_SECRET ?? 'absent') : (script.text ?? '') }] },
+    ...(script.generationFinish ? { stream: [finish(script.generationFinish)] } : {}),
     ...(script.usage === false ? {} : { usage: { inputTokens: 11, outputTokens: 5, cacheReadTokens: script.invalidCache ? -1 : 2, ...(script.badTotal ? { totalTokens: 20 } : {}) } }),
   })
   if (script.hangAfterUsage) return
+  if (script.laterAttempt) event(sessionId, 'assistant/attempt', {
+    turn: 1, step: 2, stream: [
+      { type: 'chunk', time: 1, chunk: { type: 'block-start', blockType: 'tool-call', index: 0 } },
+      { type: 'tool-call-chunks', time0: 2, index: 0, dt: [], id: 'tool-2', name: 'read', args: ['{}'] },
+      { type: 'tool-call-chunks', time0: 3, index: 1, dt: [], id: 'tool-3', name: 'read', args: ['{}'] },
+      finish('error'),
+    ],
+  })
   if (script.retry || script.meteredAttempt) event(sessionId, 'llm/retry-started', {})
   if (!script.missingEnd) event(sessionId, 'turn/end', { turn: 1, reason: { kind: script.finishReason ?? 'completed' } })
   send({ method: 'session.status', params: { sessionId, status: 'idle' } })

@@ -14,13 +14,14 @@ import type { GitSnapshotter } from '../../tasks/git-snapshot.ts'
 import { normalizeTaskPath } from '../../tasks/path.ts'
 import type {
   EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, ModelMeteringEvidence, ModelTokenCost, TaskEvaluationResultPort, TaskEvaluatorPort,
+  TurnClosureEvidence,
 } from '../../tasks/ports.ts'
 import type { CandidateArtifact, TaskDefinition } from '../../tasks/types.ts'
 import { evaluateTaskInVerifierChild } from '../../tasks/verifier-child-runner.ts'
 import { IsolatedDshPolicyAudit, type DshIsolatedAuditDeployment } from './isolated-audit.ts'
 import { writeCanonicalProfilePatch } from './profile-patch.ts'
 import { ReplayJournal, replayKey } from './replay-journal.ts'
-import { DshSdkRuntime, type DshLaunch, type DshTimeouts } from './runtime.ts'
+import { DshSdkRuntime, DshTurnError, type DshLaunch, type DshTimeouts } from './runtime.ts'
 
 /** Version of this evaluator's observable behaviour; bump it when prompts, capture or accounting change. */
 export const DSH_SDK_EVALUATOR_VERSION = 'dsh-sdk-evaluator-v12'
@@ -66,11 +67,13 @@ export interface DshSdkEvaluateOptions {
 export class DshSdkEvaluationError extends Error {
   readonly cost: ModelTokenCost
   readonly metering?: ModelMeteringEvidence
-  constructor(cause: unknown, cost: ModelTokenCost, metering?: ModelMeteringEvidence) {
+  readonly closure?: TurnClosureEvidence
+  constructor(cause: unknown, cost: ModelTokenCost, metering?: ModelMeteringEvidence, closure?: TurnClosureEvidence) {
     super(cause instanceof Error ? cause.message : 'DSH SDK evaluation failed', { cause })
     this.name = 'DshSdkEvaluationError'
     this.cost = cost
     if (metering !== undefined) this.metering = metering
+    if (closure !== undefined) this.closure = closure
   }
 }
 
@@ -221,6 +224,7 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
     const workspace = join(root, 'workspace'), home = join(root, 'home')
     let cost: ModelTokenCost = { unit: 'tokens', total: 0, modelCalls: 0, complete: false }
     let metering: ModelMeteringEvidence | undefined
+    let closure: TurnClosureEvidence | undefined
     let runtime: DshSdkRuntime | undefined
     let primary: { cause: unknown } | undefined
     let result: TaskEvaluationResultPort
@@ -254,6 +258,7 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
         metering = observed
         cost = { unit: 'tokens', total, modelCalls, complete: false }
       })
+      closure = turn.closure
       const total = turn.inputTokens + turn.outputTokens
       // Root-session usage excludes delegated work, which the SDK does not fully report; it is the whole cost only
       // when delegation is disabled by the evaluation overlay and every model call reported usage.
@@ -280,10 +285,11 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       const verification = await evaluateTaskInVerifierChild(definition, artifact, { signal })
       assertLive()
       // Report a token split only when every model call reported it; otherwise the zeros would be invented.
-      result = { cost, metering: turn.metering, verification, ...(policyAudit ? { policyAudit } : {}), ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
+      result = { cost, metering: turn.metering, closure, verification, ...(policyAudit ? { policyAudit } : {}), ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
     } catch (error) {
       primary = { cause: error }
-      throw new DshSdkEvaluationError(error, cost, metering)
+      if (error instanceof DshTurnError) closure = error.closure
+      throw new DshSdkEvaluationError(error, cost, metering, closure)
     } finally {
       const cleanup: unknown[] = []
       if (runtime !== undefined) {
@@ -294,10 +300,10 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       if (cleanup.length > 0) {
         throw new DshSdkEvaluationError(new AggregateError(
           primary === undefined ? cleanup : [primary.cause, ...cleanup], 'DSH SDK evaluation cleanup failed',
-        ), cost, metering)
+        ), cost, metering, closure)
       }
     }
-    try { assertLive() } catch (error) { throw new DshSdkEvaluationError(error, cost, metering) }
+    try { assertLive() } catch (error) { throw new DshSdkEvaluationError(error, cost, metering, closure) }
     if (journalKey !== undefined) this.#journal!.append(journalKey, result, this.options.readPolicyAudit === true)
     return result
   }

@@ -11,6 +11,8 @@
  */
 import { createHash } from 'node:crypto'
 import { setTimeout } from 'node:timers/promises'
+import { DshSdkEvaluationError } from '../../../alaira-core/src/hosts/dsh-sdk/evaluator.ts'
+import type { TurnClosureEvidence } from '../../../alaira-core/src/tasks/ports.ts'
 import { scopeFromCapture } from './capture-scope.ts'
 import type { EgressProxy } from './proxy.ts'
 import type { EgressScope, ForbiddenContent } from './policy.ts'
@@ -49,6 +51,7 @@ export interface GuardedEvaluatorOptions<O> {
   readonly maxTokens: number | null
   readonly upstreamHost: string
   readonly forbidden: ForbiddenContent
+  readonly onClosure?: (task: string, closure: TurnClosureEvidence) => void
   /** Defaults to an abortable timer. A replacement receives milliseconds and the evaluation signal. */
   readonly sleep?: (ms: number, signal?: AbortSignal) => Promise<void>
 }
@@ -84,6 +87,12 @@ export class GuardedTaskEvaluator<O = unknown> {
       signal?.throwIfAborted()
       const { result, report } = await this.#o.liveProxy.within(pinned,
         () => this.#o.live.evaluate(definition, driver, request, authority, options))
+      const closure = result.status === 'fulfilled' ? result.value?.closure
+        : result.reason instanceof DshSdkEvaluationError ? result.reason.closure : undefined
+      if (closure !== undefined) {
+        try { this.#o.onClosure?.(pinned.task, closure) }
+        catch { process.emitWarning('egress: could not record DSH turn closure') }
+      }
       if (report.blocked > 0) throw new EgressBlockedError([...new Set(report.violations.map(v => v.rule))], report.blocked)
       const { rateLimit, retryAfterSeconds } = report
       if (rateLimit === null) {

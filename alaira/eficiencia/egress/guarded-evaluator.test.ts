@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import type { TurnClosureEvidence } from '../../../alaira-core/src/tasks/ports.ts'
 import { EgressProxy } from './proxy.ts'
 import { EgressBlockedError, EgressRateLimitedError, GuardedTaskEvaluator, type AuditedEvaluator } from './guarded-evaluator.ts'
 import { DUMMY_KEY, loopbackRoutePatch } from '../round/environment.ts'
@@ -48,18 +49,21 @@ const fakeEvaluator = (endpoint: () => string, bodies: () => string[], result = 
 async function rig(liveBodies: string[], options: {
   provider?: Awaited<ReturnType<typeof upstream>>
   sleep?: (ms: number, signal?: AbortSignal) => Promise<void>
+  closure?: TurnClosureEvidence
+  onClosure?: (task: string, closure: TurnClosureEvidence) => void
 } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'guarded-'))
   const standIn = await upstream(), provider = options.provider ?? await upstream()
   const captureProxy = await new EgressProxy({ upstream: standIn.url, key: 'loopback', log: join(dir, 'capture.jsonl'), mode: 'audit' }).start()
   const liveProxy = await new EgressProxy({ upstream: provider.url, key: 'real-key', log: join(dir, 'live.jsonl') }).start()
   let liveRuns = 0
-  const liveResult = { status: 'pass' }
+  const liveResult = { status: 'pass', ...(options.closure && { closure: options.closure }) }
   const waits: number[] = []
   const evaluator = new GuardedTaskEvaluator({
     capture: fakeEvaluator(() => captureProxy.url, () => [body()]),
     live: fakeEvaluator(() => liveProxy.url, () => { liveRuns++; return liveBodies }, liveResult),
     captureProxy, liveProxy, model: 'm', maxTokens: 4096, upstreamHost: 'provider.test', forbidden: { strings: ['real-key'], patterns: [] },
+    ...(options.onClosure && { onClosure: options.onClosure }),
     sleep: async (ms, signal) => { waits.push(ms); await options.sleep?.(ms, signal) },
   })
   return { evaluator, provider, standIn, liveResult, waits, get liveRuns() { return liveRuns },
@@ -73,6 +77,23 @@ test('a valid evaluation reaches the provider only through the gateway, after a 
     assert.equal(r.standIn.requests.length, 1, 'one capture request to the loopback stand-in')
     assert.equal(r.provider.requests.length, 2, 'both live requests forwarded')
   } finally { r.close() }
+})
+
+test('passes through the live closure and reports it once to the diagnostics callback', async t => {
+  const closure: TurnClosureEvidence = {
+    lastGeneration: { finishReason: 'stop', requestedTools: false, requestedToolCount: 0 },
+    turnEnd: { reason: 'completed', status: null },
+    artifactMessageIndex: 0, laterAssistantMessageOrGeneration: false,
+  }
+  const rows: unknown[] = []
+  const r = await rig([body([{ role: 'assistant', content: 'private model text' }])], {
+    closure, onClosure: (task, evidence) => rows.push({ task, closure: evidence }),
+  })
+  t.after(r.close)
+  const result = await r.evaluator.evaluate(definition, {}, { maxTokens: 4096 }, {})
+  assert.strictEqual(result, r.liveResult)
+  assert.strictEqual(result.closure, closure)
+  assert.deepEqual(rows, [{ task: 't1', closure }])
 })
 
 test('an out-of-scope request never reaches the provider and fails as an egress error, not a task result', async () => {

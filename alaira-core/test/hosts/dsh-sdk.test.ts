@@ -96,6 +96,54 @@ it('passes a text task from the final assistant message and reports token cost',
   expect(result.verification.status).toBe('pass')
   expect(result.cost).toEqual({ unit: 'tokens', total: 18, modelCalls: 1, complete: false })
   expect(result.usage).toEqual({ inputTokens: 13, outputTokens: 5 })
+  expect(result.closure?.lastGeneration.finishReason).toBe(null)
+})
+
+it('records the final stop after a tool-call generation', async () => {
+  const { evaluator: sut } = await evaluator({ toolStep: true, generationFinish: 'stop', text: '{"status":"ok"}' })
+  const result = await sut.evaluate(textTask, driver, request, authority())
+  expect(result.verification.status).toBe('pass')
+  expect(result.metering?.attempts.map(attempt => attempt.finishReason)).toEqual(['tool-calls', 'stop'])
+  expect(result.closure).toEqual({
+    lastGeneration: { finishReason: 'stop', requestedTools: false, requestedToolCount: 0 },
+    turnEnd: { reason: 'completed', status: null },
+    artifactMessageIndex: 1, laterAssistantMessageOrGeneration: false,
+  })
+})
+
+it('records a stop with prose as the verified artifact', async () => {
+  const prose = 'Continuing verification. Next batch is pending.'
+  const { evaluator: sut } = await evaluator({ generationFinish: 'stop', text: prose })
+  const result = await sut.evaluate(textTask, driver, request, authority(), {
+    onArtifact: artifact => expect(artifact.text).toBe(prose),
+  })
+  expect(result.verification.status).toBe('error')
+  expect(result.closure).toEqual({
+    lastGeneration: { finishReason: 'stop', requestedTools: false, requestedToolCount: 0 },
+    turnEnd: { reason: 'completed', status: null },
+    artifactMessageIndex: 0, laterAssistantMessageOrGeneration: false,
+  })
+})
+
+it('records a generation after the selected artifact when it settled without a message', async () => {
+  const { evaluator: sut } = await evaluator({ generationFinish: 'stop', text: '{"status":"ok"}', laterAttempt: true })
+  const result = await sut.evaluate(textTask, driver, request, authority())
+  expect(result.verification.status).toBe('pass')
+  expect(result.closure).toEqual({
+    lastGeneration: { finishReason: 'error', requestedTools: true, requestedToolCount: 2 },
+    turnEnd: { reason: 'completed', status: null },
+    artifactMessageIndex: 0, laterAssistantMessageOrGeneration: true,
+  })
+})
+
+it('records a turn end even when no assistant generation settled', async () => {
+  const { evaluator: sut } = await evaluator({ noAnswer: true })
+  const result = await sut.evaluate(textTask, driver, request, authority())
+  expect(result.closure).toEqual({
+    lastGeneration: { finishReason: null, requestedTools: null, requestedToolCount: null },
+    turnEnd: { reason: 'completed', status: null },
+    artifactMessageIndex: null, laterAssistantMessageOrGeneration: null,
+  })
 })
 
 it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)('retains SDK usage when removing the owned workspace fails', async () => {
@@ -201,6 +249,9 @@ it.each([
   expect(error).toBeInstanceOf(DshSdkEvaluationError)
   expect((error as DshSdkEvaluationError).cost).toEqual({ unit: 'tokens', total: 18, modelCalls: 1, complete: false })
   expect((error as DshSdkEvaluationError).metering?.attempts[0]?.cacheReadTokens).toBe(2)
+  expect((error as DshSdkEvaluationError).closure?.turnEnd.reason).toBe(
+    'hangAfterUsage' in script ? undefined : 'finishReason' in script ? 'error' : null,
+  )
 })
 
 it('rejects a seed that the SDK cannot enforce', async () => {

@@ -1,5 +1,5 @@
 import type { GitSnapshotter } from '../../tasks/git-snapshot.ts';
-import type { EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, ModelMeteringEvidence, ModelTokenCost, TaskEvaluationResultPort, TaskEvaluatorPort } from '../../tasks/ports.ts';
+import type { EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, ModelMeteringEvidence, ModelTokenCost, TaskEvaluationResultPort, TaskEvaluatorPort, TurnClosureEvidence } from '../../tasks/ports.ts';
 import type { CandidateArtifact, TaskDefinition } from '../../tasks/types.ts';
 import { type DshIsolatedAuditDeployment } from './isolated-audit.ts';
 import { type DshLaunch, type DshTimeouts } from './runtime.ts';
@@ -38,7 +38,8 @@ export interface DshSdkEvaluateOptions {
 export declare class DshSdkEvaluationError extends Error {
     readonly cost: ModelTokenCost;
     readonly metering?: ModelMeteringEvidence;
-    constructor(cause: unknown, cost: ModelTokenCost, metering?: ModelMeteringEvidence);
+    readonly closure?: TurnClosureEvidence;
+    constructor(cause: unknown, cost: ModelTokenCost, metering?: ModelMeteringEvidence, closure?: TurnClosureEvidence);
 }
 export declare class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, DshSdkEvaluateOptions> {
     #private;

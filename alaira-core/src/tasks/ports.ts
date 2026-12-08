@@ -76,6 +76,23 @@ export interface ModelMeteringEvidence {
   readonly retryEvents: number
 }
 
+/** Content-free observations of an SDK prompt through session idle. */
+export interface TurnClosureEvidence {
+  readonly lastGeneration: {
+    readonly finishReason: ModelAttemptEvidence['finishReason']
+    readonly requestedTools: boolean | null
+    readonly requestedToolCount: number | null
+  }
+  readonly turnEnd: {
+    readonly reason: string | null
+    /** The protocol reports a reason on turn/end and only a session-wide status separately. */
+    readonly status: null
+  }
+  /** Zero-based index among observed assistant/message and assistant/attempt events. */
+  readonly artifactMessageIndex: number | null
+  readonly laterAssistantMessageOrGeneration: boolean | null
+}
+
 /** Content-free observations from a policy on the trusted evaluator side. */
 export interface TaskPolicyAudit {
   readonly state: 'complete' | 'incomplete'
@@ -88,6 +105,7 @@ export interface TaskEvaluationResultPort {
   readonly verification: TaskResult
   readonly policyAudit?: TaskPolicyAudit
   readonly metering?: ModelMeteringEvidence
+  readonly closure?: TurnClosureEvidence
   readonly usage?: { readonly inputTokens: number, readonly outputTokens: number }
 }
 

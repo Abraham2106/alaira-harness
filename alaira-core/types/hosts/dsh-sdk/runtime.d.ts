@@ -1,4 +1,4 @@
-import type { ModelMeteringEvidence } from '../../tasks/ports.ts';
+import type { ModelMeteringEvidence, TurnClosureEvidence } from '../../tasks/ports.ts';
 import { RpcProcess } from './jsonrpc.ts';
 /** How to start a runtime. Every path is absolute so a run never depends on the caller's directory. */
 export interface DshLaunch {
@@ -28,12 +28,17 @@ export interface DshTurn {
     readonly finalResponse: string;
     /** `turn/end` reason kind, or null when the turn never reported an end. */
     readonly finishReason: string | null;
+    readonly closure: TurnClosureEvidence;
     readonly metering: ModelMeteringEvidence;
     readonly modelCalls: number;
     readonly inputTokens: number;
     readonly outputTokens: number;
     /** At least one call was observed; every call was metered and no interruption or retry was reported. */
     readonly usageComplete: boolean;
+}
+export declare class DshTurnError extends Error {
+    readonly closure: TurnClosureEvidence;
+    constructor(reason: string | null, closure: TurnClosureEvidence);
 }
 /** Content-free audit readback; only a caller that pins the deployment may use it as evidence. */
 export interface DshPolicyAudit {

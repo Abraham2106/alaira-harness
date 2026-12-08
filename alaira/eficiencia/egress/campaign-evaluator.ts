@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { homedir, userInfo } from 'node:os'
 import { join } from 'node:path'
 import { DshSdkTaskEvaluator, type DshSdkEvaluateOptions } from '../../../alaira-core/src/hosts/dsh-sdk/index.ts'
@@ -54,9 +54,11 @@ export function createGuardedDshCampaignEvaluator(options: GuardedDshCampaignOpt
       bridge, revision: bridge === 'v1' ? 'rsi-auditado-v1' : 'rsi-auditado-v2',
     }))
   }
+  const closures = join(gatewayDir, 'closures.jsonl')
   const evaluator = new GuardedTaskEvaluator<DshSdkEvaluateOptions>({
     capture: bind('capture', captureProxy.url), live: bind('live', liveProxy.url), captureProxy, liveProxy,
     model, maxTokens, upstreamHost, forbidden: { strings: forbiddenStrings, patterns: [/Time sampled/, /\btime zone\b/i] },
+    onClosure: (task, closure) => appendFileSync(closures, JSON.stringify({ at: new Date().toISOString(), task, closure }) + '\n'),
   })
   return Object.assign(evaluator, { acceptsCanonicalProfilePatch: true as const })
 }

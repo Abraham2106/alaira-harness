@@ -1,7 +1,7 @@
 /** One DeepSeek Harness SDK runtime: launch, handshake and a single prompt turn folded into text, usage and outcome. */
 import { randomUUID } from 'node:crypto'
 import { isAbsolute } from 'node:path'
-import type { ModelAttemptEvidence, ModelMeteringEvidence } from '../../tasks/ports.ts'
+import type { ModelAttemptEvidence, ModelMeteringEvidence, TurnClosureEvidence } from '../../tasks/ports.ts'
 import { RpcProcess } from './jsonrpc.ts'
 
 /** How to start a runtime. Every path is absolute so a run never depends on the caller's directory. */
@@ -34,12 +34,19 @@ export interface DshTurn {
   readonly finalResponse: string
   /** `turn/end` reason kind, or null when the turn never reported an end. */
   readonly finishReason: string | null
+  readonly closure: TurnClosureEvidence
   readonly metering: ModelMeteringEvidence
   readonly modelCalls: number
   readonly inputTokens: number
   readonly outputTokens: number
   /** At least one call was observed; every call was metered and no interruption or retry was reported. */
   readonly usageComplete: boolean
+}
+
+export class DshTurnError extends Error {
+  constructor(reason: string | null, readonly closure: TurnClosureEvidence) {
+    super(`dsh-sdk: turn did not complete (${reason ?? 'missing reason'})`)
+  }
 }
 
 /** Content-free audit readback; only a caller that pins the deployment may use it as evidence. */
@@ -70,6 +77,22 @@ function lastStreamChunk(stream: unknown, type: string): Record<string, unknown>
   }
   return undefined
 }
+
+function requestedToolCount(content: unknown, stream: unknown): number | null {
+  if (Array.isArray(content)) return content.filter(block => record(block)?.type === 'tool-call').length
+  if (!Array.isArray(stream)) return null
+  const indices = new Set<number>()
+  for (const value of stream) {
+    const item = record(value)
+    const chunk = item?.type === 'chunk' ? record(item.chunk) : undefined
+    const index = count(item?.type === 'tool-call-chunks' ? item.index
+      : chunk?.type === 'block-start' && chunk.blockType === 'tool-call' ? chunk.index : undefined)
+    if (index !== undefined) indices.add(index)
+  }
+  return indices.size
+}
+
+const turnEndReasons = new Set(['completed', 'aborted', 'blocked', 'error', 'max-tokens', 'interrupted', 'forked'])
 
 function attemptEvidence(data: Record<string, unknown> | undefined, state: ModelAttemptEvidence['state']) {
   // SDK usage records are snapshots. Prefer the assembled usage, else use only the last sample.
@@ -155,6 +178,8 @@ export class DshSdkRuntime {
     if (typeof messageId !== 'string') throw new Error('dsh-sdk: session/prompt returned no message id')
     let accepted = false, finalResponse = '', finishReason: string | null = null
     let modelCalls = 0, inputTokens = 0, outputTokens = 0, usageComplete = true
+    let artifactMessageIndex: number | null = null
+    let lastRequestedToolCount: number | null = null
     const attempts: ModelAttemptEvidence[] = []
     let retryEvents = 0, retriesStarted = 0
     const metering = () => ({ attempts, retryEvents, retriesStarted })
@@ -173,13 +198,15 @@ export class DshSdkRuntime {
         const inserted = data?.inserted
         if (Array.isArray(inserted) && inserted.some(message => record(message)?.id === messageId)) accepted = true
       } else if (event?.type === 'assistant/message' || event?.type === 'assistant/attempt') {
+        const content = record(data?.message)?.content
         if (event.type === 'assistant/message') {
-          const content = record(data?.message)?.content
+          artifactMessageIndex = modelCalls
           finalResponse = Array.isArray(content)
             ? content.map(block => record(block)).filter(block => block?.type === 'text').map(block => String(block?.text ?? '')).join('')
             : ''
         }
         const state = event.type === 'assistant/attempt' ? 'uncommitted' : data?.interrupted === true ? 'interrupted' : 'committed'
+        lastRequestedToolCount = requestedToolCount(state === 'committed' ? content : undefined, data?.stream)
         const observed = attemptEvidence(data, state)
         if (!Number.isSafeInteger(inputTokens + outputTokens + observed.input + observed.output)) {
           throw new Error('dsh-sdk: model usage exceeds safe token range')
@@ -200,9 +227,19 @@ export class DshSdkRuntime {
         finishReason = typeof kind === 'string' ? kind : null
       }
     }
-    if (finishReason !== 'completed') throw new Error(`dsh-sdk: turn did not complete (${finishReason ?? 'missing reason'})`)
+    const closure: TurnClosureEvidence = {
+      lastGeneration: {
+        finishReason: attempts.at(-1)?.finishReason ?? null,
+        requestedTools: lastRequestedToolCount === null ? null : lastRequestedToolCount > 0,
+        requestedToolCount: lastRequestedToolCount,
+      },
+      turnEnd: { reason: finishReason !== null && turnEndReasons.has(finishReason) ? finishReason : null, status: null },
+      artifactMessageIndex,
+      laterAssistantMessageOrGeneration: artifactMessageIndex === null ? null : modelCalls > artifactMessageIndex + 1,
+    }
+    if (finishReason !== 'completed') throw new DshTurnError(finishReason, closure)
     this.lastCompletedSession = sessionId
-    return { sessionId, finalResponse, finishReason, modelCalls, inputTokens, outputTokens, metering: metering(), usageComplete: usageComplete && modelCalls > 0 }
+    return { sessionId, finalResponse, finishReason, closure, modelCalls, inputTokens, outputTokens, metering: metering(), usageComplete: usageComplete && modelCalls > 0 }
   }
 
   /**
