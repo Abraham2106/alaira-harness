@@ -1,21 +1,21 @@
 /**
  * Generic pi-ai-backed implementation of the Harness LLM seam.
  *
- * Each resolution produces one **immutable** snapshot — the profiles plus a
- * `Models` collection holding the `Provider` each route built — and an
+ * Each resolution produces one **immutable** snapshot â€” the profiles plus a
+ * `Models` collection holding the `Provider` each route built â€” and an
  * operation captures a whole snapshot before its first `await`. A
  * configuration change builds a *new* collection rather than mutating the one
  * in use, because `Models.streamSimple()` is lazy: it resolves the provider
  * when the stream is first consumed, which is after the credential await, so a
  * mutated collection would let a request that started under one configuration
- * finish under another — or fail with a provider that no longer exists. This is
+ * finish under another â€” or fail with a provider that no longer exists. This is
  * what makes the seam's per-step call freeze (`llm.prepareCall()`) hold all the
  * way down: switching models mid-reply takes effect on the next step, never
  * inside the one in flight.
  *
  * A route naming a credential reference still resolves it through the harness
  * seam and passes it as the request's `apiKey` option, which pi-ai treats as
- * the highest-priority auth override — that is what keeps the fail-loud
+ * the highest-priority auth override â€” that is what keeps the fail-loud
  * reference semantics. Everything that override does not cover reaches pi-ai
  * through the collection's own auth: the credential store holds the records a
  * login wrote and a refresh rotates, and the auth context answers the ambient
@@ -35,6 +35,7 @@ import type {
   Models,
   ModelThinkingLevel,
   MutableModels,
+  ProviderResponse,
   SimpleStreamOptions,
   ThinkingLevel,
 } from '@earendil-works/pi-ai'
@@ -174,23 +175,35 @@ function profileOptions(
  * The profile default this exact model can actually take, for DESCRIBING it.
  * A configured level the model does not support yields none rather than
  * throwing: `resolveModel` builds the model catalog, and a catalog that fails
- * takes its whole provider out of every picker — so one mis-set profile field
+ * takes its whole provider out of every picker â€” so one mis-set profile field
  * would hide every model on the route, including the ones that support the
  * level. The request path still refuses, which is where a bad configuration
  * belongs: describing what a model can do must not fail because a deployment
  * asked it for something it cannot.
  * @param model - the resolved model descriptor.
- * @param effort - the profile's configured level, if any.
+ * @param effort - the profile's configured level.
  * @returns the level when this model supports it, otherwise undefined.
  */
 function describableReasoningLevel(
   model: Model<Api>,
-  effort: ReasoningEffortIdType | ModelThinkingLevel | undefined,
+  effort: ReasoningEffortIdType | ModelThinkingLevel,
 ): ModelThinkingLevel | undefined {
-  if (effort === undefined) return undefined
   return getSupportedThinkingLevels(model).some(level => level === effort)
     ? effort as ModelThinkingLevel
     : undefined
+}
+
+/**
+ * The level a request that names no effort runs at, when the profile
+ * configures none. pi-ai has no level for "the provider's own default": it
+ * treats a request without an effort as `off`, and each protocol decides what
+ * that sends, as the profile's `reasoningEfforts` field documents. A model
+ * without `off` has no such level to report and so has no default.
+ * @param model - the resolved model descriptor.
+ * @returns `off` when this model supports it, otherwise undefined.
+ */
+function impliedReasoningLevel(model: Model<Api>): ModelThinkingLevel | undefined {
+  return getSupportedThinkingLevels(model).find(level => level === 'off')
 }
 
 /** Validate an explicit Harness/profile effort without invoking pi-ai's clamp. */
@@ -210,17 +223,17 @@ function resolveReasoningLevel(
 /**
  * Selectable reasoning efforts for one model, or nothing at all.
  *
- * A model that carries no reasoning metadata — every hand-declared one, and
- * every catalog model pi-ai marks as non-reasoning — is reported by pi-ai as
+ * A model that carries no reasoning metadata â€” every hand-declared one, and
+ * every catalog model pi-ai marks as non-reasoning â€” is reported by pi-ai as
  * supporting the single level `off`. Passing that through would offer a control
  * that cannot do what it says: `off` is translated to *omitting* the reasoning
  * option, which for such a model is byte-for-byte the same request as naming no
- * effort — so a provider whose own default is to think would keep thinking with
+ * effort â€” so a provider whose own default is to think would keep thinking with
  * `off` selected. Omitting `reasoning` entirely is the seam's way of saying the
  * capability is unavailable, which leaves the surface offering only the
  * provider's default.
  * @param model - the resolved model descriptor.
- * @param defaultLevel - the profile's configured effort, already validated.
+ * @param defaultLevel - the profile's configured effort, or the level a request that names none runs at.
  * @returns the `reasoning` field, or an empty object when none can be offered.
  */
 function reasoningInfo(
@@ -381,7 +394,11 @@ export class PiAiAdapter extends LlmAdapter {
   private modelInfo(snapshot: PiAiSnapshot, provider: string, model: string): LlmResolvedModelInfo {
     const profile = this.profileOf(snapshot, provider)
     const resolvedModel = this.modelOf(snapshot, provider, model)
-    const defaultLevel = describableReasoningLevel(resolvedModel, profile.reasoning)
+    // A configured level this model cannot take describes as no default, so
+    // the request path still refuses it instead of running at `off`.
+    const defaultLevel = profile.reasoning === undefined
+      ? impliedReasoningLevel(resolvedModel)
+      : describableReasoningLevel(resolvedModel, profile.reasoning)
     // Only a cap the deployment configured is a request default; the
     // catalog's `maxTokens` sizes the model and stops there.
     const configuredMaxTokens = profile.configuredMaxTokens.get(model)
@@ -405,12 +422,12 @@ export class PiAiAdapter extends LlmAdapter {
     })
   }
 
-  stream(options: GenerateOptions): AsyncIterable<StreamChunk> {
+  stream(options: GenerateOptions<string>): AsyncIterable<StreamChunk> {
     return this.streamWithSnapshot(options, this.current())
   }
 
   private async * streamWithSnapshot(
-    options: GenerateOptions,
+    options: GenerateOptions<string>,
     snapshot: PiAiSnapshot,
   ): AsyncIterable<StreamChunk> {
     if (options.stop !== undefined) {
@@ -431,9 +448,10 @@ export class PiAiAdapter extends LlmAdapter {
       && tools.every(tool => tool.deferLoading === true)
       && options.messages.some(message => message.role === 'developer'
         && message.content.some(block => block.type === 'tool-addition' || block.type === 'tool-removal'))
+    const { purpose, ...contextOptions } = options
     const request = needsPlaceholder
-      ? { ...options, tools: [ANTHROPIC_TOOL_UPDATE_PLACEHOLDER, ...tools] }
-      : options
+      ? { ...contextOptions, tools: [ANTHROPIC_TOOL_UPDATE_PLACEHOLDER, ...tools] }
+      : contextOptions
     const reasoning = resolveReasoningLevel(
       model,
       options.reasoningEffort ?? profile.reasoning,
@@ -475,10 +493,14 @@ export class PiAiAdapter extends LlmAdapter {
       const { context, digest } = bindThinkingToPrefix(converted, model.api, prefixDigests, manualThinking, (count) => {
         this.config.onThinkingOmitted?.({ provider: options.provider, model: options.model, count })
       })
+      // The last response decides: pi-ai reports each one, and a call it
+      // resends ends on the response to the request it sent last.
+      let lastResponse: ProviderResponse | undefined
       const events = snapshot.models.streamSimple(model, context, {
         ...profileOptions(profile, reasoning, apiKey),
         ...sampling?.temperature === undefined ? {} : { temperature: sampling.temperature },
         ...sampling?.topP === undefined ? {} : { samplingParams: { top_p: sampling.topP } },
+        onResponse: (response) => { lastResponse = response },
         ...options.temperature === undefined ? {} : { temperature: options.temperature },
         ...options.maxTokens === undefined ? {} : { maxTokens: options.maxTokens },
         ...options.sessionId === undefined ? {} : { sessionId: String(options.sessionId) },
@@ -493,22 +515,22 @@ export class PiAiAdapter extends LlmAdapter {
             if (!Reflect.has(payload, capField)) throw new LlmError('Missing pi-ai output cap', 'INVALID_REQUEST')
             Reflect.set(payload, capField, options.maxTokens)
           }
-          const wireTools = Reflect.get(payload, 'tools') ?? []
+          const wireTools: unknown = Reflect.get(payload, 'tools') ?? []
           if (!Array.isArray(wireTools)) throw new LlmError('Invalid pi-ai tool declarations', 'INVALID_REQUEST')
           const names = wireTools.map((tool) => {
-            const fn = typeof tool === 'object' && tool !== null ? Reflect.get(tool, 'function') : undefined
-            const name = typeof fn === 'object' && fn !== null ? Reflect.get(fn, 'name') : undefined
+            const fn: unknown = typeof tool === 'object' && tool !== null ? Reflect.get(tool, 'function') : undefined
+            const name: unknown = typeof fn === 'object' && fn !== null ? Reflect.get(fn, 'name') : undefined
             if (typeof name !== 'string') throw new LlmError('Unsupported pi-ai tool declaration', 'INVALID_REQUEST')
             return name
           })
-          const maxTokens = Reflect.get(payload, 'max_tokens') ?? Reflect.get(payload, 'max_completion_tokens')
-          const temperature = Reflect.get(payload, 'temperature')
-          const topP = Reflect.get(payload, 'top_p')
+          const maxTokens: unknown = Reflect.get(payload, 'max_tokens') ?? Reflect.get(payload, 'max_completion_tokens')
+          const temperature: unknown = Reflect.get(payload, 'temperature')
+          const topP: unknown = Reflect.get(payload, 'top_p')
           this.config.onRequestDispatch?.({
             provider: options.provider,
             model: options.model,
             ...options.sessionId === undefined ? {} : { sessionId: options.sessionId },
-            ...options.purpose === undefined ? {} : { purpose: options.purpose },
+            ...purpose === undefined ? {} : { purpose },
             parameters: {
               ...typeof maxTokens !== 'number' ? {} : { maxTokens },
               ...typeof temperature !== 'number' ? {} : { temperature },
@@ -522,7 +544,8 @@ export class PiAiAdapter extends LlmAdapter {
           return undefined
         } },
       })
-      const iterator = toStreamChunks(events, model.contextWindow, options.signal, model.id, digest)[Symbol.asyncIterator]()
+      const chunks = toStreamChunks(events, model.contextWindow, options.signal, model.id, digest, () => lastResponse)
+      const iterator = chunks[Symbol.asyncIterator]()
       let exhausted = false
       try {
         while (true) {

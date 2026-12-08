@@ -25,16 +25,17 @@ it('streams through the actual pi-ai protocol using the public Ollama placeholde
     onRequestDispatch: dispatched,
   })
   const chunks = []
-  for await (const chunk of adapter.stream({ provider: 'alaira-ollama', model: 'installed:4b', maxTokens: 32, temperature: 0.7, messages: [{ role: 'user', content: [{ type: 'text', text: 'Hello' }] }], tools: [{ name: 'lookup', description: 'Look up', parameters: { type: 'object', properties: {} } }] })) chunks.push(chunk)
+  for await (const chunk of adapter.stream({ provider: 'alaira-ollama', model: 'installed:4b', purpose: 'alaira-evaluation', maxTokens: 32, temperature: 0.7, messages: [{ role: 'user', content: [{ type: 'text', text: 'Hello' }] }], tools: [{ name: 'lookup', description: 'Look up', parameters: { type: 'object', properties: {} } }] })) chunks.push(chunk)
   expect(chunks).toContainEqual(expect.objectContaining({ type: 'text-delta', text: 'hello' }))
   expect(server.headers[0]?.authorization).toBe('Bearer ollama')
+  expect(server.requests[0]).not.toHaveProperty('purpose')
   expect(server.requests[0]).toMatchObject({
     model: 'installed:4b', stream: true, temperature: 0.7, top_p: 0.85, max_tokens: 32,
     tools: [{ type: 'function', function: { name: 'lookup' } }],
   })
   expect(dispatched).toHaveBeenCalledOnce()
   expect(dispatched).toHaveBeenCalledWith({
-    provider: 'alaira-ollama', model: 'installed:4b',
+    provider: 'alaira-ollama', model: 'installed:4b', purpose: 'alaira-evaluation',
     parameters: { maxTokens: 32, temperature: 0.7, topP: 0.85 },
     tools: { names: ['lookup'], schemaSha256: expect.stringMatching(/^[a-f0-9]{64}$/) },
   })

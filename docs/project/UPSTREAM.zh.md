@@ -2,7 +2,7 @@
 
 [English](UPSTREAM.md) | 中文
 
-Alaira Harness 基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)，遵循 MIT 许可证。当前继承基线为 `0.2.3-alpha.3`（上游 `841f76d3c519`）；在发布证据中记录准确的已集成提交。保留原始 Git 祖先关系、`LICENSE`、第三方声明以及已发布的会话格式。
+Alaira Harness 基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)，遵循 MIT 许可证。当前继承基线为 `0.2.3-alpha.4`（上游 `da0d9842537f`）；在发布证据中记录准确的已集成提交。保留原始 Git 祖先关系、`LICENSE`、第三方声明以及已发布的会话格式。
 
 ## 远程仓库
 
