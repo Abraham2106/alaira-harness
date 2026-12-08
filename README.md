@@ -37,15 +37,26 @@ Public defaults disable telemetry and session uploads and use workspace permissi
 
 Read [docs/project/SAFETY.md](docs/project/SAFETY.md) before granting tools file or command access, and follow the [publication boundary](docs/alaira/publication.md). A local model still acts through the permissions granted to its harness.
 
-## Research objective — future work
+## Self-improving harness
 
-The Alaira architecture paper is a **design objective, not a description of completed functionality or experimental results**. The intended system lets an agent propose bounded changes to prompts, skills, tools, guards and per-model harness profiles. A protected, independent evaluator would accept only admissible improvements that preserve task performance, safety and resource constraints, with recorded decisions and rollback.
+Alaira wraps DSH in an audited improvement loop (`alaira-core/` and `alaira/`). A campaign evaluates the active harness profile on development tasks. A proposer model then drafts one bounded change to prompts, skills or harness components, such as dropping inherited workspace context, narrowing the tool surface or shortening the system prompt. An independent evaluator applies the R1–R5 gate to promote the change or keep the active profile, and records each decision with its evidence.
 
-The complete self-improvement loop, protected editable surfaces and promotion gate are not implemented end to end. See the [roadmap](docs/alaira/roadmap.md) for the target architecture and its separation from today's source.
+Model traffic goes through a loopback egress gateway. DSH only receives a dummy key; the gateway holds the provider key (Vercel AI Gateway or OpenRouter) and forwards only requests that match the scope pinned from a local capture of the same evaluation. It refuses anything else, including local paths and credentials. The proposer uses its own gateway under the same rule.
+
+**Status:** the loop runs end to end with a real model and has issued official decisions. So far they are rejections, and no profile has been promoted. Efficiency rounds have measured token savings on development tasks, but not yet faster runs or a held-out confirmation. Run results stay local and are not part of the repository. See the [roadmap](docs/alaira/roadmap.md) for what remains.
+
+Check it offline, without a key or network access beyond loopback:
+
+```sh
+node --experimental-transform-types alaira-core/scripts/verify.mjs
+ALAIRA_CAMPAIGN_REHEARSAL=1 sh alaira/campanas/dsh-api-v1/run.sh alaira/campanas/dsh-api-v1/mix-guarded-r1.json
+```
+
+A real campaign reads the provider key from an untracked `.env.local` (`AI_GATEWAY_API_KEY`, or `OPENROUTER_API_KEY` with `ALAIRA_PROVIDER=openrouter`).
 
 ## Repository and contribution
 
-`packages/` contains plugins and libraries; `apps/` contains application carriers; `native/`, `python/` and `vendor/` retain their upstream roles. Start at the [documentation index](docs/README.md). Read [docs/project/CONTRIBUTING.md](docs/project/CONTRIBUTING.md), [testing](docs/testing.md) and [docs/project/UPSTREAM.md](docs/project/UPSTREAM.md) before contributing or integrating DSH changes. See [CHANGELOG.md](CHANGELOG.md) for Alaira's source changes.
+`packages/` contains plugins and libraries; `apps/` contains application carriers; `alaira-core/` and `alaira/` contain the improvement loop, its evaluation tools and task catalogs; `native/`, `python/` and `vendor/` retain their upstream roles. Start at the [documentation index](docs/README.md). Read [docs/project/CONTRIBUTING.md](docs/project/CONTRIBUTING.md), [testing](docs/testing.md) and [docs/project/UPSTREAM.md](docs/project/UPSTREAM.md) before contributing or integrating DSH changes. See [CHANGELOG.md](CHANGELOG.md) for Alaira's source changes.
 
 ## License
 
