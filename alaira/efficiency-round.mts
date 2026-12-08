@@ -29,7 +29,7 @@ import { acquireRoundLock, ReceiptStore } from './eficiencia/round/receipts.ts'
 import { toAttempt } from './eficiencia/round/attempt.ts'
 import { EXIT_CODE, runRound, type Terminal } from './eficiencia/round/runner.ts'
 import { startScriptedToolModel } from './eficiencia/testing/scripted-model.mjs'
-import { CREDENTIAL_MARKERS, loadUpstreamKey, selectUpstream } from './eficiencia/egress/upstream.ts'
+import { CREDENTIAL_MARKERS, CREDENTIAL_PATTERNS, loadUpstreamKey, selectUpstream } from './eficiencia/egress/upstream.ts'
 
 const MODEL = 'stealth/tinsel-alpha', MAX_OUTPUT = 4096, TASK_TOKEN_BUDGET = 120_000, TASK_DEADLINE_MS = 600_000
 // Spacing between provider requests and between attempts (pinned in the plan). ALAIRA_EFF_GAP_MS overrides the 4 s default.
@@ -66,7 +66,7 @@ const local = (path: string) => [path, path.replace(/\\/g, '/')]
 const forbidden: ForbiddenContent = {
   strings: [...new Set([...CREDENTIAL_MARKERS, userInfo().username, ...local(homedir()), ...local(root)])]
     .filter(s => s.length > 3),
-  patterns: [/Time sampled/, /\btime zone\b/i, /\b(?:America|Europe|Asia|Africa|Australia|Pacific|Atlantic|Indian|Etc)\/[A-Za-z_]+/],
+  patterns: [...CREDENTIAL_PATTERNS, /Time sampled/, /\btime zone\b/i, /\b(?:America|Europe|Asia|Africa|Australia|Pacific|Atlantic|Indian|Etc)\/[A-Za-z_]+/],
 }
 
 const finish = (terminal: Terminal, details: Record<string, unknown> = {}) => {
@@ -109,7 +109,8 @@ try {
       if (before && (before.unknown || before.total !== priorSpend)) throw new Error('usage is not reconciled for ' + task + ' ' + arm)
       const metering = ledger ? { meterGeneration: ledger.dispatch } :
         { reserveGeneration: createGenerationEnvelope(remainingTokens!, () => 2).reserve }
-      const { result, report } = await proxy.within({ ...scope, ...metering }, () => bound.evaluate(definitions.get(task), arm))
+      const liveForbidden = rehearsal ? scope.forbidden : { ...scope.forbidden, strings: [...scope.forbidden.strings, key] }
+      const { result, report } = await proxy.within({ ...scope, ...metering, forbidden: liveForbidden }, () => bound.evaluate(definitions.get(task), arm))
       const failure = result.status === 'rejected' && isCostBearingError(result.reason) ? result.reason.cost : undefined
       const mapped = toAttempt({ key: attemptKey, result, egress: report, wallMs: Math.round(performance.now() - started), deadlineMs: TASK_DEADLINE_MS,
         observation: bound.lastObservation(), ...(failure ? { failureCost: failure } : {}) })

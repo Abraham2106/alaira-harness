@@ -1,6 +1,7 @@
 import { once } from 'node:events'
 import { appendFileSync } from 'node:fs'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import { CREDENTIAL_PATTERNS } from './upstream.ts'
 
 const ROUTE = '/v1/chat/completions'
 const MAX_REQUEST_BYTES = 4 * 1024 * 1024
@@ -43,6 +44,7 @@ function validate(raw: string, options: ProposerGatewayOptions): string | undefi
     const quoted = JSON.stringify(value).slice(1, -1)
     if (value && texts.some(text => text.includes(value) || text.includes(quoted))) return 'forbidden-content'
   }
+  if (CREDENTIAL_PATTERNS.some(pattern => texts.some(text => pattern.test(text)))) return 'forbidden-content'
 }
 
 async function readResponse(response: Response): Promise<Buffer> {

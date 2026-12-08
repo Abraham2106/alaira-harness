@@ -3,7 +3,7 @@
  * Rules are independent strategies over the typed request; adding one does not touch the others. Violations are
  * content-free (rule id plus a short structural reason) so they can be logged without leaking what was blocked.
  */
-import type { OutboundRequest, UserMessageKind } from './request.ts'
+import { messageStrings, type MessageLocation, type OutboundRequest, type UserMessageKind } from './request.ts'
 import type { FixtureIndex } from './provenance.ts'
 
 /** Content that must never be sent, wherever it appears in the body (assistant echoes included). */
@@ -38,15 +38,57 @@ export interface EgressScope {
 
 export interface Violation { readonly rule: string, readonly reason: string }
 
+type ForbiddenMatch = { readonly index: number, readonly patternSource?: string }
+export interface BlockMatch {
+  readonly rule: 'forbidden-content' | 'tool-provenance'
+  readonly forbidden?: ForbiddenMatch
+  readonly location: MessageLocation | null
+  readonly text: string
+  readonly start: number
+  readonly length: number
+}
+
+type ObserveBlockMatch = (match: BlockMatch) => void
+
 export interface EgressRule {
   readonly id: string
-  check(request: OutboundRequest, scope: EgressScope): readonly Violation[]
+  check(request: OutboundRequest, scope: EgressScope, observe?: ObserveBlockMatch): readonly Violation[]
+}
+
+type FindMatch = (text: string) => { start: number, length: number } | undefined
+
+function literalMatcher(value: string): FindMatch {
+  const quoted = JSON.stringify(value).slice(1, -1)
+  return text => {
+    const plain = text.indexOf(value)
+    if (plain !== -1) return { start: plain, length: value.length }
+    const escaped = text.indexOf(quoted)
+    if (escaped !== -1) return { start: escaped, length: quoted.length }
+  }
 }
 
 /** Detect literals nested in a JSON-quoted reminder as well as plain decoded messages. */
 export function containsForbiddenLiteral(request: OutboundRequest, value: string): boolean {
-  const quoted = JSON.stringify(value).slice(1, -1)
-  return [request.raw, ...request.decoded].some(text => text.includes(value) || text.includes(quoted))
+  return [request.raw, ...request.decoded].some(literalMatcher(value))
+}
+
+function forbiddenViolation(request: OutboundRequest, scope: EgressScope, find: FindMatch, forbidden: ForbiddenMatch, observe?: ObserveBlockMatch): Violation[] {
+  for (const text of [request.raw, ...request.decoded]) {
+    const hit = find(text)
+    if (!hit) continue
+    if (observe) {
+      let match: BlockMatch = { rule: 'forbidden-content', forbidden, text, location: null, ...hit }
+      for (const source of messageStrings(request.raw, scope.instructions)) {
+        const messageHit = find(source.text)
+        if (!messageHit) continue
+        match = { ...match, ...source, ...messageHit }
+        break
+      }
+      observe(match)
+    }
+    return [violation('forbidden-content', `forbidden ${forbidden.patternSource === undefined ? 'string' : 'pattern'} #${forbidden.index}`)]
+  }
+  return []
 }
 
 const violation = (rule: string, reason: string): Violation => ({ rule, reason })
@@ -90,21 +132,34 @@ export const userMessagesInScope: EgressRule = {
 
 export const toolResultProvenance: EgressRule = {
   id: 'tool-provenance',
-  check: (r, s) => r.toolResults.flatMap((result, index) => {
-    const foreign = s.fixtures.foreignLines(result).length
+  check: (r, s, observe) => r.toolResults.flatMap((result, index) => {
+    const foreign = s.fixtures.foreignLines(result)
+    if (!foreign.length) return []
     const call = r.toolResultCalls?.[index]
-    return foreign ? [violation('tool-provenance', `tool result ${index} (tool ${call?.tool ?? 'unknown'}, call ${call?.callId ?? '?'}, class ${s.fixtures.resultClass(result)}): ${foreign} line(s) not derived from the task's fixtures`)] : []
+    const kind = s.fixtures.resultClass(result)
+    if (observe) {
+      const line = foreign[0]!
+      const start = result.indexOf(line)
+      observe({ rule: 'tool-provenance', location: { role: 'tool', kind, index: r.toolResultMessageIndexes[index]! },
+        text: start === -1 ? line : result, start: Math.max(0, start), length: line.length })
+    }
+    return [violation('tool-provenance', `tool result ${index} (tool ${call?.tool ?? 'unknown'}, call ${call?.callId ?? '?'}, class ${kind}): ${foreign.length} line(s) not derived from the task's fixtures`)]
   }),
 }
 
 export const noForbiddenContent: EgressRule = {
   id: 'forbidden-content',
-  check: (r, s) => [
+  check: (r, s, observe) => [
     // Checked on decoded values (no JSON escaping can hide a match) and on the raw body.
-    ...s.forbidden.strings.flatMap((value, i) => containsForbiddenLiteral(r, value)
-      ? [violation('forbidden-content', `forbidden string #${i}`)] : []),
-    ...s.forbidden.patterns.flatMap((pattern, i) => pattern.test(r.raw) || r.decoded.some(text => pattern.test(text))
-      ? [violation('forbidden-content', `forbidden pattern #${i}`)] : []),
+    ...s.forbidden.strings.flatMap((value, index) => forbiddenViolation(r, s, literalMatcher(value), { index }, observe)),
+    ...s.forbidden.patterns.flatMap((pattern, index) => {
+      const matcher = new RegExp(pattern)
+      return forbiddenViolation(r, s, text => {
+        matcher.lastIndex = 0
+        const hit = matcher.exec(text)
+        if (hit) return { start: hit.index, length: hit[0].length }
+      }, { index, patternSource: pattern.source }, observe)
+    }),
   ],
 }
 
@@ -116,6 +171,6 @@ export const knownRolesOnly: EgressRule = {
 /** The production rule set. Order only affects the order of reported violations. */
 export const EGRESS_RULES: readonly EgressRule[] = [frozenGeneration, frozenHarness, knownRolesOnly, userMessagesInScope, toolResultProvenance, noForbiddenContent]
 
-export function evaluatePolicy(request: OutboundRequest, scope: EgressScope, rules: readonly EgressRule[] = EGRESS_RULES): readonly Violation[] {
-  return rules.flatMap(rule => rule.check(request, scope))
+export function evaluatePolicy(request: OutboundRequest, scope: EgressScope, rules: readonly EgressRule[] = EGRESS_RULES, observe?: ObserveBlockMatch): readonly Violation[] {
+  return rules.flatMap(rule => rule.check(request, scope, observe))
 }

@@ -20,7 +20,7 @@ import { FixtureIndex } from '../egress/provenance.ts'
 import { parseOutboundRequest } from '../egress/request.ts'
 import { EvaluationEnvironment } from '../round/environment.ts'
 import { startScriptedToolModel } from './scripted-model.mjs'
-import { CREDENTIAL_MARKERS, loadUpstreamKey, selectUpstream } from '../egress/upstream.ts'
+import { CREDENTIAL_MARKERS, CREDENTIAL_PATTERNS, loadUpstreamKey, selectUpstream } from '../egress/upstream.ts'
 
 const root = resolve(fileURLToPath(new URL('../../..', import.meta.url)))
 const configured = selectUpstream()
@@ -43,7 +43,7 @@ const environment = new EvaluationEnvironment({ root, dir, model, maxOutput: 409
 const seed: EgressScope = { task: task.manifest.id, arm: 'base', instructions, model, maxTokens: 4096, toolsDigest: '', systemDigest: '',
   reminders: {}, skills: new Set(), fixtures: new FixtureIndex(fixtures),
   forbidden: { strings: [root, homedir(), userInfo().username, ...CREDENTIAL_MARKERS, key].flatMap(s => [s, s.replace(/\\/g, '/')]).filter(s => s.length > 3),
-    patterns: [/Time sampled/, /\btime zone\b/i] } }
+    patterns: [...CREDENTIAL_PATTERNS, /Time sampled/, /\btime zone\b/i] } }
 
 // 1. Capture against the loopback stand-in to pin the request shape this DSH deployment sends.
 const standIn = await startScriptedToolModel()

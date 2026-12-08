@@ -17,6 +17,12 @@ export interface UserMessage {
   readonly skills?: readonly string[]
 }
 
+export interface MessageLocation {
+  readonly role: 'system' | 'user' | 'assistant' | 'tool' | 'unknown'
+  readonly kind: string
+  readonly index: number
+}
+
 export interface OutboundRequest {
   readonly raw: string
   readonly staticOptionsDigest: string
@@ -31,6 +37,7 @@ export interface OutboundRequest {
   readonly toolResults: readonly string[]
   /** Per tool result, parallel to `toolResults`: the call id and the tool name the assistant used (no content). */
   readonly toolResultCalls: readonly { readonly callId: string, readonly tool: string }[]
+  readonly toolResultMessageIndexes: readonly number[]
   readonly assistant: readonly string[]
   readonly unexpectedRoles: readonly string[]
   /** Every string the provider would read, JSON-decoded (message texts, tool-call arguments, all nested values). */
@@ -67,6 +74,21 @@ export function classifyUserMessage(text: string, instructions: string): UserMes
   return { kind: 'unknown', text }
 }
 
+/** Decoded strings with their original message positions, for local block diagnostics. */
+export function* messageStrings(raw: string, instructions: string): Iterable<{ text: string, location: MessageLocation }> {
+  const { messages } = JSON.parse(raw)
+  for (const [index, message] of messages.entries()) {
+    const strings: string[] = []
+    collectStrings(message, strings, 2)
+    const role = message?.role
+    const knownRole = role === 'system' || role === 'user' || role === 'assistant' || role === 'tool' ? role : 'unknown'
+    const kind = knownRole === 'user' ? classifyUserMessage(messageText(message.content), instructions).kind : knownRole
+    for (const text of strings) yield { text, location: { role: knownRole, kind, index } }
+    // A match can occur only in the serialized JSON, for example in a property name.
+    yield { text: JSON.stringify(message), location: { role: knownRole, kind, index } }
+  }
+}
+
 /** Final presentation seam: DSH may serialize a retained session reminder after the host's assembly hook. */
 export function normalizeOutboundSession(raw: string, instructions: string): string {
   const body = JSON.parse(raw)
@@ -96,8 +118,9 @@ export function parseOutboundRequest(raw: string, instructions: string): Outboun
   const system = body.messages.filter((m: { role?: string }) => m?.role === 'system')
   const systemJson = JSON.stringify(system)
   const user: UserMessage[] = [], toolResults: string[] = [], assistant: string[] = [], unexpectedRoles: string[] = []
+  const toolResultMessageIndexes: number[] = []
   const toolResultCalls: { callId: string, tool: string }[] = [], callNames = new Map<string, string>()
-  for (const message of body.messages) {
+  for (const [index, message] of body.messages.entries()) {
     if (message?.role === 'assistant' && Array.isArray(message.tool_calls)) {
       for (const call of message.tool_calls) callNames.set(String(call?.id), String(call?.function?.name ?? call?.name ?? 'unknown'))
     }
@@ -106,6 +129,7 @@ export function parseOutboundRequest(raw: string, instructions: string): Outboun
       case 'user': user.push(classifyUserMessage(messageText(message.content), instructions)); break
       case 'tool': {
         toolResults.push(messageText(message.content))
+        toolResultMessageIndexes.push(index)
         const callId = String(message.tool_call_id ?? '')
         toolResultCalls.push({ callId, tool: callNames.get(callId) ?? 'unknown' })
         break
@@ -121,6 +145,7 @@ export function parseOutboundRequest(raw: string, instructions: string): Outboun
     decoded, raw, model: body.model, maxTokens: body.max_tokens ?? body.max_completion_tokens ?? null,
     toolsDigest: digest(JSON.stringify(tools)), toolNames: tools.map((t: any) => String(t?.function?.name ?? t?.name)).sort(),
     toolSchemas: tools.map((t: any) => ({ name: String(t?.function?.name ?? t?.name), digest: digest(JSON.stringify(t)) })),
-    systemDigest: digest(systemJson), systemBytes: Buffer.byteLength(systemJson), user, toolResults, toolResultCalls, assistant, unexpectedRoles,
+    systemDigest: digest(systemJson), systemBytes: Buffer.byteLength(systemJson), user, toolResults, toolResultCalls,
+    toolResultMessageIndexes, assistant, unexpectedRoles,
   }
 }

@@ -13,8 +13,9 @@ const PROVIDERS: Readonly<Record<Upstream['id'], Omit<Upstream, 'id' | 'host'>>>
   openrouter: { url: 'https://openrouter.ai/api/v1', keyEnv: 'OPENROUTER_API_KEY' },
 }
 
-/** Strings that identify a credential or where it lives; none may appear in an outbound request. */
-export const CREDENTIAL_MARKERS = ['sk-or-', 'vck_', '.env.local', 'OPENROUTER_API_KEY', 'AI_GATEWAY_API_KEY'] as const
+export const CREDENTIAL_MARKERS = ['.env.local', 'OPENROUTER_API_KEY', 'AI_GATEWAY_API_KEY'] as const
+// Allow for shorter variants than the usual token lengths and catch tokens embedded in other text.
+export const CREDENTIAL_PATTERNS = [/vck_[A-Za-z0-9_-]{16,}/, /sk-or-v1-[A-Za-z0-9]{16,}/] as const
 
 export function selectUpstream(env: Readonly<Record<string, string | undefined>> = process.env): Upstream {
   const id = (env.ALAIRA_PROVIDER ?? 'vercel') as Upstream['id']

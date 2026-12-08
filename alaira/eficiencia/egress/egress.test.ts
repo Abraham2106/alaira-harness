@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createServer } from 'node:http'
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { classifyUserMessage, digest, parseOutboundRequest } from './request.ts'
@@ -9,6 +9,7 @@ import { FixtureIndex } from './provenance.ts'
 import { evaluatePolicy, type EgressScope } from './policy.ts'
 import { classifyRateLimit, retryAfterSeconds } from './rate-limit.ts'
 import { EgressAuditModeError, EgressProxy } from './proxy.ts'
+import { CREDENTIAL_MARKERS, CREDENTIAL_PATTERNS } from './upstream.ts'
 import { startScriptedToolModel } from '../testing/scripted-model.mjs'
 
 const instructions = 'Begin at conf/a.conf and report the totals as JSON.'
@@ -23,8 +24,26 @@ const body = (extra: object[] = [], over: object = {}) => JSON.stringify({ model
 const scope: EgressScope = { task: 't', arm: 'candidate', instructions, model: 'm', maxTokens: 4096,
   toolsDigest: digest(JSON.stringify(tools)), systemDigest: digest(JSON.stringify(system)),
   reminders: { 'session-context': new Set([session]) }, skills: new Set(['office']), fixtures: new FixtureIndex(fixtures),
-  forbidden: { strings: ['C:\\repo', 'sk-or-'], patterns: [/Time sampled/] } }
+  forbidden: { strings: ['C:\\repo', ...CREDENTIAL_MARKERS], patterns: [...CREDENTIAL_PATTERNS, /Time sampled/] } }
 const check = (raw: string) => evaluatePolicy(parseOutboundRequest(raw, instructions), scope).map(v => v.rule)
+
+const vercelToken = 'vck_' + 'aB09'.repeat(6)
+const openRouterToken = 'sk-or-v1-' + 'cD23'.repeat(6)
+const exactKey = 'fake-key-with-a-different-shape'
+
+test('credential rules allow bare prefixes and short identifiers and block tokens and literal markers', () => {
+  for (const text of ['The vck_ and sk-or-v1- prefixes.', 'track_vck_x', 'check_sk-or-v1-x']) {
+    assert.deepEqual(check(body([{ role: 'assistant', content: text }])), [])
+  }
+  for (const text of [vercelToken, openRouterToken, ...CREDENTIAL_MARKERS]) {
+    assert.deepEqual(check(body([{ role: 'assistant', content: text }])), ['forbidden-content'])
+  }
+  const escaped = body([{ role: 'assistant', content: vercelToken }]).replace('vck_', '\\u0076ck_')
+  assert.deepEqual(check(escaped), ['forbidden-content'])
+  const request = parseOutboundRequest(body([{ role: 'assistant', content: exactKey }]), instructions)
+  const forbidden = { ...scope.forbidden, strings: [exactKey] }
+  assert.deepEqual(evaluatePolicy(request, { ...scope, forbidden }), [{ rule: 'forbidden-content', reason: 'forbidden string #0' }])
+})
 
 test('user messages are classified by kind, catalogs by entry', () => {
   assert.equal(classifyUserMessage(instructions, instructions).kind, 'instructions')
@@ -94,6 +113,65 @@ async function upstream(status: number, payload: string) {
   return { url: `http://127.0.0.1:${(server.address() as { port: number }).port}/v1`, seen, close: () => { server.closeAllConnections(); server.close() } }
 }
 const post = (url: string, raw: string) => fetch(url + '/chat/completions', { method: 'POST', body: raw, headers: { Authorization: 'Bearer dummy' } })
+
+test('proxy: local block diagnostics are opt-in and redact credentials in excerpts', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'egress-blocks-'))
+  const previous = process.env.ALAIRA_EGRESS_BLOCK_DIAG
+  t.after(() => {
+    if (previous === undefined) delete process.env.ALAIRA_EGRESS_BLOCK_DIAG
+    else process.env.ALAIRA_EGRESS_BLOCK_DIAG = previous
+    rmSync(dir, { recursive: true })
+  })
+  const up = await upstream(200, '{}')
+  t.after(up.close)
+  const log = join(dir, 'egress.jsonl')
+  const proxy = await new EgressProxy({ upstream: up.url, key: exactKey, log }).start()
+  t.after(() => proxy.close())
+
+  const blocked = body([{ role: 'assistant', content: 'before ' + vercelToken + ' after ' + exactKey }])
+  const forbidden = { ...scope.forbidden, strings: [exactKey, ...scope.forbidden.strings] }
+  const send = async (raw: string) => {
+    const { result, report } = await proxy.within({ ...scope, forbidden }, () => post(proxy.url, raw))
+    if (result.status === 'rejected') throw result.reason
+    assert.equal(result.value.status, 403)
+    assert.equal(report.blocked, 1)
+    assert.doesNotMatch(await result.value.text(), /before|foreign|patternSource|excerpt/)
+    assert.doesNotMatch(JSON.stringify(report), /before|foreign data|patternSource|excerpt/)
+  }
+
+  delete process.env.ALAIRA_EGRESS_BLOCK_DIAG
+  await send(blocked)
+  assert.deepEqual(readdirSync(dir), ['egress.jsonl'])
+
+  const diagnostics = join(dir, 'blocks')
+  process.env.ALAIRA_EGRESS_BLOCK_DIAG = diagnostics
+  await send(blocked)
+  await send(body([{ role: 'assistant', content: null }, { role: 'tool', tool_call_id: 'c1', content: 'foreign data ' + openRouterToken }]))
+  const files = readdirSync(diagnostics)
+  assert.equal(files.length, 2)
+  const entries = files.flatMap(file => {
+    const path = join(diagnostics, file)
+    if (process.platform !== 'win32') assert.equal(statSync(path).mode & 0o777, 0o600)
+    return JSON.parse(readFileSync(path, 'utf8'))
+  })
+  assert.deepEqual(entries.find(entry => entry.forbidden?.patternSource === CREDENTIAL_PATTERNS[0].source), {
+    rule: 'forbidden-content', forbidden: { index: 0, patternSource: CREDENTIAL_PATTERNS[0].source },
+    message: { role: 'assistant', kind: 'assistant', index: 4 }, excerpt: 'before … after …',
+  })
+  assert.equal(entries.find(entry => entry.forbidden?.index === 0 && !entry.forbidden.patternSource)?.excerpt, 'fore … after …')
+  assert.deepEqual(entries.find(entry => entry.rule === 'tool-provenance'), {
+    rule: 'tool-provenance', message: { role: 'tool', kind: 'lines', index: 5 }, excerpt: 'foreign data …',
+  })
+  const serialized = JSON.stringify(entries)
+  for (const value of [vercelToken, openRouterToken, exactKey, 'cD23']) assert.ok(!serialized.includes(value))
+
+  process.env.ALAIRA_EGRESS_BLOCK_DIAG = log
+  await send(blocked)
+  assert.equal(up.seen.length, 0)
+  const logged = readFileSync(log, 'utf8')
+  assert.doesNotMatch(logged, /before|foreign data|patternSource|excerpt|fake-key|aB09|cD23/)
+  assert.equal(JSON.parse(logged.trim().split('\n').at(-1)!).diagnosticWriteFailed, true)
+})
 
 test('proxy: times the request gap and response phases and sums them for the evaluation', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'egress-timing-'))

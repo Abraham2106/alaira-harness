@@ -6,12 +6,13 @@ import { auditedDshOptions } from '../round/dsh-launch.ts'
 import { DUMMY_KEY, EvaluationEnvironment, loopbackRoutePatch } from '../round/environment.ts'
 import { GuardedTaskEvaluator } from './guarded-evaluator.ts'
 import type { EgressProxy } from './proxy.ts'
-import { CREDENTIAL_MARKERS } from './upstream.ts'
+import { CREDENTIAL_MARKERS, CREDENTIAL_PATTERNS } from './upstream.ts'
 
 export function campaignForbiddenStrings(root: string, providerKey?: string): string[] {
   const localPaths = [homedir(), root].flatMap(path => [path, path.replace(/\\/g, '/')])
-  return [...new Set([...CREDENTIAL_MARKERS, userInfo().username, ...localPaths, ...(providerKey === undefined ? [] : [providerKey])])]
-    .filter(value => value.length > 3)
+  const strings = [...CREDENTIAL_MARKERS, userInfo().username, ...localPaths].filter(value => value.length > 3)
+  if (providerKey) strings.push(providerKey)
+  return [...new Set(strings)]
 }
 
 interface GuardedDshCampaignOptions {
@@ -58,7 +59,7 @@ export function createGuardedDshCampaignEvaluator(options: GuardedDshCampaignOpt
   const closures = join(gatewayDir, 'closures.jsonl')
   const evaluator = new GuardedTaskEvaluator<DshSdkEvaluateOptions>({
     capture: bind('capture', captureProxy.url), live: bind('live', liveProxy.url), captureProxy, liveProxy,
-    model, maxTokens, upstreamHost, forbidden: { strings: forbiddenStrings, patterns: [/Time sampled/, /\btime zone\b/i] },
+    model, maxTokens, upstreamHost, forbidden: { strings: forbiddenStrings, patterns: [...CREDENTIAL_PATTERNS, /Time sampled/, /\btime zone\b/i] },
     onClosure: row => appendFileSync(closures, JSON.stringify(row) + '\n'),
     ...(requireClosureEvidence === undefined ? {} : { requireClosureEvidence }),
   })

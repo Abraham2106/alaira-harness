@@ -7,7 +7,8 @@
 import { createServer, type Server } from 'node:http'
 import { appendFileSync } from 'node:fs'
 import { digest, MalformedRequestError, normalizeOutboundSession, parseOutboundRequest } from './request.ts'
-import { evaluatePolicy, type EgressRule, type EgressScope, EGRESS_RULES, type Violation } from './policy.ts'
+import { evaluatePolicy, type BlockMatch, type EgressRule, type EgressScope, EGRESS_RULES, type Violation } from './policy.ts'
+import { writeBlockDiagnostics } from './block-diagnostics.ts'
 import { generationUsage } from './generation-usage.mjs'
 import { classifyRateLimit, retryAfterSeconds, type RateLimitKind } from './rate-limit.ts'
 
@@ -106,6 +107,8 @@ export class EgressProxy {
     let raw = Buffer.concat(chunks).toString('utf8')
     let settle: ((total?: number, status?: number) => void) | null = null
     let violations: readonly Violation[]
+    const diagnosticsDir = this.#options.mode === 'enforce' ? process.env.ALAIRA_EGRESS_BLOCK_DIAG : undefined
+    const matches: BlockMatch[] = []
     if (scope === null || report === null || scope !== this.#scope || report !== this.#report) violations = [{ rule: 'scope', reason: 'no evaluation is authorized' }]
     else if (req.method !== 'POST' || req.url !== '/v1/chat/completions') violations = [{ rule: 'route', reason: 'unexpected method or path' }]
     else {
@@ -113,7 +116,7 @@ export class EgressProxy {
         raw = normalizeOutboundSession(raw, scope.instructions)
         if (scope.projectRequest) raw = scope.projectRequest(raw)
         const request = parseOutboundRequest(raw, scope.instructions)
-        violations = evaluatePolicy(request, scope, this.#options.rules)
+        violations = evaluatePolicy(request, scope, this.#options.rules, diagnosticsDir ? match => { matches.push(match) } : undefined)
         if (violations.length === 0 && scope.meterGeneration) settle = scope.meterGeneration(request)
         if (violations.length === 0 && ((scope.meterGeneration && !settle) ||
             (scope.reserveGeneration && !scope.reserveGeneration(request)))) {
@@ -127,7 +130,12 @@ export class EgressProxy {
     if (report) { report.violations.push(...violations); if (this.#options.mode === 'audit') report.captured.push(raw) }
     if (violations.length && (this.#options.mode === 'enforce' || scope === null || scope !== this.#scope || report !== this.#report)) {
       if (report) report.blocked++
-      this.#log({ ...row, decision: 'blocked', violations })
+      let diagnosticWriteFailed = false
+      if (diagnosticsDir && scope && matches.length) {
+        try { writeBlockDiagnostics(diagnosticsDir, matches, scope.forbidden, this.#options.key) }
+        catch { diagnosticWriteFailed = true }
+      }
+      this.#log({ ...row, decision: 'blocked', violations, ...(diagnosticWriteFailed ? { diagnosticWriteFailed } : {}) })
       res.writeHead(403, { 'Content-Type': 'application/json' })
       res.end(JSON.stringify({ error: { code: 403, message: 'egress blocked: request outside the authorized scope' } }))
       return
