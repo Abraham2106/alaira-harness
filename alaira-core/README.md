@@ -2,6 +2,8 @@
 
 Alaira's Node-only acceptance and campaign core. Public entrypoints and command definitions are in [package.json](package.json). See the [upstream guide](../docs/project/UPSTREAM.md#alaira-core) for integration and the [protocols](../alaira/docs/decisiones.md) for project decisions. Deployment-specific pins belong to the host.
 
+![RSI loop: run a baseline, propose a bounded prompt change, compare independently, then apply R1–R5 to promote or keep the active profile.](docs/rsi-loop.svg)
+
 ## Running checks
 
 From the repository root on Node 24, run `node --experimental-transform-types alaira-core/scripts/verify.mjs`. This verifier uses fixtures and local resources, not real inference. CI checks generated TypeScript declarations against `types/`; to refresh them, build with [tsconfig.alaira-core.json](../tsconfig.alaira-core.json) and run `node alaira-core/scripts/sync-types.mjs --from=.alaira-core/types`.

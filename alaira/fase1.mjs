@@ -116,8 +116,8 @@ async function main() {
     patches.push(path)
   }
   const config = join(configDir, 'eval.json')
-  const source = 'https://openrouter.ai/thinkingmachines/inkling-2-small'
-  const model = probe ? 'tool-probe' : 'thinkingmachines/inkling-2-small'
+  const source = 'https://openrouter.ai/stealth/tinsel-alpha'
+  const model = probe ? 'tool-probe' : 'stealth/tinsel-alpha'
   writeFileSync(config, JSON.stringify({
     version: 1, runId,
     roots: { evaluator: modeRoot },
@@ -125,9 +125,9 @@ async function main() {
     reservedCatalogDirectory: join(core, 'catalogs', 'confirmatory-alaira-owned'),
     host: { kind: 'dsh-sdk', ...host, patches },
     variants: [{
-      key: probe ? 'tool-probe' : 'inkling', provider: probe ? 'alaira-tool-probe' : 'openrouter', model, maxTokens: 2048,
-      pricing: { kind: 'api', currency: 'USD', inputPerMTok: probe ? 0 : 0.15, outputPerMTok: probe ? 0 : 0.50,
-        asOf: '2026-12-04', source: probe ? 'Prueba sin API ni cargo' : source },
+      key: probe ? 'tool-probe' : 'tinsel', provider: probe ? 'alaira-tool-probe' : 'openrouter', model, maxTokens: 2048,
+      pricing: { kind: 'api', currency: 'USD', inputPerMTok: 0, outputPerMTok: 0,
+        asOf: '2026-12-05', source: probe ? 'Prueba sin API ni cargo' : source },
     }],
     turnTimeoutMs: 180000,
   }, null, 2) + '\n', { mode: 0o600 })

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc">
+  <title id="title">Alaira: recursive harness improvement</title>
+  <desc id="desc">A frozen model runs inside the harness. Development failures lead to a bounded prompt proposal, then an independent comparison against the baseline. Rules R1 to R5 either promote the candidate or keep the active profile for the next round.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#c7b9a5" opacity=".5"/>
+    </pattern>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7z" fill="#6a715c"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="388" rx="26" fill="#f7f0e4" stroke="#cebfaa" stroke-width="2"/>
+  <rect x="1" y="1" width="1198" height="388" rx="26" fill="url(#grid)"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="48" y="51" fill="#57534a" font-size="14" font-weight="700" letter-spacing="2.5">ALAIRA CORE / RSI</text>
+    <text x="48" y="102" fill="#272c25" font-size="46" font-weight="700">Recursive harness improvement</text>
+    <text x="50" y="137" fill="#57534a" font-size="18">The model stays fixed. The harness earns each change.</text>
+    <rect x="932" y="39" width="222" height="32" rx="16" fill="#dde3d4"/>
+    <text x="1043" y="60" text-anchor="middle" fill="#334331" font-size="12" font-weight="700" letter-spacing="1.25">FROZEN MODEL WEIGHTS</text>
+    <g fill="#fffaf2" stroke="#cdbfa9" stroke-width="1.5">
+      <rect x="48" y="175" width="244" height="110" rx="13"/>
+      <rect x="331" y="175" width="244" height="110" rx="13"/>
+      <rect x="614" y="175" width="244" height="110" rx="13"/>
+      <rect x="897" y="175" width="257" height="110" rx="13" fill="#e0e7d8" stroke="#a1ab94"/>
+    </g>
+    <g fill="none" stroke="#6a715c" stroke-width="2" marker-end="url(#tip)">
+      <path d="M299 230h24"/>
+      <path d="M582 230h24"/>
+      <path d="M865 230h24"/>
+      <path d="M1025 286v44q0 10-10 10H180q-10 0-10-10v-35"/>
+    </g>
+    <g font-size="13" font-weight="700" fill="#685346">
+      <text x="67" y="201">01 / OBSERVE</text>
+      <text x="350" y="201">02 / PROPOSE</text>
+      <text x="633" y="201">03 / COMPARE</text>
+      <text x="916" y="201" fill="#334331">04 / DECIDE</text>
+    </g>
+    <g font-size="19" font-weight="700" fill="#272c25">
+      <text x="67" y="233">Run the baseline</text>
+      <text x="350" y="233">Draft a prompt change</text>
+      <text x="633" y="233">Evaluate independently</text>
+      <text x="916" y="233">Apply R1–R5</text>
+    </g>
+    <g font-size="13" fill="#4d4f43">
+      <text x="67" y="259">Record development failures</text>
+      <text x="350" y="259">Use development evidence only</text>
+      <text x="633" y="259">Same plan; reserved tasks hidden</text>
+      <text x="916" y="259">Promote or keep the active profile</text>
+    </g>
+    <rect x="433" y="325" width="332" height="29" rx="14.5" fill="#f7f0e4"/>
+    <text x="599" y="344" text-anchor="middle" fill="#46533e" font-size="13" font-weight="700" letter-spacing="1">ACTIVE PROFILE / NEXT ROUND</text>
+  </g>
+</svg>
