@@ -24,6 +24,6 @@ Pruebas unitarias: `alaira-core/test/hosts/replay-journal.test.ts` (identidad, o
 ## Cuándo correr mix
 Una campaña mix completa con puente v2 cuesta del orden de 460 llamadas, según `mix-r1`. Con el diario puede repartirse entre ventanas sin repetir trabajo válido:
 
-`ALAIRA_REPLAY_JOURNAL=C:/ah/wt/mono/.runtime/campaigns/mix-v2.journal.jsonl sh alaira/campanas/dsh-api-v1/run.sh <config-mix-v2>`
+`ALAIRA_REPLAY_JOURNAL=.runtime/campaigns/mix-v2.journal.jsonl sh alaira/campanas/dsh-api-v1/run.sh <config-mix-v2>`
 
 Cada ventana termina interrumpida y el siguiente arranque, con un id de campaña nuevo, repite lo hecho. No se relanza mix hasta decidir el reparto de cuota con eff-r1, que tiene prioridad en las ventanas de los próximos días.

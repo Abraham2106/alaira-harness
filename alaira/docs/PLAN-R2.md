@@ -1,6 +1,6 @@
 # PLAN-R2: qué impide promover, la ruta más corta y cómo probarla
 
-Fecha: 2026-12-06. Rama `main` local de `C:\ah\wt\mono` (HEAD `42e61cd501`), Windows 11, Node 24.22.3, modelo `stealth/tinsel-alpha` por OpenRouter. Las salidas, manifiestos, eventos y observaciones de cada corrida están en [`alaira/evidencias/plan-r2-20261206/`](../evidencias/plan-r2-20261206/), sin claves ni rutas de máquina.
+Fecha: 2026-12-06. Rama `main` local del repo (HEAD `42e61cd501`), Windows 11, Node 24.22.3, modelo `stealth/tinsel-alpha` por OpenRouter. Las salidas, manifiestos, eventos y observaciones de cada corrida están en [`alaira/evidencias/plan-r2-20261206/`](../evidencias/plan-r2-20261206/), sin claves ni rutas de máquina.
 
 Hecho = algo que salió en una ejecución de esta sesión. El resto se marca como **hipótesis**.
 

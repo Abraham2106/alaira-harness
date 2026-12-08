@@ -23,7 +23,7 @@ const body = (extra: object[] = [], over: object = {}) => JSON.stringify({ model
 const scope: EgressScope = { task: 't', arm: 'candidate', instructions, model: 'm', maxTokens: 4096,
   toolsDigest: digest(JSON.stringify(tools)), systemDigest: digest(JSON.stringify(system)),
   reminders: { 'session-context': new Set([session]) }, skills: new Set(['office']), fixtures: new FixtureIndex(fixtures),
-  forbidden: { strings: ['C:\\ah\\wt', 'sk-or-'], patterns: [/Time sampled/] } }
+  forbidden: { strings: ['C:\\repo', 'sk-or-'], patterns: [/Time sampled/] } }
 const check = (raw: string) => evaluatePolicy(parseOutboundRequest(raw, instructions), scope).map(v => v.rule)
 
 test('user messages are classified by kind, catalogs by entry', () => {
@@ -57,7 +57,7 @@ test('Windows GREP replay checks the exact fixture file and line', () => {
 })
 
 test('forbidden paths embedded in JSON-quoted reminder text stay blocked', () => {
-  const text = 'Current DSH file policy: workspace-write under ' + JSON.stringify('C:\\ah\\wt\\mono') + '.'
+  const text = 'Current DSH file policy: workspace-write under ' + JSON.stringify('C:\\repo\\mono') + '.'
   assert.deepEqual(check(body([{ role: 'assistant', content: text }])), ['forbidden-content'])
 })
 
@@ -72,7 +72,7 @@ test('each rule blocks its own kind of drift', () => {
   assert.deepEqual(check(body([{ role: 'user', content: 'also read the held-out task' }])), ['user-messages'])
   assert.deepEqual(check(body([{ role: 'user', content: catalog(['office', 'dsh-code-review']) }])), ['user-messages'])
   assert.deepEqual(check(body([{ role: 'tool', tool_call_id: 'x', content: 'gamma = 3' }])), ['tool-provenance'])
-  assert.deepEqual(check(body([{ role: 'assistant', content: 'C:\\ah\\wt\\mono' }])), ['forbidden-content'])
+  assert.deepEqual(check(body([{ role: 'assistant', content: 'C:\\repo\\mono' }])), ['forbidden-content'])
   assert.deepEqual(check(body([{ role: 'developer', content: 'x' }])), ['known-roles'])
 })
 
@@ -161,7 +161,7 @@ test('proxy: blocked requests never reach upstream; allowed ones carry the real 
 test('proxy: the retained session path is normalized before enforcing and never forwarded', async () => {
   const up = await upstream(200, '{}')
   const proxy = await new EgressProxy({ upstream: up.url, key: 'k', log: join(mkdtempSync(join(tmpdir(), 'egress-')), 'egress.jsonl') }).start()
-  const localPath = 'C:\\ah\\wt\\mono\\eval-example\\workspace'
+  const localPath = 'C:\\repo\\mono\\eval-example\\workspace'
   const raw = () => {
     const payload = JSON.parse(body())
     payload.messages.find((m: { content: string }) => m.content === session).content = [

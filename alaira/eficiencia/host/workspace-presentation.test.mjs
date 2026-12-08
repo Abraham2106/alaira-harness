@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { relativeSessionContext, relativizeWorkspace } from './workspace-presentation.mjs'
 
-const win = 'C:\\ah\\wt\\mono\\.runtime\\efficiency\\r\\work\\eval-a\\workspace'
+const win = 'C:\\repo\\mono\\.runtime\\efficiency\\r\\work\\eval-a\\workspace'
 
 test('session context: the quoted workspace root becomes "."', () => {
   const text = `Current working directory: ${JSON.stringify(win)}. Policy under ${JSON.stringify('/home/x/eval-b/workspace')}.`
@@ -32,7 +32,7 @@ test('relative mentions and unrelated absolute paths are left alone', () => {
 
 test('tool presentation: renders when the decision has no content, and only overrides when a path changes', async () => {
   const { relativePresentation } = await import('./workspace-presentation.mjs')
-  const abs = 'C:/ah/eval-a/workspace/settings/a.conf'
+  const abs = 'C:/repo/eval-a/workspace/settings/a.conf'
   const exec = { arguments: {}, definition: { output: { render: (_args, value) => [{ type: 'text', text: `<path>${value.path}</path>\nx` }] } } }
   const accept = { kind: 'accept' }
   assert.deepEqual(relativePresentation(exec, { value: { path: abs } }, accept).content, [{ type: 'text', text: '<path>settings/a.conf</path>\nx' }])

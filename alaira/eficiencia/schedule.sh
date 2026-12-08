@@ -1,7 +1,7 @@
 #!/bin/sh
 # Preserve reset and retry windows. Nothing runs unless this script is explicitly started.
 id="$1"; [ -n "$id" ] || { echo "usage: schedule.sh <round-id>"; exit 2; }
-cd /c/ah/wt/mono || exit 2
+cd "$(dirname "$0")/../.." || exit 2
 log=".runtime/efficiency/$id.schedule.log"; mkdir -p .runtime/efficiency
 receipts=".runtime/efficiency/$id/receipts.jsonl"
 next_reset() { now=$(date -u +%s); reset=$(date -u -d 'today 00:01' +%s); [ "$now" -lt "$reset" ] || reset=$(date -u -d 'tomorrow 00:01' +%s); echo $((reset - now)); }
