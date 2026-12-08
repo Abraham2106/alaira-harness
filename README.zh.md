@@ -37,15 +37,26 @@ pnpm run build
 
 授权工具访问文件或命令前阅读 [docs/project/SAFETY.md](docs/project/SAFETY.zh.md)，并遵守[发布边界](docs/alaira/publication.zh.md)。本地模型仍通过 harness 获得的权限行动。
 
-## 研究目标：未来工作
+## 自改进 harness
 
-Alaira 架构论文是**设计目标，不是已完成功能或实验结果的说明**。目标是让 agent 提议对 prompts、skills、tools、guards 和每模型 harness 配置进行有界修改，由受保护的独立评估器仅接受满足任务表现、安全和资源约束的可接受改进，并记录决策、支持回滚。
+Alaira 用一个经过审计的改进循环包裹 DSH（`alaira-core/` 与 `alaira/`）。一次 campaign 先在开发任务上评估当前 harness 配置；随后由 proposer 模型起草一项有界修改，作用于 prompts、skills 或 harness 组件，例如去掉继承的工作区上下文、收窄工具面或缩短系统提示词。独立评估器用 R1–R5 门决定提升该修改或保留当前配置，并连同证据记录每项决策。
 
-完整自改进循环、受保护可编辑范围及提升门尚未端到端实现。参见[路线图](docs/alaira/roadmap.zh.md)，了解目标架构与当前源码的区别。
+模型流量经过一个 loopback 出口网关。DSH 只拿到占位密钥；网关持有提供方密钥（Vercel AI Gateway 或 OpenRouter），只转发与同一次评估的本地捕获所固定范围相符的请求，其余一律拒绝，包括本地路径和凭据。proposer 也走自己的网关，遵循同一规则。
+
+**状态：**该循环已用真实模型端到端运行，并给出了正式决策。目前均为拒绝，尚无配置被提升。效率轮次在开发任务上测到了 token 节省，但尚未测到更快的运行，也尚未在保留集上确认。运行结果只留在本地，不纳入仓库。剩余工作见[路线图](docs/alaira/roadmap.zh.md)。
+
+离线检查，无需密钥，网络仅限 loopback：
+
+```sh
+node --experimental-transform-types alaira-core/scripts/verify.mjs
+ALAIRA_CAMPAIGN_REHEARSAL=1 sh alaira/campanas/dsh-api-v1/run.sh alaira/campanas/dsh-api-v1/mix-guarded-r1.json
+```
+
+真实 campaign 从未纳入版本控制的 `.env.local` 读取提供方密钥（`AI_GATEWAY_API_KEY`，或在 `ALAIRA_PROVIDER=openrouter` 时使用 `OPENROUTER_API_KEY`）。
 
 ## 仓库与贡献
 
-`packages/` 放插件和库，`apps/` 放应用载体；`native/`、`python/` 与 `vendor/` 保留上游职责。从[文档索引](docs/README.zh.md)开始。贡献或合入 DSH 更新前阅读 [docs/project/CONTRIBUTING.md](docs/project/CONTRIBUTING.zh.md)、[测试](docs/testing.zh.md)与 [docs/project/UPSTREAM.md](docs/project/UPSTREAM.zh.md)。Alaira 源码变化见 [CHANGELOG.md](CHANGELOG.md)。
+`packages/` 放插件和库，`apps/` 放应用载体；`alaira-core/` 与 `alaira/` 放改进循环、评估工具和任务目录；`native/`、`python/` 与 `vendor/` 保留上游职责。从[文档索引](docs/README.zh.md)开始。贡献或合入 DSH 更新前阅读 [docs/project/CONTRIBUTING.md](docs/project/CONTRIBUTING.zh.md)、[测试](docs/testing.zh.md)与 [docs/project/UPSTREAM.md](docs/project/UPSTREAM.zh.md)。Alaira 源码变化见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 许可证
 
