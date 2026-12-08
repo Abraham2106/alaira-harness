@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { deepFreeze } from '../util.ts'
 import { classifyInvalidJsonAnswer } from '../evals/classify.ts'
 import type { EvidenceStore } from '../stores/evidence-store.ts'
-import { isCampaignTaskConcurrency, isCostBearingError, type AuditReaderPort, type AuditRecordPort, type EvaluationAuthorityPort, type EvaluationRequestPort, type ModelDriverPort, type ModelTokenCost, type TaskEvaluationResultPort, type TaskEvaluatorPort, type TaskPolicyAudit } from './ports.ts'
+import { isCampaignTaskConcurrency, isCostBearingError, type AuditReaderPort, type AuditRecordPort, type EvaluationAuthorityPort, type EvaluationRequestPort, type ModelDriverPort, type ModelTokenCost, type TaskEvaluationDiagnosticsContext, type TaskEvaluationResultPort, type TaskEvaluatorPort, type TaskPolicyAudit } from './ports.ts'
 import { isCompleteModelTokenCost } from './model-token-cost.ts'
 import { hashValue, isRecord, stableStringify } from './canonical.ts'
 import { CampaignSuiteError, matchesCampaignModelIdentity, normalizeCampaignModelIdentity, type CampaignModelIdentity } from './model-identity.ts'
@@ -657,7 +657,11 @@ export class CampaignEvaluator {
             assertCampaignAuthority(authority)
           }
           evaluationStarted = true
-          const observed = await this.evaluator.evaluate(definition, driver, request, authority, options)
+          const taskOptions = this.evaluator.acceptsEvaluationDiagnostics === true ? {
+            ...(options as object | undefined),
+            diagnostics: { evaluationId: evidenceKey?.evaluationId ?? null, partition: name, repetition } satisfies TaskEvaluationDiagnosticsContext,
+          } : options
+          const observed = await this.evaluator.evaluate(definition, driver, request, authority, taskOptions)
           // Project the port's borrowed result before yielding to the next identity probe.
           // Persist and aggregate the same observation, not whichever values its owner later writes.
           const { unit, total: observedTotal, modelCalls: observedCalls, complete: observedComplete } = observed.cost

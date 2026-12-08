@@ -26,11 +26,12 @@ interface GuardedDshCampaignOptions {
   readonly forbiddenStrings: readonly string[]
   readonly bridge: 'v1' | 'v2'
   readonly replayJournal?: string
+  readonly requireClosureEvidence?: boolean
 }
 
 export function createGuardedDshCampaignEvaluator(options: GuardedDshCampaignOptions) {
   const { root, gatewayDir, evaluatorRoot, captureProxy, liveProxy, model, maxTokens, upstreamHost,
-    forbiddenStrings, bridge, replayJournal } = options
+    forbiddenStrings, bridge, replayJournal, requireClosureEvidence } = options
   const home = join(gatewayDir, 'neutral-home')
   for (const sub of ['AppData/Roaming', 'AppData/Local']) mkdirSync(join(home, sub), { recursive: true })
   const overlay = join(gatewayDir, 'evaluation-context.yml')
@@ -58,7 +59,8 @@ export function createGuardedDshCampaignEvaluator(options: GuardedDshCampaignOpt
   const evaluator = new GuardedTaskEvaluator<DshSdkEvaluateOptions>({
     capture: bind('capture', captureProxy.url), live: bind('live', liveProxy.url), captureProxy, liveProxy,
     model, maxTokens, upstreamHost, forbidden: { strings: forbiddenStrings, patterns: [/Time sampled/, /\btime zone\b/i] },
-    onClosure: (task, closure) => appendFileSync(closures, JSON.stringify({ at: new Date().toISOString(), task, closure }) + '\n'),
+    onClosure: row => appendFileSync(closures, JSON.stringify(row) + '\n'),
+    ...(requireClosureEvidence === undefined ? {} : { requireClosureEvidence }),
   })
   return Object.assign(evaluator, { acceptsCanonicalProfilePatch: true as const })
 }

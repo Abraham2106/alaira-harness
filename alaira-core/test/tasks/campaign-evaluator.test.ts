@@ -413,6 +413,29 @@ it('retains the evidence scope even if the original binding changes after constr
   expect(observed.every(value=>value==='fixed-id:'+ 'a'.repeat(64))).toBe(true)
 })
 
+it('passes receipt linkage and the original host options to an evaluator that accepts diagnostics', async () => {
+  const split = splitTaskCatalog(campaignCatalog, { seed: 'closure-receipt-linkage' })
+  const base = evaluator(new Set())
+  const hostOptions = Object.freeze({ canonicalProfilePatch: 'fixture patch' })
+  const evidence = { evaluationId: 'fixture-evaluation', profileDigest: 'a'.repeat(64),
+    store: { reserve: () => {}, settle: () => {}, read: () => [] },
+  }
+  const received: unknown[] = []
+  const campaign = new CampaignEvaluator(campaignCatalog, {
+    ...base, acceptsEvaluationDiagnostics: true,
+    async evaluate(definition, _driver, _request, _authority, options) {
+      received.push({ task: definition.manifest.id, options })
+      return base.evaluate(definition, _driver, _request, _authority)
+    },
+  }, audit, { split, repetitions: 2, evidence })
+  await campaign.evaluateHeldPartitions(driver(), request, authority(), hostOptions)
+  expect(received).toEqual((['heldIn', 'heldOut'] as const).flatMap(partition =>
+    split[partition].tasks.flatMap(({ id: task }) => [1, 2].map(repetition => ({
+      task, options: { ...hostOptions, diagnostics: { evaluationId: evidence.evaluationId, partition, repetition } },
+    }))),
+  ))
+})
+
 it('rejects evaluator drift after dispatch without dropping metered use', async () => {
   const split=splitTaskCatalog(campaignCatalog,{seed:'evaluator-drift'})
   const adapter=evaluator(new Set())

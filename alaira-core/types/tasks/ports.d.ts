@@ -5,6 +5,7 @@
  */
 import type { TaskDefinition, TaskResult } from './types.ts';
 import type { ModelTokenCost } from './model-token-cost.ts';
+import type { PartitionName } from './partitions.ts';
 export type { ModelTokenCost } from './model-token-cost.ts';
 /**
  * Host width for task-scoped evaluation; deployments over this bound need a new resource policy.
@@ -59,6 +60,12 @@ export interface EvaluationRequestPort {
 export interface EvaluationAuthorityPort {
     readonly signal: AbortSignal;
     alive(): boolean;
+}
+/** Host diagnostics supplied as `options.diagnostics` for a campaign task. */
+export interface TaskEvaluationDiagnosticsContext {
+    readonly evaluationId: string | null;
+    readonly partition: PartitionName;
+    readonly repetition: number;
 }
 /** Content-free observations from a model host. Null means the host did not expose a usable value. */
 export interface ModelAttemptEvidence {
@@ -117,6 +124,8 @@ export interface TaskEvaluationResultPort {
 export interface TaskEvaluatorPort<D extends ModelDriverPort, R extends EvaluationRequestPort, O = unknown> {
     /** Trusted adapter promise: concurrent invocations have independent runtime sessions, authority, and receipts. */
     readonly concurrentSessionIsolation?: true;
+    /** The campaign can copy this evaluator's options and add per-task `diagnostics` to them. */
+    readonly acceptsEvaluationDiagnostics?: true;
     /** Stable digest of the evaluator's own behaviour; it enters every comparability check. */
     fingerprint(): string;
     evaluate(definition: TaskDefinition, driver: D, request: R, authority: EvaluationAuthorityPort, options?: O): Promise<TaskEvaluationResultPort>;

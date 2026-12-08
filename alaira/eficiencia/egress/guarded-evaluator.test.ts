@@ -1,17 +1,30 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createServer } from 'node:http'
-import { mkdtempSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { appendFileSync, mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import type { TurnClosureEvidence } from '../../../alaira-core/src/tasks/ports.ts'
+import { DshSdkEvaluationError } from '../../../alaira-core/src/hosts/dsh-sdk/evaluator.ts'
+import type { TaskEvaluationResultPort, TurnClosureEvidence } from '../../../alaira-core/src/tasks/ports.ts'
 import { EgressProxy } from './proxy.ts'
-import { EgressBlockedError, EgressRateLimitedError, GuardedTaskEvaluator, type AuditedEvaluator } from './guarded-evaluator.ts'
+import { EgressBlockedError, EgressRateLimitedError, GuardedTaskEvaluator, type AuditedEvaluator, type ClosureRow } from './guarded-evaluator.ts'
 import { DUMMY_KEY, loopbackRoutePatch } from '../round/environment.ts'
 import { startScriptedToolModel } from '../testing/scripted-model.mjs'
 
 const instructions = 'Sum the amounts in data/a.txt and answer as JSON.'
-const definition = { manifest: { id: 't1', modality: 'text', input: { instructions, fixtures: { 'data/a.txt': 'alpha 3\nbeta 4\n' } } } }
+const definition = { manifest: { id: 't1', version: 'v1', modality: 'text', input: { instructions, fixtures: { 'data/a.txt': 'alpha 3\nbeta 4\n' } } } }
+const cost = { unit: 'tokens', total: 10, modelCalls: 1, complete: true } as const
+const pass: TaskEvaluationResultPort = {
+  cost,
+  verification: { taskId: 't1', taskVersion: 'v1', manifestHash: 'manifest', inputHash: 'input', artifactHash: 'artifact',
+    evidenceKind: 'synthetic', baseline: false, status: 'pass', detail: null, checks: [], metric: null, metricValue: 1 },
+}
+const closure: TurnClosureEvidence = {
+  lastGeneration: { finishReason: 'stop', requestedTools: false, requestedToolCount: 0 },
+  turnEnd: { reason: 'completed', status: null },
+  artifactMessageIndex: 0, laterAssistantMessageOrGeneration: false,
+}
 const body = (extra: object[] = []) => JSON.stringify({ model: 'm', max_tokens: 4096, tools: [{ type: 'function', function: { name: 'read' } }],
   messages: [{ role: 'system', content: 'You are a coding agent.' }, { role: 'user', content: instructions }, ...extra] })
 
@@ -34,13 +47,16 @@ async function upstream(firstResponse?: { status: number; retryAfter?: number })
 }
 
 /** A stand-in for the audited DSH evaluator: it sends the given bodies to the endpoint it was bound to. */
-const fakeEvaluator = (endpoint: () => string, bodies: () => string[], result = { status: 'pass' }): AuditedEvaluator => ({
+const fakeEvaluator = (endpoint: () => string, bodies: () => string[], result = pass): AuditedEvaluator => ({
   fingerprint: () => 'fake',
   evaluate: async () => {
     for (const raw of bodies()) {
       const res = await fetch(endpoint() + '/chat/completions', { method: 'POST', body: raw })
       await res.text()
-      if (!res.ok) throw new Error('provider error ' + res.status)
+      if (!res.ok) {
+        const cause = new Error('provider error ' + res.status)
+        throw result.closure === undefined ? cause : new DshSdkEvaluationError(cause, result.cost, undefined, result.closure)
+      }
     }
     return result
   },
@@ -50,50 +66,60 @@ async function rig(liveBodies: string[], options: {
   provider?: Awaited<ReturnType<typeof upstream>>
   sleep?: (ms: number, signal?: AbortSignal) => Promise<void>
   closure?: TurnClosureEvidence
-  onClosure?: (task: string, closure: TurnClosureEvidence) => void
+  onClosure?: (row: ClosureRow) => void
+  requireClosureEvidence?: true
 } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'guarded-'))
   const standIn = await upstream(), provider = options.provider ?? await upstream()
   const captureProxy = await new EgressProxy({ upstream: standIn.url, key: 'loopback', log: join(dir, 'capture.jsonl'), mode: 'audit' }).start()
   const liveProxy = await new EgressProxy({ upstream: provider.url, key: 'real-key', log: join(dir, 'live.jsonl') }).start()
   let liveRuns = 0
-  const liveResult = { status: 'pass', ...(options.closure && { closure: options.closure }) }
+  const liveResult = { ...pass, ...(options.closure && { closure: options.closure }) }
   const waits: number[] = []
   const evaluator = new GuardedTaskEvaluator({
     capture: fakeEvaluator(() => captureProxy.url, () => [body()]),
     live: fakeEvaluator(() => liveProxy.url, () => { liveRuns++; return liveBodies }, liveResult),
     captureProxy, liveProxy, model: 'm', maxTokens: 4096, upstreamHost: 'provider.test', forbidden: { strings: ['real-key'], patterns: [] },
     ...(options.onClosure && { onClosure: options.onClosure }),
+    ...(options.requireClosureEvidence && { requireClosureEvidence: options.requireClosureEvidence }),
     sleep: async (ms, signal) => { waits.push(ms); await options.sleep?.(ms, signal) },
   })
-  return { evaluator, provider, standIn, liveResult, waits, get liveRuns() { return liveRuns },
+  return { dir, evaluator, provider, standIn, liveResult, waits, get liveRuns() { return liveRuns },
     close: () => { captureProxy.close(); liveProxy.close(); standIn.close(); provider.close() } }
 }
 
 test('a valid evaluation reaches the provider only through the gateway, after a loopback capture', async () => {
   const r = await rig([body(), body([{ role: 'assistant', content: 'checking' }])])
   try {
-    assert.deepEqual(await r.evaluator.evaluate(definition, {}, { maxTokens: 4096 }, {}), { status: 'pass' })
+    assert.strictEqual(await r.evaluator.evaluate(definition, {}, { maxTokens: 4096 }, {}), r.liveResult)
     assert.equal(r.standIn.requests.length, 1, 'one capture request to the loopback stand-in')
     assert.equal(r.provider.requests.length, 2, 'both live requests forwarded')
   } finally { r.close() }
 })
 
-test('passes through the live closure and reports it once to the diagnostics callback', async t => {
-  const closure: TurnClosureEvidence = {
-    lastGeneration: { finishReason: 'stop', requestedTools: false, requestedToolCount: 0 },
-    turnEnd: { reason: 'completed', status: null },
-    artifactMessageIndex: 0, laterAssistantMessageOrGeneration: false,
-  }
-  const rows: unknown[] = []
+test('writes content-free linkage for base and candidate live closures', async t => {
   const r = await rig([body([{ role: 'assistant', content: 'private model text' }])], {
-    closure, onClosure: (task, evidence) => rows.push({ task, closure: evidence }),
+    closure, onClosure: row => appendFileSync(path, JSON.stringify(row) + '\n'),
   })
   t.after(r.close)
-  const result = await r.evaluator.evaluate(definition, {}, { maxTokens: 4096 }, {})
-  assert.strictEqual(result, r.liveResult)
-  assert.strictEqual(result.closure, closure)
-  assert.deepEqual(rows, [{ task: 't1', closure }])
+  const path = join(r.dir, 'closures.jsonl')
+  const patches = ['private base patch', 'private candidate patch']
+  for (const [index, canonicalProfilePatch] of patches.entries()) {
+    const result = await r.evaluator.evaluate(definition, {}, { maxTokens: 4096 }, {}, {
+      canonicalProfilePatch, diagnostics: { evaluationId: `ev-${index}`, partition: 'heldOut', repetition: 2 },
+    })
+    assert.strictEqual(result, r.liveResult)
+    assert.strictEqual(result.closure, closure)
+  }
+  const rows = readFileSync(path, 'utf8').trimEnd().split('\n').map(line => JSON.parse(line) as ClosureRow)
+  assert.deepEqual(rows.map(({ at, ...row }) => {
+    assert.equal(new Date(at).toISOString(), at)
+    return row
+  }), patches.map((patch, index) => ({
+    task: 't1', taskVersion: 'v1', evaluationId: `ev-${index}`, partition: 'heldOut', repetition: 2,
+    profilePatchDigest: createHash('sha256').update(patch).digest('hex'), liveAttempt: 1, closure,
+  })))
+  assert.notEqual(rows[0]?.profilePatchDigest, rows[1]?.profilePatchDigest)
 })
 
 test('an out-of-scope request never reaches the provider and fails as an egress error, not a task result', async () => {
@@ -121,13 +147,45 @@ test('the guarded identity differs from the live evaluator alone', async () => {
 })
 
 test('a transient 429 retries the live evaluation with the same capture and returns the successful result', async t => {
-  const r = await rig([body()], { provider: await upstream({ status: 429, retryAfter: 301 }) })
+  const rows: ClosureRow[] = []
+  const r = await rig([body()], { provider: await upstream({ status: 429, retryAfter: 301 }), closure, onClosure: row => rows.push(row) })
   t.after(r.close)
   assert.strictEqual(await r.evaluator.evaluate(definition, {}, { maxTokens: 4096 }, {}), r.liveResult)
   assert.equal(r.liveRuns, 2)
   assert.equal(r.standIn.requests.length, 1)
   assert.deepEqual(r.provider.requests, [body(), body()])
   assert.deepEqual(r.waits, [300_000])
+  assert.deepEqual(rows.map(row => row.liveAttempt), [1, 2])
+  for (const row of rows) {
+    assert.equal(row.evaluationId, null)
+    assert.equal(row.partition, null)
+    assert.equal(row.repetition, null)
+  }
+})
+
+test('counts failed closure writes across live retries and still returns the successful result by default', async t => {
+  const r = await rig([body()], {
+    provider: await upstream({ status: 429 }), closure, onClosure: () => { throw new Error('writer failed') },
+  })
+  t.after(r.close)
+  assert.deepEqual(await r.evaluator.evaluate(definition, {}, {}, {}), {
+    ...r.liveResult, diagnostics: { closureWriteFailures: 2 },
+  })
+  assert.equal(r.liveRuns, 2)
+})
+
+test('strict closure evidence surfaces the write failure and retains the live cost', async t => {
+  const cause = new Error('writer failed')
+  const r = await rig([body()], { closure, onClosure: () => { throw cause }, requireClosureEvidence: true })
+  t.after(r.close)
+  await assert.rejects(r.evaluator.evaluate(definition, {}, {}, {}), error => {
+    assert.ok(error instanceof DshSdkEvaluationError)
+    assert.match(error.message, /could not record DSH turn closure/)
+    assert.equal((error.cause as Error).cause, cause)
+    assert.strictEqual(error.cost, cost)
+    return true
+  })
+  assert.equal(r.liveRuns, 1)
 })
 
 test('a persistent transient 429 throws after three retries with the default delay', async t => {
