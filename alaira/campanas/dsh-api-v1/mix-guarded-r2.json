@@ -24,8 +24,12 @@
     "candidateCount": 1,
     "tauPar": 1
   },
-  "gate": { "rho": 0.1 },
-  "events": { "jsonl": true },
+  "gate": {
+    "rho": 0.1
+  },
+  "events": {
+    "jsonl": true
+  },
   "run": {
     "goal": "Improve held-in accuracy on agent-v1-mix file-exploration tasks starting from the minimal harness profile",
     "catalogDirectory": "${ALAIRA_ROOT}/alaira-core/catalogs/agent-v1-mix",
@@ -43,6 +47,7 @@
       "kind": "openrouter",
       "model": "stealth/tinsel-alpha",
       "maxTokens": 4096
-    }
+    },
+    "outcomeProtocol": "v2"
   }
 }
