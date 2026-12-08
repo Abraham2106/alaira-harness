@@ -13,6 +13,8 @@ import { profileContains, ScriptedTaskEvaluator } from '../contracts/doubles.ts'
 import { ModelHarnessProfileStore } from '../../src/userland/profile-store.ts'
 import { parseEventLog, reconstructRounds } from '../../src/events/log.ts'
 import { REPORT_SECTIONS } from '../../src/events/report.ts'
+import { readRunManifest } from '../../src/events/manifest.ts'
+import { CampaignEvidenceStore } from '../../src/tasks/campaign-evidence.ts'
 
 function temp(): string {
   const dir = mkdtempSync(join(tmpdir(), 'alaira-launcher-'))
@@ -121,6 +123,53 @@ function runConfig(dir: string) {
     },
   })
 }
+
+it('binds outcome protocol to the run manifest and retains the raw parse error in v2 evidence', async () => {
+  const fixture = new ScriptedTaskEvaluator({ label: 'outcome-protocol', respond: () => ({ text: 'A final prose note' }) })
+  const evaluator: NonNullable<CampaignRunSeams['evaluator']> = {
+    fingerprint: () => fixture.fingerprint(),
+    async evaluate(...args) {
+      return { ...await fixture.evaluate(...args), executionComplete: true }
+    },
+  }
+  const prepare = (dir: string, outcomeProtocol?: string) => {
+    const base = parseLauncherConfig(JSON.stringify(runConfig(dir)))
+    return parseLauncherConfig(JSON.stringify({ ...base, run: { ...base.run, outcomeProtocol } }))
+  }
+  const v1Dir = temp()
+  const v2Dir = temp()
+  expect(() => prepare(v1Dir, 'v3')).toThrow('run.outcomeProtocol')
+  const v1 = await runCampaignFromConfig(prepare(v1Dir), { evaluator })
+  const v2 = await runCampaignFromConfig(prepare(v2Dir, 'v2'), { evaluator })
+  const v1Manifest = await readRunManifest(join(v1.campaignDir, 'manifest.json'))
+  const v2Manifest = await readRunManifest(join(v2.campaignDir, 'manifest.json'))
+  expect(v1Manifest?.plan.outcomeProtocol).toBeUndefined()
+  expect(v2Manifest?.plan.outcomeProtocol).toBe('v2')
+  expect(v1Manifest?.plan.planDigest).not.toBe(v2Manifest?.plan.planDigest)
+  expect(v1Manifest?.evaluator.fingerprint).toBe(evaluator.fingerprint())
+  expect(v1Manifest?.evaluator.fingerprint).not.toBe(v2Manifest?.evaluator.fingerprint)
+  await expect(runCampaignFromConfig(prepare(v1Dir, 'v2'), { evaluator })).rejects.toThrow('outcome protocol changed')
+  await expect(runCampaignFromConfig(prepare(v2Dir, 'v1'), { evaluator })).rejects.toThrow('outcome protocol changed')
+
+  const events = parseEventLog(readFileSync(v2.eventsPath, 'utf8'))
+  const evaluation = events.find(event => event.attributes.step === 'evaluate')
+  expect(evaluation?.attributes['comparison.planDigest']).toBe(v2Manifest?.plan.planDigest)
+  expect(evaluation?.attributes['comparison.evaluatorDigest']).toBe(v2Manifest?.evaluator.fingerprint)
+  const evaluationId = evaluation?.evaluationId
+  if (typeof evaluationId !== 'string') throw new Error('Missing baseline evaluation ID')
+  const evidence = new CampaignEvidenceStore(join(v2.campaignDir, 'evidence.sqlite'))
+  try {
+    const rows = evidence.read(evaluationId)
+    expect(rows.length).toBeGreaterThan(0)
+    for (const row of rows) {
+      expect(row.status).toBe('fail')
+      expect(row.invalidAnswer).toMatchObject({
+        reason: 'invalid-answer', rawVerification: { status: 'error', checks: [{ id: 'json.parse', status: 'error' }] },
+      })
+      expect(row.invalidAnswer?.rawVerification.artifactHash).toMatch(/^[a-f0-9]{64}$/)
+    }
+  } finally { evidence.close() }
+})
 
 it('alaira run (bin, SDK evaluator) rejects the fixing candidate when R2 audit coverage is unavailable', async () => {
   const dir = temp()

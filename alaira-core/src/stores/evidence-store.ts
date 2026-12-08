@@ -4,13 +4,19 @@
  */
 import type { CampaignEvidenceKey, CampaignEvidenceRow } from '../tasks/campaign-evidence.ts'
 import type { ModelTokenCost, TaskPolicyAudit } from '../tasks/ports.ts'
-import type { TaskStatus } from '../tasks/types.ts'
+import type { TaskResult, TaskStatus } from '../tasks/types.ts'
+
+export interface InvalidAnswerEvidence {
+  readonly reason: 'invalid-answer'
+  readonly rawVerification: TaskResult
+}
 
 export interface EvidenceSettlement {
   readonly status: TaskStatus | null
   readonly cost: ModelTokenCost
   readonly usage?: { readonly inputTokens: number, readonly outputTokens: number }
   readonly policyAudit?: TaskPolicyAudit
+  readonly invalidAnswer?: InvalidAnswerEvidence
   readonly failed?: boolean
 }
 

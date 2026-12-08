@@ -10,8 +10,8 @@ import { createHostMarkCredential, issueVerificationMark } from '../../src/ledge
 import type { GateConfig } from '../../src/gate/gate.ts'
 import { initFixtureGitRepo, ProposerAdapterError } from '../../src/proposer/index.ts'
 import type { ProposerCandidate, ProposerSession } from '../../src/proposer/contracts.ts'
-import { CampaignEvaluationError, type CampaignKernelResult } from '../../src/tasks/campaign-evaluator.ts'
-import { assertProposerPartitionBoundary, PartitionSuiteError } from '../../src/tasks/partitions.ts'
+import { CampaignEvaluationError, CampaignEvaluator, type CampaignKernelResult } from '../../src/tasks/campaign-evaluator.ts'
+import { assertProposerPartitionBoundary, PartitionSuiteError, splitTaskCatalog } from '../../src/tasks/partitions.ts'
 import {
   ActiveHarnessPointer,
   ModelHarnessProfileStore,
@@ -40,6 +40,8 @@ import { parseEventLog, reconstructRounds } from '../../src/events/log.ts'
 import { renderCampaignReport, REPORT_SECTIONS } from '../../src/events/report.ts'
 import { mineFailures } from '../../src/proposer/miner.ts'
 import { MemoryEvidence } from '../contracts/doubles.ts'
+import { campaignCatalog } from '../fixtures/eval-tasks.ts'
+import { evaluateTask } from '../../src/tasks/runner.ts'
 
 const zero = '0'.repeat(64)
 
@@ -436,6 +438,50 @@ it.each([false, true])('requires baseline audit before proposing unless R2 is ex
     expect(deps.journal.readSteps().find(row => row.step === 'campaign_stop')?.payload)
       .toMatchObject({ reason: 'baseline_incomplete', detail: 'audit-observation-missing' })
     expect(getMarks(deps.ledger)).toHaveLength(0)
+  }
+})
+
+it.each(['v1', 'v2'] as const)('handles an audited all-prose baseline under %s', async outcomeProtocol => {
+  const root = await ownedTemp('alaira-baseline-prose-')
+  const deps = await fixtureDeps({
+    enabled: true, candidateCount: 1, tauPar: 1, maxRounds: 1, campaignId: 'prose-baseline',
+    scriptedRound: () => [], journalPath: join(root, 'journal.sqlite'), ledgerPath: join(root, 'ledger.sqlite'), gitRoot: root,
+  })
+  const campaign = new CampaignEvaluator(campaignCatalog, {
+    fingerprint: () => zero,
+    async evaluate(definition) {
+      return {
+        cost: { unit: 'tokens', total: 10, complete: true, modelCalls: 1 },
+        executionComplete: true, policyAudit: { state: 'complete', violations: 0 },
+        verification: await evaluateTask(definition, { text: 'A final prose note' }),
+      }
+    },
+  }, { read: async () => [] }, {
+    split: splitTaskCatalog(campaignCatalog, { seed: 'prose-kernel' }),
+    repetitions: 1, requireTaskPolicyAudit: true, outcomeProtocol,
+  })
+  const baseline = await campaign.evaluateHeldPartitions({
+    metadata: { apiVersion: 1, id: 'fixture', kind: 'model', tools: 'declarative', implementation: { name: 'fixture', version: '1' } },
+  }, { provider: 'fixture', model: 'model' }, { signal: new AbortController().signal, alive: () => true })
+  let proposals = 0
+  const result = await runSelfImprovingCampaign({
+    ...deps, gateConfig: { rho: deps.config.rho, r2AuditCoverage: 'required' },
+    hooks: { ...deps.hooks, evaluateBaseline: async () => baseline },
+    createProposer: (...args) => {
+      proposals++
+      expect(args[1].heldIn.failureTraces?.every(trace => trace.status === 'fail' && trace.reason === 'invalid-answer')).toBe(true)
+      return deps.createProposer(...args)
+    },
+  })
+  expect(proposals).toBe(outcomeProtocol === 'v2' ? 1 : 0)
+  if (outcomeProtocol === 'v1') {
+    expect(result.stopReason).toBe('baseline_incomplete')
+    expect(deps.journal.readSteps().find(row => row.step === 'campaign_stop')?.payload).toMatchObject({
+      reason: 'baseline_incomplete', detail: 'outcome-error', observations: { auditCovered: true },
+    })
+  } else {
+    expect(result.roundsCompleted).toBe(1)
+    expect(deps.journal.readSteps().find(row => row.step === 'evidence')?.payload.groups).toBeGreaterThan(0)
   }
 })
 

@@ -1,4 +1,5 @@
 /** CampaignEvaluator against a scripted evaluator port: no model, no agent runtime, no host package. */
+import { fileURLToPath } from 'node:url'
 import { campaignCatalog } from '../fixtures/eval-tasks.ts'
 import { expect, it } from '../harness.ts'
 import { splitTaskCatalog, verifiedTaskPartitionSplit } from '../../src/tasks/partitions.ts'
@@ -15,6 +16,8 @@ import type {
   TaskEvaluatorPort,
 } from '../../src/tasks/ports.ts'
 import type { TaskDefinition } from '../../src/tasks/types.ts'
+import { evaluateTask } from '../../src/tasks/runner.ts'
+import { evaluateTaskInVerifierChild } from '../../src/tasks/verifier-child-runner.ts'
 
 const audit = { read: async () => [] }
 const authority = () => ({ signal: new AbortController().signal, alive: () => true })
@@ -71,6 +74,79 @@ it('keeps comparability across evaluator runs and breaks it when the plan or mod
   expect(areCampaignsComparable(base, await run(request, driver({ digest: 'a'.repeat(64) })))).toBe(true)
   expect(areCampaignsComparable(base, await run({ ...request, maxTokens: 512 }, driver({ digest: 'a'.repeat(64) })))).toBe(false)
   expect(areCampaignsComparable(base, await run(request, driver({ digest: 'b'.repeat(64) })))).toBe(false)
+})
+
+it.each([
+  ['correct JSON', '{"status":"ok"}', 'pass', 'pass'],
+  ['wrong JSON value', '{"status":"pending"}', 'fail', 'fail'],
+  ['final prose', 'I checked the file and the status is OK.', 'error', 'invalid'],
+  ['verifier crash', null, 'error', 'error'],
+] as const)('reports %s under both outcome protocols', async ([, text, raw, outcome]) => {
+  const split = splitTaskCatalog(campaignCatalog, { seed: 'outcome-protocol' })
+  const scripted: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort> = {
+    fingerprint: () => 'scripted-evaluator-v1',
+    async evaluate(definition) {
+      const verification = text === null
+        ? await evaluateTaskInVerifierChild(definition, { mode: 'exit-error' }, {
+          childModule: fileURLToPath(new URL('./fixtures/verifier-lifecycle.mjs', import.meta.url)),
+        })
+        : await evaluateTask(definition, { text })
+      expect(verification.status).toBe(raw)
+      if (text === null) expect(verification.detail).toContain('code 7')
+      return { cost: cost(10), verification, executionComplete: true, policyAudit: { state: 'complete', violations: 0 } }
+    },
+  }
+  const run = (outcomeProtocol?: 'v1' | 'v2') =>
+    new CampaignEvaluator(campaignCatalog, scripted, audit, {
+      split, repetitions: 1, requireTaskPolicyAudit: true, ...(outcomeProtocol && { outcomeProtocol }),
+    }).evaluateHeldPartitions(driver(), request, authority())
+  const v1 = await run()
+  const v2 = await run('v2')
+  const required = v1.executions.required
+  for (const [protocol, result] of [['v1', v1], ['v2', v2]] as const) {
+    const status = protocol === 'v2' && outcome === 'invalid' ? 'fail' : raw
+    expect(result.executions.completed).toBe(status === 'error' ? 0 : required)
+    expect(result.policyAuditComplete).toBe(status !== 'error')
+    expect(result.observations).toMatchObject({
+      executionComplete: required, answerOutcome: { [outcome]: required }, auditCovered: true,
+    })
+    expect(result.heldIn.metrics.meanP).toBe(status === 'pass' ? 1 : 0)
+    if (status !== 'pass') expect(result.heldIn.failureTraces?.[0]?.status).toBe(status)
+  }
+  if (outcome === 'invalid') {
+    expect(v1.heldIn.failureTraces?.[0]?.reason).toBeUndefined()
+    expect(v2.heldIn.failureTraces?.[0]?.reason).toBe('invalid-answer')
+    expect((await run('v1')).comparison).toEqual(v1.comparison)
+    expect(v1.comparison.planDigest).not.toBe(v2.comparison.planDigest)
+    expect(v1.comparison.evaluatorDigest).not.toBe(v2.comparison.evaluatorDigest)
+    expect(areCampaignsComparable(v1, v2)).toBe(false)
+  }
+})
+
+it('only reclassifies a sole parse error with an intact artifact and a confirmed final closure', async () => {
+  const split = splitTaskCatalog(campaignCatalog, { seed: 'outcome-closure' })
+  for (const mode of ['stop', 'unknown', 'interrupted', 'max-tokens', 'no-artifact', 'other-check'] as const) {
+    const scripted: TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort> = {
+      fingerprint: () => 'scripted-closure',
+      async evaluate(definition) {
+        const raw = await evaluateTask(definition, { text: 'A prose answer' })
+        const verification = mode === 'no-artifact' ? { ...raw, artifactHash: null }
+          : mode === 'other-check' ? { ...raw, checks: [...raw.checks, { id: 'other', status: 'fail' as const, detail: null }] }
+          : raw
+        const metering = { retriesStarted: 0, retryEvents: 0, attempts: [{
+          state: mode === 'interrupted' ? 'interrupted' as const : 'committed' as const,
+          finishReason: mode === 'unknown' ? null : mode === 'max-tokens' ? 'max-tokens' as const : 'stop' as const,
+          turn: 1, step: 1, generationId: null, uncachedInputTokens: null, outputTokens: null,
+          cacheReadTokens: null, cacheWriteTokens: null, reportedTotalTokens: null,
+        }] }
+        return { verification, metering, cost: cost(10) }
+      },
+    }
+    const result = await new CampaignEvaluator(campaignCatalog, scripted, audit, { split, repetitions: 1, outcomeProtocol: 'v2' })
+      .evaluateHeldPartitions(driver(), request, authority())
+    expect(result.executions.completed).toBe(mode === 'stop' ? result.executions.required : 0)
+    expect(result.heldIn.failureTraces?.[0]?.reason).toBe(mode === 'stop' ? 'invalid-answer' : undefined)
+  }
 })
 
 it('turns an evaluator failure into an interruption that keeps the consumed cost', async () => {

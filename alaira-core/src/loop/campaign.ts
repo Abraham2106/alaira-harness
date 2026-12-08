@@ -549,6 +549,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
       metrics: { heldIn: baseline.heldIn.metrics, heldOut: baseline.heldOut.metrics },
       seeds: baseline.seeds, executions: baseline.executions,
       ...(baseline.policyAuditComplete === undefined ? {} : { policyAuditComplete: baseline.policyAuditComplete }),
+      ...(baseline.observations === undefined ? {} : { observations: baseline.observations }),
       ...(baseline.profileDigest === undefined ? {} : { profileDigest: baseline.profileDigest }),
     })
     if (baselineCostStop !== undefined) return stopForCost(roundNumber, baselineCostStop)
@@ -559,7 +560,8 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     if (!areRequiredExecutionsComplete(baseline.executions) || baselineAuditMissing) {
       deps.journal.appendStep(deps.campaignId, roundNumber, 'campaign_stop', {
         reason: 'baseline_incomplete', executions: baseline.executions,
-        ...(baselineAuditMissing ? { detail: 'audit-observation-missing' } : {}),
+        detail: baselineAuditMissing && baseline.observations?.auditCovered !== true ? 'audit-observation-missing' : 'outcome-error',
+        ...(baseline.observations === undefined ? {} : { observations: baseline.observations }),
         seeds: baseline.seeds,
         ...(baseline.profileDigest === undefined ? {} : { profileDigest: baseline.profileDigest }),
       })
@@ -685,6 +687,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         ...(candidateEval.evaluationId === undefined ? {} : { evaluationId: candidateEval.evaluationId }),
         metrics: { heldIn: candidateEval.heldIn.metrics, heldOut: candidateEval.heldOut.metrics },
         ...(candidateEval.policyAuditComplete === undefined ? {} : { policyAuditComplete: candidateEval.policyAuditComplete }),
+        ...(candidateEval.observations === undefined ? {} : { observations: candidateEval.observations }),
         comparison: candidateEval.comparison,
         candidateId,
         executions: candidateEval.executions,
@@ -805,6 +808,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
       mergeEval = result
       deps.journal.appendStep(deps.campaignId, roundNumber, 'merge_evaluate', {
         cost: result.cost, comparison: result.comparison, executions: result.executions,
+        ...(result.observations === undefined ? {} : { observations: result.observations }),
         ...(result.evaluationId === undefined ? {} : { evaluationId: result.evaluationId }),
         metrics: { heldIn: result.heldIn.metrics, heldOut: result.heldOut.metrics },
         ...(result.profileDigest === undefined ? {} : { profileDigest: result.profileDigest }),

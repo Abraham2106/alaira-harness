@@ -38,6 +38,7 @@ export interface HeldInFailureTrace {
     readonly taskVersion: string;
     readonly repetition: number;
     readonly status: TaskStatus;
+    readonly reason?: 'invalid-answer';
     readonly detail: string | null;
     readonly checks: readonly {
         readonly id: string;
@@ -56,6 +57,15 @@ export interface CampaignExecutionCounts {
     readonly withinLimits: number;
     readonly errorOrUnsupported: number;
 }
+export interface CampaignOutcomeObservations {
+    /** Tasks with an observed normal final response closure. */
+    readonly executionComplete: number;
+    /** Answer categories before the selected protocol decides which outcomes count toward the gate. */
+    readonly answerOutcome: Readonly<Record<'pass' | 'fail' | 'invalid' | 'error', number>>;
+    /** All planned tasks supplied complete, valid scoped policy receipts. */
+    readonly auditCovered: boolean;
+}
+export type CampaignOutcomeProtocol = 'v1' | 'v2';
 /** Content-free progress when a held partition evaluation throws before producing its full result. */
 export interface CampaignEvaluationInterruption {
     readonly partition: PartitionName;
@@ -66,8 +76,9 @@ export interface CampaignEvaluationInterruption {
 export interface CampaignKernelResult {
     /** Host-only reference to durable per-task observations; omitted for unrecorded standalone evaluations. */
     readonly evaluationId?: string;
-    /** True only when every planned task returned a complete, valid policy observation in audit mode. */
+    /** Scoped audit and eligible outcomes for every planned task, as required by the gate. */
     readonly policyAuditComplete?: boolean;
+    readonly observations?: CampaignOutcomeObservations;
     readonly cost: ModelTokenCost;
     /** Actual evaluation plan, model route and evaluator identity; excludes mutable harness prompts. */
     readonly comparison: CampaignComparisonIdentity;
@@ -107,6 +118,7 @@ export interface ProposerCampaignView {
     };
 }
 export interface CampaignEvaluatorOptions {
+    readonly outcomeProtocol?: CampaignOutcomeProtocol;
     /** Use the scoped per-task policy receipts from a trusted evaluator instead of the legacy audit reader. */
     readonly requireTaskPolicyAudit?: true;
     /** Host opt-in for isolated per-task policy receipts with durable settlement; defaults to one. */
@@ -135,7 +147,8 @@ export declare function driverFingerprint(driver: ModelDriverPort): string;
 export declare function driverVersionLabel(driver: ModelDriverPort): string;
 /** Wraps {@link TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort>} with r repetitions, driver pinning and visibility projections. */
 /** Digest of everything that fixes the evaluation plan; equal plans are comparable. Used by run manifests too. */
-export declare function campaignPlanDigest(catalogHash: string, splitsHash: string, repetitions: number, request: EvaluationRequestPort): string;
+export declare function campaignPlanDigest(catalogHash: string, splitsHash: string, repetitions: number, request: EvaluationRequestPort, outcomeProtocol?: CampaignOutcomeProtocol): string;
+export declare function campaignEvaluatorDigest(fingerprint: string, outcomeProtocol?: CampaignOutcomeProtocol): string;
 export declare class CampaignEvaluator {
     private readonly catalog;
     private readonly evaluator;

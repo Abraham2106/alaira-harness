@@ -57,6 +57,7 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
         harnessProfile: string;
         baseProfileDirectory: string;
         maxTokens?: number;
+        outcomeProtocol?: "v1" | "v2";
     };
     events?: {
         jsonl: boolean;

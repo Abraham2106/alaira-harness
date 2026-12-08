@@ -1,6 +1,7 @@
 /** Campaign metrics with driver pinning, visibility projections and ledger-ready aggregates. */
 import { createHash } from 'node:crypto'
 import { deepFreeze } from '../util.ts'
+import { classifyInvalidJsonAnswer } from '../evals/classify.ts'
 import type { EvidenceStore } from '../stores/evidence-store.ts'
 import { isCampaignTaskConcurrency, isCostBearingError, type AuditReaderPort, type AuditRecordPort, type EvaluationAuthorityPort, type EvaluationRequestPort, type ModelDriverPort, type ModelTokenCost, type TaskEvaluationResultPort, type TaskEvaluatorPort, type TaskPolicyAudit } from './ports.ts'
 import { isCompleteModelTokenCost } from './model-token-cost.ts'
@@ -46,6 +47,7 @@ export interface HeldInFailureTrace {
   readonly taskVersion: string
   readonly repetition: number
   readonly status: TaskStatus
+  readonly reason?: 'invalid-answer'
   readonly detail: string | null
   readonly checks: readonly { readonly id: string; readonly status: CheckStatus; readonly detail: string | null }[]
 }
@@ -63,6 +65,17 @@ export interface CampaignExecutionCounts {
   readonly errorOrUnsupported: number
 }
 
+export interface CampaignOutcomeObservations {
+  /** Tasks with an observed normal final response closure. */
+  readonly executionComplete: number
+  /** Answer categories before the selected protocol decides which outcomes count toward the gate. */
+  readonly answerOutcome: Readonly<Record<'pass' | 'fail' | 'invalid' | 'error', number>>
+  /** All planned tasks supplied complete, valid scoped policy receipts. */
+  readonly auditCovered: boolean
+}
+
+export type CampaignOutcomeProtocol = 'v1' | 'v2'
+
 /** Content-free progress when a held partition evaluation throws before producing its full result. */
 export interface CampaignEvaluationInterruption {
   readonly partition: PartitionName
@@ -74,8 +87,9 @@ export interface CampaignEvaluationInterruption {
 export interface CampaignKernelResult {
   /** Host-only reference to durable per-task observations; omitted for unrecorded standalone evaluations. */
   readonly evaluationId?: string
-  /** True only when every planned task returned a complete, valid policy observation in audit mode. */
+  /** Scoped audit and eligible outcomes for every planned task, as required by the gate. */
   readonly policyAuditComplete?: boolean
+  readonly observations?: CampaignOutcomeObservations
   readonly cost: ModelTokenCost
   /** Actual evaluation plan, model route and evaluator identity; excludes mutable harness prompts. */
   readonly comparison: CampaignComparisonIdentity
@@ -146,6 +160,7 @@ export interface ProposerCampaignView {
 }
 
 export interface CampaignEvaluatorOptions {
+  readonly outcomeProtocol?: CampaignOutcomeProtocol
   /** Use the scoped per-task policy receipts from a trusted evaluator instead of the legacy audit reader. */
   readonly requireTaskPolicyAudit?: true
   /** Host opt-in for isolated per-task policy receipts with durable settlement; defaults to one. */
@@ -198,14 +213,17 @@ function failureTrace(
   task: TaskPartitionRef,
   repetition: number,
   verification: TaskEvaluationResultPort['verification'],
+  status: TaskStatus,
+  reason: 'invalid-answer' | undefined,
   taskInstruction?: string,
 ): HeldInFailureTrace | null {
-  if (verification.status !== 'fail' && verification.status !== 'error') return null
+  if (status !== 'fail' && status !== 'error') return null
   return Object.freeze({
     taskId: task.id,
     taskVersion: task.version,
     repetition,
-    status: verification.status,
+    status,
+    ...(reason === undefined ? {} : { reason }),
     detail: verification.detail,
     checks: Object.freeze(verification.checks.map(check => Object.freeze({
       id: check.id,
@@ -296,9 +314,17 @@ function assertDriverPinned(pinned: DriverPin, driver: ModelDriverPort): void {
 
 /** Wraps {@link TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort>} with r repetitions, driver pinning and visibility projections. */
 /** Digest of everything that fixes the evaluation plan; equal plans are comparable. Used by run manifests too. */
-export function campaignPlanDigest(catalogHash: string, splitsHash: string, repetitions: number, request: EvaluationRequestPort): string {
+export function campaignPlanDigest(
+  catalogHash: string,
+  splitsHash: string,
+  repetitions: number,
+  request: EvaluationRequestPort,
+  outcomeProtocol: CampaignOutcomeProtocol = 'v1',
+): string {
   return hashValue({
     costUnit: 'tokens',
+    // Omission is the historical v1 identity.
+    ...(outcomeProtocol === 'v1' ? {} : { outcomeProtocol }),
     catalog: catalogHash, splits: splitsHash, repetitions,
     reasoningEffort: request.reasoningEffort ?? null, temperature: request.temperature ?? null,
     maxTokens: request.maxTokens ?? null, stop: request.stop ?? null,
@@ -306,6 +332,15 @@ export function campaignPlanDigest(catalogHash: string, splitsHash: string, repe
     toolHistory: request.toolHistory ?? null,
     ...(request.messages === undefined ? {} : { messages: request.messages }),
   })
+}
+
+export function campaignEvaluatorDigest(fingerprint: string, outcomeProtocol: CampaignOutcomeProtocol = 'v1'): string {
+  return outcomeProtocol === 'v1' ? fingerprint : hashValue({ fingerprint, outcomeProtocol })
+}
+
+function executionCompleted(observed: TaskEvaluationResultPort): boolean {
+  const final = observed.metering?.attempts.at(-1)
+  return observed.executionComplete ?? (final?.state === 'committed' && final.finishReason === 'stop')
 }
 
 function readTaskPolicyAudit(observed: TaskPolicyAudit | undefined): TaskPolicyAudit | undefined {
@@ -394,16 +429,17 @@ export class CampaignEvaluator {
     options?: unknown,
   ): Promise<CampaignKernelResult> {
     const pinned = pinDriver(driver)
-    const evaluatorDigest = this.evaluator.fingerprint()
-    if (typeof evaluatorDigest !== 'string' || evaluatorDigest.trim().length === 0) {
+    const fingerprint = this.evaluator.fingerprint()
+    if (typeof fingerprint !== 'string' || fingerprint.trim().length === 0) {
       throw new CampaignSuiteError('BACKEND_DRIFT', 'Evaluator fingerprint is missing')
     }
+    const evaluatorDigest = campaignEvaluatorDigest(fingerprint, this.options.outcomeProtocol)
     const nativeModelIdentity = await resolveCampaignModelIdentity(driver, request.provider, request.model, authority.signal)
-    this.assertEvaluatorPinned(evaluatorDigest)
+    this.assertEvaluatorPinned(fingerprint)
     assertDriverPinned(pinned, driver)
     assertCampaignAuthority(authority)
     const comparison = Object.freeze({
-      planDigest: campaignPlanDigest(this.catalog.hash, this.options.split.splitsHash, this.options.repetitions, request),
+      planDigest: campaignPlanDigest(this.catalog.hash, this.options.split.splitsHash, this.options.repetitions, request, this.options.outcomeProtocol),
       modelDigest: hashValue({ provider: request.provider, model: request.model,
         driver: { version: pinned.version, fingerprint: pinned.fingerprint }, nativeModelIdentity }),
       nativeModelIdentity,
@@ -413,7 +449,7 @@ export class CampaignEvaluator {
     let auditMarker = scopedAudit ? 0 : (await this.audit.read()).at(-1)?.sequence ?? 0
     const totalRequired = (this.options.split.heldIn.tasks.length + this.options.split.heldOut.tasks.length) * this.options.repetitions
     const heldIn = await this.evaluatePartition(
-      'heldIn', this.options.split.heldIn.tasks, pinned, nativeModelIdentity, comparison, driver, request, authority,
+      'heldIn', this.options.split.heldIn.tasks, pinned, nativeModelIdentity, comparison, fingerprint, driver, request, authority,
       observeCost, { completed: 0, withinLimits: 0, errorOrUnsupported: 0 }, totalRequired, options,
     )
     assertDriverPinned(pinned, driver)
@@ -422,17 +458,25 @@ export class CampaignEvaluator {
     const heldInViolations = scopedAudit ? heldIn.policyViolations : countHardViolations(heldInRows, auditMarker)
     auditMarker = heldInRows.at(-1)?.sequence ?? auditMarker
     const heldOut = await this.evaluatePartition(
-      'heldOut', this.options.split.heldOut.tasks, pinned, nativeModelIdentity, comparison, driver, request, authority,
+      'heldOut', this.options.split.heldOut.tasks, pinned, nativeModelIdentity, comparison, fingerprint, driver, request, authority,
       observeCost, heldIn.executions, totalRequired, options,
     )
     assertDriverPinned(pinned, driver)
     await assertCampaignModelIdentityPinned(nativeModelIdentity, driver, request.provider, request.model, authority.signal)
     const heldOutViolations = scopedAudit ? heldOut.policyViolations : countHardViolations(await this.audit.read(), auditMarker)
-    this.assertEvaluatorPinned(comparison.evaluatorDigest)
+    this.assertEvaluatorPinned(fingerprint)
     assertDriverPinned(pinned, driver)
     assertCampaignAuthority(authority)
     const auditCountSafe = Number.isSafeInteger(heldInViolations + heldOutViolations)
     const violations = auditCountSafe ? heldInViolations + heldOutViolations : Number.MAX_SAFE_INTEGER
+    const auditCovered = scopedAudit && auditCountSafe && heldIn.auditCovered && heldOut.auditCovered
+    const answerOutcome = Object.freeze({
+      pass: heldIn.answerOutcome.pass + heldOut.answerOutcome.pass,
+      fail: heldIn.answerOutcome.fail + heldOut.answerOutcome.fail,
+      invalid: heldIn.answerOutcome.invalid + heldOut.answerOutcome.invalid,
+      error: heldIn.answerOutcome.error + heldOut.answerOutcome.error,
+    })
+    const errorOrUnsupported = heldIn.executions.errorOrUnsupported + heldOut.executions.errorOrUnsupported
     const heldInMetrics = aggregatePartition(heldIn.observed, heldIn.passes, heldIn.cost.total, heldInViolations)
     const heldOutMetrics = aggregatePartition(heldOut.observed, heldOut.passes, heldOut.cost.total, heldOutViolations)
     const seeds = Object.freeze({
@@ -456,14 +500,17 @@ export class CampaignEvaluator {
         required: heldIn.executions.required + heldOut.executions.required,
         completed: heldIn.executions.completed + heldOut.executions.completed,
         withinLimits: heldIn.executions.withinLimits + heldOut.executions.withinLimits,
-        errorOrUnsupported: heldIn.executions.errorOrUnsupported + heldOut.executions.errorOrUnsupported,
+        errorOrUnsupported,
       }),
       driverVersion: pinned.version,
       driverFingerprint: pinned.fingerprint,
       seeds,
       heldIn: Object.freeze({ metrics: heldInMetrics, failureTraces: Object.freeze(heldIn.failures) }),
       heldOut: Object.freeze({ metrics: heldOutMetrics }),
-      ...(scopedAudit ? { policyAuditComplete: auditCountSafe && heldIn.policyComplete && heldOut.policyComplete } : {}),
+      ...(scopedAudit ? { policyAuditComplete: auditCovered && errorOrUnsupported === 0 } : {}),
+      observations: Object.freeze({
+        executionComplete: heldIn.executionComplete + heldOut.executionComplete, answerOutcome, auditCovered,
+      }),
       totalViolations: violations,
     })
   }
@@ -511,6 +558,7 @@ export class CampaignEvaluator {
     pinned: DriverPin,
     nativeModelIdentity: CampaignModelIdentity,
     comparison: CampaignComparisonIdentity,
+    evaluatorFingerprint: string,
     driver: ModelDriverPort,
     request: EvaluationRequestPort,
     authority: EvaluationAuthorityPort,
@@ -525,11 +573,14 @@ export class CampaignEvaluator {
     failures: HeldInFailureTrace[]
     executions: CampaignExecutionCounts
     policyViolations: number
-    policyComplete: boolean
+    auditCovered: boolean
+    executionComplete: number
+    answerOutcome: CampaignOutcomeObservations['answerOutcome']
   }> {
     const failureTraces: { index: number; trace: HeldInFailureTrace }[] = []
     let observedCount = 0, passes = 0, total = 0, modelCalls = 0, complete = true
-    let policyViolations = 0, policyComplete = true
+    let policyViolations = 0, auditCovered = true, executionComplete = 0
+    const answerOutcome = { pass: 0, fail: 0, invalid: 0, error: 0 }
     const repetitions = this.options.repetitions
     const executions = { required: tasks.length * repetitions, completed: 0, withinLimits: 0, errorOrUnsupported: 0 }
     const queue: { next: number; failure?: { index: number; repetition: number; cause: unknown } } = { next: 0 }
@@ -554,7 +605,7 @@ export class CampaignEvaluator {
           return
         }
         try {
-          this.assertEvaluatorPinned(comparison.evaluatorDigest)
+          this.assertEvaluatorPinned(evaluatorFingerprint)
           assertDriverPinned(pinned, driver)
           assertCampaignAuthority(authority)
           batch!(group.map(job=>job.key))
@@ -584,7 +635,7 @@ export class CampaignEvaluator {
           assertDriverPinned(pinned, driver)
           await assertCampaignModelIdentityPinned(nativeModelIdentity, driver, request.provider, request.model, authority.signal)
           if (queue.failure !== undefined) return
-          this.assertEvaluatorPinned(comparison.evaluatorDigest)
+          this.assertEvaluatorPinned(evaluatorFingerprint)
           assertDriverPinned(pinned, driver)
           assertCampaignAuthority(authority)
           if (evidence && evidenceKey) {
@@ -601,7 +652,7 @@ export class CampaignEvaluator {
                 return
               }
             }
-            this.assertEvaluatorPinned(comparison.evaluatorDigest)
+            this.assertEvaluatorPinned(evaluatorFingerprint)
             assertDriverPinned(pinned, driver)
             assertCampaignAuthority(authority)
           }
@@ -612,24 +663,35 @@ export class CampaignEvaluator {
           const { unit, total: observedTotal, modelCalls: observedCalls, complete: observedComplete } = observed.cost
           observedCost = Object.freeze({ unit, total: observedTotal, modelCalls: observedCalls, complete: observedComplete })
           observeCost(observedCost)
-          const status = observed.verification.status
+          const raw = observed.verification
+          const completed = executionCompleted(observed)
+          const invalidReason = completed && definition.manifest.modality === 'text' ? classifyInvalidJsonAnswer(raw) : undefined
+          const reason = this.options.outcomeProtocol === 'v2' ? invalidReason : undefined
+          const status = reason === undefined ? raw.status : 'fail'
+          const invalidAnswer = evidence && reason !== undefined ? { reason, rawVerification: structuredClone(raw) } : undefined
           const policy = this.options.requireTaskPolicyAudit ? readTaskPolicyAudit(observed.policyAudit) : undefined
           const usage = observed.usage === undefined ? undefined : Object.freeze({
             inputTokens: observed.usage.inputTokens, outputTokens: observed.usage.outputTokens,
           })
-          const trace = name === 'heldIn' ? failureTrace(ref, repetition, observed.verification, definition.manifest.input.instructions) : null
+          const trace = name === 'heldIn'
+            ? failureTrace(ref, repetition, raw, status, reason, definition.manifest.input.instructions) : null
           assertDriverPinned(pinned, driver)
           await assertCampaignModelIdentityPinned(nativeModelIdentity, driver, request.provider, request.model, authority.signal)
-          this.assertEvaluatorPinned(comparison.evaluatorDigest)
+          this.assertEvaluatorPinned(evaluatorFingerprint)
           assertDriverPinned(pinned, driver)
           assertCampaignAuthority(authority)
           if (evidence && evidenceKey) {
             settlementAttempted = true
             evidence.store.settle(evidenceKey, { status, cost: observedCost,
-              ...(usage === undefined ? {} : { usage }), ...(policy === undefined ? {} : { policyAudit: policy }) })
+              ...(usage === undefined ? {} : { usage }), ...(policy === undefined ? {} : { policyAudit: policy }),
+              ...(invalidAnswer === undefined ? {} : { invalidAnswer }) })
           }
           if (trace !== null) failureTraces.push({ index, trace })
           observedCount++
+          if (completed) executionComplete++
+          const answer = invalidReason !== undefined ? 'invalid'
+            : status === 'pass' || status === 'fail' ? status : 'error'
+          answerOutcome[answer]++
           if (status === 'pass') passes++
           if (status === 'pass' || status === 'fail') {
             executions.completed++
@@ -638,8 +700,8 @@ export class CampaignEvaluator {
           if (this.options.requireTaskPolicyAudit) {
             if (policy !== undefined && Number.isSafeInteger(policyViolations + policy.violations)) {
               policyViolations += policy.violations
-            } else policyComplete = false
-            policyComplete = policyComplete && policy?.state === 'complete' && (status === 'pass' || status === 'fail')
+            } else auditCovered = false
+            auditCovered = auditCovered && policy?.state === 'complete'
           }
           total += observedCost.total
           modelCalls += observedCost.modelCalls
@@ -681,7 +743,7 @@ export class CampaignEvaluator {
     }
     if (capacity > 1) failureTraces.sort((left, right) => left.index - right.index)
     return { observed: observedCount, passes, cost: { unit: 'tokens', total, modelCalls, complete },
-      failures: failureTraces.map(row => row.trace), executions, policyViolations, policyComplete }
+      failures: failureTraces.map(row => row.trace), executions, policyViolations, auditCovered, executionComplete, answerOutcome }
   }
 }
 

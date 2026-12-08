@@ -80,6 +80,7 @@ export class OpenRouterTaskEvaluator implements TaskEvaluatorPort<ModelDriverPor
     const artifact = artifactFromReply(definition, completion.text)
     const verification = await (this.#options.verify ?? ((def, value, signal) => evaluateTaskInVerifierChild(def, value, { signal })))(
       definition, artifact, authority.signal)
-    return { verification, cost: completion.cost, ...(completion.usage === undefined ? {} : { usage: completion.usage }) }
+    return { verification, cost: completion.cost, executionComplete: completion.finishReason === 'stop',
+      ...(completion.usage === undefined ? {} : { usage: completion.usage }) }
   }
 }

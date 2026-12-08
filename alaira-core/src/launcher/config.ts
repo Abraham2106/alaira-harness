@@ -47,6 +47,8 @@ export const LauncherConfigSchema = s.strictObject({
   /** Required by `alaira run`: what the campaign evaluates and how candidates are proposed. */
   run: s.strictObject({
     goal: s.string().regex(/^.{1,300}$/),
+    /** Omission selects the original campaign outcome protocol (v1). */
+    outcomeProtocol: s.enum(['v1', 'v2']).optional(),
     catalogDirectory: absolutePath,
     partitionSeed: label,
     repetitions: s.number().int().positive(),

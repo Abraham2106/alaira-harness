@@ -18,6 +18,15 @@ export function classifyResult(result: TaskResult): Classification {
   return classification('pass', 'checks-passed')
 }
 
+/** The campaign protocol accepts only the deterministic JSON parse error on a normalized text artifact. */
+export function classifyInvalidJsonAnswer(result: TaskResult): 'invalid-answer' | undefined {
+  if (result.status !== 'error' || typeof result.artifactHash !== 'string' || !/^[a-f0-9]{64}$/.test(result.artifactHash)) return
+  const [check] = result.checks
+  if (result.checks.length !== 1 || check?.id !== 'json.parse' || check.status !== 'error') return
+  const { outcome, reason } = classifyResult(result)
+  if (outcome === 'fail' && reason === 'invalid-answer') return reason
+}
+
 /** Classify a thrown evaluator error. Only timeout errors in the cause chain are task failures. */
 export function classifyError(error: unknown): Classification {
   const chain = errorChain(error)

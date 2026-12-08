@@ -27,7 +27,7 @@ import { OpenRouterTaskEvaluator } from '../hosts/openrouter/evaluator.ts'
 import { collectProfilePersonaSuffix, HARNESS_COMPONENTS_PATH, isDshPromptArtifactPath, parseHarnessComponents, profilePatchText, type HarnessComponents } from '../hosts/dsh-sdk/profile-patch.ts'
 import { loadTaskCatalog } from '../tasks/catalog.ts'
 import { splitTaskCatalog } from '../tasks/partitions.ts'
-import { CampaignEvaluator, campaignPlanDigest, driverFingerprint, driverVersionLabel, type CampaignKernelResult } from '../tasks/campaign-evaluator.ts'
+import { CampaignEvaluator, campaignEvaluatorDigest, campaignPlanDigest, driverFingerprint, driverVersionLabel, type CampaignKernelResult } from '../tasks/campaign-evaluator.ts'
 import { CampaignEvidenceStore } from '../tasks/campaign-evidence.ts'
 import { isCampaignTaskConcurrency, type EvaluationRequestPort, type ModelDriverPort, type ModelTokenCost, type TaskEvaluatorPort } from '../tasks/ports.ts'
 import { ActiveHarnessPointer, ModelHarnessProfileStore, computeProfileDigest, pointerPath } from '../userland/index.ts'
@@ -116,6 +116,7 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
   const run = config.run
   if (config.enabled !== true) throw new Error('alaira run: self-improvement is off; set "enabled": true to run rounds')
   if (run === undefined) throw new Error('alaira run: the "run" block is required')
+  const outcomeProtocol = run.outcomeProtocol ?? 'v1'
   if (seams.auditedDshEvaluator !== undefined && (config.host.kind !== 'dsh-sdk' || seams.evaluator !== undefined)) {
     throw new Error('alaira run: audited DSH evaluation requires an exclusive DSH host evaluator')
   }
@@ -147,6 +148,9 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     }
     const manifestPath = join(campaignDir, 'manifest.json')
     const existingManifest = await readRunManifest(manifestPath)
+    if (existingManifest !== null && (existingManifest.plan.outcomeProtocol ?? 'v1') !== outcomeProtocol) {
+      throw new Error('run-manifest: outcome protocol changed since campaign start')
+    }
     const journal = await SelfImprovingJournal.open(join(campaignDir, 'journal.sqlite'))
     closers.push(() => journal.close())
     if (existingManifest === null && journal.readSteps().length > 0) {
@@ -216,7 +220,7 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     const evaluatePreparedProfile = async (profileDigest: string, options: DshSdkEvaluateOptions): Promise<CampaignKernelResult> => {
       const evaluationId = `${config.campaignId}-ev-${RANDOM_IDS.next()}`
       const campaignEvaluator = new CampaignEvaluator(catalog, evaluator, audit, {
-        split, repetitions: run.repetitions, maxConcurrentTasks, ...(audited ? { requireTaskPolicyAudit: true as const } : {}), evidence: { store: evidence, evaluationId, profileDigest },
+        split, repetitions: run.repetitions, outcomeProtocol, maxConcurrentTasks, ...(audited ? { requireTaskPolicyAudit: true as const } : {}), evidence: { store: evidence, evaluationId, profileDigest },
       })
       return campaignEvaluator.evaluateHeldPartitions(driver, request, authority, Object.freeze(options))
     }
@@ -368,15 +372,16 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
         async cancel() { controller.abort() },
       }
     }
-    const planDigest = campaignPlanDigest(catalog.hash, split.splitsHash, run.repetitions, request)
+    const planDigest = campaignPlanDigest(catalog.hash, split.splitsHash, run.repetitions, request, outcomeProtocol)
     const runManifest: RunManifest = {
       version: 1, campaignId: config.campaignId, createdAt: SYSTEM_CLOCK.now(),
       core: { commit: coreCommit(), version: '0.1.0', sourceDigest: coreSourceDigest() },
       host: { name: config.host.kind, version: config.host.kind === 'dsh-sdk' ? 'sdk' : 'chat-completions' },
       model: { provider: config.model.provider, model: config.model.model, identitySource: 'requested-only' },
-      evaluator: { version: '1', fingerprint: evaluator.fingerprint() },
+      evaluator: { version: '1', fingerprint: campaignEvaluatorDigest(evaluator.fingerprint(), outcomeProtocol) },
       tasks: { catalogHash: catalog.hash, splitsHash: split.splitsHash, partitionSeed: run.partitionSeed },
       plan: { planDigest, repetitions: run.repetitions, ...(run.maxTokens === undefined ? {} : { maxTokens: run.maxTokens }),
+        ...(outcomeProtocol === 'v1' ? {} : { outcomeProtocol }),
         ...(maxConcurrentTasks === 1 ? {} : { taskConcurrency: maxConcurrentTasks }) },
       profile: { baseDigest: profileBefore },
       proposer: proposerConfig.kind === 'openrouter'

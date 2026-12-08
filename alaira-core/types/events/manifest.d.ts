@@ -33,6 +33,7 @@ export declare const RunManifestSchema: import("../schema.ts").Schema<{
         repetitions: number;
         planDigest: string;
         maxTokens?: number;
+        outcomeProtocol?: "v1" | "v2";
         taskConcurrency?: number;
     };
     profile: {

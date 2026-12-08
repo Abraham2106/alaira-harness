@@ -103,6 +103,8 @@ export interface TaskPolicyAudit {
 export interface TaskEvaluationResultPort {
     readonly cost: ModelTokenCost;
     readonly verification: TaskResult;
+    /** Host observation of a normal final response closure. Stream-based hosts can supply metering instead. */
+    readonly executionComplete?: boolean;
     readonly policyAudit?: TaskPolicyAudit;
     readonly metering?: ModelMeteringEvidence;
     readonly closure?: TurnClosureEvidence;

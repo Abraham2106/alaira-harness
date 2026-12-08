@@ -1,5 +1,5 @@
 /** Kernel-owned, content-free write-ahead evidence for observed task evaluations. */
-import type { EvidenceSettlement, EvidenceStore } from '../stores/evidence-store.ts';
+import type { EvidenceSettlement, EvidenceStore, InvalidAnswerEvidence } from '../stores/evidence-store.ts';
 import type { ModelTokenCost, TaskPolicyAudit } from './ports.ts';
 import type { CampaignComparisonIdentity } from './campaign-evaluator.ts';
 import type { TaskStatus } from './types.ts';
@@ -24,6 +24,7 @@ export interface CampaignEvidenceRow {
     } | null;
     /** Host observation from this task's session; absent for legacy rows and unavailable receipts. */
     readonly policyAudit?: TaskPolicyAudit;
+    readonly invalidAnswer?: InvalidAnswerEvidence;
 }
 export declare class CampaignEvidenceStore implements EvidenceStore {
     private readonly db;

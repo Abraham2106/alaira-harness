@@ -1,5 +1,7 @@
 /** Kernel-owned, content-free write-ahead evidence for observed task evaluations. */
-import type { EvidenceSettlement, EvidenceStore } from '../stores/evidence-store.ts'
+import type { EvidenceSettlement, EvidenceStore, InvalidAnswerEvidence } from '../stores/evidence-store.ts'
+import { s } from '../schema.ts'
+import { classifyInvalidJsonAnswer } from '../evals/classify.ts'
 import type { ModelTokenCost, TaskPolicyAudit } from './ports.ts'
 import { DatabaseSync, type StatementSync } from 'node:sqlite'
 import { closeSync, lstatSync, mkdirSync, openSync } from 'node:fs'
@@ -25,6 +27,7 @@ export interface CampaignEvidenceRow {
   readonly usage: { readonly inputTokens: number; readonly outputTokens: number } | null
   /** Host observation from this task's session; absent for legacy rows and unavailable receipts. */
   readonly policyAudit?: TaskPolicyAudit
+  readonly invalidAnswer?: InvalidAnswerEvidence
 }
 const digest = /^[a-f0-9]{64}$/
 const identifier = /^[A-Za-z0-9_.:@/-]{1,200}$/
@@ -53,6 +56,35 @@ function policyAuditValid(audit: unknown): audit is TaskPolicyAudit {
   return exactObject(audit, ['state', 'violations']) && (audit.state === 'complete' || audit.state === 'incomplete')
     && typeof audit.violations === 'number' && Number.isSafeInteger(audit.violations) && audit.violations >= 0
 }
+const nullableString = s.custom((value): value is string | null => value === null || typeof value === 'string')
+const taskMetric = s.strictObject({ name: s.string(), unit: s.enum(['ratio', 'count', 'bytes', 'milliseconds']) })
+const invalidAnswerSchema = s.strictObject({
+  reason: s.literal('invalid-answer'),
+  rawVerification: s.strictObject({
+    taskId: s.string().regex(identifier),
+    taskVersion: s.string().regex(identifier),
+    manifestHash: s.string().regex(digest),
+    inputHash: s.string().regex(digest),
+    artifactHash: s.string().regex(digest),
+    evidenceKind: s.literal('synthetic'),
+    baseline: s.literal(false),
+    status: s.literal('error'),
+    detail: nullableString,
+    checks: s.array(s.strictObject({ id: s.string(), status: s.literal('error'), detail: nullableString })).max(1),
+    metric: s.custom((value): value is ReturnType<typeof taskMetric.parse> | null => value === null || taskMetric.safeParse(value).success),
+    metricValue: s.literal(null),
+  }),
+})
+
+function readInvalidAnswer(value: unknown, key: CampaignEvidenceKey, state: unknown, status: unknown): InvalidAnswerEvidence | undefined {
+  if (value === null) return undefined
+  const parsed = invalidAnswerSchema.parse(value)
+  const raw = parsed.rawVerification
+  if (state !== 'completed' || status !== 'fail' || raw.taskId !== key.taskId || raw.taskVersion !== key.taskVersion
+    || classifyInvalidJsonAnswer(raw) !== parsed.reason) throw new Error('Invalid answer evidence')
+  return parsed
+}
+
 function validOutcome(state: unknown, status: unknown, cost: unknown, usage: unknown, policyAudit: unknown): boolean {
   if (state === 'reserved') return status === null && cost === null && usage === null && policyAudit === null
   if (policyAudit !== null && (state !== 'completed' || !policyAuditValid(policyAudit))) return false
@@ -89,7 +121,7 @@ export class CampaignEvidenceStore implements EvidenceStore {
       this.db.exec('BEGIN IMMEDIATE')
       const version = this.db.prepare('PRAGMA user_version').get()?.user_version
       const application = this.db.prepare('PRAGMA application_id').get()?.application_id
-      if (version !== 0 && version !== 1 && version !== 2 || application !== (version === 0 ? 0 : 0x41484556)) {
+      if (version !== 0 && version !== 1 && version !== 2 && version !== 3 || application !== (version === 0 ? 0 : 0x41484556)) {
         throw new Error('Unsupported evidence database')
       }
       if (version === 0) {
@@ -99,15 +131,19 @@ export class CampaignEvidenceStore implements EvidenceStore {
         this.db.exec(`CREATE TABLE observations(
           evaluation_id TEXT NOT NULL, partition_name TEXT NOT NULL, task_id TEXT NOT NULL, task_version TEXT NOT NULL,
           repetition INTEGER NOT NULL, seed INTEGER, identity TEXT NOT NULL,
-          state TEXT NOT NULL CHECK(state IN ('reserved','completed','failed')), status TEXT, cost TEXT, usage TEXT, policy_audit TEXT,
+          state TEXT NOT NULL CHECK(state IN ('reserved','completed','failed')), status TEXT, cost TEXT, usage TEXT,
+          policy_audit TEXT, invalid_answer TEXT,
           PRIMARY KEY(evaluation_id, partition_name, task_id, task_version, repetition)
         ) STRICT; PRAGMA application_id=0x41484556;`)
-      } else if (version === 1) this.db.exec('ALTER TABLE observations ADD COLUMN policy_audit TEXT')
-      if (version !== 2) this.db.exec('PRAGMA user_version=2')
+      } else {
+        if (version === 1) this.db.exec('ALTER TABLE observations ADD COLUMN policy_audit TEXT')
+        if (version === 1 || version === 2) this.db.exec('ALTER TABLE observations ADD COLUMN invalid_answer TEXT')
+      }
+      if (version !== 3) this.db.exec('PRAGMA user_version=3')
       this.reserveRow = this.db.prepare(`INSERT INTO observations
         (evaluation_id,partition_name,task_id,task_version,repetition,seed,identity,state)
         VALUES(?,?,?,?,?,?,?,'reserved')`)
-      this.settleRow = this.db.prepare(`UPDATE observations SET state=?,status=?,cost=?,usage=?,policy_audit=?
+      this.settleRow = this.db.prepare(`UPDATE observations SET state=?,status=?,cost=?,usage=?,policy_audit=?,invalid_answer=?
         WHERE evaluation_id=? AND partition_name=? AND task_id=? AND task_version=? AND repetition=?
         AND seed IS ? AND identity=? AND state='reserved'`)
       this.rowsForEvaluation = this.db.prepare('SELECT * FROM observations WHERE evaluation_id=? ORDER BY partition_name,task_id,task_version,repetition')
@@ -147,8 +183,10 @@ export class CampaignEvidenceStore implements EvidenceStore {
     const state = result.failed ? 'failed' : 'completed'
     if (!validOutcome(state, result.status, cost, usage, policyAudit)) throw new Error('Invalid evidence result')
     const identity = evidenceIdentity(key)
+    const invalidAnswer = readInvalidAnswer(result.invalidAnswer ?? null, key, state, result.status)
     const changed = this.settleRow.run(state,result.status,JSON.stringify(cost),usage === null ? null : JSON.stringify(usage),
-      policyAudit === null ? null : JSON.stringify(policyAudit),key.evaluationId,key.partition,key.taskId,key.taskVersion,key.repetition,key.seed,identity)
+      policyAudit === null ? null : JSON.stringify(policyAudit), invalidAnswer === undefined ? null : JSON.stringify(invalidAnswer),
+      key.evaluationId,key.partition,key.taskId,key.taskVersion,key.repetition,key.seed,identity)
     if (changed.changes !== 1) throw new Error('Evidence reservation missing or already settled')
   }
   /** Host-only: partition membership must never be passed to a proposer. */
@@ -167,7 +205,10 @@ export class CampaignEvidenceStore implements EvidenceStore {
       const usage = row.usage === null ? null : JSON.parse(row.usage as string)
       const policyAudit: unknown = row.policy_audit === null ? null : JSON.parse(row.policy_audit as string)
       if (!validOutcome(row.state, row.status, cost, usage, policyAudit)) throw new Error('Untrusted evidence row')
-      return { key, state:row.state, status:row.status, cost, usage, ...(policyAudit === null ? {} : { policyAudit }) } as CampaignEvidenceRow
+      const invalidAnswer = readInvalidAnswer(row.invalid_answer === null ? null : JSON.parse(row.invalid_answer as string),
+        key, row.state, row.status)
+      return { key, state:row.state, status:row.status, cost, usage, ...(policyAudit === null ? {} : { policyAudit }),
+        ...(invalidAnswer === undefined ? {} : { invalidAnswer }) } as CampaignEvidenceRow
     })
   }
   close(): void { if (this.db.isOpen) this.db.close() }
