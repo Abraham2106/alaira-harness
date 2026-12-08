@@ -1,6 +1,6 @@
 # R2 (cobertura de auditoría): qué es, qué bloquea y la ruta
 
-> **Corregido por [`PLAN-R2.md`](PLAN-R2.md) (2026-12-06), con corridas reales.** R2 es el único motivo de rechazo con el host `openrouter`. Pero antes de R2 falla el host `dsh-sdk` del CLI (no tiene proveedor OpenRouter), y con la auditoría puesta las tareas con fixtures generan violaciones, porque la política bloqueada niega todas las herramientas. La ruta B ya se probó de punta a punta y promovió un perfil. Ver la tabla de correcciones en la sección 2 de `PLAN-R2.md`.
+> **Corregido por `PLAN-R2.md` (resultados locales, no versionados) (2026-12-06), con corridas reales.** R2 es el único motivo de rechazo con el host `openrouter`. Pero antes de R2 falla el host `dsh-sdk` del CLI (no tiene proveedor OpenRouter), y con la auditoría puesta las tareas con fixtures generan violaciones, porque la política bloqueada niega todas las herramientas. La ruta B ya se probó de punta a punta y promovió un perfil. Ver la tabla de correcciones en la sección 2 de `PLAN-R2.md`.
 
 Estado a 2026-12-06, rama `main` local del repo. Cada hecho lleva archivo y línea o la forma de comprobarlo. Lo que no se pudo comprobar está en la sección 8.
 
