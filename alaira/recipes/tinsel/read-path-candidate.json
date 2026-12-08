@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "stage": "development-candidate-not-active",
+  "component": "relative-read-result-label",
+  "surface": "tool-result-presentation",
+  "condition": {
+    "requiresAuditedRelativePathPolicy": true,
+    "baselineMayDisplayCanonicalAbsolutePath": true
+  },
+  "parameters": {
+    "rewriteOnlyAcceptedDirectRead": true,
+    "preserveCanonicalValue": true,
+    "grantPermissions": false
+  },
+  "implementation": "alaira/recipes/scout-read-path-label.mjs",
+  "testedGapMs": 8000,
+  "models": {
+    "development": "stealth/tinsel-alpha",
+    "exploratoryTransfer": "nvidia/nemotron-3.5-lightning:free"
+  },
+  "classification": null,
+  "evidence": {
+    "pairedTinselTasks": 4,
+    "baseTokens": 49009,
+    "candidateTokens": 36583,
+    "descriptivePairedBootstrap90": [
+      -0.050030630998570524,
+      0.4556609224703443
+    ],
+    "transferReceipt": "scout-nemotron-readlabel-canarypaced1",
+    "promotion": false,
+    "replication": {
+      "candidateTokens": 38680,
+      "threshold": 0.2,
+      "pairs": 4,
+      "baseTokens": 46720,
+      "receipt": "scout-tinsel-readlabel-reverse1",
+      "violations": {
+        "base": 0,
+        "candidate": 0
+      },
+      "decision": "did-not-replicate"
+    }
+  }
+}

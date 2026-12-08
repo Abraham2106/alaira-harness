@@ -1,0 +1,53 @@
+{
+  "profile": {
+    "schemaVersion": 1,
+    "model": "stealth/tinsel-alpha",
+    "partition": "development",
+    "evidence": "scout-tinsel-cleanlean1 / base arm / context-boundary cc092878ec59c",
+    "metrics": {
+      "attempted": 4,
+      "verified": 4,
+      "modelCalls": 25,
+      "inputTokens": 65381,
+      "outputTokens": 1189
+    },
+    "unavailable": [
+      "toolSyntax",
+      "adapterFidelity",
+      "prefixTokens"
+    ]
+  },
+  "telemetry": {
+    "wallMs": [
+      36701,
+      72506,
+      50338,
+      74777
+    ],
+    "toolObservations": 4,
+    "violations": 1,
+    "byTool": {
+      "read": {
+        "calls": 74,
+        "errors": 0,
+        "textOutputBytes": 34924,
+        "sumToolMs": 5038
+      },
+      "glob": {
+        "calls": 7,
+        "errors": 0,
+        "textOutputBytes": 2902,
+        "sumToolMs": 3480
+      },
+      "grep": {
+        "calls": 2,
+        "errors": 1,
+        "textOutputBytes": 72,
+        "sumToolMs": 453
+      }
+    },
+    "toolCalls": 83,
+    "toolErrors": 1,
+    "identicalRepeats": 0
+  }
+}

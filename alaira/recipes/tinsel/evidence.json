@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "model": "stealth/tinsel-alpha",
+  "partition": "development",
+  "components": [
+    {
+      "id": "focused-reads",
+      "status": "excluded",
+      "classification": null,
+      "ablation": "scout-tinsel-ab1",
+      "reason": "interrupted-and-unapproved-ambient-context"
+    },
+    {
+      "id": "visible-read-tools",
+      "status": "rejected-in-development",
+      "classification": null,
+      "ablation": "scout-tinsel-cleanlean1",
+      "control": "scout-tinsel-cleanrepeat1",
+      "n": 4,
+      "tokenSavingsFraction": 0.04979720594862551,
+      "descriptivePairedBootstrap90": [
+        -0.19301137300148352,
+        0.2590560334805859
+      ],
+      "controlMedianAbsoluteDrift": 0.3117987401859129,
+      "targetViolations": 1
+    },
+    {
+      "id": "enumerate-before-reading",
+      "status": "rejected-in-development",
+      "classification": null,
+      "ablation": "scout-tinsel-cleanenumeration1",
+      "receiptTerminal": "interrupted",
+      "reason": "ten-candidate-audit-violations-and-incomplete-base-receipt"
+    },
+    {
+      "ablation": "scout-tinsel-readlabel1",
+      "status": "four-paced-development-pairs-worth-followup",
+      "wireControl": "scout-read-label-wire1",
+      "id": "relative-read-result-label",
+      "classification": null,
+      "recovery": "scout-tinsel-readlabel2",
+      "causalFixture": "scout-read-copyback-wire1",
+      "localViolationCounts": [
+        1,
+        0
+      ],
+      "livePair": "scout-tinsel-readlabel3",
+      "expansion": "scout-tinsel-readlabel-remaining1:RATE_LIMIT",
+      "pacedTokenSavings": 0.25354526719582116,
+      "pacedN": 4,
+      "transferDiagnostic": "scout-nemotron-readlabel-canarypaced1",
+      "transferOutcome": "baseline-timeout-no-candidate"
+    }
+  ]
+}

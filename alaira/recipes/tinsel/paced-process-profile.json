@@ -1,0 +1,55 @@
+{
+  "traits": [
+    {
+      "arm": "base",
+      "tasks": 4,
+      "verified": 4,
+      "input": 47942,
+      "output": 1067,
+      "total": 49009,
+      "modelCalls": 19,
+      "firstRequestInput": 5826,
+      "subsequentRequestInput": 42116,
+      "cacheRead": null,
+      "cacheReported": 0,
+      "toolBytes": 37087,
+      "toolRepeats": 0,
+      "toolFailures": 0,
+      "tools": {
+        "read": 72,
+        "glob": 4,
+        "grep": 0,
+        "other": 0
+      },
+      "limitation": "First input includes task and tool schemas; subsequent input is not category-attributed. Tool output bytes are not tokens."
+    },
+    {
+      "arm": "target",
+      "tasks": 4,
+      "verified": 4,
+      "input": 35410,
+      "output": 1173,
+      "total": 36583,
+      "modelCalls": 17,
+      "firstRequestInput": 5831,
+      "subsequentRequestInput": 29579,
+      "cacheRead": null,
+      "cacheReported": 0,
+      "toolBytes": 30146,
+      "toolRepeats": 0,
+      "toolFailures": 0,
+      "tools": {
+        "read": 72,
+        "glob": 3,
+        "grep": 0,
+        "other": 0
+      },
+      "limitation": "First input includes task and tool schemas; subsequent input is not category-attributed. Tool output bytes are not tokens."
+    }
+  ],
+  "gapMs": 8000,
+  "evidence": "readlabel-paced-original",
+  "schemaVersion": 1,
+  "scope": "four-approved-development-fixtures",
+  "model": "stealth/tinsel-alpha"
+}

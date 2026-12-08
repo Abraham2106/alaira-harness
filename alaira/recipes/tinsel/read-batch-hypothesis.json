@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "stage": "unmeasured-development-hypothesis",
+  "component": "bounded-independent-read-batch",
+  "surface": "prompt",
+  "trigger": {
+    "minVerified": 4,
+    "minReadCalls": 48,
+    "minSubsequentInputFraction": 0.75,
+    "minParallelReadBatch": 6
+  },
+  "parameters": {
+    "maxIndependentReadsPerTurn": 6
+  },
+  "promptSuffix": "If you already know several independent relative paths you must read, request up to six reads together in one turn. Keep dependent or exploratory reads sequential and request only the files and ranges that the task needs. Wait for the results before deciding what to read next. Do not skip required evidence.",
+  "expectedEffect": "fewer model requests and less repeated input context",
+  "risk": "too many tool results can delay processing or crowd out useful context",
+  "baselineEvidence": {
+    "verified": 4,
+    "reads": 72,
+    "modelCalls": 19,
+    "subsequentInputFraction": 0.8784781611113429
+  },
+  "promotion": false
+}

@@ -1,0 +1,7 @@
+# Ronda exploratoria: agrupar lecturas independientes
+
+Hipótesis propuesta localmente antes de inferencia, desde las cuatro trayectorias base de desarrollo: 72 READ sin errores, 19 solicitudes y 42.116 de 47.942 tokens de entrada posteriores a la primera solicitud de cada tarea (87,85%). No equivale a atribuir esos tokens al READ. La hipótesis es que un prompt que pide hasta seis lecturas independientes por solicitud reduce turnos y por tanto contexto reenviado. Riesgo: llenar la respuesta de herramientas con resultados inútiles y perder evidencia.
+
+Comparación: las cuatro mismas tareas sintéticas autorizadas, Tinsel, orden alternado, 8 s, mismo tope por generación, plazo, herramientas y auditoría. Comparador: prompt de enumeración congelado. Candidato: ese mismo prompt más la instrucción de agrupar, sin cambios de etiqueta READ en ningún brazo. Los resultados de la primera prueba de etiqueta no entran en los resultados de esta ronda ni se combinan los componentes.
+
+Gana el cribado de desarrollo si ambos brazos verifican 4/4 con los cuatro recibos y 0 violaciones, sin más errores de herramienta, y el candidato reduce por lo menos 20% los tokens agregados. Reportar también solicitudes, p50/p95 de pared, bytes de resultados, tokens de entrada posteriores al primer turno y cada tarea. Si falta un caso, indeterminado. Si se completa sin cumplir el criterio, no pasa el cribado. Esto no es un control de presupuesto agregado idéntico, R1–R5 ni promoción. Ninguna tarea reservada o sellada se ejecuta en este scout.
