@@ -127,4 +127,3 @@ try {
     rmdirSync(dir);
   }
 }
-
