@@ -3,7 +3,7 @@ import { createReadStream, lstatSync, mkdirSync, readdirSync, readFileSync } fro
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DshSdkTaskEvaluator } from '../hosts/dsh-sdk/evaluator.ts'
-import { profilePatchText, profilePersonaSuffix } from '../hosts/dsh-sdk/profile-patch.ts'
+import { collectProfilePersonaSuffix, profilePatchText } from '../hosts/dsh-sdk/profile-patch.ts'
 import { LoopbackProductEvaluator } from '../hosts/loopback-eval/evaluator.ts'
 import { withLlama, type LlamaTarget } from '../hosts/loopback-eval/managed.ts'
 import { productReport, renderReportMarkdown } from '../evals/report.ts'
@@ -43,15 +43,17 @@ export function assertEvaluationRoots(config: EvalConfig): void {
   }
 }
 
-function profileFiles(directory: string, prefix = ''): { readonly path: string; readonly digest: string }[] {
+function profileFiles(directory: string, projection: ReturnType<typeof collectProfilePersonaSuffix>, prefix = ''): { readonly path: string; readonly digest: string }[] {
   if (!lstatSync(directory).isDirectory()) throw new Error('Profile must be a regular directory')
   return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
     const path = join(directory, entry.name)
     const name = prefix + entry.name
     if (entry.isSymbolicLink()) throw new Error('Profile contains a symbolic link: ' + name)
-    if (entry.isDirectory()) return profileFiles(path, name + '/')
+    if (entry.isDirectory()) return profileFiles(path, projection, name + '/')
     if (!entry.isFile()) throw new Error('Profile contains a nonregular file: ' + name)
-    return [{ path: name, digest: createHash('sha256').update(readFileSync(path)).digest('hex') }]
+    const bytes = readFileSync(path)
+    projection.add(name, bytes)
+    return [{ path: name, digest: createHash('sha256').update(bytes).digest('hex') }]
   }).sort((left, right) => left.path < right.path ? -1 : left.path > right.path ? 1 : 0)
 }
 
@@ -89,8 +91,9 @@ export async function prepareEvaluation(config: EvalConfig) {
   const suite = await loadProductSuite(config.suiteDirectory, config.reservedCatalogDirectory)
   const root = resolve(config.roots.evaluator)
   const directory = join(root, config.runId)
-  const artifacts = config.profileDirectory === undefined ? [] : profileFiles(config.profileDirectory)
-  const profile = config.profileDirectory === undefined ? '' : profilePersonaSuffix(config.profileDirectory, artifacts)
+  const projection = collectProfilePersonaSuffix()
+  const artifacts = config.profileDirectory === undefined ? [] : profileFiles(config.profileDirectory, projection)
+  const profile = projection.finish()
   const first = config.variants[0]
   if (!first) throw new Error('At least one evaluation variant is required')
   const fingerprints = await Promise.all([

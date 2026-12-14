@@ -112,14 +112,11 @@ export interface ProfileArtifactRef {
  */
 export function profilePersonaSuffix(root: string, artifacts: readonly ProfileArtifactRef[]): string {
   if (!isAbsolute(root)) throw new Error('profile-patch: root must be absolute')
-  const sections = artifacts.map(artifact => artifact.path).filter(isDshPromptArtifactPath).sort().map((path) => {
-    const text = readFileSync(join(root, ...path.split('/')), 'utf8')
-    if (text.includes('{{')) throw new Error(`profile-patch: ${path} contains "{{", which the system prompt would interpolate`)
-    return `<!-- ${path} -->\n${text.trimEnd()}`
-  })
-  const suffix = sections.join('\n\n')
-  if (Buffer.byteLength(suffix) > MAX_SUFFIX_BYTES) throw new Error('profile-patch: prompts exceed 32 KiB')
-  return suffix
+  const projection = collectProfilePersonaSuffix()
+  for (const { path } of artifacts) {
+    if (isDshPromptArtifactPath(path)) projection.add(path, readFileSync(join(root, ...path.split('/'))))
+  }
+  return projection.finish()
 }
 
 /** Bounded prompt fold on verified archive bytes, preserving path order and rejecting truncated projections. */

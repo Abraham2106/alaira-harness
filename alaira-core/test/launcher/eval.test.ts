@@ -1,4 +1,8 @@
 /** Product eval CLI integration through the fake DSH wire protocol; it uses no model, network or GPU. */
+import { createHash } from 'node:crypto'
+import { prepareEvaluation } from '../../src/launcher/eval-compose.ts'
+import { parseEvalConfig } from '../../src/launcher/eval-config.ts'
+import { hashValue } from '../../src/tasks/canonical.ts'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -250,4 +254,23 @@ test('nightly forwards the positional config to the real eval CLI', context => {
   const path = join(fixture.evaluatorRoot, 'reports', 'nightly-cli-contract-dev.json')
   const report = JSON.parse(readFileSync(path, 'utf8')) as unknown
   assert.equal(locateCost(report)?.complete, true)
+})
+
+test('evaluation binds the prompt and nested instructions to the exact profile bytes', async t => {
+  const { config, root } = makeFixture(t)
+  const profileDirectory = join(root, 'profile')
+  const files = [
+    ['userland/prompts/base.txt', 'baseline\n'],
+    ['userland/prompts/format/check.md', 'check format\n'],
+    ['userland/tools/opaque.json', '{}'],
+  ] as const
+  for (const [path, text] of files) {
+    mkdirSync(join(profileDirectory, path, '..'), { recursive: true })
+    writeFileSync(join(profileDirectory, path), text)
+  }
+  const prepared = await prepareEvaluation(parseEvalConfig({ ...config, profileDirectory }))
+  const artifacts = files.map(([path, text]) => ({ path, digest: createHash('sha256').update(text).digest('hex') }))
+  const profile = '<!-- userland/prompts/base.txt -->\nbaseline\n\n<!-- userland/prompts/format/check.md -->\ncheck format'
+  assert.equal(prepared.profile, profile)
+  assert.equal(prepared.context.profileDigest, hashValue({ artifacts, profile }))
 })
