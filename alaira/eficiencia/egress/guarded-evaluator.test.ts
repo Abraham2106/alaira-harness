@@ -167,6 +167,23 @@ test('a transient 429 retries the live evaluation with the same capture and retu
   }
 })
 
+test('a transient 429 after a successful generation does not replay the task', async t => {
+  const requests = [body(), body([{ role: 'assistant', content: 'checking' }])]
+  const r = await rig(requests, { provider: await startScriptedToolModel({ limit: 1, transient: true }), closure })
+  t.after(r.close)
+  await assert.rejects(r.evaluator.evaluate(definition, {}, { maxTokens: 4096 }, {}), error => {
+    assert.ok(error instanceof EgressRateLimitedError)
+    assert.equal(error.kind, 'transient')
+    assert.match(error.message, /automatic replay stopped/)
+    assert.deepEqual(error.cost, { ...cost, complete: false })
+    return true
+  })
+  assert.equal(r.liveRuns, 1)
+  assert.equal(r.standIn.requests.length, 1)
+  assert.deepEqual(r.provider.requests, requests)
+  assert.deepEqual(r.waits, [])
+})
+
 test('counts failed closure writes across live retries and still returns the successful result by default', async t => {
   const r = await rig([body()], {
     provider: await upstream({ status: 429 }), closure, onClosure: () => { throw new Error('writer failed') },

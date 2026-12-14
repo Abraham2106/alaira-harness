@@ -5,7 +5,7 @@
  *   1. capture: DSH against the loopback stand-in, proxy in audit mode, to pin this evaluation's request shape;
  *   2. live: DSH against the enforced proxy, which alone holds the real key and forwards to the provider.
  * Both DSH evaluators reach only loopback routes with a dummy key, so there is no direct path to a provider.
- * A transient provider limit allows up to three live retries using the pinned scope. Daily and exhausted limits,
+ * Only a transient limit on the first request allows up to three retries. Daily and exhausted limits,
  * and refused requests, surface as egress errors. A completed live result can carry a closure write diagnostic.
  * Not declared concurrency-isolated: the proxy authorizes one evaluation at a time, so the campaign runs serially.
  */
@@ -13,7 +13,7 @@ import { createHash } from 'node:crypto'
 import { setTimeout } from 'node:timers/promises'
 import { SDK_PERSONA_PREFIX } from '../../../alaira-core/src/hosts/dsh-sdk/profile-patch.ts'
 import { DshSdkEvaluationError } from '../../../alaira-core/src/hosts/dsh-sdk/evaluator.ts'
-import type { TaskEvaluationDiagnosticsContext, TaskEvaluationResultPort, TurnClosureEvidence } from '../../../alaira-core/src/tasks/ports.ts'
+import type { ModelTokenCost, TaskEvaluationDiagnosticsContext, TaskEvaluationResultPort, TurnClosureEvidence } from '../../../alaira-core/src/tasks/ports.ts'
 import { scopeFromCapture } from './capture-scope.ts'
 import type { EgressProxy } from './proxy.ts'
 import type { EgressScope, ForbiddenContent } from './policy.ts'
@@ -66,10 +66,16 @@ export class EgressBlockedError extends Error {
 export class EgressRateLimitedError extends Error {
   override readonly name = 'EgressRateLimitedError'
 
-  constructor(readonly kind: RateLimitKind, readonly retryAfterSeconds: number | undefined, cause?: unknown) {
-    const detail = kind === 'daily' ? 'daily quota reached' : `transient limit persists after ${MAX_LIVE_RETRIES} retries`
+  readonly cost: ModelTokenCost
+
+  constructor(readonly kind: RateLimitKind, readonly retryAfterSeconds: number | undefined, cause?: unknown,
+    partial?: ModelTokenCost, started = false) {
+    const detail = kind === 'daily' ? 'daily quota reached' : started
+      ? 'transient limit during task; automatic replay stopped'
+      : `transient limit persists after ${MAX_LIVE_RETRIES} retries`
     const hint = retryAfterSeconds === undefined ? '' : ` (Retry-After: ${retryAfterSeconds}s)`
     super(`egress provider rate limited (429): ${detail}${hint}`, { cause })
+    this.cost = { unit: 'tokens', total: partial?.total ?? 0, modelCalls: partial?.modelCalls ?? 0, complete: false }
   }
 }
 
@@ -177,8 +183,10 @@ export class GuardedTaskEvaluator<O = unknown> {
         if (result.status === 'rejected') throw result.reason
         return closureWriteFailures === 0 ? result.value : { ...result.value, diagnostics: { closureWriteFailures } }
       }
-      if (rateLimit === 'daily' || retries === MAX_LIVE_RETRIES) {
-        throw new EgressRateLimitedError(rateLimit, retryAfterSeconds, result.status === 'rejected' ? result.reason : undefined)
+      // forwarded includes the 429. Restarting the task would replay earlier turns.
+      const started = report.forwarded > 1
+      if (started || rateLimit === 'daily' || retries === MAX_LIVE_RETRIES) {
+        throw new EgressRateLimitedError(rateLimit, retryAfterSeconds, result.status === 'rejected' ? result.reason : undefined, attempt?.cost, started)
       }
       signal?.throwIfAborted()
       await sleep(Math.min(retryAfterSeconds ?? 60, 300) * 1000, signal)
