@@ -1,66 +1,67 @@
 import { type Infer } from '../schema.ts';
 export declare const RunManifestSchema: import("../schema.ts").Schema<{
-    version: 1;
-    createdAt: string;
-    model: {
-        provider: string;
-        model: string;
-        identitySource: string;
-        weightsSha256?: string;
-    };
-    host: {
-        name: string;
-        version: string;
-        commit?: string;
-    };
     campaignId: string;
     core: {
-        version: string;
         commit: string;
         sourceDigest?: string;
-    };
-    evaluator: {
         version: string;
+    };
+    createdAt: string;
+    evaluator: {
         fingerprint: string;
         imageDigest?: string;
+        version: string;
     };
-    tasks: {
-        catalogHash: string;
-        splitsHash: string;
-        partitionSeed: string;
+    exporters: string[];
+    gate: {
+        r2AuditCoverage?: "required" | "unavailable";
+        rho: number;
+        rules: string[];
+        version: string;
+    };
+    goal?: string;
+    host: {
+        commit?: string;
+        name: string;
+        version: string;
+    };
+    loop?: {
+        candidateCount: number;
+        maxRounds: number;
+        tauPar: number;
+    };
+    markActor?: string;
+    model: {
+        identitySource: string;
+        model: string;
+        provider: string;
+        weightsSha256?: string;
     };
     plan: {
-        repetitions: number;
-        planDigest: string;
         maxTokens?: number;
         outcomeProtocol?: "v1" | "v2";
+        planDigest: string;
+        repetitions: number;
         taskConcurrency?: number;
     };
     profile: {
         baseDigest: string;
     };
     proposer: {
-        kind: string;
-        model?: string;
-        maxTokens?: number;
-        seed?: string;
         history?: boolean;
+        kind: string;
+        maxTokens?: number;
+        meter?: boolean;
+        model?: string;
+        seed?: string;
         temperature?: number;
     };
-    gate: {
-        version: string;
-        rules: string[];
-        rho: number;
-        r2AuditCoverage?: "required" | "unavailable";
+    tasks: {
+        catalogHash: string;
+        partitionSeed: string;
+        splitsHash: string;
     };
-    exporters: string[];
-    loop?: {
-        maxRounds: number;
-        candidateCount: number;
-        tauPar: number;
-    };
-    goal?: string;
-    markActor?: string;
+    version: 1;
 }>;
 export type RunManifest = Infer<typeof RunManifestSchema>;
 /** Canonical SHA-256 of a validated manifest, recorded in reports and preregistration checks. */

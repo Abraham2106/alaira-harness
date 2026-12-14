@@ -5,70 +5,71 @@ import { type Infer } from '../schema.ts';
  */
 export declare function expandLocalPaths(value: unknown, env?: Readonly<Record<string, string | undefined>>): unknown;
 export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
-    version: 1;
-    model: {
-        provider: string;
-        model: string;
+    campaignId: string;
+    enabled?: boolean;
+    events?: {
+        jsonl: boolean;
+    };
+    gate: {
+        rho: number;
+    };
+    gpu: {
+        allowFallback: false;
+        lockPath: string;
+        vendor: "nvidia";
     };
     host: {
-        kind: "dsh-sdk";
-        command: string;
         args?: string[];
+        command: string;
+        kind: "dsh-sdk";
     } | {
         kind: "openrouter";
         maxTokens: number;
     };
-    campaignId: string;
     loop: {
-        maxRounds: number;
         candidateCount: number;
+        maxRounds: number;
         tauPar: number;
     };
-    gate: {
-        rho: number;
+    model: {
+        model: string;
+        provider: string;
     };
     roots: {
         evaluator: string;
         proposer: string;
     };
-    gpu: {
-        vendor: "nvidia";
-        allowFallback: false;
-        lockPath: string;
-    };
     run?: {
-        repetitions: number;
+        baseProfileDirectory: string;
+        catalogDirectory: string;
+        goal: string;
+        harnessProfile: string;
+        identity: {
+            driverId: string;
+            modelId: string;
+        };
+        markActor: string;
+        maxTokens?: number;
+        outcomeProtocol?: "v1" | "v2";
         partitionSeed: string;
         proposer: {
             kind: "scripted";
             patchesFile: string;
         } | {
-            kind: "openrouter";
-            model: string;
-            maxTokens: number;
-            seed?: string;
             history?: boolean;
+            kind: "openrouter";
+            maxTokens: number;
+            meter?: boolean;
+            model: string;
+            seed?: string;
             temperature?: number;
         };
-        goal: string;
-        markActor: string;
-        identity: {
-            driverId: string;
-            modelId: string;
-        };
-        catalogDirectory: string;
-        harnessProfile: string;
-        baseProfileDirectory: string;
-        maxTokens?: number;
-        outcomeProtocol?: "v1" | "v2";
+        repetitions: number;
     };
-    events?: {
-        jsonl: boolean;
-    };
-    enabled?: boolean;
     telemetry?: {
         enabled: false;
     };
+    version: 1;
 }>;
 export type LauncherConfig = Infer<typeof LauncherConfigSchema>;
 /** Parse configuration text; throws `SchemaError` with every issue, or `SyntaxError` for invalid JSON. */

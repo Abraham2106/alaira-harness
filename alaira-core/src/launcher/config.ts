@@ -63,6 +63,7 @@ export const LauncherConfigSchema = s.strictObject({
         kind: s.literal('openrouter'), model: label, maxTokens: s.number().int().positive(),
         temperature: s.number().nonnegative().refine(value => value <= 2, { message: 'temperature exceeds 2' }).optional(),
         history: s.custom((value): value is boolean => typeof value === 'boolean').optional(),
+        meter: s.custom((value): value is boolean => typeof value === 'boolean').optional(),
         seed: s.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,199}$/).optional(),
       }),
     ]),

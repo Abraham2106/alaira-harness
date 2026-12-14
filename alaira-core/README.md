@@ -6,7 +6,15 @@ Alaira's Node-only acceptance and campaign core. Public entrypoints and command 
 
 ## Running checks
 
-From the repository root on Node 24, run `node --experimental-transform-types alaira-core/scripts/verify.mjs`. This verifier uses fixtures and local resources, not real inference. CI checks generated TypeScript declarations against `types/`; to refresh them, build with [tsconfig.alaira-core.json](../tsconfig.alaira-core.json) and run `node alaira-core/scripts/sync-types.mjs --from=.alaira-core/types`.
+From the repository root on Node 24, run `node --experimental-transform-types alaira-core/scripts/verify.mjs`. This verifier uses fixtures and local resources, not real inference. CI checks generated TypeScript declarations against `types/`; use the same compiler as CI and an empty output directory to avoid stale files and differences in member ordering.
+
+```sh
+output="$(mktemp -d)"
+pnpm exec tsc -p tsconfig.alaira-core.json --outDir "$output/types" --tsBuildInfoFile "$output/build.tsbuildinfo"
+node alaira-core/scripts/sync-types.mjs --from="$output/types" --check
+```
+
+To refresh the declarations, omit `--check` and inspect the diff.
 
 The [source SDK wire smoke](test/hosts/dsh-sdk-real.test.ts) and [Docker smoke](test/hosts/dsh-sdk-docker.test.ts) are opt-in fixture tests. The former requires `ALAIRA_DSH_CHECKOUT` with dependencies installed; the latter requires a local Docker executable and a pinned image. A fixture result is not evidence of real inference or of confinement in a different deployment.
 
@@ -42,7 +50,9 @@ Set `run.proposer.history` to `true` for OpenRouter to include prior evaluated e
 
 [Hermit's Meta-Harness Adapter](https://github.com/Infini-AI-Lab/hermit/blob/main/docs/methods/meta_harness_adapter.md) searches over adapter files with a fixed acting agent. Alaira uses a smaller projection. At the first proposal of a round the launcher reads completed earlier rounds from the journal, revalidates each draft against the current edit policy and checks its digest against the admitted patch. A mismatch stops that proposal before the model call. Preserve the proposals directory with the journal when resuming.
 
-The model sees the round, candidate index, editable file path, replacement content and held-in mean score. It receives up to eight recent edits in chronological order within 16 KiB of serialized UTF-8. The launcher checks at most eight eligible drafts, skipping edits that exceed the remaining byte budget so smaller earlier edits can still fit. The projection excludes gate decisions, held-out metrics, raw traces and current-round siblings.
+The model sees the round, candidate index, editable file path, replacement content and held-in mean score. It receives up to eight recent edits in chronological order within 16 KiB of serialized UTF-8. The launcher checks at most eight eligible drafts, skipping edits that exceed the remaining byte budget so smaller earlier edits can still fit. Only finite pass rates in [0, 1] qualify. For identical patch digests and scores the newest observation is retained after verifying every eligible digest. Different scores for the same patch remain visible. The projection excludes gate decisions, held-out metrics, raw traces and current-round siblings.
+
+Set `run.proposer.meter` to `true` independently of history to show an OpenRouter proposer the current round, remaining scheduled rounds and candidates in this round, per-response output limit and prior proposer token use in the current round. The latter is null when accounting is incomplete. The schedule is an upper bound because stopping rules can end a campaign early. The meter excludes evaluator costs, held-out feedback and monetary estimates. It does not change enforcement. Omit both switches for the legacy prompt. Use separate campaign IDs for each combination, since the manifest binds both switches.
 
 Compare two candidates per round with and without history, using the same seed schedule and starting profile. Count duplicate patch digests and independent gains separately. The offline two-round test checks that an evaluated edit with no improvement reaches the next prompt. It does not measure learning.
 

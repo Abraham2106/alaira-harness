@@ -387,7 +387,9 @@ it('uses held-in diagnostics to propose edits with OpenRouter in consecutive rou
     expect(output.profileAfter).not.toBe(output.profileBefore)
     expect(prompts).toHaveLength(2)
     for (const round of [1, 2]) {
-      expect(Object.hasOwn(JSON.parse(prompts[round - 1]!.split('\n').at(-1)!), 'history')).toBe(false)
+      const context = JSON.parse(prompts[round - 1]!.split('\n').at(-1)!)
+      expect(Object.hasOwn(context, 'history')).toBe(false)
+      expect(Object.hasOwn(context, 'meter')).toBe(false)
       expect(requests[round - 1]).toMatchObject({ temperature: 0.7, seed: deriveProposerSeed('trial', round, 1) })
     }
     expect(prompts[0]).not.toContain('heldOut')
@@ -443,23 +445,33 @@ it('includes a rejected OpenRouter patch and its held-in score in the next promp
     const run = (input as unknown as { run: Record<string, unknown> }).run
     const cfg = {
       ...input,
-      loop: { maxRounds: 2, candidateCount: 1, tauPar: 2 },
-      run: { ...run, proposer: { kind: 'openrouter', model: 'test/model', maxTokens: 512, temperature: 0.7, seed: 'trial', history: true } },
+      loop: { maxRounds: 2, candidateCount: 2, tauPar: 2 },
+      run: { ...run, proposer: { kind: 'openrouter', model: 'test/model', maxTokens: 512, temperature: 0.7, seed: 'trial', history: true, meter: true } },
     }
     const output = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(cfg)), { evaluator })
     expect(output.result.roundsCompleted).toBe(2)
     expect(output.profileAfter).toBe(output.profileBefore)
-    expect(prompts).toHaveLength(2)
+    expect(prompts).toHaveLength(4)
     for (const prompt of prompts) expect(prompt).not.toContain('heldOut')
     const contexts = prompts.map(prompt => JSON.parse(prompt.split('\n').at(-1)!))
     expect(contexts[0].history).toEqual([])
-    const history = contexts[1].history
-    expect(history).toHaveLength(1)
+    expect(contexts[1].history).toEqual([])
+    expect(contexts.map(context => context.meter)).toEqual([1, 2].flatMap(round => [1, 2].map(candidate => ({
+      round, laterRounds: 2 - round, laterCandidatesThisRound: 2 - candidate, maxOutputTokens: 512,
+      priorProposerTokensThisRound: candidate === 1 ? 0 : 26,
+    }))))
+    const changed = { ...cfg, run: { ...cfg.run, proposer: { ...cfg.run.proposer, meter: false } } }
+    await expect(runCampaignFromConfig(parseLauncherConfig(JSON.stringify(changed)), { evaluator }))
+      .rejects.toThrow('configuration changed')
+    expect(prompts).toHaveLength(4)
+    const history = contexts[2].history
+    expect(contexts[3].history).toEqual(history)
+    expect(history).toHaveLength(2)
     const score = history[0].score
     expect(Number.isFinite(score)).toBe(true)
-    expect(history).toEqual([{
-      round: 1, candidate: 1, relativePath: 'userland/prompts/base.txt', content: 'attempt-1', score,
-    }])
+    expect(history).toEqual([1, 2].map(candidate => ({
+      round: 1, candidate, relativePath: 'userland/prompts/base.txt', content: 'attempt-' + candidate, score,
+    })))
   } finally {
     globalThis.fetch = originalFetch
     if (originalKey === undefined) delete process.env.OPENROUTER_API_KEY
