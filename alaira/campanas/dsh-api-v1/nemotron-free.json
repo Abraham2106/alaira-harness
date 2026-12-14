@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "campaignId": "subq-savant-14-r1",
+  "campaignId": "free-nemotron-35-r1",
   "enabled": true,
   "roots": {
-    "evaluator": "${ALAIRA_ROOT}/.runtime/campaigns/subq-savant-14-r1/evaluator",
-    "proposer": "${ALAIRA_ROOT}/.runtime/campaigns/subq-savant-14-r1/proposer"
+    "evaluator": "${ALAIRA_ROOT}/.runtime/campaigns/free-nemotron-35-r1/evaluator",
+    "proposer": "${ALAIRA_ROOT}/.runtime/campaigns/free-nemotron-35-r1/proposer"
   },
   "host": {
     "kind": "dsh-sdk",
@@ -12,12 +12,12 @@
   },
   "model": {
     "provider": "openrouter",
-    "model": "subquadratic/subq-savant-1.4"
+    "model": "nvidia/nemotron-3.5-lightning-free"
   },
   "gpu": {
     "vendor": "nvidia",
     "allowFallback": false,
-    "lockPath": "${ALAIRA_ROOT}/.runtime/campaigns/subq-savant-14-r1/campaign.lock"
+    "lockPath": "${ALAIRA_ROOT}/.runtime/campaigns/free-nemotron-35-r1/campaign.lock"
   },
   "loop": {
     "maxRounds": 1,
@@ -36,12 +36,12 @@
     "baseProfileDirectory": "${ALAIRA_ROOT}/alaira/campanas/dsh-api-v1/minimal",
     "identity": {
       "driverId": "openrouter",
-      "modelId": "subquadratic/subq-savant-1.4"
+      "modelId": "nvidia/nemotron-3.5-lightning-free"
     },
     "markActor": "alaira-launcher",
     "proposer": {
       "kind": "openrouter",
-      "model": "subquadratic/subq-savant-1.4",
+      "model": "nvidia/nemotron-3.5-lightning-free",
       "maxTokens": 4096,
       "history": true
     }

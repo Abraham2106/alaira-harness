@@ -17,7 +17,7 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { EgressProxy } from './eficiencia/egress/proxy.ts'
 import { campaignForbiddenStrings, createGuardedDshCampaignEvaluator } from './eficiencia/egress/campaign-evaluator.ts'
 import { startProposerGateway } from './eficiencia/egress/proposer-gateway.ts'
-import { loadUpstreamKey, selectUpstream } from './eficiencia/egress/upstream.ts'
+import { checkFreeCampaign, loadUpstreamKey, selectUpstream } from './eficiencia/egress/upstream.ts'
 import { DUMMY_KEY } from './eficiencia/round/environment.ts'
 import { startScriptedToolModel } from './eficiencia/testing/scripted-model.mjs'
 import { DatabaseSync } from 'node:sqlite'
@@ -60,6 +60,10 @@ const rehearsal = process.env.ALAIRA_CAMPAIGN_REHEARSAL === '1'
 const rehearsalPatch = rehearsal && process.env.ALAIRA_REHEARSAL_PATCH === '1'
 const minimalPersona = process.env.ALAIRA_MINIMAL_PERSONA === '1'
 const upstream = selectUpstream()
+if (!rehearsal && (config.campaignId.startsWith('free-') || process.env.ALAIRA_FREE_ONLY === '1')) {
+  const proposer = config.run?.proposer
+  await checkFreeCampaign(upstream, [config.model.model, ...(proposer?.kind === 'openrouter' ? [proposer.model] : [])])
+}
 const key = rehearsal ? 'rehearsal-local' : loadUpstreamKey(root, upstream)
 /** Locked bridge revision. v2 (default since 2026-12-06) stops path-checking grep's regex `pattern`; v1 reproduces
  * receipts recorded before that fix. Never mix receipts of both revisions in one comparison. */

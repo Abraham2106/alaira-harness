@@ -30,3 +30,26 @@ export function loadUpstreamKey(root: string, upstream: Upstream): string {
   if (!key) throw new Error(`the ${upstream.id} credential (${upstream.keyEnv}) is unavailable`)
   return key
 }
+
+/** Require explicit zero prices, including any additional billable dimensions. */
+export function assertFreeModels(catalog: unknown, models: readonly string[]): void {
+  const rows = (catalog as { data?: { id?: unknown, pricing?: Record<string, unknown> }[] } | null)?.data
+  if (!Array.isArray(rows) || !models.length) throw new Error('Free campaign requires a model catalog')
+  const zero = (value: unknown) => value === 0 || (typeof value === 'string' && /^0(?:\.0+)?$/.test(value))
+  for (const model of new Set(models)) {
+    const matches = rows.filter(row => row?.id === model)
+    const prices = matches.length === 1 ? matches[0]?.pricing : undefined
+    if (!prices || !zero(prices.input) || !zero(prices.output) || !Object.values(prices).every(zero)) {
+      throw new Error('Missing, ambiguous or nonzero Vercel pricing for ' + model)
+    }
+  }
+}
+
+export async function checkFreeCampaign(upstream: Upstream, models: readonly string[]): Promise<void> {
+  if (upstream.id !== 'vercel') throw new Error('Free campaign requires Vercel AI Gateway')
+  const response = await fetch(PROVIDERS.vercel.url + '/models', {
+    redirect: 'error', signal: AbortSignal.timeout(15_000), cache: 'no-store',
+  })
+  if (!response.ok) throw new Error('Cannot verify Vercel pricing: HTTP ' + response.status)
+  assertFreeModels(await response.json(), models)
+}
