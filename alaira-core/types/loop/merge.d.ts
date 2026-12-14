@@ -1,3 +1,4 @@
+/** Merge multiple accepted candidates into h′ inside a clean Σ-confined worktree. */
 import type { SurfaceManifest } from '../profile/index.ts';
 import { admitCandidateDiff } from '../profile/index.ts';
 import { selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch } from './merge-plan.ts';

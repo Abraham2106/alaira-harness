@@ -1,16 +1,16 @@
 import type { ModelMeteringEvidence } from '../tasks/ports.ts';
 export declare const meteringEvidenceSchema: import("../schema.ts").Schema<{
     attempts: {
-        state: "committed" | "interrupted" | "uncommitted";
-        turn: number | null;
-        step: number | null;
-        finishReason: "error" | "stop" | "tool-calls" | "max-tokens" | "aborted" | null;
-        generationId: null;
-        uncachedInputTokens: number | null;
-        outputTokens: number | null;
         cacheReadTokens: number | null;
         cacheWriteTokens: number | null;
+        finishReason: "aborted" | "error" | "max-tokens" | "stop" | "tool-calls" | null;
+        generationId: null;
+        outputTokens: number | null;
         reportedTotalTokens: number | null;
+        state: "committed" | "interrupted" | "uncommitted";
+        step: number | null;
+        turn: number | null;
+        uncachedInputTokens: number | null;
     }[];
     retriesStarted: number;
     retryEvents: number;

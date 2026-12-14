@@ -18,5 +18,5 @@ export interface CampaignReportInput {
     readonly lineages: readonly ProfileLineage[];
     readonly exporters: readonly string[];
 }
-export declare const REPORT_SECTIONS: readonly ["Resumen", "Manifiesto de corrida", "Rondas", "Candidatos aceptados", "Costos", "Seguridad", "Limitaciones", "Destinos de exportación"];
+export declare const REPORT_SECTIONS: readonly ['Resumen', 'Manifiesto de corrida', 'Rondas', 'Candidatos aceptados', 'Costos', 'Seguridad', 'Limitaciones', 'Destinos de exportación'];
 export declare function renderCampaignReport(input: CampaignReportInput): string;

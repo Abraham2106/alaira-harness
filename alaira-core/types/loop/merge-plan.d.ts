@@ -1,4 +1,3 @@
-/** Merge inputs and the single-candidate fallback choice. Pure (ADR-D5). */
 export interface MergePatch {
     readonly relativePath: string;
     readonly content: string;

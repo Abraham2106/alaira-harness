@@ -5,13 +5,13 @@
 import type { ProposerDriverContext, ScriptedProposerPatch } from './contracts.ts';
 export declare const DraftOutputSchema: import("../schema.ts").Schema<{
     patches: {
-        content: string;
         audit: {
-            targetSignature: string;
-            surface: "prompt" | "skill";
             expectedEffect: string;
             regressionRisks: string[];
+            surface: "prompt" | "skill";
+            targetSignature: string;
         };
+        content: string;
         relativePath: string;
     }[];
 }>;

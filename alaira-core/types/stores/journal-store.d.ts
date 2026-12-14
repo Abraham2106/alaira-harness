@@ -3,7 +3,7 @@
  * `SelfImprovingJournal` in `loop/journal.ts`; tests and observers may wrap or replace it.
  */
 /** Steps a campaign can record, in no particular order. Unknown names are rejected by implementations. */
-export declare const JOURNAL_STEP_NAMES: readonly ["cost_observation", "cost_start", "evaluation_interrupted", "round_start", "evaluate", "evidence", "propose", "candidate_preflight", "candidate_evaluate", "candidate_gate", "merge_build", "merge_evaluate", "merge_revalidate", "promotion_intent", "promote", "keep_profile", "round_complete", "campaign_stop", "baseline_start", "baseline_complete", "baseline_interrupted"];
+export declare const JOURNAL_STEP_NAMES: readonly ['cost_observation', 'cost_start', 'evaluation_interrupted', 'round_start', 'evaluate', 'evidence', 'propose', 'candidate_preflight', 'candidate_evaluate', 'candidate_gate', 'merge_build', 'merge_evaluate', 'merge_revalidate', 'promotion_intent', 'promote', 'keep_profile', 'round_complete', 'campaign_stop', 'baseline_start', 'baseline_complete', 'baseline_interrupted'];
 export type JournalStepName = typeof JOURNAL_STEP_NAMES[number];
 export interface JournalStepRecord {
     readonly sequence: number;

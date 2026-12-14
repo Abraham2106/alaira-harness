@@ -1,15 +1,15 @@
 import { type CampaignEvent, type CampaignEventType, type EventAttributeValue } from './catalog.ts';
 export declare const CampaignEventSchema: import("../schema.ts").Schema<{
     at: string;
-    schemaVersion: 1;
-    eventId: string;
-    type: CampaignEventType;
-    campaignId: string;
     attributes: Record<string, EventAttributeValue>;
+    campaignId: string;
     candidateId?: string;
     evaluationId?: string;
-    roundNumber?: number;
+    eventId: string;
     journalSequence?: number;
+    roundNumber?: number;
+    schemaVersion: 1;
+    type: CampaignEventType;
 }>;
 export declare class EventLogError extends Error {
     readonly line: number;

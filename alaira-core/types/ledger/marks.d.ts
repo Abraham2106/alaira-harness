@@ -17,10 +17,10 @@ export interface VerificationMark {
     readonly body: VerificationMarkBody;
 }
 declare const markInputSchema: import("../schema.ts").Schema<{
-    gateVersion: string;
     artifactDigest: string;
-    suiteDigest: string;
+    gateVersion: string;
     metricsDigest: string;
+    suiteDigest: string;
 }>;
 export type VerificationMarkInput = Infer<typeof markInputSchema>;
 /** Validate mark fields recovered from an owner-controlled durable intent. */

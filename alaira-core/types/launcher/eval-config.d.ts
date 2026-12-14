@@ -1,45 +1,45 @@
 import type { Variant } from '../evals/types.ts';
 declare const EvalConfigSchema: import("../schema.ts").Schema<{
-    runId: string;
-    version: 1;
-    host: {
-        kind: "dsh-sdk";
-        command: string;
-        patches?: string[];
-        nodePath?: string;
-        nodeArgs?: string[];
-    } | {
-        kind: "llama.cpp";
-        device: string;
-        command: string;
-        routes: {
-            key: string;
-            weights: string;
-            baseUrl: string;
-        }[];
-        gpuLayers?: number;
-    };
-    roots: {
-        evaluator: string;
-    };
-    suiteDirectory: string;
-    reservedCatalogDirectory: string;
-    variants: unknown[];
-    judge?: {
-        provider: string;
-        model: string;
-        kind: "loopback";
-        baseUrl: string;
-        weights?: string;
-        gpuLayers?: number | "auto";
-        calibrationPath?: string;
-    };
-    turnTimeoutMs?: number;
     gpu?: {
         lockPath: string;
     };
-    repository?: string;
+    host: {
+        command: string;
+        kind: "dsh-sdk";
+        nodeArgs?: string[];
+        nodePath?: string;
+        patches?: string[];
+    } | {
+        command: string;
+        device: string;
+        gpuLayers?: number;
+        kind: "llama.cpp";
+        routes: {
+            baseUrl: string;
+            key: string;
+            weights: string;
+        }[];
+    };
+    judge?: {
+        baseUrl: string;
+        calibrationPath?: string;
+        gpuLayers?: number | "auto";
+        kind: "loopback";
+        model: string;
+        provider: string;
+        weights?: string;
+    };
     profileDirectory?: string;
+    repository?: string;
+    reservedCatalogDirectory: string;
+    roots: {
+        evaluator: string;
+    };
+    runId: string;
+    suiteDirectory: string;
+    turnTimeoutMs?: number;
+    variants: unknown[];
+    version: 1;
 }>;
 type ConfigShape = typeof EvalConfigSchema['_type'];
 export type EvalConfig = Omit<ConfigShape, 'variants'> & {

@@ -1,6 +1,6 @@
 import type { CandidateChangedFile, CandidateDiffDecision, HarnessEditDecision, HarnessProfile, SurfaceManifest } from './types.ts';
 /** Paths never admissible even if mistakenly listed in Σ. */
-export declare const FORBIDDEN_TOUCH_PREFIXES: readonly ["kernel/", "partitions/"];
+export declare const FORBIDDEN_TOUCH_PREFIXES: readonly ['kernel/', 'partitions/'];
 export declare function isForbiddenHarnessTouch(relativePath: string): boolean;
 /** Allow edits only under declared surfaces; deny on the first out-of-surface path.
  * @param profile Loaded harness profile version 1.

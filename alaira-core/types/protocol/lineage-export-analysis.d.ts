@@ -2,7 +2,7 @@
 import type { GateOutcomeRecord } from './metrics.ts';
 import { type AcceptanceSummary } from './metrics.ts';
 import { type BootstrapCiOptions, type BootstrapConfidenceInterval, type HolmAdjustmentResult, type McNemarResult, type PairedTaskOutcome } from './stats.ts';
-export declare const SYNTHETIC_PIPELINE_LABEL: "synthetic-fixture-not-preregistered";
+export declare const SYNTHETIC_PIPELINE_LABEL: 'synthetic-fixture-not-preregistered';
 export type LineageExportCandidateRecord = {
     readonly kind: 'candidate';
     readonly sequence: number;

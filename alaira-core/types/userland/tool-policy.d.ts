@@ -13,6 +13,6 @@ export type ToolPreflightResult = {
 };
 export declare class ToolPreflightRejectedError extends Error {
     readonly results: readonly ToolPreflightResult[];
-    readonly code: "tool-preflight-rejected";
+    readonly code: 'tool-preflight-rejected';
     constructor(results: readonly ToolPreflightResult[]);
 }

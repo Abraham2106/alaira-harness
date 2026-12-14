@@ -5,16 +5,16 @@ import { type UserlandIsolatedExecutor } from './isolated-execution.ts';
 import { type VerifierOpinion } from './verifier-subagent.ts';
 /** Userland prefixes the isolated evaluator may consume. */
 export declare const EVALUATION_SURFACE_PREFIXES: Readonly<{
-    readonly prompt: "userland/prompts/";
-    readonly skill: "userland/skills/";
-    readonly tool: "userland/tools/";
-    readonly guard: "userland/guards/";
-    readonly verifier: "userland/verifiers/";
+    readonly prompt: 'userland/prompts/';
+    readonly skill: 'userland/skills/';
+    readonly tool: 'userland/tools/';
+    readonly guard: 'userland/guards/';
+    readonly verifier: 'userland/verifiers/';
 }>;
 export type EvaluationOverlaySurface = keyof typeof EVALUATION_SURFACE_PREFIXES;
 /** Guard or verifier denied an isolated evaluation without touching partition payloads. */
 export declare class UserlandVerifierDisputedError extends Error {
-    readonly code: "userland-verifier-disputed";
+    readonly code: 'userland-verifier-disputed';
     constructor(message: string);
 }
 export type IsolatedEvaluationOverlay = {

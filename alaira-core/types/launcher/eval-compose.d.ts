@@ -33,14 +33,23 @@ export type PreparedEvaluation = Awaited<ReturnType<typeof prepareEvaluation>>;
 export declare function executeEvaluation(config: EvalConfig, prepared: PreparedEvaluation, split: EvalSplit, onlySmoke: boolean, phase: 'all' | 'execute' | 'judge', variantKey: string | undefined, signal: AbortSignal): Promise<number>;
 export declare function writeEvaluationReport(config: EvalConfig, prepared: PreparedEvaluation, split: EvalSplit): {
     report: {
+        format: string;
+        version: number;
+        split: EvalSplit;
+        identity: RunContext;
+        testQueries: number;
+        policy: import("../evals/types.ts").FloorPolicy;
+        evidenceDigest: string;
+        devEvidence?: {
+            variantKey: string;
+            taskId: string;
+            version: string;
+            repetition: number;
+            outcome: import("../evals/types.ts").ExecutionOutcome;
+            reason: string;
+            failedChecks: readonly string[];
+        }[];
         variants: ({
-            judgeUsage: {
-                totalTokens: number;
-                calls: number;
-                complete: boolean;
-            };
-            comparisonDigest: string;
-            uncalibratedJudgements: number;
             variantKey: string;
             split: EvalSplit;
             total: import("../evals/types.ts").GroupScore;
@@ -56,19 +65,17 @@ export declare function writeEvaluationReport(config: EvalConfig, prepared: Prep
             meanWallMs: number;
             status: import("../evals/types.ts").DecisionStatus;
             reasons: readonly string[];
+            comparisonDigest: string;
+            uncalibratedJudgements: number;
             model: string;
             provider: string;
             pricing: import("../evals/types.ts").Pricing;
-        } | {
             judgeUsage: {
                 totalTokens: number;
                 calls: number;
                 complete: boolean;
             };
-            criticalFailures: number;
-            unstableCases: number;
-            comparisonDigest: string;
-            uncalibratedJudgements: number;
+        } | {
             variantKey: string;
             split: EvalSplit;
             total: import("../evals/types.ts").GroupScore;
@@ -82,9 +89,18 @@ export declare function writeEvaluationReport(config: EvalConfig, prepared: Prep
             meanWallMs: number;
             status: import("../evals/types.ts").DecisionStatus;
             reasons: readonly string[];
+            comparisonDigest: string;
+            uncalibratedJudgements: number;
+            criticalFailures: number;
+            unstableCases: number;
             model: string;
             provider: string;
             pricing: import("../evals/types.ts").Pricing;
+            judgeUsage: {
+                totalTokens: number;
+                calls: number;
+                complete: boolean;
+            };
         })[];
         selection: import("../evals/types.ts").Selection;
         pairedMcNemarInformative: {
@@ -96,22 +112,6 @@ export declare function writeEvaluationReport(config: EvalConfig, prepared: Prep
             right: string;
         }[];
         limitations: string[];
-        devEvidence?: {
-            variantKey: string;
-            taskId: string;
-            version: string;
-            repetition: number;
-            outcome: import("../evals/types.ts").ExecutionOutcome;
-            reason: string;
-            failedChecks: readonly string[];
-        }[];
-        format: string;
-        version: number;
-        split: EvalSplit;
-        identity: RunContext;
-        testQueries: number;
-        policy: import("../evals/types.ts").FloorPolicy;
-        evidenceDigest: string;
     };
     json: string;
     markdown: string;

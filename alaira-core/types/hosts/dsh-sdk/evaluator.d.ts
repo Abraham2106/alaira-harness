@@ -25,6 +25,12 @@ export interface DshSdkEvaluatorOptions {
      * It must be a self-contained host overlay. Its exact bytes are captured once and enter the fingerprint. See `hosts-patches/evaluation-no-delegation.cordis.patch.yml`.
      */
     readonly noDelegationPatch?: string;
+    /**
+     * Host-only resume across quota windows: absolute path of a replay journal (see replay-journal.ts). A result whose
+     * identity (task, exact profile bytes, fingerprint, model, limits) matches a recorded complete result is returned
+     * without inference. It does not enter the fingerprint: a replayed result is this evaluator's own earlier output.
+     */
+    readonly replayJournal?: string;
 }
 /** Per-evaluation options: the candidate harness as patch files applied above the launch's own patches. */
 export interface DshSdkEvaluateOptions {

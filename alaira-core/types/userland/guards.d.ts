@@ -1,5 +1,5 @@
 /** Only hooks userland guards may register; kernel ToolPolicy remains authoritative. */
-export declare const USERLAND_GUARD_HOOKS: readonly ["agent/pre-step", "tools/post-execute", "agent/turn-stopping"];
+export declare const USERLAND_GUARD_HOOKS: readonly ['agent/pre-step', 'tools/post-execute', 'agent/turn-stopping'];
 export type UserlandGuardHook = (typeof USERLAND_GUARD_HOOKS)[number];
 export declare const USERLAND_GUARD_TIMEOUT_MS = 8000;
 export type UserlandGuardManifest = {
@@ -25,7 +25,7 @@ export type UserlandToolMutation = {
     readonly reason: string;
 };
 export declare class UserlandGuardRejectedError extends Error {
-    readonly code: "userland-guard-rejected";
+    readonly code: 'userland-guard-rejected';
     constructor(message: string);
 }
 /**

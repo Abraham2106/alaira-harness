@@ -14,7 +14,7 @@ export interface DinFailureRecord {
     readonly traceFragments: readonly string[];
 }
 /** Check-id/detail keyword label. Not a reconstruction of the agent trajectory. */
-export declare const FAILURE_DIAGNOSIS_BASIS: "first-failing-check-id-and-detail";
+export declare const FAILURE_DIAGNOSIS_BASIS: 'first-failing-check-id-and-detail';
 export type FailureDiagnosisClass = 'instruction' | 'tool-misuse' | 'environment' | 'unclassified';
 export interface FailureDiagnosis {
     readonly class: FailureDiagnosisClass;

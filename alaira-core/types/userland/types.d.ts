@@ -39,6 +39,6 @@ export type ProfileMismatchReason = 'unknown-profile' | 'ambiguous-identity' | '
 /** Fail-closed resolution error; keeps the previous active pointer unchanged. */
 export declare class ProfileMismatchError extends Error {
     readonly reason: ProfileMismatchReason;
-    readonly code: "profile-mismatch";
+    readonly code: 'profile-mismatch';
     constructor(reason: ProfileMismatchReason, message: string);
 }
