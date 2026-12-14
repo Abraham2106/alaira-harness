@@ -238,10 +238,17 @@ it('promotes with verification mark then reverts on late Dsl regression and reco
     reasonCodes: [DSL_CHECKPOINT_REGRESSION],
     sealedPartitionConsumed: true,
   }
-  const blocked = await ExperimentLedger.open(join(workspace, 'blocked-rollback.sqlite'), 1)
-  onTestFinished(() => { blocked.close() })
-  blocked.appendCandidate({ ...promoted.candidateRecord, decision: 'keep' })
+  const unrelated = await ExperimentLedger.open(join(workspace, 'unrelated.sqlite'), 32)
+  onTestFinished(() => { unrelated.close() })
+  unrelated.appendCandidate({ ...promoted.candidateRecord, decision: 'keep' })
   const beforeBlockedRollback = pointer.active
+  await expect(rollbackAfterGateRegression(unrelated, pointer, rollbackContext, store))
+    .rejects.toThrow('active profile does not match the latest durable decision')
+  expect(pointer.active).toEqual(beforeBlockedRollback)
+
+  // The retention guard is reachable only with the durable promotion that owns this pointer.
+  const blocked = await ExperimentLedger.open(ledgerPath, 2)
+  onTestFinished(() => { blocked.close() })
   await expect(rollbackAfterGateRegression(blocked, pointer, rollbackContext, store)).rejects.toThrow('retention bound')
   expect(pointer.active).toEqual(beforeBlockedRollback)
   const rolled = await rollbackAfterGateRegression(ledger, pointer, rollbackContext, store)

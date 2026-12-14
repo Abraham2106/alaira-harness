@@ -148,14 +148,15 @@ function expectedAnswer(id: string): string {
   return id.startsWith('pass-') ? `ok-${id.slice('pass-'.length)}` : 'wrong'
 }
 
-it('measures model and generation-plan identity while allowing different harness messages', { timeout: 30_000 }, async () => {
+it('requires equal host messages, model and generation plan for campaign comparison', { timeout: 30_000 }, async () => {
   const catalog = buildCatalog()
   const split = splitTaskCatalog(catalog, { seed: 'identity' })
   const plan = buildPlan(catalog, split, 1)
-  const fixture = await evaluationFixture([...plan, ...plan, ...plan, ...plan, ...plan, ...plan])
+  const fixture = await evaluationFixture(Array.from({ length: 7 }, () => plan).flat())
   const campaign = new CampaignEvaluator(catalog, fixture.evaluator, fixture.ctx.alairaAudit, { split, repetitions: 1 })
   const baseline = await campaign.evaluateHeldPartitions(fixture.driver, fixture.request, fixture.authority)
-  const harnessChange = await campaign.evaluateHeldPartitions(fixture.driver, {
+  const repeat = await campaign.evaluateHeldPartitions(fixture.driver, structuredClone(fixture.request), fixture.authority)
+  const messageChange = await campaign.evaluateHeldPartitions(fixture.driver, {
     ...fixture.request,
     messages: [createMessage({
       role: 'system',
@@ -170,7 +171,10 @@ it('measures model and generation-plan identity while allowing different harness
     maxTokens: (fixture.request.maxTokens ?? 100) + 1,
   }, fixture.authority)
   const seedChange = await campaign.evaluateHeldPartitions(fixture.driver, { ...fixture.request, seed: 123 }, fixture.authority)
-  expect(areCampaignsComparable(baseline, harnessChange)).toBe(true)
+  // Request messages are fixed host inputs. Candidate profile patches travel separately.
+  expect(areCampaignsComparable(baseline, repeat)).toBe(true)
+  expect(messageChange.comparison.planDigest).not.toBe(baseline.comparison.planDigest)
+  expect(areCampaignsComparable(baseline, messageChange)).toBe(false)
   expect(areCampaignsComparable(baseline, modelChange)).toBe(false)
   expect(areCampaignsComparable(baseline, planChange)).toBe(false)
   expect(areCampaignsComparable(baseline, maxTokenChange)).toBe(false)

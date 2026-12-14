@@ -1,4 +1,5 @@
 /** WP3.8: disabled start, Algorithm 1 integration, and I1–I5 adversarial denials. */
+import { DEFAULT_SELF_IMPROVING_CONFIG as coreDefaults } from '@alaira/core/loop'
 import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -340,6 +341,19 @@ it.each(['driverVersion', 'driverFingerprint', 'seeds', 'planDigest', 'modelDige
   expect(deps.pointer.active).toEqual(activeBefore)
   expect(getMarks(deps.ledger)).toHaveLength(0)
   expect(listRounds(deps.ledger).some(row => row.decision === 'reject' && row.reasonCodes.includes('R1'))).toBe(true)
+})
+
+it('keeps Cordis defaults aligned with the disabled core campaign', async () => {
+  expect(DEFAULT_SELF_IMPROVING_CONFIG).toEqual(coreDefaults)
+  const root = await ownedTemp('alaira-defaults-')
+  const ctx = new Context()
+  onTestFinished(async () => { await ctx.fiber.dispose() })
+  await ctx.plugin(DriverRegistry)
+  await ctx.plugin(Audit, { path: join(root, 'audit.sqlite'), maxRecords: 128 })
+  await ctx.plugin(HarnessProfileAdmission, profileInput)
+  await ctx.plugin(SelfImprovingHarness, {})
+  expect(ctx.alairaSelfImproving.config).toEqual(coreDefaults)
+  await expect(ctx.alairaSelfImproving.start()).rejects.toThrow(SelfImprovingDisabledError)
 })
 
 it('rejects start when alaira.selfImproving.enabled is false without worktrees or evaluation', async () => {
