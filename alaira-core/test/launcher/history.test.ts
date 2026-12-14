@@ -1,0 +1,45 @@
+import { createHash } from 'node:crypto'
+import { deepStrictEqual, throws } from 'node:assert/strict'
+import { test } from 'node:test'
+import { proposalHistory } from '../../src/launcher/history.ts'
+import type { JournalStepRecord } from '../../src/stores/journal-store.ts'
+
+const patch = { relativePath: 'userland/prompts/base.txt', content: 'try this' }
+
+function round(n: number, body = patch): JournalStepRecord[] {
+  const candidateId = `demo-r${n}-c1`
+  const diffDigest = createHash('sha256').update(JSON.stringify([body])).digest('hex')
+  const row = (step: JournalStepRecord['step'], payload: Record<string, unknown>, offset: number) =>
+    ({ step, payload, sequence: n * 4 + offset, roundNumber: n, campaignId: 'demo', at: '' })
+  return [
+    row('candidate_preflight', { candidateId, diffDigest, ok: true }, 0),
+    row('candidate_evaluate', {
+      candidateId, metrics: { heldIn: { meanP: 0.25 }, heldOut: { meanP: 0.97, trace: 'SECRET' } },
+      observations: { sealed: 'SECRET' },
+    }, 1),
+    row('candidate_gate', { candidateId, decision: 'reject', reason: 'SECRET' }, 2),
+    row('round_complete', { decision: 'kept' }, 3),
+  ]
+}
+
+test('replay projects only completed prior edits and their held-in means', () => {
+  const rows = [...round(1), ...round(2).slice(0, -1), ...round(3), ...round(4)]
+  const replay = (steps: JournalStepRecord[]) => proposalHistory(steps, 'demo', 3, id => {
+    deepStrictEqual(id, 'demo-r1-c1')
+    return { ...patch, audit: 'SECRET' }
+  })
+  deepStrictEqual(replay(rows), [{ round: 1, candidate: 1, ...patch, score: 0.25 }])
+  deepStrictEqual(replay(JSON.parse(JSON.stringify(rows))), replay(rows))
+  deepStrictEqual(proposalHistory(rows, 'other', 5, () => patch), [])
+})
+
+test('a changed proposal cannot reuse an evaluated score', () => {
+  throws(() => proposalHistory(round(1), 'demo', 2, () => ({ ...patch, content: 'other' })), /digest mismatch/)
+})
+
+test('limit to the latest eight attempts and bound serialized UTF-8 bytes', () => {
+  const rows = Array.from({ length: 10 }, (_, i) => round(i + 1)).flat()
+  deepStrictEqual(proposalHistory(rows, 'demo', 11, () => patch).map(x => x.round), [3,4,5,6,7,8,9,10])
+  const large = { ...patch, content: 'á'.repeat(8192) }
+  deepStrictEqual(proposalHistory(round(1, large), 'demo', 2, () => large), [])
+})

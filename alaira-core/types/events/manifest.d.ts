@@ -44,6 +44,7 @@ export declare const RunManifestSchema: import("../schema.ts").Schema<{
         model?: string;
         maxTokens?: number;
         seed?: string;
+        history?: boolean;
         temperature?: number;
     };
     gate: {

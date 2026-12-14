@@ -15,8 +15,8 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
         command: string;
         args?: string[];
     } | {
-        maxTokens: number;
         kind: "openrouter";
+        maxTokens: number;
     };
     campaignId: string;
     loop: {
@@ -43,9 +43,12 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
             kind: "scripted";
             patchesFile: string;
         } | {
+            kind: "openrouter";
             model: string;
             maxTokens: number;
-            kind: "openrouter";
+            seed?: string;
+            history?: boolean;
+            temperature?: number;
         };
         goal: string;
         markActor: string;

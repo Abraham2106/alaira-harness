@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it, onTestFinished } from '../harness.ts'
+import { deriveProposerSeed } from '../../src/proposer/contracts.ts'
 import { parseLauncherConfig } from '../../src/launcher/config.ts'
 import { acquireGpuLock, GpuLockError } from '../../src/launcher/gpu-lock.ts'
 import { main } from '../../src/launcher/main.ts'
@@ -349,9 +350,11 @@ it('uses held-in diagnostics to propose edits with OpenRouter in consecutive rou
   const originalFetch = globalThis.fetch
   const originalKey = process.env.OPENROUTER_API_KEY
   const prompts: string[] = []
+  const requests: unknown[] = []
   process.env.OPENROUTER_API_KEY = 'test-key'
   globalThis.fetch = async (_input, init) => {
     const body = JSON.parse(String(init?.body)) as { messages: { content: string }[] }
+    requests.push(JSON.parse(String(init?.body)))
     prompts.push(body.messages[0]!.content)
     const draft = {
       patches: [{
@@ -374,12 +377,19 @@ it('uses held-in diagnostics to propose edits with OpenRouter in consecutive rou
     const cfg = {
       ...input,
       loop: { maxRounds: 2, candidateCount: 1, tauPar: 1 },
-      run: { ...run, proposer: { kind: 'openrouter', model: 'test/model', maxTokens: 512 } },
+      run: { ...run, proposer: { kind: 'openrouter', model: 'test/model', maxTokens: 512, temperature: 0.7, seed: 'trial' } },
     }
+    const invalid = { ...cfg, run: { ...cfg.run, proposer: { ...cfg.run.proposer, temperature: 0 } } }
+    await expect(runCampaignFromConfig(parseLauncherConfig(JSON.stringify(invalid)), { evaluator })).rejects.toThrow('positive temperature')
+    expect(requests).toHaveLength(0)
     const output = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(cfg)), { evaluator })
     expect(output.result.roundsCompleted).toBe(2)
     expect(output.profileAfter).not.toBe(output.profileBefore)
     expect(prompts).toHaveLength(2)
+    for (const round of [1, 2]) {
+      expect(Object.hasOwn(JSON.parse(prompts[round - 1]!.split('\n').at(-1)!), 'history')).toBe(false)
+      expect(requests[round - 1]).toMatchObject({ temperature: 0.7, seed: deriveProposerSeed('trial', round, 1) })
+    }
     expect(prompts[0]).not.toContain('heldOut')
     expect(prompts[0]).toContain('status-')
     expect(prompts[0]).toContain('Follow the task instructions.')
@@ -392,9 +402,64 @@ it('uses held-in diagnostics to propose edits with OpenRouter in consecutive rou
     const resumed = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(cfg)), { evaluator })
     expect(resumed.manifestDigest).toBe(output.manifestDigest)
     expect(prompts).toHaveLength(2)
+    const reseeded = { ...cfg, run: { ...cfg.run, proposer: { ...cfg.run.proposer, seed: 'different' } } }
+    await expect(runCampaignFromConfig(parseLauncherConfig(JSON.stringify(reseeded)), { evaluator })).rejects.toThrow('configuration changed')
     const changed = { ...cfg, run: { ...cfg.run, proposer: { kind: 'openrouter', model: 'other/model', maxTokens: 512 } } }
     await expect(runCampaignFromConfig(parseLauncherConfig(JSON.stringify(changed)), { evaluator })).rejects.toThrow('configuration changed')
     expect(prompts).toHaveLength(2)
+  } finally {
+    globalThis.fetch = originalFetch
+    if (originalKey === undefined) delete process.env.OPENROUTER_API_KEY
+    else process.env.OPENROUTER_API_KEY = originalKey
+  }
+})
+
+it('includes a rejected OpenRouter patch and its held-in score in the next prompt when history is enabled', async () => {
+  const dir = temp()
+  const originalFetch = globalThis.fetch
+  const originalKey = process.env.OPENROUTER_API_KEY
+  const prompts: string[] = []
+  process.env.OPENROUTER_API_KEY = 'test-key'
+  globalThis.fetch = async (_input, init) => {
+    const body = JSON.parse(String(init?.body)) as { messages: { content: string }[] }
+    prompts.push(body.messages[0]!.content)
+    const draft = {
+      patches: [{
+        relativePath: 'userland/prompts/base.txt', content: 'attempt-' + prompts.length,
+        audit: { targetSignature: 'status-format', surface: 'prompt', expectedEffect: 'Fix status', regressionRisks: [] },
+      }],
+    }
+    return new Response(JSON.stringify({
+      choices: [{ message: { content: JSON.stringify(draft) }, finish_reason: 'stop' }],
+      usage: { prompt_tokens: 20, completion_tokens: 6 },
+    }), { status: 200 })
+  }
+  try {
+    const evaluator = new ScriptedTaskEvaluator({
+      label: 'history-proposer',
+      respond: () => ({ text: '{"status":"pending"}' }),
+    })
+    const input = runConfig(dir)
+    const run = (input as unknown as { run: Record<string, unknown> }).run
+    const cfg = {
+      ...input,
+      loop: { maxRounds: 2, candidateCount: 1, tauPar: 2 },
+      run: { ...run, proposer: { kind: 'openrouter', model: 'test/model', maxTokens: 512, temperature: 0.7, seed: 'trial', history: true } },
+    }
+    const output = await runCampaignFromConfig(parseLauncherConfig(JSON.stringify(cfg)), { evaluator })
+    expect(output.result.roundsCompleted).toBe(2)
+    expect(output.profileAfter).toBe(output.profileBefore)
+    expect(prompts).toHaveLength(2)
+    for (const prompt of prompts) expect(prompt).not.toContain('heldOut')
+    const contexts = prompts.map(prompt => JSON.parse(prompt.split('\n').at(-1)!))
+    expect(contexts[0].history).toEqual([])
+    const history = contexts[1].history
+    expect(history).toHaveLength(1)
+    const score = history[0].score
+    expect(Number.isFinite(score)).toBe(true)
+    expect(history).toEqual([{
+      round: 1, candidate: 1, relativePath: 'userland/prompts/base.txt', content: 'attempt-1', score,
+    }])
   } finally {
     globalThis.fetch = originalFetch
     if (originalKey === undefined) delete process.env.OPENROUTER_API_KEY

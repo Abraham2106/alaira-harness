@@ -59,7 +59,12 @@ export const LauncherConfigSchema = s.strictObject({
     markActor: label,
     proposer: s.discriminatedUnion('kind', ['scripted', 'openrouter'], [
       s.strictObject({ kind: s.literal('scripted'), patchesFile: absolutePath }),
-      s.strictObject({ kind: s.literal('openrouter'), model: label, maxTokens: s.number().int().positive() }),
+      s.strictObject({
+        kind: s.literal('openrouter'), model: label, maxTokens: s.number().int().positive(),
+        temperature: s.number().nonnegative().refine(value => value <= 2, { message: 'temperature exceeds 2' }).optional(),
+        history: s.custom((value): value is boolean => typeof value === 'boolean').optional(),
+        seed: s.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,199}$/).optional(),
+      }),
     ]),
   }).optional(),
 })

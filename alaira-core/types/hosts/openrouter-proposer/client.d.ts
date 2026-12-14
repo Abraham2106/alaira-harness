@@ -5,6 +5,8 @@ export interface DraftRequest {
     readonly endpoint?: string;
     readonly signal: AbortSignal;
     readonly maxTokens: number;
+    readonly temperature?: number;
+    readonly seed?: number;
 }
 export interface DraftResponse {
     readonly text: string;

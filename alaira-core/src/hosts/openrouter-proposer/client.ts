@@ -11,6 +11,8 @@ export interface DraftRequest {
   readonly endpoint?: string
   readonly signal: AbortSignal
   readonly maxTokens: number
+  readonly temperature?: number
+  readonly seed?: number
 }
 
 export interface DraftResponse {
@@ -108,7 +110,8 @@ export async function requestDraft(input: DraftRequest): Promise<DraftResponse> 
       body: JSON.stringify({
         model: input.model,
         messages: [{ role: 'user', content: input.prompt }],
-        temperature: 0,
+        temperature: input.temperature ?? 0,
+        ...(input.seed === undefined ? {} : { seed: input.seed }),
         max_tokens: input.maxTokens,
         stream: false,
       }),
