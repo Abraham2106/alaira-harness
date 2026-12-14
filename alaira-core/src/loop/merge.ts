@@ -1,5 +1,4 @@
 /** Merge multiple accepted candidates into h′ inside a clean Σ-confined worktree. */
-import { createHash } from 'node:crypto'
 import type { SurfaceManifest } from '../profile/index.ts'
 import { admitCandidateDiff } from '../profile/index.ts'
 import {
@@ -9,7 +8,7 @@ import {
   writeUserlandFile,
 } from '../proposer/index.ts'
 import { mapDeclaredPatchBytes } from '../proposer/contracts.ts'
-import { canonicalMergedPatches, selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch } from './merge-plan.ts'
+import { canonicalMergedPatches, digestPatches, selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch } from './merge-plan.ts'
 
 export { selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch }
 
@@ -21,13 +20,6 @@ export interface MergeBuildResult {
   readonly admission: Awaited<ReturnType<typeof admitCandidateDiff>>
   /** Present only when the host requests a live, owned worktree. */
   readonly cleanup?: () => Promise<void>
-}
-
-function digestPatches(patches: readonly MergePatch[]): string {
-  const canonical = patches
-    .map(patch => ({ relativePath: patch.relativePath, content: patch.content }))
-    .sort((left, right) => left.relativePath.localeCompare(right.relativePath))
-  return createHash('sha256').update(JSON.stringify(canonical), 'utf8').digest('hex')
 }
 
 /**

@@ -30,7 +30,7 @@ import type { CampaignKernelResult, CampaignRoundMetrics } from '../tasks/index.
 import { areCampaignsComparable, CampaignEvaluationError } from '../tasks/index.ts'
 import { ToolPreflightRejectedError, isCallableUserlandToolEffect } from '../userland/tool-policy.ts'
 import type { mergeAcceptedCandidates } from './merge.ts'
-import { canonicalMergedPatches, freezeMergePatches, selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch } from './merge-plan.ts'
+import { canonicalMergedPatches, digestPatches, freezeMergePatches, selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch } from './merge-plan.ts'
 import type { JournalStepRecord, JournalStore } from '../stores/journal-store.ts'
 import { proposerSpendDelta, replayCampaignCost, settleCampaignCost, type CampaignCostStage } from './campaign-cost.ts'
 import { campaignEvent, type CampaignEventType } from '../events/catalog.ts'
@@ -237,13 +237,6 @@ function ledgerPartitionMetrics(metrics: CampaignRoundMetrics): PartitionMetrics
       violations: metrics.partitionMetrics.heldOut.violations,
     },
   }
-}
-
-function diffDigestFromPatches(patches: readonly MergePatch[]): string {
-  const canonical = patches
-    .map(patch => ({ relativePath: patch.relativePath, content: patch.content }))
-    .sort((left, right) => left.relativePath.localeCompare(right.relativePath))
-  return createHash('sha256').update(JSON.stringify(canonical), 'utf8').digest('hex')
 }
 
 function recordKeepRound(
@@ -638,7 +631,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         if (admitted && patchBodies.length > 0) {
           await deps.adapters.toolPreflight(proposerResult.worktreePath, patchBodies)
           deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_preflight', {
-            candidateId, ok: true, diffDigest: diffDigestFromPatches(patchBodies), audit,
+            candidateId, ok: true, diffDigest: digestPatches(patchBodies), audit,
           })
         }
       }
@@ -665,7 +658,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
           ? [...new Set([...gateResult.reasonCodes, 'I3'])]
           : gateResult.reasonCodes
         adversarialLedgerReject(
-          deps.ledger, rid, candidateId, diffDigestFromPatches(patchBodies), baseline.seeds,
+          deps.ledger, rid, candidateId, digestPatches(patchBodies), baseline.seeds,
           deps.hooks, reasonCodes, violations,
         )
         deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_gate', {
@@ -682,7 +675,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         const reason = admitted ? 'empty-patch' : 'admission'
         const reasonCodes = ['R4']
         deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_preflight', { candidateId, ok: false, reason })
-        adversarialLedgerReject(deps.ledger, rid, candidateId, diffDigestFromPatches(patchBodies), baseline.seeds, deps.hooks, reasonCodes, 0)
+        adversarialLedgerReject(deps.ledger, rid, candidateId, digestPatches(patchBodies), baseline.seeds, deps.hooks, reasonCodes, 0)
         deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_gate', { candidateId, decision: 'reject', reasonCodes })
         continue
       }
@@ -744,7 +737,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
           deps.ledger,
           rid,
           candidateId,
-          diffDigestFromPatches(patchBodies),
+          digestPatches(patchBodies),
           candidateEval.seeds,
           deps.hooks,
           gateResult.reasonCodes,
@@ -893,7 +886,7 @@ async function promoteOnce(
   accepted: AcceptedCandidateRecord,
   summary: SelfImprovingRoundSummary,
 ): Promise<void> {
-  const diffDigest = diffDigestFromPatches(accepted.patches)
+  const diffDigest = digestPatches(accepted.patches)
   const promotionKey = deps.journal.promotionKey(deps.campaignId, roundNumber, 'promote', diffDigest)
   if (deps.journal.hasPromotion(promotionKey)) {
     deps.journal.appendStep(deps.campaignId, roundNumber, 'promote', { promotionKey, skipped: true })

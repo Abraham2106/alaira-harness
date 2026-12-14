@@ -1,4 +1,5 @@
 /** WP3.8: disabled start, Algorithm 1 integration, and I1–I5 adversarial denials. */
+import { digestPatches } from '../../src/loop/merge-plan.ts'
 import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -1331,4 +1332,13 @@ it('does not use a later metered receipt to certify earlier evaluations that lac
   expect(result.stopReason).toBe('cost_unavailable')
   expect(baselineCalls).toBe(0)
   expect(deps.journal.readSteps().at(-1)?.payload).toMatchObject({reason:'cost_unavailable',spentCost:14})
+})
+
+it('hashes patch content and path independently of metadata and declaration order', () => {
+  const a = { relativePath: 'a', content: 'á', audit: 'ignored' }
+  const b = { relativePath: 'b', content: 'two' }
+  const expected = sha256Utf8('[{"relativePath":"a","content":"á"},{"relativePath":"b","content":"two"}]')
+  expect(digestPatches([b, a])).toBe(expected)
+  expect(digestPatches([a, b])).toBe(expected)
+  expect(digestPatches([a, { ...b, content: 'changed' }])).not.toBe(expected)
 })

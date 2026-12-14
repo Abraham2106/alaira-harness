@@ -1,4 +1,5 @@
 /** Merge inputs and the single-candidate fallback choice. Pure (ADR-D5). */
+import { createHash } from 'node:crypto'
 
 export interface MergePatch {
   readonly relativePath: string
@@ -8,6 +9,14 @@ export interface MergePatch {
 export interface MergeCandidateContribution {
   readonly candidateId: string
   readonly patches: readonly MergePatch[]
+}
+
+/** Hash patch paths and contents in path order, excluding proposal metadata. */
+export function digestPatches(patches: readonly MergePatch[]): string {
+  const canonical = patches
+    .map(patch => ({ relativePath: patch.relativePath, content: patch.content }))
+    .sort((left, right) => left.relativePath.localeCompare(right.relativePath))
+  return createHash('sha256').update(JSON.stringify(canonical), 'utf8').digest('hex')
 }
 
 /** Own the exact strings used at preflight, evaluation and commit boundaries. */

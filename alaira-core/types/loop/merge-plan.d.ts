@@ -7,6 +7,8 @@ export interface MergeCandidateContribution {
     readonly candidateId: string;
     readonly patches: readonly MergePatch[];
 }
+/** Hash patch paths and contents in path order, excluding proposal metadata. */
+export declare function digestPatches(patches: readonly MergePatch[]): string;
 /** Own the exact strings used at preflight, evaluation and commit boundaries. */
 export declare function freezeMergePatches(patches: readonly MergePatch[]): readonly MergePatch[];
 /** Apply accepted contributions in declaration order; later patches win on an identical path. */

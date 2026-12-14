@@ -1,3 +1,4 @@
+import { stringifyProfile } from '../profile/canonical.ts'
 import type { ProfileStore } from '../stores/profile-store.ts'
 import { createHash, randomUUID } from 'node:crypto'
 import { closeSync, constants, openSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
@@ -45,20 +46,6 @@ function assertUserlandRelative(pathValue: string, path: string): void {
     throw new Error(`${path}: empty, dot and parent segments are not allowed`)
   }
   if (!pathValue.startsWith('userland/')) throw new Error(`${path}: expected path under userland/`)
-}
-
-function canonicalValue(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(canonicalValue)
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return value
-  const record = value as Record<string, unknown>
-  if (Object.getPrototypeOf(record) !== Object.prototype && Object.getPrototypeOf(record) !== null) return value
-  const sorted: Record<string, unknown> = Object.create(null) as Record<string, unknown>
-  for (const key of Object.keys(record).sort()) sorted[key] = canonicalValue(record[key])
-  return sorted
-}
-
-function stableStringify(value: unknown): string {
-  return JSON.stringify(canonicalValue(value))
 }
 
 function parseIdentity(value: unknown): ModelIdentity {
@@ -114,7 +101,7 @@ export function profilePayload(profile: Omit<ModelHarnessProfile, 'digest'>): Re
 }
 
 export function computeProfileDigest(profile: Omit<ModelHarnessProfile, 'digest'>): string {
-  return createHash('sha256').update(stableStringify(profilePayload(profile)), 'utf8').digest('hex')
+  return createHash('sha256').update(stringifyProfile(profilePayload(profile)), 'utf8').digest('hex')
 }
 
 /** Parse profile JSON and attach canonical digest. */
@@ -138,7 +125,7 @@ export function parseModelHarnessProfile(value: unknown): ModelHarnessProfile {
 }
 
 export function identityKey(identity: ModelIdentity): string {
-  return stableStringify({
+  return stringifyProfile({
     driverId: identity.driverId,
     modelId: identity.modelId,
     ...(identity.modelDigest === undefined ? {} : { modelDigest: identity.modelDigest }),
