@@ -67,6 +67,7 @@ export type SelfImprovingStopReason =
   | 'disabled'
   | 'completed'
   | 'baseline_incomplete'
+  | 'baseline_saturated'
   | 'cost_unavailable'
   | 'evaluation_interrupted'
   | 'rolled_back'
@@ -441,7 +442,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     ?? (lastStep?.step === 'campaign_stop' && deps.config.maxRounds <= lastStep.roundNumber ? lastStep : undefined)
   if (terminal) {
     const reason = terminal.payload.reason
-    if (reason !== 'max_rounds' && reason !== 'tau_par' && reason !== 'baseline_incomplete'
+    if (reason !== 'max_rounds' && reason !== 'tau_par' && reason !== 'baseline_incomplete' && reason !== 'baseline_saturated'
       && reason !== 'cost_budget' && reason !== 'cost_unavailable' && reason !== 'rolled_back') {
       throw new Error('campaign-stop-untrusted: unknown terminal reason')
     }
@@ -566,6 +567,11 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         ...(baseline.profileDigest === undefined ? {} : { profileDigest: baseline.profileDigest }),
       })
       return { campaignId: deps.campaignId, roundsCompleted, stopReason: 'baseline_incomplete', summaries }
+    }
+    // R1 requires improvement, which is impossible at the ceiling on both partitions.
+    if (auditedBaselineRequired && baseline.heldIn.metrics.meanP === 1 && baseline.heldOut.metrics.meanP === 1) {
+      deps.journal.appendStep(deps.campaignId, roundNumber, 'campaign_stop', { reason: 'baseline_saturated' })
+      return { campaignId: deps.campaignId, roundsCompleted, stopReason: 'baseline_saturated', summaries }
     }
     const proposerView = {
       heldIn: { metrics: baseline.heldIn.metrics, failureTraces: baseline.heldIn.failureTraces ?? [] },

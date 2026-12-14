@@ -441,6 +441,46 @@ it.each([false, true])('requires baseline audit before proposing unless R2 is ex
   }
 })
 
+it.each(['perfect', 'heldIn', 'heldOut', 'unaudited'] as const)('stops only at a fully saturated audited baseline (%s)', async scenario => {
+  const root = await ownedTemp('alaira-baseline-saturation-')
+  const journalPath = join(root, 'journal.sqlite')
+  const deps = await fixtureDeps({
+    enabled: true, candidateCount: 1, tauPar: 1, maxRounds: 2, campaignId: 'baseline-saturation',
+    scriptedRound: () => [], journalPath, ledgerPath: join(root, 'ledger.sqlite'), gitRoot: root,
+  })
+  let evaluations = 0
+  let proposals = 0
+  const campaign: SelfImprovingCampaignDeps = {
+    ...deps,
+    gateConfig: scenario === 'unaudited' ? deps.gateConfig : { rho: deps.config.rho, r2AuditCoverage: 'required' },
+    hooks: { ...deps.hooks, evaluateBaseline: async () => {
+      evaluations++
+      const baseline = baselineResult()
+      return {
+        ...baseline, policyAuditComplete: true,
+        heldIn: scenario === 'heldIn' ? baseline.heldIn : { metrics: { ...baseline.heldIn.metrics, meanP: 1 }, failureTraces: [] },
+        heldOut: scenario === 'heldOut' ? baseline.heldOut : { metrics: { ...baseline.heldOut.metrics, meanP: 1 } },
+      }
+    } },
+    createProposer: (...args) => { proposals++; return deps.createProposer(...args) },
+  }
+  const result = await runSelfImprovingCampaign(campaign)
+  if (scenario !== 'perfect') {
+    expect(result.stopReason).toBe('tau_par')
+    expect(proposals).toBe(1)
+    return
+  }
+  expect(result.stopReason).toBe('baseline_saturated')
+  expect(result.roundsCompleted).toBe(0)
+  const journal = await SelfImprovingJournal.open(journalPath)
+  onTestFinished(() => { journal.close() })
+  const resumed = await resumeAfterCrash({ ...campaign, journal })
+  expect(resumed.stopReason).toBe('baseline_saturated')
+  expect(journal.readSteps().filter(step => step.step === 'campaign_stop')).toHaveLength(1)
+  expect(evaluations).toBe(1)
+  expect(proposals).toBe(0)
+})
+
 it.each(['v1', 'v2'] as const)('handles an audited all-prose baseline under %s', async outcomeProtocol => {
   const root = await ownedTemp('alaira-baseline-prose-')
   const deps = await fixtureDeps({

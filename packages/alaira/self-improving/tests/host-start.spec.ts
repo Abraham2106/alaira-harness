@@ -355,6 +355,7 @@ it('executes archived overlays, keeps candidate evaluations independent and reop
   expect(candidateA.heldIn.metrics.meanP).toBe(1)
   expect(candidateA.profileDigest).toMatch(/^[a-f0-9]{64}$/)
   expect(candidateA.profileDigest).not.toBe(baseline.profileDigest)
+  expect(candidateA.comparison.planDigest).toBe(baseline.comparison.planDigest)
   const beforeB = seen.length
   const candidateB = await built.deps.hooks.evaluatePatches([{ relativePath: 'userland/prompts/b.txt', content: 'CANDIDATE_B\n' }])
   expect(candidateB.heldIn.metrics.meanP).toBe(0)

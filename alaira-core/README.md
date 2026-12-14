@@ -83,3 +83,9 @@ The projection reduced the minimal request volume by 24.4%. The larger differenc
 The audited launcher accepts `alaira/campanas/dsh-api-v1/nemotron-free.json`. It selects `nvidia/nemotron-3.5-lightning-free` for the acting model and proposer on `agent-v1-hard`. The internal DSH route is named `openrouter`. Use `ALAIRA_PROVIDER=vercel` and `ALAIRA_MINIMAL_PERSONA=1`. The host reads `AI_GATEWAY_API_KEY` from its environment or the ignored root `.env.local`. Keep that file private and out of Git.
 
 Before a live audited campaign whose ID starts with `free-`, the host checks [Vercel pricing](https://ai-gateway.vercel.sh/v1/models) for both models. Set `ALAIRA_FREE_ONLY=1` to require the same check for other audited campaign IDs. A missing price, failed lookup or nonzero rate stops startup. This is a catalog check at launch, not a billing cap. The model provider may retain prompts and responses for model improvement. Only use data approved for that destination.
+
+### Interpreting an audited stop
+
+A complete baseline at full accuracy on both partitions leaves no possible gain under R1. When R2 audit coverage is required, the campaign records `baseline_saturated` before generating a candidate. Reopening that campaign reads the terminal record. Use a new campaign with a more discriminating development set for the next experiment. A saturated baseline gives no evidence of self-improvement.
+
+The audited DSH gateway retries a transient HTTP 429 up to three times on the first request. A 429 after earlier requests interrupts the evaluation to avoid replaying the task. The interruption carries any observed token usage as an incomplete lower bound. Check the gateway log and provider quota before scheduling another run.

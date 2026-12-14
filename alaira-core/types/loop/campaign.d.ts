@@ -29,7 +29,7 @@ export interface SelfImprovingConfig {
 export declare class SelfImprovingDisabledError extends Error {
     constructor();
 }
-export type SelfImprovingStopReason = 'max_rounds' | 'tau_par' | 'cost_budget' | 'disabled' | 'completed' | 'baseline_incomplete' | 'cost_unavailable' | 'evaluation_interrupted' | 'rolled_back';
+export type SelfImprovingStopReason = 'max_rounds' | 'tau_par' | 'cost_budget' | 'disabled' | 'completed' | 'baseline_incomplete' | 'baseline_saturated' | 'cost_unavailable' | 'evaluation_interrupted' | 'rolled_back';
 export interface SelfImprovingRoundSummary {
     readonly roundId: string;
     readonly roundNumber: number;

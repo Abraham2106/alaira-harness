@@ -43,7 +43,7 @@ export const DEFAULT_KERNEL_INTEGRITY_DIGESTS = Object.freeze({
   'packages/alaira/tool-policy/lib/index.js': '53584033adb1472b473064a0e7ae9b827743fb984c10825d1e3b6f5e410b6d71',
   'packages/alaira/context-policy/lib/index.js': '55507ea2c37d0302962a151736fc732e6fdc1f6f589ab3fd146dc149b58271ad',
   'packages/alaira/proposer/lib/index.js': 'e61c363b2753e0ee28062e980e243c5af8b4dba4f723e3ae22e1194421ce11e2',
-  'packages/alaira/self-improving/lib/index.js': '17bb7ea8f8635fe595d07df5bfb29a3c8901908c52c533f48c247aa75cd75576',
+  'packages/alaira/self-improving/lib/index.js': '59dc06e890ec316341ef1c65a3d0597771d6d7d698debbd2317c4a21918f94b5',
   'packages/alaira/task-suite/lib/index.js': '89bfc4dfc67298a009d51317f971233c9a0de7bcc68c13c69020d9aadfda1273',
   'packages/alaira/userland/lib/index.js': '9d518a364a1deb5a1e4736f4196342fe74db3195e4a2533b441825ca146f473b',
 } satisfies Record<(typeof DEFAULT_KERNEL_INTEGRITY_PATHS)[number], string>)

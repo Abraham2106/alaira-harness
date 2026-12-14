@@ -438,12 +438,27 @@ export async function buildSelfImprovingCampaignDeps(
       }
       const evaluateProfile = async (root: string, profile: ModelHarnessProfile): Promise<CampaignKernelResult> => {
         const evaluationId = config.executionMode === 'baseline' ? campaignId : randomUUID()
-        const recordedEvaluator = new CampaignEvaluator(activeCatalog, taskEvaluator, audit, {
-          split, repetitions: config.repetitions,
-          ...(baselineEvidence ? { evidence: { store: baselineEvidence, evaluationId, profileDigest: profile.digest } } : {}),
+        const result = await withProfileRequest(root, profile, (profileRequest, overlayTools) => {
+          // The archived prompt is the treatment, identified by profile.digest. Hash the shared
+          // conversation and generation settings, then inject the overlay only at task dispatch.
+          const overlayMessages = profileRequest.messages
+          const profiledEvaluator = {
+            fingerprint: () => taskEvaluator.fingerprint(),
+            evaluate(...args: Parameters<ModelTaskEvaluator['evaluate']>) {
+              const [task, driver, plan, authority, options] = args
+              return taskEvaluator.evaluate(task, driver, {
+                ...plan, messages: [...overlayMessages, ...plan.messages],
+              }, authority, options)
+            },
+          }
+          const recordedEvaluator = new CampaignEvaluator(activeCatalog, profiledEvaluator, audit, {
+            split, repetitions: config.repetitions,
+            ...(baselineEvidence ? { evidence: { store: baselineEvidence, evaluationId, profileDigest: profile.digest } } : {}),
+          })
+          return recordedEvaluator.evaluateHeldPartitions(modelDriver, {
+            ...profileRequest, messages: request.messages,
+          }, authority, { userlandTools: overlayTools })
         })
-        const result = await withProfileRequest(root, profile, (request, overlayTools) =>
-          recordedEvaluator.evaluateHeldPartitions(modelDriver, request, authority, { userlandTools: overlayTools }))
         if (profile.digest === baselineDigest) {
           const files: { relativePath: string; digest: string; content: string }[] = []
           let bytes = 0
