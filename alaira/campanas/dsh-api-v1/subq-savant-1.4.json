@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "campaignId": "subq-savant-14-r1",
+  "enabled": true,
+  "roots": {
+    "evaluator": "${ALAIRA_ROOT}/.runtime/campaigns/subq-savant-14-r1/evaluator",
+    "proposer": "${ALAIRA_ROOT}/.runtime/campaigns/subq-savant-14-r1/proposer"
+  },
+  "host": {
+    "kind": "dsh-sdk",
+    "command": "${ALAIRA_ROOT}/apps/cli/src/bin.ts"
+  },
+  "model": {
+    "provider": "openrouter",
+    "model": "subquadratic/subq-savant-1.4"
+  },
+  "gpu": {
+    "vendor": "nvidia",
+    "allowFallback": false,
+    "lockPath": "${ALAIRA_ROOT}/.runtime/campaigns/subq-savant-14-r1/campaign.lock"
+  },
+  "loop": {
+    "maxRounds": 1,
+    "candidateCount": 1,
+    "tauPar": 1
+  },
+  "gate": { "rho": 0.1 },
+  "events": { "jsonl": true },
+  "run": {
+    "goal": "Improve held-in accuracy on agent-v1-hard file-exploration tasks starting from the minimal harness profile",
+    "catalogDirectory": "${ALAIRA_ROOT}/alaira-core/catalogs/agent-v1-hard",
+    "partitionSeed": "agent-v1-hard",
+    "repetitions": 1,
+    "maxTokens": 16384,
+    "harnessProfile": "${ALAIRA_ROOT}/alaira/campanas/dsh-api-v1/harness-profile-components.json",
+    "baseProfileDirectory": "${ALAIRA_ROOT}/alaira/campanas/dsh-api-v1/minimal",
+    "identity": {
+      "driverId": "openrouter",
+      "modelId": "subquadratic/subq-savant-1.4"
+    },
+    "markActor": "alaira-launcher",
+    "proposer": {
+      "kind": "openrouter",
+      "model": "subquadratic/subq-savant-1.4",
+      "maxTokens": 4096,
+      "history": true
+    }
+  }
+}

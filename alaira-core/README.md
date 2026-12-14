@@ -77,3 +77,9 @@ On revision `6b56ced6` with the comparison script added, the first three held-in
 | Same minimal requests after projection | 3 | 0 | 64,940 |
 
 The projection reduced the minimal request volume by 24.4%. The larger difference from the default includes tool removal and other profile changes. The projected row reuses the recorded trajectory. It cannot show whether a provider would choose different actions, solve more tasks, or charge less. All three tasks belong to the same task family. Recheck other families and independently measured quality before changing defaults.
+
+### Vercel AI Gateway profile for SubQ Savant 1.4
+
+The audited launcher accepts `alaira/campanas/dsh-api-v1/subq-savant-1.4.json`. It selects `subquadratic/subq-savant-1.4` for both the acting model and the proposer on `agent-v1-hard`. The internal DSH route is named `openrouter`. Set `ALAIRA_PROVIDER=vercel` in the launcher environment to select the actual upstream. The host reads `AI_GATEWAY_API_KEY` from its environment or the ignored root `.env.local`. Keep that file private and out of Git.
+
+Use `ALAIRA_MINIMAL_PERSONA=1` with this profile for the minimal presentation. The profile schedules one round with one candidate. Each evaluation can make multiple requests. The output limits apply per request and do not cap total spend. Check the current [gateway prices](https://ai-gateway.vercel.sh/v1/models) before live use. Use a fresh campaign ID and directories for a separate rehearsal.
