@@ -1,3 +1,4 @@
+import { isRealDate } from './calendar.ts'
 import { s } from '../schema.ts'
 import { deepFreeze } from '../util.ts'
 import { FAMILIES, type FloorPolicy, type ProductCaseMeta, type Variant } from './types.ts'
@@ -10,10 +11,7 @@ const count = s.number().int().positive().refine(Number.isSafeInteger, { message
 const floor = { floor: rate, mode: s.enum(['point', 'lower']) }
 const family = s.enum(FAMILIES)
 const currency = s.string().regex(/^[A-Z]{3}$/)
-const date = s.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
-  const instant = new Date(value)
-  return Number.isFinite(instant.getTime()) && instant.toISOString().slice(0, 10) === value
-}, { message: 'expected calendar date' })
+const date = s.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(isRealDate, { message: 'expected calendar date' })
 
 const caseSchema = s.strictObject({
   format: s.literal('alaira-product-case'),

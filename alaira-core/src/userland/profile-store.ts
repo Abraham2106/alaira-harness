@@ -1,3 +1,4 @@
+import { plainObject } from '../util.ts'
 import { stringifyProfile } from '../profile/canonical.ts'
 import type { ProfileStore } from '../stores/profile-store.ts'
 import { createHash, randomUUID } from 'node:crypto'
@@ -16,15 +17,6 @@ import { ProfileMismatchError } from './types.ts'
 const SHA256 = /^[a-f0-9]{64}$/
 const PROJECTION_WIDTH = 4
 const SMALL_ARCHIVE_BYTES = 64 * 1024
-
-function plainObject(value: unknown, keys: readonly string[], path: string): Record<string, unknown> {
-  if (!value || typeof value !== 'object' || Array.isArray(value)
-    || ![Object.prototype, null].includes(Object.getPrototypeOf(value) as object | null)) {
-    throw new Error(`${path}: expected plain object`)
-  }
-  for (const key of Object.keys(value)) if (!keys.includes(key)) throw new Error(`${path}.${key}: unsupported field`)
-  return value as Record<string, unknown>
-}
 
 function label(value: unknown, path: string): string {
   if (typeof value !== 'string' || value.length < 1 || value.length > 256 || /[\u0000-\u001f\u007f]/.test(value)) {

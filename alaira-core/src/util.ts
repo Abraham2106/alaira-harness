@@ -19,3 +19,12 @@ export function deepFreeze<T>(value: T): T {
   }
   return value
 }
+
+export function plainObject(value: unknown, keys: readonly string[], path: string): Record<string, unknown> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)
+    || ![Object.prototype, null].includes(Object.getPrototypeOf(value) as object | null)) {
+    throw new Error(`${path}: expected plain object`)
+  }
+  for (const key of Object.keys(value)) if (!keys.includes(key)) throw new Error(`${path}.${key}: unsupported field`)
+  return value as Record<string, unknown>
+}

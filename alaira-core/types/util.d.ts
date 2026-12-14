@@ -6,3 +6,4 @@
  * @returns the same value.
  */
 export declare function deepFreeze<T>(value: T): T;
+export declare function plainObject(value: unknown, keys: readonly string[], path: string): Record<string, unknown>;

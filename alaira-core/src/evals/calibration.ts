@@ -1,3 +1,4 @@
+import { isRealDate } from './calendar.ts'
 import { s } from '../schema.ts'
 import { deepFreeze } from '../util.ts'
 import { wilsonInterval } from './stats.ts'
@@ -71,10 +72,7 @@ const sha256 = /^[a-f0-9]{64}$/
 const nonempty = s.string().refine(value => value.trim().length > 0, { message: 'expected nonempty text' })
 const digest = s.string().regex(sha256)
 const safeCount = s.number().int().nonnegative().refine(Number.isSafeInteger, { message: 'expected safe integer' })
-const isoDate = s.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
-  const instant = new Date(value)
-  return Number.isFinite(instant.getTime()) && instant.toISOString().slice(0, 10) === value
-}, { message: 'expected calendar date' })
+const isoDate = s.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(isRealDate, { message: 'expected calendar date' })
 const labelEntrySchema = s.strictObject({ artifactHash: digest, taskId: nonempty, label: s.enum(['correct', 'incorrect']) })
 const labelsSchema = s.strictObject({
   format: s.literal('alaira-judge-labels'), formatVersion: s.literal(1), labeler: nonempty,

@@ -88,7 +88,7 @@ if (transfer) {
   if (prior.readPathPacedFull?.observedPairs !== 4 ||
       prior.readPathPacedFull.developmentEfficiencyScreen?.status !== 'worth-followup') throw Error('No completed Tinsel evidence qualifying for a diagnostic transfer')
 }
-const observePlugin = join(root, 'alaira/recipes/scout-observations.mjs')
+const observePlugin = join(root, 'alaira/eficiencia/host/observer.mjs')
 const leanPlugin = join(root, 'alaira/recipes/scout-read-surface.mjs')
 const boundaryPlugin = join(root, 'alaira/recipes/scout-context-boundary.mjs')
 const patches = Object.fromEntries(Object.entries(suffixes).map(([k,v]) => [k, profilePatchText(v)]))

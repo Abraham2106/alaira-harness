@@ -1,16 +1,8 @@
+import { plainObject } from '../util.ts'
 import { parseDiffBudget } from './budget.ts'
 import { buildSurfaceManifest } from './manifest.ts'
 import { assertRelativePosixPrefix } from './posix-path.ts'
 import type { HarnessProfile, KernelIntegrityFile, KernelIntegritySpec, SurfaceManifest } from './types.ts'
-
-function plainObject(value: unknown, keys: readonly string[], path: string): Record<string, unknown> {
-  if (!value || typeof value !== 'object' || Array.isArray(value)
-    || ![Object.prototype, null].includes(Object.getPrototypeOf(value) as object | null)) {
-    throw new Error(`${path}: expected plain object`)
-  }
-  for (const key of Object.keys(value)) if (!keys.includes(key)) throw new Error(`${path}.${key}: unsupported field`)
-  return value as Record<string, unknown>
-}
 
 function nonEmptyString(value: unknown, path: string): string {
   if (typeof value !== 'string' || value.length < 1) throw new Error(`${path}: expected non-empty string`)

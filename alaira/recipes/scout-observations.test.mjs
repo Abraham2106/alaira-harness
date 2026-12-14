@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { observeTurn } from './scout-observations.mjs'
+import { observeTurn } from '../eficiencia/host/observer.mjs'
 const emitCall = (fold, callId, name='grep') => fold.observe({type:'tool/call',data:{name,callId,arguments:'{"pattern":"redacted"}'}},10)
 const emitResult = (fold, toolCallId, isError=false) => fold.observe({type:'tool/result',data:{
   message:{toolCallId,isError,content:[{type:'text',text:'á'}]},error:{code:'UNKNOWN_TOOL',reason:'redacted'}}},35)

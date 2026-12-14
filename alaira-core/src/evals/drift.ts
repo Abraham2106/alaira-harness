@@ -1,3 +1,4 @@
+import { isRealDate } from './calendar.ts'
 export type DriftSeries = 'canary' | 'live'
 
 export interface DriftPoint {
@@ -31,12 +32,6 @@ export interface DriftAssessment {
 const HISTORY_WINDOW = 14
 const MIN_GRADED = 10
 const UNKNOWN_RATE_THRESHOLD = 0.2
-
-function isRealDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
-  const date = new Date(value + 'T00:00:00.000Z')
-  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
-}
 
 function validatePoint(point: DriftPoint): void {
   if (!isRealDate(point.date)) throw new RangeError('drift-date-invalid')
