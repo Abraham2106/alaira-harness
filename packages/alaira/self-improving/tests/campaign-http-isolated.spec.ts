@@ -27,7 +27,7 @@ afterEach(async () => {
   trust.rejection = undefined
 })
 
-async function boot(service: object): Promise<string> {
+async function boot(service: object, principal = 'owner'): Promise<string> {
   home = await mkdtemp(join(tmpdir(), 'alaira-campaign-ui-http-'))
   const configPath = join(home, 'cordis.yml')
   await writeFile(configPath, [
@@ -40,10 +40,10 @@ async function boot(service: object): Promise<string> {
   ].join('\n'))
   context = new Context()
   context.baseUrl = pathToFileURL(home).href + '/'
-  context.provide('connection', { admit: () => trust.rejection ? { rejection: trust.rejection } : { peer: { principal: { kind: 'owner' } } } } as never)
+  context.provide('connection', { admit: () => trust.rejection ? { rejection: trust.rejection } : { peer: { principal: { kind: principal } } } } as never)
   context.on('webserver/authorize', () => trust.rejection
     ? { kind: 'deny', status: trust.rejection }
-    : { kind: 'allow', peer: { principal: { kind: 'owner' }, signal: new AbortController().signal } as never })
+    : { kind: 'allow', peer: { principal: { kind: principal }, signal: new AbortController().signal } as never })
   context.provide('alairaSelfImproving', service as never)
   await context.plugin(Loader)
   context.loader.builtins.include = Include
@@ -156,4 +156,30 @@ it('returns 409 when a campaign is already running', async () => {
   expect(await json(`${base}/api/alaira/self-improving/campaign/start`, { method: 'POST' })).toEqual({
     status: 409, body: { error: 'campaign-already-running' },
   })
+})
+
+it.each(['baseline', 'campaign'])('validates %s session input before starting work', async (route) => {
+  const calls: string[] = []
+  const base = await boot({
+    startBaselineFromUi: async (id: string) => calls.push(`baseline/${id}`),
+    startCampaignFromUi: async (id: string) => calls.push(`campaign/${id}`),
+  })
+  const url = `${base}/api/alaira/self-improving/${route}/start`
+  const wrongMethod = await fetch(url)
+  expect(wrongMethod.status).toBe(405)
+  expect(wrongMethod.headers.get('allow')).toBe('POST')
+  const post = (body: string) => statusOf(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body })
+  for (const body of ['null', '[]', '{"extra":1}', '{"sessionId":1}', '{"sessionId":"../other"}', ' '.repeat(1024) + '{}']) {
+    expect(await post(body)).toBe(400)
+  }
+  expect(calls).toEqual([])
+  expect(await post('{"sessionId":"test_1-A"}')).toBe(200)
+  expect(calls).toEqual([`${route}/test_1-A`])
+})
+
+it('requires local ownership before starting a baseline', async () => {
+  let calls = 0
+  const base = await boot({ startBaselineFromUi: async () => calls++ }, 'guest')
+  expect(await statusOf(`${base}/api/alaira/self-improving/baseline/start`, { method: 'POST' })).toBe(403)
+  expect(calls).toBe(0)
 })
