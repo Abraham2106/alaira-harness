@@ -1,5 +1,6 @@
 # Auditoría de Alaira
 
+Ver la [segunda revisión, fases 05, 07, 08 y 10](REVISION-02.md) para el análisis por símbolo, la cobertura y los resultados posteriores.
 Punto inicial de este corte en `8459f6d733`. Ejecutar desde la raíz con Node 24, TypeScript del repositorio y pnpm. El analizador usa el inventario de Git con los contenidos del árbol actual. Para comparar versiones usar árboles limpios.
 
 ```sh
