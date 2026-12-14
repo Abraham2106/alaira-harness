@@ -40,6 +40,7 @@ export const LauncherConfigSchema = s.strictObject({
     maxRounds: s.number().int().positive(),
     candidateCount: s.number().int().positive(),
     tauPar: s.number().int().positive(),
+    costBudget: s.number().int().nonnegative().refine(Number.isSafeInteger, { message: 'expected safe token budget' }).optional(),
   }),
   gate: s.strictObject({ rho: s.number().nonnegative() }),
   events: s.strictObject({ jsonl: s.custom((value): value is boolean => typeof value === 'boolean') }).optional(),

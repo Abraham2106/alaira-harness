@@ -470,7 +470,7 @@ it('includes a rejected OpenRouter patch and its held-in score in the next promp
     const score = history[0].score
     expect(Number.isFinite(score)).toBe(true)
     expect(history).toEqual([1, 2].map(candidate => ({
-      round: 1, candidate, relativePath: 'userland/prompts/base.txt', content: 'attempt-' + candidate, score,
+      round: 1, candidate, relativePath: 'userland/prompts/base.txt', content: 'attempt-' + candidate, score, baseline: score,
     })))
   } finally {
     globalThis.fetch = originalFetch
@@ -705,4 +705,23 @@ it('does not treat direct provider completion as R2 evidence even when a fixing 
     if (originalKey === undefined) delete process.env.OPENROUTER_API_KEY
     else process.env.OPENROUTER_API_KEY = originalKey
   }
+})
+
+it('binds the token stop threshold on resume and stops before dispatch with no budget', async () => {
+  const dir = temp()
+  const input = runConfig(dir)
+  const limited = (costBudget: number) => parseLauncherConfig(JSON.stringify({
+    ...input, loop: { maxRounds: 1, candidateCount: 1, tauPar: 1, costBudget },
+  }))
+  let calls = 0
+  const evaluator = new ScriptedTaskEvaluator({ label: 'budget-test', respond: () => {
+    calls++
+    return { text: '{"status":"pending"}' }
+  } })
+  for (const invalid of [-1, 0.5, Number.MAX_SAFE_INTEGER + 1]) expect(() => limited(invalid)).toThrow()
+  const run = await runCampaignFromConfig(limited(0), { evaluator })
+  expect(run.result.stopReason).toBe('cost_budget')
+  expect(run.profileBefore).toBe(run.profileAfter)
+  await expect(runCampaignFromConfig(limited(1), { evaluator })).rejects.toThrow('configuration changed')
+  expect(calls).toBe(0)
 })

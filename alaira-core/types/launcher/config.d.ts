@@ -28,6 +28,7 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
     };
     loop: {
         candidateCount: number;
+        costBudget?: number;
         maxRounds: number;
         tauPar: number;
     };

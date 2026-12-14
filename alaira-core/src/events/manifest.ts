@@ -35,7 +35,9 @@ export const RunManifestSchema = s.strictObject({
     seed: label.optional(), temperature: s.number().nonnegative().optional(),
     model: label.optional(), maxTokens: s.number().int().positive().optional(),
   }),
-  loop: s.strictObject({ maxRounds: s.number().int().positive(), candidateCount: s.number().int().positive(), tauPar: s.number().int().positive() }).optional(),
+  loop: s.strictObject({ maxRounds: s.number().int().positive(), candidateCount: s.number().int().positive(), tauPar: s.number().int().positive(),
+    costBudget: s.number().int().nonnegative().refine(Number.isSafeInteger, { message: 'expected safe token budget' }).optional(),
+  }).optional(),
   goal: s.string().optional(),
   markActor: label.optional(),
   gate: s.strictObject({

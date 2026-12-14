@@ -77,3 +77,40 @@ test('compact equivalent history only after integrity verification and preserve 
   throws(() => proposalHistory(rows, 'demo', 4, id =>
     id === 'demo-r2-c1' ? { ...patch, content: 'tampered' } : patch), /digest mismatch/)
 })
+
+function measured(n: number, baseline: number, score: number) {
+  const rows = round(n, { ...patch, content: 'edit-' + n })
+  const metrics = (meanP: number) => ({ heldIn: { meanP }, heldOut: { meanP: 1 - meanP, note: 'SECRET' } })
+  const evaluation = rows[1]!
+  rows[1] = { ...evaluation, payload: { ...evaluation.payload, metrics: metrics(score) } }
+  return [{ ...evaluation, step: 'evaluate' as const, payload: { metrics: metrics(baseline) } }, ...rows]
+}
+
+test('recall the greatest held-in gain beyond the recent window with at most eight verified reads', () => {
+  const rows = [
+    ...measured(1, 0.1, 0.6),
+    ...measured(2, 0.94, 0.99),
+    ...Array.from({ length: 9 }, (_, i) => measured(i + 3, 0.3, 0.3)).flat(),
+    ...measured(12, 0, 1).slice(0, -1),
+    ...measured(13, 0, 1),
+  ]
+  let reads = 0
+  const load = (id: string) => {
+    reads++
+    return { ...patch, content: id.replace(/^demo-r(\d+)-c1$/, 'edit-$1') }
+  }
+  const attempts = proposalHistory(rows, 'demo', 13, load)
+  deepStrictEqual(reads, 8)
+  deepStrictEqual(attempts.map(x => x.round), [1, 5, 6, 7, 8, 9, 10, 11])
+  deepStrictEqual(attempts[0], { round: 1, candidate: 1, baseline: 0.1, score: 0.6,
+    relativePath: patch.relativePath, content: 'edit-1' })
+  deepStrictEqual(JSON.stringify(attempts).includes('SECRET'), false)
+  throws(() => proposalHistory(rows, 'demo', 13, id => id === 'demo-r1-c1' ? patch : load(id)), /digest mismatch/)
+})
+
+test('a repeated edit on a different parent score is a distinct observation', () => {
+  const rows = [...measured(1, 0, 0.25), ...measured(2, 0.5, 0.25)]
+  const updated = rows.map(row => row.step !== 'candidate_preflight' ? row :
+    { ...row, payload: { ...row.payload, diffDigest: createHash('sha256').update(JSON.stringify([patch])).digest('hex') } })
+  deepStrictEqual(proposalHistory(updated, 'demo', 3, () => patch).map(x => x.baseline), [0, 0.5])
+})
