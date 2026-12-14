@@ -14,6 +14,8 @@
  * The final summary separates a gate decision from an interruption before any decision.
  */
 import { mkdirSync, readFileSync } from 'node:fs'
+import type { JournalStepRecord } from '../alaira-core/src/stores/journal-store.ts'
+import { campaignResult } from './eficiencia/round/campaign-result.ts'
 import { EgressProxy } from './eficiencia/egress/proxy.ts'
 import { campaignForbiddenStrings, createGuardedDshCampaignEvaluator } from './eficiencia/egress/campaign-evaluator.ts'
 import { startProposerGateway } from './eficiencia/egress/proposer-gateway.ts'
@@ -113,13 +115,13 @@ try {
   await proposerGateway?.close()
 }
 
-type Step = { roundNumber: number, step: string, payload: Record<string, any> }
+type Step = JournalStepRecord & { payload: Record<string, any> }
 let steps: Step[] = []
+let journalUnavailable = false
 try {
-  const journal = await SelfImprovingJournal.open(join(campaignDir, 'journal.sqlite'))
-  steps = journal.readSteps().filter((row: { campaignId: string }) => row.campaignId === config.campaignId)
-  journal.close()
-} catch { /* A campaign that failed before opening its journal has no steps. */ }
+  steps = (await SelfImprovingJournal.readSnapshot(join(campaignDir, 'journal.sqlite')))
+    .filter(row => row.campaignId === config.campaignId)
+} catch { journalUnavailable = true }
 
 /** Per-evaluation audit coverage and task outcomes from the evidence store, by partition. */
 function observed(evaluationId: string | undefined) {
@@ -148,9 +150,19 @@ const errorChain = (e: unknown): string => e instanceof Error
   ? [e.message, ...(e.cause === undefined ? [] : [errorChain(e.cause)]), ...(e instanceof AggregateError ? e.errors.map(errorChain) : [])].join(' <- ')
   : String(e)
 const interruption = steps.find(step => step.step === 'evaluation_interrupted' || (step.step === 'campaign_stop' && step.payload.reason === 'baseline_incomplete'))
+// The rehearsal endpoint is local. Return only measurements, never request bodies.
+const probes = upstreamStandIn?.requests.flatMap((raw: string) => {
+  const request = JSON.parse(raw)
+  if (request.stream !== false) return []
+  const prompt = request.messages[0].content
+  const context = JSON.parse(prompt.split('\n').at(-1))
+  return [{ bytes: Buffer.byteLength(prompt), historySize: context.history?.length ?? null,
+    meterRound: context.meter?.round ?? null, remainingRounds: context.meter?.laterRounds ?? null }]
+})
 const summary = {
   campaignId: config.campaignId, rehearsal, rehearsalPatch, minimalPersona,
-  outcome: thrown !== undefined || interruption !== undefined ? 'interrupted-before-decision' : 'decided',
+  ...(journalUnavailable ? { outcome: 'journal-unavailable', cost: null } : campaignResult(steps, output?.result.stopReason)),
+  ...(probes === undefined ? {} : { probes }),
   ...(thrown === undefined ? {} : { error: errorChain(thrown) }),
   ...(interruption === undefined ? {} : { interruption: { step: interruption.step, round: interruption.roundNumber, payload: interruption.payload } }),
   baseline: steps.filter(step => step.step === 'evaluate').map(evaluation),

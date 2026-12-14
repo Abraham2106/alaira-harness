@@ -1,7 +1,7 @@
 // Prints the verified state of the core from live commands. Replaces hand-written status figures.
 //   node scripts/verify.mjs [--out=<file.json>]
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { accessSync, constants, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { assertNode24, formatReport, percentages, tapCounts } from './rules.mjs'
@@ -9,7 +9,11 @@ import { assertNode24, formatReport, percentages, tapCounts } from './rules.mjs'
 assertNode24()
 const root = fileURLToPath(new URL('..', import.meta.url))
 const run = (command, args) => spawnSync(command, args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
-const git = (...args) => run('git', args).stdout.trim()
+const git = (...args) => {
+  const result = run('git', args)
+  if (result.status !== 0) throw new Error('git ' + args[0] + ' failed')
+  return result.stdout.trim()
+}
 const problems = []
 
 const checks = ['scripts/check-imports.mjs', 'scripts/check-architecture.mjs']
@@ -23,11 +27,24 @@ const n1 = { total: 0, passed: 0, failed: 0, skipped: 0 }
 for (const pattern of ['test/**/*.test.ts', 'packages/*/test/**/*.test.ts']) {
   const result = run(process.execPath, ['--experimental-transform-types', '--no-warnings', '--test', '--test-reporter=tap', pattern])
   const counts = tapCounts(result.stdout)
+  if (!counts.passed || counts.failed || counts.passed + counts.skipped !== counts.total) {
+    problems.push(`incomplete or failed test evidence: ${pattern}`)
+  }
   for (const key of Object.keys(n1)) n1[key] += counts[key]
   if (result.status !== 0) problems.push(`tests failed: ${pattern}`)
 }
 
-if (git('config', '--get', 'core.hooksPath') !== '.githooks') problems.push('hooks inactive: git config core.hooksPath .githooks')
+// Validate the active hooks of the owning checkout without modifying Git configuration.
+const checkout = git('rev-parse', '--show-toplevel')
+const standalone = resolve(checkout) === resolve(root)
+const hooks = git('rev-parse', '--path-format=absolute', '--git-path', 'hooks')
+const expected = standalone ? resolve(root, '.githooks') : resolve(git('rev-parse', '--absolute-git-dir'), 'dsh-hooks')
+if (resolve(hooks) !== expected) problems.push('unexpected Git hooks directory')
+for (const hook of standalone ? ['commit-msg', 'pre-push'] : ['pre-commit', 'pre-merge-commit', 'pre-push']) {
+  try { accessSync(resolve(hooks, hook), constants.X_OK) }
+  catch { problems.push('missing or inactive Git hook: ' + hook) }
+}
+if (!standalone && !existsSync(resolve(hooks, '.dsh-lefthook-owned'))) problems.push('missing DSH hook ownership marker')
 
 // Checks of the surrounding Alaira workspace; skipped when the core is checked out alone.
 const workspace = resolve(root, '..')

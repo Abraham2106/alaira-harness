@@ -96,6 +96,19 @@ export class SelfImprovingJournal implements JournalStore {
     this.#listPromotions = db.prepare('SELECT promotion_key FROM journal_promotions ORDER BY promotion_key')
   }
 
+  /** Verify a current journal without creating a missing file or migrating evidence. */
+  static async readSnapshot(path: string): Promise<JournalStepRecord[]> {
+    if (!isAbsolute(path)) throw new Error('journal-path: absolute path required')
+    if (!(await lstat(path)).isFile()) throw new Error('journal-path: must be a regular file')
+    const db = new DatabaseSync(path, { readOnly: true })
+    try {
+      db.exec('PRAGMA trusted_schema=OFF; BEGIN')
+      const journal = new SelfImprovingJournal(db)
+      journal.#assertDatabaseIdentity()
+      return journal.#scanRows().records
+    } finally { db.close() }
+  }
+
   /** Open a journal; adopt only matching legacy tables and verify every retained step. */
   static async open(path: string): Promise<SelfImprovingJournal> {
     if (!isAbsolute(path)) throw new Error('journal-path: absolute path required')

@@ -33,7 +33,7 @@ export function tapCounts(output) {
 /** Evidence levels are separate required fields, so a mock result cannot be reported as real inference. */
 export function formatReport(report) {
   const count = value => {
-    if (!value || !Number.isSafeInteger(value.passed) || !Number.isSafeInteger(value.total) || value.passed > value.total) {
+    if (!value || !Number.isSafeInteger(value.passed) || !Number.isSafeInteger(value.total) || value.passed < 0 || value.passed > value.total) {
       throw new Error('Every evidence level needs integer passed/total counts')
     }
     return `${value.passed}/${value.total}`

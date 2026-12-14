@@ -9,6 +9,7 @@ it.each(['payload', 'sequence'] as const)('rejects altered %s before trusting a 
   const prefix = join(tmpdir(), 'alaira-journal-integrity-')
   const root = await mkdtemp(prefix)
   const path = join(root, 'journal.sqlite')
+  await expect(SelfImprovingJournal.readSnapshot(path)).rejects.toThrow('ENOENT')
   const journal = await SelfImprovingJournal.open(path)
   const handles = [journal]
   onTestFinished(async () => {
@@ -18,6 +19,7 @@ it.each(['payload', 'sequence'] as const)('rejects altered %s before trusting a 
   })
   const original = journal.appendStep('campaign', 1, 'promotion_intent', { profileDigest: 'a'.repeat(64) })
   journal.close()
+  expect(await SelfImprovingJournal.readSnapshot(path)).toEqual([original])
   const db = new DatabaseSync(path)
   try {
     db.exec('DROP TRIGGER journal_no_update')
@@ -27,6 +29,7 @@ it.each(['payload', 'sequence'] as const)('rejects altered %s before trusting a 
     db.exec(`CREATE TRIGGER journal_no_update BEFORE UPDATE ON journal_steps BEGIN
       SELECT RAISE(ABORT,'journal steps are append-only'); END`)
   } finally { db.close() }
+  await expect(SelfImprovingJournal.readSnapshot(path)).rejects.toThrow('journal-untrusted')
   await expect(SelfImprovingJournal.open(path)).rejects.toThrow('journal-untrusted')
 })
 

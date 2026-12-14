@@ -5,6 +5,8 @@ declare const genesis: string;
 export declare class SelfImprovingJournal implements JournalStore {
     #private;
     private constructor();
+    /** Verify a current journal without creating a missing file or migrating evidence. */
+    static readSnapshot(path: string): Promise<JournalStepRecord[]>;
     /** Open a journal; adopt only matching legacy tables and verify every retained step. */
     static open(path: string): Promise<SelfImprovingJournal>;
     appendStep(campaignId: string, roundNumber: number, step: JournalStepName, payload?: Record<string, unknown>): JournalStepRecord;

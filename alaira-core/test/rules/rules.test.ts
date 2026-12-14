@@ -50,6 +50,7 @@ it('rejects AI credit lines in commit messages and keeps human co-authors', () =
 it('reports every evidence level with its denominator, N3 included when it is zero', () => {
   const report = { node: '24.0.0', git: { branch: 'b', head: 'h', commits: 1, dirty: [] }, problems: [],
     n0: { passed: 2, total: 2 }, n1: { passed: 3, total: 4, failed: 0, skipped: 1 }, n3: { passed: 0, total: 0 } }
+  expect(() => formatReport({ ...report, n3: { passed: -1, total: 0 } })).toThrow('integer')
   const text = formatReport(report)
   expect(text).toContain('N1/N2 (mocks, unit and local resources): 3/4')
   expect(text).toContain('N3 (local model / real GPU or authorized API): 0/0')
