@@ -14,14 +14,17 @@ wait_for() {
 }
 [ "${NOW:-0}" = 1 ] || wait_for "$(next_reset)" "daily reset"
 w=0
-while [ "$w" -lt 7 ]; do
+windows=7
+while [ "$w" -lt "$windows" ]; do
   w=$((w+1))
   sh alaira/eficiencia/run-window.sh "$id" >> "$log" 2>&1; code=$?
   echo "$(date -u +%FT%TZ) invocation $w exit=$code" >> "$log"
   case "$code" in
     0) exit 0 ;;
-    74) wait_for 900 'transient limit' ;;
-    75) wait_for "$(next_reset)" 'daily limit' ;;
+    74|75)
+      [ "$w" -lt "$windows" ] || break
+      if [ "$code" = 74 ]; then wait_for 900 'transient limit'
+      else wait_for "$(next_reset)" 'daily limit'; fi ;;
     *) exit "$code" ;;
   esac
 done

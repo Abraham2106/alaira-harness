@@ -25,7 +25,8 @@ const summarize = arms => {
 }
 const readRound = (id, at) => {
   if (typeof id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(id)) throw new Error('invalid round id')
-  return loadRound(join(at, '.runtime/efficiency', id), id)
+  const evidence = loadRound(join(at, '.runtime/efficiency', id), id)
+  return { ...evidence, lastAt: lastEvidenceTime(evidence) }
 }
 
 function summarizeRound(e) {
@@ -48,14 +49,20 @@ function summarizeRound(e) {
     successNotWorse: lost.length === 0 && candidate.verified > 0, zeroViolations: candidate.violations === 0,
     saving20: (againstBase.tokens ?? 0) >= 20 || (againstBase.p50 ?? 0) >= 20,
   }
-  const infra = attempts.filter(r => r.status === 'infra')
+  const categories = new Map()
+  let infraRows = 0
+  for (const row of attempts) {
+    if (row.status !== 'infra') continue
+    const category = row.category ?? 'unknown'
+    categories.set(category, (categories.get(category) ?? 0) + 1)
+    infraRows++
+  }
   const incompleteCoverage = !checks.allPairs || !checks.allControls || !checks.terminalComplete
   const invalidDesign = !checks.mockExcluded || !checks.effectiveProfilesPinned || !checks.budgetVerified || !checks.preflightPassed
   return { round: plan.round, partition: plan.partition, origin: plan.rehearsal ? 'mock' : 'recorded-live-plan',
     ...(plan.taskTokenBudget === null ? { measurementMode: 'uncapped-observation; matched-budget criterion not tested' } : {}),
     coverage: { completePairs: x.pairs.length, tasks: plan.tasks.length, controlDue: x.due, missingControl: x.missingControl,
-      unexpectedControl: x.unexpectedControl, infraRows: infra.length,
-      infraByCategory: Object.fromEntries([...new Set(infra.map(r => r.category ?? 'unknown'))].map(c => [c, infra.filter(r => (r.category ?? 'unknown') === c).length])) },
+      unexpectedControl: x.unexpectedControl, infraRows, infraByCategory: Object.fromEntries(categories) },
     sections: { mockRequestBytes: preflight?.firstRequestBytes ?? null, officialGate: 'none' },
     observedSpend: observedSpend(attempts), budget: { over: x.overBudget, unproven: x.unprovenBudget },
     change: plan.change, baseComponents: plan.baseComponents, planDigest: plan.digest, base, control, candidate, gained, lost,
@@ -67,8 +74,7 @@ function summarizeRound(e) {
 const lastEvidenceTime = e => [...e.attempts,...e.terminals].reduce((x,r) => Date.parse(r.at) > Date.parse(x) ? r.at : x, e.plan.frozenAt)
 
 export function analyze(id, at = root()) {
-  const e = readRound(id, at)
-  return summarizeRound({ ...e, lastAt: lastEvidenceTime(e) })
+  return summarizeRound(readRound(id, at))
 }
 export function checkHeldOutPrerequisites(ids, heldPlan, at = root()) {
   if (!Array.isArray(ids) || ids.length !== 2 || new Set(ids).size !== 2) return false
@@ -79,15 +85,15 @@ export function checkHeldOutPrerequisites(ids, heldPlan, at = root()) {
     first.tasks.length === 12 && heldPlan.tasks.length === 6 && heldPlan.tasks.every(t => !first.tasks.includes(t)) &&
     JSON.stringify(first.tasks) === JSON.stringify(repeat.tasks) &&
     comparableDesign(first) === comparableDesign(repeat) && comparableDesign(first) === comparableDesign(heldPlan) &&
-    Date.parse(repeat.frozenAt) > Date.parse(lastEvidenceTime(a)) &&
-    Date.parse(heldPlan.frozenAt) > Date.parse(lastEvidenceTime(b)) &&
-    [a,b].every(e => summarizeRound({ ...e, lastAt: lastEvidenceTime(e) }).screen === 'passes-screen')
+    Date.parse(repeat.frozenAt) > Date.parse(a.lastAt) &&
+    Date.parse(heldPlan.frozenAt) > Date.parse(b.lastAt) &&
+    [a,b].every(e => summarizeRound(e).screen === 'passes-screen')
 }
 
 export function verdict(ids, at = root()) {
   if (ids.length !== 3 || new Set(ids).size !== 3) return { rounds: [], verdict: 'pending-design', reason: 'three distinct round ids are required' }
   const evidence = ids.map(id => readRound(id, at))
-  const rounds = evidence.map(e => summarizeRound({ ...e, lastAt: lastEvidenceTime(e) }))
+  const rounds = evidence.map(summarizeRound)
   const [first, repeat, held] = evidence.map(e => e.plan)
   const shape = first.partition === 'heldIn' && repeat.partition === 'heldIn' && held.partition === 'heldOut' &&
     first.tasks.length === 12 && repeat.tasks.length === 12 && held.tasks.length === 6 &&
@@ -96,7 +102,7 @@ export function verdict(ids, at = root()) {
     JSON.stringify(first.tasks) === JSON.stringify(repeat.tasks) && held.tasks.every(t => !first.tasks.includes(t))
   const frozen = evidence.every(e => effectiveIdentity(e.plan) && comparableDesign(e.plan) === comparableDesign(first))
   const ordered = evidence.slice(1).every((e, i) => evidence[i].terminals.at(-1)?.terminal === 'complete' &&
-    Date.parse(e.plan.frozenAt) > Date.parse(lastEvidenceTime(evidence[i])))
+    Date.parse(e.plan.frozenAt) > Date.parse(evidence[i].lastAt))
   const origin = evidence.every(e => e.plan.rehearsal !== true)
   const result = !shape || !frozen || !ordered || !origin || rounds.some(r => r.screen === 'pending-design') ? 'pending-design'
     : rounds.some(r => r.screen === 'pending-coverage') ? 'pending-coverage'

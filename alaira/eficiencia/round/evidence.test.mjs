@@ -110,3 +110,26 @@ test('each dispatch reserves the conservative bound and never assumes unknown us
   assert.equal(budget.reserve({bound:20}),true)
   assert.equal(budget.remaining(),0)
 })
+
+test('counts repeated and unclassified infrastructure failures independently of window closures', () => {
+  const at = root()
+  write(at, 'categories', { noFixtures: true, mutateRows: ([failure, terminal]) => [
+    failure, { ...failure, category: undefined }, failure, { ...failure, category: '__proto__' }, terminal,
+  ] })
+  const { coverage } = analyze('categories', at)
+  assert.equal(coverage.infraRows, 4)
+  assert.deepEqual(coverage.infraByCategory, { 'rate-limit-daily': 2, unknown: 1, ['__proto__']: 1 })
+})
+
+test('late attempts invalidate a nominally complete round and the next stage chronology', () => {
+  const at = root()
+  write(at, 'first', { mutateRows: rows => [
+    { ...rows[0], status: 'infra', at: new Date(115000).toISOString() }, ...rows,
+  ] })
+  write(at, 'repeat', { stage: 1 })
+  write(at, 'held', { stage: 2, planOverrides: { developmentRounds: ['first', 'repeat'] } })
+  const result = verdict(['first', 'repeat', 'held'], at)
+  assert.equal(result.rounds[0].checks.terminalComplete, false)
+  assert.equal(result.checks.ordered, false)
+  assert.equal(result.verdict, 'pending-design')
+})

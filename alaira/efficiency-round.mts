@@ -11,7 +11,7 @@
  * ALAIRA_EFF_REHEARSAL_PAGED=1 makes the stand-in page through READ and use several tools in one turn.
  */
 import { openUsageLedger } from './eficiencia/round/measure-only.mjs'
-import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync } from 'node:fs'
 import { homedir, userInfo } from 'node:os'
 import { join, resolve } from 'node:path'
 import { loadTaskCatalog } from '../alaira-core/src/tasks/catalog.ts'
