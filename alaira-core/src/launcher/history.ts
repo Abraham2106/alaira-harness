@@ -17,6 +17,8 @@ export function proposalHistory(
   const completed = new Set<number>()
   const scores = new Map<string, number>()
   const attempts: Attempt[] = []
+  // Retain the newest equivalent observation, but keep conflicting scores for the same edit.
+  const seen = new Set<string>()
   let reads = 0
   for (let i = steps.length - 1; i >= 0 && reads < 8; i--) {
     const row = steps[i]!
@@ -31,7 +33,7 @@ export function proposalHistory(
     if (row.step === 'candidate_evaluate') {
       const metrics = row.payload.metrics as { heldIn?: { meanP?: unknown } } | undefined
       const score = metrics?.heldIn?.meanP
-      if (typeof score === 'number' && Number.isFinite(score)) scores.set(id, score)
+      if (typeof score === 'number' && score >= 0 && score <= 1) scores.set(id, score)
     }
     const score = scores.get(id)
     if (row.step !== 'candidate_preflight' || row.payload.ok !== true || score === undefined) continue
@@ -41,6 +43,9 @@ export function proposalHistory(
     // The launcher admits one file. Match the loop's canonical diff before reusing any bytes.
     const digest = digestPatches([{ relativePath, content }])
     if (digest !== row.payload.diffDigest) throw new Error('proposer: historical patch digest mismatch')
+    const key = digest + ':' + score
+    if (seen.has(key)) continue
+    seen.add(key)
     const attempt = { round: row.roundNumber, candidate, relativePath, content, score }
     if (Buffer.byteLength(JSON.stringify([...attempts, attempt])) > 16_384) continue
     attempts.push(attempt)

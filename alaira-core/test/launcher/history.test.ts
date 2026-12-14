@@ -38,8 +38,11 @@ test('a changed proposal cannot reuse an evaluated score', () => {
 })
 
 test('limit to the latest eight attempts and bound serialized UTF-8 bytes', () => {
-  const rows = Array.from({ length: 10 }, (_, i) => round(i + 1)).flat()
-  deepStrictEqual(proposalHistory(rows, 'demo', 11, () => patch).map(x => x.round), [3,4,5,6,7,8,9,10])
+  const edits = Array.from({ length: 10 }, (_, i) => ({ ...patch, content: 'edit ' + (i + 1) }))
+  const rows = edits.flatMap((body, i) => round(i + 1, body))
+  const byId = new Map(edits.map((body, i) => [`demo-r${i + 1}-c1`, body]))
+  const history = proposalHistory(rows, 'demo', 11, id => byId.get(id)!)
+  deepStrictEqual(history.map(x => x.round), [3,4,5,6,7,8,9,10])
   const large = { ...patch, content: 'á'.repeat(8192) }
   deepStrictEqual(proposalHistory(round(1, large), 'demo', 2, () => large), [])
 })
@@ -54,4 +57,23 @@ test('oversized edits do not hide smaller prior results or expand the read budge
   })
   deepStrictEqual(replay, [{ round: 9, candidate: 1, ...patch, score: 0.25 }])
   deepStrictEqual(reads, 8)
+})
+
+test('invalid historical pass rates never enter the next prompt', () => {
+  for (const meanP of [-0.01, 1.01, Infinity, NaN, '0.5']) {
+    const rows = round(1)
+    const evaluation = rows[1]!
+    rows[1] = { ...evaluation, payload: { ...evaluation.payload, metrics: { heldIn: { meanP } } } }
+    deepStrictEqual(proposalHistory(rows, 'demo', 2, () => { throw new Error('unexpected read') }), [])
+  }
+})
+
+test('compact equivalent history only after integrity verification and preserve conflicting scores', () => {
+  const rows = [...round(1), ...round(2), ...round(3)]
+  const first = rows[1]!
+  rows[1] = { ...first, payload: { ...first.payload, metrics: { heldIn: { meanP: 0 } } } }
+  const attempts = proposalHistory(rows, 'demo', 4, () => patch)
+  deepStrictEqual(attempts.map(({ round, score }) => [round, score]), [[1, 0], [3, 0.25]])
+  throws(() => proposalHistory(rows, 'demo', 4, id =>
+    id === 'demo-r2-c1' ? { ...patch, content: 'tampered' } : patch), /digest mismatch/)
 })
