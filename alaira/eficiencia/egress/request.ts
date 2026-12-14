@@ -5,7 +5,7 @@
 import { createHash } from 'node:crypto'
 import { relativeSessionContext } from '../host/workspace-presentation.mjs'
 
-export const digest = (value: string): string => createHash('sha256').update(value).digest('hex')
+export const digest = (value: string | Uint8Array): string => createHash('sha256').update(value).digest('hex')
 
 /** What a user-role message is, as far as the harness is concerned. */
 export type UserMessageKind = 'instructions' | 'session-context' | 'inherited-instructions' | 'skill-catalog' | 'unknown'

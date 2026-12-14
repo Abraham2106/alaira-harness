@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { DshSdkEvaluationError } from '../../../alaira-core/src/hosts/dsh-sdk/evaluator.ts'
 import type { TaskEvaluationResultPort, TurnClosureEvidence } from '../../../alaira-core/src/tasks/ports.ts'
 import { EgressProxy } from './proxy.ts'
-import { EgressBlockedError, EgressRateLimitedError, GuardedTaskEvaluator, type AuditedEvaluator, type ClosureRow } from './guarded-evaluator.ts'
+import { minimalPersonaRequest, EgressBlockedError, EgressRateLimitedError, GuardedTaskEvaluator, type AuditedEvaluator, type ClosureRow } from './guarded-evaluator.ts'
 import { DUMMY_KEY, loopbackRoutePatch } from '../round/environment.ts'
 import { startScriptedToolModel } from '../testing/scripted-model.mjs'
 
@@ -63,6 +63,9 @@ const fakeEvaluator = (endpoint: () => string, bodies: () => string[], result = 
 })
 
 async function rig(liveBodies: string[], options: {
+  minimalPersona?: boolean
+  captureBody?: string
+  forbiddenStrings?: string[]
   provider?: Awaited<ReturnType<typeof upstream>>
   sleep?: (ms: number, signal?: AbortSignal) => Promise<void>
   closure?: TurnClosureEvidence
@@ -77,9 +80,10 @@ async function rig(liveBodies: string[], options: {
   const liveResult = { ...pass, ...(options.closure && { closure: options.closure }) }
   const waits: number[] = []
   const evaluator = new GuardedTaskEvaluator({
-    capture: fakeEvaluator(() => captureProxy.url, () => [body()]),
+    capture: fakeEvaluator(() => captureProxy.url, () => [options.captureBody ?? body()]),
     live: fakeEvaluator(() => liveProxy.url, () => { liveRuns++; return liveBodies }, liveResult),
-    captureProxy, liveProxy, model: 'm', maxTokens: 4096, upstreamHost: 'provider.test', forbidden: { strings: ['real-key'], patterns: [] },
+    captureProxy, liveProxy, model: 'm', maxTokens: 4096, upstreamHost: 'provider.test', forbidden: { strings: options.forbiddenStrings ?? ['real-key'], patterns: [] },
+    minimalPersona: options.minimalPersona === true,
     ...(options.onClosure && { onClosure: options.onClosure }),
     ...(options.requireClosureEvidence && { requireClosureEvidence: options.requireClosureEvidence }),
     sleep: async (ms, signal) => { waits.push(ms); await options.sleep?.(ms, signal) },
@@ -241,4 +245,58 @@ test('a provider error other than a 429 is surfaced without retrying', async t =
   assert.equal(r.liveRuns, 1)
   assert.equal(r.provider.requests.length, 1)
   assert.deepEqual(r.waits, [])
+})
+
+test('reports the blocked rule index without exposing a matched value', async () => {
+  const r = await rig([body([{ role: 'user', content: 'real-key' }])])
+  try {
+    await assert.rejects(r.evaluator.evaluate(definition, {}, { maxTokens: 4096 }, {}), (e: unknown) =>
+      e instanceof EgressBlockedError && e.message.includes('forbidden string #0') && !e.message.includes('real-key'))
+    assert.equal(r.provider.requests.length, 0)
+  } finally { r.close() }
+})
+
+const sdkIntro = 'You are a coding agent powered by the m model.'
+const skills = '<system-reminder>\nA skill is a reusable set of task-specific instructions.\n<available_skills>agent</available_skills>\n</system-reminder>'
+const framed = (extra: object[] = []) => body([{ role: 'user', content: skills }, ...extra])
+  .replace('You are a coding agent.', sdkIntro + '\\nKeep this instruction.')
+
+test('minimal persona keeps the task, suffix and tools and leaves a usable catalog intact', () => {
+  const original = JSON.parse(framed())
+  original.tools.push({ type: 'function', function: { name: 'skill' } })
+  original.messages[0].content = [{ type: 'text', text: sdkIntro + '\nKeep this instruction.' }]
+  const expected = structuredClone(original)
+  expected.messages[0].content[0].text = 'Keep this instruction.'
+  assert.deepEqual(JSON.parse(minimalPersonaRequest(JSON.stringify(original), 'm', instructions)), expected)
+  assert.equal(minimalPersonaRequest(framed(), 'different', instructions), framed())
+  assert.equal(JSON.parse(minimalPersonaRequest(framed(), 'm', skills)).messages.at(-1).content, skills)
+})
+
+test('minimal persona changes evaluator identity and projects both capture and live before filtering', async t => {
+  const options = { captureBody: framed(), forbiddenStrings: ['agent'] }
+  const control = await rig([framed()], options)
+  t.after(() => control.close())
+  const r = await rig([framed()], { ...options, minimalPersona: true })
+  t.after(() => r.close())
+  assert.notEqual(r.evaluator.fingerprint(), control.evaluator.fingerprint())
+  await assert.rejects(control.evaluator.evaluate(definition, {}, {}, {}), EgressBlockedError)
+  assert.equal(control.provider.requests.length, 0)
+  await r.evaluator.evaluate(definition, {}, {}, {})
+  assert.equal(r.provider.requests.length, 1)
+  assert.equal(r.provider.requests[0], r.standIn.requests[0])
+  assert.deepEqual(JSON.parse(r.provider.requests[0]!).messages, [
+    { role: 'system', content: 'Keep this instruction.' }, { role: 'user', content: instructions },
+  ])
+})
+
+test('an actual username or credential outside fixed context is still blocked', async t => {
+  for (const content of ['/home/agent/private', 'real-key']) {
+    const r = await rig([framed([{ role: 'assistant', content }])], {
+      minimalPersona: true, captureBody: framed(), forbiddenStrings: ['agent', 'real-key'],
+    })
+    t.after(() => r.close())
+    await assert.rejects(r.evaluator.evaluate(definition, {}, {}, {}), (e: unknown) =>
+      e instanceof EgressBlockedError && e.rules.includes('forbidden-content'))
+    assert.equal(r.provider.requests.length, 0)
+  }
 })

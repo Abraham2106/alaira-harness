@@ -11,6 +11,7 @@
  */
 import { createHash } from 'node:crypto'
 import { setTimeout } from 'node:timers/promises'
+import { SDK_PERSONA_PREFIX } from '../../../alaira-core/src/hosts/dsh-sdk/profile-patch.ts'
 import { DshSdkEvaluationError } from '../../../alaira-core/src/hosts/dsh-sdk/evaluator.ts'
 import type { TaskEvaluationDiagnosticsContext, TaskEvaluationResultPort, TurnClosureEvidence } from '../../../alaira-core/src/tasks/ports.ts'
 import { scopeFromCapture } from './capture-scope.ts'
@@ -18,9 +19,37 @@ import type { EgressProxy } from './proxy.ts'
 import type { EgressScope, ForbiddenContent } from './policy.ts'
 import { FixtureIndex } from './provenance.ts'
 import type { RateLimitKind } from './rate-limit.ts'
-import { digest, parseOutboundRequest } from './request.ts'
+import { classifyUserMessage, digest, messageText, parseOutboundRequest } from './request.ts'
 
 const MAX_LIVE_RETRIES = 3
+
+/** Drop the SDK introduction and unavailable skill catalog before capture and enforcement. */
+export function minimalPersonaRequest(raw: string, model: string, instructions: string): string {
+  const body = JSON.parse(raw)
+  const message = body.messages?.[0]
+  if (message?.role !== 'system') return raw
+  const prefix = SDK_PERSONA_PREFIX.replace('{{model}}', model)
+  const first = Array.isArray(message.content) ? message.content[0] : undefined
+  const text = first?.type === 'text' ? first.text : message.content
+  if (typeof text !== 'string' || !text.startsWith(prefix)) return raw
+  const suffix = text.slice(prefix.length)
+  if (suffix && !suffix.startsWith('\n')) return raw
+  const remaining = suffix.replace(/^\n+/, '')
+  if (remaining) {
+    if (first) first.text = remaining
+    else message.content = remaining
+  } else if (first && message.content.length > 1) message.content.shift()
+  else body.messages.shift()
+  if (Array.isArray(body.tools) && body.tools.every((tool: { function?: { name?: string } }) => tool?.function?.name !== 'skill')) {
+    body.messages = body.messages.filter((item: { role?: string, content?: unknown }) => {
+      if (item?.role !== 'user') return true
+      if (Array.isArray(item.content) && item.content.some(part => part?.type !== 'text')) return true
+      const text = messageText(item.content)
+      return classifyUserMessage(text, instructions).kind !== 'skill-catalog' || !text.trimEnd().endsWith('</system-reminder>')
+    })
+  }
+  return JSON.stringify(body)
+}
 
 /** The subset of alaira-core's TaskEvaluatorPort this adapter needs (kept structural to avoid a core import). */
 export interface AuditedEvaluator<O = unknown> {
@@ -29,7 +58,9 @@ export interface AuditedEvaluator<O = unknown> {
 }
 
 export class EgressBlockedError extends Error {
-  constructor(readonly rules: readonly string[], readonly blocked: number) { super(`egress gateway refused ${blocked} request(s): ${rules.join(', ')}`) }
+  constructor(readonly rules: readonly string[], readonly blocked: number, matches: readonly string[] = []) {
+    super(`egress gateway refused ${blocked} request(s): ${rules.join(', ')}` + (matches.length ? ' (' + matches.join(', ') + ')' : ''))
+  }
 }
 
 export class EgressRateLimitedError extends Error {
@@ -66,6 +97,7 @@ export interface GuardedEvaluatorOptions<O> {
   readonly model: string
   readonly maxTokens: number | null
   readonly upstreamHost: string
+  readonly minimalPersona?: boolean
   readonly forbidden: ForbiddenContent
   readonly onClosure?: (row: ClosureRow) => void
   /** By default, write failures warn and are counted on the returned result. */
@@ -81,7 +113,7 @@ export class GuardedTaskEvaluator<O = unknown> {
 
   /** The live evaluator's identity plus the gateway and its upstream: a guarded campaign never shares identity with a direct one. */
   fingerprint(): string {
-    return createHash('sha256').update(JSON.stringify({ live: this.#o.live.fingerprint(), gateway: 'egress-capture-enforce-v1',
+    return createHash('sha256').update(JSON.stringify({ live: this.#o.live.fingerprint(), gateway: this.#o.minimalPersona ? 'egress-minimal-persona-v1' : 'egress-capture-enforce-v1',
       upstream: this.#o.upstreamHost })).digest('hex')
   }
 
@@ -95,6 +127,7 @@ export class GuardedTaskEvaluator<O = unknown> {
     }
     const seed: EgressScope = { task: definition.manifest.id, arm: 'base', instructions: input.instructions, model: this.#o.model,
       maxTokens: request?.maxTokens ?? this.#o.maxTokens, toolsDigest: '', systemDigest: '', reminders: {}, skills: new Set(),
+      ...(this.#o.minimalPersona ? { projectRequest: (raw: string) => minimalPersonaRequest(raw, this.#o.model, input.instructions) } : {}),
       fixtures: new FixtureIndex(input.fixtures ?? {}), forbidden: this.#o.forbidden }
     const linkage = {
       task: seed.task,
@@ -132,7 +165,13 @@ export class GuardedTaskEvaluator<O = unknown> {
           process.emitWarning(message)
         }
       }
-      if (report.blocked > 0) throw new EgressBlockedError([...new Set(report.violations.map(v => v.rule))], report.blocked)
+      if (report.blocked > 0) {
+        // Only expose the policy index. Other reasons can contain request data.
+        const matches = report.violations
+          .filter(v => v.rule === 'forbidden-content' && /^forbidden (string|pattern) #\d+$/.test(v.reason))
+          .map(v => v.reason)
+        throw new EgressBlockedError([...new Set(report.violations.map(v => v.rule))], report.blocked, [...new Set(matches)])
+      }
       const { rateLimit, retryAfterSeconds } = report
       if (rateLimit === null) {
         if (result.status === 'rejected') throw result.reason

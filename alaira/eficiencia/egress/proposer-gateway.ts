@@ -1,6 +1,7 @@
 import { once } from 'node:events'
 import { appendFileSync } from 'node:fs'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import { assertProposerSampling, deriveProposerSeed } from '../../../alaira-core/src/proposer/contracts.ts'
 import { CREDENTIAL_PATTERNS } from './upstream.ts'
 
 const ROUTE = '/v1/chat/completions'
@@ -13,19 +14,42 @@ interface ProposerGatewayOptions {
   readonly key: string
   readonly model: string
   readonly maxTokens: number
+  readonly temperature?: number
+  readonly schedule?: { readonly seed: string, readonly maxRounds: number, readonly candidateCount: number }
   readonly forbidden: readonly string[]
   readonly log: string
+}
+
+type Policy = ProposerGatewayOptions & { readonly seeds: ReadonlySet<number> | undefined }
+
+function allowedSeeds(options: ProposerGatewayOptions): ReadonlySet<number> | undefined {
+  const { schedule, temperature } = options
+  assertProposerSampling(schedule?.seed, temperature)
+  if (schedule === undefined) return undefined
+  const { seed, maxRounds, candidateCount } = schedule
+  // Bound CPU and memory before computing the allowlist once per campaign.
+  if (!Number.isSafeInteger(maxRounds) || maxRounds < 1 || !Number.isSafeInteger(candidateCount)
+    || candidateCount < 1 || maxRounds * candidateCount > 100_000) {
+    throw new Error('Seeded proposer gateway requires 1 to 100000 campaign slots')
+  }
+  const seeds = new Set<number>()
+  for (let round = 1; round <= maxRounds; round++) {
+    for (let index = 1; index <= candidateCount; index++) seeds.add(deriveProposerSeed(seed, round, index))
+  }
+  return seeds
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
 }
 
-function validate(raw: string, options: ProposerGatewayOptions): string | undefined {
+function validate(raw: string, options: Policy): string | undefined {
   let body: unknown
   try { body = JSON.parse(raw) } catch { return 'invalid-json' }
-  if (!isRecord(body) || Object.keys(body).length !== 5 || body.model !== options.model
-    || body.temperature !== 0 || body.stream !== false || !Array.isArray(body.messages) || body.messages.length !== 1
+  const fields = options.seeds === undefined ? 5 : 6
+  if (!isRecord(body) || Object.keys(body).length !== fields || body.model !== options.model
+    || (options.seeds !== undefined && (typeof body.seed !== 'number' || !options.seeds.has(body.seed)))
+    || body.temperature !== (options.temperature ?? 0) || body.stream !== false || !Array.isArray(body.messages) || body.messages.length !== 1
     || typeof body.max_tokens !== 'number' || !Number.isSafeInteger(body.max_tokens)
     || body.max_tokens < 1 || body.max_tokens > options.maxTokens) return 'invalid-shape'
   const message: unknown = body.messages[0]
@@ -37,7 +61,7 @@ function validate(raw: string, options: ProposerGatewayOptions): string | undefi
   for (const match of raw.matchAll(/"(?:[^"\\]|\\.)*"\s*(:)?/gs)) {
     if (match[1] === ':') members++
   }
-  if (members !== 7) return 'invalid-shape'
+  if (members !== fields + 2) return 'invalid-shape'
 
   const texts = [raw, options.model, message.content]
   for (const value of options.forbidden) {
@@ -66,7 +90,7 @@ async function readResponse(response: Response): Promise<Buffer> {
   }
 }
 
-async function handle(req: IncomingMessage, res: ServerResponse, options: ProposerGatewayOptions): Promise<void> {
+async function handle(req: IncomingMessage, res: ServerResponse, options: Policy): Promise<void> {
   const chunks: Buffer[] = []
   let bytes = 0
   const audit = (decision: 'allowed' | 'blocked', reason: string, status: number) => {
@@ -118,9 +142,10 @@ async function handle(req: IncomingMessage, res: ServerResponse, options: Propos
 }
 
 export async function startProposerGateway(options: ProposerGatewayOptions) {
+  const policy = { ...options, seeds: allowedSeeds(options) }
   appendFileSync(options.log, '', { mode: 0o600 })
   const server = createServer({ requestTimeout: TIMEOUT_MS }, (req, res) => {
-    void handle(req, res, options).catch(() => {
+    void handle(req, res, policy).catch(() => {
       if (res.headersSent) res.destroy()
       else res.writeHead(502).end()
     })

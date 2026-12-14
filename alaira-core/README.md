@@ -21,3 +21,45 @@ Ordinary `alaira run` cannot certify R2 through DSH SDK or direct OpenRouter. On
 The committed experiment ledger is the recovery authority if it leads the active pointer. Consumers use the active pointer, not the archive identity index, to resolve an active revision. Use one ledger and directory for a campaign; out-of-protocol writes, manual cross-ledger coordination and power-loss guarantees are outside this contract.
 
 The [campaign loop tests](test/loop/self-improving.test.ts), [launcher tests](test/launcher/launcher.test.ts) and [invariant evidence](../alaira/evidencias/core-invariants/README.md) specify admission, rollback, observed cost and recovery. Embedders own campaign exclusion and must supply comparable authority and isolation before opting into audited per-task concurrency. Archive publication requires hard-link support within its archive directory. The journal detects rewind of a prefix observed by an open handle, not replacement by an older valid journal before reopen.
+
+## Comparing proposer sampling strategies
+
+The OpenRouter launcher defaults to temperature zero and omits the seed. To explore multiple proposals, set the following fields in a fresh campaign's `run.proposer` object alongside `kind`, `model` and `maxTokens`.
+
+```json
+{ "temperature": 0.7, "seed": "pilot-01" }
+```
+
+Temperature ranges from 0 to 2. A seed label requires a positive temperature. The launcher derives a numeric seed from the label, round and candidate index using `alaira-proposer-seed-v1`. The manifest records the sampling configuration and each successful proposal records the requested numeric seed. Providers may vary in how they honor seeds. Resume with the original configuration or start another campaign.
+
+For a controlled comparison, run the zero-temperature baseline and the seeded variant in separate directories from the same profile. Hold the model, task split, repetitions, candidate count, round limit and token budget fixed. Measure distinct patch digests per admitted candidate, completed evaluations, independently verified promotions, held-out regressions and tokens per improvement. Keep held-out data out of the proposer. Repeat with multiple seed labels before attributing an improvement to sampling.
+
+To test the [FreeHand](https://github.com/microsoft/FreeHand) hypothesis separately, compare the current task prompt with a minimal one that specifies only the objective, available tools, memory and budget. Keep tool permissions, evaluation and sampling fixed. A successful scripted campaign demonstrates wiring only. Evidence of improvement requires real inference.
+
+### Candidate history
+
+Set `run.proposer.history` to `true` for OpenRouter to include prior evaluated edits, including rejected attempts. Omit the option for the original prompt. The manifest records this option so changing it requires a separate campaign. The audited gateway accepts the configured temperature and seeds from the campaign schedule, with up to 100,000 seeded slots.
+
+[Hermit's Meta-Harness Adapter](https://github.com/Infini-AI-Lab/hermit/blob/main/docs/methods/meta_harness_adapter.md) searches over adapter files with a fixed acting agent. Alaira uses a smaller projection. At the first proposal of a round the launcher reads completed earlier rounds from the journal, revalidates each draft against the current edit policy and checks its digest against the admitted patch. A mismatch stops that proposal before the model call. Preserve the proposals directory with the journal when resuming.
+
+The model sees the round, candidate index, editable file path, replacement content and held-in mean score. It receives up to eight recent edits in chronological order within 16 KiB of serialized UTF-8. The first edit that would exceed the byte budget ends the backward scan. The projection excludes gate decisions, held-out metrics, raw traces and current-round siblings.
+
+Compare two candidates per round with and without history, using the same seed schedule and starting profile. Count duplicate patch digests and independent gains separately. The offline two-round test checks that an evaluated edit with no improvement reaches the next prompt. It does not measure learning.
+
+### Rehearse two rounds without credentials
+
+From a built checkout on Node 24, run the following command at the repository root.
+
+```sh
+node --experimental-transform-types --no-warnings alaira/eficiencia/testing/history-e2e.mts
+```
+
+The test creates a fresh directory under `.runtime`, selects three development tasks from the original held-in set and splits this reduced catalog again. It runs DSH against a loopback model. The scripted proposer changes its second edit only when it sees its previous edit with a score of zero. The scripted acting model always answers with an empty JSON object. Expect two rejections for lack of improvement, complete audit coverage and no promotion. The generated configuration and summary remain in the printed directory. Run the test entrypoint again to repeat it. Running its JSON directly without the rehearsal environment would select a live provider.
+
+The audited entrypoint `alaira/rsi-auditado.mts` supports these opt-in settings.
+
+- `ALAIRA_CAMPAIGN_REHEARSAL=1` selects the local scripted provider and avoids reading provider keys.
+- `ALAIRA_REHEARSAL_PATCH=1` only applies in rehearsal. It enables nonempty drafts and omits the simulated forbidden read used by the default negative test.
+- `ALAIRA_MINIMAL_PERSONA=1` removes the exact SDK model introduction and suppresses the bundled skill catalog when the skill tool is unavailable. The same projection applies before capture and enforcement. The privacy rules still inspect every forwarded request. This changes the evaluator fingerprint, so start a separate campaign.
+
+To verify that the candidate prompt survives the projection and altered tool results are still blocked, run `ALAIRA_MINIMAL_PERSONA=1 node --experimental-transform-types --no-warnings alaira/eficiencia/testing/campaign-candidate-e2e.mts` on Linux.

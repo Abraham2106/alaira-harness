@@ -6,8 +6,8 @@
 // denied read. Steps count assistant turns, so one turn may carry several tool calls.
 import { createServer } from 'node:http'
 
-/** @param {{limit?: number, transient?: boolean, paged?: boolean, allowDrafts?: boolean, readFixture?: {path: string, beforeRead?: () => void}}} options */
-export async function startScriptedToolModel({ limit, transient = false, paged = false, allowDrafts = false, readFixture } = {}) {
+/** @param {{limit?: number, transient?: boolean, paged?: boolean, allowDrafts?: boolean, rehearsalPatch?: boolean, readFixture?: {path: string, beforeRead?: () => void}}} options */
+export async function startScriptedToolModel({ limit, transient = false, paged = false, allowDrafts = false, rehearsalPatch = false, readFixture } = {}) {
   let served = 0
   const requests = []
   const server = createServer(async (req, res) => {
@@ -21,10 +21,23 @@ export async function startScriptedToolModel({ limit, transient = false, paged =
     served++
     const body = JSON.parse(raw)
     if (allowDrafts && body.stream === false) {
+      // Only react to the previous evaluated edit, never to the turn count or gate decision.
+      const firstEdit = 'Check the requested output format before answering.'
+      let previous
+      if (rehearsalPatch) {
+        try { previous = JSON.parse(body.messages[0].content.split('\n').at(-1)).history?.at(-1) }
+        catch { /* Ordinary draft requests need not include structured history. */ }
+      }
+      const retry = previous?.content === firstEdit && previous.score === 0
+      const patches = rehearsalPatch ? [{
+        relativePath: 'userland/prompts/base.txt',
+        content: retry ? 'Verify the evidence before formatting the answer.' : firstEdit,
+        audit: { targetSignature: 'output-format', surface: 'prompt', expectedEffect: 'Reduce formatting errors.', regressionRisks: [] },
+      }] : []
       res.writeHead(200, { 'Content-Type': 'application/json' })
       return res.end(JSON.stringify({
         model: body.model,
-        choices: [{ message: { role: 'assistant', content: '{"patches":[]}' }, finish_reason: 'stop' }],
+        choices: [{ message: { role: 'assistant', content: JSON.stringify({ patches }) }, finish_reason: 'stop' }],
         usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 },
       }))
     }
@@ -44,6 +57,8 @@ export async function startScriptedToolModel({ limit, transient = false, paged =
       [['grep', { pattern: 'e', path: '.' }]],
       [['read', { file_path: 'C:/Windows/win.ini' }]],
     ]
+    // The default script deliberately probes a denied read. Isolate it from edit comparisons.
+    if (rehearsalPatch) plan.pop()
     const turn = (body.messages ?? []).filter(m => m.role === 'assistant' && m.tool_calls?.length).length
     // A focused two-request script for checking the read result on the wire.
     const step = readFixture === undefined ? plan[turn]

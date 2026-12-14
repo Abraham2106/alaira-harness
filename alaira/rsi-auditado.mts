@@ -57,6 +57,8 @@ if (isMixCampaign(config)) {
 }
 /** ALAIRA_CAMPAIGN_REHEARSAL=1: the upstream is the scripted loopback model; no key is read and nothing leaves the machine. */
 const rehearsal = process.env.ALAIRA_CAMPAIGN_REHEARSAL === '1'
+const rehearsalPatch = rehearsal && process.env.ALAIRA_REHEARSAL_PATCH === '1'
+const minimalPersona = process.env.ALAIRA_MINIMAL_PERSONA === '1'
 const upstream = selectUpstream()
 const key = rehearsal ? 'rehearsal-local' : loadUpstreamKey(root, upstream)
 /** Locked bridge revision. v2 (default since 2026-12-06) stops path-checking grep's regex `pattern`; v1 reproduces
@@ -66,8 +68,8 @@ if (BRIDGE !== 'v1' && BRIDGE !== 'v2') throw new Error('ALAIRA_BRIDGE must be v
 
 const gatewayDir = join(config.roots.evaluator, 'campaigns', config.campaignId, 'gateway')
 mkdirSync(gatewayDir, { recursive: true })
-const standIn = await startScriptedToolModel()
-const upstreamStandIn = rehearsal ? await startScriptedToolModel({ allowDrafts: true }) : null
+const standIn = await startScriptedToolModel({ rehearsalPatch })
+const upstreamStandIn = rehearsal ? await startScriptedToolModel({ allowDrafts: true, rehearsalPatch }) : null
 const captureProxy = await new EgressProxy({ upstream: standIn.url, key: 'loopback', log: join(gatewayDir, 'capture.jsonl'), mode: 'audit' }).start()
 // Spacing between live provider requests (Vercel allows about 6 per minute). ALAIRA_GAP_MS overrides the 10 s default.
 const GAP_MS = rehearsal ? 0 : Number(process.env.ALAIRA_GAP_MS ?? 10_000)
@@ -76,8 +78,8 @@ const liveProxy = await new EgressProxy({ upstream: upstreamStandIn?.url ?? upst
 const forbiddenStrings = campaignForbiddenStrings(root, rehearsal ? undefined : key)
 const evaluator = createGuardedDshCampaignEvaluator({
   root, gatewayDir, evaluatorRoot: config.roots.evaluator, captureProxy, liveProxy,
-  model: config.model.model, maxTokens: config.run?.maxTokens ?? null, upstreamHost: rehearsal ? 'loopback-rehearsal' : upstream.host,
-  forbiddenStrings, bridge: BRIDGE,
+  model: config.model.model, maxTokens: config.run?.maxTokens ?? null, upstreamHost: rehearsalPatch ? 'loopback-rehearsal-patch-v2' : rehearsal ? 'loopback-rehearsal' : upstream.host,
+  forbiddenStrings, bridge: BRIDGE, minimalPersona,
   ...(process.env.ALAIRA_REPLAY_JOURNAL ? { replayJournal: resolve(process.env.ALAIRA_REPLAY_JOURNAL) } : {}),
 })
 
@@ -90,6 +92,10 @@ try {
   if (proposer?.kind === 'openrouter') {
     proposerGateway = await startProposerGateway({
       upstream: upstreamStandIn?.url ?? upstream.url, key, model: proposer.model, maxTokens: proposer.maxTokens,
+      temperature: proposer.temperature ?? 0,
+      ...(proposer.seed === undefined ? {} : {
+        schedule: { seed: proposer.seed, maxRounds: config.loop.maxRounds, candidateCount: config.loop.candidateCount },
+      }),
       forbidden: forbiddenStrings, log: join(gatewayDir, 'proposer-egress.jsonl'),
     })
   }
@@ -137,9 +143,9 @@ const evaluation = (step: Step) => ({ cost: step.payload.cost, executions: step.
 const errorChain = (e: unknown): string => e instanceof Error
   ? [e.message, ...(e.cause === undefined ? [] : [errorChain(e.cause)]), ...(e instanceof AggregateError ? e.errors.map(errorChain) : [])].join(' <- ')
   : String(e)
-const interruption = steps.find(step => step.step === 'evaluation_interrupted' || step.step === 'baseline_incomplete')
+const interruption = steps.find(step => step.step === 'evaluation_interrupted' || (step.step === 'campaign_stop' && step.payload.reason === 'baseline_incomplete'))
 const summary = {
-  campaignId: config.campaignId,
+  campaignId: config.campaignId, rehearsal, rehearsalPatch, minimalPersona,
   outcome: thrown !== undefined || interruption !== undefined ? 'interrupted-before-decision' : 'decided',
   ...(thrown === undefined ? {} : { error: errorChain(thrown) }),
   ...(interruption === undefined ? {} : { interruption: { step: interruption.step, round: interruption.roundNumber, payload: interruption.payload } }),

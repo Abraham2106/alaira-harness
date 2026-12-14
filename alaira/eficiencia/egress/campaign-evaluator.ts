@@ -24,6 +24,7 @@ interface GuardedDshCampaignOptions {
   readonly model: string
   readonly maxTokens: number | null
   readonly upstreamHost: string
+  readonly minimalPersona?: boolean
   readonly forbiddenStrings: readonly string[]
   readonly bridge: 'v1' | 'v2'
   readonly replayJournal?: string
@@ -59,7 +60,7 @@ export function createGuardedDshCampaignEvaluator(options: GuardedDshCampaignOpt
   const closures = join(gatewayDir, 'closures.jsonl')
   const evaluator = new GuardedTaskEvaluator<DshSdkEvaluateOptions>({
     capture: bind('capture', captureProxy.url), live: bind('live', liveProxy.url), captureProxy, liveProxy,
-    model, maxTokens, upstreamHost, forbidden: { strings: forbiddenStrings, patterns: [...CREDENTIAL_PATTERNS, /Time sampled/, /\btime zone\b/i] },
+    model, maxTokens, upstreamHost, minimalPersona: options.minimalPersona === true, forbidden: { strings: forbiddenStrings, patterns: [...CREDENTIAL_PATTERNS, /Time sampled/, /\btime zone\b/i] },
     onClosure: row => appendFileSync(closures, JSON.stringify(row) + '\n'),
     ...(requireClosureEvidence === undefined ? {} : { requireClosureEvidence }),
   })

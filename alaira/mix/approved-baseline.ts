@@ -51,7 +51,7 @@ export async function runApprovedBaseline(root: string, config: LauncherConfig, 
   if (approved.catalog !== catalog.hash || approved.split !== split.splitsHash ||
       JSON.stringify(approved.tasks.map((t: any) => t.id)) !== JSON.stringify(split.heldIn.tasks.map(t => t.id))) throw new Error('approved catalog or partition changed')
   const byId = new Map(catalog.list().map(t => [t.manifest.id, t]))
-  const cases = approved.tasks.map((a: any) => {
+  const cases = (approved.tasks as { id: string, version: string, instructionHash: string, fixtures: unknown }[]).map(a => {
     const task = byId.get(a.id)
     if (!task || task.manifest.modality !== 'text') throw new Error('approved task is not a text fixture')
     const input = task.manifest.input

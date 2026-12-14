@@ -106,6 +106,7 @@ try {
   const evaluator = createGuardedDshCampaignEvaluator({
     root, gatewayDir, evaluatorRoot, captureProxy, liveProxy, model: config.model.model, maxTokens: run.maxTokens,
     upstreamHost: 'loopback-rehearsal', forbiddenStrings: campaignForbiddenStrings(root), bridge: 'v2',
+    minimalPersona: process.env.ALAIRA_MINIMAL_PERSONA === '1',
   })
 
   const heldIn: ObservedEvaluation[] = []

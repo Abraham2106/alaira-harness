@@ -5,6 +5,8 @@ import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
+import { deriveProposerSeed } from '../../../alaira-core/src/proposer/contracts.ts'
+import { DraftOutputSchema } from '../../../alaira-core/src/proposer/draft.ts'
 import { requestDraft } from '../../../alaira-core/src/hosts/openrouter-proposer/client.ts'
 import { startScriptedToolModel } from '../testing/scripted-model.mjs'
 import { startProposerGateway } from './proposer-gateway.ts'
@@ -25,11 +27,12 @@ const draft = {
   usage: { prompt_tokens: 3, completion_tokens: 2 },
 }
 
-async function gateway(t: TestContext, upstream: string) {
+async function gateway(t: TestContext, upstream: string,
+  sampling: Pick<Parameters<typeof startProposerGateway>[0], 'temperature' | 'schedule'> = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'proposer-gateway-'))
   const log = join(dir, 'requests.jsonl')
   t.after(() => rmSync(dir, { recursive: true, force: true }))
-  const gateway = await startProposerGateway({ upstream, key, model, maxTokens, forbidden: [marker, localPath], log })
+  const gateway = await startProposerGateway({ ...sampling, upstream, key, model, maxTokens, forbidden: [marker, localPath], log })
   const readLog = () => readFileSync(log, 'utf8')
   t.after(() => gateway.close())
   return { ...gateway, readLog, rows: () => readLog().trim().split('\n').map(line => JSON.parse(line)) }
@@ -89,6 +92,7 @@ test('blocks invalid routes, shapes and forbidden content before dispatch', asyn
     JSON.stringify({ ...payload, max_tokens: maxTokens + 1 }),
     JSON.stringify({ ...payload, max_tokens: 0 }),
     JSON.stringify({ ...payload, temperature: 1 }),
+    JSON.stringify({ ...payload, seed: 1 }),
     JSON.stringify({ ...payload, stream: true }),
     '{"model":"another/model",' + raw.slice(1),
     JSON.stringify({ ...payload, messages: [{ role: 'user', content: marker }] }),
@@ -135,4 +139,50 @@ test('the rehearsal stand-in returns a non-streaming draft through the gateway',
 
   const result = await requestDraft({ ...draftRequest(), endpoint: proxy.url })
   assert.deepEqual(result, { text: '{"patches":[]}', reportedModel: model, inputTokens: 1, outputTokens: 1 })
+})
+
+test('the rehearsal stand-in can propose a single audited prompt patch through the gateway', async t => {
+  const standIn = await startScriptedToolModel({ allowDrafts: true, rehearsalPatch: true })
+  t.after(() => standIn.close())
+  const proxy = await gateway(t, standIn.url)
+  const result = await requestDraft({ ...draftRequest(), endpoint: proxy.url })
+  const { patches } = DraftOutputSchema.parse(JSON.parse(result.text))
+  assert.equal(patches.length, 1)
+  assert.equal(patches[0]!.relativePath, 'userland/prompts/base.txt')
+  assert.equal(patches[0]!.content, 'Check the requested output format before answering.')
+  assert.equal(patches[0]!.audit.surface, 'prompt')
+  for (const score of [1, 0]) {
+    const history = [{ content: patches[0]!.content, score }]
+    const next = await requestDraft({ ...draftRequest(), endpoint: proxy.url, prompt: JSON.stringify({ history }) })
+    const edit = DraftOutputSchema.parse(JSON.parse(next.text)).patches[0]!
+    assert.equal(edit.content, score === 0 ? 'Verify the evidence before formatting the answer.' : patches[0]!.content)
+  }
+})
+
+test('allows only configured temperature and scheduled campaign seeds', async t => {
+  const upstream = await fakeUpstream(t)
+  const schedule = { seed: 'trial', maxRounds: 2, candidateCount: 3 }
+  const temperature = 0.7
+  await assert.rejects(gateway(t, upstream.url, { schedule }), /positive temperature/)
+  await assert.rejects(gateway(t, upstream.url, { temperature: 3 }), /temperature/)
+  await assert.rejects(gateway(t, upstream.url, { temperature, schedule: { ...schedule, maxRounds: 100000 } }), /slots/)
+  const proxy = await gateway(t, upstream.url, { temperature, schedule })
+  const seed = deriveProposerSeed(schedule.seed, 2, 3)
+  const body = { ...payload, temperature, seed }
+  for (const invalid of [
+    JSON.stringify({ ...payload, temperature }),
+    JSON.stringify({ ...body, temperature: 0 }),
+    JSON.stringify({ ...body, seed: String(seed) }),
+    JSON.stringify({ ...body, seed: deriveProposerSeed(schedule.seed, 3, 1) }),
+    JSON.stringify({ ...body, seed: deriveProposerSeed(schedule.seed, 1, 4) }),
+    JSON.stringify({ ...body, extra: true }),
+    '{"seed":0,' + JSON.stringify(body).slice(1),
+  ]) assert.equal((await post(proxy.url, invalid)).status, 403)
+  assert.equal(upstream.seen.length, 0)
+  await requestDraft({ ...draftRequest(), endpoint: proxy.url, temperature, seed })
+  assert.deepEqual(JSON.parse(upstream.seen[0]!.body), body)
+  const unseeded = await gateway(t, upstream.url, { temperature })
+  assert.equal((await post(unseeded.url, JSON.stringify(body))).status, 403)
+  await requestDraft({ ...draftRequest(), endpoint: unseeded.url, temperature })
+  assert.deepEqual(JSON.parse(upstream.seen[1]!.body), { ...payload, temperature })
 })
