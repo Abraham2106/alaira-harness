@@ -63,3 +63,17 @@ The audited entrypoint `alaira/rsi-auditado.mts` supports these opt-in settings.
 - `ALAIRA_MINIMAL_PERSONA=1` removes the exact SDK model introduction and suppresses the bundled skill catalog when the skill tool is unavailable. The same projection applies before capture and enforcement. The privacy rules still inspect every forwarded request. This changes the evaluator fingerprint, so start a separate campaign.
 
 To verify that the candidate prompt survives the projection and altered tool results are still blocked, run `ALAIRA_MINIMAL_PERSONA=1 node --experimental-transform-types --no-warnings alaira/eficiencia/testing/campaign-candidate-e2e.mts` on Linux.
+
+### Measure request size on development tasks
+
+Run `node --experimental-transform-types --no-warnings alaira/eficiencia/testing/minimal-profile-check.mts` from the built repository root. The script compares the default and minimal components using the same task prompt, isolated homes and a scripted loopback model. It then applies the minimal persona projection to the captured minimal requests, checking the tool schema, static options, non-catalog user messages and tool results.
+
+On revision `6b56ced6` with the comparison script added, the first three held-in tasks from `agent-v1-hard` produced four requests per task. Each row totals UTF-8 request bodies over those twelve requests.
+
+| Configuration | Tools | Advertised skills | Bytes |
+| --- | ---: | ---: | ---: |
+| Default components | 20 | 24 | 403,172 |
+| Minimal components | 3 | 3 | 85,868 |
+| Same minimal requests after projection | 3 | 0 | 64,940 |
+
+The projection reduced the minimal request volume by 24.4%. The larger difference from the default includes tool removal and other profile changes. The projected row reuses the recorded trajectory. It cannot show whether a provider would choose different actions, solve more tasks, or charge less. All three tasks belong to the same task family. Recheck other families and independently measured quality before changing defaults.
