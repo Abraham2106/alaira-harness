@@ -43,3 +43,15 @@ test('limit to the latest eight attempts and bound serialized UTF-8 bytes', () =
   const large = { ...patch, content: 'á'.repeat(8192) }
   deepStrictEqual(proposalHistory(round(1, large), 'demo', 2, () => large), [])
 })
+
+test('oversized edits do not hide smaller prior results or expand the read budget', () => {
+  const large = { ...patch, content: 'á'.repeat(8192) }
+  const rows = Array.from({ length: 10 }, (_, i) => round(i + 1, i === 8 ? patch : large)).flat()
+  let reads = 0
+  const replay = proposalHistory(rows, 'demo', 11, id => {
+    reads++
+    return id === 'demo-r9-c1' ? patch : large
+  })
+  deepStrictEqual(replay, [{ round: 9, candidate: 1, ...patch, score: 0.25 }])
+  deepStrictEqual(reads, 8)
+})

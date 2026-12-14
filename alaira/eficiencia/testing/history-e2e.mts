@@ -6,6 +6,8 @@ import { join, resolve } from 'node:path'
 import { loadTaskCatalog } from '../../../alaira-core/src/tasks/catalog.ts'
 import { splitTaskCatalog } from '../../../alaira-core/src/tasks/partitions.ts'
 
+// Run twice with independent roots, once with --control to withhold prior outcomes.
+const history = !process.argv.includes('--control')
 const root = resolve(import.meta.dirname, '../../..')
 const config = JSON.parse(readFileSync(join(root, 'alaira/campanas/dsh-api-v1/mix-guarded-r1.json'), 'utf8'))
 const parent = join(root, '.runtime')
@@ -26,7 +28,7 @@ config.gpu.lockPath = join(dir, 'campaign.lock')
 config.loop = { maxRounds: 2, candidateCount: 1, tauPar: 2 }
 config.run.catalogDirectory = catalog
 config.run.partitionSeed = 'history-pilot'
-Object.assign(config.run.proposer, { history: true, temperature: 0.7, seed: 'trial' })
+Object.assign(config.run.proposer, { history, temperature: 0.7, seed: 'trial' })
 const path = join(dir, 'config.json')
 writeFileSync(path, JSON.stringify(config, null, 2), { mode: 0o600 })
 const result = spawnSync(process.execPath, [
@@ -62,6 +64,6 @@ const edits = report.candidates.map(({ candidateId }: { candidateId: string }) =
 })
 assert.deepEqual(edits, [
   'Check the requested output format before answering.',
-  'Verify the evidence before formatting the answer.',
+  history ? 'Verify the evidence before formatting the answer.' : 'Check the requested output format before answering.',
 ])
-console.log('Two rounds, eight audited task executions, two distinct scripted edits, no promotion.')
+console.log({ history, audited: 8, distinctEdits: new Set(edits).size, promoted: false })

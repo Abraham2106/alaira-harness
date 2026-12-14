@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+import { digestPatches } from '../loop/merge-plan.ts'
 import type { JournalStepRecord } from '../stores/journal-store.ts'
 
 interface Attempt {
@@ -17,7 +17,8 @@ export function proposalHistory(
   const completed = new Set<number>()
   const scores = new Map<string, number>()
   const attempts: Attempt[] = []
-  for (let i = steps.length - 1; i >= 0 && attempts.length < 8; i--) {
+  let reads = 0
+  for (let i = steps.length - 1; i >= 0 && reads < 8; i--) {
     const row = steps[i]!
     if (row.campaignId !== campaignId || row.roundNumber >= round) continue
     if (row.step === 'round_complete') completed.add(row.roundNumber)
@@ -35,12 +36,13 @@ export function proposalHistory(
     const score = scores.get(id)
     if (row.step !== 'candidate_preflight' || row.payload.ok !== true || score === undefined) continue
     scores.delete(id)
+    reads++
     const { relativePath, content } = readPatch(id)
     // The launcher admits one file. Match the loop's canonical diff before reusing any bytes.
-    const digest = createHash('sha256').update(JSON.stringify([{ relativePath, content }])).digest('hex')
+    const digest = digestPatches([{ relativePath, content }])
     if (digest !== row.payload.diffDigest) throw new Error('proposer: historical patch digest mismatch')
     const attempt = { round: row.roundNumber, candidate, relativePath, content, score }
-    if (Buffer.byteLength(JSON.stringify([...attempts, attempt])) > 16_384) break
+    if (Buffer.byteLength(JSON.stringify([...attempts, attempt])) > 16_384) continue
     attempts.push(attempt)
   }
   return attempts.reverse()

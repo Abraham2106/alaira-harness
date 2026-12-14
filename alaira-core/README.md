@@ -42,15 +42,16 @@ Set `run.proposer.history` to `true` for OpenRouter to include prior evaluated e
 
 [Hermit's Meta-Harness Adapter](https://github.com/Infini-AI-Lab/hermit/blob/main/docs/methods/meta_harness_adapter.md) searches over adapter files with a fixed acting agent. Alaira uses a smaller projection. At the first proposal of a round the launcher reads completed earlier rounds from the journal, revalidates each draft against the current edit policy and checks its digest against the admitted patch. A mismatch stops that proposal before the model call. Preserve the proposals directory with the journal when resuming.
 
-The model sees the round, candidate index, editable file path, replacement content and held-in mean score. It receives up to eight recent edits in chronological order within 16 KiB of serialized UTF-8. The first edit that would exceed the byte budget ends the backward scan. The projection excludes gate decisions, held-out metrics, raw traces and current-round siblings.
+The model sees the round, candidate index, editable file path, replacement content and held-in mean score. It receives up to eight recent edits in chronological order within 16 KiB of serialized UTF-8. The launcher checks at most eight eligible drafts, skipping edits that exceed the remaining byte budget so smaller earlier edits can still fit. The projection excludes gate decisions, held-out metrics, raw traces and current-round siblings.
 
 Compare two candidates per round with and without history, using the same seed schedule and starting profile. Count duplicate patch digests and independent gains separately. The offline two-round test checks that an evaluated edit with no improvement reaches the next prompt. It does not measure learning.
 
 ### Rehearse two rounds without credentials
 
-From a built checkout on Node 24, run the following command at the repository root.
+From a built checkout on Node 24, run these commands at the repository root.
 
 ```sh
+node --experimental-transform-types --no-warnings alaira/eficiencia/testing/history-e2e.mts --control
 node --experimental-transform-types --no-warnings alaira/eficiencia/testing/history-e2e.mts
 ```
 
