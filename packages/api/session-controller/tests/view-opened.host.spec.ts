@@ -2,7 +2,10 @@
 import { Context } from '@deepseek-ai/cordis'
 import AgentRegistry from '@deepseek-ai/dsh-agent'
 import { modelSelectionProjectionDefinition } from '@deepseek-ai/dsh-agent'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
+import { createLiveSession } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { brandString } from '@deepseek-ai/dsh-brand'
+import { type SessionId } from '@deepseek-ai/dsh-session'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { createSessionTestController, installSessionReadTestServices } from './test-remote.ts'
 
@@ -10,13 +13,13 @@ async function harness() {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
   await ctx.plugin(AgentRegistry)
-  installSessionReadTestServices(ctx)
+  await installSessionReadTestServices(ctx)
   ctx.sessionProjections.register(modelSelectionProjectionDefinition)
   onTestFinished(() => ctx.fiber.dispose())
   const controller = await createSessionTestController(ctx, {
     cwd: '/workspace', defaultModelSelection: () => ({ provider: 'local', model: 'downloaded-model' }),
   })
-  const session = ctx.sessions.create(undefined, { meta: { cwd: '/workspace' } })
+  const session = await createLiveSession(ctx, { id: brandString<SessionId>('view-target'), meta: { cwd: '/workspace' } })
   return { ctx, controller, session }
 }
 
@@ -57,7 +60,7 @@ describe('Session view opening', () => {
     const { ctx, controller } = await harness()
     const opened = vi.fn()
     ctx.on('api-session/view-opened', opened)
-    await controller.projections({ sessionId: SessionId('missing-session') }, new AbortController().signal)
+    await controller.projections({ sessionId: brandString<SessionId>('missing-session') }, new AbortController().signal)
     expect(opened).not.toHaveBeenCalled()
   })
 })
