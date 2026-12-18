@@ -1,6 +1,6 @@
 # Instrucciones de Alaira
 
-El núcleo vive en `alaira-core/`. Seguir [ROADMAP.md](ROADMAP.md) para el orden de trabajo y [el núcleo](../alaira-core/README.md) para verificación. Consultar `archivo/` solo si se pidió revisar el historial. Las reglas de upstream se cambian únicamente si ese alcance está autorizado.
+El núcleo vive en `alaira-core/`. Seguir [docs/PLAN.md](docs/PLAN.md) para el estado y el orden de trabajo ([ROADMAP.md](ROADMAP.md) es histórico) y [el núcleo](../alaira-core/README.md) para verificación. Consultar `archivo/` solo si se pidió revisar el historial. Las reglas de upstream se cambian únicamente si ese alcance está autorizado.
 
 - Publicar, hacer push, crear cuentas, usar credenciales o consultar sesiones privadas requiere autorización específica. Mantener telemetría y envío de sesiones apagados. No agregar crédito de IA en commits o PR.
 - La inferencia local autorizada usa la NVIDIA RTX 2050; no usar fallback de GPU. No delegar salvo que la persona lo pida.

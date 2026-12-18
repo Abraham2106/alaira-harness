@@ -6,7 +6,9 @@ Dibujo: [diagramas/alaira-hoy-y-meta.png](diagramas/alaira-hoy-y-meta.png) (se e
 
 ## Dónde estamos (2026-12-18)
 
-- Las campañas ejecutan el agente de DSH (`host.kind: "dsh-sdk"`), ya sobre **DSH 0.3.0-rc.4** (merge `c3ad553841`). Las configs están en `campanas/dsh-api-v1/`.
+- Las campañas ejecutan el agente de DSH (`host.kind: "dsh-sdk"`), ya sobre **DSH 0.3.0-rc.4** (merge `c3ad553841`).
+- **El modelo de las campañas anteriores, `stealth/tinsel-alpha`, ya no existe**: no aparece en los catálogos públicos de Vercel AI Gateway ni de OpenRouter (consultados el 2026-12-18). Esas campañas no se pueden repetir, y la base aprobada de Mix (`--mix-baseline`), fijada a ese modelo, ya no puede correr.
+- Configs versionadas en `campanas/dsh-api-v1/`: `free-mix-nemotron-r1.json` y `nemotron-free.json` (modelo vigente `nvidia/nemotron-3.5-lightning-free`, gratis en Vercel) y `mix-guarded-r1.json` (registro, modelo retirado). Las demás son locales y `.gitignore` las excluye.
 - Catálogos de tareas de agente: `agent-v1`, `agent-v1-hard`, `agent-v1-mix` y `agent-v1-xl` (`alaira-core/catalogs/`).
 - Superficies editables: el prompt y, si el perfil pone `skillSurface`, las skills `userland/skills/<nombre>/SKILL.md` (`c922a23cf6`, `b549825a39`). Cualquier otra superficie ejecutable se rechaza.
 - Verificación offline del núcleo (2026-12-18): 712 de 742 pruebas pasan, 0 fallan y 30 se saltan. Paquetes Alaira, servidor SDK y la prueba de la CLI: 749 de 763 pasan, 0 fallan y 14 se saltan. Es **MOCK**, porque no usa ningún modelo real.
@@ -19,10 +21,12 @@ Dibujo: [diagramas/alaira-hoy-y-meta.png](diagramas/alaira-hoy-y-meta.png) (se e
 - **Rollback sellado reparado** (`e2818b2914`): el presupuesto sellado registra una política de decisión por cada par de comparación. Antes, toda reversión sellada se rechazaba.
 - **Costo honesto** (`61dab50542`): si una operación quedó abandonada, el gasto se informa como cota inferior y no como total.
 - **Sincronización con upstream 0.3.0-rc.4**, con los pins de integridad del kernel regenerados.
+- **Frenos quitados (2026-12-18):** las campañas de Mix ya no exigen `tinsel`; la ruta de DSH declara la ventana de contexto de `model.contextWindow` (1 048 576 si se omite), y las campañas `free-` comprueban al arrancar que esa ventana quepa en la que anuncia el catálogo.
 
 ## Siguientes pasos, en orden
 
-1. **Repetir la base de mix con v2 y la persona nueva**, `campaignId` nuevo y N≥5 repeticiones, ahora con `taskTokenBudget` para acotar las tareas que crecen hasta 76 mil tokens de entrada. Usa la API real y requiere la autorización del usuario.
+1. **Base de Mix con el modelo vigente**: `campanas/dsh-api-v1/free-mix-nemotron-r1.json` (agent-v1-mix, protocolo v2, N=5, ventana de 1 000 000 y `taskTokenBudget` de 1 000 000), con `ALAIRA_PROVIDER=vercel` y `ALAIRA_MINIMAL_PERSONA=1`. Antes, `rsi-auditado.mts --mix-preflight <config>` lo ensaya sin clave. Usa la API real y requiere la autorización del usuario.
+   - Por qué 1 000 000: en 141 tareas reales de 16 campañas anteriores (sobre todo con `tinsel`), la entrada por tarea tuvo mediana de 45 mil tokens, p90 de 402 mil y máximo de 6,3 millones. Con ese corte se habrían detenido 1 de 109 tareas aprobadas y 4 de 32 no aprobadas, y se habría ahorrado el 27% de la entrada. Recalibrar con la primera corrida de nemotron.
 2. **Primera campaña con skills como superficie editable**, con la misma base, para comparar contra solo-prompt.
 3. Con esas cifras: decidir si R1–R5 necesitan más repeticiones o tareas para detectar una mejora real.
 

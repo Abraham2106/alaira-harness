@@ -21,8 +21,12 @@ llama.cpp has a managed native lifecycle, optional named-device selection and pa
 
 The source includes ModelDriver/AgentDriver contracts, model-route bridges, policy and append-only audit components. CLI protocol wrappers and fixtures do not certify every third-party CLI's permissions, accounts or OS confinement. Unavailable or unqualified execution must not be presented as a working backend.
 
-The task-suite library supplies deterministic verifiers, isolated CPU script execution, durable CPU-run state and opt-in model mediation for text and in-memory file tasks. These are explicit host APIs, not a complete evaluation page or unrestricted agent session. Generic Git-artifact verification exists; native Git-capture integration is still work in progress outside this publication branch. No aggregate native-model baseline or complete self-improvement campaign is claimed.
+The task-suite library supplies deterministic verifiers, isolated CPU script execution, durable CPU-run state and opt-in model mediation for text and in-memory file tasks. These are explicit host APIs, not a complete evaluation page or unrestricted agent session. Generic Git-artifact verification exists; native Git-capture integration is still work in progress outside this publication branch. No aggregate native-model baseline is claimed.
+
+## Self-improvement loop
+
+The Alaira core (`alaira-core/`) runs bounded campaigns through the audited DSH SDK runtime. A proposer edits an allowlisted userland profile: prompts, and skills when the harness profile enables them. The evaluator measures held-in and held-out partitions, and a fixed gate (R1–R5) promotes or rejects each candidate in an append-only ledger with versioned profiles and rollback. Sealed checkpoints keep a durable evaluation budget outside the proposer and the gate. Each evaluation reaches its provider only through a loopback egress gateway, carries a policy audit and may stop at a per-task input-token budget. No campaign with real inference has promoted a profile yet.
 
 ## Pending work
 
-Complete cross-engine lifecycle/conformance evidence, durable GPU recovery and scheduling, reproducible multi-task evaluation, configuration/context coverage and evaluation UI. Remote Control remains deferred. Protected userland, fixed promotion gates, sealed evaluation and automatic profile promotion belong to the future [research objective](roadmap.md).
+Complete cross-engine lifecycle/conformance evidence, durable GPU recovery and scheduling, reproducible multi-task evaluation, configuration/context coverage and evaluation UI. Remote Control remains deferred. Evidence that the loop improves a profile with real inference, local-model campaigns and an evaluation UI remain open; the [research objective](roadmap.md) describes the target.
