@@ -483,7 +483,8 @@ async function exchange(host: Host, mode: 'html' | 'none' | 'answer'): Promise<s
   const target = new URL(auth.authenticatedUrl(`${host.origin}${mode === 'html' ? '/' : '/connect'}`))
   if (mode !== 'html') target.searchParams.set('interactions', mode)
   const response = await fetch(target, { redirect: 'manual', headers: { accept: mode === 'html' ? 'text/html' : 'application/json' } })
-  expect(response.status).toBe(mode === 'html' ? 303 : 302)
+  // A document request gets the signed-in page that stores the cookie and refreshes; other callers are redirected.
+  expect(response.status).toBe(mode === 'html' ? 200 : 302)
   const cookie = response.headers.get('set-cookie')
   await response.text()
   if (cookie === null) throw new Error('connect omitted its signed cookie')
