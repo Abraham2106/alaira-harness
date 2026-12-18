@@ -243,8 +243,10 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
       return evaluatePreparedProfile(profile.digest, { patches: Object.freeze([patchPath]) })
     }
     const skillSurface = harnessProfile.skillSurface === true
+    // budgetMeter shows the campaign budget, so only a campaign with one may carry it.
+    const profileSurface = { skills: skillSurface, ...(run.taskTokenBudget === undefined ? {} : { taskTokenBudget: true }) }
     // The proposer checks candidates with this same fold (`dshProfileRejection`), so it refuses what this would throw on.
-    const emptyPromptProjection = () => collectDshProfile({ skills: skillSurface })
+    const emptyPromptProjection = () => collectDshProfile(profileSurface)
     const addPrompt = (view: ReturnType<typeof emptyPromptProjection>, artifact: UserlandArtifactRef, bytes: Buffer) => {
       view.add(artifact.path, bytes)
       return view
@@ -291,8 +293,8 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
       proposerConfig, loop: config.loop, campaignId: config.campaignId, campaignDir,
       repo, manifest, harnessProfile, store, pointer, journal, proposerTransport,
       ...(dshProfile ? {
-        artifactRejection: (path: string, content: string) => dshArtifactRejection(path, content, { skills: skillSurface }),
-        profileRejection: (files: Iterable<readonly [string, Buffer]>) => dshProfileRejection(files, { skills: skillSurface }),
+        artifactRejection: (path: string, content: string) => dshArtifactRejection(path, content, profileSurface),
+        profileRejection: (files: Iterable<readonly [string, Buffer]>) => dshProfileRejection(files, profileSurface),
       } : {}),
     })
     const planDigest = campaignPlanDigest(catalog.hash, split.splitsHash, run.repetitions, request, outcomeProtocol)

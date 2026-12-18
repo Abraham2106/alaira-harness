@@ -9,6 +9,7 @@
  * inserted plugin row. DSH skills are instruction text that the model loads with the `skill` tool: they cannot add a
  * tool, and every tool call still goes through the evaluated agent's fixed tool policy and audit.
  */
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { writeFile } from 'node:fs/promises'
 import { isAbsolute, join } from 'node:path'
@@ -16,24 +17,64 @@ import { fileURLToPath } from 'node:url'
 
 /**
  * Declarative harness components a profile may carry beside its prompts, in `userland/harness/components.json`.
- * The list is closed: each component can only remove context or narrow the tool surface the model sees, never add a
- * plugin, a tool or an authority. The audit, the tool policy and the locked bridge are outside the profile.
+ * The list is closed. A component either removes context or narrows the tool surface the model sees, or (a "help"
+ * component) turns on a fixed host plugin that adds plugin-authored text to the model's context. None adds a tool or
+ * an authority, and none chooses a plugin or its text. The audit, the tool policy and the locked bridge are outside
+ * the profile.
  *   contextBoundary: drop context inherited from the workspace: instructions (AGENTS.md) and skills found on disk.
  *     The tool list is untouched (the `skill` tool and skills bundled with DSH stay); narrowing tools is `tools`.
  *   tools: the only model-visible tools, a non-empty subset of read/glob/grep.
  *   systemPrompt: keep the deployment persona and workspace tool guidance. The minimal prompt disables optional
  *     SDK contributors, including non-read tool plugins, so it requires an explicit read/glob/grep tool surface.
+ *   budgetMeter: before each model request, a note with the task's metered input tokens against the campaign's
+ *     per-task budget (`hosts-patches/budget-meter.mjs`). The budget is host knowledge: the canonical patch carries
+ *     no number and the host adds it when it materializes the patch. A campaign without a budget refuses the component.
+ *   exitCheck: once per task, when the turn would end on a final answer, a fixed verification reminder and one more
+ *     step (`hosts-patches/exit-check.mjs`).
+ * Each help row names its plugin's sha256, and the plugin refuses to load with other bytes, so the patch text (the
+ * evaluated profile's identity in replay keys and evidence) pins the exact text the model can be shown. The canonical
+ * text names the plugin by its repo-relative path, so the identity does not depend on where the checkout lives; only
+ * the materialized patch DSH loads names the absolute path.
  */
 export const HARNESS_COMPONENTS_PATH = 'userland/harness/components.json'
 export interface HarnessComponents {
   readonly contextBoundary?: true
   readonly tools?: readonly string[]
   readonly systemPrompt?: 'minimal'
+  readonly budgetMeter?: true
+  readonly exitCheck?: true
 }
+
+/** What each component does, in canonical key order: fixed text the proposer can be shown. */
+export const HARNESS_COMPONENT_DESCRIPTIONS: Readonly<Record<keyof HarnessComponents, string>> = Object.freeze({
+  contextBoundary: 'true: drop context inherited from the workspace (AGENTS.md instructions and skills found on disk). The tool list is unchanged.',
+  tools: 'A non-empty subset of ["read","glob","grep"]: the only tools the model sees. Every call still goes through the audited tool policy.',
+  systemPrompt: '"minimal": drop optional system-prompt guidance (harness identity and non-read tool plugins). Requires tools.',
+  budgetMeter: 'true: before each model request, show the model a fixed note with the input tokens the task has used and has left against the campaign per-task token budget. Only in campaigns that set a per-task token budget.',
+  exitCheck: 'true: once per task, when the model gives a final answer, add a fixed reminder to check it against the task and restate it, and allow one more step.',
+})
+const COMPONENT_KEYS = Object.keys(HARNESS_COMPONENT_DESCRIPTIONS)
 const TOOL_SURFACE = ['glob', 'grep', 'read']
 const SDK_BUNDLED_SKILLS = fileURLToPath(new URL('../../../../packages/preset/agent-preset/skills', import.meta.url))
 const TOOL_SURFACE_PLUGIN = fileURLToPath(new URL('../../../hosts-patches/tool-surface.mjs', import.meta.url))
 const PROFILE_SKILLS_PLUGIN = fileURLToPath(new URL('../../../hosts-patches/profile-skills.mjs', import.meta.url))
+const helpPlugin = (file: string) => ({ ref: 'alaira-core/hosts-patches/' + file,
+  path: fileURLToPath(new URL('../../../hosts-patches/' + file, import.meta.url)) })
+const BUDGET_METER_PLUGIN = helpPlugin('budget-meter.mjs')
+const EXIT_CHECK_PLUGIN = helpPlugin('exit-check.mjs')
+const pluginDigests = new Map<string, string>()
+// Read once per process: if the file changes afterwards, the plugin's own check refuses to load (fail closed).
+function pluginDigest(path: string): string {
+  let digest = pluginDigests.get(path)
+  if (digest === undefined) pluginDigests.set(path, digest = createHash('sha256').update(readFileSync(path)).digest('hex'))
+  return digest
+}
+
+/** Host facts the canonical patch cannot carry, added when the patch is materialized for one evaluation. */
+export interface ProfileHostLimits {
+  /** The campaign's per-task input-token budget (`run.taskTokenBudget`); budgetMeter requires it. */
+  readonly inputTokenBudget?: number
+}
 // These SDK rows own their section registrations and have no separate switch for prompt guidance.
 const MINIMAL_DISABLED_ROWS = [
   'deliverable-file-references',
@@ -52,12 +93,13 @@ export function parseHarnessComponents(value: unknown, base: HarnessComponents =
   if (value === null || typeof value !== 'object' || Array.isArray(value)) bad('must be an object')
   const input = value as Record<string, unknown>
   for (const key of Object.keys(input)) {
-    if (key !== 'contextBoundary' && key !== 'tools' && key !== 'systemPrompt') bad('has unknown key ' + JSON.stringify(key))
+    if (!COMPONENT_KEYS.includes(key)) bad('has unknown key ' + JSON.stringify(key))
   }
-  const out: { contextBoundary?: true, tools?: string[], systemPrompt?: 'minimal' } = {}
-  if (input.contextBoundary !== undefined) {
-    if (input.contextBoundary !== true && input.contextBoundary !== false) bad('contextBoundary must be boolean')
-    if (input.contextBoundary === true) out.contextBoundary = true
+  const out: { contextBoundary?: true, tools?: string[], systemPrompt?: 'minimal', budgetMeter?: true, exitCheck?: true } = {}
+  for (const flag of ['contextBoundary', 'budgetMeter', 'exitCheck'] as const) {
+    if (input[flag] === undefined) continue
+    if (input[flag] !== true && input[flag] !== false) bad(flag + ' must be boolean')
+    if (input[flag] === true) out[flag] = true
   }
   if (input.tools !== undefined) {
     const tools = input.tools
@@ -79,9 +121,31 @@ const componentsKey = (c: HarnessComponents) => JSON.stringify({
   ...(c.contextBoundary ? { contextBoundary: true } : {}),
   ...(c.tools ? { tools: c.tools } : {}),
   ...(c.systemPrompt ? { systemPrompt: c.systemPrompt } : {}),
+  ...(c.budgetMeter ? { budgetMeter: true } : {}),
+  ...(c.exitCheck ? { exitCheck: true } : {}),
 })
 
-function componentRows(c: HarnessComponents, legacyBoundary = false): string[] {
+const BUDGET_SURFACE_ERROR = 'profile-patch: budgetMeter needs a campaign with a per-task token budget (run.taskTokenBudget)'
+
+/**
+ * Help component rows: a fixed plugin and its digest. Only a materialized patch (`host` given) carries the budget and
+ * the plugin's absolute path, so the canonical text, and the profile identity it is, stays the same across campaign
+ * budgets and checkout locations.
+ */
+function helpRows(c: HarnessComponents, host?: ProfileHostLimits): string[] {
+  const budget = host?.inputTokenBudget
+  if (budget !== undefined && (!Number.isSafeInteger(budget) || budget < 1)) throw new Error('profile-patch: inputTokenBudget must be a positive integer')
+  if (c.budgetMeter && host !== undefined && budget === undefined) throw new Error(BUDGET_SURFACE_ERROR)
+  const row = (id: string, plugin: { ref: string, path: string }) => ['- insert:', `    - id: ${id}`,
+    `      name: ${JSON.stringify(host === undefined ? plugin.ref : plugin.path)}`, '      inject: [agents]',
+    '      config:', `        sha256: ${JSON.stringify(pluginDigest(plugin.path))}`, ...(budget === undefined ? [] : [`        inputTokenBudget: ${budget}`])]
+  return [
+    ...(c.budgetMeter ? row('alaira-budget-meter', BUDGET_METER_PLUGIN) : []),
+    ...(c.exitCheck ? row('alaira-exit-check', EXIT_CHECK_PLUGIN) : []),
+  ]
+}
+
+function componentRows(c: HarnessComponents, legacyBoundary = false, host?: ProfileHostLimits): string[] {
   const rows: string[] = []
   if (c.contextBoundary) {
     rows.push('- id: agent-instructions', '  disabled: true')
@@ -96,6 +160,7 @@ function componentRows(c: HarnessComponents, legacyBoundary = false): string[] {
   if (c.systemPrompt === 'minimal') {
     for (const id of MINIMAL_DISABLED_ROWS) rows.push(`- id: ${id}`, '  disabled: true')
   }
+  rows.push(...helpRows(c, host))
   return rows
 }
 
@@ -124,6 +189,15 @@ export interface ProfileSkill {
 /** Which optional DSH surfaces a profile may carry beside prompts. Default: prompts only. */
 export interface DshProfileSurface {
   readonly skills?: boolean
+  /** The campaign sets `run.taskTokenBudget`, so `budgetMeter` has a budget to show. Without it the component is refused. */
+  readonly taskTokenBudget?: boolean
+}
+
+/** Parse a components file and apply the campaign surface; throws the proposer-facing reason. */
+function surfaceComponents(bytes: Buffer | string, surface: DshProfileSurface): HarnessComponents {
+  const components = parseHarnessComponents(JSON.parse(typeof bytes === 'string' ? bytes : bytes.toString('utf8')))
+  if (components.budgetMeter && surface.taskTokenBudget !== true) throw new Error(BUDGET_SURFACE_ERROR)
+  return components
 }
 
 /**
@@ -154,7 +228,7 @@ export function dshArtifactRejection(path: string, bytes: Buffer | string | unde
   if (isDshPromptArtifactPath(path)) return undefined
   if (path === HARNESS_COMPONENTS_PATH) {
     if (bytes === undefined) return undefined
-    try { parseHarnessComponents(JSON.parse(typeof bytes === 'string' ? bytes : bytes.toString('utf8'))) } catch (error) { return (error as Error).message }
+    try { surfaceComponents(bytes, surface) } catch (error) { return (error as Error).message }
     return undefined
   }
   if (surface.skills === true && isDshSkillArtifactPath(path)) {
@@ -272,7 +346,8 @@ export function profilePatchText(personaSuffix: string, raw: HarnessComponents =
   return renderProfilePatch(personaSuffix, raw, false, skills)
 }
 
-function renderProfilePatch(personaSuffix: string, raw: HarnessComponents, legacyBoundary: boolean, rawSkills: readonly ProfileSkill[] = []): string {
+function renderProfilePatch(personaSuffix: string, raw: HarnessComponents, legacyBoundary: boolean, rawSkills: readonly ProfileSkill[] = [],
+  host?: ProfileHostLimits): string {
   const components = parseHarnessComponents(raw)
   const key = componentsKey(components)
   const skills = canonicalSkills(rawSkills)
@@ -287,7 +362,7 @@ function renderProfilePatch(personaSuffix: string, raw: HarnessComponents, legac
     `    personaPrefix: ${JSON.stringify(SDK_PERSONA_PREFIX)}`,
     `    personaSuffix: ${JSON.stringify(personaSuffix)}`,
     ...(components.systemPrompt === 'minimal' ? ['    includeHarnessIdentity: false'] : []),
-    ...componentRows(components, legacyBoundary),
+    ...componentRows(components, legacyBoundary, host),
     ...skillRows(skills),
     '',
   ].join('\n')
@@ -307,7 +382,7 @@ export function collectDshProfile(surface: DshProfileSurface = {}): { add(path: 
   return {
     add(path, bytes) {
       if (path === HARNESS_COMPONENTS_PATH) {
-        try { components = parseHarnessComponents(JSON.parse(bytes.toString('utf8'))) } catch (error) { fail(path, (error as Error).message) }
+        try { components = surfaceComponents(bytes, surface) } catch (error) { fail(path, (error as Error).message) }
       } else if (surface.skills === true && isDshSkillArtifactPath(path)) skills.add(path, bytes)
       else if (isDshPromptArtifactPath(path)) prompts.add(path, bytes)
       else fail(path, surface.skills === true ? `profile-patch: DSH profile supports prompt and SKILL.md artifacts only, not ${path}`
@@ -337,8 +412,12 @@ export async function writeProfilePatch(root: string, artifacts: readonly Profil
   return path
 }
 
-/** Materialize a canonical prompt-only patch from an immutable host value inside this evaluation's root. */
-export async function writeCanonicalProfilePatch(root: string, text: string, signal: AbortSignal): Promise<string> {
+/**
+ * Materialize a canonical prompt-only patch from an immutable host value inside this evaluation's root. Without help
+ * components the written bytes are `text`; with them the help rows name the plugin's absolute path and carry `host`'s
+ * budget, which the canonical text never holds. budgetMeter without a budget is refused here as well as on the proposer surface.
+ */
+export async function writeCanonicalProfilePatch(root: string, text: string, signal: AbortSignal, host: ProfileHostLimits = {}): Promise<string> {
   const reject = (): never => { throw new Error('dsh-sdk: isolated audit accepts only a canonical prompt profile') }
   // Skills ride on one JSON line; regenerating the text below proves nothing else was added.
   if (typeof text !== 'string' || Buffer.byteLength(text) > MAX_CANONICAL_PROFILE_BYTES) reject()
@@ -360,9 +439,12 @@ export async function writeCanonicalProfilePatch(root: string, text: string, sig
   }
   const render = (legacy: boolean) => { try { return renderProfilePatch(suffix as string, components, legacy, skills) } catch { return undefined } }
   // Equality with the regenerated text proves the patch holds nothing but the prompt, closed-list components and skills.
+  const current = render(false) === text
   if (typeof suffix !== 'string' || suffix.includes('{{') || Buffer.byteLength(suffix) > MAX_SUFFIX_BYTES
-    || (render(false) !== text && (!components.contextBoundary || render(true) !== text))) reject()
+    || (!current && (!components.contextBoundary || render(true) !== text))) reject()
+  const materialized = components.budgetMeter || components.exitCheck
+    ? renderProfilePatch(suffix as string, components, !current, skills, host) : text
   const target = join(root, 'profile.cordis.patch.yml')
-  await writeFile(target, text, { flag: 'wx', mode: 0o400, signal })
+  await writeFile(target, materialized, { flag: 'wx', mode: 0o400, signal })
   return target
 }

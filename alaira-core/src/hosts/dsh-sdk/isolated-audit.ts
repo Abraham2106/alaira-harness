@@ -116,7 +116,11 @@ export class IsolatedDshPolicyAudit {
       const bytes = await readBounded(candidate[0], MAX_CANONICAL_PROFILE_BYTES, signal)
       canonicalProfile = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
     }
-    if (canonicalProfile !== undefined) patches.push(await writeCanonicalProfilePatch(root, canonicalProfile, signal))
+    // Help components show the budget the bridge enforces; the canonical text cannot carry it.
+    if (canonicalProfile !== undefined) {
+      patches.push(await writeCanonicalProfilePatch(root, canonicalProfile, signal,
+        this.#inputTokenBudget === undefined ? {} : { inputTokenBudget: this.#inputTokenBudget }))
+    }
     // A profile that registers skills needs the `skill` tool: it only returns those skills' instructions, so it is read-only.
     // Granted per evaluation, so a profile without skills keeps the policy and fingerprint of its deployment.
     const profileSkills = canonicalProfile !== undefined && canonicalProfileSkills(canonicalProfile).length > 0

@@ -273,7 +273,8 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
         await writeFile(noDelegationPath, this.#noDelegation.bytes, { flag: 'wx', mode: 0o400, signal })
       }
       const profilePatches = this.#isolated !== undefined ? await this.#isolated.prepare(root, candidatePatches, signal, canonical)
-        : canonical === undefined ? candidatePatches : [await writeCanonicalProfilePatch(root, canonical, signal)]
+        : canonical === undefined ? candidatePatches : [await writeCanonicalProfilePatch(root, canonical, signal,
+          this.taskTokenBudget === undefined ? {} : { inputTokenBudget: this.taskTokenBudget })]
       assertLive()
       runtime = await DshSdkRuntime.start(
         { ...this.options.launch, dshHome: home, patches: [
