@@ -4,30 +4,27 @@
 
 Dibujo: [diagramas/alaira-hoy-y-meta.png](diagramas/alaira-hoy-y-meta.png) (se edita en el `.excalidraw`).
 
-## Dónde estamos (2026-12-17)
+## Dónde estamos (2026-12-18)
 
-- Las campañas ya ejecutan el agente de DSH (`host.kind: "dsh-sdk"`). Las configs están en `campanas/dsh-api-v1/`.
+- Las campañas ejecutan el agente de DSH (`host.kind: "dsh-sdk"`), ya sobre **DSH 0.3.0-rc.4** (merge `c3ad553841`). Las configs están en `campanas/dsh-api-v1/`.
 - Catálogos de tareas de agente: `agent-v1`, `agent-v1-hard`, `agent-v1-mix` y `agent-v1-xl` (`alaira-core/catalogs/`).
-- Hoy solo se puede editar el prompt. `alaira-core/src/launcher/compose.ts` rechaza en DSH cualquier artefacto que no sea un prompt, así que las skills todavía no se pueden editar.
-- Verificación offline del núcleo: 687 de 717 pruebas pasan y 30 se saltan. Es **MOCK**, porque no usa ningún modelo real.
-- Campañas: se arrancaron 24. De ellas, 14 terminaron en `EVALUATION_FAILED` y 9 en rechazo; no hubo ninguna promoción. Son datos **REAL**.
+- Superficies editables: el prompt y, si el perfil pone `skillSurface`, las skills `userland/skills/<nombre>/SKILL.md` (`c922a23cf6`, `b549825a39`). Cualquier otra superficie ejecutable se rechaza.
+- Verificación offline del núcleo (2026-12-18): 712 de 742 pruebas pasan, 0 fallan y 30 se saltan. Paquetes Alaira, servidor SDK y la prueba de la CLI: 749 de 763 pasan, 0 fallan y 14 se saltan. Es **MOCK**, porque no usa ningún modelo real.
+- Ensayo offline del ciclo completo a través de DSH 0.3.0-rc.4 (`eficiencia/testing/history-e2e.mts`, modelo guionado que responde JSON vacío): en cada brazo, control e historial, se auditaron 8 tareas, pasaron 0 y no hubo promoción. Es lo esperado con ese modelo. Es **MOCK**.
+- Campañas reales anteriores: se arrancaron 24. De ellas, 14 terminaron en `EVALUATION_FAILED` y 9 en rechazo; no hubo ninguna promoción. Son datos **REAL** previos al protocolo v2.
 
-**Bloqueo (hasta este commit):** el agente cierra su turno en DSH con un texto de avance y no con la respuesta JSON pedida. Con el protocolo v1 eso contaba como error, la base no se completaba (`baseline_incomplete`) y la compuerta no decidía.
+## Hecho desde el plan del 2026-12-17 (probado solo con MOCK)
 
-## Hecho en este commit (probado solo con MOCK)
-
-- **Protocolo v2 por omisión** en campañas nuevas (`launcher/compose.ts`). Una respuesta que no es JSON cuenta como fallo del modelo. Una campaña ya empezada conserva el protocolo que grabó.
-- **Contrato de cierre** en la persona mínima (`campanas/dsh-api-v1/minimal/userland/prompts/base.txt`): el último mensaje es solo la respuesta en el formato pedido. Para usarlo hace falta un `campaignId` nuevo, porque reanudar conserva el perfil sembrado.
-- **"Cerró con texto de avance"** queda registrado como `closed-with-progress-text` y el proponente ve un resumen corto de la respuesta, solo en held-in.
-- **Reintento ante 429:** hasta 2 veces, respetando `Retry-After`, en el gateway del agente (`eficiencia/egress/proxy.ts`) y en el cliente del proponente (`hosts/openrouter-proposer/client.ts`).
-- **Tope de 16 KiB para `read`** (`hosts-patches/evaluation-tool-output.cordis.patch.yml`, opción `toolOutputCap`), apagado: en `am-sum-03-ingest` cada archivo mide unos 900 B, así que no cambia esa tarea, y encenderlo cambia la huella del evaluador.
+- **Límite de tokens de entrada por tarea** (`run.taskTokenBudget`, `e202ec09d5`), ahora también en la **ruta auditada** que usan las campañas reales. El host corta la tarea con el puente `hosts-patches/sdk-workspace-evaluation-policy-v3.mjs`: antes de despachar una llamada que pasaría el presupuesto, cancela el turno sin abrir el stream. La tarea cuenta como fallo del modelo (`task-token-budget`) y conserva su auditoría de política. Los puentes v1 y v2 no cambian, así que las campañas sin presupuesto conservan su huella.
+- **Rollback sellado reparado** (`e2818b2914`): el presupuesto sellado registra una política de decisión por cada par de comparación. Antes, toda reversión sellada se rechazaba.
+- **Costo honesto** (`61dab50542`): si una operación quedó abandonada, el gasto se informa como cota inferior y no como total.
+- **Sincronización con upstream 0.3.0-rc.4**, con los pins de integridad del kernel regenerados.
 
 ## Siguientes pasos, en orden
 
-1. **Repetir la base de mix con v2 y la persona nueva**, `campaignId` nuevo y N≥5 repeticiones. Usa la API real y requiere la autorización del usuario.
-2. **Límite de tokens por tarea.** El tope actual es por campaña (`loop/campaign.ts`), así que una tarea puede llegar a 76 mil tokens de entrada. El contexto crece porque DSH reenvía el historial en cada llamada. Registrar también el tamaño de cada resultado en `egress.jsonl`.
-3. **Skills como superficie editable** en `compose.ts`.
-4. **Sincronizar con upstream 0.3.0** más adelante, en un worktree aparte.
+1. **Repetir la base de mix con v2 y la persona nueva**, `campaignId` nuevo y N≥5 repeticiones, ahora con `taskTokenBudget` para acotar las tareas que crecen hasta 76 mil tokens de entrada. Usa la API real y requiere la autorización del usuario.
+2. **Primera campaña con skills como superficie editable**, con la misma base, para comparar contra solo-prompt.
+3. Con esas cifras: decidir si R1–R5 necesitan más repeticiones o tareas para detectar una mejora real.
 
 ## En pausa
 
