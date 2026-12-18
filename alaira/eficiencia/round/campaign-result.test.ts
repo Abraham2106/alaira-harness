@@ -23,3 +23,21 @@ test('partial and corrupted metering cannot look successful', () => {
   assert.equal(campaignResult([start, gate], 'max_rounds').outcome, 'cost-unavailable')
   assert.equal(campaignResult([row('cost_observation'), gate], 'max_rounds').outcome, 'invalid-accounting')
 })
+
+test('a decision after an abandoned operation keeps its outcome and reports the spend as a lower bound', () => {
+  const at = (sequence: number, step: JournalStepRecord['step'], payload = {}): JournalStepRecord =>
+    ({ campaignId: 'demo', roundNumber: 1, sequence, step, at: '', payload })
+  const steps = [
+    at(1, 'cost_start', { unit: 'tokens', stage: 'baseline' }),
+    at(2, 'cost_observation', { unit: 'tokens', total: 0, modelCalls: 0, complete: false, stage: 'baseline', spentCost: 0, operation: 1, abandoned: true }),
+    at(3, 'cost_start', { unit: 'tokens', stage: 'baseline' }),
+    at(4, 'cost_observation', { unit: 'tokens', total: 7, modelCalls: 1, complete: true, stage: 'baseline', spentCost: 7, operation: 3 }),
+    at(5, 'evaluate'),
+    at(6, 'candidate_gate'),
+  ]
+  const result = campaignResult(steps, 'max_rounds')
+  assert.equal(result.outcome, 'decided')
+  assert.equal(result.cost?.costComplete, false)
+  assert.equal(result.cost?.abandoned, 1)
+  assert.equal(result.cost?.spentCost, 7)
+})

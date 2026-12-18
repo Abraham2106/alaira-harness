@@ -13,12 +13,16 @@ const stageIsRecognized = (value: unknown): value is CampaignCostStage =>
  * A campaign starts and settles at most one operation at a time; an interruption is terminal.
  *
  * A process killed during an operation leaves its reservation open at the end of the journal: it is returned as `open`
- * (and the cost is not complete) so the resuming process can close it with an abandoned receipt. An abandoned receipt
- * (`abandoned: true`, zero tokens, incomplete) records that the operation's spend is unknown; it does not mark the
- * campaign cost incomplete, it is counted in `abandoned` so a configured budget can refuse to continue on a lower bound.
+ * (and the cost is not settled) so the resuming process can close it with an abandoned receipt. An abandoned receipt
+ * (`abandoned: true`, zero tokens, incomplete) records that the operation's spend is unknown and is counted in
+ * `abandoned`. It leaves the cost `settled`, so a campaign without a budget may continue, but never `costComplete`:
+ * `spentCost` is then a lower bound, and a configured budget refuses to continue on it.
  */
 export function replayCampaignCost(steps: readonly JournalStepRecord[]): {
   spentCost: number
+  /** Every operation is closed and every receipt carries complete usage, an abandoned receipt aside. */
+  settled: boolean
+  /** Settled with no abandoned operation: `spentCost` is the exact spend rather than a lower bound. */
   costComplete: boolean
   interrupted: boolean
   open?: JournalStepRecord
@@ -81,7 +85,8 @@ export function replayCampaignCost(steps: readonly JournalStepRecord[]): {
     }
   }
   const open = pending !== undefined && steps.at(-1) === pending ? pending : undefined
-  return { spentCost, costComplete: costComplete && pending === undefined && !unpricedWork, interrupted,
+  const settled = costComplete && pending === undefined && !unpricedWork
+  return { spentCost, settled, costComplete: settled && abandoned === 0, interrupted,
     ...(open === undefined ? {} : { open }), abandoned }
 }
 

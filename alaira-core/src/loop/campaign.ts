@@ -549,7 +549,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
 
   let replay = replayCampaignCost(priorSteps)
   const summaries: SelfImprovingRoundSummary[] = []
-  const recovered = await recoverPromotion(deps, priorSteps, replay.costComplete && !replay.interrupted)
+  const recovered = await recoverPromotion(deps, priorSteps, replay.settled && !replay.interrupted)
   if (recovered) summaries.push(recovered)
   if (replay.open !== undefined && !replay.interrupted && recovered === null) {
     // A killed process left this operation open: its spend is unknown, so record a lower bound and do not reuse it.
@@ -571,7 +571,8 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     }
   }
   let roundsCompleted = recovered ? 1 : 0
-  let { spentCost, costComplete } = replay
+  // Settled, not costComplete, decides whether to continue: without a budget a lower bound after an abandoned operation is enough.
+  let { spentCost, settled: costSettled } = replay
   if (replay.interrupted) {
     return { campaignId: deps.campaignId, roundsCompleted, stopReason: 'evaluation_interrupted', summaries }
   }
@@ -580,7 +581,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
   const installCost = (raw: ModelTokenCost) => {
     const settled = settleCampaignCost(spentCost, raw)
     spentCost = settled.spentCost
-    costComplete = costComplete && settled.cost.complete
+    costSettled = costSettled && settled.cost.complete
     return settled
   }
   const costPayload = (
@@ -594,7 +595,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
   ): { cost: ModelTokenCost; stop: SelfImprovingStopReason | undefined } => {
     const settled = installCost(raw)
     deps.journal.appendStep(deps.campaignId, roundNumber, 'cost_observation', costPayload(settled, stage, operation))
-    const stop = !costComplete ? 'cost_unavailable'
+    const stop = !costSettled ? 'cost_unavailable'
       : deps.config.costBudget !== undefined && spentCost >= deps.config.costBudget ? 'cost_budget' : undefined
     return { cost: settled.cost, stop }
   }
@@ -636,7 +637,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     startRound = lastStep.roundNumber + (completed ? 1 : 0)
   }
 
-  if (!costComplete) return stopForCost(startRound, 'cost_unavailable')
+  if (!costSettled) return stopForCost(startRound, 'cost_unavailable')
   // An abandoned operation leaves only a lower bound, which cannot enforce a budget.
   if (deps.config.costBudget !== undefined && replay.abandoned > 0) return stopForCost(startRound, 'cost_unavailable')
   if (deps.config.costBudget !== undefined && spentCost >= deps.config.costBudget) return stopForCost(startRound, 'cost_budget')

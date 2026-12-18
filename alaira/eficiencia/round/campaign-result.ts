@@ -13,7 +13,8 @@ export function campaignResult(steps: readonly JournalStepRecord[], reason?: Sel
   }
   const interrupted = !reason || cost.interrupted || reason === 'evaluation_interrupted' || reason === 'baseline_incomplete'
   if (interrupted) return { outcome: decisions ? 'interrupted-after-decision' : 'interrupted-before-decision', cost }
-  if (!cost.costComplete || reason === 'cost_unavailable') return { outcome: 'cost-unavailable', cost }
+  // An abandoned operation leaves cost.costComplete false while the campaign could still decide on a lower bound.
+  if (!cost.settled || reason === 'cost_unavailable') return { outcome: 'cost-unavailable', cost }
   if (reason === 'cost_budget') return { outcome: 'budget-exhausted', cost }
   if (reason === 'baseline_saturated') return { outcome: 'baseline-saturated', cost }
   if (reason === 'rolled_back' || reason === 'disabled') return { outcome: reason, cost }

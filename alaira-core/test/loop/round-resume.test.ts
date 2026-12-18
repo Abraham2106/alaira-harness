@@ -17,16 +17,15 @@ it('reports a reservation left open at the end of the journal and accepts only a
   const start = row('cost_start', { unit: 'tokens', stage: 'baseline' })
   const open = replayCampaignCost([start])
   expect(open.open).toBe(start)
-  expect(open.costComplete).toBe(false)
-  expect(open.abandoned).toBe(0)
+  expect(open).toMatchObject({ settled: false, costComplete: false, abandoned: 0 })
 
   const abandoned = row('cost_observation', {
     unit: 'tokens', total: 0, modelCalls: 0, complete: false, stage: 'baseline', spentCost: 0, operation: start.sequence, abandoned: true,
   })
   const closed = replayCampaignCost([start, abandoned])
   expect(closed.open).toBeUndefined()
-  expect(closed.costComplete).toBe(true)
-  expect(closed.abandoned).toBe(1)
+  // Settled, so a campaign without a budget may continue, but the spend is now a lower bound.
+  expect(closed).toMatchObject({ settled: true, costComplete: false, abandoned: 1 })
   expect(closed.spentCost).toBe(0)
 
   // The abandoned receipt does not price work: a new reservation must meter the repeated evaluation.
@@ -35,9 +34,10 @@ it('reports a reservation left open at the end of the journal and accepts only a
     unit: 'tokens', total: 7, modelCalls: 1, complete: true, stage: 'baseline', spentCost: 7, operation: retry.sequence,
   })
   const evaluated = row('evaluate', {})
-  expect(replayCampaignCost([start, abandoned, evaluated]).costComplete).toBe(false)
+  expect(replayCampaignCost([start, abandoned, evaluated]).settled).toBe(false)
   const resumed = replayCampaignCost([start, abandoned, retry, observed, evaluated])
-  expect(resumed).toMatchObject({ costComplete: true, spentCost: 7, abandoned: 1 })
+  // Later complete receipts never make an abandoned operation's spend known again.
+  expect(resumed).toMatchObject({ settled: true, costComplete: false, spentCost: 7, abandoned: 1 })
 
   for (const forged of [{ total: 3 }, { modelCalls: 1 }, { complete: true }, { abandoned: 'yes' }]) {
     const bad = { ...abandoned, payload: { ...abandoned.payload, ...forged } }
@@ -50,7 +50,7 @@ it('does not report a reservation as open when later rows follow it', () => {
   const start = row('cost_start', { unit: 'tokens', stage: 'candidate' })
   const replay = replayCampaignCost([start, row('candidate_gate', { candidateId: 'c-r1-c1', decision: 'reject' })])
   expect(replay.open).toBeUndefined()
-  expect(replay.costComplete).toBe(false)
+  expect(replay).toMatchObject({ settled: false, costComplete: false })
 })
 
 it('round state returns a value only while its bytes still match the pinned digest', async () => {
