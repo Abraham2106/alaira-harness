@@ -41,7 +41,10 @@ export interface DshTurn {
   readonly outputTokens: number
   /** At least one call was observed; every call was metered and no interruption or retry was reported. */
   readonly usageComplete: boolean
-  /** Set when the input-token budget stopped the turn before its next model call; the runtime is then closed. */
+  /**
+   * Set when the input-token budget stopped the turn before its next model call. A runtime-enforced stop closes the
+   * runtime; a host-enforced one ends the turn in the host, so the session stays auditable.
+   */
   readonly budgetStop?: typeof TASK_TOKEN_BUDGET_STOP
 }
 
@@ -51,6 +54,12 @@ export const TASK_TOKEN_BUDGET_STOP = 'task-token-budget'
 export interface DshTurnLimits {
   /** Cumulative metered input tokens after which the turn is stopped before its next model call. */
   readonly inputTokenBudget?: number
+  /**
+   * The audited host enforces the budget itself: it cancels the turn before dispatching the next request, with hook
+   * reason {@link TASK_TOKEN_BUDGET_STOP}. The runtime then only observes; a call that starts after the budget was
+   * passed means the host did not enforce it, and the turn fails.
+   */
+  readonly enforcedByHost?: boolean
 }
 
 export class DshTurnError extends Error {
@@ -177,8 +186,9 @@ export class DshSdkRuntime {
    * @param text Prompt sent verbatim as the user message.
    * @param signal Aborting stops waiting; the caller then closes the runtime.
    * @param onUsage Lower bound of tokens and model calls observed so far; may precede a turn failure.
-   * @param limits A budget stop closes this runtime at once, before the agent can start another model call, and
-   *   returns the partial turn with `budgetStop`; the session never becomes auditable.
+   * @param limits A runtime-enforced budget stop closes this runtime at once, before the agent can start another model
+   *   call, and returns the partial turn with `budgetStop`; that session never becomes auditable. A host-enforced stop
+   *   returns the same partial turn after the host ended it, and the session can be audited.
    */
   async prompt(
     text: string, signal: AbortSignal, onUsage?: (total: number, modelCalls: number, metering: ModelMeteringEvidence) => void,
@@ -186,6 +196,7 @@ export class DshSdkRuntime {
   ): Promise<DshTurn> {
     const budget = limits.inputTokenBudget
     if (budget !== undefined && (!Number.isSafeInteger(budget) || budget < 1)) throw new Error('dsh-sdk: invalid input-token budget')
+    const hostBudget = limits.enforcedByHost === true ? budget : undefined
     this.lastCompletedSession = undefined
     const sessionId = randomUUID()
     const queued = record(await this.rpc.request('session/prompt', {
@@ -200,7 +211,7 @@ export class DshSdkRuntime {
     const attempts: ModelAttemptEvidence[] = []
     let retryEvents = 0, retriesStarted = 0
     const metering = () => ({ attempts, retryEvents, retriesStarted })
-    let budgetStop = false
+    let budgetStop = false, hostBudgetStop = false
     while (true) {
       const { method, params } = await this.rpc.next(signal)
       const body = record(params)
@@ -226,6 +237,9 @@ export class DshSdkRuntime {
         const state = event.type === 'assistant/attempt' ? 'uncommitted' : data?.interrupted === true ? 'interrupted' : 'committed'
         lastRequestedToolCount = requestedToolCount(state === 'committed' ? content : undefined, data?.stream)
         const observed = attemptEvidence(data, state)
+        if (hostBudget !== undefined && inputTokens > hostBudget) {
+          throw new Error('dsh-sdk: the audited host dispatched a model request past the input-token budget')
+        }
         if (!Number.isSafeInteger(inputTokens + outputTokens + observed.input + observed.output)) {
           throw new Error('dsh-sdk: model usage exceeds safe token range')
         }
@@ -236,7 +250,7 @@ export class DshSdkRuntime {
         usageComplete &&= observed.complete
         onUsage?.(inputTokens + outputTokens, modelCalls, metering())
         // A committed generation without tool calls ends the turn; any other one is followed by another model call.
-        if (budget !== undefined && inputTokens > budget && !(state === 'committed' && lastRequestedToolCount === 0)) {
+        if (hostBudget === undefined && budget !== undefined && inputTokens > budget && !(state === 'committed' && lastRequestedToolCount === 0)) {
           budgetStop = true
           break
         }
@@ -246,8 +260,9 @@ export class DshSdkRuntime {
         usageComplete = false
         onUsage?.(inputTokens + outputTokens, modelCalls, metering())
       } else if (event?.type === 'turn/end') {
-        const kind = record(data?.reason)?.kind
+        const reason = record(data?.reason), kind = reason?.kind, cause = record(reason?.reason)
         finishReason = typeof kind === 'string' ? kind : null
+        hostBudgetStop = kind === 'aborted' && cause?.kind === 'hook' && cause.reason === TASK_TOKEN_BUDGET_STOP
       }
     }
     const closure: TurnClosureEvidence = {
@@ -264,6 +279,13 @@ export class DshSdkRuntime {
       // Stop the agent before it reaches the model again; there is no audited cancel, so the process is reaped.
       await this.rpc.close(1)
       return { sessionId, finalResponse, finishReason: null, closure, modelCalls, inputTokens, outputTokens, metering: metering(),
+        usageComplete: usageComplete && modelCalls > 0, budgetStop: TASK_TOKEN_BUDGET_STOP }
+    }
+    if (hostBudgetStop) {
+      // Only a stop this runtime asked the host for, and that its own count confirms, ends the task as a budget stop.
+      if (hostBudget === undefined || !(inputTokens > hostBudget)) throw new DshTurnError(finishReason, closure)
+      this.lastCompletedSession = sessionId
+      return { sessionId, finalResponse, finishReason, closure, modelCalls, inputTokens, outputTokens, metering: metering(),
         usageComplete: usageComplete && modelCalls > 0, budgetStop: TASK_TOKEN_BUDGET_STOP }
     }
     if (finishReason !== 'completed') throw new DshTurnError(finishReason, closure)

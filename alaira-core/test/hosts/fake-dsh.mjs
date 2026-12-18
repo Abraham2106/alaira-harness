@@ -70,6 +70,11 @@ createInterface({ input: process.stdin }).on('line', (line) => {
     message: { content: [{ type: 'text', text: 'tool step' }, { type: 'tool-call', id: 'tool-1', name: 'read', arguments: '{}' }] },
     stream: [finish('tool-calls')], usage: { inputTokens: 8, outputTokens: 3, cacheWriteTokens: 3 },
   })
+  // The audited host's policy cancels the turn before the next model request (workspace policy v3).
+  if (script.hostBudgetStop) {
+    event(sessionId, 'turn/end', { turn: 1, reason: { kind: 'aborted', reason: { kind: 'hook', reason: 'task-token-budget' } } })
+    return send({ method: 'session.status', params: { sessionId, status: 'idle' } })
+  }
   if (!script.noAnswer) event(sessionId, 'assistant/message', {
     ...(script.interrupted ? { interrupted: true } : {}),
     message: { content: [{ type: 'text', text: prompt === 'fixture-env' ? (process.env.ALAIRA_TEST_HOST_SECRET ?? 'absent') : (script.text ?? '') }] },

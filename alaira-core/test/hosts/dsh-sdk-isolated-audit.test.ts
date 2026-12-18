@@ -96,3 +96,29 @@ it('authorizes only workspace-relative classified calls in the workspace bridge'
   expect(authorizeWorkspaceCall(call(null), 'read-only')).toBe(false)
   expect(authorizeWorkspaceCall({ ...call({ file_path:'a.txt' }), parent:'x' }, 'read-only')).toBe(false)
 })
+
+it('writes the input-token budget into the bridge config and the fingerprint only when set', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'alaira-isolated-budget-'))
+  onTestFinished(() => rm(root, { recursive:true,force:true }))
+  const path = join(root, 'fixture.mjs')
+  await writeFile(path, 'export {}\n')
+  const base = { auditModule:path,policyModule:path,lockedBridge:path,sdkServer:path,revision:'fixture',maxRecords:100 }
+  const plain = new IsolatedDshPolicyAudit(path, base)
+  const budgeted = new IsolatedDshPolicyAudit(path, { ...base, inputTokenBudget:40_000 })
+  expect(budgeted.fingerprint).not.toBe(plain.fingerprint)
+  for (const invalid of [0, -1, 1.5]) expect(() => new IsolatedDshPolicyAudit(path, { ...base, inputTokenBudget:invalid })).toThrow('input-token budget')
+  const yaml = async (preset: IsolatedDshPolicyAudit, name: string) => {
+    const job = join(root, name)
+    await mkdir(job)
+    const [host] = await preset.prepare(job, [], new AbortController().signal)
+    return readFile(host!, 'utf8')
+  }
+  expect(await yaml(plain, 'plain')).not.toContain('inputTokenBudget')
+  expect(await yaml(budgeted, 'budgeted')).toContain(`name: ${JSON.stringify(path)}\n      config:\n        inputTokenBudget: 40000\n`)
+  // The evaluator passes its own budget to the deployment; a different one in the deployment is refused.
+  const launch = { dshBin:path,nodePath:process.execPath }
+  expect(() => new DshSdkTaskEvaluator({ workRoot:root,launch,isolatedAudit:{ ...base, inputTokenBudget:5 },taskTokenBudget:6 }))
+    .toThrow('must be the evaluator taskTokenBudget')
+  const evaluator = new DshSdkTaskEvaluator({ workRoot:root,launch,isolatedAudit:base,taskTokenBudget:40_000 })
+  expect(evaluator.fingerprint()).not.toBe(new DshSdkTaskEvaluator({ workRoot:root,launch,isolatedAudit:base }).fingerprint())
+})

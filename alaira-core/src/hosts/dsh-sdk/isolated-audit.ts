@@ -20,6 +20,12 @@ export interface DshIsolatedAuditDeployment {
    * as read-only (see `prepare`); that grant is not part of the fingerprint.
    */
   readonly classes?: Readonly<Record<string, 'read-only' | 'workspace-write'>>
+  /**
+   * Per-evaluation input-token budget written into the bridge's config. Only a bridge that enforces it (workspace
+   * policy v3) stops the turn; with another one the runtime sees a request dispatched past the budget and fails the
+   * evaluation. Enters the fingerprint only when set.
+   */
+  readonly inputTokenBudget?: number
 }
 const flags = constants.O_RDONLY | (constants.O_NONBLOCK ?? 0) | (constants.O_NOFOLLOW ?? 0)
 const moduleLimit = 16 * 1024 * 1024
@@ -67,6 +73,7 @@ export class IsolatedDshPolicyAudit {
   readonly #revision: string
   readonly #maxRecords: number
   readonly #classes: Readonly<Record<string, 'read-only' | 'workspace-write'>>
+  readonly #inputTokenBudget: number | undefined
   readonly fingerprint: string
 
   constructor(entry: string, config: DshIsolatedAuditDeployment, launchPatches: readonly string[] = []) {
@@ -81,6 +88,10 @@ export class IsolatedDshPolicyAudit {
       }
     }
     this.#classes = Object.freeze(Object.fromEntries(Object.entries(classes).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)))
+    if (config.inputTokenBudget !== undefined && (!Number.isSafeInteger(config.inputTokenBudget) || config.inputTokenBudget < 1)) {
+      throw new Error('dsh-sdk: invalid isolated audit input-token budget')
+    }
+    this.#inputTokenBudget = config.inputTokenBudget
     this.#entry = pin(entry)
     this.#modules = Object.freeze([pin(config.auditModule), pin(config.policyModule), pin(config.lockedBridge), pin(config.sdkServer)] as const)
     this.#launchPatches = Object.freeze(launchPatches.map(pin))
@@ -88,7 +99,8 @@ export class IsolatedDshPolicyAudit {
     this.#maxRecords = config.maxRecords
     this.fingerprint = hashValue({ version: 1, entry: this.#entry, modules: this.#modules, launchPatches: this.#launchPatches,
       revision: this.#revision, maxRecords: this.#maxRecords,
-      ...(Object.keys(this.#classes).length === 0 ? {} : { classes: this.#classes }) })
+      ...(Object.keys(this.#classes).length === 0 ? {} : { classes: this.#classes }),
+      ...(this.#inputTokenBudget === undefined ? {} : { inputTokenBudget: this.#inputTokenBudget }) })
   }
 
   /** Whether the deployment classifies at least one read-only tool, so task fixtures can be read without a violation. */
@@ -125,7 +137,9 @@ export class IsolatedDshPolicyAudit {
         revision: ${JSON.stringify(this.#revision)}
         classes: ${JSON.stringify(classes)}
     - id: alaira-sdk-locked-evaluation-policy
-      name: ${JSON.stringify(bridge.path)}
+      name: ${JSON.stringify(bridge.path)}${this.#inputTokenBudget === undefined ? '' : `
+      config:
+        inputTokenBudget: ${this.#inputTokenBudget}`}
     - id: alaira-audited-sdk-server
       name: ${JSON.stringify(sdk.path)}
       inject: [sdkAppStartup, loader, sdkEvaluationPolicy]

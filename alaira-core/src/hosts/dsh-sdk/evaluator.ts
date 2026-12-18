@@ -54,9 +54,11 @@ export interface DshSdkEvaluatorOptions {
    */
   readonly replayJournal?: string
   /**
-   * Optional per-task bound on cumulative metered input tokens. Once a model call takes the task past it, the runtime is
-   * closed before the next call and the task is a model `fail` with detail {@link TASK_TOKEN_BUDGET_STOP}; its cost
-   * covers the observed calls only. It enters the fingerprint only when set. Audited runs get no policy audit for it.
+   * Optional per-task bound on cumulative metered input tokens. Once a model call takes the task past it, the next call
+   * is not made and the task is a model `fail` with detail {@link TASK_TOKEN_BUDGET_STOP}; its cost covers the observed
+   * calls only. It enters the fingerprint only when set. With an isolated audit the host enforces it (the bridge gets
+   * it as `inputTokenBudget`; workspace policy v3 implements it) and the stopped task keeps its policy audit. Without
+   * one the runtime is closed before the next call and no audit is read.
    */
   readonly taskTokenBudget?: number
 }
@@ -149,8 +151,13 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
     if (options.isolatedAudit !== undefined && ((options.launch.profile ?? 'sdk') !== 'sdk' || options.noDelegationPatch !== undefined)) {
       throw new Error('dsh-sdk: isolated audit requires SDK and its fixed no-delegation overlay')
     }
+    if (options.isolatedAudit?.inputTokenBudget !== undefined && options.isolatedAudit.inputTokenBudget !== options.taskTokenBudget) {
+      throw new Error('dsh-sdk: the isolated audit input-token budget must be the evaluator taskTokenBudget')
+    }
     this.#isolated = options.isolatedAudit === undefined ? undefined
-      : new IsolatedDshPolicyAudit(options.launch.dshBin, options.isolatedAudit, options.launch.patches)
+      : new IsolatedDshPolicyAudit(options.launch.dshBin, {
+        ...options.isolatedAudit, ...(options.taskTokenBudget === undefined ? {} : { inputTokenBudget: options.taskTokenBudget }),
+      }, options.launch.patches)
     if (this.#isolated !== undefined) this.concurrentSessionIsolation = true
     else if (options.readPolicyAudit && options.noDelegationPatch === undefined) {
       throw new Error('dsh-sdk: audited mode requires no delegation')
@@ -281,7 +288,9 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       const turn = await runtime.prompt(instructions, signal, (total, modelCalls, observed) => {
         metering = observed
         cost = { unit: 'tokens', total, modelCalls, complete: false }
-      }, this.taskTokenBudget === undefined ? {} : { inputTokenBudget: this.taskTokenBudget })
+      }, this.taskTokenBudget === undefined ? {} : {
+        inputTokenBudget: this.taskTokenBudget, ...(this.#isolated === undefined ? {} : { enforcedByHost: true }),
+      })
       closure = turn.closure
       const total = turn.inputTokens + turn.outputTokens
       // Root-session usage excludes delegated work, which the SDK does not fully report; it is the whole cost only
@@ -289,11 +298,15 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       cost = { unit: 'tokens', total, modelCalls: turn.modelCalls, complete: this.#noDelegation !== undefined && turn.usageComplete }
       assertLive()
       if (turn.budgetStop !== undefined) {
-        // The runtime is already reaped; nothing was produced to verify and no audit is readable for an unfinished turn.
-        await runtime.close()
+        // Nothing was produced to verify. The host ended an isolated-audit turn itself, so its session is audited and
+        // shut down in order; a runtime-enforced stop has already reaped DSH and no audit is readable.
+        const policyAudit = this.#isolated === undefined ? undefined : await runtime.readEvaluationAudit(turn.sessionId, signal)
+        assertLive()
+        await runtime.close(policyAudit !== undefined)
         runtime = undefined
         assertLive()
         result = { cost, metering: turn.metering, closure, verification: budgetFailure(definition), executionComplete: false,
+          ...(policyAudit ? { policyAudit } : {}),
           ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
       } else {
         const policyAudit = this.options.readPolicyAudit ? await runtime.readEvaluationAudit(turn.sessionId, signal) : undefined

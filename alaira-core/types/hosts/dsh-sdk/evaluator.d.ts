@@ -32,9 +32,11 @@ export interface DshSdkEvaluatorOptions {
      */
     readonly replayJournal?: string;
     /**
-     * Optional per-task bound on cumulative metered input tokens. Once a model call takes the task past it, the runtime is
-     * closed before the next call and the task is a model `fail` with detail {@link TASK_TOKEN_BUDGET_STOP}; its cost
-     * covers the observed calls only. It enters the fingerprint only when set. Audited runs get no policy audit for it.
+     * Optional per-task bound on cumulative metered input tokens. Once a model call takes the task past it, the next call
+     * is not made and the task is a model `fail` with detail {@link TASK_TOKEN_BUDGET_STOP}; its cost covers the observed
+     * calls only. It enters the fingerprint only when set. With an isolated audit the host enforces it (the bridge gets
+     * it as `inputTokenBudget`; workspace policy v3 implements it) and the stopped task keeps its policy audit. Without
+     * one the runtime is closed before the next call and no audit is read.
      */
     readonly taskTokenBudget?: number;
 }

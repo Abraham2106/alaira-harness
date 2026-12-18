@@ -81,13 +81,19 @@ it('records the budget in the run plan only when set and counts budget stops as 
   } finally { db.close() }
 })
 
-it('rejects a budget with the audited DSH evaluator, whose budget stop would leave the task without a policy audit', async () => {
-  const fixture = new ScriptedTaskEvaluator({ label: 'audited-task-budget', respond: () => { throw new Error('unexpected evaluation') } })
-  const auditedDshEvaluator: NonNullable<CampaignRunSeams['auditedDshEvaluator']> & { readonly taskTokenBudget: number } = {
-    taskTokenBudget: 40_000,
-    fingerprint: () => fixture.fingerprint(),
-    evaluate: (...args) => fixture.evaluate(...args),
+it('accepts a budget the audited DSH evaluator enforces in its host, so each stopped task stays audited', async () => {
+  const audited = (taskTokenBudget: number): NonNullable<CampaignRunSeams['auditedDshEvaluator']> & { readonly taskTokenBudget: number } => {
+    const stopping = budgetStopping(taskTokenBudget)
+    return {
+      taskTokenBudget,
+      fingerprint: () => stopping.fingerprint(),
+      async evaluate(...args) { return { ...await stopping.evaluate(...args), policyAudit: { state: 'complete', violations: 0 } } },
+    }
   }
-  await expect(runCampaignFromConfig(config(temp(), 40_000), { auditedDshEvaluator }))
-    .rejects.toThrow('taskTokenBudget is not supported with the audited DSH evaluator')
+  const output = await runCampaignFromConfig(config(temp(), 40_000), { auditedDshEvaluator: audited(40_000) })
+  expect(output.result.stopReason).not.toBe('baseline_incomplete')
+  const manifest = await readRunManifest(join(output.campaignDir, 'manifest.json'))
+  expect(manifest?.plan.taskTokenBudget).toBe(40_000)
+  await expect(runCampaignFromConfig(config(temp(), 40_000), { auditedDshEvaluator: audited(30_000) }))
+    .rejects.toThrow('does not enforce run.taskTokenBudget')
 })

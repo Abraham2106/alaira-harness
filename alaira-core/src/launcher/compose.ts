@@ -209,12 +209,8 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
         noDelegationPatch: fileURLToPath(new URL('../../hosts-patches/evaluation-no-delegation.cordis.patch.yml', import.meta.url)),
         ...(run.taskTokenBudget === undefined ? {} : { taskTokenBudget: run.taskTokenBudget }),
       }))
-    // A budget stop ends the session before its policy audit exists; with requireTaskPolicyAudit that reads as an
-    // uncovered task (baseline_incomplete / r2-audit-incomplete) instead of a model fail.
-    if (run.taskTokenBudget !== undefined && audited) {
-      throw new Error('run-config: taskTokenBudget is not supported with the audited DSH evaluator until a partial session can be audited')
-    }
-    // An evaluator that does not enforce the configured per-task budget would silently spend past it.
+    // The audited evaluator enforces the budget in its host and keeps the stopped task's policy audit (see the
+    // isolated audit's inputTokenBudget); the unaudited one closes DSH before the next call. An evaluator that does not enforce the configured per-task budget would silently spend past it.
     if (run.taskTokenBudget !== undefined && (evaluator as { readonly taskTokenBudget?: number }).taskTokenBudget !== run.taskTokenBudget) {
       throw new Error('run-config: the evaluator does not enforce run.taskTokenBudget')
     }

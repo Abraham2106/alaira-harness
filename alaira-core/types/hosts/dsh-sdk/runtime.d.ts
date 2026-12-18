@@ -35,7 +35,10 @@ export interface DshTurn {
     readonly outputTokens: number;
     /** At least one call was observed; every call was metered and no interruption or retry was reported. */
     readonly usageComplete: boolean;
-    /** Set when the input-token budget stopped the turn before its next model call; the runtime is then closed. */
+    /**
+     * Set when the input-token budget stopped the turn before its next model call. A runtime-enforced stop closes the
+     * runtime; a host-enforced one ends the turn in the host, so the session stays auditable.
+     */
     readonly budgetStop?: typeof TASK_TOKEN_BUDGET_STOP;
 }
 /** Distinct stop reason of a turn ended by its per-task input-token budget. */
@@ -43,6 +46,12 @@ export declare const TASK_TOKEN_BUDGET_STOP = "task-token-budget";
 export interface DshTurnLimits {
     /** Cumulative metered input tokens after which the turn is stopped before its next model call. */
     readonly inputTokenBudget?: number;
+    /**
+     * The audited host enforces the budget itself: it cancels the turn before dispatching the next request, with hook
+     * reason {@link TASK_TOKEN_BUDGET_STOP}. The runtime then only observes; a call that starts after the budget was
+     * passed means the host did not enforce it, and the turn fails.
+     */
+    readonly enforcedByHost?: boolean;
 }
 export declare class DshTurnError extends Error {
     readonly closure: TurnClosureEvidence;
@@ -78,8 +87,9 @@ export declare class DshSdkRuntime {
      * @param text Prompt sent verbatim as the user message.
      * @param signal Aborting stops waiting; the caller then closes the runtime.
      * @param onUsage Lower bound of tokens and model calls observed so far; may precede a turn failure.
-     * @param limits A budget stop closes this runtime at once, before the agent can start another model call, and
-     *   returns the partial turn with `budgetStop`; the session never becomes auditable.
+     * @param limits A runtime-enforced budget stop closes this runtime at once, before the agent can start another model
+     *   call, and returns the partial turn with `budgetStop`; that session never becomes auditable. A host-enforced stop
+     *   returns the same partial turn after the host ended it, and the session can be audited.
      */
     prompt(text: string, signal: AbortSignal, onUsage?: (total: number, modelCalls: number, metering: ModelMeteringEvidence) => void, limits?: DshTurnLimits): Promise<DshTurn>;
     /**

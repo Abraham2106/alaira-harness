@@ -12,6 +12,12 @@ export interface DshIsolatedAuditDeployment {
      * as read-only (see `prepare`); that grant is not part of the fingerprint.
      */
     readonly classes?: Readonly<Record<string, 'read-only' | 'workspace-write'>>;
+    /**
+     * Per-evaluation input-token budget written into the bridge's config. Only a bridge that enforces it (workspace
+     * policy v3) stops the turn; with another one the runtime sees a request dispatched past the budget and fails the
+     * evaluation. Enters the fingerprint only when set.
+     */
+    readonly inputTokenBudget?: number;
 }
 export declare class IsolatedDshPolicyAudit {
     #private;
