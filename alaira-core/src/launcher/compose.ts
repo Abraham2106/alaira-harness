@@ -41,6 +41,7 @@ import { parseEventLog } from '../events/log.ts'
 import { renderCampaignReport } from '../events/report.ts'
 import { readRunManifest, RunManifestSchema, runManifestDigest, writeRunManifest, type RunManifest } from '../events/manifest.ts'
 import { RANDOM_IDS, SYSTEM_CLOCK } from '../stores/system-clock.ts'
+import { FileRoundStateStore } from '../loop/round-state.ts'
 import { acquireGpuLock, GpuLockError } from './gpu-lock.ts'
 import type { LauncherConfig } from './config.ts'
 
@@ -342,6 +343,7 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
         ...(sampling?.temperature === undefined ? {} : { proposerTemperature: sampling.temperature }),
       },
       manifest, gitRoot: repo, campaignId: config.campaignId, ledger, pointer, profileStore: store,
+      roundState: new FileRoundStateStore(join(campaignDir, 'round-state')),
       markCredential: createHostMarkCredential(run.markActor), journal, gateConfig,
       events: { sink: guardedSink([sink, ...(seams.sinks ?? [])]), ids: RANDOM_IDS },
       createProposer,
@@ -350,6 +352,11 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
           baselineDigest = pointer.readCurrent()?.profileDigest
           if (baselineDigest === undefined) throw new Error('profile-evaluation: no active baseline')
           return evaluateArchivedBaseline(baselineDigest)
+        },
+        adoptRecordedBaseline: baseline => {
+          const current = pointer.readCurrent()?.profileDigest
+          if (baseline.profileDigest === undefined || baseline.profileDigest !== current) throw new Error('profile-evaluation: recorded baseline is not the active profile')
+          baselineDigest = current
         },
         evaluatePatches: async patches => {
           if (baselineDigest === undefined || pointer.readCurrent()?.profileDigest !== baselineDigest) throw new Error('profile-evaluation: baseline changed')

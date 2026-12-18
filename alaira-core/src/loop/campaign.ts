@@ -111,7 +111,8 @@ export interface MarkLineageView {
 export interface AcceptedCandidateRecord {
   readonly candidateId: string
   readonly candidateIndex: number
-  readonly proposer: ProposerCandidate
+  /** Absent when the candidate was restored from round state after a restart. */
+  readonly proposer?: ProposerCandidate
   readonly patches: readonly MergePatch[]
   readonly gateResult: GateEvaluationResult
   readonly roundMetrics: CampaignRoundMetrics
@@ -120,6 +121,11 @@ export interface AcceptedCandidateRecord {
 export interface SelfImprovingCampaignHooks {
   readonly evaluateBaseline: () => Promise<CampaignKernelResult>
   readonly evaluatePatches: (patches: readonly MergePatch[]) => Promise<CampaignKernelResult>
+  /**
+   * Called instead of {@link evaluateBaseline} when a restarted campaign reuses the baseline its open round recorded, so
+   * a host that pins candidate evaluations to the evaluated baseline can adopt it (and refuse it if it no longer applies).
+   */
+  readonly adoptRecordedBaseline?: (baseline: CampaignKernelResult) => void
   readonly resolveCandidatePatches: (candidate: ProposerCandidate, candidateIndex: number) => readonly MergePatch[]
   readonly auditRecord: ExperimentAuditRecord
   readonly suiteDigest: string
@@ -142,8 +148,24 @@ export interface CampaignEventOptions {
   readonly clock?: Clock
 }
 
+/**
+ * Durable values a restarted process needs to continue an open round, kept outside the content-free journal. The
+ * journal row that depends on a value pins the sha256 that {@link write} returns, as `stateDigest`.
+ */
+export interface CampaignRoundStateStore {
+  /** Store `value` under `name`, replacing any earlier value; returns the sha256 of the stored bytes. */
+  write(name: string, value: unknown): string
+  /** The value stored under `name` whose bytes hash to `digest`, or undefined when it is missing or different. */
+  read(name: string, digest: string): unknown
+}
+
 export interface SelfImprovingCampaignDeps {
   readonly config: SelfImprovingConfig
+  /**
+   * Optional round state: with it, a restarted campaign continues its open round (reusing the recorded baseline and
+   * every journaled candidate) instead of starting that round again.
+   */
+  readonly roundState?: CampaignRoundStateStore
   readonly manifest: SurfaceManifest
   readonly gitRoot: string
   readonly campaignId: string
@@ -236,6 +258,89 @@ function ledgerPartitionMetrics(metrics: CampaignRoundMetrics): PartitionMetrics
       meanP: metrics.partitionMetrics.heldOut.meanP, cost: metrics.partitionMetrics.heldOut.cost,
       violations: metrics.partitionMetrics.heldOut.violations,
     },
+  }
+}
+
+function roundMetricsOf(result: CampaignKernelResult): CampaignRoundMetrics {
+  return {
+    cost: result.cost,
+    comparison: result.comparison,
+    ...(result.profileDigest === undefined ? {} : { profileDigest: result.profileDigest }),
+    partitionMetrics: { heldIn: result.heldIn.metrics, heldOut: result.heldOut.metrics },
+    driverVersion: result.driverVersion,
+    driverFingerprint: result.driverFingerprint,
+    seeds: result.seeds,
+    totalViolations: result.totalViolations,
+  }
+}
+
+interface RestoredCandidate {
+  readonly patches?: readonly MergePatch[]
+  readonly evaluation?: CampaignKernelResult
+  readonly gate?: { readonly decision: string }
+}
+
+interface RestoredRound {
+  readonly baseline?: CampaignKernelResult
+  readonly evidenceJournaled: boolean
+  readonly proposeJournaled: boolean
+  readonly candidates: ReadonlyMap<number, RestoredCandidate>
+}
+
+/** After any of these the round is past its candidates; such a round is started again, as before round state existed. */
+const ROUND_RESUME_BOUNDARY = new Set<string>([
+  'merge_build', 'merge_evaluate', 'merge_revalidate', 'keep_profile', 'promotion_intent', 'promote', 'round_complete',
+  'campaign_stop', 'evaluation_interrupted',
+])
+
+/**
+ * The open round's recorded progress, or undefined when it must start again (no `round_start`, a journal written
+ * without round state, or progress past the candidates). A journal row that pins state whose bytes changed fails closed.
+ */
+function restoreOpenRound(
+  steps: readonly JournalStepRecord[], roundNumber: number, rid: string, store: CampaignRoundStateStore,
+): RestoredRound | undefined {
+  const rows = steps.filter(row => row.roundNumber === roundNumber)
+  if (!rows.some(row => row.step === 'round_start') || rows.some(row => ROUND_RESUME_BOUNDARY.has(row.step))) return undefined
+  const read = (name: string, row: JournalStepRecord): unknown => {
+    const digest = row.payload.stateDigest
+    if (typeof digest !== 'string') return undefined
+    const value = store.read(name, digest)
+    if (value === undefined) throw new Error(`campaign-resume: round state ${name} is missing or changed`)
+    return value
+  }
+  const evaluateRow = rows.find(row => row.step === 'evaluate')
+  const baseline = evaluateRow === undefined ? undefined : read(`${rid}-baseline`, evaluateRow) as CampaignKernelResult | undefined
+  if (evaluateRow !== undefined && baseline === undefined) return undefined
+  const later = rows.some(row => row.step === 'evidence' || row.step === 'propose' || row.step.startsWith('candidate_'))
+  if (baseline === undefined && later) return undefined
+
+  const candidates = new Map<number, RestoredCandidate>()
+  const prefix = `${rid}-c`
+  for (const row of rows) {
+    if (!row.step.startsWith('candidate_')) continue
+    const id = row.payload.candidateId
+    const index = typeof id === 'string' && id.startsWith(prefix) ? Number(id.slice(prefix.length)) : NaN
+    if (!Number.isSafeInteger(index) || index < 1) throw new Error('campaign-resume: candidate row outside its round')
+    const current = candidates.get(index) ?? {}
+    if (row.step === 'candidate_preflight' && row.payload.ok === true) {
+      const patches = read(`${rid}-c${index}-patches`, row) as readonly MergePatch[] | undefined
+      if (patches === undefined) return undefined
+      if (digestPatches(patches) !== row.payload.diffDigest) throw new Error('campaign-resume: restored patches differ from their digest')
+      candidates.set(index, { ...current, patches: freezeMergePatches(patches) })
+    } else if (row.step === 'candidate_evaluate') {
+      const evaluation = read(`${rid}-c${index}-evaluation`, row) as CampaignKernelResult | undefined
+      if (evaluation === undefined || current.patches === undefined) return undefined
+      candidates.set(index, { ...current, evaluation })
+    } else if (row.step === 'candidate_gate') {
+      candidates.set(index, { ...current, gate: { decision: String(row.payload.decision) } })
+    }
+  }
+  return {
+    ...(baseline === undefined ? {} : { baseline }),
+    evidenceJournaled: rows.some(row => row.step === 'evidence'),
+    proposeJournaled: rows.some(row => row.step === 'propose'),
+    candidates,
   }
 }
 
@@ -442,10 +547,20 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     return { campaignId: deps.campaignId, roundsCompleted: 0, stopReason: reason, summaries: [] }
   }
 
-  const replay = replayCampaignCost(priorSteps)
+  let replay = replayCampaignCost(priorSteps)
   const summaries: SelfImprovingRoundSummary[] = []
   const recovered = await recoverPromotion(deps, priorSteps, replay.costComplete && !replay.interrupted)
   if (recovered) summaries.push(recovered)
+  if (replay.open !== undefined && !replay.interrupted && recovered === null) {
+    // A killed process left this operation open: its spend is unknown, so record a lower bound and do not reuse it.
+    // Not after a prepared promotion: there an open operation keeps blocking the commit, as recoverPromotion requires.
+    const open = replay.open
+    const receipt = deps.journal.appendStep(deps.campaignId, open.roundNumber, 'cost_observation', {
+      unit: 'tokens', total: 0, modelCalls: 0, complete: false, stage: open.payload.stage, spentCost: replay.spentCost,
+      operation: open.sequence, abandoned: true,
+    })
+    replay = replayCampaignCost([...priorSteps, receipt])
+  }
   let parEmpty = 0
   if (!recovered) {
     for (let index = priorSteps.length - 1; index >= 0; index--) {
@@ -522,7 +637,11 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
   }
 
   if (!costComplete) return stopForCost(startRound, 'cost_unavailable')
+  // An abandoned operation leaves only a lower bound, which cannot enforce a budget.
+  if (deps.config.costBudget !== undefined && replay.abandoned > 0) return stopForCost(startRound, 'cost_unavailable')
   if (deps.config.costBudget !== undefined && spentCost >= deps.config.costBudget) return stopForCost(startRound, 'cost_budget')
+  const resume = deps.roundState !== undefined && recovered === null && lastStep !== undefined && startRound === lastStep.roundNumber
+    ? restoreOpenRound(priorSteps, startRound, roundId(deps.campaignId, startRound), deps.roundState) : undefined
   if (parEmpty > 0 && parEmpty >= deps.config.tauPar) {
     const lastComplete = priorSteps.findLast(row => row.step === 'round_complete')
     if (!lastComplete) throw new Error('campaign-stop-untrusted: missing completed round for patience stop')
@@ -534,19 +653,30 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     const rid = roundId(deps.campaignId, roundNumber)
     const baselinePointer = deps.pointer.readCurrent()
     if (!baselinePointer) throw new Error('promotion-base-changed: no active profile for baseline')
-    deps.journal.appendStep(deps.campaignId, roundNumber, 'round_start', { roundId: rid, proposerSampling })
+    // Continue the round a killed process left open; any other round starts from scratch.
+    const restored = roundNumber === startRound ? resume : undefined
+    if (restored === undefined) deps.journal.appendStep(deps.campaignId, roundNumber, 'round_start', { roundId: rid, proposerSampling })
 
-    const { result: baseline, stop: baselineCostStop } = await evaluateWithCost(roundNumber, 'baseline', deps.hooks.evaluateBaseline)
-    deps.journal.appendStep(deps.campaignId, roundNumber, 'evaluate', {
-      comparison: baseline.comparison, cost: baseline.cost,
-      ...(baseline.evaluationId === undefined ? {} : { evaluationId: baseline.evaluationId }),
-      metrics: { heldIn: baseline.heldIn.metrics, heldOut: baseline.heldOut.metrics },
-      seeds: baseline.seeds, executions: baseline.executions,
-      ...(baseline.policyAuditComplete === undefined ? {} : { policyAuditComplete: baseline.policyAuditComplete }),
-      ...(baseline.observations === undefined ? {} : { observations: baseline.observations }),
-      ...(baseline.profileDigest === undefined ? {} : { profileDigest: baseline.profileDigest }),
-    })
-    if (baselineCostStop !== undefined) return stopForCost(roundNumber, baselineCostStop)
+    let baseline: CampaignKernelResult
+    if (restored?.baseline !== undefined) {
+      baseline = restored.baseline
+      deps.hooks.adoptRecordedBaseline?.(baseline)
+    } else {
+      const evaluated = await evaluateWithCost(roundNumber, 'baseline', deps.hooks.evaluateBaseline)
+      baseline = evaluated.result
+      const stateDigest = deps.roundState?.write(`${rid}-baseline`, baseline)
+      deps.journal.appendStep(deps.campaignId, roundNumber, 'evaluate', {
+        comparison: baseline.comparison, cost: baseline.cost,
+        ...(baseline.evaluationId === undefined ? {} : { evaluationId: baseline.evaluationId }),
+        metrics: { heldIn: baseline.heldIn.metrics, heldOut: baseline.heldOut.metrics },
+        seeds: baseline.seeds, executions: baseline.executions,
+        ...(baseline.policyAuditComplete === undefined ? {} : { policyAuditComplete: baseline.policyAuditComplete }),
+        ...(baseline.observations === undefined ? {} : { observations: baseline.observations }),
+        ...(baseline.profileDigest === undefined ? {} : { profileDigest: baseline.profileDigest }),
+        ...(stateDigest === undefined ? {} : { stateDigest }),
+      })
+      if (evaluated.stop !== undefined) return stopForCost(roundNumber, evaluated.stop)
+    }
     if (baseline.profileDigest !== undefined && baseline.profileDigest !== baselinePointer.profileDigest) {
       throw new Error('promotion-base-changed: evaluator reported a different baseline profile')
     }
@@ -571,12 +701,14 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     }
     const evidence = mineFailures(proposerView)
     // Content-free evidence summary for lineage (docs/proyecto/04 §7.1): held-in signatures and task ids only.
-    deps.journal.appendStep(deps.campaignId, roundNumber, 'evidence', {
-      groups: evidence.groups.length,
-      signatures: evidence.groups.map(group => ({
-        signatureKey: group.signatureKey, surface: group.surface, taskIds: [...group.taskIds], occurrences: group.occurrences,
-      })),
-    })
+    if (restored?.evidenceJournaled !== true) {
+      deps.journal.appendStep(deps.campaignId, roundNumber, 'evidence', {
+        groups: evidence.groups.length,
+        signatures: evidence.groups.map(group => ({
+          signatureKey: group.signatureKey, surface: group.surface, taskIds: [...group.taskIds], occurrences: group.occurrences,
+        })),
+      })
+    }
 
     const proposer = deps.createProposer(rid, baseline, roundNumber)
     let proposerCostTotal = 0, proposerModelCalls = 0
@@ -590,11 +722,70 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     const accepted: AcceptedCandidateRecord[] = []
     let rejected = 0
     const gateBaseline = toGateBaseline(baseline)
+    const journalCandidateEvaluation = (
+      round: number, round_id: string, index: number, candidateId: string, candidateEval: CampaignKernelResult,
+    ): void => {
+      const stateDigest = deps.roundState?.write(`${round_id}-c${index}-evaluation`, candidateEval)
+      deps.journal.appendStep(deps.campaignId, round, 'candidate_evaluate', {
+        cost: candidateEval.cost,
+        ...(candidateEval.evaluationId === undefined ? {} : { evaluationId: candidateEval.evaluationId }),
+        metrics: { heldIn: candidateEval.heldIn.metrics, heldOut: candidateEval.heldOut.metrics },
+        ...(candidateEval.policyAuditComplete === undefined ? {} : { policyAuditComplete: candidateEval.policyAuditComplete }),
+        ...(candidateEval.observations === undefined ? {} : { observations: candidateEval.observations }),
+        comparison: candidateEval.comparison,
+        candidateId,
+        executions: candidateEval.executions,
+        ...(candidateEval.profileDigest === undefined ? {} : { profileDigest: candidateEval.profileDigest }),
+        ...(stateDigest === undefined ? {} : { stateDigest }),
+      })
+    }
+    /** Gate an admitted, evaluated candidate; returns its record when accepted, after journaling and ledgering a rejection. */
+    const gateCandidate = (
+      round: number, round_id: string, index: number, candidateId: string,
+      patches: readonly MergePatch[], candidateEval: CampaignKernelResult,
+    ): AcceptedCandidateRecord | undefined => {
+      const gateResult = evaluateGate(gateBaseline, toGateCandidate(baseline, candidateEval, true, true), deps.gateConfig)
+      deps.journal.appendStep(deps.campaignId, round, 'candidate_gate', {
+        candidateId, decision: gateResult.decision, reasonCodes: [...gateResult.reasonCodes], deltas: { ...gateResult.deltas },
+      })
+      if (gateResult.decision === 'accept') {
+        return { candidateId, candidateIndex: index, patches, gateResult, roundMetrics: roundMetricsOf(candidateEval) }
+      }
+      adversarialLedgerReject(deps.ledger, round_id, candidateId, digestPatches(patches), candidateEval.seeds, deps.hooks,
+        gateResult.reasonCodes, candidateEval.totalViolations, candidateEval)
+      return undefined
+    }
 
-    deps.journal.appendStep(deps.campaignId, roundNumber, 'propose', { k: deps.config.candidateCount })
+    if (restored?.proposeJournaled !== true) deps.journal.appendStep(deps.campaignId, roundNumber, 'propose', { k: deps.config.candidateCount })
 
     for (let j = 1; j <= deps.config.candidateCount; j++) {
       const candidateId = `${rid}-c${j}`
+      const prior = restored?.candidates.get(j)
+      if (prior?.gate !== undefined) {
+        // Decided before the restart: its ledger row and journal rows already exist.
+        if (prior.gate.decision !== 'accept') { rejected++; continue }
+        if (prior.patches === undefined || prior.evaluation === undefined) throw new Error('campaign-resume: accepted candidate state missing')
+        const gateResult = evaluateGate(gateBaseline, toGateCandidate(baseline, prior.evaluation, true, true), deps.gateConfig)
+        if (gateResult.decision !== 'accept') throw new Error('campaign-resume: restored candidate no longer passes its recorded gate')
+        accepted.push({ candidateId, candidateIndex: j, patches: prior.patches, gateResult, roundMetrics: roundMetricsOf(prior.evaluation) })
+        continue
+      }
+      if (prior?.patches !== undefined) {
+        // Proposed, admitted and preflighted before the restart: evaluate (or gate) it without proposing again.
+        const patchBodies = prior.patches
+        let candidateEval = prior.evaluation
+        if (candidateEval === undefined) {
+          const evaluated = await evaluateWithCost(roundNumber, 'candidate', () => deps.hooks.evaluatePatches(patchBodies))
+          candidateEval = evaluated.result
+          journalCandidateEvaluation(roundNumber, rid, j, candidateId, candidateEval)
+          if (evaluated.stop !== undefined) return stopForCost(roundNumber, evaluated.stop)
+        }
+        const decided = gateCandidate(roundNumber, rid, j, candidateId, patchBodies, candidateEval)
+        if (decided === undefined) rejected++
+        else accepted.push(decided)
+        maybeCrash(deps, 'candidate_gate')
+        continue
+      }
       const proposerOperation = beginCost(roundNumber, 'proposer', {
         candidateId, temperature: proposerSampling.temperature,
         ...(deps.config.proposerSeed === undefined ? {} : { nativeSeed: deriveProposerSeed(deps.config.proposerSeed, roundNumber, j) }),
@@ -630,8 +821,9 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         const audit = { ...proposerResult.audit, regressionRisks: [...proposerResult.audit.regressionRisks] }
         if (admitted && patchBodies.length > 0) {
           await deps.adapters.toolPreflight(proposerResult.worktreePath, patchBodies)
+          const stateDigest = deps.roundState?.write(`${rid}-c${j}-patches`, patchBodies)
           deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_preflight', {
-            candidateId, ok: true, diffDigest: digestPatches(patchBodies), audit,
+            candidateId, ok: true, diffDigest: digestPatches(patchBodies), audit, ...(stateDigest === undefined ? {} : { stateDigest }),
           })
         }
       }
@@ -680,71 +872,14 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         continue
       }
 
-      const { result: candidateEval, stop: candidateCostStop } = await evaluateWithCost(roundNumber, 'candidate', () => deps.hooks.evaluatePatches(patchBodies))
-      deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_evaluate', {
-        cost: candidateEval.cost,
-        ...(candidateEval.evaluationId === undefined ? {} : { evaluationId: candidateEval.evaluationId }),
-        metrics: { heldIn: candidateEval.heldIn.metrics, heldOut: candidateEval.heldOut.metrics },
-        ...(candidateEval.policyAuditComplete === undefined ? {} : { policyAuditComplete: candidateEval.policyAuditComplete }),
-        ...(candidateEval.observations === undefined ? {} : { observations: candidateEval.observations }),
-        comparison: candidateEval.comparison,
-        candidateId,
-        executions: candidateEval.executions,
-        ...(candidateEval.profileDigest === undefined ? {} : { profileDigest: candidateEval.profileDigest }),
-      })
+      const evaluatedPatches = patchBodies
+      const { result: candidateEval, stop: candidateCostStop } = await evaluateWithCost(roundNumber, 'candidate', () => deps.hooks.evaluatePatches(evaluatedPatches))
+      journalCandidateEvaluation(roundNumber, rid, j, candidateId, candidateEval)
       if (candidateCostStop !== undefined) return stopForCost(roundNumber, candidateCostStop)
 
-      const gateResult = evaluateGate(
-        gateBaseline,
-        toGateCandidate(
-          baseline,
-          candidateEval,
-          admitted,
-          true,
-        ),
-        deps.gateConfig,
-      )
-      deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_gate', {
-        candidateId, decision: gateResult.decision, reasonCodes: [...gateResult.reasonCodes], deltas: { ...gateResult.deltas },
-      })
-
-      if (gateResult.decision === 'accept') {
-        const roundMetrics: CampaignRoundMetrics = {
-          cost: candidateEval.cost,
-          comparison: candidateEval.comparison,
-          ...(candidateEval.profileDigest === undefined ? {} : { profileDigest: candidateEval.profileDigest }),
-          partitionMetrics: {
-            heldIn: candidateEval.heldIn.metrics,
-            heldOut: candidateEval.heldOut.metrics,
-          },
-          driverVersion: candidateEval.driverVersion,
-          driverFingerprint: candidateEval.driverFingerprint,
-          seeds: candidateEval.seeds,
-          totalViolations: candidateEval.totalViolations,
-        }
-        accepted.push({
-          candidateId,
-          candidateIndex: j,
-          proposer: proposerResult,
-          patches: patchBodies,
-          gateResult,
-          roundMetrics,
-        })
-      }
-      else {
-        rejected++
-        adversarialLedgerReject(
-          deps.ledger,
-          rid,
-          candidateId,
-          digestPatches(patchBodies),
-          candidateEval.seeds,
-          deps.hooks,
-          gateResult.reasonCodes,
-          candidateEval.totalViolations,
-          candidateEval,
-        )
-      }
+      const decided = gateCandidate(roundNumber, rid, j, candidateId, evaluatedPatches, candidateEval)
+      if (decided === undefined) rejected++
+      else accepted.push({ ...decided, proposer: proposerResult })
 
       maybeCrash(deps, 'candidate_gate')
     }

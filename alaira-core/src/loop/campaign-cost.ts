@@ -9,13 +9,22 @@ const natural = (value: unknown): value is number =>
 const stageIsRecognized = (value: unknown): value is CampaignCostStage =>
   value === 'baseline' || value === 'proposer' || value === 'candidate' || value === 'merge'
 
-/** A campaign starts and settles at most one operation at a time; an interruption is terminal. */
+/**
+ * A campaign starts and settles at most one operation at a time; an interruption is terminal.
+ *
+ * A process killed during an operation leaves its reservation open at the end of the journal: it is returned as `open`
+ * (and the cost is not complete) so the resuming process can close it with an abandoned receipt. An abandoned receipt
+ * (`abandoned: true`, zero tokens, incomplete) records that the operation's spend is unknown; it does not mark the
+ * campaign cost incomplete, it is counted in `abandoned` so a configured budget can refuse to continue on a lower bound.
+ */
 export function replayCampaignCost(steps: readonly JournalStepRecord[]): {
   spentCost: number
   costComplete: boolean
   interrupted: boolean
+  open?: JournalStepRecord
+  abandoned: number
 } {
-  let spentCost = 0, costComplete = true, interrupted = false, unpricedWork = false
+  let spentCost = 0, costComplete = true, interrupted = false, unpricedWork = false, abandoned = 0
   let pending: JournalStepRecord | undefined
   let availableEvaluation: JournalStepRecord | undefined
   let meteredBaselineRound: number | undefined
@@ -46,6 +55,15 @@ export function replayCampaignCost(steps: readonly JournalStepRecord[]): {
       if (!natural(accumulated) || recorded !== undefined && recorded !== accumulated) {
         throw new Error('campaign-cost-invalid: cumulative tokens differ from the observations')
       }
+      if (row.payload.abandoned !== undefined) {
+        if (row.payload.abandoned !== true || row.step !== 'cost_observation' || total !== 0 || modelCalls !== 0 || complete
+          || uncombinedTotal !== undefined) {
+          throw new Error('campaign-cost-invalid: invalid abandoned receipt')
+        }
+        abandoned++
+        pending = undefined
+        continue
+      }
       spentCost = accumulated
       costComplete &&= complete
       interrupted ||= row.step === 'evaluation_interrupted'
@@ -62,7 +80,9 @@ export function replayCampaignCost(steps: readonly JournalStepRecord[]): {
       throw new Error('campaign-cost-invalid: promotion was prepared while a token operation was open')
     }
   }
-  return { spentCost, costComplete: costComplete && pending === undefined && !unpricedWork, interrupted }
+  const open = pending !== undefined && steps.at(-1) === pending ? pending : undefined
+  return { spentCost, costComplete: costComplete && pending === undefined && !unpricedWork, interrupted,
+    ...(open === undefined ? {} : { open }), abandoned }
 }
 
 /** Preserve known nonnegative components, and retain an individually observed overflow separately. */
