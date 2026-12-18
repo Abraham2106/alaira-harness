@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "campaignId": "free-harness-arms-minimal",
+  "enabled": true,
+  "roots": {
+    "evaluator": "${ALAIRA_ROOT}/.runtime/campaigns/free-harness-arms-minimal/evaluator",
+    "proposer": "${ALAIRA_ROOT}/.runtime/campaigns/free-harness-arms-minimal/proposer"
+  },
+  "host": {
+    "kind": "dsh-sdk",
+    "command": "${ALAIRA_ROOT}/apps/cli/src/bin.ts"
+  },
+  "model": {
+    "provider": "openrouter",
+    "model": "nvidia/nemotron-3.5-lightning-free",
+    "contextWindow": 1000000
+  },
+  "gpu": {
+    "vendor": "nvidia",
+    "allowFallback": false,
+    "lockPath": "${ALAIRA_ROOT}/.runtime/campaigns/free-harness-arms-minimal/campaign.lock"
+  },
+  "loop": {
+    "maxRounds": 1,
+    "candidateCount": 1,
+    "tauPar": 1
+  },
+  "gate": {
+    "rho": 0.1
+  },
+  "events": {
+    "jsonl": true
+  },
+  "run": {
+    "goal": "Measure a fixed harness profile on agent-v1-mix without proposing changes (evaluation-only arm)",
+    "outcomeProtocol": "v2",
+    "catalogDirectory": "${ALAIRA_ROOT}/alaira-core/catalogs/agent-v1-mix",
+    "partitionSeed": "agent-v1-mix",
+    "repetitions": 10,
+    "maxTokens": 16384,
+    "taskTokenBudget": 1000000,
+    "harnessProfile": "${ALAIRA_ROOT}/alaira/campanas/dsh-api-v1/harness-profile-components.json",
+    "baseProfileDirectory": "${ALAIRA_ROOT}/alaira/campanas/dsh-api-v1/harness-arms/minimal",
+    "identity": {
+      "driverId": "openrouter",
+      "modelId": "nvidia/nemotron-3.5-lightning-free"
+    },
+    "markActor": "alaira-launcher",
+    "evaluationOnly": true,
+    "proposer": {
+      "kind": "scripted",
+      "patchesFile": "${ALAIRA_ROOT}/alaira/campanas/dsh-api-v1/harness-arms-noop.scripted.json"
+    }
+  }
+}
