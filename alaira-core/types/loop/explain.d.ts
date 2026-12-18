@@ -5,6 +5,7 @@
  * Every link that cannot be found is named in `gaps`, so a lineage is either complete or says exactly where it breaks.
  */
 import type { ExperimentEntry, VerificationMarkBody } from '../ledger/ledger.ts';
+import { evaluationEfficiency } from './campaign-cost.ts';
 import type { EvidenceStore } from '../stores/evidence-store.ts';
 import type { JournalStore } from '../stores/journal-store.ts';
 import type { LedgerStore } from '../stores/ledger-store.ts';
@@ -16,6 +17,8 @@ export interface EvaluationLineage {
         readonly passed: number;
         readonly failed: number;
     } | null;
+    /** Report-only: tokens per solved task by partition and pass counts by task family. Null without evidence. */
+    readonly efficiency: ReturnType<typeof evaluationEfficiency> | null;
 }
 export interface ProfileLineage {
     readonly profileDigest: string;

@@ -33,6 +33,7 @@ const imp = (path: string) => import(pathToFileURL(join(root, path)).href)
 const { parseLauncherConfig } = await imp('alaira-core/src/launcher/config.ts')
 const { runCampaignFromConfig } = await imp('alaira-core/src/launcher/compose.ts')
 const { SelfImprovingJournal } = await imp('alaira-core/src/loop/journal.ts')
+const { evaluationEfficiency } = await imp('alaira-core/src/loop/campaign-cost.ts')
 
 const [command, arg] = process.argv.slice(2)
 if (command === '--mix-baseline' || command === '--mix-baseline-check' || command === '--mix-baseline-next' || command === '--mix-xref-recovery') {
@@ -149,8 +150,25 @@ function observed(evaluationId: string | undefined) {
     return out
   } finally { db.close() }
 }
-const evaluation = (step: Step) => ({ cost: step.payload.cost, executions: step.payload.executions,
-  policyAuditComplete: step.payload.policyAuditComplete, tasks: observed(step.payload.evaluationId) })
+/** Report-only: tokens per solved task by partition and pass counts by task family. Adds fields; gate inputs are unchanged. */
+function efficiencyOf(evaluationId: string | undefined) {
+  if (evaluationId === undefined) return undefined
+  const db = new DatabaseSync(join(campaignDir, 'evidence.sqlite'), { readOnly: true })
+  try {
+    const rows = (db.prepare('select partition_name, task_id, status, cost from observations where evaluation_id = ?').all(evaluationId) as
+      { partition_name: string, task_id: string, status: string | null, cost: string | null }[])
+      .filter(row => row.partition_name !== 'sealed')
+      .map(row => ({ partition: row.partition_name, taskId: row.task_id, status: row.status,
+        cost: row.cost === null ? null : JSON.parse(row.cost) }))
+    return rows.length === 0 ? undefined : evaluationEfficiency(rows)
+  } finally { db.close() }
+}
+const evaluation = (step: Step) => {
+  const efficiency = efficiencyOf(step.payload.evaluationId)
+  return { cost: step.payload.cost, executions: step.payload.executions,
+    policyAuditComplete: step.payload.policyAuditComplete, tasks: observed(step.payload.evaluationId),
+    ...(efficiency === undefined ? {} : { efficiency }) }
+}
 
 /** Messages of an error and its causes, outermost first (no stack traces, no request bodies). */
 const errorChain = (e: unknown): string => e instanceof Error

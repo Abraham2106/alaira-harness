@@ -116,3 +116,60 @@ export function proposerSpendDelta(cumulative: ModelTokenCost, previousTotal: nu
     complete: cumulative.complete,
   }
 }
+
+/** One settled task observation, as the evidence store keeps it. Structural so callers need no store types. */
+export interface EfficiencyRow {
+  readonly partition: string
+  readonly taskId: string
+  readonly status: string | null
+  readonly cost: { readonly total: number, readonly complete: boolean } | null
+}
+
+/** Report-only efficiency of one partition. `tokensPerSolved` is null when `solved` is 0. */
+export interface PartitionEfficiency {
+  /** Denominators: observations summed (`tokens`), observations with status pass (`solved`), observations (`total`). */
+  readonly tokens: number
+  readonly solved: number
+  readonly total: number
+  readonly tokensPerSolved: number | null
+  /** True when any observation lacked complete cost: `tokens` and `tokensPerSolved` are then lower bounds. */
+  readonly tokensLowerBound: boolean
+}
+
+/** The family a task id belongs to by naming convention (`am-sum-03-ingest` is `am-sum`), or null when it has no number. */
+export function taskFamily(taskId: string): string | null {
+  return /^(.+?)-\d{2,}(?:-|$)/.exec(taskId)?.[1] ?? null
+}
+
+export function partitionEfficiency(rows: readonly EfficiencyRow[]): PartitionEfficiency {
+  let tokens = 0, solved = 0, tokensLowerBound = false
+  for (const row of rows) {
+    if (row.status === 'pass') solved++
+    if (row.cost === null || !natural(row.cost.total)) tokensLowerBound = true
+    else {
+      tokens += row.cost.total
+      tokensLowerBound ||= !row.cost.complete
+    }
+  }
+  return { tokens, solved, total: rows.length, tokensPerSolved: solved === 0 ? null : tokens / solved, tokensLowerBound }
+}
+
+/** Efficiency by partition name, and pass counts by task family within each partition. */
+export function evaluationEfficiency(rows: readonly EfficiencyRow[]): {
+  partitions: Record<string, PartitionEfficiency>
+  families: Record<string, Record<string, { passed: number, total: number }>>
+} {
+  const byPartition = new Map<string, EfficiencyRow[]>()
+  const families: Record<string, Record<string, { passed: number, total: number }>> = {}
+  for (const row of rows) {
+    let list = byPartition.get(row.partition)
+    if (list === undefined) byPartition.set(row.partition, list = [])
+    list.push(row)
+    const cell = ((families[taskFamily(row.taskId) ?? 'unknown'] ??= {})[row.partition] ??= { passed: 0, total: 0 })
+    cell.total++
+    if (row.status === 'pass') cell.passed++
+  }
+  const partitions: Record<string, PartitionEfficiency> = {}
+  for (const [name, list] of byPartition) partitions[name] = partitionEfficiency(list)
+  return { partitions, families }
+}

@@ -5,6 +5,7 @@
  * Every link that cannot be found is named in `gaps`, so a lineage is either complete or says exactly where it breaks.
  */
 import type { ExperimentEntry, ExperimentRecord, VerificationMarkBody } from '../ledger/ledger.ts'
+import { evaluationEfficiency } from './campaign-cost.ts'
 import type { EvidenceStore } from '../stores/evidence-store.ts'
 import type { JournalStepRecord, JournalStore } from '../stores/journal-store.ts'
 import type { LedgerStore } from '../stores/ledger-store.ts'
@@ -13,6 +14,8 @@ export interface EvaluationLineage {
   readonly evaluationId: string | null
   readonly metrics: unknown
   readonly observations: { readonly total: number, readonly passed: number, readonly failed: number } | null
+  /** Report-only: tokens per solved task by partition and pass counts by task family. Null without evidence. */
+  readonly efficiency: ReturnType<typeof evaluationEfficiency> | null
 }
 
 export interface ProfileLineage {
@@ -46,6 +49,7 @@ function evaluation(step: JournalStepRecord | undefined, evidence: EvidenceStore
   if (step === undefined) { gaps.push(`${label}: evaluation step not journaled`); return null }
   const evaluationId = asString(step.payload.evaluationId)
   let observations: EvaluationLineage['observations'] = null
+  let efficiency: EvaluationLineage['efficiency'] = null
   if (evaluationId === null) gaps.push(`${label}: evaluation has no evaluationId`)
   else if (evidence === undefined) gaps.push(`${label}: no evidence store supplied`)
   else {
@@ -56,8 +60,11 @@ function evaluation(step: JournalStepRecord | undefined, evidence: EvidenceStore
       passed: rows.filter(row => row.status === 'pass').length,
       failed: rows.filter(row => row.state === 'failed' || (row.status !== null && row.status !== 'pass')).length,
     }
+    const scored = rows.filter(row => row.key.partition !== 'sealed')
+    efficiency = scored.length === 0 ? null : evaluationEfficiency(scored.map(row => ({ partition: row.key.partition, taskId: row.key.taskId,
+      status: row.status, cost: row.cost })))
   }
-  return { evaluationId, metrics: step.payload.metrics ?? null, observations }
+  return { evaluationId, metrics: step.payload.metrics ?? null, observations, efficiency }
 }
 
 function taskOutcomes(evidence: EvidenceStore | undefined, evaluationId: string | null): Map<string, boolean> {

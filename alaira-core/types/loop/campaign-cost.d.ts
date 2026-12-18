@@ -29,3 +29,34 @@ export declare function settleCampaignCost(spent: number, raw: ModelTokenCost): 
 };
 /** Subtract the previous cumulative reading; a reset makes the delta unknown, not negative. */
 export declare function proposerSpendDelta(cumulative: ModelTokenCost, previousTotal: number, previousCalls: number): ModelTokenCost;
+/** One settled task observation, as the evidence store keeps it. Structural so callers need no store types. */
+export interface EfficiencyRow {
+    readonly partition: string;
+    readonly taskId: string;
+    readonly status: string | null;
+    readonly cost: {
+        readonly total: number;
+        readonly complete: boolean;
+    } | null;
+}
+/** Report-only efficiency of one partition. `tokensPerSolved` is null when `solved` is 0. */
+export interface PartitionEfficiency {
+    /** Denominators: observations summed (`tokens`), observations with status pass (`solved`), observations (`total`). */
+    readonly tokens: number;
+    readonly solved: number;
+    readonly total: number;
+    readonly tokensPerSolved: number | null;
+    /** True when any observation lacked complete cost: `tokens` and `tokensPerSolved` are then lower bounds. */
+    readonly tokensLowerBound: boolean;
+}
+/** The family a task id belongs to by naming convention (`am-sum-03-ingest` is `am-sum`), or null when it has no number. */
+export declare function taskFamily(taskId: string): string | null;
+export declare function partitionEfficiency(rows: readonly EfficiencyRow[]): PartitionEfficiency;
+/** Efficiency by partition name, and pass counts by task family within each partition. */
+export declare function evaluationEfficiency(rows: readonly EfficiencyRow[]): {
+    partitions: Record<string, PartitionEfficiency>;
+    families: Record<string, Record<string, {
+        passed: number;
+        total: number;
+    }>>;
+};

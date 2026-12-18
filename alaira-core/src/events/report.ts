@@ -29,6 +29,23 @@ const cell = (value: unknown) => String(value ?? '—').replace(/\|/g, '\\|').re
 const short = (digest: string | null | undefined) => digest ? `\`${digest.slice(0, 12)}\`` : '—'
 const SECURITY_CODES = new Set(['I1', 'I2', 'I3', 'I4', 'I5', 'R4'])
 
+/** Report-only lines: tokens per solved task by partition, and pass counts by task family. */
+function efficiencyLines(lineage: ProfileLineage): string[] {
+  const lines: string[] = []
+  for (const [label, evaluation] of [['candidato', lineage.candidateEvaluation], ['base', lineage.baselineEvaluation]] as const) {
+    const efficiency = evaluation?.efficiency
+    if (efficiency === null || efficiency === undefined) continue
+    for (const [partition, row] of Object.entries(efficiency.partitions)) {
+      const bound = row.tokensLowerBound ? ' (cota inferior: costo incompleto)' : ''
+      lines.push(`- Eficiencia ${label} ${partition}: ${row.tokensPerSolved === null ? 'sin tareas resueltas' : `${row.tokensPerSolved.toFixed(1)} tokens por tarea resuelta${bound}`} (${row.tokens} tokens, ${row.solved} resueltas de ${row.total})`)
+    }
+    for (const [family, partitions] of Object.entries(efficiency.families)) {
+      lines.push(`- Familia ${cell(family)} (${label}): ${Object.entries(partitions).map(([partition, c]) => `${partition} ${c.passed}/${c.total}`).join(', ')}`)
+    }
+  }
+  return lines
+}
+
 export function renderCampaignReport(input: CampaignReportInput): string {
   const events = input.events.filter(event => event.campaignId === input.campaignId)
   const rounds = reconstructRounds(events)
@@ -86,7 +103,7 @@ export function renderCampaignReport(input: CampaignReportInput): string {
       `- Efecto esperado: ${cell(lineage.audit?.expectedEffect)}`,
       `- Efecto medido: ${lineage.effect === null ? 'no medido' : `${lineage.effect.fixed.length} de ${lineage.effect.targetTasks} tareas de la firma corregidas (${cell(lineage.effect.fixed.join(', ') || 'ninguna')}); siguen fallando: ${cell(lineage.effect.stillFailing.join(', ') || 'ninguna')}`}`,
       `- Deltas: ${cell(JSON.stringify(lineage.gate?.deltas ?? null))}`,
-      `- Costo de la evaluación del candidato: ${cell(candidateCost)} tokens`, '')
+      `- Costo de la evaluación del candidato: ${cell(candidateCost)} tokens`, ...efficiencyLines(lineage), '')
     if (!lineage.complete) limitations.push(`Linaje de ${short(lineage.profileDigest)} incompleto: ${lineage.gaps.join('; ')}.`)
   }
 
