@@ -116,7 +116,6 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
   if (run === undefined) throw new Error('alaira run: the "run" block is required')
   const sampling = run.proposer.kind === 'openrouter' ? run.proposer : undefined
   assertProposerSampling(sampling?.seed, sampling?.temperature)
-  const outcomeProtocol = run.outcomeProtocol ?? 'v1'
   if (seams.auditedDshEvaluator !== undefined && (config.host.kind !== 'dsh-sdk' || seams.evaluator !== undefined)) {
     throw new Error('alaira run: audited DSH evaluation requires an exclusive DSH host evaluator')
   }
@@ -148,7 +147,11 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     }
     const manifestPath = join(campaignDir, 'manifest.json')
     const existingManifest = await readRunManifest(manifestPath)
-    if (existingManifest !== null && (existingManifest.plan.outcomeProtocol ?? 'v1') !== outcomeProtocol) {
+    // New campaigns default to v2 (a non-JSON answer is a model `fail`, not an evaluator error).
+    // A manifest without the field predates that default and was recorded under v1: resuming it keeps v1.
+    const recordedProtocol = existingManifest === null ? undefined : existingManifest.plan.outcomeProtocol ?? 'v1'
+    const outcomeProtocol = run.outcomeProtocol ?? recordedProtocol ?? 'v2'
+    if (recordedProtocol !== undefined && recordedProtocol !== outcomeProtocol) {
       throw new Error('run-manifest: outcome protocol changed since campaign start')
     }
     const journal = await SelfImprovingJournal.open(join(campaignDir, 'journal.sqlite'))

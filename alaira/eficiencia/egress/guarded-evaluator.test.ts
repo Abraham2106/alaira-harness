@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { DshSdkEvaluationError } from '../../../alaira-core/src/hosts/dsh-sdk/evaluator.ts'
 import type { TaskEvaluationResultPort, TurnClosureEvidence } from '../../../alaira-core/src/tasks/ports.ts'
-import { EgressProxy } from './proxy.ts'
+import { EgressProxy, type RateLimitRetryOptions } from './proxy.ts'
 import { minimalPersonaRequest, EgressBlockedError, EgressRateLimitedError, GuardedTaskEvaluator, type AuditedEvaluator, type ClosureRow } from './guarded-evaluator.ts'
 import { DUMMY_KEY, loopbackRoutePatch } from '../round/environment.ts'
 import { startScriptedToolModel } from '../testing/scripted-model.mjs'
@@ -71,11 +71,15 @@ async function rig(liveBodies: string[], options: {
   closure?: TurnClosureEvidence
   onClosure?: (row: ClosureRow) => void
   requireClosureEvidence?: true
+  proxyRetry?: RateLimitRetryOptions
 } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'guarded-'))
   const standIn = await upstream(), provider = options.provider ?? await upstream()
   const captureProxy = await new EgressProxy({ upstream: standIn.url, key: 'loopback', log: join(dir, 'capture.jsonl'), mode: 'audit' }).start()
-  const liveProxy = await new EgressProxy({ upstream: provider.url, key: 'real-key', log: join(dir, 'live.jsonl') }).start()
+  const proxyWaits: number[] = []
+  const liveLog = join(dir, 'live.jsonl')
+  const liveProxy = await new EgressProxy({ upstream: provider.url, key: 'real-key', log: liveLog,
+    rateLimitRetry: { ...options.proxyRetry, sleep: async ms => { proxyWaits.push(ms) } } }).start()
   let liveRuns = 0
   const liveResult = { ...pass, ...(options.closure && { closure: options.closure }) }
   const waits: number[] = []
@@ -88,7 +92,7 @@ async function rig(liveBodies: string[], options: {
     ...(options.requireClosureEvidence && { requireClosureEvidence: options.requireClosureEvidence }),
     sleep: async (ms, signal) => { waits.push(ms); await options.sleep?.(ms, signal) },
   })
-  return { dir, evaluator, provider, standIn, liveResult, waits, get liveRuns() { return liveRuns },
+  return { dir, evaluator, provider, standIn, liveResult, waits, proxyWaits, liveLog, get liveRuns() { return liveRuns },
     close: () => { captureProxy.close(); liveProxy.close(); standIn.close(); provider.close() } }
 }
 
@@ -180,13 +184,16 @@ test('a transient 429 after a successful generation does not replay the task', a
   })
   assert.equal(r.liveRuns, 1)
   assert.equal(r.standIn.requests.length, 1)
-  assert.deepEqual(r.provider.requests, requests)
+  // The gateway resent the second request twice in place; the first turn was never replayed.
+  assert.deepEqual(r.provider.requests, [requests[0], requests[1], requests[1], requests[1]])
+  assert.deepEqual(r.proxyWaits, [5_000, 10_000])
   assert.deepEqual(r.waits, [])
 })
 
 test('counts failed closure writes across live retries and still returns the successful result by default', async t => {
   const r = await rig([body()], {
     provider: await upstream({ status: 429 }), closure, onClosure: () => { throw new Error('writer failed') },
+    proxyRetry: { maxRetries: 0 },
   })
   t.after(r.close)
   assert.deepEqual(await r.evaluator.evaluate(definition, {}, {}, {}), {
@@ -221,8 +228,35 @@ test('a persistent transient 429 throws after three retries with the default del
   })
   assert.equal(r.liveRuns, 4)
   assert.equal(r.standIn.requests.length, 1)
-  assert.equal(r.provider.requests.length, 4)
+  // Each live run: one request plus two gateway retries.
+  assert.equal(r.provider.requests.length, 12)
+  assert.deepEqual(r.proxyWaits, [5_000, 10_000, 5_000, 10_000, 5_000, 10_000, 5_000, 10_000])
   assert.deepEqual(r.waits, [60_000, 60_000, 60_000])
+})
+
+test('the gateway retries a transient 429 in place, honouring Retry-After, and logs every attempt', async t => {
+  const rows: ClosureRow[] = []
+  const r = await rig([body()], { provider: await upstream({ status: 429, retryAfter: 7 }), closure, onClosure: row => rows.push(row) })
+  t.after(r.close)
+  assert.strictEqual(await r.evaluator.evaluate(definition, {}, { maxTokens: 4096 }, {}), r.liveResult)
+  assert.equal(r.liveRuns, 1, 'DSH saw one request and one response')
+  assert.deepEqual(r.provider.requests, [body(), body()])
+  assert.deepEqual(r.proxyWaits, [7_000])
+  assert.deepEqual(r.waits, [])
+  assert.deepEqual(rows.map(row => row.liveAttempt), [1])
+  const log = readFileSync(r.liveLog, 'utf8').trimEnd().split('\n').map(line => JSON.parse(line))
+  assert.deepEqual(log.map(row => [row.attempt, row.status, row.retryInMs, row.rateLimit]),
+    [[1, 429, 7_000, 'transient'], [2, 200, undefined, undefined]])
+  assert.equal(log[0].bodySha256, log[1].bodySha256, 'the same request was resent')
+})
+
+test('a Retry-After beyond the gateway cap is not retried in place', async t => {
+  const r = await rig([body()], { provider: await upstream({ status: 429, retryAfter: 61 }) })
+  t.after(r.close)
+  assert.strictEqual(await r.evaluator.evaluate(definition, {}, { maxTokens: 4096 }, {}), r.liveResult)
+  assert.deepEqual(r.proxyWaits, [])
+  assert.deepEqual(r.waits, [61_000], 'the first-request evaluation retry waits instead')
+  assert.equal(r.liveRuns, 2)
 })
 
 test('a daily 429 throws without waiting or retrying', async t => {
@@ -237,6 +271,7 @@ test('a daily 429 throws without waiting or retrying', async t => {
   assert.equal(r.liveRuns, 1)
   assert.equal(r.provider.requests.length, 1)
   assert.deepEqual(r.waits, [])
+  assert.deepEqual(r.proxyWaits, [])
 })
 
 test('aborting the evaluation during the retry wait prevents another live run', async t => {
@@ -244,6 +279,7 @@ test('aborting the evaluation during the retry wait prevents another live run', 
   const reason = new Error('evaluation cancelled')
   const r = await rig([body()], {
     provider: await upstream({ status: 429, retryAfter: 12 }),
+    proxyRetry: { maxRetries: 0 },
     sleep: async (ms, signal) => {
       assert.equal(ms, 12_000)
       assert.strictEqual(signal, controller.signal)

@@ -269,6 +269,104 @@ test('proxy: a provider 429 is passed through and classified for the evaluation 
   } finally { proxy.close(); up.close() }
 })
 
+/** Answers the given statuses in order (then 200), with optional Retry-After headers. */
+async function sequence(steps: { status: number, retryAfter?: string }[]) {
+  const seen: string[] = []
+  const server = createServer(async (req, res) => {
+    const chunks: Buffer[] = []; for await (const c of req) chunks.push(c as Buffer)
+    seen.push(Buffer.concat(chunks).toString('utf8'))
+    const step = steps[seen.length - 1] ?? { status: 200 }
+    if (step.retryAfter !== undefined) res.setHeader('Retry-After', step.retryAfter)
+    res.writeHead(step.status, { 'Content-Type': 'application/json' })
+    res.end(step.status === 429 ? '{"error":{"code":429,"message":"Rate limit exceeded: 20 per minute"}}' : '{}')
+  })
+  await new Promise<void>(ok => server.listen(0, '127.0.0.1', ok))
+  return { url: `http://127.0.0.1:${(server.address() as { port: number }).port}/v1`, seen, close: () => { server.closeAllConnections(); server.close() } }
+}
+
+async function retryRig(steps: { status: number, retryAfter?: string }[], retry: { maxRetries?: number, maxWaitMs?: number, fallbackMs?: number } = {}) {
+  const up = await sequence(steps)
+  const log = join(mkdtempSync(join(tmpdir(), 'egress-')), 'e.jsonl')
+  const waits: number[] = []
+  const proxy = await new EgressProxy({ upstream: up.url, key: 'k', log, rateLimitRetry: { ...retry, sleep: async ms => { waits.push(ms) } } }).start()
+  const settled: (number | undefined)[] = []
+  let reservations = 0
+  const metered: EgressScope = { ...scope, meterGeneration: () => { reservations++; return (_total, status) => { settled.push(status) } } }
+  const rows = () => readFileSync(log, 'utf8').trimEnd().split('\n').map(line => JSON.parse(line))
+  return { up, proxy, waits, settled, get reservations() { return reservations }, metered, rows, close: () => { proxy.close(); up.close() } }
+}
+
+test('proxy: a transient 429 is retried in place after the Retry-After wait; every attempt is logged and counted', async t => {
+  const r = await retryRig([{ status: 429, retryAfter: '3' }])
+  t.after(r.close)
+  const { report } = await r.proxy.within(r.metered, async () => { assert.equal((await post(r.proxy.url, body())).status, 200) })
+  assert.deepEqual(r.waits, [3_000])
+  assert.equal(r.up.seen.length, 2)
+  assert.equal(r.up.seen[0], r.up.seen[1])
+  assert.equal(report.rateLimit, null, 'a retried 429 is not reported as a stop')
+  assert.deepEqual([report.forwarded, report.rateLimitRetries, report.timing.requests], [2, 1, 2])
+  assert.equal(r.reservations, 1, 'one generation reservation for the one harness request')
+  assert.deepEqual(r.settled, [200], 'settled once, with the final status')
+  assert.deepEqual(r.rows().map(row => [row.attempt, row.status, row.retryInMs]), [[1, 429, 3_000], [2, 200, undefined]])
+})
+
+test('proxy: gives up after two retries with the fallback backoff and passes the last 429 through', async t => {
+  const r = await retryRig([{ status: 429 }, { status: 429 }, { status: 429 }, { status: 200 }])
+  t.after(r.close)
+  const { report } = await r.proxy.within(r.metered, async () => { assert.equal((await post(r.proxy.url, body())).status, 429) })
+  assert.deepEqual(r.waits, [5_000, 10_000])
+  assert.equal(r.up.seen.length, 3)
+  assert.equal(report.rateLimit, 'transient')
+  assert.deepEqual([report.forwarded, report.rateLimitRetries], [3, 2])
+  assert.deepEqual(r.settled, [429])
+  assert.deepEqual(r.rows().map(row => [row.attempt, row.status, row.retryInMs]), [[1, 429, 5_000], [2, 429, 10_000], [3, 429, undefined]])
+})
+
+test('proxy: the wait is capped; a longer Retry-After is passed through instead of retried early', async t => {
+  const capped = await retryRig([{ status: 429, retryAfter: '20' }, { status: 429 }], { maxWaitMs: 20_000, fallbackMs: 15_000 })
+  t.after(capped.close)
+  await capped.proxy.within(scope, async () => { assert.equal((await post(capped.proxy.url, body())).status, 200) })
+  assert.deepEqual(capped.waits, [20_000, 20_000], 'header honoured at the cap; fallback 30 s capped to 20 s')
+  const long = await retryRig([{ status: 429, retryAfter: '61' }])
+  t.after(long.close)
+  const { report } = await long.proxy.within(scope, async () => { assert.equal((await post(long.proxy.url, body())).status, 429) })
+  assert.deepEqual(long.waits, [])
+  assert.deepEqual([report.forwarded, report.rateLimitRetries, report.retryAfterSeconds], [1, 0, 61])
+})
+
+test('proxy: a daily 429 is never retried in place', async t => {
+  const up = await upstream(429, '{"error":{"code":429,"message":"Rate limit exceeded: free-models-per-day"}}')
+  const waits: number[] = []
+  const proxy = await new EgressProxy({ upstream: up.url, key: 'k', log: join(mkdtempSync(join(tmpdir(), 'egress-')), 'e.jsonl'),
+    rateLimitRetry: { sleep: async ms => { waits.push(ms) } } }).start()
+  t.after(() => { proxy.close(); up.close() })
+  const { report } = await proxy.within(scope, async () => { assert.equal((await post(proxy.url, body())).status, 429) })
+  assert.deepEqual([up.seen.length, report.rateLimitRetries, waits.length], [1, 0, 0])
+})
+
+test('proxy: no retry is sent once the evaluation that owned the request has closed', async t => {
+  const up = await sequence([{ status: 429, retryAfter: '1' }])
+  let release!: () => void
+  const waiting = new Promise<void>(ok => { release = ok })
+  let slept!: () => void
+  const asleep = new Promise<void>(ok => { slept = ok })
+  const proxy = await new EgressProxy({ upstream: up.url, key: 'k', log: join(mkdtempSync(join(tmpdir(), 'egress-')), 'e.jsonl'),
+    rateLimitRetry: { sleep: async () => { slept(); await waiting } } }).start()
+  t.after(() => { proxy.close(); up.close() })
+  let pending: Promise<unknown> | undefined
+  await proxy.within(scope, async () => {
+    pending = post(proxy.url, body()).then(res => res.text(), () => undefined)
+    await asleep
+  })
+  release()
+  await pending
+  assert.equal(up.seen.length, 1)
+})
+
+test('proxy: rejects invalid retry options', () => {
+  assert.throws(() => new EgressProxy({ upstream: 'http://127.0.0.1:1/v1', key: 'k', log: 'x', rateLimitRetry: { maxRetries: -1 } }), /rate-limit retry/)
+})
+
 test('proxy: audit mode is refused toward a non-loopback upstream', () => {
   assert.throws(() => new EgressProxy({ upstream: 'https://openrouter.ai/api/v1', key: 'k', log: 'x', mode: 'audit' }), EgressAuditModeError)
 })

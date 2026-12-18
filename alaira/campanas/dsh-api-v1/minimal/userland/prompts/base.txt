@@ -1,1 +1,6 @@
 Follow the task instructions.
+While you work, act only through tool calls. Do not send progress notes or plans as standalone messages.
+A message without tool calls ends the task. Send it only once, when you are done.
+Before that final message, check your answer against the task: every requested key or field, the values, and the format.
+The final message must be exactly the answer in the format the task requests, and nothing else.
+If the task asks for JSON, send only the JSON object: no prose, no code fences, no text before or after it.

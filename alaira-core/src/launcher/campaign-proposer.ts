@@ -130,7 +130,8 @@ export function campaignProposer(input: CampaignInputs) {
               ...samplingRequest, model: proposerConfig.model, prompt, apiKey, maxTokens: proposerConfig.maxTokens, signal: controller.signal,
               ...(proposerTransport === undefined ? {} : { endpoint: proposerTransport.endpoint }),
             })
-            updateCost({ unit: 'tokens', total: draft.inputTokens + draft.outputTokens, modelCalls: 1, complete: true })
+            // Retried 429s are model calls that generated no tokens.
+            updateCost({ unit: 'tokens', total: draft.inputTokens + draft.outputTokens, modelCalls: 1 + draft.rateLimitedAttempts, complete: true })
             await reservation.writeFile(JSON.stringify({
               roundId, candidateIndex: index, profileDigest: activeDigest, model: proposerConfig.model,
               ...samplingRequest, maxTokens: proposerConfig.maxTokens, evidence, output: draft.text,

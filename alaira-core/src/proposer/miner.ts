@@ -146,6 +146,10 @@ export function classifyHeldInFailureTrace(trace: HeldInFailureTrace): FailureDi
 }
 
 export function classifyDinFailure(record: DinFailureRecord): FailureDiagnosis {
+  // Answer heads are agent prose and may mention tools; the closure mode is the stronger signal.
+  if (record.causalState === CLOSED_WITH_PROGRESS_TEXT_STATE) {
+    return { class: 'instruction', basis: FAILURE_DIAGNOSIS_BASIS, matched: 'closed-with-progress-text' }
+  }
   const haystack = `${record.terminalCause} ${record.causalState} ${record.mechanism} ${record.traceFragments.join(' ')}`.toLowerCase()
   const env = matchToken(haystack, ENVIRONMENT_TOKENS)
   if (env) return { class: 'environment', basis: FAILURE_DIAGNOSIS_BASIS, matched: env }
@@ -231,7 +235,15 @@ function inferSurface(mechanism: string): EditableSurface {
   return 'prompt'
 }
 
+/** Final message without tool calls that was not JSON: DSH ended the turn on the agent's narration. */
+export const CLOSED_WITH_PROGRESS_TEXT_STATE =
+  'closed-with-progress-text: the turn ended on a prose message instead of the requested JSON' as const
+
 function extractPhi(trace: HeldInFailureTrace): FailurePhi {
+  if (trace.closureFailure === 'closed-with-progress-text') {
+    const failing = trace.checks.find(check => check.status === 'fail' || check.status === 'error')
+    return Object.freeze({ c: failing?.id ?? trace.status, q: CLOSED_WITH_PROGRESS_TEXT_STATE, m: 'prompt-section' })
+  }
   const failing = trace.checks.find(check => check.status === 'fail' || check.status === 'error')
   const c = failing?.id ?? trace.status
   const q = failing?.detail ?? trace.detail ?? trace.status
@@ -239,11 +251,21 @@ function extractPhi(trace: HeldInFailureTrace): FailurePhi {
   return Object.freeze({ c, q, m })
 }
 
+/** Bounded answer shape for an invalid held-in answer: reason, flags and the first characters. */
+function answerFragments(trace: HeldInFailureTrace): string[] {
+  if (trace.reason === undefined || trace.answer === undefined) return []
+  const { answer } = trace
+  return [
+    boundFragment(`answer:${trace.closureFailure ?? trace.reason} startsWithBrace=${answer.startsWithBrace} fenced=${answer.fenced} length=${answer.length}`),
+    boundFragment(`answerHead:${answer.head}`),
+  ]
+}
+
 function heldInTraceToDin(trace: HeldInFailureTrace): DinFailureRecord {
   const phi = extractPhi(trace)
-  const fragments = trace.checks
+  const fragments = [...answerFragments(trace), ...trace.checks
     .filter(check => check.detail || check.status !== 'pass')
-    .map(check => boundFragment(`${check.id}:${check.status}:${check.detail ?? ''}`))
+    .map(check => boundFragment(`${check.id}:${check.status}:${check.detail ?? ''}`))]
     .slice(0, MAX_FRAGMENTS_PER_GROUP)
   return Object.freeze({
     taskId: trace.taskId,

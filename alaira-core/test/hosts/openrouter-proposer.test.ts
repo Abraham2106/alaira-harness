@@ -59,7 +59,7 @@ describe('OpenRouter draft client', () => {
         max_tokens: 96,
         stream: false,
       })
-      expect(result).toEqual({ text: 'draft text', inputTokens: 17, outputTokens: 8, reportedModel: 'provider/reported' })
+      expect(result).toEqual({ text: 'draft text', inputTokens: 17, outputTokens: 8, reportedModel: 'provider/reported', rateLimitedAttempts: 0 })
     } finally {
       AbortSignal.timeout = originalTimeout
     }
@@ -123,5 +123,73 @@ describe('OpenRouter draft client', () => {
     expect(failure.message).not.toContain(secret)
     expect(failure.message).not.toContain(body)
     expect(failure.cost).toEqual({ unit: 'tokens', total: 0, modelCalls: 1, complete: false })
+  })
+  describe('HTTP 429 (MOCK responses)', () => {
+    const limited = (retryAfter?: string) => new Response('{"error":{"code":429}}', {
+      status: 429, ...(retryAfter === undefined ? {} : { headers: { 'retry-after': retryAfter } }),
+    })
+    const scripted = (responses: (() => Response)[]) => {
+      const bodies: string[] = []
+      const mock = (async (_url: unknown, init?: RequestInit) => {
+        bodies.push(String(init?.body))
+        return (responses[bodies.length - 1] ?? (() => new Response(JSON.stringify(completion()), { status: 200 })))()
+      }) as typeof fetch
+      return { bodies, mock }
+    }
+    const recorder = () => {
+      const waits: number[] = []
+      return { waits, sleep: async (ms: number) => { waits.push(ms) } }
+    }
+
+    it('honours Retry-After, resends the same request and counts each 429 as a call without tokens', async () => {
+      const { bodies, mock } = scripted([() => limited('3')])
+      const { waits, sleep } = recorder()
+      const result = await withFetch(mock, () => requestDraft(input({ sleep })))
+      expect(waits).toEqual([3_000])
+      expect(bodies.length).toBe(2)
+      expect(bodies[0]).toBe(bodies[1])
+      expect(result.rateLimitedAttempts).toBe(1)
+      expect(result.inputTokens + result.outputTokens).toBe(25)
+    })
+
+    it('gives up after two retries with the fallback backoff; the error counts every attempt', async () => {
+      const { bodies, mock } = scripted([() => limited(), () => limited(), () => limited()])
+      const { waits, sleep } = recorder()
+      const failure = draftError(await withFetch(mock, () => requestDraft(input({ sleep })).then(() => { throw new Error('expected 429') }, caught => caught)))
+      expect(failure.message).toBe('OpenRouter HTTP 429')
+      expect(failure.cost).toEqual({ unit: 'tokens', total: 0, modelCalls: 3, complete: false })
+      expect(waits).toEqual([5_000, 10_000])
+      expect(bodies.length).toBe(3)
+    })
+
+    it('does not retry early when Retry-After exceeds the 60 s cap', async () => {
+      const { bodies, mock } = scripted([() => limited('61')])
+      const { waits, sleep } = recorder()
+      const failure = draftError(await withFetch(mock, () => requestDraft(input({ sleep })).then(() => { throw new Error('expected 429') }, caught => caught)))
+      expect(failure.cost).toEqual({ unit: 'tokens', total: 0, modelCalls: 1, complete: false })
+      expect(waits).toEqual([])
+      expect(bodies.length).toBe(1)
+    })
+
+    it('accepts a wait at the cap and reads HTTP-date Retry-After', async () => {
+      const date = new Date(Date.now() + 60_000).toUTCString()
+      const { mock } = scripted([() => limited('60'), () => limited(date)])
+      const { waits, sleep } = recorder()
+      const result = await withFetch(mock, () => requestDraft(input({ sleep })))
+      expect(result.rateLimitedAttempts).toBe(2)
+      expect(waits[0]).toBe(60_000)
+      expect(waits[1]! > 50_000 && waits[1]! <= 60_000).toBe(true)
+    })
+
+    it('stops when the proposer is cancelled during the wait', async () => {
+      const controller = new AbortController()
+      const { bodies, mock } = scripted([() => limited('1')])
+      const failure = draftError(await withFetch(mock, () => requestDraft(input({
+        signal: controller.signal, sleep: async () => { controller.abort() },
+      })).then(() => { throw new Error('expected cancel') }, caught => caught)))
+      expect(failure.message).toBe('OpenRouter request was cancelled')
+      expect(failure.cost.modelCalls).toBe(1)
+      expect(bodies.length).toBe(1)
+    })
   })
 })

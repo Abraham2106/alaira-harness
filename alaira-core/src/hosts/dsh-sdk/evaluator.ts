@@ -10,6 +10,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { hashValue } from '../../tasks/canonical.ts'
+import { summarizeFinalAnswer } from '../../evals/classify.ts'
 import type { GitSnapshotter } from '../../tasks/git-snapshot.ts'
 import { normalizeTaskPath } from '../../tasks/path.ts'
 import type {
@@ -285,7 +286,8 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       const verification = await evaluateTaskInVerifierChild(definition, artifact, { signal })
       assertLive()
       // Report a token split only when every model call reported it; otherwise the zeros would be invented.
-      result = { cost, metering: turn.metering, closure, verification, ...(policyAudit ? { policyAudit } : {}), ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
+      const finalAnswer = manifest.modality === 'text' ? summarizeFinalAnswer(turn.finalResponse) : undefined
+      result = { cost, metering: turn.metering, closure, verification, ...(finalAnswer ? { finalAnswer } : {}), ...(policyAudit ? { policyAudit } : {}), ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
     } catch (error) {
       primary = { cause: error }
       if (error instanceof DshTurnError) closure = error.closure

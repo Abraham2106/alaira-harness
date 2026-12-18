@@ -24,6 +24,21 @@ export interface EgressOptions {
   readonly mode?: EgressMode
   readonly minGapMs?: number
   readonly rules?: readonly EgressRule[]
+  readonly rateLimitRetry?: RateLimitRetryOptions
+}
+
+/**
+ * Retries of one transient 429 inside the gateway, before any byte reaches the harness. The harness sees a single
+ * request and a single response, so no model turn is replayed; every upstream attempt is still counted and logged.
+ */
+export interface RateLimitRetryOptions {
+  /** Defaults to 2. */
+  readonly maxRetries?: number
+  /** A Retry-After beyond this is honoured by not retrying here. Defaults to 60 s. */
+  readonly maxWaitMs?: number
+  /** Wait without a Retry-After header: fallbackMs × 2^retry, capped at maxWaitMs. Defaults to 5 s. */
+  readonly fallbackMs?: number
+  readonly sleep?: (ms: number) => Promise<void>
 }
 
 export interface EgressReport {
@@ -34,6 +49,8 @@ export interface EgressReport {
   readonly rateLimit: RateLimitKind | null
   readonly budgetBlocked?: boolean
   readonly retryAfterSeconds?: number
+  /** Upstream 429s the gateway retried itself; `forwarded` counts them too. */
+  readonly rateLimitRetries: number
   /** Raw bodies, kept in memory only in audit mode (loopback), for preflight capture. */
   readonly captured: readonly string[]
 }
@@ -49,17 +66,24 @@ const LOOPBACK = /^http:\/\/127\.0\.0\.1:\d+\/v1$/
 export class EgressAuditModeError extends Error {}
 
 export class EgressProxy {
-  readonly #options: Required<Omit<EgressOptions, 'rules'>> & { rules: readonly EgressRule[] }
+  readonly #options: Required<Omit<EgressOptions, 'rules' | 'rateLimitRetry'>> & { rules: readonly EgressRule[] }
   #server: Server | undefined
   #busy = false
   #lastFinished = -Infinity
   #scope: EgressScope | null = null
-  #report: { forwarded: number, blocked: number, timing: EgressTiming, violations: Violation[], rateLimit: RateLimitKind | null, budgetBlocked?: boolean, retryAfterSeconds?: number, captured: string[] } | null = null
+  #report: { forwarded: number, blocked: number, timing: EgressTiming, violations: Violation[], rateLimit: RateLimitKind | null, budgetBlocked?: boolean, retryAfterSeconds?: number, rateLimitRetries: number, captured: string[] } | null = null
+  readonly #retry: Required<RateLimitRetryOptions>
 
   constructor(options: EgressOptions) {
     const mode = options.mode ?? 'enforce'
     if (mode === 'audit' && !LOOPBACK.test(options.upstream)) throw new EgressAuditModeError('audit mode requires a loopback upstream')
-    this.#options = { ...options, mode, minGapMs: options.minGapMs ?? 0, rules: options.rules ?? EGRESS_RULES }
+    const { rateLimitRetry, ...rest } = options
+    this.#options = { ...rest, mode, minGapMs: options.minGapMs ?? 0, rules: options.rules ?? EGRESS_RULES }
+    const retry = { maxRetries: 2, maxWaitMs: 60_000, fallbackMs: 5_000, ...rateLimitRetry }
+    for (const value of [retry.maxRetries, retry.maxWaitMs, retry.fallbackMs]) {
+      if (!Number.isSafeInteger(value) || value < 0) throw new Error('egress: invalid rate-limit retry option')
+    }
+    this.#retry = { ...retry, sleep: rateLimitRetry?.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms))) }
   }
 
   get url(): string {
@@ -85,7 +109,7 @@ export class EgressProxy {
   async within<T>(scope: EgressScope, work: () => Promise<T>): Promise<{ result: PromiseSettledResult<T>, report: EgressReport }> {
     if (this.#scope !== null) throw new Error('egress: one evaluation at a time')
     this.#scope = scope
-    this.#report = { forwarded: 0, blocked: 0, timing: { gapWaitMs: 0, providerMs: 0, requests: 0 }, violations: [], rateLimit: null, captured: [] }
+    this.#report = { forwarded: 0, blocked: 0, timing: { gapWaitMs: 0, providerMs: 0, requests: 0 }, violations: [], rateLimit: null, rateLimitRetries: 0, captured: [] }
     try {
       const result = await work().then(value => ({ status: 'fulfilled', value }) as const, reason => ({ status: 'rejected', reason }) as const)
       return { result, report: structuredClone(this.#report) }
@@ -148,53 +172,73 @@ export class EgressProxy {
         await new Promise(resolve => setTimeout(resolve, Math.ceil(wait)))
       }
       if (scope !== this.#scope || report !== this.#report || res.destroyed) { res.end(); return }
-      await this.#forward(raw, row, res, settle, readyAt)
+      await this.#forward(raw, row, res, settle, readyAt, () => scope === this.#scope && report === this.#report && !res.destroyed)
     } finally { this.#lastFinished = performance.now(); this.#busy = false }
   }
 
-  async #forward(raw: string, row: Record<string, unknown>, res: import('node:http').ServerResponse, settle: ((total?: number, status?: number) => void) | null, readyAt: number): Promise<void> {
+  async #forward(raw: string, row: Record<string, unknown>, res: import('node:http').ServerResponse, settle: ((total?: number, status?: number) => void) | null, readyAt: number, current: () => boolean): Promise<void> {
     const report = this.#report
-    const sentAt = performance.now()
-    const gapWaitMs = sentAt - readyAt
-    if (report) { report.timing.requests++; report.timing.gapWaitMs += gapWaitMs }
-    let upstream: Response
-    try {
-      upstream = await fetch(this.#options.upstream + '/chat/completions', { method: 'POST', body: raw, redirect: 'error',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + this.#options.key } })
-    } catch {
-      this.#log({ ...row, decision: 'forwarded', upstream: 'unreachable', gapWaitMs, ttfbMs: null, streamMs: null })
-      res.writeHead(502, { 'Content-Type': 'application/json' }); res.end('{}'); return
-    }
-    const firstByteAt = performance.now()
-    const ttfbMs = firstByteAt - sentAt
-    if (report) report.forwarded++
-    let rateLimit: RateLimitKind | undefined
-    let streamMs: number | null = null
-    try {
-      if (upstream.status === 429) {
-        const body = await upstream.text()
-        rateLimit = classifyRateLimit(body, Object.fromEntries(upstream.headers.entries()))
-        const retry = retryAfterSeconds(upstream.headers.get('retry-after'))
-        if (report) {
-          report.rateLimit = rateLimit
-          if (retry !== undefined) report.retryAfterSeconds = retry
-        }
-        settle?.(undefined, 429)
-        res.writeHead(429, { 'Content-Type': 'application/json' })
-        if (body) res.write(body)
-      } else {
-        res.writeHead(upstream.status, { 'Content-Type': upstream.headers.get('content-type') ?? 'text/event-stream' })
-        const usage = settle && upstream.ok && upstream.headers.get('content-type')?.startsWith('text/event-stream')
-          ? generationUsage() : null
-        if (upstream.body) for await (const chunk of upstream.body) { usage?.push(chunk); res.write(chunk) }
-        if (settle) settle(usage?.finish(), upstream.status)
+    for (let attempt = 1; ; attempt++) {
+      const sentAt = performance.now()
+      const gapWaitMs = sentAt - readyAt
+      if (report) { report.timing.requests++; report.timing.gapWaitMs += gapWaitMs }
+      let upstream: Response
+      try {
+        upstream = await fetch(this.#options.upstream + '/chat/completions', { method: 'POST', body: raw, redirect: 'error',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + this.#options.key } })
+      } catch {
+        this.#log({ ...row, attempt, decision: 'forwarded', upstream: 'unreachable', gapWaitMs, ttfbMs: null, streamMs: null })
+        res.writeHead(502, { 'Content-Type': 'application/json' }); res.end('{}'); return
       }
-      const endAt = performance.now()
-      streamMs = endAt - firstByteAt
-    } finally {
-      if (report) report.timing.providerMs += ttfbMs + (streamMs ?? 0)
-      this.#log({ ...row, decision: 'forwarded', status: upstream.status, rateLimit, gapWaitMs, ttfbMs, streamMs })
+      const firstByteAt = performance.now()
+      const ttfbMs = firstByteAt - sentAt
+      if (report) report.forwarded++
+      let rateLimit: RateLimitKind | undefined
+      let streamMs: number | null = null
+      let waitMs: number | undefined
+      try {
+        if (upstream.status === 429) {
+          const body = await upstream.text()
+          rateLimit = classifyRateLimit(body, Object.fromEntries(upstream.headers.entries()))
+          const retry = retryAfterSeconds(upstream.headers.get('retry-after'))
+          waitMs = this.#retryWait(rateLimit, retry, attempt - 1)
+          if (waitMs === undefined) {
+            if (report) {
+              report.rateLimit = rateLimit
+              if (retry !== undefined) report.retryAfterSeconds = retry
+            }
+            settle?.(undefined, 429)
+            res.writeHead(429, { 'Content-Type': 'application/json' })
+            if (body) res.write(body)
+          } else if (report) report.rateLimitRetries++
+        } else {
+          res.writeHead(upstream.status, { 'Content-Type': upstream.headers.get('content-type') ?? 'text/event-stream' })
+          const usage = settle && upstream.ok && upstream.headers.get('content-type')?.startsWith('text/event-stream')
+            ? generationUsage() : null
+          if (upstream.body) for await (const chunk of upstream.body) { usage?.push(chunk); res.write(chunk) }
+          if (settle) settle(usage?.finish(), upstream.status)
+        }
+        const endAt = performance.now()
+        streamMs = endAt - firstByteAt
+      } finally {
+        if (report) report.timing.providerMs += ttfbMs + (streamMs ?? 0)
+        this.#log({ ...row, attempt, decision: 'forwarded', status: upstream.status, rateLimit, gapWaitMs, ttfbMs, streamMs,
+          ...(waitMs === undefined ? {} : { retryInMs: waitMs }) })
+      }
+      if (waitMs === undefined) break
+      // Nothing was written to the harness yet: wait, then resend the same request if its evaluation is still open.
+      await this.#retry.sleep(Math.max(waitMs, this.#options.minGapMs))
+      if (!current()) { res.end(); return }
+      readyAt = performance.now()
     }
     res.end()
+  }
+
+  /** Milliseconds to wait before retrying a 429 here, or undefined to pass it to the harness. */
+  #retryWait(kind: RateLimitKind, retryAfter: number | undefined, retries: number): number | undefined {
+    const { maxRetries, maxWaitMs, fallbackMs } = this.#retry
+    if (kind === 'daily' || retries >= maxRetries) return undefined
+    const wait = retryAfter !== undefined ? retryAfter * 1000 : Math.min(fallbackMs * 2 ** retries, maxWaitMs)
+    return wait <= maxWaitMs ? wait : undefined
   }
 }

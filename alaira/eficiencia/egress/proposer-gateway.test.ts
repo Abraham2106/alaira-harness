@@ -70,7 +70,7 @@ test('relays a draft to the pinned upstream with its key and logs only metadata'
   const proxy = await gateway(t, upstream.url)
   const result = await requestDraft({ ...draftRequest(), endpoint: proxy.url })
 
-  assert.deepEqual(result, { text: '{"patches":[]}', reportedModel: model, inputTokens: 3, outputTokens: 2 })
+  assert.deepEqual(result, { text: '{"patches":[]}', reportedModel: model, inputTokens: 3, outputTokens: 2, rateLimitedAttempts: 0 })
   const raw = JSON.stringify(payload)
   assert.deepEqual(upstream.seen, [{ url: '/v1/chat/completions', authorization: 'Bearer ' + key, body: raw }])
   const [{ at, ...row }] = proxy.rows()
@@ -138,7 +138,7 @@ test('the rehearsal stand-in returns a non-streaming draft through the gateway',
   const proxy = await gateway(t, standIn.url)
 
   const result = await requestDraft({ ...draftRequest(), endpoint: proxy.url })
-  assert.deepEqual(result, { text: '{"patches":[]}', reportedModel: model, inputTokens: 1, outputTokens: 1 })
+  assert.deepEqual(result, { text: '{"patches":[]}', reportedModel: model, inputTokens: 1, outputTokens: 1, rateLimitedAttempts: 0 })
 })
 
 test('the rehearsal stand-in can propose a single audited prompt patch through the gateway', async t => {
@@ -185,4 +185,28 @@ test('allows only configured temperature and scheduled campaign seeds', async t 
   assert.equal((await post(unseeded.url, JSON.stringify(body))).status, 403)
   await requestDraft({ ...draftRequest(), endpoint: unseeded.url, temperature })
   assert.deepEqual(JSON.parse(upstream.seen[1]!.body), { ...payload, temperature })
+})
+
+test('a proposer 429 retried by the client is forwarded and logged once per attempt (MOCK)', async t => {
+  const seen: string[] = []
+  const server = createServer(async (req, res) => {
+    const chunks: Buffer[] = []
+    for await (const chunk of req) chunks.push(chunk)
+    seen.push(Buffer.concat(chunks).toString())
+    if (seen.length === 1) res.writeHead(429, { 'Content-Type': 'application/json', 'Retry-After': '5' }).end('{"error":{"code":429}}')
+    else res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(draft))
+  })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => new Promise<void>(resolve => { server.close(() => resolve()); server.closeAllConnections() }))
+  const address = server.address()
+  assert.ok(address && typeof address !== 'string')
+  const proxy = await gateway(t, 'http://127.0.0.1:' + address.port + '/v1')
+  const waits: number[] = []
+  const result = await requestDraft({ ...draftRequest(), endpoint: proxy.url, sleep: async ms => { waits.push(ms) } })
+  assert.equal(result.rateLimitedAttempts, 1)
+  assert.deepEqual(waits, [5_000])
+  assert.equal(seen.length, 2)
+  assert.equal(seen[0], seen[1])
+  assert.deepEqual(proxy.rows().map(row => [row.decision, row.status]), [['allowed', 429], ['allowed', 200]])
 })

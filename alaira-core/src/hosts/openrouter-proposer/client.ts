@@ -1,8 +1,15 @@
 import { Buffer } from 'node:buffer'
+import { setTimeout as delay } from 'node:timers/promises'
 
 const ENDPOINT = 'https://openrouter.ai/api/v1'
 const REQUEST_TIMEOUT_MS = 120_000
 const MAX_RESPONSE_BYTES = 256 * 1024
+/** A 429 is resent at most this many times. Each attempt is one model call that generated nothing. */
+const MAX_RATE_LIMIT_RETRIES = 2
+/** A longer Retry-After is honoured by failing now rather than retrying early. */
+const MAX_RATE_LIMIT_WAIT_MS = 60_000
+/** Without Retry-After: 5 s, then 10 s. */
+const FALLBACK_WAIT_MS = 5_000
 
 export interface DraftRequest {
   readonly model: string
@@ -13,6 +20,8 @@ export interface DraftRequest {
   readonly maxTokens: number
   readonly temperature?: number
   readonly seed?: number
+  /** Replaces the abortable timer used between 429 retries (tests). */
+  readonly sleep?: (ms: number, signal: AbortSignal) => Promise<void>
 }
 
 export interface DraftResponse {
@@ -20,6 +29,8 @@ export interface DraftResponse {
   readonly inputTokens: number
   readonly outputTokens: number
   readonly reportedModel?: string
+  /** HTTP 429 responses retried before this draft; each was a model call without tokens. */
+  readonly rateLimitedAttempts: number
 }
 
 export interface ObservedCost {
@@ -54,10 +65,17 @@ function observedUsage(value: unknown): { readonly inputTokens: number; readonly
   return { inputTokens: value.prompt_tokens, outputTokens: value.completion_tokens }
 }
 
-function costForUsage(usage: { readonly inputTokens: number; readonly outputTokens: number } | undefined): ObservedCost {
+function costForSingleUsage(usage: { readonly inputTokens: number; readonly outputTokens: number } | undefined): ObservedCost {
   return usage === undefined
     ? { unit: 'tokens', total: 0, modelCalls: 1, complete: false }
     : { unit: 'tokens', total: usage.inputTokens + usage.outputTokens, modelCalls: 1, complete: true }
+}
+
+/** Delta-seconds or HTTP-date Retry-After, in milliseconds. */
+export function retryAfterMs(header: string | null, now = Date.now()): number | undefined {
+  if (header === null) return undefined
+  const ms = /^\d+$/.test(header) ? Number(header) * 1000 : Date.parse(header) - now
+  return Number.isSafeInteger(Math.ceil(ms)) && ms >= 0 ? Math.ceil(ms) : undefined
 }
 
 async function readBoundedJson(response: Response): Promise<unknown> {
@@ -96,10 +114,24 @@ export async function requestDraft(input: DraftRequest): Promise<DraftResponse> 
     throw new OpenRouterDraftError('OpenRouter request was cancelled', { unit: 'tokens', total: 0, modelCalls: 0, complete: true })
   }
 
+  for (let retries = 0; ; retries++) {
+    const failed: ObservedCost = { unit: 'tokens', total: 0, modelCalls: retries + 1, complete: false }
+    const response = await send(input, failed)
+    if (response.status !== 429) return { ...await finish(response, failed), rateLimitedAttempts: retries }
+    const header = retryAfterMs(response.headers.get('retry-after'))
+    await response.body?.cancel().catch(() => {})
+    const wait = header ?? FALLBACK_WAIT_MS * 2 ** retries
+    if (retries >= MAX_RATE_LIMIT_RETRIES || wait > MAX_RATE_LIMIT_WAIT_MS) throw new OpenRouterDraftError('OpenRouter HTTP 429', failed)
+    try { await (input.sleep ?? ((ms, signal) => delay(ms, undefined, { signal })))(wait, input.signal) }
+    catch { throw new OpenRouterDraftError('OpenRouter request was cancelled', failed) }
+    if (input.signal.aborted) throw new OpenRouterDraftError('OpenRouter request was cancelled', failed)
+  }
+}
+
+async function send(input: DraftRequest, failed: ObservedCost): Promise<Response> {
   const signal = AbortSignal.any([input.signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)])
-  let response: Response
   try {
-    response = await fetch((input.endpoint ?? ENDPOINT).replace(/\/$/, '') + '/chat/completions', {
+    return await fetch((input.endpoint ?? ENDPOINT).replace(/\/$/, '') + '/chat/completions', {
       method: 'POST',
       redirect: 'error',
       signal,
@@ -117,15 +149,28 @@ export async function requestDraft(input: DraftRequest): Promise<DraftResponse> 
       }),
     })
   } catch {
-    throw new OpenRouterDraftError('OpenRouter request failed')
+    throw new OpenRouterDraftError('OpenRouter request failed', failed)
   }
+}
 
+/** Earlier 429 attempts add model calls but no tokens to every cost below. */
+async function finish(response: Response, failed: ObservedCost): Promise<Omit<DraftResponse, 'rateLimitedAttempts'>> {
+  const earlier = failed.modelCalls - 1
+  const costForUsage = (usage: { readonly inputTokens: number; readonly outputTokens: number } | undefined): ObservedCost => {
+    const cost = costForSingleUsage(usage)
+    return { ...cost, modelCalls: cost.modelCalls + earlier }
+  }
   if (!response.ok) {
     await response.body?.cancel().catch(() => {})
-    throw new OpenRouterDraftError(`OpenRouter HTTP ${response.status}`)
+    throw new OpenRouterDraftError(`OpenRouter HTTP ${response.status}`, failed)
   }
 
-  const reply = await readBoundedJson(response)
+  let reply: unknown
+  try { reply = await readBoundedJson(response) }
+  catch (error) {
+    if (error instanceof OpenRouterDraftError) throw new OpenRouterDraftError(error.message, failed)
+    throw error
+  }
   const usage = isRecord(reply) ? observedUsage(reply.usage) : undefined
   const choices = isRecord(reply) && Array.isArray(reply.choices) ? reply.choices : undefined
   const choice = choices?.length === 1 ? choices[0] : undefined

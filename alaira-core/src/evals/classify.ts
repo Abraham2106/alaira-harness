@@ -1,4 +1,5 @@
 import type { TaskResult } from '../tasks/types.ts'
+import type { FinalAnswerSummary, TurnClosureEvidence } from '../tasks/ports.ts'
 import type { ExecutionOutcome } from './types.ts'
 
 export interface Classification {
@@ -25,6 +26,37 @@ export function classifyInvalidJsonAnswer(result: TaskResult): 'invalid-answer' 
   if (result.checks.length !== 1 || check?.id !== 'json.parse' || check.status !== 'error') return
   const { outcome, reason } = classifyResult(result)
   if (outcome === 'fail' && reason === 'invalid-answer') return reason
+}
+
+/** Characters of the final answer kept for a held-in failure summary. */
+export const FINAL_ANSWER_HEAD_CHARS = 120
+
+/** Bounded shape of a text answer: its first characters plus whether it opens like JSON or a fence. */
+export function summarizeFinalAnswer(text: string): FinalAnswerSummary {
+  const trimmed = text.trimStart()
+  return Object.freeze({
+    head: Array.from(trimmed).slice(0, FINAL_ANSWER_HEAD_CHARS).join(''),
+    length: text.length,
+    startsWithBrace: trimmed.startsWith('{'),
+    fenced: trimmed.startsWith('```'),
+  })
+}
+
+/**
+ * Distinguish an invalid JSON answer that ended the turn as plain prose: the last generation stopped
+ * without requesting tools and the answer neither opens with a brace nor a fence. The host ended the
+ * turn because the message had no tool calls, so the agent's closing narration became the artifact.
+ */
+export function classifyClosureFailure(
+  invalid: 'invalid-answer' | undefined,
+  closure: TurnClosureEvidence | undefined,
+  answer: FinalAnswerSummary | undefined,
+): 'closed-with-progress-text' | undefined {
+  if (invalid !== 'invalid-answer' || closure === undefined || answer === undefined) return
+  const last = closure.lastGeneration
+  if (last.requestedTools !== false || last.finishReason === 'max-tokens') return
+  if (answer.startsWithBrace || answer.fenced) return
+  return 'closed-with-progress-text'
 }
 
 /** Classify a thrown evaluator error. Only timeout errors in the cause chain are task failures. */

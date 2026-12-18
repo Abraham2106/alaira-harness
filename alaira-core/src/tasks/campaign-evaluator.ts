@@ -1,9 +1,9 @@
 /** Campaign metrics with driver pinning, visibility projections and ledger-ready aggregates. */
 import { createHash } from 'node:crypto'
 import { deepFreeze } from '../util.ts'
-import { classifyInvalidJsonAnswer } from '../evals/classify.ts'
+import { classifyClosureFailure, classifyInvalidJsonAnswer } from '../evals/classify.ts'
 import type { EvidenceStore } from '../stores/evidence-store.ts'
-import { isCampaignTaskConcurrency, isCostBearingError, type AuditReaderPort, type AuditRecordPort, type EvaluationAuthorityPort, type EvaluationRequestPort, type ModelDriverPort, type ModelTokenCost, type TaskEvaluationDiagnosticsContext, type TaskEvaluationResultPort, type TaskEvaluatorPort, type TaskPolicyAudit } from './ports.ts'
+import { isCampaignTaskConcurrency, isCostBearingError, type AuditReaderPort, type AuditRecordPort, type EvaluationAuthorityPort, type EvaluationRequestPort, type ModelDriverPort, type FinalAnswerSummary, type ModelTokenCost, type TaskEvaluationDiagnosticsContext, type TaskEvaluationResultPort, type TaskEvaluatorPort, type TaskPolicyAudit } from './ports.ts'
 import { isCompleteModelTokenCost } from './model-token-cost.ts'
 import { hashValue, isRecord, stableStringify } from './canonical.ts'
 import { CampaignSuiteError, matchesCampaignModelIdentity, normalizeCampaignModelIdentity, type CampaignModelIdentity } from './model-identity.ts'
@@ -48,6 +48,10 @@ export interface HeldInFailureTrace {
   readonly repetition: number
   readonly status: TaskStatus
   readonly reason?: 'invalid-answer'
+  /** Distinct closure mode of an invalid answer, for example the turn ended on progress narration. */
+  readonly closureFailure?: 'closed-with-progress-text'
+  /** Bounded held-in answer shape; present only with an invalid answer reason. */
+  readonly answer?: FinalAnswerSummary
   readonly detail: string | null
   readonly checks: readonly { readonly id: string; readonly status: CheckStatus; readonly detail: string | null }[]
 }
@@ -216,6 +220,8 @@ function failureTrace(
   status: TaskStatus,
   reason: 'invalid-answer' | undefined,
   taskInstruction?: string,
+  closureFailure?: 'closed-with-progress-text',
+  answer?: FinalAnswerSummary,
 ): HeldInFailureTrace | null {
   if (status !== 'fail' && status !== 'error') return null
   return Object.freeze({
@@ -224,6 +230,8 @@ function failureTrace(
     repetition,
     status,
     ...(reason === undefined ? {} : { reason }),
+    ...(reason === undefined || closureFailure === undefined ? {} : { closureFailure }),
+    ...(reason === undefined || answer === undefined ? {} : { answer: Object.freeze({ ...answer }) }),
     detail: verification.detail,
     checks: Object.freeze(verification.checks.map(check => Object.freeze({
       id: check.id,
@@ -672,13 +680,16 @@ export class CampaignEvaluator {
           const invalidReason = completed && definition.manifest.modality === 'text' ? classifyInvalidJsonAnswer(raw) : undefined
           const reason = this.options.outcomeProtocol === 'v2' ? invalidReason : undefined
           const status = reason === undefined ? raw.status : 'fail'
-          const invalidAnswer = evidence && reason !== undefined ? { reason, rawVerification: structuredClone(raw) } : undefined
+          const closureFailure = classifyClosureFailure(reason, observed.closure, observed.finalAnswer)
+          const invalidAnswer = evidence && reason !== undefined ? { reason, rawVerification: structuredClone(raw),
+            ...(closureFailure === undefined ? {} : { closureFailure }) } : undefined
           const policy = this.options.requireTaskPolicyAudit ? readTaskPolicyAudit(observed.policyAudit) : undefined
           const usage = observed.usage === undefined ? undefined : Object.freeze({
             inputTokens: observed.usage.inputTokens, outputTokens: observed.usage.outputTokens,
           })
           const trace = name === 'heldIn'
-            ? failureTrace(ref, repetition, raw, status, reason, definition.manifest.input.instructions) : null
+            ? failureTrace(ref, repetition, raw, status, reason, definition.manifest.input.instructions, closureFailure,
+              observed.finalAnswer) : null
           assertDriverPinned(pinned, driver)
           await assertCampaignModelIdentityPinned(nativeModelIdentity, driver, request.provider, request.model, authority.signal)
           this.assertEvaluatorPinned(evaluatorFingerprint)

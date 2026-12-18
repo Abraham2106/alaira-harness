@@ -125,7 +125,7 @@ function runConfig(dir: string) {
   })
 }
 
-it('binds outcome protocol to the run manifest and retains the raw parse error in v2 evidence', async () => {
+it('defaults new campaigns to outcome protocol v2, keeps recorded v1 on resume, and retains the raw parse error in v2 evidence', async () => {
   const fixture = new ScriptedTaskEvaluator({ label: 'outcome-protocol', respond: () => ({ text: 'A final prose note' }) })
   const evaluator: NonNullable<CampaignRunSeams['evaluator']> = {
     fingerprint: () => fixture.fingerprint(),
@@ -140,8 +140,9 @@ it('binds outcome protocol to the run manifest and retains the raw parse error i
   const v1Dir = temp()
   const v2Dir = temp()
   expect(() => prepare(v1Dir, 'v3')).toThrow('run.outcomeProtocol')
-  const v1 = await runCampaignFromConfig(prepare(v1Dir), { evaluator })
-  const v2 = await runCampaignFromConfig(prepare(v2Dir, 'v2'), { evaluator })
+  // Explicit v1 is still honoured; omission selects v2 for a new campaign.
+  const v1 = await runCampaignFromConfig(prepare(v1Dir, 'v1'), { evaluator })
+  const v2 = await runCampaignFromConfig(prepare(v2Dir), { evaluator })
   const v1Manifest = await readRunManifest(join(v1.campaignDir, 'manifest.json'))
   const v2Manifest = await readRunManifest(join(v2.campaignDir, 'manifest.json'))
   expect(v1Manifest?.plan.outcomeProtocol).toBeUndefined()
@@ -151,6 +152,18 @@ it('binds outcome protocol to the run manifest and retains the raw parse error i
   expect(v1Manifest?.evaluator.fingerprint).not.toBe(v2Manifest?.evaluator.fingerprint)
   await expect(runCampaignFromConfig(prepare(v1Dir, 'v2'), { evaluator })).rejects.toThrow('outcome protocol changed')
   await expect(runCampaignFromConfig(prepare(v2Dir, 'v1'), { evaluator })).rejects.toThrow('outcome protocol changed')
+  // A journal recorded under v1 (manifest without the field) resumes as v1 when the config omits it.
+  await runCampaignFromConfig(prepare(v1Dir), { evaluator })
+  expect((await readRunManifest(join(v1.campaignDir, 'manifest.json')))?.plan.outcomeProtocol).toBeUndefined()
+  const v1Evidence = new CampaignEvidenceStore(join(v1.campaignDir, 'evidence.sqlite'))
+  try {
+    const v1Events = parseEventLog(readFileSync(v1.eventsPath, 'utf8'))
+    const v1EvaluationId = v1Events.find(event => event.attributes.step === 'evaluate')?.evaluationId
+    if (typeof v1EvaluationId !== 'string') throw new Error('Missing v1 baseline evaluation ID')
+    const v1Rows = v1Evidence.read(v1EvaluationId)
+    expect(v1Rows.length).toBeGreaterThan(0)
+    for (const row of v1Rows) expect(row.status).toBe('error')
+  } finally { v1Evidence.close() }
 
   const events = parseEventLog(readFileSync(v2.eventsPath, 'utf8'))
   const evaluation = events.find(event => event.attributes.step === 'evaluate')

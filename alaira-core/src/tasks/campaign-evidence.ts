@@ -60,6 +60,7 @@ const nullableString = s.custom((value): value is string | null => value === nul
 const taskMetric = s.strictObject({ name: s.string(), unit: s.enum(['ratio', 'count', 'bytes', 'milliseconds']) })
 const invalidAnswerSchema = s.strictObject({
   reason: s.literal('invalid-answer'),
+  closureFailure: s.literal('closed-with-progress-text').optional(),
   rawVerification: s.strictObject({
     taskId: s.string().regex(identifier),
     taskVersion: s.string().regex(identifier),

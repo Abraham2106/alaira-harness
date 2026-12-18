@@ -1,5 +1,7 @@
 # Arquitectura de Alaira: diagnóstico y base de diseño
 
+> **Histórico:** retrata un estado anterior. El estado actual está en [PLAN.md](PLAN.md).
+
 Fecha: 2026-12-07. Rama `rsi-agent-v1`. Objetivo: llegar al perfil mínimo (`routing-minimalist.md`) sobre una base que no se convierta en un tar pit.
 
 ## 1. Qué es cada cosa

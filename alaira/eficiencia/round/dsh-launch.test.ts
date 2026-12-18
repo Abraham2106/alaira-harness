@@ -158,3 +158,34 @@ for (const revision of ['v1', 'v2'] as const) {
     })
   })
 }
+
+test('toolOutputCap adds the read-cap overlay after no-shell and before host extras; off by default', async () => {
+  const route = join(root, 'cap', 'route.yml')
+  const extra = join(root, 'cap', 'context.yml')
+  const input = { root, routePatch: route, extraPatches: [extra], env: {}, workRoot: join(root, 'cap', 'work'),
+    timeouts: { initializeMs: 1, requestMs: 1 }, turnTimeoutMs: undefined, bridge: 'v2' as const, revision: 'cap-v2' }
+  const noShell = join(root, 'alaira-core/hosts-patches/evaluation-no-shell.cordis.patch.yml')
+  const cap = join(root, 'alaira-core/hosts-patches/evaluation-tool-output.cordis.patch.yml')
+  const sdk = join(root, 'apps/cli/src/sdk-source.cordis.patch.yml')
+  assert.deepEqual(auditedDshOptions(input).launch.patches, [sdk, route, noShell, extra])
+  assert.deepEqual(auditedDshOptions({ ...input, toolOutputCap: false }).launch.patches, [sdk, route, noShell, extra])
+  assert.deepEqual(auditedDshOptions({ ...input, toolOutputCap: true }).launch.patches, [sdk, route, noShell, cap, extra])
+})
+
+test('the read-cap overlay targets the dsh-base tool-fs row and validates against its real Config', async () => {
+  const { readFileSync } = await import('node:fs')
+  const { fileURLToPath } = await import('node:url')
+  const repo = fileURLToPath(new URL('../../../', import.meta.url))
+  const { parse } = await import(pathToFileURL(join(repo, 'packages/boot/plugin-manager/node_modules/yaml/dist/index.js')).href)
+  const { Config } = await import(pathToFileURL(join(repo, 'packages/fs/tool-fs/src/index.ts')).href)
+  const rows = parse(readFileSync(join(repo, 'alaira-core/hosts-patches/evaluation-tool-output.cordis.patch.yml'), 'utf8'))
+  assert.deepEqual(rows, [{ id: 'tool-fs', config: { readMaxBytes: 16384 } }])
+  // A patch config replaces the whole row config: dsh-base must not configure tool-fs, or this overlay would drop it.
+  const base = parse(readFileSync(join(repo, 'packages/bundle/base/cordis.patch.yml'), 'utf8')) as unknown
+  const baseRows = JSON.stringify(base)
+  assert.match(baseRows, /"id":"tool-fs","name":"@deepseek-ai\/dsh-tool-fs"\}/)
+  const resolved = Config(rows[0].config)
+  assert.equal(resolved.readMaxBytes, 16384)
+  assert.equal(resolved.readLimit, 2000)
+  assert.equal(resolved.read, true)
+})

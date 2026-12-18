@@ -1,0 +1,10 @@
+# Evaluation overlay (opt-in, same bytes for base and candidate): cap one `read` result at 16 KiB instead of DSH's
+# 50 KiB default. A capped read ends with "(Output capped. Showing lines a-b. Use offset=b+1 to continue.)", so the
+# model recovers the rest with read offset/limit on a workspace-relative path, which the locked bridge allows and the
+# egress provenance check accepts. Tool schemas are unchanged (the read description does not name the byte cap).
+# grep and glob are not capped here: lowering grepMaxMatches rewrites the grep tool description, and spill-policy
+# previews (head, "[...]", tail, host spill path) fail the egress provenance check and leak a host path.
+# A patch config replaces the row's whole config; tool-fs has none in dsh-base, so this is the only key.
+- id: tool-fs
+  config:
+    readMaxBytes: 16384

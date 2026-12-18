@@ -5,7 +5,8 @@
  *   1. capture: DSH against the loopback stand-in, proxy in audit mode, to pin this evaluation's request shape;
  *   2. live: DSH against the enforced proxy, which alone holds the real key and forwards to the provider.
  * Both DSH evaluators reach only loopback routes with a dummy key, so there is no direct path to a provider.
- * Only a transient limit on the first request allows up to three retries. Daily and exhausted limits,
+ * The gateway itself retries a transient 429 up to twice before DSH sees it (see EgressProxy). If it persists, only a
+ * transient limit on the first request allows up to three retries of the evaluation. Daily and exhausted limits,
  * and refused requests, surface as egress errors. A completed live result can carry a closure write diagnostic.
  * Not declared concurrency-isolated: the proxy authorizes one evaluation at a time, so the campaign runs serially.
  */
@@ -183,8 +184,9 @@ export class GuardedTaskEvaluator<O = unknown> {
         if (result.status === 'rejected') throw result.reason
         return closureWriteFailures === 0 ? result.value : { ...result.value, diagnostics: { closureWriteFailures } }
       }
-      // forwarded includes the 429. Restarting the task would replay earlier turns.
-      const started = report.forwarded > 1
+      // forwarded includes the 429 and the gateway's own retries of it. A distinct earlier request means the task
+      // has started: restarting it would replay earlier turns.
+      const started = report.forwarded - report.rateLimitRetries > 1
       if (started || rateLimit === 'daily' || retries === MAX_LIVE_RETRIES) {
         throw new EgressRateLimitedError(rateLimit, retryAfterSeconds, result.status === 'rejected' ? result.reason : undefined, attempt?.cost, started)
       }

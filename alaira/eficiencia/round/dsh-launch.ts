@@ -14,11 +14,14 @@ interface AuditedDshInput {
   readonly bridge: 'v1' | 'v2'
   readonly revision: string
   readonly maxRecords?: number
+  /** Add `evaluation-tool-output.cordis.patch.yml` (read results capped at 16 KiB). Off by default: it enters the
+   * evaluator fingerprint, so turning it on separates new results from earlier campaigns and replay journals. */
+  readonly toolOutputCap?: boolean
 }
 
 export function auditedDshOptions(input: AuditedDshInput): DshSdkEvaluatorOptions {
   const { root, routePatch, extraPatches = [], env, workRoot, timeouts, turnTimeoutMs, replayJournal,
-    bridge, revision, maxRecords = 10_000 } = input
+    bridge, revision, maxRecords = 10_000, toolOutputCap = false } = input
   return {
     launch: {
       nodePath: process.execPath,
@@ -28,6 +31,7 @@ export function auditedDshOptions(input: AuditedDshInput): DshSdkEvaluatorOption
         join(root, 'apps/cli/src/sdk-source.cordis.patch.yml'),
         routePatch,
         join(root, 'alaira-core/hosts-patches/evaluation-no-shell.cordis.patch.yml'),
+        ...(toolOutputCap ? [join(root, 'alaira-core/hosts-patches/evaluation-tool-output.cordis.patch.yml')] : []),
         ...extraPatches,
       ],
       env: { ...env, TSX_TSCONFIG_PATH: join(root, 'apps/cli/tsconfig.json') },
