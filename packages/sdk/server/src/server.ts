@@ -125,7 +125,17 @@ function promptTimeZone(requested: string | undefined): string | undefined {
 export interface SdkEvaluationPolicy {
   /** Admit the actual Agent before evaluation input enters its inbox. */
   admit(agent: Agent): Promise<{
-    readAudit(): Promise<{ state: 'reconciled' | 'incomplete'; violations: number; completedModelStreams: number; settledTools: number } | undefined>
+    /**
+     * `budgetStopped` reports that the policy itself cancelled the evaluation before dispatching a model request past
+     * its input-token budget; only then does a hook-cancelled turn count as an audited terminal.
+     */
+    readAudit(): Promise<{
+      state: 'reconciled' | 'incomplete'
+      violations: number
+      completedModelStreams: number
+      settledTools: number
+      budgetStopped?: true
+    } | undefined>
     revoke(): void
   }>
 }
@@ -184,7 +194,8 @@ export class HarnessSdkJsonRpcServer {
     modelResults: number
     toolResults: number
     modelAttempts: number
-    terminal: 'none' | 'completed' | 'failed'
+    /** `hook-cancelled`: the first terminal was a cancellation by a host hook, such as the policy's token budget. */
+    terminal: 'none' | 'completed' | 'hook-cancelled' | 'failed'
   } | undefined
   private readonly userQuestions: SdkUserQuestionBridge
   private readonly initialization = Promise.withResolvers<void>()
@@ -254,7 +265,10 @@ export class HarnessSdkJsonRpcServer {
         if (evaluation.accepted && event.type === 'assistant/attempt') evaluation.modelAttempts++
         if (evaluation.accepted && event.type === 'tool/result') evaluation.toolResults++
         if (evaluation.accepted && event.type === 'turn/end') {
-          evaluation.terminal = evaluation.terminal === 'none' && event.data.reason.kind === 'completed' ? 'completed' : 'failed'
+          const reason = event.data.reason
+          evaluation.terminal = evaluation.terminal !== 'none' ? 'failed'
+            : reason.kind === 'completed' ? 'completed'
+              : reason.kind === 'aborted' && reason.reason.kind === 'hook' ? 'hook-cancelled' : 'failed'
         }
       }
       if (event.type === 'turn/end' && record?.handle.agent.session === session
@@ -471,8 +485,11 @@ export class HarnessSdkJsonRpcServer {
     const observations = await lease.readAudit()
     this.lifetime.signal.throwIfAborted()
     this.assertLiveAgent(owner, sessionId)
+    // A hook cancellation is a terminal only when the policy confirms it stopped the turn at its budget.
+    const terminal = evaluation.terminal === 'completed'
+      || evaluation.terminal === 'hook-cancelled' && observations?.budgetStopped === true
     return {
-      state: evaluation.terminal === 'completed' && observations?.state === 'reconciled'
+      state: terminal && observations?.state === 'reconciled'
         && evaluation.modelAttempts === 0 && evaluation.modelResults > 0
         && observations.completedModelStreams === evaluation.modelResults && observations.settledTools === evaluation.toolResults
         ? 'complete' : 'incomplete',

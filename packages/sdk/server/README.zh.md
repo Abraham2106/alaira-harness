@@ -73,7 +73,7 @@ Host 与桌面适配器共用 `dsh-commands/builtin` 的定义身份及中英文
 | `startupWaitMs` | `0` | `initialize` 为 Loader 完成加载后才结束的启动工作等待的最长时间（毫秒）；`0` 表示不等待 |
 | `requireEvaluationPolicy` | `false` | 要求受信任的 `sdkEvaluationPolicy` 提供方，用于受限的单轮部署 |
 
-经过审计的部署只接受一条全新的文本提示词，并且只为该会话暴露 `session/audit`。其响应包含覆盖状态和违规数量，而不包含原始事实。不支持的方法、缺失的提供方、缺失的终止状态，或观察到的动作与审计动作不一致，都无法建立覆盖。已交付的 SDK profile 保持不变；必须由单独的受信任组合安装该提供方并强制执行隔离。
+经过审计的部署只接受一条全新的文本提示词，并且只为该会话暴露 `session/audit`。其响应包含覆盖状态和违规数量，而不包含原始事实。不支持的方法、缺失的提供方、缺失的终止状态，或观察到的动作与审计动作不一致，都无法建立覆盖。终止状态必须是已完成的轮次，或是由宿主钩子取消、且提供方在审计快照中以 `budgetStopped: true` 确认的轮次：即其评估策略在派发超出预算的模型请求之前停止了该轮次。其他任何取消以及之后的终止状态都不计入覆盖。已交付的 SDK profile 保持不变；必须由单独的受信任组合安装该提供方并强制执行隔离。
 
 profile 组合拥有每个根 agent 的工具。`input`、`output` 与 `exit` 是仅供测试的运行时传输钩子；生产环境使用进程 stdio 与 `process.exit`。生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-sdk-jsonrpc-server)是每个受支持字段的穷尽式真源。
 

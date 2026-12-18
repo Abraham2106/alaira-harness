@@ -14,6 +14,7 @@ import ToolPolicy from '../../../alaira/tool-policy/src/index.ts'
 import { MockAdapter, textResponse, toolCallResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { JsonRpcLineTransport } from '@deepseek-ai/dsh-sdk-protocol'
 import * as stdio from '../src/index.ts'
+import * as budgetBridge from '../../../../alaira-core/hosts-patches/sdk-workspace-evaluation-policy-v3.mjs'
 
 it.each(['clean', 'denied', 'audit-unavailable', 'owner-disposed'] as const)(
   'reconciles %s through the real SDK AgentLoop and local audit ledger, with a fixture model',
@@ -51,7 +52,7 @@ it.each(['clean', 'denied', 'audit-unavailable', 'owner-disposed'] as const)(
     let disposeOwner: (() => Promise<void>) | undefined
     if (scenario === 'owner-disposed') {
       const create = ctx.agents.create.bind(ctx.agents)
-      vi.spyOn(ctx.agents, 'create').mockImplementation(async options => {
+      vi.spyOn(ctx.agents, 'create').mockImplementation(async (options) => {
         const handle = await create(options)
         disposeOwner = () => handle.dispose()
         return handle
@@ -132,3 +133,64 @@ it.each([
   await expect(client.request('shutdown', {}, AbortSignal.timeout(3000))).resolves.toEqual({})
   expect(await exit.promise).toBe(status)
 })
+
+it.each(['budget-stop', 'unconfirmed-hook-cancel'] as const)(
+  'audits a turn cancelled by a host hook only when the policy confirms its budget stop: %s',
+  async (scenario) => {
+    const ctx = new Context()
+    const path = await mkdtemp(join(tmpdir(), 'alaira-sdk-budget-'))
+    onTestFinished(async () => {
+      await ctx.fiber.dispose()
+      await rm(path, { recursive: true, force: true })
+    })
+    await mountAgentLoopTestDependencies(ctx, { workingDirectory: true })
+    await ctx.plugin(Audit, { path: join(path, 'audit.sqlite'), maxRecords: 100 })
+    await ctx.plugin(Approval, { policy: 'never' })
+    await ctx.plugin(ToolPolicy, { revision: 'sdk-test', classes: { fixture_read: 'read-only' } })
+    await mountAgentLoopTestHarness(ctx)
+    const toolBody = vi.fn(async () => 'fixture-output')
+    ctx.tools.register(defineTool({
+      name: 'fixture_read',
+      description: 'No filesystem access; test the guarded pipeline.',
+      parameters: {},
+      output: { schema: { type: 'string' }, render: (_args, value) => [{ type: 'text', text: value }] },
+      execute: toolBody,
+    }))
+    // Each fixture call reports 10 input tokens; the second call is the one a budget of 5 must never dispatch.
+    const answer = vi.fn(() => textResponse('done'))
+    ctx.llm.registerAdapter(['audit-fixture'], new MockAdapter([toolCallResponse('budget-call', 'fixture_read', {}), answer]))
+    if (scenario === 'budget-stop') {
+      await ctx.plugin(budgetBridge, { inputTokenBudget: 5 })
+    } else {
+      // Same terminal, but the policy did not stop the turn: a foreign hook did.
+      const signal = new AbortController().signal
+      ctx.provide('sdkEvaluationPolicy', {
+        admit: agent => ctx.alairaToolPolicy.admitEvaluation(agent, {
+          actor: brandString<AuditActorId>('sdk-evaluation-fixture'), origin: 'evaluation', signal,
+          alive: () => !signal.aborted, authorize: async () => true,
+        }),
+      })
+      let requests = 0
+      ctx.on('agent/request', async ({ agent, signal: turn }, next) => {
+        if (++requests === 2) {
+          agent.cancel({ kind: 'hook', reason: budgetBridge.TOKEN_BUDGET_STOP })
+          turn.throwIfAborted()
+        }
+        return next()
+      })
+    }
+    const input = new PassThrough(), output = new PassThrough()
+    const client = new JsonRpcLineTransport(output, input)
+    onTestFinished(() => client.close())
+    await ctx.plugin(stdio, { input, output, exit() {}, requireEvaluationPolicy: true })
+    client.start()
+    const request = (method: string, payload: object) => client.request(method, payload, AbortSignal.timeout(3000))
+    await request('initialize', { cwd: path, provider: 'audit-fixture', model: 'fixture' })
+    await request('session/prompt', { sessionId: 'eval', contentBlocks: [{ type: 'text', text: 'fixture content' }] })
+    expect(await request('session/audit', { sessionId: 'eval' })).toEqual(
+      scenario === 'budget-stop' ? { state: 'complete', violations: 0 } : { state: 'incomplete', violations: 0 },
+    )
+    expect(toolBody).toHaveBeenCalledTimes(1)
+    expect(answer).not.toHaveBeenCalled()
+  },
+)
