@@ -85,20 +85,32 @@ it.each(['before dispatch', 'during final audit', 'evaluator drift'] as const)('
   await expect(runner.runCheckpoint(checkpoint.id, driver, req, authority())).rejects.toThrow('already consumed')
 })
 
-it('requires a preregistered rollback policy and refuses reversing the checkpoint pair', async () => {
+it('requires a preregistered rollback policy per check and refuses reversing the checkpoint pair', async () => {
   const { sealedRegressionPolicyDigest, applySealedRegression } = await import('../../src/loop/sealed-regression.ts')
   const { runner, options } = await fixture({ fingerprint: () => 'a'.repeat(64), async evaluate() { return passed() } })
   const check = { id: 'compare', baselineCheckpointId: 'one', candidateCheckpointId: 'two' }
   const suite = campaignCatalog.hash
   const digest = sealedRegressionPolicyDigest(check, suite)
+  const sibling = sealedRegressionPolicyDigest({ ...check, id: 'compare-again' }, suite)
   expect(() => runner.assertDecisionPolicy(digest)).toThrow('decision policy was not preregistered')
   const port = { fingerprint: () => 'a'.repeat(64), async evaluate() { return passed() } }
   const bound = new SealedCheckpointRunner(campaignCatalog, port, { read: async () => [] }, {
-    ...options, statePath: options.statePath + '.paired', decisionPolicyDigest: digest, nSl: 2,
+    ...options, statePath: options.statePath + '.paired', decisionPolicyDigests: [digest, sibling], nSl: 2,
     checkpoints: [checkpoint,{ ...checkpoint, id: 'two' }],
   })
   onTestFinished(() => bound.close())
+  // Every registered check is accepted on the same runner, as a host with several checks binds them.
   bound.assertDecisionPolicy(digest)
+  bound.assertDecisionPolicy(sibling)
+  expect(() => bound.assertDecisionPolicy(sealedRegressionPolicyDigest({ ...check, id: 'unregistered' }, suite)))
+    .toThrow('decision policy was not preregistered')
+  // A duplicated or malformed registration is refused before any budget is opened.
+  for (const decisionPolicyDigests of [[digest, digest], ['not-a-digest']]) {
+    expect(() => new SealedCheckpointRunner(campaignCatalog, port, { read: async () => [] }, {
+      ...options, statePath: options.statePath + '.invalid', decisionPolicyDigests, nSl: 2,
+      checkpoints: [checkpoint,{ ...checkpoint, id: 'two' }],
+    })).toThrow('Invalid registered sealed decision policy digests')
+  }
   const reversed = { ...check, baselineCheckpointId: 'two', candidateCheckpointId: 'one' }
   expect(digest).not.toBe(sealedRegressionPolicyDigest(reversed, suite))
   expect(digest).not.toBe(sealedRegressionPolicyDigest(check, '0'.repeat(64)))

@@ -46,7 +46,7 @@ import {
   type UserlandIsolatedExecutor,
 } from '@deepseek-ai/dsh-alaira-userland'
 import { SelfImprovingJournal } from './journal.ts'
-import { applySealedRegression, type SealedRegressionCheck, type SealedRegressionDecision } from './sealed-regression.ts'
+import { applySealedRegression, sealedRegressionPolicyDigest, type SealedRegressionCheck, type SealedRegressionDecision } from './sealed-regression.ts'
 import type { MergePatch } from './merge.ts'
 import { runSelfImprovingCampaign, type SelfImprovingCampaignDeps, type SelfImprovingConfig } from './loop.ts'
 
@@ -533,8 +533,10 @@ export async function buildSelfImprovingCampaignDeps(
         }
         sealedRunner = new SealedCheckpointRunner(activeCatalog, taskEvaluator, audit, {
           ...sealed, split, repetitions: config.repetitions,
-          ...(sealed.regressionChecks === undefined ? {} : { decisionPolicyDigest: createHash('sha256')
-            .update(JSON.stringify({ rule: 'paired-mean-v1', checks: sealed.regressionChecks })).digest('hex') }),
+          // The same per-check digest applySealedRegression asserts, bound to this host's suite.
+          ...(sealed.regressionChecks === undefined ? {} : {
+            decisionPolicyDigests: sealed.regressionChecks.map(check => sealedRegressionPolicyDigest(check, suiteDigest)),
+          }),
         })
         const checkpointRunner = sealedRunner
         applySealedCheck = (checkId) => {

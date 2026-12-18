@@ -15,8 +15,8 @@ export interface SealedCheckpointServiceOptions {
     readonly nSl: number;
     readonly checkpoints: readonly SealedCheckpointRegistration[];
     readonly repetitions: number;
-    /** Host-fixed rollback comparison policy, when queries may later inform a decision. */
-    readonly decisionPolicyDigest?: string;
+    /** Host-fixed rollback comparison policies, one per preregistered check, when queries may later inform a decision. */
+    readonly decisionPolicyDigests?: readonly string[];
 }
 /** Content-free independent checkpoint receipt; never an ordinary gate input. */
 export interface SealedCheckpointResult {
@@ -106,7 +106,7 @@ export declare class SealedCheckpointService {
         readonly id: string;
         readonly taskRefDigest: string;
     }[];
-    /** Require the same decision policy the host bound into this runner's one-use budget before evaluating. */
+    /** Require one of the decision policies the host bound into this runner's one-use budget before evaluating. */
     assertDecisionPolicy(digest: string): void;
     /** Proposer and ordinary gate paths cannot enumerate sealed members. */
     exposeSealedTasksToProposer(): never;

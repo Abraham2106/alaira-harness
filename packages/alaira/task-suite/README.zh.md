@@ -115,7 +115,7 @@ kind: "package-library"
 
 `runCheckpoint` 返回 `metrics`、总 token `cost`、观测执行计数以及计划/模型/评估器标识。缺少用量时 `cost.complete` 为 false，绝不使用延迟替代。出错或不受支持的执行仍纳入计划得分分母，不能声称完成。失败时 `SealedCheckpointEvaluationError` 保留测得费用。回执不包含任务正文、提示词或轨迹。普通活动/提案模型投影不接收 sealed 结果。[独立主机操作](../self-improving/README.zh.md) 负责配置加载和进程选择；仅此库不能强制进程隔离或预注册科学研究。
 
-`readCheckpoint(id)` 不增加模型调用，验证已完成的存储回执与注册项是否一致。它检查每次重复的数值结果、得分/计数一致性、token 计费和比较标识，并返回准确回执 UTF-8 字节的 SHA-256 摘要。失败、中断、仅含聚合值的历史回执或不一致回执不能授权自动决策。主机提供的 `decisionPolicyDigest` 在查询前将独立比较规则绑定到预算策略。[独立主机](../self-improving/README.zh.md) 负责后续回滚决策；普通门控/提案模型投影仍不接收 sealed 得分。
+`readCheckpoint(id)` 不增加模型调用，验证已完成的存储回执与注册项是否一致。它检查每次重复的数值结果、得分/计数一致性、token 计费和比较标识，并返回准确回执 UTF-8 字节的 SHA-256 摘要。失败、中断、仅含聚合值的历史回执或不一致回执不能授权自动决策。主机提供的 `decisionPolicyDigests`（每个预注册比较对一个）在查询前将独立比较规则绑定到预算策略；以其他策略打开过的持久预算会拒绝打开。[独立主机](../self-improving/README.zh.md) 负责后续回滚决策；普通门控/提案模型投影仍不接收 sealed 得分。
 
 `readFailureReceipt(id)` 可在重启后验证已消耗的失败查询，并仅返回固定错误代码、token 费用、比较摘要、部分 outcomes/计数和中断的重复序号。它拒绝额外字段和不一致的聚合值。这只是审计证据，不是已完成的检查点结果；预算仍视为已消耗，查询不能重试。
 

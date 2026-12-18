@@ -36,8 +36,8 @@ export interface SealedCheckpointServiceOptions {
   readonly nSl: number
   readonly checkpoints: readonly SealedCheckpointRegistration[]
   readonly repetitions: number
-  /** Host-fixed rollback comparison policy, when queries may later inform a decision. */
-  readonly decisionPolicyDigest?: string
+  /** Host-fixed rollback comparison policies, one per preregistered check, when queries may later inform a decision. */
+  readonly decisionPolicyDigests?: readonly string[]
 }
 
 /** Content-free independent checkpoint receipt; never an ordinary gate input. */
@@ -152,12 +152,16 @@ export class SealedCheckpointService {
     if (!Number.isSafeInteger(options.repetitions) || options.repetitions < 1) {
       throw new SealedSuiteError('SEALED_CHECKPOINT', 'Sealed repetitions must be a positive safe integer')
     }
-    if (options.decisionPolicyDigest !== undefined && !/^[a-f0-9]{64}$/.test(options.decisionPolicyDigest)) {
-      throw new SealedSuiteError('SEALED_CHECKPOINT', 'Invalid registered sealed decision policy digest')
+    const policies = options.decisionPolicyDigests
+    if (policies !== undefined && (policies.some(digest => typeof digest !== 'string' || !/^[a-f0-9]{64}$/.test(digest))
+      || new Set(policies).size !== policies.length)) {
+      throw new SealedSuiteError('SEALED_CHECKPOINT', 'Invalid registered sealed decision policy digests')
     }
+    // Sorted so the budget identity depends on the registered set, not on configuration order.
+    const decisionPolicyDigests = policies === undefined ? undefined : Object.freeze([...policies].sort())
     const split = verifiedTaskPartitionSplit(catalog, options.split)
     const checkpoints = Object.freeze(options.checkpoints.map(({ id, taskRefDigest }) => Object.freeze({ id, taskRefDigest })))
-    this.options = Object.freeze({ ...options, split, checkpoints })
+    this.options = Object.freeze({ ...options, split, checkpoints, ...(decisionPolicyDigests === undefined ? {} : { decisionPolicyDigests }) })
     const sealedByDigest = new Map<string, TaskPartitionRef>()
     for (const ref of split.sealed.tasks) {
       sealedByDigest.set(sealedTaskRefDigest(ref), ref)
@@ -180,7 +184,7 @@ export class SealedCheckpointService {
     this.budget = openBudget(hashValue({
       catalog: catalog.hash, sealed: split.sealed.hash, nSl: options.nSl,
       repetitions: options.repetitions, checkpoints,
-      ...(options.decisionPolicyDigest === undefined ? {} : { decisionPolicyDigest: options.decisionPolicyDigest }),
+      ...(decisionPolicyDigests === undefined ? {} : { decisionPolicyDigests }),
     }), options.nSl)
   }
 
@@ -228,9 +232,9 @@ export class SealedCheckpointService {
     return Object.freeze(this.options.checkpoints.map(checkpoint => Object.freeze({ ...checkpoint })))
   }
 
-  /** Require the same decision policy the host bound into this runner's one-use budget before evaluating. */
+  /** Require one of the decision policies the host bound into this runner's one-use budget before evaluating. */
   assertDecisionPolicy(digest: string): void {
-    if (this.options.decisionPolicyDigest === undefined || this.options.decisionPolicyDigest !== digest) {
+    if (this.options.decisionPolicyDigests?.includes(digest) !== true) {
       throw new SealedSuiteError('SEALED_CHECKPOINT', 'sealed-regression: decision policy was not preregistered')
     }
   }
