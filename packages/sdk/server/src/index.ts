@@ -20,7 +20,7 @@ import { HarnessSdkJsonRpcServer, type SdkEvaluationPolicy } from './server.ts'
 export * from './server.ts'
 
 export const name = 'sdk-jsonrpc-server'
-export const inject = ['agents', 'workingDirectory']
+export const inject = ['agents']
 
 declare module '@deepseek-ai/cordis' {
   interface Context {

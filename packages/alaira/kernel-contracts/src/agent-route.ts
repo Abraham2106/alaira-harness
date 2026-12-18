@@ -26,7 +26,7 @@ export class RoutedAgentDriver implements AgentDriver {
     private readonly authorize: (request: ResolvedSubagentStartRequest) => Promise<void>,
   ) {
     const provider = runtime.getProvider(name)
-    if (!provider?.start || provider.prepareContinuable) throw new DriverError('One-shot agent provider is unavailable', 'UNAVAILABLE')
+    if (!provider?.start || provider.continuable) throw new DriverError('One-shot agent provider is unavailable', 'UNAVAILABLE')
     if ((metadata.apiVersion as number) !== 1 || (metadata.kind as string) !== 'agent') throw new DriverError('Invalid agent driver declaration', 'INVALID_REQUEST')
     this.provider = provider
     this.name = name
