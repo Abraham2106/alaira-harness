@@ -9,7 +9,7 @@ import { DshSdkEvaluationError } from '../../../alaira-core/src/hosts/dsh-sdk/ev
 import type { TaskEvaluationResultPort, TurnClosureEvidence } from '../../../alaira-core/src/tasks/ports.ts'
 import { EgressProxy, type RateLimitRetryOptions } from './proxy.ts'
 import { minimalPersonaRequest, EgressBlockedError, EgressRateLimitedError, GuardedTaskEvaluator, type AuditedEvaluator, type ClosureRow } from './guarded-evaluator.ts'
-import { DUMMY_KEY, loopbackRoutePatch } from '../round/environment.ts'
+import { DEFAULT_CONTEXT_WINDOW, DUMMY_KEY, loopbackRoutePatch } from '../round/environment.ts'
 import { startScriptedToolModel } from '../testing/scripted-model.mjs'
 
 const instructions = 'Sum the amounts in data/a.txt and answer as JSON.'
@@ -147,6 +147,12 @@ test('there is no direct route: DSH routes are loopback-only and carry the dummy
   assert.match(patch, /baseURL: "http:\/\/127\.0\.0\.1:4000\/v1"/)
   assert.match(patch, /apiKeyEnv: OPENROUTER_API_KEY/)
   assert.equal(DUMMY_KEY, 'egress-local')
+  // Omission keeps the historical window byte for byte, so routes of existing campaigns keep their identity.
+  assert.equal(DEFAULT_CONTEXT_WINDOW, 1_048_576)
+  assert.match(patch, /contextWindow: 1048576\n/)
+  assert.equal(loopbackRoutePatch('http://127.0.0.1:4000/v1', 'm', DEFAULT_CONTEXT_WINDOW), patch)
+  assert.match(loopbackRoutePatch('http://127.0.0.1:4000/v1', 'm', 256_000), /contextWindow: 256000\n/)
+  for (const bad of [0, -1, 1.5]) assert.throws(() => loopbackRoutePatch('http://127.0.0.1:4000/v1', 'm', bad), /context window/)
 })
 
 test('the guarded identity differs from the live evaluator alone', async () => {

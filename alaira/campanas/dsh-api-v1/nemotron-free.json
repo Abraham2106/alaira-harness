@@ -12,7 +12,8 @@
   },
   "model": {
     "provider": "openrouter",
-    "model": "nvidia/nemotron-3.5-lightning-free"
+    "model": "nvidia/nemotron-3.5-lightning-free",
+    "contextWindow": 1000000
   },
   "gpu": {
     "vendor": "nvidia",
@@ -32,6 +33,7 @@
     "partitionSeed": "agent-v1-hard",
     "repetitions": 1,
     "maxTokens": 16384,
+    "taskTokenBudget": 1000000,
     "harnessProfile": "${ALAIRA_ROOT}/alaira/campanas/dsh-api-v1/harness-profile-components.json",
     "baseProfileDirectory": "${ALAIRA_ROOT}/alaira/campanas/dsh-api-v1/minimal",
     "identity": {

@@ -50,6 +50,16 @@ it('accepts a valid config with self-improvement off by default', async () => {
   expect(result.lines[0]).toContain('self-improvement off')
 })
 
+it('accepts an optional positive model context window and rejects any other value', () => {
+  const dir = temp()
+  const base = config(dir) as { model: object }
+  expect(parseLauncherConfig(JSON.stringify(config(dir))).model.contextWindow).toBe(undefined)
+  expect(parseLauncherConfig(JSON.stringify({ ...base, model: { ...base.model, contextWindow: 1_000_000 } })).model.contextWindow).toBe(1_000_000)
+  for (const contextWindow of [0, -1, 1.5, '256000']) {
+    expect(() => parseLauncherConfig(JSON.stringify({ ...base, model: { ...base.model, contextWindow } }))).toThrow()
+  }
+})
+
 it('rejects GPU fallback, telemetry, unknown keys and relative paths', async () => {
   const dir = temp()
   for (const bad of [

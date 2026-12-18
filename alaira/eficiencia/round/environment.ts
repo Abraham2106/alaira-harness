@@ -17,6 +17,8 @@ export interface EnvironmentOptions {
   /** Round directory: every generated overlay, home and work tree lives under it. */
   readonly dir: string
   readonly model: string
+  /** Context window the DSH route declares; see {@link loopbackRoutePatch}. */
+  readonly contextWindow?: number
   readonly maxOutput?: number
   readonly taskDeadlineMs?: number
   readonly baseDirectory?: string
@@ -41,15 +43,21 @@ export interface BoundEvaluator {
 
 export const DUMMY_KEY = 'egress-local'
 
+/** Context window declared when none is configured. It was the only value before 2026-12-18, so routes that omit it
+ * keep their exact text and evaluator identity. */
+export const DEFAULT_CONTEXT_WINDOW = 1_048_576
+
 /**
  * The only DSH provider route an evaluation may use: the loopback egress proxy, with a dummy key in
  * OPENROUTER_API_KEY. The real key lives only in the proxy, so DSH has no way to reach a provider directly.
+ * `contextWindow` is what DSH believes the model accepts; it decides when DSH compacts history.
  */
-export function loopbackRoutePatch(baseURL: string, model: string): string {
+export function loopbackRoutePatch(baseURL: string, model: string, contextWindow: number = DEFAULT_CONTEXT_WINDOW): string {
   if (!/^http:\/\/127\.0\.0\.1:\d+\/v1$/.test(baseURL)) throw new Error('DSH task transport requires a loopback proxy')
+  if (!Number.isSafeInteger(contextWindow) || contextWindow < 1) throw new Error('DSH route context window must be a positive integer')
   return ['- id: llm-pi-ai', '  config:', '    providers:', '      openrouter:', '        api: openai-completions',
     '        baseURL: ' + JSON.stringify(baseURL), '        apiKeyEnv: OPENROUTER_API_KEY', '        retryPolicy:', '          mode: normal',
-    '          maxRetries: 0', '        models:', '          - id: ' + JSON.stringify(model), '            contextWindow: 1048576',
+    '          maxRetries: 0', '        models:', '          - id: ' + JSON.stringify(model), '            contextWindow: ' + contextWindow,
     '- id: session-telemetry-otel', '  disabled: true', '- id: otel', '  disabled: true', ''].join('\n')
 }
 
@@ -103,7 +111,7 @@ export class EvaluationEnvironment {
   bind(baseURL: string, name: string): BoundEvaluator {
     const { root, dir } = this.#o
     const route = join(dir, name + '.route.yml')
-    writeFileSync(route, loopbackRoutePatch(baseURL, this.#o.model))
+    writeFileSync(route, loopbackRoutePatch(baseURL, this.#o.model, this.#o.contextWindow))
     const observations = join(dir, name + '.observations.jsonl')
     const observer = join(dir, name + '.observer.yml')
     writeFileSync(observer, '- insert:\n    - id: alaira-efficiency-observer\n      name: ' + JSON.stringify(join(root, 'alaira/eficiencia/host/observer.mjs'))

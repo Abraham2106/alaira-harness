@@ -33,6 +33,7 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
         tauPar: number;
     };
     model: {
+        contextWindow?: number;
         model: string;
         provider: string;
     };

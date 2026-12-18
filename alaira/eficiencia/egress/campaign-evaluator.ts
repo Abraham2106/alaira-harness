@@ -22,6 +22,8 @@ interface GuardedDshCampaignOptions {
   readonly captureProxy: EgressProxy
   readonly liveProxy: EgressProxy
   readonly model: string
+  /** Context window the DSH route declares (launcher model.contextWindow); omission keeps the historical default. */
+  readonly contextWindow?: number
   readonly maxTokens: number | null
   readonly upstreamHost: string
   readonly minimalPersona?: boolean
@@ -38,7 +40,7 @@ interface GuardedDshCampaignOptions {
 
 export function createGuardedDshCampaignEvaluator(options: GuardedDshCampaignOptions) {
   const { root, gatewayDir, evaluatorRoot, captureProxy, liveProxy, model, maxTokens, upstreamHost,
-    forbiddenStrings, bridge, replayJournal, requireClosureEvidence, taskTokenBudget } = options
+    forbiddenStrings, bridge, replayJournal, requireClosureEvidence, taskTokenBudget, contextWindow } = options
   const home = join(gatewayDir, 'neutral-home')
   for (const sub of ['AppData/Roaming', 'AppData/Local']) mkdirSync(join(home, sub), { recursive: true })
   const overlay = join(gatewayDir, 'evaluation-context.yml')
@@ -53,7 +55,7 @@ export function createGuardedDshCampaignEvaluator(options: GuardedDshCampaignOpt
   }
   const bind = (name: 'capture' | 'live', baseURL: string) => {
     const route = join(gatewayDir, name + '.route.yml')
-    writeFileSync(route, loopbackRoutePatch(baseURL, model))
+    writeFileSync(route, loopbackRoutePatch(baseURL, model, contextWindow))
     return new DshSdkTaskEvaluator({ ...auditedDshOptions({
       root, routePatch: route, extraPatches: [overlay], env,
       workRoot: join(evaluatorRoot, name === 'live' ? 'work' : 'capture-work'),

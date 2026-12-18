@@ -45,11 +45,27 @@ export function assertFreeModels(catalog: unknown, models: readonly string[]): v
   }
 }
 
-export async function checkFreeCampaign(upstream: Upstream, models: readonly string[]): Promise<void> {
+/**
+ * The context window DSH declares for the acting model must fit the window the catalog advertises for it, when it
+ * advertises one; otherwise DSH would let history grow past what the provider accepts before compacting.
+ */
+export function assertContextWindow(catalog: unknown, model: string, declared: number): void {
+  const rows = (catalog as { data?: { id?: unknown, context_window?: unknown }[] } | null)?.data
+  const window = Array.isArray(rows) ? rows.find(row => row?.id === model)?.context_window : undefined
+  if (typeof window === 'number' && Number.isSafeInteger(window) && window > 0 && declared > window) {
+    throw new Error(`${model} accepts ${window} context tokens, but the DSH route declares ${declared}: set model.contextWindow`)
+  }
+}
+
+/** @param acting The acting model and the context window its DSH route declares, checked against the same catalog. */
+export async function checkFreeCampaign(upstream: Upstream, models: readonly string[],
+  acting?: { readonly model: string, readonly contextWindow: number }): Promise<void> {
   if (upstream.id !== 'vercel') throw new Error('Free campaign requires Vercel AI Gateway')
   const response = await fetch(PROVIDERS.vercel.url + '/models', {
     redirect: 'error', signal: AbortSignal.timeout(15_000), cache: 'no-store',
   })
   if (!response.ok) throw new Error('Cannot verify Vercel pricing: HTTP ' + response.status)
-  assertFreeModels(await response.json(), models)
+  const catalog: unknown = await response.json()
+  assertFreeModels(catalog, models)
+  if (acting !== undefined) assertContextWindow(catalog, acting.model, acting.contextWindow)
 }

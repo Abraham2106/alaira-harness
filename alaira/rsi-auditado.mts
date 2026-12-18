@@ -20,12 +20,12 @@ import { EgressProxy } from './eficiencia/egress/proxy.ts'
 import { campaignForbiddenStrings, createGuardedDshCampaignEvaluator } from './eficiencia/egress/campaign-evaluator.ts'
 import { startProposerGateway } from './eficiencia/egress/proposer-gateway.ts'
 import { checkFreeCampaign, loadUpstreamKey, selectUpstream } from './eficiencia/egress/upstream.ts'
-import { DUMMY_KEY } from './eficiencia/round/environment.ts'
+import { DEFAULT_CONTEXT_WINDOW, DUMMY_KEY } from './eficiencia/round/environment.ts'
 import { startScriptedToolModel } from './eficiencia/testing/scripted-model.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { isMixCampaign, MIX_MODEL, preflightMix } from './mix/guarded-preflight.ts'
+import { isMixCampaign, preflightMix } from './mix/guarded-preflight.ts'
 import { runApprovedBaseline } from './mix/approved-baseline.ts'
 
 const root = resolve(process.env.ALAIRA_ROOT ?? process.cwd())
@@ -50,8 +50,10 @@ if (!configPath) throw new Error('usage: rsi-auditado.mts <config.json>')
 if (arg !== undefined) throw new Error('a provider patch is no longer accepted: the provider is ALAIRA_PROVIDER (egress/upstream.ts) behind the gateway')
 const config = parseLauncherConfig(readFileSync(configPath, 'utf8'))
 if (isMixCampaign(config)) {
-  if (config.model.provider !== 'openrouter' || config.model.model !== MIX_MODEL) {
-    throw new Error(`mix: guarded campaigns require model openrouter/${MIX_MODEL}`)
+  // Any acting model may run Mix; campaigns are only compared with the same model digest. The approved baseline
+  // (--mix-baseline) stays pinned to the model it was approved with.
+  if (config.model.provider !== 'openrouter') {
+    throw new Error('mix: guarded campaigns use the gateway route, whose DSH provider is named openrouter')
   }
   if ((config.run?.maxTokens ?? 0) < 16_384) {
     throw new Error('mix: guarded campaigns require run.maxTokens of at least 16384')
@@ -64,7 +66,8 @@ const minimalPersona = process.env.ALAIRA_MINIMAL_PERSONA === '1'
 const upstream = selectUpstream()
 if (!rehearsal && (config.campaignId.startsWith('free-') || process.env.ALAIRA_FREE_ONLY === '1')) {
   const proposer = config.run?.proposer
-  await checkFreeCampaign(upstream, [config.model.model, ...(proposer?.kind === 'openrouter' ? [proposer.model] : [])])
+  await checkFreeCampaign(upstream, [config.model.model, ...(proposer?.kind === 'openrouter' ? [proposer.model] : [])],
+    { model: config.model.model, contextWindow: config.model.contextWindow ?? DEFAULT_CONTEXT_WINDOW })
 }
 const key = rehearsal ? 'rehearsal-local' : loadUpstreamKey(root, upstream)
 /** Locked bridge revision. v2 (default since 2026-12-06) stops path-checking grep's regex `pattern`; v1 reproduces
@@ -86,6 +89,7 @@ const evaluator = createGuardedDshCampaignEvaluator({
   root, gatewayDir, evaluatorRoot: config.roots.evaluator, captureProxy, liveProxy,
   model: config.model.model, maxTokens: config.run?.maxTokens ?? null, upstreamHost: rehearsalPatch ? 'loopback-rehearsal-patch-v2' : rehearsal ? 'loopback-rehearsal' : upstream.host,
   forbiddenStrings, bridge: BRIDGE, minimalPersona,
+  ...(config.model.contextWindow === undefined ? {} : { contextWindow: config.model.contextWindow }),
   // The live run enforces it in the host (workspace policy v3), so a stopped task keeps its policy audit. Requires
   // ALAIRA_BRIDGE=v2; v1 refuses a budget.
   ...(config.run?.taskTokenBudget === undefined ? {} : { taskTokenBudget: config.run.taskTokenBudget }),

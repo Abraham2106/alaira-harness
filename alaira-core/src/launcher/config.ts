@@ -34,7 +34,15 @@ export const LauncherConfigSchema = s.strictObject({
     s.strictObject({ kind: s.literal('dsh-sdk'), command: absolutePath, args: s.array(s.string()).max(16).optional() }),
     s.strictObject({ kind: s.literal('openrouter'), maxTokens: s.number().int().positive() }),
   ]),
-  model: s.strictObject({ provider: label, model: label }),
+  model: s.strictObject({
+    provider: label,
+    model: label,
+    /**
+     * Context window the DSH route declares for the model, in tokens. Omission keeps the historical 1,048,576. Set it
+     * to the provider's window so DSH compacts in time; a declared window enters the evaluator's route identity.
+     */
+    contextWindow: s.number().int().positive().refine(Number.isSafeInteger, { message: 'expected safe context window' }).optional(),
+  }),
   gpu: s.strictObject({ vendor: s.literal('nvidia'), allowFallback: s.literal(false), lockPath: absolutePath }),
   loop: s.strictObject({
     maxRounds: s.number().int().positive(),

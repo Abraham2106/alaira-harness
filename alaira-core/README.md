@@ -91,9 +91,9 @@ The projection reduced the minimal request volume by 24.4%. The larger differenc
 
 ### Vercel AI Gateway free profile
 
-The audited launcher accepts `alaira/campanas/dsh-api-v1/nemotron-free.json`. It selects `nvidia/nemotron-3.5-lightning-free` for the acting model and proposer on `agent-v1-hard`. The internal DSH route is named `openrouter`. Use `ALAIRA_PROVIDER=vercel` and `ALAIRA_MINIMAL_PERSONA=1`. The host reads `AI_GATEWAY_API_KEY` from its environment or the ignored root `.env.local`. Keep that file private and out of Git.
+The audited launcher accepts `alaira/campanas/dsh-api-v1/nemotron-free.json` (`agent-v1-hard`) and `free-mix-nemotron-r1.json` (`agent-v1-mix`, five repetitions). Both select `nvidia/nemotron-3.5-lightning-free` for the acting model and proposer, declare its 1,000,000-token window in `model.contextWindow` and stop a task past 1,000,000 metered input tokens (`run.taskTokenBudget`). The internal DSH route is named `openrouter`. Use `ALAIRA_PROVIDER=vercel` and `ALAIRA_MINIMAL_PERSONA=1`. The host reads `AI_GATEWAY_API_KEY` from its environment or the ignored root `.env.local`. Keep that file private and out of Git.
 
-Before a live audited campaign whose ID starts with `free-`, the host checks [Vercel pricing](https://ai-gateway.vercel.sh/v1/models) for both models. Set `ALAIRA_FREE_ONLY=1` to require the same check for other audited campaign IDs. A missing price, failed lookup or nonzero rate stops startup. This is a catalog check at launch, not a billing cap. The model provider may retain prompts and responses for model improvement. Only use data approved for that destination.
+Before a live audited campaign whose ID starts with `free-`, the host checks [Vercel pricing](https://ai-gateway.vercel.sh/v1/models) for both models. It also checks that the window the DSH route declares (`model.contextWindow`, 1,048,576 when omitted) fits the window the catalog advertises for the acting model. Set `ALAIRA_FREE_ONLY=1` to require the same check for other audited campaign IDs. A missing price, failed lookup or nonzero rate stops startup. This is a catalog check at launch, not a billing cap. The model provider may retain prompts and responses for model improvement. Only use data approved for that destination.
 
 ### Interpreting an audited stop
 
