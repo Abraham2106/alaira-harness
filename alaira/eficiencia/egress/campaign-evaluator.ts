@@ -29,11 +29,17 @@ interface GuardedDshCampaignOptions {
   readonly bridge: 'v1' | 'v2'
   readonly replayJournal?: string
   readonly requireClosureEvidence?: boolean
+  /**
+   * Per-task input-token budget for the live evaluator (see DshSdkEvaluatorOptions.taskTokenBudget). The audited
+   * campaign launcher (compose.ts) currently rejects run.taskTokenBudget, because a budget stop leaves the task
+   * without a policy audit; the option stays for a later partial-session audit.
+   */
+  readonly taskTokenBudget?: number
 }
 
 export function createGuardedDshCampaignEvaluator(options: GuardedDshCampaignOptions) {
   const { root, gatewayDir, evaluatorRoot, captureProxy, liveProxy, model, maxTokens, upstreamHost,
-    forbiddenStrings, bridge, replayJournal, requireClosureEvidence } = options
+    forbiddenStrings, bridge, replayJournal, requireClosureEvidence, taskTokenBudget } = options
   const home = join(gatewayDir, 'neutral-home')
   for (const sub of ['AppData/Roaming', 'AppData/Local']) mkdirSync(join(home, sub), { recursive: true })
   const overlay = join(gatewayDir, 'evaluation-context.yml')
@@ -49,13 +55,13 @@ export function createGuardedDshCampaignEvaluator(options: GuardedDshCampaignOpt
   const bind = (name: 'capture' | 'live', baseURL: string) => {
     const route = join(gatewayDir, name + '.route.yml')
     writeFileSync(route, loopbackRoutePatch(baseURL, model))
-    return new DshSdkTaskEvaluator(auditedDshOptions({
+    return new DshSdkTaskEvaluator({ ...auditedDshOptions({
       root, routePatch: route, extraPatches: [overlay], env,
       workRoot: join(evaluatorRoot, name === 'live' ? 'work' : 'capture-work'),
       timeouts: { initializeMs: 240_000, requestMs: 300_000 }, turnTimeoutMs: 1_800_000,
       ...(name === 'live' && replayJournal !== undefined ? { replayJournal } : {}),
       bridge, revision: bridge === 'v1' ? 'rsi-auditado-v1' : 'rsi-auditado-v2',
-    }))
+    }), ...(name === 'live' && taskTokenBudget !== undefined ? { taskTokenBudget } : {}) })
   }
   const closures = join(gatewayDir, 'closures.jsonl')
   const evaluator = new GuardedTaskEvaluator<DshSdkEvaluateOptions>({

@@ -54,6 +54,8 @@ export const LauncherConfigSchema = s.strictObject({
     partitionSeed: label,
     repetitions: s.number().int().positive(),
     maxTokens: s.number().int().positive().optional(),
+    /** Per-task bound on cumulative metered input tokens; a task past it stops before its next model call and fails. */
+    taskTokenBudget: s.number().int().positive().refine(Number.isSafeInteger, { message: 'expected safe token budget' }).optional(),
     harnessProfile: absolutePath,
     baseProfileDirectory: absolutePath,
     identity: s.strictObject({ driverId: label, modelId: label }),

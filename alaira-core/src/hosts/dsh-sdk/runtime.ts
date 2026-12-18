@@ -41,6 +41,16 @@ export interface DshTurn {
   readonly outputTokens: number
   /** At least one call was observed; every call was metered and no interruption or retry was reported. */
   readonly usageComplete: boolean
+  /** Set when the input-token budget stopped the turn before its next model call; the runtime is then closed. */
+  readonly budgetStop?: typeof TASK_TOKEN_BUDGET_STOP
+}
+
+/** Distinct stop reason of a turn ended by its per-task input-token budget. */
+export const TASK_TOKEN_BUDGET_STOP = 'task-token-budget'
+
+export interface DshTurnLimits {
+  /** Cumulative metered input tokens after which the turn is stopped before its next model call. */
+  readonly inputTokenBudget?: number
 }
 
 export class DshTurnError extends Error {
@@ -167,8 +177,15 @@ export class DshSdkRuntime {
    * @param text Prompt sent verbatim as the user message.
    * @param signal Aborting stops waiting; the caller then closes the runtime.
    * @param onUsage Lower bound of tokens and model calls observed so far; may precede a turn failure.
+   * @param limits A budget stop closes this runtime at once, before the agent can start another model call, and
+   *   returns the partial turn with `budgetStop`; the session never becomes auditable.
    */
-  async prompt(text: string, signal: AbortSignal, onUsage?: (total: number, modelCalls: number, metering: ModelMeteringEvidence) => void): Promise<DshTurn> {
+  async prompt(
+    text: string, signal: AbortSignal, onUsage?: (total: number, modelCalls: number, metering: ModelMeteringEvidence) => void,
+    limits: DshTurnLimits = {},
+  ): Promise<DshTurn> {
+    const budget = limits.inputTokenBudget
+    if (budget !== undefined && (!Number.isSafeInteger(budget) || budget < 1)) throw new Error('dsh-sdk: invalid input-token budget')
     this.lastCompletedSession = undefined
     const sessionId = randomUUID()
     const queued = record(await this.rpc.request('session/prompt', {
@@ -183,6 +200,7 @@ export class DshSdkRuntime {
     const attempts: ModelAttemptEvidence[] = []
     let retryEvents = 0, retriesStarted = 0
     const metering = () => ({ attempts, retryEvents, retriesStarted })
+    let budgetStop = false
     while (true) {
       const { method, params } = await this.rpc.next(signal)
       const body = record(params)
@@ -217,6 +235,11 @@ export class DshSdkRuntime {
         outputTokens += observed.output
         usageComplete &&= observed.complete
         onUsage?.(inputTokens + outputTokens, modelCalls, metering())
+        // A committed generation without tool calls ends the turn; any other one is followed by another model call.
+        if (budget !== undefined && inputTokens > budget && !(state === 'committed' && lastRequestedToolCount === 0)) {
+          budgetStop = true
+          break
+        }
       } else if (event?.type === 'llm/retry-started' || event?.type === 'llm/retry') {
         if (event.type === 'llm/retry-started') retriesStarted++
         else retryEvents++
@@ -236,6 +259,12 @@ export class DshSdkRuntime {
       turnEnd: { reason: finishReason !== null && turnEndReasons.has(finishReason) ? finishReason : null, status: null },
       artifactMessageIndex,
       laterAssistantMessageOrGeneration: artifactMessageIndex === null ? null : modelCalls > artifactMessageIndex + 1,
+    }
+    if (budgetStop) {
+      // Stop the agent before it reaches the model again; there is no audited cancel, so the process is reaped.
+      await this.rpc.close(1)
+      return { sessionId, finalResponse, finishReason: null, closure, modelCalls, inputTokens, outputTokens, metering: metering(),
+        usageComplete: usageComplete && modelCalls > 0, budgetStop: TASK_TOKEN_BUDGET_STOP }
     }
     if (finishReason !== 'completed') throw new DshTurnError(finishReason, closure)
     this.lastCompletedSession = sessionId

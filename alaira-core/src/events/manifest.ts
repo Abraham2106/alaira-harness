@@ -24,6 +24,7 @@ export const RunManifestSchema = s.strictObject({
   plan: s.strictObject({
     planDigest: sha256, repetitions: s.number().int().positive(), maxTokens: s.number().int().positive().optional(),
     outcomeProtocol: s.enum(['v1', 'v2']).optional(),
+    taskTokenBudget: s.number().int().positive().refine(Number.isSafeInteger, { message: 'expected safe token budget' }).optional(),
     taskConcurrency: s.number().refine(value => isCampaignTaskConcurrency(value) && value > 1,
       { message: 'expected an explicit concurrent width between 2 and 8' }).optional(),
   }),

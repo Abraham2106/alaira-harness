@@ -63,6 +63,16 @@ interface EgressTiming {
 
 const LOOPBACK = /^http:\/\/127\.0\.0\.1:\d+\/v1$/
 
+/** Serialized size of the newest message and of every message before it, to attribute growth of resent history. */
+function messageBytes(raw: string): { lastMessageBytes: number, priorMessagesBytes: number } | undefined {
+  try {
+    const messages = JSON.parse(raw)?.messages
+    if (!Array.isArray(messages) || messages.length === 0) return undefined
+    const sizes = messages.map(message => Buffer.byteLength(JSON.stringify(message) ?? ''))
+    return { lastMessageBytes: sizes.at(-1)!, priorMessagesBytes: sizes.slice(0, -1).reduce((sum, size) => sum + size, 0) }
+  } catch { return undefined }
+}
+
 export class EgressAuditModeError extends Error {}
 
 export class EgressProxy {
@@ -150,7 +160,7 @@ export class EgressProxy {
       }
       catch (error) { violations = [{ rule: 'parse', reason: error instanceof MalformedRequestError ? error.message : 'unparseable request' }] }
     }
-    const row = { task: scope?.task ?? null, arm: scope?.arm ?? null, bytes: Buffer.byteLength(raw), bodySha256: digest(raw) }
+    const row = { task: scope?.task ?? null, arm: scope?.arm ?? null, bytes: Buffer.byteLength(raw), bodySha256: digest(raw), ...messageBytes(raw) }
     if (report) { report.violations.push(...violations); if (this.#options.mode === 'audit') report.captured.push(raw) }
     if (violations.length && (this.#options.mode === 'enforce' || scope === null || scope !== this.#scope || report !== this.#report)) {
       if (report) report.blocked++
@@ -196,6 +206,7 @@ export class EgressProxy {
       let rateLimit: RateLimitKind | undefined
       let streamMs: number | null = null
       let waitMs: number | undefined
+      let tokens: { inputTokens: number, outputTokens: number } | undefined
       try {
         if (upstream.status === 429) {
           const body = await upstream.text()
@@ -213,17 +224,19 @@ export class EgressProxy {
           } else if (report) report.rateLimitRetries++
         } else {
           res.writeHead(upstream.status, { 'Content-Type': upstream.headers.get('content-type') ?? 'text/event-stream' })
-          const usage = settle && upstream.ok && upstream.headers.get('content-type')?.startsWith('text/event-stream')
+          const usage = upstream.ok && upstream.headers.get('content-type')?.startsWith('text/event-stream')
             ? generationUsage() : null
           if (upstream.body) for await (const chunk of upstream.body) { usage?.push(chunk); res.write(chunk) }
-          if (settle) settle(usage?.finish(), upstream.status)
+          const total = usage?.finish()
+          tokens = usage?.tokens()
+          if (settle) settle(total, upstream.status)
         }
         const endAt = performance.now()
         streamMs = endAt - firstByteAt
       } finally {
         if (report) report.timing.providerMs += ttfbMs + (streamMs ?? 0)
         this.#log({ ...row, attempt, decision: 'forwarded', status: upstream.status, rateLimit, gapWaitMs, ttfbMs, streamMs,
-          ...(waitMs === undefined ? {} : { retryInMs: waitMs }) })
+          ...(waitMs === undefined ? {} : { retryInMs: waitMs }), ...tokens })
       }
       if (waitMs === undefined) break
       // Nothing was written to the harness yet: wait, then resend the same request if its evaluation is still open.

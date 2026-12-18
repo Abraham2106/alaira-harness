@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto'
 import { setTimeout } from 'node:timers/promises'
 import { SDK_PERSONA_PREFIX } from '../../../alaira-core/src/hosts/dsh-sdk/profile-patch.ts'
 import { DshSdkEvaluationError } from '../../../alaira-core/src/hosts/dsh-sdk/evaluator.ts'
+import { TASK_TOKEN_BUDGET_STOP } from '../../../alaira-core/src/hosts/dsh-sdk/runtime.ts'
 import type { ModelTokenCost, TaskEvaluationDiagnosticsContext, TaskEvaluationResultPort, TurnClosureEvidence } from '../../../alaira-core/src/tasks/ports.ts'
 import { scopeFromCapture } from './capture-scope.ts'
 import type { EgressProxy } from './proxy.ts'
@@ -54,6 +55,7 @@ export function minimalPersonaRequest(raw: string, model: string, instructions: 
 
 /** The subset of alaira-core's TaskEvaluatorPort this adapter needs (kept structural to avoid a core import). */
 export interface AuditedEvaluator<O = unknown> {
+  readonly taskTokenBudget?: number
   fingerprint(): string
   evaluate(definition: any, driver: any, request: any, authority: any, options?: O): Promise<TaskEvaluationResultPort>
 }
@@ -113,10 +115,24 @@ export interface GuardedEvaluatorOptions<O> {
   readonly sleep?: (ms: number, signal?: AbortSignal) => Promise<void>
 }
 
+/**
+ * A budget stop reaps DSH right after a metered call, but the agent may already have sent its next request. The gateway
+ * saw every forwarded request: if it forwarded more than DSH metered, the recorded cost is only a lower bound.
+ */
+export function budgetStopCost(result: TaskEvaluationResultPort, forwarded: number): TaskEvaluationResultPort {
+  if (result.verification.detail !== TASK_TOKEN_BUDGET_STOP || forwarded <= result.cost.modelCalls || !result.cost.complete) return result
+  return { ...result, cost: { ...result.cost, complete: false } }
+}
+
 export class GuardedTaskEvaluator<O = unknown> {
   readonly acceptsEvaluationDiagnostics = true as const
   readonly #o: GuardedEvaluatorOptions<O>
-  constructor(options: GuardedEvaluatorOptions<O>) { this.#o = options }
+  /** The live evaluator's per-task budget, so the composition can check it is enforced. */
+  readonly taskTokenBudget?: number
+  constructor(options: GuardedEvaluatorOptions<O>) {
+    this.#o = options
+    if (options.live.taskTokenBudget !== undefined) this.taskTokenBudget = options.live.taskTokenBudget
+  }
 
   /** The live evaluator's identity plus the gateway and its upstream: a guarded campaign never shares identity with a direct one. */
   fingerprint(): string {
@@ -182,7 +198,8 @@ export class GuardedTaskEvaluator<O = unknown> {
       const { rateLimit, retryAfterSeconds } = report
       if (rateLimit === null) {
         if (result.status === 'rejected') throw result.reason
-        return closureWriteFailures === 0 ? result.value : { ...result.value, diagnostics: { closureWriteFailures } }
+        const value = budgetStopCost(result.value, report.forwarded - report.rateLimitRetries)
+        return closureWriteFailures === 0 ? value : { ...value, diagnostics: { closureWriteFailures } }
       }
       // forwarded includes the 429 and the gateway's own retries of it. A distinct earlier request means the task
       // has started: restarting it would replay earlier turns.

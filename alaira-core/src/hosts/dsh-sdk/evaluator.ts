@@ -17,12 +17,12 @@ import type {
   EvaluationAuthorityPort, EvaluationRequestPort, ModelDriverPort, ModelMeteringEvidence, ModelTokenCost, TaskEvaluationResultPort, TaskEvaluatorPort,
   TurnClosureEvidence,
 } from '../../tasks/ports.ts'
-import type { CandidateArtifact, TaskDefinition } from '../../tasks/types.ts'
+import type { CandidateArtifact, TaskDefinition, TaskResult } from '../../tasks/types.ts'
 import { evaluateTaskInVerifierChild } from '../../tasks/verifier-child-runner.ts'
 import { IsolatedDshPolicyAudit, type DshIsolatedAuditDeployment } from './isolated-audit.ts'
 import { writeCanonicalProfilePatch } from './profile-patch.ts'
 import { ReplayJournal, replayKey } from './replay-journal.ts'
-import { DshSdkRuntime, DshTurnError, type DshLaunch, type DshTimeouts } from './runtime.ts'
+import { DshSdkRuntime, DshTurnError, TASK_TOKEN_BUDGET_STOP, type DshLaunch, type DshTimeouts } from './runtime.ts'
 
 /** Version of this evaluator's observable behaviour; bump it when prompts, capture or accounting change. */
 export const DSH_SDK_EVALUATOR_VERSION = 'dsh-sdk-evaluator-v12'
@@ -53,6 +53,22 @@ export interface DshSdkEvaluatorOptions {
    * without inference. It does not enter the fingerprint: a replayed result is this evaluator's own earlier output.
    */
   readonly replayJournal?: string
+  /**
+   * Optional per-task bound on cumulative metered input tokens. Once a model call takes the task past it, the runtime is
+   * closed before the next call and the task is a model `fail` with detail {@link TASK_TOKEN_BUDGET_STOP}; its cost
+   * covers the observed calls only. It enters the fingerprint only when set. Audited runs get no policy audit for it.
+   */
+  readonly taskTokenBudget?: number
+}
+
+/** A model failure: the task's input-token budget ran out before the agent finished. */
+function budgetFailure(definition: TaskDefinition): TaskResult {
+  return Object.freeze({
+    taskId: definition.manifest.id, taskVersion: definition.manifest.version,
+    manifestHash: definition.manifestHash, inputHash: definition.inputHash, artifactHash: null,
+    evidenceKind: 'synthetic' as const, baseline: false as const, status: 'fail' as const, detail: TASK_TOKEN_BUDGET_STOP,
+    checks: Object.freeze([]), metric: structuredClone(definition.manifest.metric), metricValue: 0,
+  })
 }
 
 /** Per-evaluation options: the candidate harness as patch files applied above the launch's own patches. */
@@ -119,11 +135,17 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
   readonly #isolated: IsolatedDshPolicyAudit | undefined
   readonly #journal: ReplayJournal | undefined
   readonly concurrentSessionIsolation?: true
+  /** The configured per-task input-token budget, so a composition can check it was applied. */
+  readonly taskTokenBudget?: number
   private readonly options: DshSdkEvaluatorOptions
 
   constructor(options: DshSdkEvaluatorOptions) {
     if (!isAbsolute(options.workRoot)) throw new Error('dsh-sdk: workRoot must be absolute')
     if (options.noDelegationPatch !== undefined && !isAbsolute(options.noDelegationPatch)) throw new Error('dsh-sdk: noDelegationPatch must be absolute')
+    if (options.taskTokenBudget !== undefined) {
+      if (!Number.isSafeInteger(options.taskTokenBudget) || options.taskTokenBudget < 1) throw new Error('dsh-sdk: taskTokenBudget must be a positive integer')
+      this.taskTokenBudget = options.taskTokenBudget
+    }
     if (options.isolatedAudit !== undefined && ((options.launch.profile ?? 'sdk') !== 'sdk' || options.noDelegationPatch !== undefined)) {
       throw new Error('dsh-sdk: isolated audit requires SDK and its fixed no-delegation overlay')
     }
@@ -168,6 +190,7 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       git: git?.executionIdentity ?? null,
       ...(this.options.readPolicyAudit ? { readPolicyAudit: true } : {}),
       ...(this.#isolated === undefined ? {} : { isolatedAudit: this.#isolated.fingerprint }),
+      ...(this.taskTokenBudget === undefined ? {} : { taskTokenBudget: this.taskTokenBudget }),
     })
   }
 
@@ -258,36 +281,45 @@ export class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, E
       const turn = await runtime.prompt(instructions, signal, (total, modelCalls, observed) => {
         metering = observed
         cost = { unit: 'tokens', total, modelCalls, complete: false }
-      })
+      }, this.taskTokenBudget === undefined ? {} : { inputTokenBudget: this.taskTokenBudget })
       closure = turn.closure
       const total = turn.inputTokens + turn.outputTokens
       // Root-session usage excludes delegated work, which the SDK does not fully report; it is the whole cost only
       // when delegation is disabled by the evaluation overlay and every model call reported usage.
       cost = { unit: 'tokens', total, modelCalls: turn.modelCalls, complete: this.#noDelegation !== undefined && turn.usageComplete }
       assertLive()
-      const policyAudit = this.options.readPolicyAudit ? await runtime.readEvaluationAudit(turn.sessionId, signal) : undefined
-      assertLive()
-      await runtime.close(this.options.readPolicyAudit === true)
-      runtime = undefined
-      assertLive()
-      let artifact: CandidateArtifact
-      if (manifest.modality === 'text') artifact = { text: turn.finalResponse }
-      else {
-        const { files, deletedFiles } = await workspaceDelta(workspace, manifest.input.fixtures)
-        // The snapshotter overlays writes on the original fixtures; a deletion must
-        // not be silently restored into a snapshot that can pass verification.
-        if (git && deletedFiles.length) throw new Error('dsh-sdk: git-snapshot removed a fixture')
-        artifact = git ? { git: await git.capture(manifest.input.fixtures, files, manifest.limits, signal) }
-          : { files, ...(deletedFiles.length ? { deletedFiles } : {}) }
+      if (turn.budgetStop !== undefined) {
+        // The runtime is already reaped; nothing was produced to verify and no audit is readable for an unfinished turn.
+        await runtime.close()
+        runtime = undefined
+        assertLive()
+        result = { cost, metering: turn.metering, closure, verification: budgetFailure(definition), executionComplete: false,
+          ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
+      } else {
+        const policyAudit = this.options.readPolicyAudit ? await runtime.readEvaluationAudit(turn.sessionId, signal) : undefined
+        assertLive()
+        await runtime.close(this.options.readPolicyAudit === true)
+        runtime = undefined
+        assertLive()
+        let artifact: CandidateArtifact
+        if (manifest.modality === 'text') artifact = { text: turn.finalResponse }
+        else {
+          const { files, deletedFiles } = await workspaceDelta(workspace, manifest.input.fixtures)
+          // The snapshotter overlays writes on the original fixtures; a deletion must
+          // not be silently restored into a snapshot that can pass verification.
+          if (git && deletedFiles.length) throw new Error('dsh-sdk: git-snapshot removed a fixture')
+          artifact = git ? { git: await git.capture(manifest.input.fixtures, files, manifest.limits, signal) }
+            : { files, ...(deletedFiles.length ? { deletedFiles } : {}) }
+        }
+        assertLive()
+        onArtifact?.(structuredClone(artifact))
+        assertLive()
+        const verification = await evaluateTaskInVerifierChild(definition, artifact, { signal })
+        assertLive()
+        // Report a token split only when every model call reported it; otherwise the zeros would be invented.
+        const finalAnswer = manifest.modality === 'text' ? summarizeFinalAnswer(turn.finalResponse) : undefined
+        result = { cost, metering: turn.metering, closure, verification, ...(finalAnswer ? { finalAnswer } : {}), ...(policyAudit ? { policyAudit } : {}), ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
       }
-      assertLive()
-      onArtifact?.(structuredClone(artifact))
-      assertLive()
-      const verification = await evaluateTaskInVerifierChild(definition, artifact, { signal })
-      assertLive()
-      // Report a token split only when every model call reported it; otherwise the zeros would be invented.
-      const finalAnswer = manifest.modality === 'text' ? summarizeFinalAnswer(turn.finalResponse) : undefined
-      result = { cost, metering: turn.metering, closure, verification, ...(finalAnswer ? { finalAnswer } : {}), ...(policyAudit ? { policyAudit } : {}), ...(turn.usageComplete ? { usage: { inputTokens: turn.inputTokens, outputTokens: turn.outputTokens } } : {}) }
     } catch (error) {
       primary = { cause: error }
       if (error instanceof DshTurnError) closure = error.closure
