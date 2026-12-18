@@ -34,18 +34,18 @@ export const DEFAULT_KERNEL_INTEGRITY_PATHS = [
 
 /** Build-time pins for protected runtime artifacts in this checkout. */
 export const DEFAULT_KERNEL_INTEGRITY_DIGESTS = Object.freeze({
-  'apps/cli/lib/bin.js': 'd35e3bd512c438ff509e4b0d0a39fc63d07076d340ea9d6a2a848c3a7c7e74ce',
-  'packages/bundle/base/cordis.patch.yml': '27ea50b21f4f73d93e300ae232903e52c932e0025ecbe877fbd9ffe5e97a8563',
-  'packages/bundle/web-app/cordis.patch.yml': '587f31948744da7339ee2de9f7a745654b36bb6b961cde7362a341d63a955228',
-  'packages/alaira/kernel-contracts/lib/index.js': '140262c2299859ad2c80f5a82be226e7482f3f8720ea1d7b19d418973a055e4e',
-  'packages/alaira/gate/lib/index.js': '4e7263a46c2db6ffcf62f7000b0e40e4594aff93cd41d624c5842a12290779b3',
+  'apps/cli/lib/bin.js': '9559b435616f1363a0766f87120c8b772c4a43950abf8ee40e81bbac7fa151d1',
+  'packages/bundle/base/cordis.patch.yml': '30fba1013f8ff6feeeb344f6f08c17d446099e8acddebeb273a3be3ff0204963',
+  'packages/bundle/web-app/cordis.patch.yml': 'c85787c65d0fffd8f378439e8a39c9e658023c431d83f9b17082052a98629366',
+  'packages/alaira/kernel-contracts/lib/index.js': 'addde610940765dbab1b05a900e670cf70fc0a687c0d1dca2f6abe46e24ff254',
+  'packages/alaira/gate/lib/index.js': 'c5949eaa3d8a60dc61467d67c925434aa7a34d5b85d6366105fcdf6a80c7e953',
   'packages/alaira/experiment-ledger/lib/index.js': '9d1824178bd9591c32d8973d0c39348d28d1487986732979615bf90e25ff82fd',
   'packages/alaira/tool-policy/lib/index.js': '53584033adb1472b473064a0e7ae9b827743fb984c10825d1e3b6f5e410b6d71',
   'packages/alaira/context-policy/lib/index.js': '55507ea2c37d0302962a151736fc732e6fdc1f6f589ab3fd146dc149b58271ad',
-  'packages/alaira/proposer/lib/index.js': 'e61c363b2753e0ee28062e980e243c5af8b4dba4f723e3ae22e1194421ce11e2',
-  'packages/alaira/self-improving/lib/index.js': '59dc06e890ec316341ef1c65a3d0597771d6d7d698debbd2317c4a21918f94b5',
-  'packages/alaira/task-suite/lib/index.js': '89bfc4dfc67298a009d51317f971233c9a0de7bcc68c13c69020d9aadfda1273',
-  'packages/alaira/userland/lib/index.js': '9d518a364a1deb5a1e4736f4196342fe74db3195e4a2533b441825ca146f473b',
+  'packages/alaira/proposer/lib/index.js': '0b3918a3e59f015dc4c97487c30aa098d4394247255f4ced6cd7721d544a9ad6',
+  'packages/alaira/self-improving/lib/index.js': 'ca4f8a266b4a7f1a24c8b8b8de7c5e2596a5cdb24ea11e3220d80717e6a6f1d5',
+  'packages/alaira/task-suite/lib/index.js': 'e7bb6a43896a72cb736674144bc84b96a4d19e06121081019e8e02dab27a60fd',
+  'packages/alaira/userland/lib/index.js': '605562e78bb22963fd7832cbd562a2ecec3f734fde9c3aa0a192d84bc281b650',
 } satisfies Record<(typeof DEFAULT_KERNEL_INTEGRITY_PATHS)[number], string>)
 
 const HARNESS_MARKER = 'packages/alaira/gate/lib/index.js'
