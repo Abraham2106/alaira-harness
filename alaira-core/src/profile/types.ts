@@ -24,6 +24,11 @@ export type HarnessProfile = {
     readonly guards: readonly string[]
   }
   readonly budget: DiffBudget
+  /**
+   * Opt into the skills surface: evaluators that support it project `userland/skills/<name>/SKILL.md` as skills
+   * (DSH: runtime skills). Absent means prompts only, and the manifest digest is unchanged.
+   */
+  readonly skillSurface?: true
   readonly integrity?: KernelIntegritySpec
   /** Host-only root for integrity verification; excluded from manifest digest. */
   readonly integrityRoot?: string

@@ -47,12 +47,13 @@ function parseSurfaces(value: unknown): readonly string[] {
 export function loadHarnessProfile(value: unknown): HarnessProfile {
   const root = plainObject(
     value,
-    ['version', 'id', 'surfaces', 'fixed', 'budget', 'integrity', 'integrityRoot'],
+    ['version', 'id', 'surfaces', 'fixed', 'budget', 'skillSurface', 'integrity', 'integrityRoot'],
     'profile',
   )
   if (root.version !== 1) throw new Error('profile.version: unsupported version')
   const fixedRoot = plainObject(root.fixed, ['prompts', 'tools', 'guards'], 'profile.fixed')
   const integrity = parseIntegrity(root.integrity)
+  if (root.skillSurface !== undefined && typeof root.skillSurface !== 'boolean') throw new Error('profile.skillSurface: expected boolean')
   return {
     version: 1,
     id: nonEmptyString(root.id, 'profile.id'),
@@ -63,6 +64,7 @@ export function loadHarnessProfile(value: unknown): HarnessProfile {
       guards: nameList(fixedRoot.guards, 'profile.fixed.guards'),
     },
     budget: parseDiffBudget(root.budget),
+    ...(root.skillSurface === true ? { skillSurface: true as const } : {}),
     ...(integrity ? { integrity } : {}),
     ...(root.integrityRoot !== undefined
       ? { integrityRoot: nonEmptyString(root.integrityRoot, 'profile.integrityRoot') }

@@ -28,21 +28,38 @@ interface CampaignInputs {
   readonly pointer: Pick<ActiveHarnessPointer, 'readCurrent'>
   readonly journal: Pick<JournalStore, 'readSteps'>
   readonly proposerTransport: { readonly endpoint: string, readonly apiKey: string } | undefined
+  /** The evaluator's artifact check: why it would not carry `path` with `content`, or undefined when it would. */
+  readonly artifactRejection?: (path: string, content: string) => string | undefined
+  /** The evaluator's whole-profile check: why it would not project these files (base profile plus patch), or undefined. */
+  readonly profileRejection?: (files: Iterable<readonly [string, Buffer]>) => string | undefined
 }
 
 export function campaignProposer(input: CampaignInputs) {
-  const { proposerConfig, loop, campaignId, campaignDir, repo, manifest, harnessProfile, store, pointer, journal, proposerTransport } = input
+  const { proposerConfig, loop, campaignId, campaignDir, repo, manifest, harnessProfile, store, pointer, journal, proposerTransport, artifactRejection, profileRejection } = input
+  const accepts = artifactRejection === undefined ? undefined : (path: string, content: string) => artifactRejection(path, content) === undefined
   const proposalDir = join(campaignDir, 'proposals')
   const editPolicy = {
     manifestId: manifest.id, manifestDigest: manifest.digest, editablePaths: manifest.surfaces,
     fixedLoadout: manifest.fixed, budget: manifest.budget,
   }
-  async function materialize(roundId: string, index: number, patch: ScriptedProposerPatch) {
+  // The candidate is the base profile with this patch applied; refuse it if the evaluator could not project it.
+  async function profileRejected(baseDigest: string | undefined, path: string, content: string): Promise<string | undefined> {
+    if (profileRejection === undefined) return undefined
+    if (baseDigest === undefined) return 'proposer: no baseline profile to check the candidate against'
+    const files = await store.reduceVerifiedArtifacts(baseDigest, new Map<string, Buffer>(), (map, artifact, bytes) => map.set(artifact.path, Buffer.from(bytes)))
+    files.set(path, Buffer.from(content))
+    return profileRejection(files)
+  }
+  async function materialize(roundId: string, index: number, patch: ScriptedProposerPatch, baseDigest: string | undefined) {
     const handle = await createCandidateWorktree({ gitRoot: repo, roundId, candidateIndex: index, profile: harnessProfile })
     try {
       await writeUserlandFile(handle.worktreePath, patch.relativePath, patch.content, harnessProfile)
       const delta = mapDeclaredPatchBytes(await extractWorktreeDelta(handle.worktreePath), [patch])
-      const admission = await admitCandidateDiff(manifest, handle.worktreePath, delta)
+      const path = patch.relativePath.replaceAll('\\', '/')
+      const rejected = artifactRejection?.(path, patch.content) ?? await profileRejected(baseDigest, path, patch.content)
+      // Reject at proposal time anything the evaluator would refuse, before it costs an evaluation.
+      const admission = rejected === undefined ? await admitCandidateDiff(manifest, handle.worktreePath, delta)
+        : { decision: 'deny' as const, reason: rejected, path: patch.relativePath }
       return {
         candidateIndex: index, worktreePath: handle.worktreePath, delta,
         patches: [{ relativePath: patch.relativePath, content: patch.content }],
@@ -79,7 +96,7 @@ export function campaignProposer(input: CampaignInputs) {
           const observedPointer = pointer.readCurrent()
           const activeDigest = observedPointer?.profileDigest
           if (!activeDigest || baseline.profileDigest !== activeDigest) throw new Error('proposer: baseline profile changed')
-          const fold = createEditableProposerProjection(editPolicy)
+          const fold = createEditableProposerProjection(editPolicy, accepts)
           const editableFiles = (await store.reduceVerifiedArtifacts(activeDigest, fold, (projection, artifact, bytes) => {
             projection.addVerifiedBytes(artifact, bytes)
             return projection
@@ -150,7 +167,7 @@ export function campaignProposer(input: CampaignInputs) {
           patch = patches[0]
         }
         if (patch === undefined) throw new ProposerAdapterError('NO_PATCHES', 'proposer: no patch for this slot')
-        return materialize(roundId, index, patch)
+        return materialize(roundId, index, patch, baseline.profileDigest)
       },
       async cancel() { controller.abort() },
     }

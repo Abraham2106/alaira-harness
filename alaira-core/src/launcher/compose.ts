@@ -4,7 +4,8 @@
  * candidate repository under the proposer root, runs Algorithm 1 with the DSH SDK evaluator, and writes the event
  * log and the offline report. The product process takes no part.
  *
- * DSH receives prompt-only profiles through a Cordis system-prompt patch. Other executable surfaces fail closed.
+ * DSH receives profiles through a Cordis system-prompt patch: prompts, closed-list components and, when the harness
+ * profile sets `skillSurface`, `userland/skills/<name>/SKILL.md` as runtime skills. Other executable surfaces fail closed.
  */
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -22,7 +23,7 @@ import { campaignProposer } from './campaign-proposer.ts'
 import { assertDisjointRoots } from '../proposer/root.ts'
 import { DshSdkTaskEvaluator, type DshSdkEvaluateOptions } from '../hosts/dsh-sdk/index.ts'
 import { OpenRouterTaskEvaluator } from '../hosts/openrouter/evaluator.ts'
-import { collectProfilePersonaSuffix, HARNESS_COMPONENTS_PATH, isDshPromptArtifactPath, parseHarnessComponents, profilePatchText, type HarnessComponents } from '../hosts/dsh-sdk/profile-patch.ts'
+import { collectDshProfile, dshArtifactRejection, dshProfileRejection } from '../hosts/dsh-sdk/profile-patch.ts'
 import { loadTaskCatalog } from '../tasks/catalog.ts'
 import { splitTaskCatalog } from '../tasks/partitions.ts'
 import { CampaignEvaluator, campaignEvaluatorDigest, campaignPlanDigest, driverFingerprint, driverVersionLabel, type CampaignKernelResult } from '../tasks/campaign-evaluator.ts'
@@ -245,17 +246,16 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
       await writeFile(patchPath, JSON.stringify({ format: PROFILE_PATCH_FORMAT, profileDigest: profile.digest, files: contents }))
       return evaluatePreparedProfile(profile.digest, { patches: Object.freeze([patchPath]) })
     }
-    const emptyPromptProjection = () => ({ prompts: collectProfilePersonaSuffix(), supported: true, components: {} as HarnessComponents })
+    const skillSurface = harnessProfile.skillSurface === true
+    // The proposer checks candidates with this same fold (`dshProfileRejection`), so it refuses what this would throw on.
+    const emptyPromptProjection = () => collectDshProfile({ skills: skillSurface })
     const addPrompt = (view: ReturnType<typeof emptyPromptProjection>, artifact: UserlandArtifactRef, bytes: Buffer) => {
-      if (artifact.path === HARNESS_COMPONENTS_PATH) {
-        try { view.components = parseHarnessComponents(JSON.parse(bytes.toString('utf8'))) } catch { view.supported = false }
-      } else if (!isDshPromptArtifactPath(artifact.path)) view.supported = false
-      else view.prompts.add(artifact.path, bytes)
+      view.add(artifact.path, bytes)
       return view
     }
     const evaluateDshPromptProjection = async (digest: string, view: ReturnType<typeof emptyPromptProjection>): Promise<CampaignKernelResult> => {
-      if (!view.supported) throw new Error('profile-evaluation: DSH profile supports prompt artifacts only')
-      const text = profilePatchText(view.prompts.finish(), view.components)
+      // Without skills the patch is byte-identical to the prompt-only patch.
+      const text = view.finish()
       if (evaluator instanceof DshSdkTaskEvaluator || seams.auditedDshEvaluator?.acceptsCanonicalProfilePatch === true) {
         return evaluatePreparedProfile(digest, { canonicalProfilePatch: text })
       }
@@ -294,6 +294,10 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     const createProposer = campaignProposer({
       proposerConfig, loop: config.loop, campaignId: config.campaignId, campaignDir,
       repo, manifest, harnessProfile, store, pointer, journal, proposerTransport,
+      ...(dshProfile ? {
+        artifactRejection: (path: string, content: string) => dshArtifactRejection(path, content, { skills: skillSurface }),
+        profileRejection: (files: Iterable<readonly [string, Buffer]>) => dshProfileRejection(files, { skills: skillSurface }),
+      } : {}),
     })
     const planDigest = campaignPlanDigest(catalog.hash, split.splitsHash, run.repetitions, request, outcomeProtocol)
     const runManifest: RunManifest = {

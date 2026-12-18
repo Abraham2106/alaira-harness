@@ -65,8 +65,12 @@ export interface EditableProposerFile {
   readonly content: string
 }
 
-/** Bounded projection. Filling it does not waive verification of later archive entries. */
-export function createEditableProposerProjection(policy: ProposerEditPolicy): {
+/**
+ * Bounded projection. Filling it does not waive verification of later archive entries.
+ * `accepts` is the evaluator's own artifact check: a file it would not evaluate is never shown as editable, so the
+ * proposer cannot draft a change the evaluator would drop.
+ */
+export function createEditableProposerProjection(policy: ProposerEditPolicy, accepts?: (path: string, content: string) => boolean): {
   add(file: EditableProposerFile): void
   addVerifiedBytes(artifact: { readonly path: string; readonly digest: string }, content: Buffer): void
   finish(): readonly EditableProposerFile[]
@@ -85,6 +89,7 @@ export function createEditableProposerProjection(policy: ProposerEditPolicy): {
       || !roots.some(root => path.startsWith(root))
       || fixed.has(path) || fixed.has(name) || fixed.has(name.replace(/\.(txt|md)$/, ''))
       || selected.some(row => row.relativePath === path)
+      || accepts !== undefined && !accepts(path, file.content)
       || size > 4096 || bytes + size > 16384 || selected.length >= 8
       || createHash('sha256').update(file.content).digest('hex') !== file.digest) return
     selected.push(Object.freeze({ relativePath: path, digest: file.digest, content: file.content }))
@@ -101,8 +106,8 @@ export function createEditableProposerProjection(policy: ProposerEditPolicy): {
   }
 }
 
-export function projectEditableFiles(files: readonly EditableProposerFile[], policy: ProposerEditPolicy): readonly EditableProposerFile[] {
-  const projection = createEditableProposerProjection(policy)
+export function projectEditableFiles(files: readonly EditableProposerFile[], policy: ProposerEditPolicy, accepts?: (path: string, content: string) => boolean): readonly EditableProposerFile[] {
+  const projection = createEditableProposerProjection(policy, accepts)
   for (const file of files) projection.add(file)
   return projection.finish()
 }

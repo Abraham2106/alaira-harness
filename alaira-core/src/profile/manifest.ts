@@ -10,6 +10,8 @@ export function manifestPayload(profile: HarnessProfile): Record<string, unknown
     surfaces: profile.surfaces,
     fixed: profile.fixed,
     budget: profile.budget,
+    // Present only when on, so prompt-only manifests keep their digest.
+    ...(profile.skillSurface === true ? { skillSurface: true } : {}),
   }
 }
 
