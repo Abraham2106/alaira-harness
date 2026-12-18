@@ -383,7 +383,8 @@ it.each([
         expect(await readdir(join(profilesRoot, 'revisions'))).toHaveLength(2)
       } else {
         expect(marks).toHaveLength(0)
-        expect(await readdir(join(profilesRoot, 'revisions'))).toHaveLength(1)
+        // The rejected candidate stays archived: it was evaluated from its immutable snapshot, never promoted.
+        expect(await readdir(join(profilesRoot, 'revisions'))).toHaveLength(2)
         expect(ledger.some(row => row.payload.entry?.reasonCodes.includes('R3'))).toBe(true)
       }
     },

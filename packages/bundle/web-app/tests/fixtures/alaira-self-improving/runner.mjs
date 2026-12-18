@@ -86,8 +86,9 @@ try {
     const routes = new Map()
     apply({
       alairaSelfImproving: service,
-      connection: { requestRejection: req => req.headers.authorization === 'Bearer fixture-local' ? undefined : 401,
-        admit: () => ({ peer: { principal: { kind: 'owner' } } }) },
+      // Admits only the fixture bearer, as the host connection admits only authenticated requests.
+      connection: { admit: req => req.headers.authorization === 'Bearer fixture-local'
+        ? { peer: { principal: { kind: 'owner' } } } : { rejection: 401 } },
       webServer: { register: route => { routes.set(route.path, route.handler); return () => {} } },
       effect: fn => fn(),
     })
