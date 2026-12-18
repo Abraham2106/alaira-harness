@@ -67,7 +67,9 @@ const SKILL_ENTRY = /^- `([a-z0-9][a-z0-9-]*)`: /gm
 export function classifyUserMessage(text: string, instructions: string): UserMessage {
   if (text === instructions) return { kind: 'instructions', text }
   if (/^<system-reminder>\s*The following workspace instructions may be relevant/.test(text)) return { kind: 'inherited-instructions', text }
-  if (/^<system-reminder>\s*A skill is a reusable set of task-specific instructions/.test(text) && text.includes('<available_skills>')) {
+  // First publication, or DSH's complete replacement catalog. Either way only a captured catalog text is authorized.
+  if (/^<system-reminder>\s*(?:A skill is a reusable set of task-specific instructions|The available skill catalog changed\.)/.test(text)
+    && text.includes('<available_skills>')) {
     return { kind: 'skill-catalog', text, skills: [...text.matchAll(SKILL_ENTRY)].map(match => match[1]!) }
   }
   if (/^<system-reminder>\s*The following information describes your current session/.test(text)) return { kind: 'session-context', text }

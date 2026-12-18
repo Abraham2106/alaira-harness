@@ -12,7 +12,8 @@
  */
 import { createHash } from 'node:crypto'
 import { setTimeout } from 'node:timers/promises'
-import { SDK_PERSONA_PREFIX } from '../../../alaira-core/src/hosts/dsh-sdk/profile-patch.ts'
+import { canonicalProfileSkills, SDK_PERSONA_PREFIX } from '../../../alaira-core/src/hosts/dsh-sdk/profile-patch.ts'
+import { renderSkillContent } from '../../../packages/skill/skill/src/index.ts'
 import { DshSdkEvaluationError } from '../../../alaira-core/src/hosts/dsh-sdk/evaluator.ts'
 import { TASK_TOKEN_BUDGET_STOP } from '../../../alaira-core/src/hosts/dsh-sdk/runtime.ts'
 import type { ModelTokenCost, TaskEvaluationDiagnosticsContext, TaskEvaluationResultPort, TurnClosureEvidence } from '../../../alaira-core/src/tasks/ports.ts'
@@ -51,6 +52,19 @@ export function minimalPersonaRequest(raw: string, model: string, instructions: 
     })
   }
   return JSON.stringify(body)
+}
+
+/**
+ * The `skill` tool results an evaluation may forward: DSH's rendering of each runtime skill the canonical profile
+ * registers (profile-skills.mjs: provider "runtime", no resources) whose name the captured catalog also listed.
+ * A profile that is not canonical yields none; the isolated audit refuses to run it anyway.
+ */
+export function profileSkillResults(canonicalProfilePatch: string | undefined, catalog: ReadonlySet<string>): ReadonlySet<string> {
+  if (canonicalProfilePatch === undefined) return new Set()
+  let skills: ReturnType<typeof canonicalProfileSkills>
+  try { skills = canonicalProfileSkills(canonicalProfilePatch) } catch { return new Set() }
+  return new Set(skills.filter(skill => catalog.has(skill.name))
+    .map(skill => renderSkillContent({ name: skill.name, provider: 'runtime', content: skill.content })))
 }
 
 /** The subset of alaira-core's TaskEvaluatorPort this adapter needs (kept structural to avoid a core import). */
@@ -166,7 +180,9 @@ export class GuardedTaskEvaluator<O = unknown> {
       throw new Error('guarded evaluator: the capture run sent no request', captured.result.status === 'rejected' ? { cause: captured.result.reason } : {})
     }
     // The output cap is DSH's own for this evaluation (campaigns may leave it unset): pin what the capture sent.
-    const pinned = { ...scopeFromCapture(first, seed), maxTokens: (parseOutboundRequest(first, seed.instructions).maxTokens as number | null) ?? null }
+    const captureScope = scopeFromCapture(first, seed)
+    const pinned = { ...captureScope, maxTokens: (parseOutboundRequest(first, seed.instructions).maxTokens as number | null) ?? null,
+      skillResults: profileSkillResults(options?.canonicalProfilePatch, captureScope.skills) }
     const sleep = this.#o.sleep ?? ((ms, signal) => setTimeout(ms, undefined, { signal }))
     const signal = authority?.signal
     let closureWriteFailures = 0

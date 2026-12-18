@@ -4,7 +4,7 @@ import { closeSync, constants, fstatSync, openSync, readSync } from 'node:fs'
 import { open, writeFile } from 'node:fs/promises'
 import { isAbsolute, join } from 'node:path'
 import { hashValue } from '../../tasks/canonical.ts'
-import { MAX_CANONICAL_PROFILE_BYTES, writeCanonicalProfilePatch } from './profile-patch.ts'
+import { canonicalProfileSkills, MAX_CANONICAL_PROFILE_BYTES, writeCanonicalProfilePatch } from './profile-patch.ts'
 
 export interface DshIsolatedAuditDeployment {
   readonly auditModule: string
@@ -16,6 +16,8 @@ export interface DshIsolatedAuditDeployment {
   /**
    * Exact tool names the bridge may authorize, by effect class. Absent means none: every tool call is denied.
    * Evaluation origin forbids `process` and `network` in tool-policy, so only these two classes are accepted here.
+   * When at least one tool is read-only, an evaluation whose canonical profile registers skills also gets `skill`
+   * as read-only (see `prepare`); that grant is not part of the fingerprint.
    */
   readonly classes?: Readonly<Record<string, 'read-only' | 'workspace-write'>>
 }
@@ -103,6 +105,12 @@ export class IsolatedDshPolicyAudit {
       canonicalProfile = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
     }
     if (canonicalProfile !== undefined) patches.push(await writeCanonicalProfilePatch(root, canonicalProfile, signal))
+    // A profile that registers skills needs the `skill` tool: it only returns those skills' instructions, so it is read-only.
+    // Granted per evaluation, so a profile without skills keeps the policy and fingerprint of its deployment.
+    const profileSkills = canonicalProfile !== undefined && canonicalProfileSkills(canonicalProfile).length > 0
+    const classes = profileSkills && !Object.hasOwn(this.#classes, 'skill') && this.readsFiles
+      ? Object.fromEntries(Object.entries({ ...this.#classes, skill: 'read-only' }).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0))
+      : this.#classes
     const [audit,policy,bridge,sdk] = this.#modules
     const host = join(root,'isolated-audit.cordis.patch.yml')
     const yaml = `- insert:
@@ -115,7 +123,7 @@ export class IsolatedDshPolicyAudit {
       name: ${JSON.stringify(policy.path)}
       config:
         revision: ${JSON.stringify(this.#revision)}
-        classes: ${JSON.stringify(this.#classes)}
+        classes: ${JSON.stringify(classes)}
     - id: alaira-sdk-locked-evaluation-policy
       name: ${JSON.stringify(bridge.path)}
     - id: alaira-audited-sdk-server

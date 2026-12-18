@@ -28,6 +28,8 @@ export interface EgressScope {
   /** Skill identifiers this arm may list in its skill catalog. */
   readonly skills: ReadonlySet<string>
   readonly skillCatalogs?: ReadonlySet<string>
+  /** Exact `skill` tool results this arm may send: the rendered instructions of its profile's own skills. */
+  readonly skillResults?: ReadonlySet<string>
   /** The caller may reserve a conservative upper bound before each dispatch. */
   readonly reserveGeneration?: (request: OutboundRequest) => boolean
   readonly projectRequest?: (raw: string) => string
@@ -133,9 +135,11 @@ export const userMessagesInScope: EgressRule = {
 export const toolResultProvenance: EgressRule = {
   id: 'tool-provenance',
   check: (r, s, observe) => r.toolResults.flatMap((result, index) => {
+    const call = r.toolResultCalls?.[index]
+    // A loaded profile skill is authorized whole: byte-equal to its rendering, answering a `skill` call.
+    if (call?.tool === 'skill' && s.skillResults?.has(result)) return []
     const foreign = s.fixtures.foreignLines(result)
     if (!foreign.length) return []
-    const call = r.toolResultCalls?.[index]
     const kind = s.fixtures.resultClass(result)
     if (observe) {
       const line = foreign[0]!

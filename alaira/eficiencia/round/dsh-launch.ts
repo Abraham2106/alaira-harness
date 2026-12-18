@@ -48,6 +48,7 @@ export function auditedDshOptions(input: AuditedDshInput): DshSdkEvaluatorOption
       sdkServer: join(root, 'packages/sdk/server/src/index.ts'),
       revision,
       maxRecords,
+      // `skill` is added as read-only per evaluation when the canonical profile registers skills (IsolatedDshPolicyAudit).
       classes: { read: 'read-only', glob: 'read-only', grep: 'read-only' },
     },
   }

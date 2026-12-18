@@ -219,6 +219,15 @@ function skillRows(skills: readonly ProfileSkill[]): string[] {
 }
 const SKILLS_LINE_PREFIX = '        skills: '
 
+/**
+ * The skills a canonical profile patch registers (empty when it has none). Only the skills row is read and validated;
+ * whether the rest of the text is canonical is `writeCanonicalProfilePatch`'s check.
+ */
+export function canonicalProfileSkills(text: string): readonly ProfileSkill[] {
+  const line = text.split('\n').find(l => l.startsWith(SKILLS_LINE_PREFIX))
+  return line === undefined ? [] : canonicalSkills(JSON.parse(line.slice(SKILLS_LINE_PREFIX.length)))
+}
+
 export interface ProfileArtifactRef {
   readonly path: string
 }
