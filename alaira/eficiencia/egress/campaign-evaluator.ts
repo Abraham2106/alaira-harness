@@ -30,9 +30,8 @@ interface GuardedDshCampaignOptions {
   readonly replayJournal?: string
   readonly requireClosureEvidence?: boolean
   /**
-   * Per-task input-token budget for the live evaluator (see DshSdkEvaluatorOptions.taskTokenBudget). The audited
-   * campaign launcher (compose.ts) currently rejects run.taskTokenBudget, because a budget stop leaves the task
-   * without a policy audit; the option stays for a later partial-session audit.
+   * Per-task input-token budget for the live evaluator (see DshSdkEvaluatorOptions.taskTokenBudget). The host enforces
+   * it through workspace policy v3, so a stopped task keeps its policy audit. The capture run has no budget.
    */
   readonly taskTokenBudget?: number
 }
@@ -61,7 +60,8 @@ export function createGuardedDshCampaignEvaluator(options: GuardedDshCampaignOpt
       timeouts: { initializeMs: 240_000, requestMs: 300_000 }, turnTimeoutMs: 1_800_000,
       ...(name === 'live' && replayJournal !== undefined ? { replayJournal } : {}),
       bridge, revision: bridge === 'v1' ? 'rsi-auditado-v1' : 'rsi-auditado-v2',
-    }), ...(name === 'live' && taskTokenBudget !== undefined ? { taskTokenBudget } : {}) })
+      ...(name === 'live' && taskTokenBudget !== undefined ? { taskTokenBudget } : {}),
+    }) })
   }
   const closures = join(gatewayDir, 'closures.jsonl')
   const evaluator = new GuardedTaskEvaluator<DshSdkEvaluateOptions>({

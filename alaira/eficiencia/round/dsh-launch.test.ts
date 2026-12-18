@@ -172,6 +172,20 @@ test('toolOutputCap adds the read-cap overlay after no-shell and before host ext
   assert.deepEqual(auditedDshOptions({ ...input, toolOutputCap: true }).launch.patches, [sdk, route, noShell, cap, extra])
 })
 
+test('taskTokenBudget selects the budget-enforcing v3 bridge and passes the budget to the evaluator; v1 refuses it', () => {
+  const input = { root, routePatch: join(root, 'budget', 'route.yml'), env: {}, workRoot: join(root, 'budget', 'work'),
+    timeouts: { initializeMs: 1, requestMs: 1 }, turnTimeoutMs: undefined, bridge: 'v2' as const, revision: 'budget-v2' }
+  const plain = auditedDshOptions(input)
+  assert.equal(plain.taskTokenBudget, undefined)
+  assert.equal(plain.isolatedAudit!.lockedBridge, join(root, 'alaira-core/hosts-patches/sdk-workspace-evaluation-policy-v2.mjs'))
+  const budgeted = auditedDshOptions({ ...input, taskTokenBudget: 40_000 })
+  assert.equal(budgeted.taskTokenBudget, 40_000)
+  assert.equal(budgeted.isolatedAudit!.lockedBridge, join(root, 'alaira-core/hosts-patches/sdk-workspace-evaluation-policy-v3.mjs'))
+  // The evaluator writes the budget into the bridge config itself; the deployment stays the same otherwise.
+  assert.deepEqual({ ...budgeted.isolatedAudit, lockedBridge: undefined }, { ...plain.isolatedAudit, lockedBridge: undefined })
+  assert.throws(() => auditedDshOptions({ ...input, bridge: 'v1', revision: 'budget-v1', taskTokenBudget: 40_000 }), /requires bridge v2/)
+})
+
 test('the read-cap overlay targets the dsh-base tool-fs row and validates against its real Config', async () => {
   const { readFileSync } = await import('node:fs')
   const { fileURLToPath } = await import('node:url')

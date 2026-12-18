@@ -86,8 +86,8 @@ const evaluator = createGuardedDshCampaignEvaluator({
   root, gatewayDir, evaluatorRoot: config.roots.evaluator, captureProxy, liveProxy,
   model: config.model.model, maxTokens: config.run?.maxTokens ?? null, upstreamHost: rehearsalPatch ? 'loopback-rehearsal-patch-v2' : rehearsal ? 'loopback-rehearsal' : upstream.host,
   forbiddenStrings, bridge: BRIDGE, minimalPersona,
-  // Forwarded only so the evaluator matches the config; compose.ts rejects run.taskTokenBudget with this audited
-  // evaluator until a budget-stopped (partial) session can be audited.
+  // The live run enforces it in the host (workspace policy v3), so a stopped task keeps its policy audit. Requires
+  // ALAIRA_BRIDGE=v2; v1 refuses a budget.
   ...(config.run?.taskTokenBudget === undefined ? {} : { taskTokenBudget: config.run.taskTokenBudget }),
   ...(process.env.ALAIRA_REPLAY_JOURNAL ? { replayJournal: resolve(process.env.ALAIRA_REPLAY_JOURNAL) } : {}),
 })

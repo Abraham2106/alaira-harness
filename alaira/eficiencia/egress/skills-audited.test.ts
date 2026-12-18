@@ -23,6 +23,7 @@ import type { TaskEvaluationResultPort } from '../../../alaira-core/src/tasks/po
 import { auditedDshOptions } from '../round/dsh-launch.ts'
 import { authorizeWorkspaceCall as authorizeV1 } from '../../../alaira-core/hosts-patches/sdk-workspace-evaluation-policy.mjs'
 import { authorizeWorkspaceCall as authorizeV2 } from '../../../alaira-core/hosts-patches/sdk-workspace-evaluation-policy-v2.mjs'
+import { authorizeWorkspaceCall as authorizeV3 } from '../../../alaira-core/hosts-patches/sdk-workspace-evaluation-policy-v3.mjs'
 import { EgressProxy } from './proxy.ts'
 import { EgressBlockedError, GuardedTaskEvaluator, minimalPersonaRequest, type AuditedEvaluator } from './guarded-evaluator.ts'
 import { FixtureIndex } from './provenance.ts'
@@ -172,10 +173,11 @@ test('MOCK piece 4a: the audited tool policy classifies `skill` as read-only onl
   assert.deepEqual(await policyClasses(t, READ_CLASSES, withSkills), { glob: 'read-only', grep: 'read-only', read: 'read-only', skill: 'read-only' })
   assert.deepEqual(await policyClasses(t, READ_CLASSES, withoutSkills), { glob: 'read-only', grep: 'read-only', read: 'read-only' })
   assert.deepEqual(await policyClasses(t, {}, withSkills), {}, 'a deployment that denies every tool is not widened')
-  // Both locked bridges authorize the call: `name` is not a path argument.
+  // Every workspace bridge authorizes the call: `name` is not a path argument.
   const call = { name: 'skill', arguments: { name: skill.name }, signal: new AbortController().signal }
   assert.equal(authorizeV1(call, 'read-only'), true)
   assert.equal(authorizeV2(call, 'read-only'), true)
+  assert.equal(authorizeV3(call, 'read-only'), true)
 })
 
 test('MOCK piece 4b: the gateway forwards the exact skill result (2/2) and still blocks any other foreign text', async t => {

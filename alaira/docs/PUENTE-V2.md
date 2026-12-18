@@ -27,3 +27,9 @@ Regresiones unitarias: `node --test alaira/recipes/r2-grep-false-positive.test.m
 - `sdk-workspace-evaluation-policy-v2.mjs`: una línea. Se salta solo `pattern` cuando la herramienta es `grep`.
 - v1 queda intacto. `alaira/rsi-auditado.mts` elige la revisión con `ALAIRA_BRIDGE` (`v2` por defecto, `v1` para reproducir recibos viejos). La revisión entra en la identidad del evaluador (`rsi-auditado-v2`), así que los recibos de las dos revisiones no se mezclan.
 - No cambian R2, el evaluador, `packages/alaira/tool-policy` ni las clases autorizadas.
+
+## v3 · presupuesto de tokens por tarea (2026-12-18)
+- `sdk-workspace-evaluation-policy-v3.mjs`: mismas comprobaciones de workspace que v2, más `config.inputTokenBudget` opcional. Mide los tokens de entrada de cada llamada (sin caché, lectura y escritura de caché) y, antes de despachar la siguiente, cancela el turno con el motivo de hook `task-token-budget` si el total ya pasó el presupuesto. No se abre ningún stream, así que la auditoría concilia.
+- Se usa solo cuando la campaña fija `run.taskTokenBudget` y con `ALAIRA_BRIDGE=v2`; v1 rechaza el presupuesto. Sin presupuesto se sigue usando v2, así que la huella de las campañas existentes no cambia.
+- El servidor SDK auditado acepta ese final solo si la política lo confirma (`budgetStopped: true` en su instantánea). Cualquier otra cancelación no cuenta como cubierta.
+- El runtime de Alaira solo observa: si el host despacha una llamada con el presupuesto ya pasado, la evaluación falla.
