@@ -23,6 +23,8 @@ interface CampaignInputs {
     readonly artifactRejection?: (path: string, content: string) => string | undefined;
     /** The evaluator's whole-profile check: why it would not project these files (base profile plus patch), or undefined. */
     readonly profileRejection?: (files: Iterable<readonly [string, Buffer]>) => string | undefined;
+    /** The campaign sets `run.taskTokenBudget`; without it the proposer is not shown budgetMeter, which needs one. */
+    readonly taskTokenBudget?: boolean;
 }
 export declare function campaignProposer(input: CampaignInputs): (roundId: string, baseline: CampaignKernelResult, roundNumber: number) => ProposerSession;
 export {};

@@ -46,6 +46,16 @@ const PartitionMetrics=s.strictObject({
   heldOut:s.strictObject({ meanP:s.number(),cost:s.number(),violations:s.number().int().nonnegative() }),
 })
 
+const natural=s.number().int().nonnegative().refine(Number.isSafeInteger,{ message:'expected safe integer' })
+const GateCostEvidence=s.strictObject({ total:natural,complete:s.custom((value):value is boolean=>typeof value==='boolean') })
+
+// Gamma-4 rows only, so gamma-3 rows keep their exact bytes: the cost and size inputs that let a decision be replayed.
+const GateDecisionEvidence=s.strictObject({
+  baselineCost:GateCostEvidence,candidateCost:GateCostEvidence,costAnchor:GateCostEvidence,
+  baselineProfileBytes:natural.optional(),candidateProfileBytes:natural.optional(),
+  pairedOutcomes:s.strictObject({ improved:natural,worsened:natural }).optional(),
+})
+
 const ExperimentEntry=s.strictObject({
   roundId:label,candidateId:label,diffDigest:sha256,auditRecord:ExperimentAuditRecord,partitionMetrics:PartitionMetrics,
   gateVersion:label,driverVersion:label,driverFingerprint:sha256,
@@ -56,6 +66,12 @@ const ExperimentEntry=s.strictObject({
     checkId:label,policyDigest:sha256,baselineCheckpointId:label,candidateCheckpointId:label,
     baselineReceiptDigest:sha256,candidateReceiptDigest:sha256,lateRegressions:s.number().int().positive(),
   }).optional(),
+  acceptBasis:s.enum(['gain','simpler-or-cheaper']).optional(),
+  gateEvidence:GateDecisionEvidence.optional(),
+}).refine(entry=>entry.acceptBasis===undefined||entry.decision==='accept'&&entry.gateEvidence!==undefined,{
+  message:'Accept basis requires an accepted decision with its evidence',path:['acceptBasis'],
+}).refine(entry=>entry.gateEvidence===undefined||entry.decision==='accept'||entry.decision==='reject',{
+  message:'Gate evidence requires a gate decision',path:['gateEvidence'],
 }).refine(entry=>entry.transition===undefined||entry.decision==='rollback',{
   message:'Rollback transition requires a rollback decision',path:['transition'],
 }).refine(entry=>entry.transition===undefined||entry.transition.fromProfileDigest!==entry.transition.toProfileDigest,{

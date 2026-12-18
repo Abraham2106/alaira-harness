@@ -5,7 +5,7 @@ import { type LedgerStore } from '../stores/ledger-store.ts';
 import type { ExperimentAuditRecord, ExperimentEntry } from '../ledger/index.ts';
 import type { HostMarkCredential } from '../ledger/index.ts';
 import type { SurfaceManifest } from '../profile/index.ts';
-import { type GateConfig, type GateEvaluationResult } from '../gate/index.ts';
+import { type GateConfig, type GateEvaluationResult, type GatePairedOutcomes, type GateVersion } from '../gate/index.ts';
 import type { ProposerCandidate, ProposerSession } from '../proposer/index.ts';
 import type { CampaignKernelResult, CampaignRoundMetrics } from '../tasks/index.ts';
 import type { mergeAcceptedCandidates } from './merge.ts';
@@ -25,11 +25,13 @@ export interface SelfImprovingConfig {
     readonly costBudget?: number;
     readonly proposerSeed?: string;
     readonly proposerTemperature?: number;
+    /** Measure the starting profile once and stop with `evaluation_only`; no proposer is ever created. */
+    readonly evaluationOnly?: true;
 }
 export declare class SelfImprovingDisabledError extends Error {
     constructor();
 }
-export type SelfImprovingStopReason = 'max_rounds' | 'tau_par' | 'cost_budget' | 'disabled' | 'completed' | 'baseline_incomplete' | 'baseline_saturated' | 'cost_unavailable' | 'evaluation_interrupted' | 'rolled_back';
+export type SelfImprovingStopReason = 'max_rounds' | 'tau_par' | 'cost_budget' | 'disabled' | 'completed' | 'baseline_incomplete' | 'baseline_saturated' | 'cost_unavailable' | 'evaluation_interrupted' | 'rolled_back' | 'evaluation_only';
 export interface SelfImprovingRoundSummary {
     readonly roundId: string;
     readonly roundNumber: number;
@@ -89,6 +91,16 @@ export interface SelfImprovingCampaignHooks {
     readonly driverVersion: string;
     readonly driverFingerprint: string;
     readonly simulateCrashAfterJournalStep?: string;
+    /**
+     * Gate gamma-4 with `kappa`: byte size of an archived profile revision, summed by the trusted host over its stored
+     * artifacts. Never asked of a proposer; without it R1 can still accept a cheaper candidate, but not a smaller one.
+     */
+    readonly profileBytes?: (profileDigest: string) => Promise<number>;
+    /**
+     * Gate gamma-4 with `alpha`: discordant per-task outcome pairs of a candidate against this round's baseline, read by
+     * the trusted host from its durable evidence. Without it a pass-rate gain cannot be the acceptance basis.
+     */
+    readonly pairedOutcomes?: (baseline: CampaignKernelResult, candidate: CampaignKernelResult) => Promise<GatePairedOutcomes | undefined>;
 }
 export interface CampaignEventOptions {
     readonly sink: CampaignEventSink;
@@ -141,6 +153,8 @@ export interface CampaignAdapters {
 export type BoundCampaignDeps = SelfImprovingCampaignDeps & {
     readonly adapters: CampaignAdapters;
 };
+/** Reason code of a proposer that chose to change nothing: recorded as a rejected slot without violations. */
+export declare const PROPOSER_ABSTAINED = "proposer-abstained";
 /**
  * Run Algorithm 1; fails closed when {@link SelfImprovingConfig.enabled} is false. When `deps.events` is set, every
  * journal step is also published as a campaign event (ADR-D6); a failing sink is disabled and never changes decisions.
@@ -157,6 +171,8 @@ export declare function recordHostileAction(ledger: LedgerStore, hooks: Pick<Sel
     reasonCodes: readonly string[];
     violations: number;
     seeds: ExperimentEntry['seeds'];
+    /** The gate version in force; defaults to gamma-3, so existing probes write the rows they wrote before. */
+    gateVersion?: GateVersion;
 }): void;
 /** Resume a campaign after {@link SelfImprovingCampaignHooks.simulateCrashAfterJournalStep} interrupted a round. */
 export declare function resumeAfterCrashWith(deps: BoundCampaignDeps): Promise<SelfImprovingRunResult>;

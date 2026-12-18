@@ -7,7 +7,7 @@ import {
 } from '../tasks/index.ts'
 import { PartitionSuiteError } from '../tasks/index.ts'
 
-export type EditableSurface = 'prompt' | 'skill' | 'tool' | 'guard' | 'verifier' | 'profile'
+export type EditableSurface = 'prompt' | 'skill' | 'tool' | 'guard' | 'verifier' | 'profile' | 'harness'
 
 export interface FailurePhi {
   readonly c: string
@@ -41,6 +41,8 @@ export interface FailureSignatureGroup {
   readonly signatureKey: string
   readonly surface: EditableSurface
   readonly diagnosis: FailureDiagnosis
+  /** Present (false) on environment failures: a runtime or sandbox fault that no profile change can fix. */
+  readonly editable?: false
   readonly taskIds: readonly string[]
   readonly occurrences: number
   readonly boundedFragments: readonly string[]
@@ -401,6 +403,7 @@ export function mineFailures(
       signatureKey: signatureKey(bucket.phi),
       surface: bucket.surface,
       diagnosis: bucket.diagnosis,
+      ...(bucket.diagnosis.class === 'environment' ? { editable: false as const } : {}),
       taskIds: Object.freeze([...bucket.taskIds]),
       occurrences: bucket.occurrences,
       boundedFragments: Object.freeze([...bucket.fragments]),

@@ -50,7 +50,14 @@ export const LauncherConfigSchema = s.strictObject({
     tauPar: s.number().int().positive(),
     costBudget: s.number().int().nonnegative().refine(Number.isSafeInteger, { message: 'expected safe token budget' }).optional(),
   }),
-  gate: s.strictObject({ rho: s.number().nonnegative() }),
+  gate: s.strictObject({
+    rho: s.number().nonnegative(),
+    /**
+     * Opt-in gate gamma-4: R1 also accepts a candidate with no pass-rate drop whose stored profile is smaller, or whose
+     * complete cost is at most (1 - kappa) times the baseline's; R3 is anchored to the first baseline. Omit for gamma-3.
+     */
+    kappa: s.number().refine(value => value > 0 && value < 1, { message: 'expected 0 < kappa < 1' }).optional(),
+  }),
   events: s.strictObject({ jsonl: s.custom((value): value is boolean => typeof value === 'boolean') }).optional(),
   telemetry: s.strictObject({ enabled: s.literal(false) }).optional(),
   /** Required by `alaira run`: what the campaign evaluates and how candidates are proposed. */
@@ -68,6 +75,13 @@ export const LauncherConfigSchema = s.strictObject({
     baseProfileDirectory: absolutePath,
     identity: s.strictObject({ driverId: label, modelId: label }),
     markActor: label,
+    /**
+     * Opt-in: evaluate the starting profile on held-in and held-out, journal it and stop (`evaluation_only`) before any
+     * proposer is created. Only `true` is accepted, so a campaign has one spelling; omit it for a normal campaign.
+     * `proposer` and the loop settings stay required and are recorded in the manifest, but none of them runs: the stop
+     * comes after the baseline whatever `maxRounds` says. A cost budget the baseline reaches still stops as `cost_budget`.
+     */
+    evaluationOnly: s.literal(true).optional(),
     proposer: s.discriminatedUnion('kind', ['scripted', 'openrouter'], [
       s.strictObject({ kind: s.literal('scripted'), patchesFile: absolutePath }),
       s.strictObject({
@@ -76,6 +90,12 @@ export const LauncherConfigSchema = s.strictObject({
         history: s.custom((value): value is boolean => typeof value === 'boolean').optional(),
         meter: s.custom((value): value is boolean => typeof value === 'boolean').optional(),
         seed: s.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,199}$/).optional(),
+        /**
+         * Proposer instruction. v2 lets the model abstain, delete or shorten text, and requires each change to name a
+         * failure group or "simplify"; v1 asks for one change. Omission selects v2 for a new campaign and the recorded
+         * prompt when resuming one.
+         */
+        prompt: s.enum(['v1', 'v2']).optional(),
       }),
     ]),
   }).optional(),

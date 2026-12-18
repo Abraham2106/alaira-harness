@@ -27,6 +27,8 @@ export const RunManifestSchema = s.strictObject({
     taskTokenBudget: s.number().int().positive().refine(Number.isSafeInteger, { message: 'expected safe token budget' }).optional(),
     taskConcurrency: s.number().refine(value => isCampaignTaskConcurrency(value) && value > 1,
       { message: 'expected an explicit concurrent width between 2 and 8' }).optional(),
+    /** Present only for an evaluation-only campaign, so resuming it as a proposing one is refused. */
+    evaluationOnly: s.literal(true).optional(),
   }),
   profile: s.strictObject({ baseDigest: sha256 }),
   proposer: s.strictObject({
@@ -35,6 +37,8 @@ export const RunManifestSchema = s.strictObject({
     meter: s.custom((value): value is boolean => typeof value === 'boolean').optional(),
     seed: label.optional(), temperature: s.number().nonnegative().optional(),
     model: label.optional(), maxTokens: s.number().int().positive().optional(),
+    /** Proposer prompt v2; absent for v1, so manifests recorded before v2 keep their digest and resume as v1. */
+    prompt: s.literal('v2').optional(),
   }),
   loop: s.strictObject({ maxRounds: s.number().int().positive(), candidateCount: s.number().int().positive(), tauPar: s.number().int().positive(),
     costBudget: s.number().int().nonnegative().refine(Number.isSafeInteger, { message: 'expected safe token budget' }).optional(),
@@ -44,6 +48,8 @@ export const RunManifestSchema = s.strictObject({
   gate: s.strictObject({
     version: label, rules: s.array(label).max(8), rho: s.number().nonnegative(),
     r2AuditCoverage: s.enum(['unavailable', 'required']).optional(),
+    /** Gate gamma-4 margin; absent for gamma-3 campaigns, so their manifests and digests do not change. */
+    kappa: s.number().refine(value => value > 0 && value < 1, { message: 'expected 0 < kappa < 1' }).optional(),
   }),
   exporters: s.array(label).max(8),
 })

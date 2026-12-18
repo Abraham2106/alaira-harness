@@ -14,6 +14,7 @@ export declare const RunManifestSchema: import("../schema.ts").Schema<{
     };
     exporters: string[];
     gate: {
+        kappa?: number;
         r2AuditCoverage?: "required" | "unavailable";
         rho: number;
         rules: string[];
@@ -39,6 +40,7 @@ export declare const RunManifestSchema: import("../schema.ts").Schema<{
         weightsSha256?: string;
     };
     plan: {
+        evaluationOnly?: true;
         maxTokens?: number;
         outcomeProtocol?: "v1" | "v2";
         planDigest: string;
@@ -55,6 +57,7 @@ export declare const RunManifestSchema: import("../schema.ts").Schema<{
         maxTokens?: number;
         meter?: boolean;
         model?: string;
+        prompt?: "v2";
         seed?: string;
         temperature?: number;
     };

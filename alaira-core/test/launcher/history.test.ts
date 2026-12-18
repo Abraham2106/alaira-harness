@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { deepStrictEqual, throws } from 'node:assert/strict'
 import { test } from 'node:test'
 import { proposalHistory } from '../../src/launcher/history.ts'
+import { digestPatches } from '../../src/loop/merge-plan.ts'
 import type { JournalStepRecord } from '../../src/stores/journal-store.ts'
 
 const patch = { relativePath: 'userland/prompts/base.txt', content: 'try this' }
@@ -28,7 +29,7 @@ test('replay projects only completed prior edits and their held-in means', () =>
     deepStrictEqual(id, 'demo-r1-c1')
     return { ...patch, audit: 'SECRET' }
   })
-  deepStrictEqual(replay(rows), [{ round: 1, candidate: 1, ...patch, score: 0.25 }])
+  deepStrictEqual(replay(rows), [{ round: 1, candidate: 1, ...patch, score: 0.25, bytes: 8 }])
   deepStrictEqual(replay(JSON.parse(JSON.stringify(rows))), replay(rows))
   deepStrictEqual(proposalHistory(rows, 'other', 5, () => patch), [])
 })
@@ -55,7 +56,7 @@ test('oversized edits do not hide smaller prior results or expand the read budge
     reads++
     return id === 'demo-r9-c1' ? patch : large
   })
-  deepStrictEqual(replay, [{ round: 9, candidate: 1, ...patch, score: 0.25 }])
+  deepStrictEqual(replay, [{ round: 9, candidate: 1, ...patch, score: 0.25, bytes: 8 }])
   deepStrictEqual(reads, 8)
 })
 
@@ -103,7 +104,7 @@ test('recall the greatest held-in gain beyond the recent window with at most eig
   deepStrictEqual(reads, 8)
   deepStrictEqual(attempts.map(x => x.round), [1, 5, 6, 7, 8, 9, 10, 11])
   deepStrictEqual(attempts[0], { round: 1, candidate: 1, baseline: 0.1, score: 0.6,
-    relativePath: patch.relativePath, content: 'edit-1' })
+    relativePath: patch.relativePath, content: 'edit-1', bytes: 6 })
   deepStrictEqual(JSON.stringify(attempts).includes('SECRET'), false)
   throws(() => proposalHistory(rows, 'demo', 13, id => id === 'demo-r1-c1' ? patch : load(id)), /digest mismatch/)
 })
@@ -113,4 +114,23 @@ test('a repeated edit on a different parent score is a distinct observation', ()
   const updated = rows.map(row => row.step !== 'candidate_preflight' ? row :
     { ...row, payload: { ...row.payload, diffDigest: createHash('sha256').update(JSON.stringify([patch])).digest('hex') } })
   deepStrictEqual(proposalHistory(updated, 'demo', 3, () => patch).map(x => x.baseline), [0, 0.5])
+})
+
+test('history carries held-in cost and bytes next to the score, and a deletion without content', () => {
+  const skill = { relativePath: 'userland/skills/old-rule/SKILL.md', content: '', delete: true as const }
+  const rows = round(1, skill)
+  // History digests a deletion exactly as the loop does when it journals the candidate.
+  const digest = digestPatches([skill])
+  const evaluation = rows[1]!
+  rows[1] = { ...evaluation, payload: { ...evaluation.payload, metrics: { heldIn: { meanP: 0.5, cost: 120 } } } }
+  const baseline = { ...evaluation, step: 'evaluate' as const, payload: { metrics: { heldIn: { meanP: 0.5, cost: 150 } } } }
+  const steps = [baseline, ...rows].map(row => row.step !== 'candidate_preflight' ? row : { ...row, payload: { ...row.payload, diffDigest: digest } })
+  deepStrictEqual(proposalHistory(steps, 'demo', 2, () => skill), [{
+    round: 1, candidate: 1, score: 0.5, baseline: 0.5, cost: 120, baselineCost: 150,
+    relativePath: skill.relativePath, delete: true, bytes: 0,
+  }])
+  for (const cost of [-1, Infinity, '7']) {
+    const bad = steps.map(row => row.step !== 'candidate_evaluate' ? row : { ...row, payload: { ...row.payload, metrics: { heldIn: { meanP: 0.5, cost } } } })
+    deepStrictEqual(Object.hasOwn(proposalHistory(bad, 'demo', 2, () => skill)[0]!, 'cost'), false)
+  }
 })

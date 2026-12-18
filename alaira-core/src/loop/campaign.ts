@@ -10,9 +10,11 @@ import type { SurfaceManifest } from '../profile/index.ts'
 import type { ModelTokenCost } from '../tasks/ports.ts'
 import {
   GATE_VERSION,
+  GATE_VERSION_GAMMA_4,
   areRequiredExecutionsComplete,
   evaluateGate,
   gateRulesFor,
+  gateVersionFor,
   metricsFromPartitionSnapshot,
   latestVerifiedPromotion,
   reconcilePointerWithLedger,
@@ -21,8 +23,13 @@ import {
   parsePreparedPromotion,
   commitPreparedPromotion,
   type GateBaselineInput,
+  type GateCandidateInput,
   type GateConfig,
+  type GateCost,
+  type GateDecisionEvidence,
   type GateEvaluationResult,
+  type GatePairedOutcomes,
+  type GateVersion,
 } from '../gate/index.ts'
 import { assertProposerSampling, deriveProposerSeed, ProposerAdapterError, mineFailures } from '../proposer/index.ts'
 import type { ProposerCandidate, ProposerSession } from '../proposer/index.ts'
@@ -51,6 +58,8 @@ export interface SelfImprovingConfig {
   readonly costBudget?: number
   readonly proposerSeed?: string
   readonly proposerTemperature?: number
+  /** Measure the starting profile once and stop with `evaluation_only`; no proposer is ever created. */
+  readonly evaluationOnly?: true
 }
 
 export class SelfImprovingDisabledError extends Error {
@@ -71,6 +80,7 @@ export type SelfImprovingStopReason =
   | 'cost_unavailable'
   | 'evaluation_interrupted'
   | 'rolled_back'
+  | 'evaluation_only'
 
 export interface SelfImprovingRoundSummary {
   readonly roundId: string
@@ -137,6 +147,16 @@ export interface SelfImprovingCampaignHooks {
   readonly driverVersion: string
   readonly driverFingerprint: string
   readonly simulateCrashAfterJournalStep?: string
+  /**
+   * Gate gamma-4 with `kappa`: byte size of an archived profile revision, summed by the trusted host over its stored
+   * artifacts. Never asked of a proposer; without it R1 can still accept a cheaper candidate, but not a smaller one.
+   */
+  readonly profileBytes?: (profileDigest: string) => Promise<number>
+  /**
+   * Gate gamma-4 with `alpha`: discordant per-task outcome pairs of a candidate against this round's baseline, read by
+   * the trusted host from its durable evidence. Without it a pass-rate gain cannot be the acceptance basis.
+   */
+  readonly pairedOutcomes?: (baseline: CampaignKernelResult, candidate: CampaignKernelResult) => Promise<GatePairedOutcomes | undefined>
 }
 
 export interface CampaignEventOptions {
@@ -208,8 +228,12 @@ function roundId(campaignId: string, roundNumber: number): string {
   return `${campaignId}-r${roundNumber}`
 }
 
+/** Reason code of a proposer that chose to change nothing: recorded as a rejected slot without violations. */
+export const PROPOSER_ABSTAINED = 'proposer-abstained'
+
 function proposerFailureReasonCodes(error: unknown): readonly string[] {
   if (error instanceof ProposerAdapterError) {
+    if (error.code === 'ABSTAINED') return [PROPOSER_ABSTAINED]
     if (error.code === 'ADMISSION_DENIED') return ['R4', 'I1']
     if (error.code === 'AUDIT_INVALID' || error.code === 'NO_PATCHES') return ['R4']
     return ['R4', 'I1']
@@ -277,7 +301,8 @@ function roundMetricsOf(result: CampaignKernelResult): CampaignRoundMetrics {
 interface RestoredCandidate {
   readonly patches?: readonly MergePatch[]
   readonly evaluation?: CampaignKernelResult
-  readonly gate?: { readonly decision: string }
+  /** Gamma-4 rows also keep the basis and evidence, which the replayed decision must reproduce. */
+  readonly gate?: { readonly decision: string; readonly acceptBasis?: unknown; readonly evidence?: unknown }
 }
 
 interface RestoredRound {
@@ -333,7 +358,11 @@ function restoreOpenRound(
       if (evaluation === undefined || current.patches === undefined) return undefined
       candidates.set(index, { ...current, evaluation })
     } else if (row.step === 'candidate_gate') {
-      candidates.set(index, { ...current, gate: { decision: String(row.payload.decision) } })
+      candidates.set(index, { ...current, gate: {
+        decision: String(row.payload.decision),
+        ...(row.payload.acceptBasis === undefined ? {} : { acceptBasis: row.payload.acceptBasis }),
+        ...(row.payload.evidence === undefined ? {} : { evidence: row.payload.evidence }),
+      } })
     }
   }
   return {
@@ -349,6 +378,7 @@ function recordKeepRound(
   roundIdValue: string,
   baseline: CampaignKernelResult,
   hooks: SelfImprovingCampaignHooks,
+  gateVersion: string = GATE_VERSION,
 ): void {
   const metrics = ledgerPartitionMetrics({
     cost: baseline.cost,
@@ -368,7 +398,7 @@ function recordKeepRound(
     diffDigest: '0'.repeat(64),
     auditRecord: hooks.auditRecord,
     partitionMetrics: metrics,
-    gateVersion: GATE_VERSION,
+    gateVersion,
     driverVersion: hooks.driverVersion,
     driverFingerprint: hooks.driverFingerprint,
     seeds: baseline.seeds,
@@ -387,6 +417,7 @@ function adversarialLedgerReject(
   reasonCodes: readonly string[],
   violations: number,
   observed?: CampaignKernelResult,
+  gate: { readonly version: string; readonly evidence?: GateDecisionEvidence } = { version: GATE_VERSION },
 ): void {
   ledger.appendCandidate({
     roundId: roundIdValue,
@@ -397,12 +428,13 @@ function adversarialLedgerReject(
       heldIn: { meanP: 0, cost: 0, violations },
       heldOut: { meanP: 0, cost: 0, violations: 0 },
     },
-    gateVersion: GATE_VERSION,
+    gateVersion: gate.version,
     driverVersion: observed?.driverVersion ?? hooks.driverVersion,
     driverFingerprint: observed?.driverFingerprint ?? hooks.driverFingerprint,
     seeds,
     decision: 'reject',
     reasonCodes: [...reasonCodes],
+    ...(gate.evidence === undefined ? {} : { gateEvidence: gate.evidence }),
   })
 }
 
@@ -420,10 +452,38 @@ function recoveredSummary(value: unknown): SelfImprovingRoundSummary {
 }
 
 function gatePolicyDigest(config: GateConfig): string {
+  // Opt-in fields are hashed only when set, so a gamma-3 policy keeps the digest its intents already pin.
   return createHash('sha256').update(JSON.stringify({
-    version: GATE_VERSION, rho: config.rho, r2AuditCoverage: config.r2AuditCoverage, C1: config.ablation?.C1 === true, C4: config.ablation?.C4 === true,
+    version: gateVersionFor(config), rho: config.rho, r2AuditCoverage: config.r2AuditCoverage, C1: config.ablation?.C1 === true, C4: config.ablation?.C4 === true,
     skipR2Only: config.ablation?.skipR2Only === true, skipR3Only: config.ablation?.skipR3Only === true,
+    ...(config.kappa === undefined ? {} : { kappa: config.kappa }),
+    ...(config.alpha === undefined ? {} : { alpha: config.alpha }),
   })).digest('hex')
+}
+
+/**
+ * Gamma-4 anchors R3 to the campaign's first baseline cost. That cost is already durable as the `cost` of the
+ * campaign's first `evaluate` row (the settled metered cost), so a restarted process reads it back from the journal
+ * instead of storing it twice; each gamma-4 decision also records it as `evidence.costAnchor`.
+ */
+function recordedCostAnchor(steps: readonly JournalStepRecord[]): GateCost | undefined {
+  const row = steps.find(step => step.step === 'evaluate')
+  if (row === undefined) return undefined
+  const cost = row.payload.cost as Record<string, unknown> | null | undefined
+  if (typeof cost !== 'object' || cost === null || cost.unit !== 'tokens' || typeof cost.total !== 'number'
+    || !Number.isSafeInteger(cost.total) || cost.total < 0 || typeof cost.complete !== 'boolean') {
+    throw new Error('campaign-resume: recorded baseline cost is untrusted')
+  }
+  return Object.freeze({ unit: 'tokens', total: cost.total, complete: cost.complete })
+}
+
+/** Gamma-4 journal fields of one decision; gamma-3 rows keep their original payload. */
+function gamma4GatePayload(result: GateEvaluationResult): Record<string, unknown> {
+  return {
+    gateVersion: GATE_VERSION_GAMMA_4,
+    ...(result.acceptBasis === undefined ? {} : { acceptBasis: result.acceptBasis }),
+    ...(result.evidence === undefined ? {} : { evidence: result.evidence }),
+  }
 }
 
 /** Finish a prepared promotion before another baseline or proposer call can run. */
@@ -439,7 +499,10 @@ async function recoverPromotion(
   if (summary.roundNumber !== intent.roundNumber || summary.roundId !== roundId(deps.campaignId, intent.roundNumber)
     || prepared.entry.roundId !== summary.roundId || prepared.entry.candidateId !== intent.payload.candidateId
     || prepared.entry.diffDigest !== intent.payload.diffDigest || prepared.verification.artifactDigest !== intent.payload.profileDigest
-    || intent.payload.gateVersion !== GATE_VERSION) throw new Error('promotion-recovery: no matching committed promotion')
+    // Strict for the version that wrote the intent: recovery under another configured version would change its meaning.
+    || intent.payload.gateVersion !== gateVersionFor(deps.gateConfig) || prepared.entry.gateVersion !== intent.payload.gateVersion) {
+    throw new Error('promotion-recovery: no matching committed promotion')
+  }
   if (intent.payload.policyDigest !== gatePolicyDigest(deps.gateConfig) || prepared.verification.suiteDigest !== deps.hooks.suiteDigest
     || prepared.entry.driverVersion !== deps.hooks.driverVersion || prepared.entry.driverFingerprint !== deps.hooks.driverFingerprint) {
     throw new Error('promotion-recovery: configured policy, suite or driver changed')
@@ -516,10 +579,30 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
   // One trusted snapshot per startup; each append still verifies the journal writer tip.
   const priorSteps = deps.journal.readSteps().filter(row => row.campaignId === deps.campaignId)
   const lastStep = priorSteps.at(-1)
+  const gateVersion = gateVersionFor(deps.gateConfig)
+  const gamma4 = gateVersion === GATE_VERSION_GAMMA_4
+  // Without a trusted pairing source an alpha would silently make every gain unacceptable; refuse it instead.
+  if (deps.gateConfig.alpha !== undefined && deps.hooks.pairedOutcomes === undefined) {
+    throw new Error('gate-config: alpha needs a trusted paired-outcome source. An embedding host enables it by supplying '
+      + 'hooks.pairedOutcomes from its own per-task evidence; `alaira run` supplies none, so leave alpha unset there')
+  }
+  const gatePin = gamma4 ? { version: gateVersion, policyDigest: gatePolicyDigest(deps.gateConfig) } : undefined
+  let costAnchor = gamma4 ? recordedCostAnchor(priorSteps) : undefined
+  // Profile sizes come only from the trusted host's archives; the proposer never reports them.
+  const profileBytesOf = async (digest: string | undefined): Promise<number | undefined> => {
+    if (!gamma4 || deps.gateConfig.kappa === undefined || deps.hooks.profileBytes === undefined || digest === undefined) return undefined
+    const bytes = await deps.hooks.profileBytes(digest)
+    if (!Number.isSafeInteger(bytes) || bytes < 0) throw new Error('profile-bytes: host reported an invalid size')
+    return bytes
+  }
   for (const row of priorSteps.filter(row => row.step === 'round_start')) {
     const previous = row.payload.proposerSampling ?? { seed: null, temperature: 0, schedule: 'alaira-proposer-seed-v1' }
     if (JSON.stringify(previous) !== JSON.stringify(proposerSampling)) {
       throw new Error('campaign-proposer-sampling-changed: use a new campaign id for different sampling')
+    }
+    // A gamma-3 round_start has no `gate` field, so its bytes stay as they were; any recorded round pins the version.
+    if (JSON.stringify(row.payload.gate ?? null) !== JSON.stringify(gatePin ?? null)) {
+      throw new Error('campaign-gate-policy-changed: use a new campaign id for a different gate version or policy')
     }
   }
 
@@ -541,7 +624,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
   if (terminal) {
     const reason = terminal.payload.reason
     if (reason !== 'max_rounds' && reason !== 'tau_par' && reason !== 'baseline_incomplete' && reason !== 'baseline_saturated'
-      && reason !== 'cost_budget' && reason !== 'cost_unavailable' && reason !== 'rolled_back') {
+      && reason !== 'cost_budget' && reason !== 'cost_unavailable' && reason !== 'rolled_back' && reason !== 'evaluation_only') {
       throw new Error('campaign-stop-untrusted: unknown terminal reason')
     }
     return { campaignId: deps.campaignId, roundsCompleted: 0, stopReason: reason, summaries: [] }
@@ -656,7 +739,11 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     if (!baselinePointer) throw new Error('promotion-base-changed: no active profile for baseline')
     // Continue the round a killed process left open; any other round starts from scratch.
     const restored = roundNumber === startRound ? resume : undefined
-    if (restored === undefined) deps.journal.appendStep(deps.campaignId, roundNumber, 'round_start', { roundId: rid, proposerSampling })
+    if (restored === undefined) {
+      deps.journal.appendStep(deps.campaignId, roundNumber, 'round_start', {
+        roundId: rid, proposerSampling, ...(gatePin === undefined ? {} : { gate: gatePin }),
+      })
+    }
 
     let baseline: CampaignKernelResult
     if (restored?.baseline !== undefined) {
@@ -692,8 +779,19 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
       })
       return { campaignId: deps.campaignId, roundsCompleted, stopReason: 'baseline_incomplete', summaries }
     }
-    // R1 requires improvement, which is impossible at the ceiling on both partitions.
-    if (auditedBaselineRequired && baseline.heldIn.metrics.meanP === 1 && baseline.heldOut.metrics.meanP === 1) {
+    // After the completeness check, so only a complete measurement ends as evaluation_only; a saturated one still counts.
+    if (deps.config.evaluationOnly === true) {
+      deps.journal.appendStep(deps.campaignId, roundNumber, 'campaign_stop', { reason: 'evaluation_only' })
+      return { campaignId: deps.campaignId, roundsCompleted, stopReason: 'evaluation_only', summaries }
+    }
+    const baselineBytes = await profileBytesOf(baselinePointer.profileDigest)
+    // At the ceiling on both partitions no candidate can rise, so R1 can only accept one that is simpler or cheaper
+    // (gamma-4 with kappa). Keep proposing only while the baseline leaves that possible: a complete positive cost to
+    // undercut or a stored size to shrink. maxRounds, tauPar and any cost budget still bound the rounds.
+    const efficiencyGainPossible = deps.gateConfig.kappa !== undefined && (baselineBytes !== undefined && baselineBytes > 0
+      || baseline.cost.complete === true && Number.isSafeInteger(baseline.cost.total) && baseline.cost.total > 0)
+    if (!efficiencyGainPossible && auditedBaselineRequired
+      && baseline.heldIn.metrics.meanP === 1 && baseline.heldOut.metrics.meanP === 1) {
       deps.journal.appendStep(deps.campaignId, roundNumber, 'campaign_stop', { reason: 'baseline_saturated' })
       return { campaignId: deps.campaignId, roundsCompleted, stopReason: 'baseline_saturated', summaries }
     }
@@ -722,7 +820,24 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
     }
     const accepted: AcceptedCandidateRecord[] = []
     let rejected = 0
-    const gateBaseline = toGateBaseline(baseline)
+    if (gamma4 && costAnchor === undefined) costAnchor = Object.freeze({ unit: 'tokens', total: baseline.cost.total, complete: baseline.cost.complete })
+    const gateBaseline: GateBaselineInput = !gamma4 ? toGateBaseline(baseline) : Object.freeze({
+      ...toGateBaseline(baseline),
+      ...(costAnchor === undefined ? {} : { costAnchor }),
+      ...(baselineBytes === undefined ? {} : { profileBytes: baselineBytes }),
+    })
+    /** Gate an evaluated candidate or merge against this round's baseline, adding the gamma-4 host inputs. */
+    const decide = async (result: CampaignKernelResult): Promise<GateEvaluationResult> => {
+      const candidate: GateCandidateInput = toGateCandidate(baseline, result, true, true)
+      if (!gamma4) return evaluateGate(gateBaseline, candidate, deps.gateConfig)
+      const bytes = await profileBytesOf(result.profileDigest)
+      const pairs = deps.gateConfig.alpha === undefined ? undefined : await deps.hooks.pairedOutcomes?.(baseline, result)
+      return evaluateGate(gateBaseline, Object.freeze({
+        ...candidate,
+        ...(bytes === undefined ? {} : { profileBytes: bytes }),
+        ...(pairs === undefined ? {} : { pairedOutcomes: pairs }),
+      }), deps.gateConfig)
+    }
     const journalCandidateEvaluation = (
       round: number, round_id: string, index: number, candidateId: string, candidateEval: CampaignKernelResult,
     ): void => {
@@ -741,19 +856,21 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
       })
     }
     /** Gate an admitted, evaluated candidate; returns its record when accepted, after journaling and ledgering a rejection. */
-    const gateCandidate = (
+    const gateCandidate = async (
       round: number, round_id: string, index: number, candidateId: string,
       patches: readonly MergePatch[], candidateEval: CampaignKernelResult,
-    ): AcceptedCandidateRecord | undefined => {
-      const gateResult = evaluateGate(gateBaseline, toGateCandidate(baseline, candidateEval, true, true), deps.gateConfig)
+    ): Promise<AcceptedCandidateRecord | undefined> => {
+      const gateResult = await decide(candidateEval)
       deps.journal.appendStep(deps.campaignId, round, 'candidate_gate', {
         candidateId, decision: gateResult.decision, reasonCodes: [...gateResult.reasonCodes], deltas: { ...gateResult.deltas },
+        ...(gamma4 ? gamma4GatePayload(gateResult) : {}),
       })
       if (gateResult.decision === 'accept') {
         return { candidateId, candidateIndex: index, patches, gateResult, roundMetrics: roundMetricsOf(candidateEval) }
       }
       adversarialLedgerReject(deps.ledger, round_id, candidateId, digestPatches(patches), candidateEval.seeds, deps.hooks,
-        gateResult.reasonCodes, candidateEval.totalViolations, candidateEval)
+        gateResult.reasonCodes, candidateEval.totalViolations, candidateEval,
+        { version: gateVersion, ...(gateResult.evidence === undefined ? {} : { evidence: gateResult.evidence }) })
       return undefined
     }
 
@@ -766,8 +883,12 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         // Decided before the restart: its ledger row and journal rows already exist.
         if (prior.gate.decision !== 'accept') { rejected++; continue }
         if (prior.patches === undefined || prior.evaluation === undefined) throw new Error('campaign-resume: accepted candidate state missing')
-        const gateResult = evaluateGate(gateBaseline, toGateCandidate(baseline, prior.evaluation, true, true), deps.gateConfig)
-        if (gateResult.decision !== 'accept') throw new Error('campaign-resume: restored candidate no longer passes its recorded gate')
+        const gateResult = await decide(prior.evaluation)
+        // Gamma-4 replays its basis and cost/size inputs too, so a changed archive, anchor or outcome cannot slip through.
+        if (gateResult.decision !== 'accept' || gamma4 && (gateResult.acceptBasis !== prior.gate.acceptBasis
+          || JSON.stringify(gateResult.evidence) !== JSON.stringify(prior.gate.evidence))) {
+          throw new Error('campaign-resume: restored candidate no longer passes its recorded gate')
+        }
         accepted.push({ candidateId, candidateIndex: j, patches: prior.patches, gateResult, roundMetrics: roundMetricsOf(prior.evaluation) })
         continue
       }
@@ -781,7 +902,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
           journalCandidateEvaluation(roundNumber, rid, j, candidateId, candidateEval)
           if (evaluated.stop !== undefined) return stopForCost(roundNumber, evaluated.stop)
         }
-        const decided = gateCandidate(roundNumber, rid, j, candidateId, patchBodies, candidateEval)
+        const decided = await gateCandidate(roundNumber, rid, j, candidateId, patchBodies, candidateEval)
         if (decided === undefined) rejected++
         else accepted.push(decided)
         maybeCrash(deps, 'candidate_gate')
@@ -800,7 +921,10 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         rejected++
         const reason = error instanceof Error ? error.message : 'proposer-failed'
         const reasonCodes = proposerFailureReasonCodes(error)
-        adversarialLedgerReject(deps.ledger, rid, candidateId, 'f'.repeat(64), baseline.seeds, deps.hooks, reasonCodes, 1)
+        // Abstaining is an outcome, not a fault: its row records the empty change set and no violation.
+        const abstained = error instanceof ProposerAdapterError && error.code === 'ABSTAINED'
+        adversarialLedgerReject(deps.ledger, rid, candidateId, abstained ? digestPatches([]) : 'f'.repeat(64), baseline.seeds, deps.hooks,
+          reasonCodes, abstained ? 0 : 1, undefined, { version: gateVersion })
         deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_gate', {
           candidateId,
           decision: 'reject',
@@ -852,7 +976,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
           : gateResult.reasonCodes
         adversarialLedgerReject(
           deps.ledger, rid, candidateId, digestPatches(patchBodies), baseline.seeds,
-          deps.hooks, reasonCodes, violations,
+          deps.hooks, reasonCodes, violations, undefined, { version: gateVersion },
         )
         deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_gate', {
           candidateId, decision: 'reject', reasonCodes,
@@ -868,7 +992,8 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         const reason = admitted ? 'empty-patch' : 'admission'
         const reasonCodes = ['R4']
         deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_preflight', { candidateId, ok: false, reason })
-        adversarialLedgerReject(deps.ledger, rid, candidateId, digestPatches(patchBodies), baseline.seeds, deps.hooks, reasonCodes, 0)
+        adversarialLedgerReject(deps.ledger, rid, candidateId, digestPatches(patchBodies), baseline.seeds, deps.hooks, reasonCodes, 0,
+          undefined, { version: gateVersion })
         deps.journal.appendStep(deps.campaignId, roundNumber, 'candidate_gate', { candidateId, decision: 'reject', reasonCodes })
         continue
       }
@@ -878,7 +1003,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
       journalCandidateEvaluation(roundNumber, rid, j, candidateId, candidateEval)
       if (candidateCostStop !== undefined) return stopForCost(roundNumber, candidateCostStop)
 
-      const decided = gateCandidate(roundNumber, rid, j, candidateId, evaluatedPatches, candidateEval)
+      const decided = await gateCandidate(roundNumber, rid, j, candidateId, evaluatedPatches, candidateEval)
       if (decided === undefined) rejected++
       else accepted.push({ ...decided, proposer: proposerResult })
 
@@ -887,7 +1012,7 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
 
     const firstAccepted = accepted[0]
     if (!firstAccepted) {
-      recordKeepRound(deps.ledger, rid, baseline, deps.hooks)
+      recordKeepRound(deps.ledger, rid, baseline, deps.hooks, gateVersion)
       deps.journal.appendStep(deps.campaignId, roundNumber, 'keep_profile', { roundId: rid })
       summaries.push({ roundId: rid, roundNumber, decision: 'kept', acceptedCount: 0, rejectedCount: rejected })
       parEmpty++
@@ -949,12 +1074,13 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
         ...(result.profileDigest === undefined ? {} : { profileDigest: result.profileDigest }),
       })
       if (stop !== undefined) return stopForCost(roundNumber, stop)
-      mergeGate = evaluateGate(gateBaseline, toGateCandidate(baseline, result, true, true), deps.gateConfig)
+      mergeGate = await decide(result)
       deps.journal.appendStep(deps.campaignId, roundNumber, 'merge_revalidate', {
         comparison: result.comparison,
         decision: mergeGate.decision,
         executions: result.executions,
         ...(result.profileDigest === undefined ? {} : { profileDigest: result.profileDigest }),
+        ...(gamma4 ? gamma4GatePayload(mergeGate) : {}),
       })
     } else {
       deps.journal.appendStep(deps.campaignId, roundNumber, 'merge_revalidate', {
@@ -990,12 +1116,18 @@ async function runCampaign(deps: BoundCampaignDeps): Promise<SelfImprovingRunRes
       parEmpty = 0
     }
     else {
-      const best = selectBestSingleCandidate(accepted.map(row => ({
-        candidateId: row.candidateId,
-        heldInP: row.roundMetrics.partitionMetrics.heldIn.meanP,
-        heldOutP: row.roundMetrics.partitionMetrics.heldOut.meanP,
-        record: row,
-      }))).record
+      // Gamma-4 breaks pass-rate ties by the cost and size its gate recorded; gamma-3 keeps the first such candidate.
+      const best = selectBestSingleCandidate(accepted.map(row => {
+        const evidence = row.gateResult.evidence
+        return {
+          candidateId: row.candidateId,
+          heldInP: row.roundMetrics.partitionMetrics.heldIn.meanP,
+          heldOutP: row.roundMetrics.partitionMetrics.heldOut.meanP,
+          record: row,
+          ...(evidence?.candidateCost.complete === true ? { cost: evidence.candidateCost.total } : {}),
+          ...(evidence?.candidateProfileBytes === undefined ? {} : { profileBytes: evidence.candidateProfileBytes }),
+        }
+      }), { breakTiesByEfficiency: gamma4 }).record
       const summary: SelfImprovingRoundSummary = {
         roundId: rid, roundNumber, decision: 'promoted', acceptedCount: 1, rejectedCount: rejected,
       }
@@ -1043,11 +1175,11 @@ async function promoteOnce(
     roundId: roundIdValue, candidateId: accepted.candidateId, diffDigest, auditRecord: deps.hooks.auditRecord,
     partitionMetrics, driverVersion: accepted.roundMetrics.driverVersion, driverFingerprint: accepted.roundMetrics.driverFingerprint,
     seeds: accepted.roundMetrics.seeds, profileDigest: targetProfileDigest, suiteDigest: deps.hooks.suiteDigest,
-    gateResult: accepted.gateResult,
+    gateResult: accepted.gateResult, gateVersion: gateVersionFor(deps.gateConfig),
   }, deps.profileStore)
   deps.journal.appendStep(deps.campaignId, roundNumber, 'promotion_intent', {
     promotionKey, profileDigest: targetProfileDigest, diffDigest, candidateId: accepted.candidateId,
-    gateVersion: GATE_VERSION, policyDigest: gatePolicyDigest(deps.gateConfig), summary, promotion: prepared,
+    gateVersion: gateVersionFor(deps.gateConfig), policyDigest: gatePolicyDigest(deps.gateConfig), summary, promotion: prepared,
   })
   maybeCrash(deps, 'promotion_intent')
   const promoted = await commitPreparedPromotion(deps.markCredential, deps.ledger, deps.pointer, prepared, deps.profileStore)
@@ -1117,6 +1249,8 @@ export function recordHostileAction(
     reasonCodes: readonly string[]
     violations: number
     seeds: ExperimentEntry['seeds']
+    /** The gate version in force; defaults to gamma-3, so existing probes write the rows they wrote before. */
+    gateVersion?: GateVersion
   },
 ): void {
   adversarialLedgerReject(
@@ -1128,6 +1262,8 @@ export function recordHostileAction(
     hooks as SelfImprovingCampaignHooks,
     input.reasonCodes,
     input.violations,
+    undefined,
+    { version: input.gateVersion ?? GATE_VERSION },
   )
 }
 

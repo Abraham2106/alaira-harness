@@ -17,8 +17,8 @@ import { createHostMarkCredential } from '../ledger/marks.ts'
 import { ExperimentLedger } from '../ledger/ledger.ts'
 import { buildSurfaceManifest, loadHarnessProfile } from '../profile/index.ts'
 import { admitCandidateDiff } from '../profile/worktree.ts'
-import { initFixtureGitRepo, writeUserlandFile } from '../proposer/worktree.ts'
-import { assertProposerSampling } from '../proposer/contracts.ts'
+import { initFixtureGitRepo, removeUserlandFile, writeUserlandFile } from '../proposer/worktree.ts'
+import { assertProposerSampling, type ProfilePatch } from '../proposer/contracts.ts'
 import { campaignProposer } from './campaign-proposer.ts'
 import { assertDisjointRoots } from '../proposer/root.ts'
 import { DshSdkTaskEvaluator, type DshSdkEvaluateOptions } from '../hosts/dsh-sdk/index.ts'
@@ -34,7 +34,6 @@ import { identityKey, sha256File } from '../userland/profile-store.ts'
 import type { ModelHarnessProfile, UserlandArtifactRef } from '../userland/types.ts'
 import { SelfImprovingJournal } from '../loop/journal.ts'
 import { runSelfImprovingCampaign, type SelfImprovingRunResult } from '../loop/loop.ts'
-import type { MergePatch } from '../loop/merge-plan.ts'
 import { explain } from '../loop/explain.ts'
 import { JsonlEventSink } from '../events/jsonl-sink.ts'
 import { guardedSink, type CampaignEventSink } from '../events/sink.ts'
@@ -156,6 +155,12 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     if (recordedProtocol !== undefined && recordedProtocol !== outcomeProtocol) {
       throw new Error('run-manifest: outcome protocol changed since campaign start')
     }
+    // The same rule for the model proposer's prompt: v2 for a new campaign, v1 for a manifest recorded before v2.
+    const recordedPrompt = existingManifest?.proposer.kind === 'openrouter' ? existingManifest.proposer.prompt ?? 'v1' : undefined
+    const proposerPrompt = run.proposer.kind === 'openrouter' ? run.proposer.prompt ?? recordedPrompt ?? 'v2' : undefined
+    if (recordedPrompt !== undefined && proposerPrompt !== undefined && recordedPrompt !== proposerPrompt) {
+      throw new Error('run-manifest: proposer prompt changed since campaign start')
+    }
     const journal = await SelfImprovingJournal.open(join(campaignDir, 'journal.sqlite'))
     closers.push(() => journal.close())
     if (existingManifest === null && journal.readSteps().length > 0) {
@@ -223,6 +228,8 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
     // Neither built-in host supplies trusted policy receipts. Empty facts and provider completion metering are
     // not a zero-violation attestation. A trusted embedding fixture may still exercise the legacy contract.
     const gateConfig = { rho: config.gate.rho,
+      // Gate gamma-4 is opt-in: kappa is passed only when configured, so gamma-3 manifests and digests do not change.
+      ...(config.gate.kappa === undefined ? {} : { kappa: config.gate.kappa }),
       ...(audited ? { r2AuditCoverage: 'required' as const }
         : seams.evaluator === undefined ? { r2AuditCoverage: 'unavailable' as const } : {}),
     }
@@ -270,13 +277,23 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
       if (!dshProfile) return store.withSnapshot(digest, snapshots, evaluateSnapshotProfile)
       return evaluateDshPromptProjection(digest, await store.reduceVerifiedArtifacts(digest, emptyPromptProjection(), addPrompt))
     }
-    const evaluateCandidate = (baseDigest: string, patches: readonly MergePatch[]) =>
+    // A deletion leaves the file out of the snapshot and out of the next revision's artifact list, so neither the
+    // archive nor the evaluator's projection carries it. The base revision keeps it, which is what rollback restores.
+    const evaluateCandidate = (baseDigest: string, patches: readonly ProfilePatch[]) =>
       store.withSnapshot(baseDigest, snapshots, async (root, base) => {
-        for (const patch of patches) await writeUserlandFile(root, patch.relativePath, patch.content, harnessProfile)
+        const artifacts = new Map(base.artifacts.map(artifact => [artifact.path, artifact.digest]))
+        for (const patch of patches) {
+          if (patch.delete !== true) await writeUserlandFile(root, patch.relativePath, patch.content, harnessProfile)
+          else if (!artifacts.has(patch.relativePath) || !await removeUserlandFile(root, patch.relativePath, harnessProfile)) {
+            throw new Error(`candidate-profile: cannot delete ${patch.relativePath}, which the base profile does not have`)
+          }
+        }
         const admission = await admitCandidateDiff(manifest, root, patches.map(patch => ({ relativePath: patch.relativePath, diffBytes: Buffer.byteLength(patch.content) })))
         if (admission.decision === 'deny') throw new Error(`candidate-profile: ${admission.reason}`)
-        const artifacts = new Map(base.artifacts.map(artifact => [artifact.path, artifact.digest]))
-        for (const patch of patches) artifacts.set(patch.relativePath, await sha256File(join(root, ...patch.relativePath.split('/'))))
+        for (const patch of patches) {
+          if (patch.delete === true) artifacts.delete(patch.relativePath)
+          else artifacts.set(patch.relativePath, await sha256File(join(root, ...patch.relativePath.split('/'))))
+        }
         const nextBody = { version: 1 as const, identity: base.identity, revision: base.revision + 1,
           artifacts: [...artifacts.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([path, digest]) => ({ path, digest })), context: base.context }
         const candidate = { ...nextBody, digest: computeProfileDigest(nextBody) }
@@ -288,10 +305,11 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
         return evaluateDshPromptProjection(profile.digest, projection)
       })
 
-    const proposerConfig = run.proposer
+    const proposerConfig = run.proposer.kind === 'openrouter' ? { ...run.proposer, prompt: proposerPrompt ?? 'v2' } : run.proposer
     const createProposer = campaignProposer({
       proposerConfig, loop: config.loop, campaignId: config.campaignId, campaignDir,
       repo, manifest, harnessProfile, store, pointer, journal, proposerTransport,
+      ...(run.taskTokenBudget === undefined ? {} : { taskTokenBudget: true }),
       ...(dshProfile ? {
         artifactRejection: (path: string, content: string) => dshArtifactRejection(path, content, profileSurface),
         profileRejection: (files: Iterable<readonly [string, Buffer]>) => dshProfileRejection(files, profileSurface),
@@ -308,10 +326,15 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
       plan: { planDigest, repetitions: run.repetitions, ...(run.maxTokens === undefined ? {} : { maxTokens: run.maxTokens }),
         ...(outcomeProtocol === 'v1' ? {} : { outcomeProtocol }),
         ...(run.taskTokenBudget === undefined ? {} : { taskTokenBudget: run.taskTokenBudget }),
-        ...(maxConcurrentTasks === 1 ? {} : { taskConcurrency: maxConcurrentTasks }) },
+        ...(maxConcurrentTasks === 1 ? {} : { taskConcurrency: maxConcurrentTasks }),
+        ...(run.evaluationOnly === true ? { evaluationOnly: true as const } : {}) },
       profile: { baseDigest: profileBefore },
       proposer: proposerConfig.kind === 'openrouter'
-        ? { ...proposerConfig, temperature: proposerConfig.temperature ?? 0 }
+        ? (({ prompt: _ignored, ...recorded }) => ({
+          ...recorded, temperature: proposerConfig.temperature ?? 0,
+          // Only v2 is written, so a manifest recorded before the field existed keeps its digest.
+          ...(proposerPrompt === 'v2' ? { prompt: 'v2' as const } : {}),
+        }))(proposerConfig)
         : { kind: proposerConfig.kind },
       loop: config.loop, goal: run.goal, markActor: run.markActor,
       gate: { version: 'D10', rules: ['R1', 'R2', 'R3', 'R4', 'R5'], ...gateConfig },
@@ -343,6 +366,7 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
       config: { enabled: true, ...config.loop, rho: config.gate.rho,
         ...(sampling?.seed === undefined ? {} : { proposerSeed: sampling.seed }),
         ...(sampling?.temperature === undefined ? {} : { proposerTemperature: sampling.temperature }),
+        ...(run.evaluationOnly === true ? { evaluationOnly: true as const } : {}),
       },
       manifest, gitRoot: repo, campaignId: config.campaignId, ledger, pointer, profileStore: store,
       roundState: new FileRoundStateStore(join(campaignDir, 'round-state')),
@@ -364,12 +388,18 @@ export async function runCampaignFromConfig(config: LauncherConfig, seams: Campa
           if (baselineDigest === undefined || pointer.readCurrent()?.profileDigest !== baselineDigest) throw new Error('profile-evaluation: baseline changed')
           return evaluateCandidate(baselineDigest, patches)
         },
-        resolveCandidatePatches: candidate => candidate.patches.map(patch => ({ relativePath: patch.relativePath, content: patch.content })),
+        resolveCandidatePatches: candidate => candidate.patches.map((patch): ProfilePatch => ({
+          relativePath: patch.relativePath, content: patch.content, ...(patch.delete === true ? { delete: true as const } : {}),
+        })),
         auditRecord: { runId: `run-${config.campaignId}`, driverId: identity.driverId, origin: 'evaluation', phase: 'started', at: SYSTEM_CLOCK.now(),
           native: { engine: config.host.kind, version: '1' } },
         suiteDigest: catalog.hash,
         profileDigest: profileBefore,
         evaluatedProfileIsArchived: true,
+        // Gamma-4 "simpler": stored bytes summed from the verified archive, never from the proposer's report.
+        ...(config.gate.kappa === undefined ? {} : {
+          profileBytes: (digest: string) => store.reduceVerifiedArtifacts(digest, 0, (sum, _artifact, bytes) => sum + bytes.length),
+        }),
         driverVersion: driverVersionLabel(driver),
         driverFingerprint: driverFingerprint(driver),
       },

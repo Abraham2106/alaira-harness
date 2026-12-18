@@ -4,6 +4,7 @@ import type { ActivePointerRecord } from '../userland/index.ts';
 import type { ExperimentAuditRecord, ExperimentEntry, ExperimentRecord, PartitionMetrics } from '../ledger/index.ts';
 import { type HostMarkCredential, type VerificationMark, type VerificationMarkInput } from '../ledger/index.ts';
 import { type GateEvaluationResult } from './gate.ts';
+import { type GateVersion } from './version.ts';
 export declare const SEALED_PARTITION_CONSUMED: 'sealed-partition-consumed';
 export declare const DSL_CHECKPOINT_REGRESSION: 'dsl-checkpoint-regression';
 export interface GatePromotionContext {
@@ -18,6 +19,8 @@ export interface GatePromotionContext {
     readonly profileDigest: string;
     readonly suiteDigest: string;
     readonly gateResult: GateEvaluationResult;
+    /** Version the campaign's configuration writes; omitted means gamma-3. */
+    readonly gateVersion?: GateVersion;
 }
 export interface GatePromotionOutcome {
     readonly mark: VerificationMark;

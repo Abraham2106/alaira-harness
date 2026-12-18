@@ -31,6 +31,7 @@ declare const PartitionMetrics: import("../schema.ts").Schema<{
     };
 }>;
 declare const ExperimentEntry: import("../schema.ts").Schema<{
+    acceptBasis?: "gain" | "simpler-or-cheaper";
     auditRecord: {
         at: string;
         driverId: string;
@@ -54,6 +55,26 @@ declare const ExperimentEntry: import("../schema.ts").Schema<{
     diffDigest: string;
     driverFingerprint: string;
     driverVersion: string;
+    gateEvidence?: {
+        baselineCost: {
+            complete: boolean;
+            total: number;
+        };
+        baselineProfileBytes?: number;
+        candidateCost: {
+            complete: boolean;
+            total: number;
+        };
+        candidateProfileBytes?: number;
+        costAnchor: {
+            complete: boolean;
+            total: number;
+        };
+        pairedOutcomes?: {
+            improved: number;
+            worsened: number;
+        };
+    };
     gateVersion: string;
     partitionMetrics: {
         heldIn: {
@@ -98,6 +119,7 @@ declare const VerificationMarkBody: import("../schema.ts").Schema<{
 }>;
 declare const PayloadSchema: import("../schema.ts").Schema<{
     entry: {
+        acceptBasis?: "gain" | "simpler-or-cheaper";
         auditRecord: {
             at: string;
             driverId: string;
@@ -121,6 +143,26 @@ declare const PayloadSchema: import("../schema.ts").Schema<{
         diffDigest: string;
         driverFingerprint: string;
         driverVersion: string;
+        gateEvidence?: {
+            baselineCost: {
+                complete: boolean;
+                total: number;
+            };
+            baselineProfileBytes?: number;
+            candidateCost: {
+                complete: boolean;
+                total: number;
+            };
+            candidateProfileBytes?: number;
+            costAnchor: {
+                complete: boolean;
+                total: number;
+            };
+            pairedOutcomes?: {
+                improved: number;
+                worsened: number;
+            };
+        };
         gateVersion: string;
         partitionMetrics: {
             heldIn: {
@@ -172,6 +214,7 @@ declare const RecordSchema: import("../schema.ts").Schema<{
     digest: string;
     payload: {
         entry: {
+            acceptBasis?: "gain" | "simpler-or-cheaper";
             auditRecord: {
                 at: string;
                 driverId: string;
@@ -195,6 +238,26 @@ declare const RecordSchema: import("../schema.ts").Schema<{
             diffDigest: string;
             driverFingerprint: string;
             driverVersion: string;
+            gateEvidence?: {
+                baselineCost: {
+                    complete: boolean;
+                    total: number;
+                };
+                baselineProfileBytes?: number;
+                candidateCost: {
+                    complete: boolean;
+                    total: number;
+                };
+                candidateProfileBytes?: number;
+                costAnchor: {
+                    complete: boolean;
+                    total: number;
+                };
+                pairedOutcomes?: {
+                    improved: number;
+                    worsened: number;
+                };
+            };
             gateVersion: string;
             partitionMetrics: {
                 heldIn: {

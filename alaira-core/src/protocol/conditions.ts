@@ -16,6 +16,10 @@ export interface PreregistrationManifest {
   readonly K: number
   readonly T: number
   readonly rho: number
+  /** Gamma-4 simpler-or-cheaper margin; hashed only when set, so earlier digests do not change. */
+  readonly kappa?: number
+  /** Gamma-4 paired-test level; hashed only when set. */
+  readonly alpha?: number
   readonly partitionSizes: PartitionSizes
   readonly seed: string
   readonly splitsHash?: string
@@ -219,6 +223,8 @@ function canonicalManifestPayload(manifest: PreregistrationManifest): string {
   const payload = {
     K: manifest.K,
     T: manifest.T,
+    ...(manifest.alpha === undefined ? {} : { alpha: manifest.alpha }),
+    ...(manifest.kappa === undefined ? {} : { kappa: manifest.kappa }),
     partitionSizes: {
       nHo: manifest.partitionSizes.nHo,
       nIn: manifest.partitionSizes.nIn,
@@ -232,7 +238,7 @@ function canonicalManifestPayload(manifest: PreregistrationManifest): string {
   return JSON.stringify(payload)
 }
 
-/** SHA-256 digest over the preregistered manifest (`r`, `K`, `T`, `rho`, partition sizes, `seed`). */
+/** SHA-256 digest over the preregistered manifest (`r`, `K`, `T`, `rho`, partition sizes, `seed`, and opt-in gate fields). */
 export function preregistrationManifestDigest(manifest: PreregistrationManifest): string {
   return createHash('sha256').update(canonicalManifestPayload(manifest), 'utf8').digest('hex')
 }
@@ -246,6 +252,8 @@ export function defaultPreregistrationManifest(
     K: overrides.K ?? 2,
     T: overrides.T ?? 8,
     rho: overrides.rho ?? 0.1,
+    ...(overrides.kappa === undefined ? {} : { kappa: overrides.kappa }),
+    ...(overrides.alpha === undefined ? {} : { alpha: overrides.alpha }),
     partitionSizes: Object.freeze({
       nIn: overrides.partitionSizes?.nIn ?? 120,
       nHo: overrides.partitionSizes?.nHo ?? 60,

@@ -199,4 +199,5 @@ const summary = {
     profileAfter: output.profileAfter, activeProfileChanged: output.profileBefore !== output.profileAfter, report: output.reportPath }),
 }
 console.log(JSON.stringify(summary, null, 2))
-process.exitCode = summary.outcome === 'decided' ? 0 : 2
+// A finished evaluation-only campaign (run.evaluationOnly) succeeds like a decision; a budget stop stays 2.
+process.exitCode = summary.outcome === 'decided' || summary.outcome === 'evaluated' ? 0 : 2

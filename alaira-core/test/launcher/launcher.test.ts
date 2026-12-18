@@ -36,6 +36,12 @@ function config(dir: string, patch: Record<string, unknown> = {}) {
   }
 }
 
+/** A model draft must name a mined failure group: the first editable one in the prompt's context line. */
+function targetOf(prompt: string): string {
+  const context = JSON.parse(prompt.split('\n').at(-1)!) as { evidence: { groups: { signatureKey: string, editable?: false }[] } }
+  return context.evidence.groups.find(group => group.editable !== false)?.signatureKey ?? 'simplify'
+}
+
 function write(dir: string, value: unknown): string {
   const path = join(dir, 'alaira.json')
   writeFileSync(path, JSON.stringify(value))
@@ -382,7 +388,7 @@ it('uses held-in diagnostics to propose edits with OpenRouter in consecutive rou
     const draft = {
       patches: [{
         relativePath: 'userland/prompts/base.txt', content: 'answer-ok',
-        audit: { targetSignature: 'status-format', surface: 'prompt', expectedEffect: 'Fix status', regressionRisks: [] },
+        audit: { targetSignature: targetOf(body.messages[0]!.content), surface: 'prompt', expectedEffect: 'Fix status', regressionRisks: [] },
       }],
     }
     return new Response(JSON.stringify({
@@ -451,7 +457,7 @@ it('includes a rejected OpenRouter patch and its held-in score in the next promp
     const draft = {
       patches: [{
         relativePath: 'userland/prompts/base.txt', content: 'attempt-' + prompts.length,
-        audit: { targetSignature: 'status-format', surface: 'prompt', expectedEffect: 'Fix status', regressionRisks: [] },
+        audit: { targetSignature: targetOf(body.messages[0]!.content), surface: 'prompt', expectedEffect: 'Fix status', regressionRisks: [] },
       }],
     }
     return new Response(JSON.stringify({
@@ -490,10 +496,12 @@ it('includes a rejected OpenRouter patch and its held-in score in the next promp
     const history = contexts[2].history
     expect(contexts[3].history).toEqual(history)
     expect(history).toHaveLength(2)
-    const score = history[0].score
+    const { score, cost, baselineCost } = history[0]
     expect(Number.isFinite(score)).toBe(true)
+    expect(Number.isFinite(cost) && Number.isFinite(baselineCost)).toBe(true)
     expect(history).toEqual([1, 2].map(candidate => ({
       round: 1, candidate, relativePath: 'userland/prompts/base.txt', content: 'attempt-' + candidate, score, baseline: score,
+      cost, baselineCost, bytes: 9,
     })))
   } finally {
     globalThis.fetch = originalFetch

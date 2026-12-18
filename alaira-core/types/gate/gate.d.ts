@@ -1,6 +1,6 @@
 import { requiredExecutionsComplete, type GateRule } from './rules.ts';
-/** Gate implementation version stamped on ledger rows and verification marks. */
-export declare const GATE_VERSION = "gamma-3";
+import { type GatePairedOutcomes } from './paired-test.ts';
+export { GATE_VERSION, GATE_VERSION_GAMMA_4, READABLE_GATE_VERSIONS, gateVersionFor, isReadableGateVersion, type GateVersion, } from './version.ts';
 /** Per-partition aggregates aligned with experiment-ledger {@link PartitionMetrics} fields. */
 export interface PartitionCampaignMetrics {
     readonly passMean: number;
@@ -21,23 +21,32 @@ export interface GateRequiredExecutions {
     readonly withinLimits: number;
     readonly errorOrUnsupported: number;
 }
+export interface GateCost {
+    readonly unit: 'tokens';
+    readonly total: number;
+    readonly complete: boolean;
+}
 export interface GateBaselineInput {
-    readonly cost: {
-        readonly unit: 'tokens';
-        readonly total: number;
-        readonly complete: boolean;
-    };
+    readonly cost: GateCost;
     readonly metrics: GateHeldMetrics;
     readonly context: GatePlanContext;
+    /** Gamma-4: byte size of the stored baseline profile, summed by the trusted host over its archived artifacts. */
+    readonly profileBytes?: number;
+    /** Gamma-4: R3 reference cost, the campaign's first baseline, so successive promotions cannot compound the ceiling. */
+    readonly costAnchor?: GateCost;
 }
 export interface GateCandidateInput {
-    readonly cost: GateBaselineInput['cost'];
+    readonly cost: GateCost;
     readonly metrics: GateHeldMetrics;
     readonly context: GatePlanContext;
     readonly admissible: boolean;
     readonly toolTestsGreen: boolean;
     readonly requiredExecutions: GateRequiredExecutions;
     readonly policyAuditComplete?: boolean;
+    /** Gamma-4: byte size of the stored candidate profile, computed like the baseline's and never taken from a proposer. */
+    readonly profileBytes?: number;
+    /** Gamma-4 with `alpha`: per-task outcome pairs against the baseline, supplied by the trusted evaluator host. */
+    readonly pairedOutcomes?: GatePairedOutcomes;
 }
 /**
  * Protocol ablation flags (Tabla V, harness.pdf): fixed before a campaign, never editable by the agent.
@@ -56,8 +65,40 @@ export interface GateConfig {
     readonly ablation?: GateAblationConfig;
     /** Set by the trusted launcher, never by a candidate or an SDK notification. */
     readonly r2AuditCoverage?: 'unavailable' | 'required';
+    /**
+     * Opt-in (gamma-4), preregistered, 0 < kappa < 1. R1 also accepts a candidate whose pass rates do not drop when its
+     * stored profile is strictly smaller, or when both costs are complete and it costs at most (1 - kappa) times the baseline.
+     */
+    readonly kappa?: number;
+    /**
+     * Opt-in (gamma-4), preregistered, 0 < alpha < 1. A pass-rate gain also needs the exact one-sided paired sign test on
+     * per-task outcomes to give p < alpha; without paired outcomes a gain cannot be the acceptance basis. Core-only: the
+     * campaign refuses it without `hooks.pairedOutcomes`, which no built-in launcher host supplies yet.
+     */
+    readonly alpha?: number;
 }
 export type GateDecision = 'accept' | 'reject';
+/** Why gamma-4 R1 held: a pass-rate gain, or equal-or-better pass rates with a smaller profile or a lower cost. */
+export type GateAcceptBasis = 'gain' | 'simpler-or-cheaper';
+/** Token cost as a gamma-4 decision recorded it. */
+export interface GateCostEvidence {
+    readonly total: number;
+    readonly complete: boolean;
+}
+/**
+ * The cost and size inputs of one gamma-4 decision, recorded so a resumed round or an auditor can replay it. Pass rates
+ * are already in the ledger row and the journal; this adds what a gamma-3 row never needed.
+ */
+export interface GateDecisionEvidence {
+    readonly baselineCost: GateCostEvidence;
+    readonly candidateCost: GateCostEvidence;
+    /** The R3 reference actually applied. */
+    readonly costAnchor: GateCostEvidence;
+    readonly baselineProfileBytes?: number;
+    readonly candidateProfileBytes?: number;
+    /** Discordant task pairs, present only when `alpha` is configured and outcomes were supplied. */
+    readonly pairedOutcomes?: GatePairedOutcomes;
+}
 export interface GateEvaluationResult {
     readonly decision: GateDecision;
     readonly reasonCodes: readonly string[];
@@ -65,6 +106,10 @@ export interface GateEvaluationResult {
         heldIn: number;
         heldOut: number;
     }>;
+    /** Gamma-4 acceptances only. */
+    readonly acceptBasis?: GateAcceptBasis;
+    /** Gamma-4 decisions only; gamma-3 results keep their original three fields. */
+    readonly evidence?: GateDecisionEvidence;
 }
 /** Map ledger/task-suite partition metrics into gate inputs. */
 export declare function metricsFromPartitionSnapshot(snapshot: {

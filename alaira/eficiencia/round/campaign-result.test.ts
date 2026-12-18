@@ -13,6 +13,7 @@ test('separate terminal states from decisions, including resumed episodes', () =
   assert.equal(campaignResult([gate], 'max_rounds').outcome, 'decided')
   assert.equal(campaignResult([], 'cost_budget').outcome, 'budget-exhausted')
   assert.equal(campaignResult([gate], 'cost_budget').outcome, 'budget-exhausted')
+  assert.equal(campaignResult([], 'evaluation_only').outcome, 'evaluated')
   assert.equal(campaignResult([gate], 'rolled_back').outcome, 'rolled_back')
   assert.equal(campaignResult([gate]).outcome, 'interrupted-after-decision')
   assert.equal(campaignResult([]).outcome, 'interrupted-before-decision')
@@ -22,6 +23,8 @@ test('partial and corrupted metering cannot look successful', () => {
   const start = row('cost_start', { stage: 'baseline', unit: 'tokens' })
   assert.equal(campaignResult([start, gate], 'max_rounds').outcome, 'cost-unavailable')
   assert.equal(campaignResult([row('cost_observation'), gate], 'max_rounds').outcome, 'invalid-accounting')
+  // An evaluation-only stop is a success only with settled accounting.
+  assert.equal(campaignResult([start, row('evaluate')], 'evaluation_only').outcome, 'cost-unavailable')
 })
 
 test('a decision after an abandoned operation keeps its outcome and reports the spend as a lower bound', () => {
@@ -40,4 +43,20 @@ test('a decision after an abandoned operation keeps its outcome and reports the 
   assert.equal(result.cost?.costComplete, false)
   assert.equal(result.cost?.abandoned, 1)
   assert.equal(result.cost?.spentCost, 7)
+})
+
+test('a finished evaluation-only campaign is evaluated, with its baseline spend', () => {
+  const at = (sequence: number, step: JournalStepRecord['step'], payload = {}): JournalStepRecord =>
+    ({ campaignId: 'demo', roundNumber: 1, sequence, step, at: '', payload })
+  const steps = [
+    at(1, 'round_start'),
+    at(2, 'cost_start', { unit: 'tokens', stage: 'baseline' }),
+    at(3, 'cost_observation', { unit: 'tokens', total: 7, modelCalls: 1, complete: true, stage: 'baseline', spentCost: 7, operation: 2 }),
+    at(4, 'evaluate'),
+    at(5, 'campaign_stop', { reason: 'evaluation_only' }),
+  ]
+  const result = campaignResult(steps, 'evaluation_only')
+  assert.equal(result.outcome, 'evaluated')
+  assert.equal(result.cost?.spentCost, 7)
+  assert.equal(result.cost?.costComplete, true)
 })

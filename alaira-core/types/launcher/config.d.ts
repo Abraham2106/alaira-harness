@@ -11,6 +11,7 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
         jsonl: boolean;
     };
     gate: {
+        kappa?: number;
         rho: number;
     };
     gpu: {
@@ -44,6 +45,7 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
     run?: {
         baseProfileDirectory: string;
         catalogDirectory: string;
+        evaluationOnly?: true;
         goal: string;
         harnessProfile: string;
         identity: {
@@ -63,6 +65,7 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
             maxTokens: number;
             meter?: boolean;
             model: string;
+            prompt?: "v1" | "v2";
             seed?: string;
             temperature?: number;
         };

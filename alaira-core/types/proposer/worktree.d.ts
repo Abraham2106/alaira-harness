@@ -14,6 +14,11 @@ export interface CandidateWorktreeHandle {
 export declare function assertWorktreeSigmaClean(worktreePath: string, profile: HarnessProfile): Promise<readonly string[]>;
 /** Write a userland file relative to the worktree root; refuses paths outside the tree. */
 export declare function writeUserlandFile(worktreePath: string, relativePath: string, body: string, profile: HarnessProfile): Promise<void>;
+/**
+ * Remove one userland file relative to the worktree root. Only a regular file is removed: a symlink (to a file or a
+ * directory) or any other entry is refused, and so is a symlinked parent. Returns false when the file is already absent.
+ */
+export declare function removeUserlandFile(worktreePath: string, relativePath: string, profile: HarnessProfile): Promise<boolean>;
 export interface WorktreeChangedFile {
     readonly relativePath: string;
     readonly diffBytes: number;

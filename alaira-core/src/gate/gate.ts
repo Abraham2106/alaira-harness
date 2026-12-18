@@ -1,8 +1,11 @@
 import { createHash } from 'node:crypto'
-import { gateDeltas, gateRulesFor, requiredExecutionsComplete, type GateRule } from './rules.ts'
+import { gateDeltas, gateRulesFor, r1AcceptBasis, r3CostReference, requiredExecutionsComplete, type GateRule } from './rules.ts'
+import { validatePairedOutcomes, type GatePairedOutcomes } from './paired-test.ts'
+import { GATE_VERSION, gateVersionFor } from './version.ts'
 
-/** Gate implementation version stamped on ledger rows and verification marks. */
-export const GATE_VERSION = 'gamma-3'
+export {
+  GATE_VERSION, GATE_VERSION_GAMMA_4, READABLE_GATE_VERSIONS, gateVersionFor, isReadableGateVersion, type GateVersion,
+} from './version.ts'
 
 /** Per-partition aggregates aligned with experiment-ledger {@link PartitionMetrics} fields. */
 export interface PartitionCampaignMetrics {
@@ -28,20 +31,34 @@ export interface GateRequiredExecutions {
   readonly errorOrUnsupported: number
 }
 
+export interface GateCost {
+  readonly unit: 'tokens'
+  readonly total: number
+  readonly complete: boolean
+}
+
 export interface GateBaselineInput {
-  readonly cost: { readonly unit: 'tokens'; readonly total: number; readonly complete: boolean }
+  readonly cost: GateCost
   readonly metrics: GateHeldMetrics
   readonly context: GatePlanContext
+  /** Gamma-4: byte size of the stored baseline profile, summed by the trusted host over its archived artifacts. */
+  readonly profileBytes?: number
+  /** Gamma-4: R3 reference cost, the campaign's first baseline, so successive promotions cannot compound the ceiling. */
+  readonly costAnchor?: GateCost
 }
 
 export interface GateCandidateInput {
-  readonly cost: GateBaselineInput['cost']
+  readonly cost: GateCost
   readonly metrics: GateHeldMetrics
   readonly context: GatePlanContext
   readonly admissible: boolean
   readonly toolTestsGreen: boolean
   readonly requiredExecutions: GateRequiredExecutions
   readonly policyAuditComplete?: boolean
+  /** Gamma-4: byte size of the stored candidate profile, computed like the baseline's and never taken from a proposer. */
+  readonly profileBytes?: number
+  /** Gamma-4 with `alpha`: per-task outcome pairs against the baseline, supplied by the trusted evaluator host. */
+  readonly pairedOutcomes?: GatePairedOutcomes
 }
 
 /**
@@ -62,14 +79,53 @@ export interface GateConfig {
   readonly ablation?: GateAblationConfig
   /** Set by the trusted launcher, never by a candidate or an SDK notification. */
   readonly r2AuditCoverage?: 'unavailable' | 'required'
+  /**
+   * Opt-in (gamma-4), preregistered, 0 < kappa < 1. R1 also accepts a candidate whose pass rates do not drop when its
+   * stored profile is strictly smaller, or when both costs are complete and it costs at most (1 - kappa) times the baseline.
+   */
+  readonly kappa?: number
+  /**
+   * Opt-in (gamma-4), preregistered, 0 < alpha < 1. A pass-rate gain also needs the exact one-sided paired sign test on
+   * per-task outcomes to give p < alpha; without paired outcomes a gain cannot be the acceptance basis. Core-only: the
+   * campaign refuses it without `hooks.pairedOutcomes`, which no built-in launcher host supplies yet.
+   */
+  readonly alpha?: number
 }
 
 export type GateDecision = 'accept' | 'reject'
+
+/** Why gamma-4 R1 held: a pass-rate gain, or equal-or-better pass rates with a smaller profile or a lower cost. */
+export type GateAcceptBasis = 'gain' | 'simpler-or-cheaper'
+
+/** Token cost as a gamma-4 decision recorded it. */
+export interface GateCostEvidence {
+  readonly total: number
+  readonly complete: boolean
+}
+
+/**
+ * The cost and size inputs of one gamma-4 decision, recorded so a resumed round or an auditor can replay it. Pass rates
+ * are already in the ledger row and the journal; this adds what a gamma-3 row never needed.
+ */
+export interface GateDecisionEvidence {
+  readonly baselineCost: GateCostEvidence
+  readonly candidateCost: GateCostEvidence
+  /** The R3 reference actually applied. */
+  readonly costAnchor: GateCostEvidence
+  readonly baselineProfileBytes?: number
+  readonly candidateProfileBytes?: number
+  /** Discordant task pairs, present only when `alpha` is configured and outcomes were supplied. */
+  readonly pairedOutcomes?: GatePairedOutcomes
+}
 
 export interface GateEvaluationResult {
   readonly decision: GateDecision
   readonly reasonCodes: readonly string[]
   readonly deltas: Readonly<{ heldIn: number; heldOut: number }>
+  /** Gamma-4 acceptances only. */
+  readonly acceptBasis?: GateAcceptBasis
+  /** Gamma-4 decisions only; gamma-3 results keep their original three fields. */
+  readonly evidence?: GateDecisionEvidence
 }
 
 /** Map ledger/task-suite partition metrics into gate inputs. */
@@ -113,6 +169,8 @@ export function evaluateGateRules(
   config: GateConfig,
 ): GateEvaluationResult {
   if (!Number.isFinite(config.rho) || config.rho < 0) throw new Error('gate-config: invalid rho')
+  if (config.kappa !== undefined && !isOpenUnitInterval(config.kappa)) throw new Error('gate-config: invalid kappa')
+  if (config.alpha !== undefined && !isOpenUnitInterval(config.alpha)) throw new Error('gate-config: invalid alpha')
   if (rules.length === 0) throw new Error('gate-config: empty rule set')
   const reasonCodes: string[] = rules.filter(rule => !rule.holds(baseline, candidate, config)).map(rule => rule.id)
   if (reasonCodes.includes('R2')) {
@@ -120,10 +178,38 @@ export function evaluateGateRules(
     if (config.r2AuditCoverage === 'required' && candidate.policyAuditComplete !== true) reasonCodes.push('r2-audit-incomplete')
   }
   const deltas = gateDeltas(baseline, candidate)
+  const decision: GateDecision = reasonCodes.length === 0 ? 'accept' : 'reject'
+  if (gateVersionFor(config) === GATE_VERSION) {
+    return Object.freeze({ decision, reasonCodes: Object.freeze(reasonCodes), deltas: Object.freeze(deltas) })
+  }
+  const basis = decision === 'accept' && rules.some(rule => rule.id === 'R1') ? r1AcceptBasis(baseline, candidate, config) : null
   return Object.freeze({
-    decision: reasonCodes.length === 0 ? 'accept' : 'reject',
+    decision,
     reasonCodes: Object.freeze(reasonCodes),
     deltas: Object.freeze(deltas),
+    ...(basis === null ? {} : { acceptBasis: basis }),
+    evidence: decisionEvidence(baseline, candidate, config),
+  })
+}
+
+function isOpenUnitInterval(value: number): boolean {
+  return Number.isFinite(value) && value > 0 && value < 1
+}
+
+function costEvidence(cost: GateCost): GateCostEvidence {
+  return Object.freeze({ total: cost.total, complete: cost.complete })
+}
+
+function decisionEvidence(baseline: GateBaselineInput, candidate: GateCandidateInput, config: GateConfig): GateDecisionEvidence {
+  const paired = config.alpha === undefined || candidate.pairedOutcomes === undefined ? undefined
+    : validatePairedOutcomes(candidate.pairedOutcomes)
+  return Object.freeze({
+    baselineCost: costEvidence(baseline.cost),
+    candidateCost: costEvidence(candidate.cost),
+    costAnchor: costEvidence(r3CostReference(baseline, config)),
+    ...(baseline.profileBytes === undefined ? {} : { baselineProfileBytes: baseline.profileBytes }),
+    ...(candidate.profileBytes === undefined ? {} : { candidateProfileBytes: candidate.profileBytes }),
+    ...(paired === undefined ? {} : { pairedOutcomes: Object.freeze({ improved: paired.improved, worsened: paired.worsened }) }),
   })
 }
 

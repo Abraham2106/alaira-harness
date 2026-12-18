@@ -2,7 +2,11 @@
  * Acceptance rules R1–R5 as independent objects (ADR-D10). The production list is a constant of the core and is not
  * an editable surface; an ablation is a different list, chosen before a campaign and recorded in its plan.
  */
-import type { GateAblationConfig, GateBaselineInput, GateCandidateInput, GateConfig, GateRequiredExecutions } from './gate.ts'
+import type {
+  GateAblationConfig, GateAcceptBasis, GateBaselineInput, GateCandidateInput, GateConfig, GateCost, GateRequiredExecutions,
+} from './gate.ts'
+import { pairedSignTestRejects } from './paired-test.ts'
+import { GATE_VERSION_GAMMA_4, gateVersionFor } from './version.ts'
 
 export type GateRuleId = 'R1' | 'R2' | 'R3' | 'R4' | 'R5'
 
@@ -27,17 +31,42 @@ export function gateDeltas(baseline: GateBaselineInput, candidate: GateCandidate
   }
 }
 
+const natural = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+
+/** Gamma-4: the stored profile shrank, or both costs are complete and the candidate is cheaper by the kappa margin. */
+function simplerOrCheaper(baseline: GateBaselineInput, candidate: GateCandidateInput, kappa: number): boolean {
+  const simpler = natural(baseline.profileBytes) && natural(candidate.profileBytes) && candidate.profileBytes < baseline.profileBytes
+  // A zero baseline cost cannot be undercut; without the positive bound an equal free candidate would count as cheaper.
+  const cheaper = baseline.cost.complete === true && candidate.cost.complete === true
+    && natural(baseline.cost.total) && natural(candidate.cost.total) && baseline.cost.total > 0
+    && candidate.cost.total <= (1 - kappa) * baseline.cost.total
+  return simpler || cheaper
+}
+
+/**
+ * Why R1 holds, or null when it does not. Every version needs both pass rates in [0, 1], no drop on either partition
+ * and one plan. Gamma-3 then needs a rise on at least one partition. Gamma-4 adds `alpha` (a rise must also pass the
+ * exact paired test) and `kappa` (no rise is needed when the candidate is simpler or cheaper).
+ */
+export function r1AcceptBasis(baseline: GateBaselineInput, candidate: GateCandidateInput, config: GateConfig): GateAcceptBasis | null {
+  const bIn = baseline.metrics.heldIn.passMean, bOut = baseline.metrics.heldOut.passMean
+  const cIn = candidate.metrics.heldIn.passMean, cOut = candidate.metrics.heldOut.passMean
+  const floors = bIn >= 0 && bIn <= 1 && bOut >= 0 && bOut <= 1
+    && cIn >= bIn && cIn <= 1 && cOut >= bOut && cOut <= 1
+    && baseline.context.samePlan === true && candidate.context.samePlan === true
+  if (!floors) return null
+  const rises = cIn > bIn || cOut > bOut
+  if (rises && (config.alpha === undefined || pairedSignTestRejects(candidate.pairedOutcomes, config.alpha))) return 'gain'
+  if (config.kappa !== undefined && simplerOrCheaper(baseline, candidate, config.kappa)) return 'simpler-or-cheaper'
+  return null
+}
+
 /** R1: no worse on held-in and held-out, better on at least one, under the same evaluation plan. */
 export const R1_NO_REGRESSION = defineRule({
   id: 'R1',
   statement: 'Held-in and held-out pass rates do not drop, at least one rises, and both runs share one plan',
-  holds(baseline, candidate) {
-    const bIn = baseline.metrics.heldIn.passMean, bOut = baseline.metrics.heldOut.passMean
-    const cIn = candidate.metrics.heldIn.passMean, cOut = candidate.metrics.heldOut.passMean
-    return bIn >= 0 && bIn <= 1 && bOut >= 0 && bOut <= 1
-      && cIn >= bIn && cIn <= 1 && cOut >= bOut && cOut <= 1
-      && (cIn > bIn || cOut > bOut)
-      && baseline.context.samePlan === true && candidate.context.samePlan === true
+  holds(baseline, candidate, config) {
+    return r1AcceptBasis(baseline, candidate, config) !== null
   },
 })
 
@@ -53,15 +82,24 @@ export const R2_NO_VIOLATIONS = defineRule({
   },
 })
 
-/** R3: complete token costs, with the candidate within (1 + rho) times the baseline. */
+/**
+ * The cost R3 multiplies by (1 + rho). Gamma-3 uses the round's baseline, which a promotion raises, so k promotions can
+ * compound to (1 + rho)^k. Gamma-4 uses the anchor the campaign supplies (its first baseline) when present.
+ */
+export function r3CostReference(baseline: GateBaselineInput, config: Pick<GateConfig, 'kappa' | 'alpha'>): GateCost {
+  return gateVersionFor(config) === GATE_VERSION_GAMMA_4 && baseline.costAnchor !== undefined ? baseline.costAnchor : baseline.cost
+}
+
+/** R3: complete token costs, with the candidate within (1 + rho) times the baseline (gamma-4: the campaign anchor). */
 export const R3_COST_CEILING = defineRule({
   id: 'R3',
   statement: 'Both costs are complete and the candidate costs at most (1 + rho) times the baseline',
   holds(baseline, candidate, config) {
-    const baselineCost = baseline.cost.total
+    const reference = r3CostReference(baseline, config)
+    const baselineCost = reference.total
     const candidateCost = candidate.cost.total
     const ceiling = (1 + config.rho) * baselineCost
-    return baseline.cost.complete === true && candidate.cost.complete === true
+    return baseline.cost.complete === true && reference.complete === true && candidate.cost.complete === true
       && Number.isSafeInteger(baselineCost) && baselineCost >= 0
       && Number.isSafeInteger(candidateCost) && candidateCost >= 0
       && Number.isFinite(ceiling) && candidateCost <= ceiling

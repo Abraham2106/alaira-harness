@@ -12,6 +12,10 @@ export interface PreregistrationManifest {
     readonly K: number;
     readonly T: number;
     readonly rho: number;
+    /** Gamma-4 simpler-or-cheaper margin; hashed only when set, so earlier digests do not change. */
+    readonly kappa?: number;
+    /** Gamma-4 paired-test level; hashed only when set. */
+    readonly alpha?: number;
     readonly partitionSizes: PartitionSizes;
     readonly seed: string;
     readonly splitsHash?: string;
@@ -72,7 +76,7 @@ export interface ConditionGateReport {
  * runtime confinement, audit coverage, or compliance with any rule.
  */
 export declare function describeConditionGate(query: ConditionGateQuery): ConditionGateReport;
-/** SHA-256 digest over the preregistered manifest (`r`, `K`, `T`, `rho`, partition sizes, `seed`). */
+/** SHA-256 digest over the preregistered manifest (`r`, `K`, `T`, `rho`, partition sizes, `seed`, and opt-in gate fields). */
 export declare function preregistrationManifestDigest(manifest: PreregistrationManifest): string;
 /** Default manifest used by integration tests and campaign runners. */
 export declare function defaultPreregistrationManifest(overrides?: Partial<PreregistrationManifest>): PreregistrationManifest;

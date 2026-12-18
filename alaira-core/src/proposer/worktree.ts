@@ -2,7 +2,7 @@
 import { execFile } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
-import { lstat, mkdir, open, readFile, realpath, rename, rm } from 'node:fs/promises'
+import { lstat, mkdir, open, readFile, realpath, rename, rm, unlink } from 'node:fs/promises'
 import path from 'node:path'
 import { promisify } from 'node:util'
 import {
@@ -172,6 +172,37 @@ export async function writeUserlandFile(
     throw new CandidateWorktreeError('INVALID_PATH', `Path outside editable surfaces: ${normalized}`)
   }
   await replaceOwnedFile(await realpath(worktreePath),normalized,body)
+}
+
+/**
+ * Remove one userland file relative to the worktree root. Only a regular file is removed: a symlink (to a file or a
+ * directory) or any other entry is refused, and so is a symlinked parent. Returns false when the file is already absent.
+ */
+export async function removeUserlandFile(
+  worktreePath: string,
+  relativePath: string,
+  profile: HarnessProfile,
+): Promise<boolean> {
+  const normalized = relativePath.replaceAll('\\', '/')
+  if (!pathAdmitted(profile, normalized)) {
+    throw new CandidateWorktreeError('INVALID_PATH', `Path outside editable surfaces: ${normalized}`)
+  }
+  const components = normalized.split('/')
+  const leaf = components.pop()!
+  let parent = await realpath(worktreePath)
+  // Parents are owned directories, created when missing: admission resolves the declared path inside the worktree.
+  for (const name of components) parent = await ownedDirectory(parent, name)
+  const target = path.join(parent, leaf)
+  let info
+  try { info = await lstat(target) } catch (error) {
+    if (hasCode(error, 'ENOENT')) return false
+    throw error
+  }
+  if (!info.isFile() || info.isSymbolicLink()) {
+    throw new CandidateWorktreeError('WRITE_OUTSIDE_WORKTREE', 'Candidate may only remove regular files')
+  }
+  await unlink(target)
+  return true
 }
 
 export interface WorktreeChangedFile {

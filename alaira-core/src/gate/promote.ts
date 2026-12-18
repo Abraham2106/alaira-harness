@@ -18,12 +18,12 @@ import {
   type VerificationMarkInput,
 } from '../ledger/index.ts'
 import {
-  GATE_VERSION,
   canonicalCampaignMetricsDigest,
   metricsFromPartitionSnapshot,
   type GateEvaluationResult,
   type GateHeldMetrics,
 } from './gate.ts'
+import { GATE_VERSION, GATE_VERSION_GAMMA_4, isReadableGateVersion, type GateVersion } from './version.ts'
 
 export const SEALED_PARTITION_CONSUMED = 'sealed-partition-consumed' as const
 export const DSL_CHECKPOINT_REGRESSION = 'dsl-checkpoint-regression' as const
@@ -40,6 +40,8 @@ export interface GatePromotionContext {
   readonly profileDigest: string
   readonly suiteDigest: string
   readonly gateResult: GateEvaluationResult
+  /** Version the campaign's configuration writes; omitted means gamma-3. */
+  readonly gateVersion?: GateVersion
 }
 
 export interface GatePromotionOutcome {
@@ -54,9 +56,16 @@ export interface PreparedPromotion {
   readonly verification: VerificationMarkInput
 }
 
+/** Gamma-4 acceptances carry their basis and replay evidence; gamma-3 ones carry neither, as before. */
+function hasVersionFields(entry: ExperimentEntry): boolean {
+  return entry.gateVersion === GATE_VERSION_GAMMA_4
+    ? entry.acceptBasis !== undefined && entry.gateEvidence !== undefined
+    : entry.acceptBasis === undefined && entry.gateEvidence === undefined
+}
+
 function assertPreparedPromotion(prepared: PreparedPromotion): void {
-  if (prepared.entry.decision !== 'accept' || prepared.entry.gateVersion !== GATE_VERSION
-    || prepared.verification.gateVersion !== GATE_VERSION
+  if (prepared.entry.decision !== 'accept' || !isReadableGateVersion(prepared.entry.gateVersion)
+    || prepared.verification.gateVersion !== prepared.entry.gateVersion || !hasVersionFields(prepared.entry)
     || prepared.verification.metricsDigest !== canonicalCampaignMetricsDigest(
       metricsFromPartitionSnapshot(prepared.entry.partitionMetrics),
     )) {
@@ -87,10 +96,11 @@ function toLedgerPartitionMetrics(metrics: GateHeldMetrics): PartitionMetrics {
 function buildVerificationInput(
   context: GatePromotionContext,
   metrics: GateHeldMetrics,
+  gateVersion: GateVersion,
 ): VerificationMarkInput {
   return {
     artifactDigest: context.profileDigest,
-    gateVersion: GATE_VERSION,
+    gateVersion,
     suiteDigest: context.suiteDigest,
     metricsDigest: canonicalCampaignMetricsDigest(metrics),
   }
@@ -128,7 +138,7 @@ function latestPromotionIn(records: readonly ExperimentRecord[]): VerifiedPromot
     }
     if (record.payload.kind !== 'verification-mark') continue
     const mark = record.payload.mark
-    if (mark.gateVersion !== GATE_VERSION) throw new Error('gate-reconcile: legacy mark does not bind a profile')
+    if (!isReadableGateVersion(mark.gateVersion)) throw new Error('gate-reconcile: legacy mark does not bind a profile')
     const accepted = records[mark.ledgerSequence - 1]
     if (mark.ledgerSequence !== record.sequence - 1 || accepted?.payload.kind !== 'candidate' || accepted.payload.entry.decision !== 'accept'
       || accepted.payload.entry.gateVersion !== mark.gateVersion
@@ -174,6 +184,14 @@ export function prepareAcceptedCandidate(ledger: LedgerStore, context: GatePromo
 
 function prepareAtTip(expectedTip: string, context: GatePromotionContext): PreparedPromotion {
   if (context.gateResult.decision !== 'accept') throw new Error('gate-promote: candidate not accepted')
+  const gateVersion = context.gateVersion ?? GATE_VERSION
+  if (!isReadableGateVersion(gateVersion)) throw new Error('gate-promote: unknown gate version')
+  const { acceptBasis, evidence } = context.gateResult
+  // A gamma-3 context cannot smuggle gamma-4 fields in, and a gamma-4 acceptance cannot omit them.
+  if (gateVersion === GATE_VERSION_GAMMA_4 ? acceptBasis === undefined || evidence === undefined
+    : acceptBasis !== undefined || evidence !== undefined) {
+    throw new Error('gate-promote: gate result does not match its version')
+  }
   const metrics = metricsFromPartitionSnapshot(context.partitionMetrics)
   const entry: ExperimentEntry = {
     roundId: context.roundId,
@@ -181,16 +199,18 @@ function prepareAtTip(expectedTip: string, context: GatePromotionContext): Prepa
     diffDigest: context.diffDigest,
     auditRecord: context.auditRecord,
     partitionMetrics: toLedgerPartitionMetrics(metrics),
-    gateVersion: GATE_VERSION,
+    gateVersion,
     driverVersion: context.driverVersion,
     driverFingerprint: context.driverFingerprint,
     seeds: context.seeds,
     decision: 'accept',
     reasonCodes: [...context.gateResult.reasonCodes],
+    ...(acceptBasis === undefined ? {} : { acceptBasis }),
+    ...(evidence === undefined ? {} : { gateEvidence: evidence }),
   }
   return {
     expectedTip, entry,
-    verification: buildVerificationInput(context, metrics),
+    verification: buildVerificationInput(context, metrics, gateVersion),
   }
 }
 
@@ -288,13 +308,13 @@ export function assertRollbackTargetMark(
 ): VerifiedPromotion | undefined {
   if (markDigest === undefined) return
   const record = records.find(row => row.payload.kind === 'verification-mark'
-    && row.payload.mark.gateVersion === GATE_VERSION && row.payload.mark.artifactDigest === profileDigest
+    && isReadableGateVersion(row.payload.mark.gateVersion) && row.payload.mark.artifactDigest === profileDigest
     && canonicalVerificationMarkDigest(row.payload.mark) === markDigest)
   if (record?.payload.kind !== 'verification-mark') throw new Error('gate-rollback: previous mark does not bind the restored profile')
   const accepted = records[record.payload.mark.ledgerSequence - 1]
   if (record.payload.mark.ledgerSequence !== record.sequence - 1 || accepted?.payload.kind !== 'candidate'
     || accepted.payload.entry.decision !== 'accept'
-    || accepted.payload.entry.gateVersion !== GATE_VERSION
+    || accepted.payload.entry.gateVersion !== record.payload.mark.gateVersion
     || canonicalCampaignMetricsDigest(metricsFromPartitionSnapshot(accepted.payload.entry.partitionMetrics))
       !== record.payload.mark.metricsDigest) {
     throw new Error('gate-rollback: previous mark has no matching accepted evaluation')
@@ -355,14 +375,14 @@ async function latestTransitionForModel(
     const { payload } = records[index]!
     if (payload.kind === 'verification-mark') {
       const { mark } = payload
-      if (mark.gateVersion !== GATE_VERSION) throw new Error('gate-rollback: legacy mark cannot identify the latest profile')
+      if (!isReadableGateVersion(mark.gateVersion)) throw new Error('gate-rollback: legacy mark cannot identify the latest profile')
       if (mark.artifactDigest === knownProfileDigest || identityKey((await store.get(mark.artifactDigest)).identity) === modelKey) {
         return { kind: 'mark', markDigest: canonicalVerificationMarkDigest(mark), profileDigest: mark.artifactDigest }
       }
     } else if (payload.entry.decision === 'rollback') {
       const { entry } = payload
       const { transition } = entry
-      if (!transition || entry.gateVersion !== GATE_VERSION) throw new Error('gate-rollback: legacy rollback has no durable target')
+      if (!transition || !isReadableGateVersion(entry.gateVersion)) throw new Error('gate-rollback: legacy rollback has no durable target')
       if (transition.toProfileDigest === knownProfileDigest
         || identityKey((await store.get(transition.toProfileDigest)).identity) === modelKey) {
         return { kind: 'rollback', entry, transition, index }

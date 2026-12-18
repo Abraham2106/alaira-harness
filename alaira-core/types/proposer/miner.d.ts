@@ -1,6 +1,6 @@
 import type { HeldInFailureTrace, ProposerCampaignView } from '../tasks/index.ts';
 import { type PartitionMetricAggregate } from '../tasks/index.ts';
-export type EditableSurface = 'prompt' | 'skill' | 'tool' | 'guard' | 'verifier' | 'profile';
+export type EditableSurface = 'prompt' | 'skill' | 'tool' | 'guard' | 'verifier' | 'profile' | 'harness';
 export interface FailurePhi {
     readonly c: string;
     readonly q: string;
@@ -27,6 +27,8 @@ export interface FailureSignatureGroup {
     readonly signatureKey: string;
     readonly surface: EditableSurface;
     readonly diagnosis: FailureDiagnosis;
+    /** Present (false) on environment failures: a runtime or sandbox fault that no profile change can fix. */
+    readonly editable?: false;
     readonly taskIds: readonly string[];
     readonly occurrences: number;
     readonly boundedFragments: readonly string[];

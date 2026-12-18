@@ -5,9 +5,10 @@ import {
   assertWorktreeSigmaClean,
   createCandidateWorktree,
   extractWorktreeDelta,
+  removeUserlandFile,
   writeUserlandFile,
 } from '../proposer/index.ts'
-import { mapDeclaredPatchBytes } from '../proposer/contracts.ts'
+import { mapDeclaredPatchBytes, type ProfilePatch } from '../proposer/contracts.ts'
 import { canonicalMergedPatches, digestPatches, selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch } from './merge-plan.ts'
 
 export { selectBestSingleCandidate, type MergeCandidateContribution, type MergePatch }
@@ -40,7 +41,7 @@ export async function mergeAcceptedCandidates(
 /** Materialize the immutable plan already fixed by the campaign, and optionally transfer its worktree. */
 export async function materializeMergedPatches(
   manifest: SurfaceManifest, gitRoot: string, roundId: string,
-  patches: readonly MergePatch[], retain: boolean,
+  patches: readonly ProfilePatch[], retain: boolean,
 ): Promise<MergeBuildResult> {
   const mergeId = digestPatches(patches)
   const worktree = await createCandidateWorktree({
@@ -52,7 +53,9 @@ export async function materializeMergedPatches(
   let transferred = false
   try {
     for (const patch of patches) {
-      await writeUserlandFile(worktree.worktreePath, patch.relativePath, patch.content, manifest)
+      // A file absent from the seed worktree (a skill created in a later revision) has nothing to remove here.
+      if (patch.delete === true) await removeUserlandFile(worktree.worktreePath, patch.relativePath, manifest)
+      else await writeUserlandFile(worktree.worktreePath, patch.relativePath, patch.content, manifest)
     }
     await assertWorktreeSigmaClean(worktree.worktreePath, manifest)
     const delta = mapDeclaredPatchBytes(await extractWorktreeDelta(worktree.worktreePath),patches)
