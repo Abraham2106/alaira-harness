@@ -44,6 +44,7 @@ export declare const RunManifestSchema: import("../schema.ts").Schema<{
         planDigest: string;
         repetitions: number;
         taskConcurrency?: number;
+        taskTokenBudget?: number;
     };
     profile: {
         baseDigest: string;

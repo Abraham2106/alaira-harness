@@ -1,5 +1,5 @@
 import type { EvidenceStore } from '../stores/evidence-store.ts';
-import { type AuditReaderPort, type EvaluationAuthorityPort, type EvaluationRequestPort, type ModelDriverPort, type ModelTokenCost, type TaskEvaluatorPort } from './ports.ts';
+import { type AuditReaderPort, type EvaluationAuthorityPort, type EvaluationRequestPort, type ModelDriverPort, type FinalAnswerSummary, type ModelTokenCost, type TaskEvaluatorPort } from './ports.ts';
 import { CampaignSuiteError, normalizeCampaignModelIdentity, type CampaignModelIdentity } from './model-identity.ts';
 export { CampaignSuiteError, normalizeCampaignModelIdentity, type CampaignModelIdentity };
 import { type PartitionName, type TaskPartitionSplit } from './partitions.ts';
@@ -39,6 +39,10 @@ export interface HeldInFailureTrace {
     readonly repetition: number;
     readonly status: TaskStatus;
     readonly reason?: 'invalid-answer';
+    /** Distinct closure mode of an invalid answer, for example the turn ended on progress narration. */
+    readonly closureFailure?: 'closed-with-progress-text';
+    /** Bounded held-in answer shape; present only with an invalid answer reason. */
+    readonly answer?: FinalAnswerSummary;
     readonly detail: string | null;
     readonly checks: readonly {
         readonly id: string;

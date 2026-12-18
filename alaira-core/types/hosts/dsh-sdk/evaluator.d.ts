@@ -31,6 +31,12 @@ export interface DshSdkEvaluatorOptions {
      * without inference. It does not enter the fingerprint: a replayed result is this evaluator's own earlier output.
      */
     readonly replayJournal?: string;
+    /**
+     * Optional per-task bound on cumulative metered input tokens. Once a model call takes the task past it, the runtime is
+     * closed before the next call and the task is a model `fail` with detail {@link TASK_TOKEN_BUDGET_STOP}; its cost
+     * covers the observed calls only. It enters the fingerprint only when set. Audited runs get no policy audit for it.
+     */
+    readonly taskTokenBudget?: number;
 }
 /** Per-evaluation options: the candidate harness as patch files applied above the launch's own patches. */
 export interface DshSdkEvaluateOptions {
@@ -50,6 +56,8 @@ export declare class DshSdkEvaluationError extends Error {
 export declare class DshSdkTaskEvaluator implements TaskEvaluatorPort<ModelDriverPort, EvaluationRequestPort, DshSdkEvaluateOptions> {
     #private;
     readonly concurrentSessionIsolation?: true;
+    /** The configured per-task input-token budget, so a composition can check it was applied. */
+    readonly taskTokenBudget?: number;
     private readonly options;
     constructor(options: DshSdkEvaluatorOptions);
     /** Digest of launch parameters and pinned host overlay; not a transitive binary attestation.

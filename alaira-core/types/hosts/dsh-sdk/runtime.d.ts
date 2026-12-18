@@ -35,6 +35,14 @@ export interface DshTurn {
     readonly outputTokens: number;
     /** At least one call was observed; every call was metered and no interruption or retry was reported. */
     readonly usageComplete: boolean;
+    /** Set when the input-token budget stopped the turn before its next model call; the runtime is then closed. */
+    readonly budgetStop?: typeof TASK_TOKEN_BUDGET_STOP;
+}
+/** Distinct stop reason of a turn ended by its per-task input-token budget. */
+export declare const TASK_TOKEN_BUDGET_STOP = "task-token-budget";
+export interface DshTurnLimits {
+    /** Cumulative metered input tokens after which the turn is stopped before its next model call. */
+    readonly inputTokenBudget?: number;
 }
 export declare class DshTurnError extends Error {
     readonly closure: TurnClosureEvidence;
@@ -70,8 +78,10 @@ export declare class DshSdkRuntime {
      * @param text Prompt sent verbatim as the user message.
      * @param signal Aborting stops waiting; the caller then closes the runtime.
      * @param onUsage Lower bound of tokens and model calls observed so far; may precede a turn failure.
+     * @param limits A budget stop closes this runtime at once, before the agent can start another model call, and
+     *   returns the partial turn with `budgetStop`; the session never becomes auditable.
      */
-    prompt(text: string, signal: AbortSignal, onUsage?: (total: number, modelCalls: number, metering: ModelMeteringEvidence) => void): Promise<DshTurn>;
+    prompt(text: string, signal: AbortSignal, onUsage?: (total: number, modelCalls: number, metering: ModelMeteringEvidence) => void, limits?: DshTurnLimits): Promise<DshTurn>;
     /**
      * Read only a content-free snapshot for the just-completed turn from an explicitly trusted deployment.
      * Unsupported or malformed responses never produce an audited zero.

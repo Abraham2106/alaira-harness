@@ -19,6 +19,10 @@ interface CampaignInputs {
         readonly endpoint: string;
         readonly apiKey: string;
     } | undefined;
+    /** The evaluator's artifact check: why it would not carry `path` with `content`, or undefined when it would. */
+    readonly artifactRejection?: (path: string, content: string) => string | undefined;
+    /** The evaluator's whole-profile check: why it would not project these files (base profile plus patch), or undefined. */
+    readonly profileRejection?: (files: Iterable<readonly [string, Buffer]>) => string | undefined;
 }
 export declare function campaignProposer(input: CampaignInputs): (roundId: string, baseline: CampaignKernelResult, roundNumber: number) => ProposerSession;
 export {};

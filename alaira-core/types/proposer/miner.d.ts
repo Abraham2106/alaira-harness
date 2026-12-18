@@ -54,6 +54,8 @@ export declare function classifyHeldInFailureTrace(trace: HeldInFailureTrace): F
 export declare function classifyDinFailure(record: DinFailureRecord): FailureDiagnosis;
 /** Reference traces: same generic verifier:output type, different check details. */
 export declare const REFERENCE_HELD_IN_FAILURES: Readonly<Record<'instruction' | 'toolMisuse' | 'environment', HeldInFailureTrace>>;
+/** Final message without tool calls that was not JSON: DSH ended the turn on the agent's narration. */
+export declare const CLOSED_WITH_PROGRESS_TEXT_STATE: 'closed-with-progress-text: the turn ended on a prose message instead of the requested JSON';
 export declare function normalizeDinFailures(input: ProposerCampaignView | readonly DinFailureRecord[]): {
     readonly failures: readonly DinFailureRecord[];
     readonly heldInMetrics?: PartitionMetricAggregate;

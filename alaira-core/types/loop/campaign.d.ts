@@ -64,7 +64,8 @@ export interface MarkLineageView {
 export interface AcceptedCandidateRecord {
     readonly candidateId: string;
     readonly candidateIndex: number;
-    readonly proposer: ProposerCandidate;
+    /** Absent when the candidate was restored from round state after a restart. */
+    readonly proposer?: ProposerCandidate;
     readonly patches: readonly MergePatch[];
     readonly gateResult: GateEvaluationResult;
     readonly roundMetrics: CampaignRoundMetrics;
@@ -72,6 +73,11 @@ export interface AcceptedCandidateRecord {
 export interface SelfImprovingCampaignHooks {
     readonly evaluateBaseline: () => Promise<CampaignKernelResult>;
     readonly evaluatePatches: (patches: readonly MergePatch[]) => Promise<CampaignKernelResult>;
+    /**
+     * Called instead of {@link evaluateBaseline} when a restarted campaign reuses the baseline its open round recorded, so
+     * a host that pins candidate evaluations to the evaluated baseline can adopt it (and refuse it if it no longer applies).
+     */
+    readonly adoptRecordedBaseline?: (baseline: CampaignKernelResult) => void;
     readonly resolveCandidatePatches: (candidate: ProposerCandidate, candidateIndex: number) => readonly MergePatch[];
     readonly auditRecord: ExperimentAuditRecord;
     readonly suiteDigest: string;
@@ -92,8 +98,23 @@ export interface CampaignEventOptions {
     /** Event time; defaults to the clock bound by the composition root. */
     readonly clock?: Clock;
 }
+/**
+ * Durable values a restarted process needs to continue an open round, kept outside the content-free journal. The
+ * journal row that depends on a value pins the sha256 that {@link write} returns, as `stateDigest`.
+ */
+export interface CampaignRoundStateStore {
+    /** Store `value` under `name`, replacing any earlier value; returns the sha256 of the stored bytes. */
+    write(name: string, value: unknown): string;
+    /** The value stored under `name` whose bytes hash to `digest`, or undefined when it is missing or different. */
+    read(name: string, digest: string): unknown;
+}
 export interface SelfImprovingCampaignDeps {
     readonly config: SelfImprovingConfig;
+    /**
+     * Optional round state: with it, a restarted campaign continues its open round (reusing the recorded baseline and
+     * every journaled candidate) instead of starting that round again.
+     */
+    readonly roundState?: CampaignRoundStateStore;
     readonly manifest: SurfaceManifest;
     readonly gitRoot: string;
     readonly campaignId: string;

@@ -7,6 +7,8 @@ import type { ModelTokenCost, TaskPolicyAudit } from '../tasks/ports.ts';
 import type { TaskResult, TaskStatus } from '../tasks/types.ts';
 export interface InvalidAnswerEvidence {
     readonly reason: 'invalid-answer';
+    /** Content-free closure mode; absent in rows written before it was recorded. */
+    readonly closureFailure?: 'closed-with-progress-text';
     readonly rawVerification: TaskResult;
 }
 export interface EvidenceSettlement {

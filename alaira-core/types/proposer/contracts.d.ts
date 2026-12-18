@@ -58,8 +58,12 @@ export interface EditableProposerFile {
     readonly digest: string;
     readonly content: string;
 }
-/** Bounded projection. Filling it does not waive verification of later archive entries. */
-export declare function createEditableProposerProjection(policy: ProposerEditPolicy): {
+/**
+ * Bounded projection. Filling it does not waive verification of later archive entries.
+ * `accepts` is the evaluator's own artifact check: a file it would not evaluate is never shown as editable, so the
+ * proposer cannot draft a change the evaluator would drop.
+ */
+export declare function createEditableProposerProjection(policy: ProposerEditPolicy, accepts?: (path: string, content: string) => boolean): {
     add(file: EditableProposerFile): void;
     addVerifiedBytes(artifact: {
         readonly path: string;
@@ -67,7 +71,7 @@ export declare function createEditableProposerProjection(policy: ProposerEditPol
     }, content: Buffer): void;
     finish(): readonly EditableProposerFile[];
 };
-export declare function projectEditableFiles(files: readonly EditableProposerFile[], policy: ProposerEditPolicy): readonly EditableProposerFile[];
+export declare function projectEditableFiles(files: readonly EditableProposerFile[], policy: ProposerEditPolicy, accepts?: (path: string, content: string) => boolean): readonly EditableProposerFile[];
 export declare class ProposerAdapterError extends Error {
     readonly code: 'AUDIT_INVALID' | 'NO_PATCHES' | 'ADMISSION_DENIED' | 'NOT_CONFIGURED';
     constructor(code: ProposerAdapterError['code'], message: string);

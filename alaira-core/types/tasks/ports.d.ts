@@ -101,6 +101,14 @@ export interface TurnClosureEvidence {
     readonly artifactMessageIndex: number | null;
     readonly laterAssistantMessageOrGeneration: boolean | null;
 }
+/** Bounded view of a text answer for held-in diagnostics. Not stored in content-free evidence; it may appear in the proposal record. */
+export interface FinalAnswerSummary {
+    /** First characters after leading whitespace. */
+    readonly head: string;
+    readonly length: number;
+    readonly startsWithBrace: boolean;
+    readonly fenced: boolean;
+}
 /** Content-free observations from a policy on the trusted evaluator side. */
 export interface TaskPolicyAudit {
     readonly state: 'complete' | 'incomplete';
@@ -115,6 +123,8 @@ export interface TaskEvaluationResultPort {
     readonly policyAudit?: TaskPolicyAudit;
     readonly metering?: ModelMeteringEvidence;
     readonly closure?: TurnClosureEvidence;
+    /** Text-modality hosts may summarize the final answer; the campaign shows it only for held-in failures. */
+    readonly finalAnswer?: FinalAnswerSummary;
     readonly usage?: {
         readonly inputTokens: number;
         readonly outputTokens: number;

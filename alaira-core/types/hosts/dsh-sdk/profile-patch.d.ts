@@ -20,6 +20,35 @@ export declare function parseHarnessComponents(value: unknown, base?: HarnessCom
 export declare const SDK_PERSONA_PREFIX = "You are a coding agent powered by the {{model}} model.";
 export declare const MAX_CANONICAL_PROFILE_BYTES: number;
 export declare const isDshPromptArtifactPath: (path: string) => boolean;
+export declare const isDshSkillArtifactPath: (path: string) => boolean;
+/** One profile skill as DSH registers it: the SKILL.md frontmatter name and description, and the body. */
+export interface ProfileSkill {
+    readonly name: string;
+    readonly description: string;
+    readonly content: string;
+}
+/** Which optional DSH surfaces a profile may carry beside prompts. Default: prompts only. */
+export interface DshProfileSurface {
+    readonly skills?: boolean;
+}
+/**
+ * Parse `userland/skills/<name>/SKILL.md`. The accepted format is a strict subset of DSH's own: a frontmatter block
+ * with exactly `name` (equal to the directory) and a one-line `description`, then the markdown body. No other keys,
+ * so a skill cannot declare tools, invocation changes or resources.
+ */
+export declare function parseDshSkillFile(path: string, bytes: Buffer | string): ProfileSkill;
+/** Why the DSH projection would not carry this artifact, or `undefined` when it does. Proposer and evaluator share it. */
+export declare function dshArtifactRejection(path: string, bytes: Buffer | string | undefined, surface?: DshProfileSurface): string | undefined;
+/** Bounded skill fold: name order, at most 8 skills and 16 KiB of SKILL.md bytes. Errors surface at `finish`. */
+export declare function collectProfileSkills(): {
+    add(path: string, bytes: Buffer): void;
+    finish(): readonly ProfileSkill[];
+};
+/**
+ * The skills a canonical profile patch registers (empty when it has none). Only the skills row is read and validated;
+ * whether the rest of the text is canonical is `writeCanonicalProfilePatch`'s check.
+ */
+export declare function canonicalProfileSkills(text: string): readonly ProfileSkill[];
 export interface ProfileArtifactRef {
     readonly path: string;
 }
@@ -34,7 +63,18 @@ export declare function collectProfilePersonaSuffix(): {
     finish(): string;
 };
 /** Cordis patch text (YAML; scalars written as JSON strings, which YAML accepts). */
-export declare function profilePatchText(personaSuffix: string, raw?: HarnessComponents): string;
+export declare function profilePatchText(personaSuffix: string, raw?: HarnessComponents, skills?: readonly ProfileSkill[]): string;
+/**
+ * The whole DSH projection of a profile, folded exactly as the evaluator does: prompts, opted-in skills (with their
+ * 8-skill and 16 KiB caps) and components, rendered by `profilePatchText`. `finish` throws when any of it is refused.
+ * Without skills or components the text is the prompt-only patch, byte for byte.
+ */
+export declare function collectDshProfile(surface?: DshProfileSurface): {
+    add(path: string, bytes: Buffer): void;
+    finish(): string;
+};
+/** Why the evaluator would refuse to project this whole profile, or `undefined` when it would. Proposer and evaluator share it. */
+export declare function dshProfileRejection(files: Iterable<readonly [string, Buffer | string]>, surface?: DshProfileSurface): string | undefined;
 /** Write the patch for the profile materialized at `root`; returns the patch path. */
 export declare function writeProfilePatch(root: string, artifacts: readonly ProfileArtifactRef[], path: string): Promise<string>;
 /** Materialize a canonical prompt-only patch from an immutable host value inside this evaluation's root. */

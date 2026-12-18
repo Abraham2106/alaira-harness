@@ -66,6 +66,7 @@ export declare const LauncherConfigSchema: import("../schema.ts").Schema<{
             temperature?: number;
         };
         repetitions: number;
+        taskTokenBudget?: number;
     };
     telemetry?: {
         enabled: false;
